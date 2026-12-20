@@ -7,26 +7,27 @@ The original [2013 manufacturer manual](https://www.gazept.com/dl/Gazepoint_API_
 ## A familiar handle
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { gazepointDevice } from "health-codec/local/gazepoint";
-import { openTcpPort } from "health-codec-node/ports";
+import { createHealthApi } from 'health-codec/api';
+import { gazepointDevice } from 'health-codec/local/gazepoint';
+import { openTcpPort } from 'health-codec-node/ports';
 
 const eyes = createHealthApi({
-  eyes: gazepointDevice(["gaze", "pupil", "events"], {
-    source: { targetUserId, connectionId, deviceId, transport: "tcp" },
+  eyes: gazepointDevice(['gaze', 'pupil', 'events'], {
+    source: { targetUserId, connectionId, deviceId, transport: 'tcp' },
     openPort: (signal) =>
       openTcpPort({
-        host: "127.0.0.1",
+        host: '127.0.0.1',
         port: 4242,
         signal,
         readTimeoutMs: null,
       }),
   }),
-}).device("eyes");
+}).device('eyes');
 await eyes.start({});
+
 try {
   const reading = await eyes.getGaze();
-  if (reading.status === "ok") {
+  if (reading.status === 'ok') {
     consume(reading.data.gaze, reading.raw); // Original normalized values and native flags.
   }
 } finally {
@@ -65,13 +66,13 @@ Host receipt time is carried separately as `receivedTimeMs`; this adapter does n
 
 ```js
 const native = eyes.api.connection();
-const product = await native.get("PRODUCT_ID"); // {data:{VALUE:string},raw:exact ACK}
-const frequency = await native.get("TIME_TICK_FREQUENCY"); // FREQ:bigint
-await native.set("USER_DATA", { VALUE: "trial-17" });
-await native.set("ENABLE_SEND_CURSOR", { STATE: 1 }); // Observe cursor records, not cursor control.
+const product = await native.get('PRODUCT_ID'); // {data:{VALUE:string},raw:exact ACK}
+const frequency = await native.get('TIME_TICK_FREQUENCY'); // FREQ:bigint
+await native.set('USER_DATA', { VALUE: 'trial-17' });
+await native.set('ENABLE_SEND_CURSOR', { STATE: 1 }); // Observe cursor records, not cursor control.
 // Explicit user-approved calibration workflow, when appropriate for this application:
-await native.set("CALIBRATE_SHOW", { STATE: 1 });
-await native.set("CALIBRATE_START", { STATE: 1 });
+await native.set('CALIBRATE_SHOW', { STATE: 1 });
+await native.set('CALIBRATE_START', { STATE: 1 });
 // Consume native.read()/getEvents to progress the demanded CAL/REC stream.
 ```
 
@@ -108,13 +109,21 @@ Native CALIB_START_PT/CALIB_RESULT_PT expose PT, CALX, CALY. CALIB_RESULT expose
 
 ```js
 const body = createHealthApi({
-  body: gazepointDevice(["heartRate", "eda", "pupil", "events"], {
+  body: gazepointDevice(['heartRate', 'eda', 'pupil', 'events'], {
     source,
     openPort,
-    fields: ["PUPILMM", "HR_PULSE", "DIAL", "TTL", "BLINK", "PIX", "POG_AAC"],
+    fields: [
+      'PUPILMM',
+      'HR_PULSE',
+      'DIAL',
+      'TTL',
+      'BLINK',
+      'PIX',
+      'POG_AAC',
+    ],
     // expectedTrackerId: 1, // host-authorized server tracker index, when needed
   }),
-}).device("body");
+}).device('body');
 await body.start({});
 const heart = await body.getHeartRate(); // {HR?, HRV?, HRP?}; raw full REC
 const skin = await body.getEda(); // {GSR?, GSRV?}; native resistance, ohms

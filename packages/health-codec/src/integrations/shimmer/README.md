@@ -8,6 +8,8 @@
 
 Actual native playback and host adapter checked. Physical3/3R, Verisense, dock and independent wire acceptance remain separate.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { brainFlowProfileDevice } from "health-codec-node/profiles"
 import { shimmerDevice } from "health-codec/local/shimmer"
@@ -49,13 +51,16 @@ separate work.
 
 ```js
 import { createHealthApi } from 'health-codec/api';
-import { brainFlowProfileDevice, groupBrainFlowProfileBatch }
-  from 'health-codec-node/profiles';
+import {
+  brainFlowProfileDevice,
+  groupBrainFlowProfileBatch,
+} from 'health-codec-node/profiles';
 
 const health = createHealthApi({
   sensor: brainFlowProfileDevice('shimmer3', { metrics: ['ecg', 'eda'] }),
 });
 const sensor = health.device('sensor');
+
 try {
   const setup = await sensor.setup({
     libraryPath: brainFlow523Library,
@@ -65,10 +70,15 @@ try {
   if (setup.status !== 'ready') throw new Error('Sensor unavailable');
   const result = await sensor.getEcg();
   if (result.status === 'ok') {
-    const frame = groupBrainFlowProfileBatch(result.raw, sensor.api.profile());
+    const frame = groupBrainFlowProfileBatch(
+      result.raw,
+      sensor.api.profile(),
+    );
     consume(frame.data.ecg, frame.data.eda, frame.raw);
   }
-} finally { await sensor.disconnect(); }
+} finally {
+  await sensor.disconnect();
+}
 ```
 
 The profile owns board ID 68 and its selected preset. Live setup requires an
@@ -133,9 +143,9 @@ another configured rate. On SDK 5.22+, health-codec reads
 batch/descriptor rate uses that integer nominal SDK report. Metadata preserves:
 
 ```js
-descriptor.metadata.samplingRate
+descriptor.metadata.samplingRate;
 // { source: 'native-session-integer', reportedHz, descriptorHz }
-descriptor.metadata.description.sampling_rate // original static SDK value
+descriptor.metadata.description.sampling_rate; // original static SDK value
 ```
 
 The instance API rounds fractional rates to an integer. This is a nominal

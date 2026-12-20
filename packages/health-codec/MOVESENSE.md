@@ -8,27 +8,46 @@ The [official GSP specification](https://www.movesense.com/docs/esw/gatt_sensord
 
 ```js
 import { createHealthApi } from 'health-codec/api';
-import { movesenseDevice, movesenseStreams, openMovesenseBle } from 'health-codec/local/movesense';
+import {
+  movesenseDevice,
+  movesenseStreams,
+  openMovesenseBle,
+} from 'health-codec/local/movesense';
 
 // Run in a user gesture. The chosen device must be disconnected/unowned.
 const device = await navigator.bluetooth.requestDevice({
   filters: [{ namePrefix: 'Movesense' }],
   optionalServices: ['34802252-7185-4d5d-b431-630e7050e8f0'],
 });
-const chest = createHealthApi({ chest: movesenseDevice({
-  ecg: movesenseStreams.ecg(125, { samples: 16 }),
-  accelerometer: movesenseStreams.motion('accelerometer', 104, { samples: 8 }),
-}, {
-  source: { targetUserId, connectionId, deviceId: device.id, transport: 'web-bluetooth' },
-  expectedSerial,
-  openLink: (signal, packet, fail) => openMovesenseBle({ device, signal }, packet, fail),
-}) }).device('chest');
+const chest = createHealthApi({
+  chest: movesenseDevice(
+    {
+      ecg: movesenseStreams.ecg(125, { samples: 16 }),
+      accelerometer: movesenseStreams.motion('accelerometer', 104, {
+        samples: 8,
+      }),
+    },
+    {
+      source: {
+        targetUserId,
+        connectionId,
+        deviceId: device.id,
+        transport: 'web-bluetooth',
+      },
+      expectedSerial,
+      openLink: (signal, packet, fail) =>
+        openMovesenseBle({ device, signal }, packet, fail),
+    },
+  ),
+}).device('chest');
 
 await chest.start({}); // connect, enable notifications, verify HELLO; no sensor subscription yet
 try {
   const result = await chest.getEcg(); // subscribe, consume one complete frame, unsubscribe
   if (result.status === 'ok') consume(result.data.ecg, result.raw);
-} finally { await chest.disconnect(); }
+} finally {
+  await chest.disconnect();
+}
 ```
 
 The example's **16 ECG / 8 motion samples are explicit layout choices**, not universal product constants. Use the actual firmware's generated SBEM contract and capabilities; `api.connection().get(movesenseResources.ecgInfo)` returns its advertised array size, rates and filters when that GET layout is supported. Compare those values before acquisition. No sample rate, connected sensor, array length or physical unit is inferred from the advertising name. The device's native status rejects unsupported resources/rates. Device documentation advises avoiding ECG BLE rates above256Hz because the small native FIFO can overflow; this API retains rate access but does not promise sustained delivery. [Sensor API reference](https://www.movesense.com/docs/esw/api_reference/).
@@ -46,10 +65,12 @@ For Capacitor, inject the existing Bluetooth adapter:
 ```js
 import { BleClient } from '@capacitor-community/bluetooth-le';
 import { createCapacitorBluetooth } from 'health-codec/local/capacitor';
+
 const bluetooth = createCapacitorBluetooth(BleClient);
 await bluetooth.initialize();
 // Use in the same openLink callback:
-const openLink = (signal, packet, fail) => openMovesenseBle({ bluetooth, signal }, packet, fail);
+const openLink = (signal, packet, fail) =>
+  openMovesenseBle({ bluetooth, signal }, packet, fail);
 ```
 
 BLE service `34802252-7185-4d5d-b431-630e7050e8f0` contains write `34800001-…` and notify `34800002-…`. Commands use write-with-response. Default **20-byte ATT value limit** fits a baseline MTU23 connection; larger paths/logger configurations must fit a verified negotiated MTU. The optional `maxWriteBytes` is ATT MTU minus3, bounded20..512. Native `bluetooth.getMtu(deviceId)` may provide the negotiated value; Web Bluetooth does not offer a general negotiated-MTU getter. Do not raise it from an assumed device capability alone. Commands are never split into an invented protocol. Capacitor initialization/permissions and platform pairing remain app responsibilities. [Capacitor guide](CAPACITOR-BLE.md).
@@ -94,11 +115,17 @@ GSP notifications have **no sample sequence/checksum**. Complete notification/fr
 `getRaw(path)` retains status and original bytes for diagnostics or a firmware-specific resource without claiming a schema. Typed `get` rejects non-2xx with `MovesenseError.status` and its original error response `packet`. GET response encoding follows resource YAML property order, little-endian numeric types and uint8 array lengths. `movesenseResource(path,schema)` uses a small object tree of numeric primitives, ordered fields and arrays; int64/uint64 return **bigint**, including beyond Number's safe range. Unknown string/nullable/optional encodings are not guessed. For example, ECG Config permits null filters and is intentionally not assigned a speculative numeric GET decoder. Incompatible optional-field versions should use `getRaw` plus an audited decoder.
 
 ```js
-import { movesenseResources, movesenseResource } from 'health-codec/local/movesense';
+import {
+  movesenseResources,
+  movesenseResource,
+} from 'health-codec/local/movesense';
+
 const native = chest.api.connection();
 const info = await native.get(movesenseResources.ecgInfo);
 const exactTime = await native.get(movesenseResources.utcTime); // data: bigint
-const custom = await native.get(movesenseResource('/Custom/Counter', 'u64'));
+const custom = await native.get(
+  movesenseResource('/Custom/Counter', 'u64'),
+);
 ```
 
 The export also provides **122 expected DTOs**, `MovesenseExpectedRequests` and `MovesenseExpectedResponses` for **180 published method/path operations** across31 official API files, with field/operation JSDoc and no unresolved model references. These cover the broader native resource specifications, including low-level config/diagnostic/comm/logbook/peripheral operations. They do **not** turn every Whiteboard/MDS operation into a supported GSP command. Expected64-bit fields use bigint; a future MDS JSON bridge needs an explicit lossless JSON boundary rather than ordinary JSON parsing that rounds those words. Native unsupported statuses, unknown raw bytes and access/firmware restrictions remain visible.
@@ -129,7 +156,9 @@ The SBEM bytes may be compressed and non-Flash variants may omit descriptors. Th
 ```js
 import { readMovesenseLog } from 'health-codec/local/movesense';
 
-const download = await chest.api.connection().fetchLog(logId, { expectedBytes: size64 });
+const download = await chest.api
+  .connection()
+  .fetchLog(logId, { expectedBytes: size64 });
 for (const entry of readMovesenseLog(download.bytes, {
   // descriptors: exactDescriptorFileBytes, // when absent from this file
 })) {
@@ -153,7 +182,10 @@ Limits are combined 16MiB input (maximum 256MiB), 1MiB per chunk (maximum 16MiB)
 For a **verified Heatshrink bitstream**, decode first with the actual firmware parameters:
 
 ```js
-import { decodeMovesenseHeatshrink, readMovesenseLog } from 'health-codec/local/movesense';
+import {
+  decodeMovesenseHeatshrink,
+  readMovesenseLog,
+} from 'health-codec/local/movesense';
 
 const uncompressed = decodeMovesenseHeatshrink(download.bytes, {
   windowBits: firmwareContract.windowBits,
@@ -161,7 +193,8 @@ const uncompressed = decodeMovesenseHeatshrink(download.bytes, {
   maxOutputBytes: 16 * 1024 ** 2,
   // expectedOutputBytes: independentlyKnownUncompressedSize,
 });
-for (const entry of readMovesenseLog(uncompressed, { descriptors })) consume(entry);
+for (const entry of readMovesenseLog(uncompressed, { descriptors }))
+  consume(entry);
 ```
 
 The [native log API](https://bitbucket.org/movesense/movesense-device-lib/src/87254d2a34b9e3569817e9218fb1a059c9c7b3e2/MovesenseCoreLib/resources/movesense-api/mem/logbook.yaml) permits uncompressed or Heatshrink bytes but does not establish universal compression parameters. Window 4..15 and lookahead 3..window-1 are required; no parameters/container bytes are detected, tried or stripped automatically. This independent decoder follows [Heatshrink](https://github.com/atomicobject/heatshrink/tree/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280) MSB-first literals/backreferences, initialized history and overlapping copies. A mandatory decompressed bound prevents an uncontrolled expansion; allocation grows with output, with transient old/new buffers during growth/final copying. The original compressed bytes remain unchanged. Returned output must begin with supported SBEM magic; descriptor/record validation still requires the file reader. Compressed transport Size64 is **not** the uncompressed size. Heatshrink has no checksum/end marker: trailing zero bit padding is accepted, and truncation exactly on a valid token boundary may be undetectable without a separately known output length. Encrypted/custom containers and firmware-specific compression settings require their verified host adapter.

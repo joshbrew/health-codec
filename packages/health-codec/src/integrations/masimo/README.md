@@ -8,6 +8,8 @@
 
 Independent decoder/readonly owner and reference checks. Consumer BLE/cloud, firmware and hardware acceptance unresolved.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { masimoAscii1Device } from "health-codec/local/masimo"
 ~~~
@@ -32,31 +34,45 @@ MightySat direct BLE/CSV schema, SafetyNet and partner SDK routes need their res
 ## Minimal common workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {masimoAscii1Device} from 'health-codec/local/masimo';
-import {openSerialBytePort} from 'health-codec/local/serial-port';
+import { createHealthApi } from 'health-codec/api';
+import { masimoAscii1Device } from 'health-codec/local/masimo';
+import { openSerialBytePort } from 'health-codec/local/serial-port';
 
 // Obtain an authorized native port in your UI; no chooser runs during import/setup.
 const native = await navigator.serial.requestPort();
-const monitor = createHealthApi({monitor: masimoAscii1Device({
-  profile: 'radical7-service-4649a',
-  lineEnding: 'crlf', // Confirm on your host/device capture; never autodetected.
-  source: {targetUserId: 'patient-a', connectionId: 'visit-a',
-    deviceId: 'configured-monitor', transport: 'serial'},
-  expectedSerialNumber: '0000070986', // Optional exact comparison, retain zeros.
-  openPort: signal => openSerialBytePort(native, {
-    baudRate: 9600, dataBits: 8, stopBits: 1,
-    parity: 'none', flowControl: 'none', signal,
+const monitor = createHealthApi({
+  monitor: masimoAscii1Device({
+    profile: 'radical7-service-4649a',
+    lineEnding: 'crlf', // Confirm on your host/device capture; never autodetected.
+    source: {
+      targetUserId: 'patient-a',
+      connectionId: 'visit-a',
+      deviceId: 'configured-monitor',
+      transport: 'serial',
+    },
+    expectedSerialNumber: '0000070986', // Optional exact comparison, retain zeros.
+    openPort: (signal) =>
+      openSerialBytePort(native, {
+        baudRate: 9600,
+        dataBits: 8,
+        stopBits: 1,
+        parity: 'none',
+        flowControl: 'none',
+        signal,
+      }),
   }),
-})}).device('monitor');
+}).device('monitor');
 await monitor.start({});
+
 try {
   const result = await monitor.getOxygenSaturation();
   if (result.status === 'ok') {
     console.log(result.data.oxygenSaturation); // {value:number|null, unit:'%', raw, validity}
     console.log(result.raw.packet); // Native fields, status tokens and device calendar.
   }
-} finally { await monitor.disconnect(); }
+} finally {
+  await monitor.disconnect();
+}
 ```
 
 Configure the supported dock's output mode on the monitor itself. The service manual specifies a docked, AC-powered handheld, straight-through RS-232 cable and9600/8N1/no handshake for this selected service route. Hardware and adapter electrical requirements still apply. The current operator manual confirms that serial/output choices depend on the docking station; **RDS-2 lacks serial output**. Do not infer this record for every Radical-7 firmware/dock combination. The manual prints the record but does not establish terminator bytes; choose `crlf` or `lf` only after host confirmation. Other modes, including ASCII2L/IAP/Data Collection, are separate contracts.
@@ -66,11 +82,14 @@ Node/mobile/worker hosts can inject an owned `MasimoPort` instead of Web Serial.
 For a trusted, already-configured UART-to-TCP bridge, [the included registration](../../../../health-codec-node/examples/masimo-devices.mjs) reads `HEALTH_CODEC_MASIMO_HOST`, `_PORT`, `_OWNER`, `_DEVICE`, `_LINE_ENDING` and optional `_SERIAL`. Those values belong to the host, never arbitrary browser requests. Run that registration in the existing worker server:
 
 ```js
-import {startHealthDemoWorker} from 'health-codec-node/server';
+import { startHealthDemoWorker } from 'health-codec-node/server';
+
 const server = await startHealthDemoWorker({
   moduleUrl: new URL('./masimo-devices.mjs', import.meta.url),
-  deviceIds: ['monitor'], ownerId: process.env.HEALTH_CODEC_MASIMO_OWNER,
-  allowedOrigins: [], sockets: false,
+  deviceIds: ['monitor'],
+  ownerId: process.env.HEALTH_CODEC_MASIMO_OWNER,
+  allowedOrigins: [],
+  sockets: false,
 });
 // Supply the returned URL/token to your authorized client;never persist the token in package assets.
 ```
@@ -117,12 +136,18 @@ The canonical shared byte session fences simultaneous Masimo/Nonin acquisition o
 For an already authorized Masimo app's Apple Health records, reuse the generic platform workflow rather than inventing a vendor login:
 
 ```js
-import {createHealthKit} from 'health-codec/local/health';
-import {nativeHealthDevice} from 'health-codec/api/sources';
-const device = nativeHealthDevice(createHealthKit({
-  targetUserId, connectionId, deviceId, bridge,
-  originAppIds: [observedNativePublisherId],
-}));
+import { createHealthKit } from 'health-codec/local/health';
+import { nativeHealthDevice } from 'health-codec/api/sources';
+
+const device = nativeHealthDevice(
+  createHealthKit({
+    targetUserId,
+    connectionId,
+    deviceId,
+    bridge,
+    originAppIds: [observedNativePublisherId],
+  }),
+);
 // Register device with createHealthApi, request its offered metrics in setup,
 // then use getOxygenSaturation/getHeartRate with explicit history time bounds.
 ```

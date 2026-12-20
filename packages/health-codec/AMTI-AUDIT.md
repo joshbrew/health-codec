@@ -18,7 +18,7 @@ There is one canonical API and wire format; `.api` retains native access.
 | BSF100, other header layouts and CSV | Unsupported; reject unknown BSF layouts | Exact versioned grammar, original files and independent vectors |
 | GEN-5 USB SDK | Historical SDK1.0 manual and original-author SDK1.3 wrapper audited only | Current binary, headers, calling convention, global ownership, buffer lifetime, status and version pin |
 | Optima / optimized portable / other assemblies | No direct acquisition claim | Model-specific channel order, clocks, calibration, settings/readback and runtime contract |
-| Legacy serial, raw USB and analog DAQ | No inferred packet decoder or voltage conversion | Exact transport, framing, acquisition and calibration contracts |
+| Earlier serial, raw USB and analog DAQ | No inferred packet decoder or voltage conversion | Exact transport, framing, acquisition and calibration contracts |
 | `.bcf`, zeroing and calibration | Not applied by the reader | Exact file/control semantics and host-authorized write workflow |
 
 The historical SDK manual and public reference reader are source evidence,

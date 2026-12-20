@@ -8,6 +8,8 @@
 
 Independent native scalar/vector/continuity tools and fixture HTTP proof. Licensed runtime and physical acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { noraxonDevice } from "health-codec/local/noraxon"
 ~~~
@@ -30,17 +32,22 @@ This is a source-protocol implementation, tested against synthetic MR HTTP respo
 
 The audit pins [Noraxon/Noraxon-LSL](https://github.com/Noraxon/Noraxon-LSL/tree/73823d54fe220bc18f158dced203cc6d6369c99a), especially `mr_stream_client.py`, `sample_parse.py`, `stream_worker.py`, `timestamps.py`, `pc_clock.py`, `lsl_outlets.py` and `version.py`. [Coverage evidence](../../../noraxon-coverage.json) records Git blob hashes and the implementation/validation boundary. The vendor code is a reference; this package neither imports nor ships that bridge/backend. [Reference attribution](../../../src/integrations/noraxon/NOTICE.md).
 
-[Noraxon's LSL setup guide](https://www.noraxon.com/article/lab-streaming-layer-lsl-integration-with-noraxon-ultium/) identifies MR **4.2026.4+**, Ultium firmware **11.39+**, an **Ultium Receiver**, and Ultium EMG, Core EMG and Ultium Motion (raw IMU and joint angles). It excludes legacy receivers. Those are the documented bridge prerequisites, rather than a claim of blanket brand/model compatibility. This adapter checks exact HTTP `ver:1` or `ver:"1"`; earlier/unversioned and future versions are explicitly unsupported until audited.
+[Noraxon's LSL setup guide](https://www.noraxon.com/article/lab-streaming-layer-lsl-integration-with-noraxon-ultium/) identifies MR **4.2026.4+**, Ultium firmware **11.39+**, an **Ultium Receiver**, and Ultium EMG, Core EMG and Ultium Motion (raw IMU and joint angles). It excludes earlier receivers. Those are the documented bridge prerequisites, rather than a claim of blanket brand/model compatibility. This adapter checks exact HTTP `ver:1` or `ver:"1"`; earlier/unversioned and future versions are explicitly unsupported until audited.
 
 Enable **Software Setup → HTTP Streaming** in MR (default port 9220), enable **Sync Ultium and PC Clocks** if source timing is required, configure the desired MR measurement and start it in MR. `start()` attaches to this existing workflow. It never creates a subject, starts/stops/saves a measurement, changes RF/firmware settings, or requests offline lossless recovery.
 
 ## Discover native channel identities once
 
 ```js
-import {createNoraxonClient} from 'health-codec/local/noraxon';
-const mr = createNoraxonClient({url:'http://127.0.0.1:9220'});
-try { console.table((await mr.getHeaders()).data.headers); }
-finally { await mr.close(); }
+import { createNoraxonClient } from 'health-codec/local/noraxon';
+
+const mr = createNoraxonClient({ url: 'http://127.0.0.1:9220' });
+
+try {
+  console.table((await mr.getHeaders()).data.headers);
+} finally {
+  await mr.close();
+}
 ```
 
 Use the exact `index`, `id` and `type` below. Multiple channel types may share the same sensor ID. Indices are native nonnegative integers; no numbering conversion or automatic name-based metric selection occurs.
@@ -48,23 +55,40 @@ Use the exact `index`, `id` and `type` below. Multiple channel types may share t
 ## Familiar typed handles
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {noraxonDevice} from 'health-codec/local/noraxon';
-const health = createHealthApi({board:noraxonDevice({
-  emg:[{index:0,id:'REPLACE_WITH_NATIVE_ID',type:'real.emg'}],
-  accelerometer:[{index:1,id:'REPLACE_WITH_NATIVE_ID',type:'vector3.accel'}]
-}, {
-  url:'http://127.0.0.1:9220', channelControl:'enable-all',
-  source:{targetUserId:'authorized-owner',connectionId:'capture-1',deviceId:'ultium-registration',transport:'http'}
-})});
+import { createHealthApi } from 'health-codec/api';
+import { noraxonDevice } from 'health-codec/local/noraxon';
+
+const health = createHealthApi({
+  board: noraxonDevice(
+    {
+      emg: [{ index: 0, id: 'REPLACE_WITH_NATIVE_ID', type: 'real.emg' }],
+      accelerometer: [
+        { index: 1, id: 'REPLACE_WITH_NATIVE_ID', type: 'vector3.accel' },
+      ],
+    },
+    {
+      url: 'http://127.0.0.1:9220',
+      channelControl: 'enable-all',
+      source: {
+        targetUserId: 'authorized-owner',
+        connectionId: 'capture-1',
+        deviceId: 'ultium-registration',
+        transport: 'http',
+      },
+    },
+  ),
+});
 const board = health.device('board');
 await board.start({});
+
 try {
   for await (const result of board.stream('emg')) {
     if (result.status !== 'ok') break;
     await consume(result.data.emg, result.raw);
   }
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 Literal mappings generate specific getters and type hints: this example offers `getEmg()` and `getAccelerometer()`. There is no `getEeg()` without an EEG mapping. Dynamic optional mappings cannot promise a getter exists. Explicit other metric keys are `eeg`, `ecg`, `eog`, `ppg`, `eda`, `temperature`, `pressure`, `bloodPressure`, `respiration`, `heartRate`, `hrv`, `oxygenSaturation`, `gyroscope`, `magnetometer`, `activity` and `power`. Use `activity` for selected biomechanical angles and `power` for host-selected force/torque/power channels. These labels express the host's intended meaning; they do not claim a connected sensor provides every metric. No heart-rate/HRV or clinical result is calculated from EMG.
@@ -76,12 +100,16 @@ Each common read consumes **one aggregate MR response**, then selects the mapped
 `openNoraxon(options)` performs setup and returns the same typed connection used by the common factory:
 
 ```js
-import {openNoraxon} from 'health-codec/local/noraxon';
+import { openNoraxon } from 'health-codec/local/noraxon';
+
 const source = await openNoraxon(options);
+
 try {
   const result = await source.read(); // NoraxonReading | null; null means idle
   console.log(source.metadata(), source.client.stats());
-} finally { await source.close(); }
+} finally {
+  await source.close();
+}
 ```
 
 After common setup, `board.api.connection()` exposes `read()`, `metadata()`, `close()`, `source` and `.client`; `board.api.stats()` reports common pulls/empty/ignored/delivered counts, and `.api.lastCloseResult` retains the close report. `metadata()` returns an owned copy; readings share deeply frozen header snapshots until refresh, avoiding a large header-graph copy on every sample pull.

@@ -8,7 +8,10 @@
 import { createSignalRecording } from 'dynamic-signal-filter';
 
 const training = createSignalRecording({
-  id: 'training', values: [1, 2, 3, 2, 1], sampleRateHz: 100, unit: 'mV',
+  id: 'training',
+  values: [1, 2, 3, 2, 1],
+  sampleRateHz: 100,
+  unit: 'mV',
 });
 ```
 
@@ -37,8 +40,12 @@ Each channel keeps its own rate, unit and length. They must already use the same
 ```js
 async function onSamples(values, firstSampleTimeMs, sequence) {
   const frame = createSignalRecording({
-    id: 'live-session', values, sampleRateHz: 100, unit: 'mV',
-    startTimeMs: firstSampleTimeMs, sequence,
+    id: 'live-session',
+    values,
+    sampleRateHz: 100,
+    unit: 'mV',
+    startTimeMs: firstSampleTimeMs,
+    sequence,
   });
   return await live.push(frame, { mode: 'filter' });
 }
@@ -55,10 +62,12 @@ Send batches of readings rather than calling once per sample. For example, at 10
 Without `source`, the helper describes local app input: `targetUserId: 'local'`, `connectionId: id`, `deviceId: 'app-input'`, `transport: 'local'`. Supply `source` with your actual metadata when you need it:
 
 ```js
-source: {
-  targetUserId: 'person-1', connectionId: 'session-1',
-  deviceId: 'sensor-1', transport: 'bluetooth',
-}
+const source = {
+  targetUserId: 'person-1',
+  connectionId: 'session-1',
+  deviceId: 'sensor-1',
+  transport: 'bluetooth',
+};
 ```
 
 Supply metadata explicitly. The helper validates rates, units, storage and sample counts. Its output works with the portable pipeline and both worker versions.

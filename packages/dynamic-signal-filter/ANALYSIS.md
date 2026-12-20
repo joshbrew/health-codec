@@ -70,16 +70,33 @@ A separately exposed `acceleration` stream carries dynamic acceleration magnitud
 The typed `correlateArtifactReference` export from `dynamic-signal-filter` accepts two `ArtifactSignal`s and a candidate interval. It requires a shared recording/clock and selected signal channel, pairs native-rate samples in physical time, detrends each window, and searches a bounded lag range. Positive lag means reference motion leads the main signal. It returns `confirmed`, `reason`, `correlation`, `rms`, `lagMs` and `samples`. Missing/insufficient/future samples cannot confirm a candidate. Supply gravity-removed acceleration or another calibrated reference; band-limit data before comparing unequal sample rates. Correlation is supporting evidence, not a calibrated probability. No GPU/ML runtime is needed for these small windows.
 
 ```js
-import { correlateArtifactReference, filterLabeledArtifacts } from 'dynamic-signal-filter';
-const evidence = correlateArtifactReference(ppg, dynamicAcceleration, candidate, {
-  minimumRms: 0.1, minimumCorrelation: 0.4, minimumSamples: 8,
-  maxLagMs: 1000, receivedThroughTimeMs: lastReceivedTimestampMs,
-});
+import {
+  correlateArtifactReference,
+  filterLabeledArtifacts,
+} from 'dynamic-signal-filter';
+
+const evidence = correlateArtifactReference(
+  ppg,
+  dynamicAcceleration,
+  candidate,
+  {
+    minimumRms: 0.1,
+    minimumCorrelation: 0.4,
+    minimumSamples: 8,
+    maxLagMs: 1000,
+    receivedThroughTimeMs: lastReceivedTimestampMs,
+  },
+);
 // Both signals must already share a clock; channel rates may differ.
-const cleaned = filterLabeledArtifacts(ppg, evidence.confirmed ? [candidate] : [], {
-  labels: ['Motion artifact'], method: 'mask',
-  receivedThroughTimeMs: lastReceivedTimestampMs,
-});
+const cleaned = filterLabeledArtifacts(
+  ppg,
+  evidence.confirmed ? [candidate] : [],
+  {
+    labels: ['Motion artifact'],
+    method: 'mask',
+    receivedThroughTimeMs: lastReceivedTimestampMs,
+  },
+);
 ```
 
 Initial browser acceptance before motion-boundary/concurrent-label improvements, with the same ten A examples: test seed 1709 found 10/12 with two extra interval matches and RMSE 10.12 → 3.61 BPM; seed 1710 found 9/12 with two extra matches and RMSE 10.10 → 4.30 BPM. These are synthetic outcomes, not performance claims for real motion-corrupted PPG. The UI reports imperfect results rather than hiding them.
@@ -97,15 +114,35 @@ Run `node scripts/benchmark-heart-rate-artifacts.mjs` after an analysis build to
 `filterReferenceArtifacts(signal, reference, intervals, model, options)` subtracts only that predicted component inside eligible intervals. Its gain remains frozen, so a coincident genuine pulse cannot inflate the learned subtraction strength. Each episode searches a bounded native-rate lag grid for minimum residual curvature; it does not refit the gain or fit a straight line to the pulse. The reference baseline comes from quiet context. Inputs retain their own rates and use shared-clock timestamp interpolation. The result has the same native-grid values/mask/replacements contract as `filterLabeledArtifacts`, with `referenceGain` and `referenceLagMs` on estimated replacements. Missing reference, incompatible labels or inadequate samples remain masked (`missing-reference`); incomplete live context stays pending. Both APIs leave raw arrays and samples outside eligible ranges untouched. The demo caches calibration until the A labels change; calibration and subtraction have explicit sample/work budgets and need no GPU/ML runtime. For high-rate signals, pre-band-limit reference channels and run these pure functions in a caller-owned worker.
 
 ```js
-import { fitArtifactReferenceModel, filterReferenceArtifacts } from 'dynamic-signal-filter';
-const model = fitArtifactReferenceModel(calibrationSignal, calibrationMotion, isolatedLabels, {
-  labels: ['Motion artifact'], minimumEpisodes: 3, contextSamples: 5, maxLagMs: 1000,
-});
+import {
+  fitArtifactReferenceModel,
+  filterReferenceArtifacts,
+} from 'dynamic-signal-filter';
+
+const model = fitArtifactReferenceModel(
+  calibrationSignal,
+  calibrationMotion,
+  isolatedLabels,
+  {
+    labels: ['Motion artifact'],
+    minimumEpisodes: 3,
+    contextSamples: 5,
+    maxLagMs: 1000,
+  },
+);
 if (model) {
-  const estimate = filterReferenceArtifacts(signal, motion, confirmedIntervals, model, {
-    labels: ['Motion artifact'], maxInterpolationMs: 30000, contextSamples: 5,
-    receivedThroughTimeMs: latestReceivedTime,
-  });
+  const estimate = filterReferenceArtifacts(
+    signal,
+    motion,
+    confirmedIntervals,
+    model,
+    {
+      labels: ['Motion artifact'],
+      maxInterpolationMs: 30000,
+      contextSamples: 5,
+      receivedThroughTimeMs: latestReceivedTime,
+    },
+  );
   // Plot estimate separately from raw; inspect replacement status before downstream use.
 }
 ```
@@ -118,17 +155,27 @@ The dependency-free, typed `filterLabeledArtifacts` export from `dynamic-signal-
 
 ```js
 import { filterLabeledArtifacts } from 'dynamic-signal-filter';
+
 const { scans } = await analyzer.scan([recording.id], { threshold: 0.8 });
 const block = recording.streams[0]; // choose the bound stream/channel explicitly
-const cleaned = filterLabeledArtifacts({
-  recordingId: recording.id, clockId: recording.clockId, channelKey: 'ppg',
-  startTimeMs: block.startTimeMs, sampleRateHz: block.sampleRateHz,
-  values: block.channels[0].values,
-}, scans[0].events, {
-  labels: ['Motion artifact'], method: 'interpolate',
-  maxInterpolationMs: 1000, contextSamples: 8,
-  receivedThroughTimeMs: lastReceivedTimestampMs,
-});
+const cleaned = filterLabeledArtifacts(
+  {
+    recordingId: recording.id,
+    clockId: recording.clockId,
+    channelKey: 'ppg',
+    startTimeMs: block.startTimeMs,
+    sampleRateHz: block.sampleRateHz,
+    values: block.channels[0].values,
+  },
+  scans[0].events,
+  {
+    labels: ['Motion artifact'],
+    method: 'interpolate',
+    maxInterpolationMs: 1000,
+    contextSamples: 8,
+    receivedThroughTimeMs: lastReceivedTimestampMs,
+  },
+);
 // block stays raw. Export/store cleaned.mask alongside every estimated sample.
 ```
 
@@ -174,6 +221,7 @@ Features are extracted from the full physical-rate interval before shape normali
 import { createBrowserEventAnalyzer } from 'dynamic-signal-filter/browser';
 
 const analyzer = createBrowserEventAnalyzer();
+
 try {
   const simulation = await analyzer.simulate({ testDurationScale: 1.2 });
   const summary = await analyzer.train([simulation.starter], {
@@ -185,7 +233,7 @@ try {
   });
   const result = await analyzer.scan([simulation.recordings[1].id], {
     backend: 'auto', // CPU/FFT or optional WGSL
-    threshold: .72,
+    threshold: 0.72,
   });
   console.log(summary, result.scans[0].events);
 } finally {
@@ -207,13 +255,21 @@ const recording = {
     motion: { streamId: 'accelerometer-stream', key: 'x' },
   },
   clockMappings: {
-    'device-clock': { offsetMs: measuredOffsetMs, scale: measuredClockScale },
+    'device-clock': {
+      offsetMs: measuredOffsetMs,
+      scale: measuredClockScale,
+    },
   },
 };
 const label = {
-  id: 'label-1', recordingId: recording.id, clockId: recording.clockId,
-  startTimeMs: eventStart, endTimeMs: eventEnd,
-  label: 'gesture', channelKeys: ['ppg', 'motion'], origin: 'human',
+  id: 'label-1',
+  recordingId: recording.id,
+  clockId: recording.clockId,
+  startTimeMs: eventStart,
+  endTimeMs: eventEnd,
+  label: 'gesture',
+  channelKeys: ['ppg', 'motion'],
+  origin: 'human',
 };
 ```
 
@@ -234,17 +290,28 @@ The ONNX file embeds the recipe, units, feature names/order, class labels, train
 ```js
 import { readFile } from 'node:fs/promises';
 import * as ort from 'onnxruntime-web/wasm'; // install only in the host that uses it
-import { readEventOnnxMetadata, createOnnxEventClassifier } from 'dynamic-signal-filter/onnx';
+import {
+  readEventOnnxMetadata,
+  createOnnxEventClassifier,
+} from 'dynamic-signal-filter/onnx';
 import { scanEventModel } from 'dynamic-signal-filter';
 
 const bytes = new Uint8Array(await readFile('events.onnx'));
 const metadata = readEventOnnxMetadata(bytes);
 ort.env.wasm.numThreads = 1;
 const classifier = await createOnnxEventClassifier(ort, bytes, metadata);
+
 try {
-  const scan = await scanEventModel(metadata.model, recording, {
-    method: 'features', stepMs: 50, threshold: .6,
-  }, { featureClassifier: classifier });
+  const scan = await scanEventModel(
+    metadata.model,
+    recording,
+    {
+      method: 'features',
+      stepMs: 50,
+      threshold: 0.6,
+    },
+    { featureClassifier: classifier },
+  );
   console.log(scan.events);
 } finally {
   await classifier.close();
@@ -314,19 +381,44 @@ On this laptop the Node CPU experiment took about 23 ms median /26 ms p95 per bo
 `filterFirArtifacts(signal, references, intervals, model, options)` applies that frozen, serializable `ArtifactFirModel` without test-recording adaptation. The model stores logical channel order, physical tap spacing, fit-only reference scales and signed coefficients. Native input rates may differ; taps use past-only zero-order hold on shared-clock timestamps. Band-limit references before alignment. Interval/context, clock/channel, work-budget and missing-data rules remain explicit. Predicted-component RMS above 80% of recorded RMS or residual RMS below 10% leaves a gap by default (`excessive-removal`). These broad checks can reject gross collapse; they cannot guarantee preservation of every pulse. Raw samples and unmarked output values remain unchanged. CPU work scales with samples × channels × taps, without a GPU/runtime download. Higher-rate callers can use a worker; the empirical tool already does.
 
 ```js
-import { fitArtifactFirModel, filterFirArtifacts, createAdaptiveArtifactFilter } from 'dynamic-signal-filter';
-const fit = fitArtifactFirModel(ppgCalibration, [axCalibration, ayCalibration, azCalibration], labels, {
-  labels: ['Motion'], backgroundLabels: ['Background'], sampleRateHz: 50,
-  taps: 9, receivedThroughTimeMs: calibrationArrival,
-});
+import {
+  fitArtifactFirModel,
+  filterFirArtifacts,
+  createAdaptiveArtifactFilter,
+} from 'dynamic-signal-filter';
+
+const fit = fitArtifactFirModel(
+  ppgCalibration,
+  [axCalibration, ayCalibration, azCalibration],
+  labels,
+  {
+    labels: ['Motion'],
+    backgroundLabels: ['Background'],
+    sampleRateHz: 50,
+    taps: 9,
+    receivedThroughTimeMs: calibrationArrival,
+  },
+);
 if (fit.model) {
-  const result = filterFirArtifacts(ppgWindow, [axWindow, ayWindow, azWindow], confirmedIntervals, fit.model, {
-    labels: ['Motion'], contextSamples: 25, maxInterpolationMs: 10000,
-    receivedThroughTimeMs: arrival,
-  });
+  const result = filterFirArtifacts(
+    ppgWindow,
+    [axWindow, ayWindow, azWindow],
+    confirmedIntervals,
+    fit.model,
+    {
+      labels: ['Motion'],
+      contextSamples: 25,
+      maxInterpolationMs: 10000,
+      receivedThroughTimeMs: arrival,
+    },
+  );
 }
 // Alternative for a caller-managed, aligned streaming pipeline:
-const adaptive = createAdaptiveArtifactFilter({ referenceCount: 3, taps: 9, stepSize: .05 });
+const adaptive = createAdaptiveArtifactFilter({
+  referenceCount: 3,
+  taps: 9,
+  stepSize: 0.05,
+});
 // Reuse xyz. Explicitly authorize updates only in appropriate calibration data.
 const residual = adaptive.step(ppgSample, xyz, updateApproved);
 ```

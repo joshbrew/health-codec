@@ -8,6 +8,8 @@
 
 Descriptor/preset and actual native playback evidence. Physical driver/model/configuration acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { brainFlowProfileDevice } from "health-codec-node/profiles"
 ~~~

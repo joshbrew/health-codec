@@ -5,7 +5,7 @@
 The `health-codec/files/openlifu` entry imports native planning/database JSON and operational text without opening a device, filesystem, network connection or planning runtime. It is separate from [live serial access](OPENLIFU-SERIAL.md). [Final scope](OPENLIFU-AUDIT.md) · [source manifest](src/integrations/openlifu/exports-source.json).
 
 ```js
-import {parseOpenLifuExport} from 'health-codec/files/openlifu';
+import { parseOpenLifuExport } from 'health-codec/files/openlifu';
 
 const run = parseOpenLifuExport('run', selectedJsonText);
 console.log(run.native.success_flag, run.native.note);
@@ -49,8 +49,9 @@ Objects and arrays are frozen,with null-prototype JSON objects. Unknown fields s
 ## Binary references stay explicit
 
 ```js
-const solution = parseOpenLifuExport('solution', solutionJsonText,
-  {fileName: 'results/solution.v2.json'});
+const solution = parseOpenLifuExport('solution', solutionJsonText, {
+  fileName: 'results/solution.v2.json',
+});
 console.log(solution.references);
 // Native default companion: results/solution.nc;not opened or asserted to exist.
 
@@ -69,11 +70,14 @@ NetCDF/HDF5, volume formats and mesh/texture/material payloads remain **unparsed
 ## Common workflow and text logs
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {openLifuExportDevice, iterateOpenLifuLog} from 'health-codec/files/openlifu';
+import { createHealthApi } from 'health-codec/api';
+import {
+  openLifuExportDevice,
+  iterateOpenLifuLog,
+} from 'health-codec/files/openlifu';
 
-const api = createHealthApi({run: openLifuExportDevice('run')});
-const device = await api.device('run').start({text: selectedJsonText});
+const api = createHealthApi({ run: openLifuExportDevice('run') });
+const device = await api.device('run').start({ text: selectedJsonText });
 const events = await device.getEvents(); // Native Run metadata and exact raw document.
 const original = device.api.connection().document;
 await device.disconnect();

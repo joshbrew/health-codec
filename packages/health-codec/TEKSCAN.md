@@ -9,21 +9,29 @@ import { tekscanMovieDevice } from 'health-codec-node/tekscan';
 import { createHealthApi } from 'health-codec/api';
 
 const foot = createHealthApi({
-  foot: tekscanMovieDevice({
-    profile: true, activity: true, pressure: { unit: 'PSI' },
-  }, {
-    path: approvedAbsolutePath,
-    source: authorizedSource,
-    expected: approvedNativeDeclarations,
-  }),
+  foot: tekscanMovieDevice(
+    {
+      profile: true,
+      activity: true,
+      pressure: { unit: 'PSI' },
+    },
+    {
+      path: approvedAbsolutePath,
+      source: authorizedSource,
+      expected: approvedNativeDeclarations,
+    },
+  ),
 }).device('foot');
 await foot.start({});
+
 try {
   consumeMetadata(await foot.getProfile()); // Does not advance a frame.
   for await (const r of foot.stream('pressure')) {
     if (r.status === 'ok') consume(r.data.pressure, r.raw);
   }
-} finally { await foot.disconnect(); }
+} finally {
+  await foot.disconnect();
+}
 ```
 
 The host fixes the absolute path, target-user/device source, expected version/hardware/sensor declarations and bounds before empty startup. Import and registration open no file or worker. Startup creates one worker using only Node's built-in filesystem/threading tools and the canonical parser. It opens one regular-file handle readonly and checks size, identity and mtime around each bounded range read. No vendor SDK, .NET runtime, optional backend or automatic download is involved.
@@ -44,21 +52,32 @@ The core `tekscanMovieDevice(mapping, { connect })` accepts a concrete native co
 
 ```js
 import {
-  openTekscanMovie, tekscanMovieDevice, validateTekscanMovieOptions,
+  openTekscanMovie,
+  tekscanMovieDevice,
+  validateTekscanMovieOptions,
 } from 'health-codec/files/tekscan';
 import { createHealthApi } from 'health-codec/api';
 
 const parser = validateTekscanMovieOptions({
-  source: authorizedSource, expected: approvedNativeDeclarations,
+  source: authorizedSource,
+  expected: approvedNativeDeclarations,
 });
 const foot = createHealthApi({
-  foot: tekscanMovieDevice({ activity: true, profile: true }, {
-    connect: (file, signal) => openTekscanMovie(file, { ...parser, signal }),
-  }),
+  foot: tekscanMovieDevice(
+    { activity: true, profile: true },
+    {
+      connect: (file, signal) =>
+        openTekscanMovie(file, { ...parser, signal }),
+    },
+  ),
 }).device('foot');
 await foot.start(selectedFile);
-try { consume(await foot.getActivity()); }
-finally { await foot.disconnect(); }
+
+try {
+  consume(await foot.getActivity());
+} finally {
+  await foot.disconnect();
+}
 ```
 
 `validateTekscanMovieOptions` snapshots and validates data-only options, source and expected pins before I/O. Custom connectors own their authorization, cancellation and cleanup contract; common readiness fences late startup, checks pressure units, pins source identity and preserves the native header reference. Default reader errors retain the canonical public `TekscanError` identity.
@@ -82,12 +101,15 @@ const recording = await openTekscanMovie(selectedFile, {
     sensorType: approvedSensorType,
   },
 });
+
 try {
   const metadata = recording.metadata();
   for (let r; (r = await recording.read()) !== null;) {
     consume(r.frame.cells, r.frame.shape, r.frame.rawRows, metadata);
   }
-} finally { await recording.close(); }
+} finally {
+  await recording.close();
+}
 ```
 
 `selectedFile` is a browser File/Blob, Uint8Array or caller-owned random-access `BinaryFileSource`. `authorizedSource` supplies the target user, connection, device and transport identity. Expected version/hardware/sensor declarations come independently from the trusted host's authorized configuration. Matching file metadata does not authenticate a participant; do not treat a filename or values read from the same untrusted file as authorization. Expected pins are copied before any I/O, reject accessors/unknown fields and cannot be retargeted by later caller mutation. No filesystem path is accepted by the core reader.

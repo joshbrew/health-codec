@@ -53,7 +53,7 @@ Active: **priority 1/10**. Order: 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 �
 | biopac xmlrpc | implemented source boundary | All32 audited2009 methods and exact expected types/raw XML; Common latest-value getters, read-only default and explicit native controls; 22 focused checks, real browser worker and actual XML-RPC loopback/acquisition-worker HTTP |
 | biopac binary ingress | implemented source boundary | Explicit source order, mixed dividers, six format/endian combinations and native raw bytes; Built-in reverse TCP/per-channel/UDP worker, peer pins, bounded continuous queue, owned transfer and explicit EOF/overload; 25 new checks plus22 XML-RPC regressions;real browser module worker and authenticated waveform HTTP;physical/current licensed-source acceptance remains |
 | powerlab labchart8 com | implemented source boundary | Three verified native read methods, five properties and seven callbacks;exact typed data/raw and no time/unit/grid inference; Owned existing-app STA and pinned document/record, finite/follow cursor, canonical events/wire and zero implicit backend installs; 24 focused checks, actual Python helper/authorized HTTP, browser worker and real unavailable-source gate;licensed/current app/physical acceptance remains |
-| noraxon mr http v1 | implemented physical acceptance pending | Exact v1 native HTTP tools and common scalar/vector getters, QPC revisions and high-water diagnostics; 19 focused checks, browser fetch/module worker and real synthetic-source HTTP through authenticated worker server; Legacy/native UDP/SDK/file and licensed/current-source physical acceptance remain separate |
+| noraxon mr http v1 | implemented physical acceptance pending | Exact v1 native HTTP tools and common scalar/vector getters, QPC revisions and high-water diagnostics; 19 focused checks, browser fetch/module worker and real synthetic-source HTTP through authenticated worker server; Earlier/native UDP/SDK/file and licensed/current-source physical acceptance remain separate |
 | nexus biotrace edf | implemented exporter physical acceptance pending | Shared standard EDF/EDF+ finite cursor, exact signed16 hints, common getters and canonical TAL events; Browser Blob and optional pinned Node range-file/authenticated worker HTTP; Live/direct SDK/BCD/additional variants and real exporter/model acceptance remain |
 | procomp native access | awaiting native contract runtime | Selected export baseline3/3 implemented separately:core/browser/Node file/worker HTTP/raw/common access; Historical249raw COM declarations/15events inventoried;local32/64 COM registration absent;current runtime semantics and TCP protocol still required; No guessed live implementation, SDK binary download/activation or hardware claim |
 | movisens ble attributes | implemented source boundary | 78 typed native layouts, explicit profiles and fixed buffered subscriptions; Bounded event-driven queue, Web/Capacitor unprotected route and authenticated host boundary; 22 focused checks, browser worker and authorized worker HTTP;no SDK/backend bundled |
@@ -279,7 +279,7 @@ Verified public method/callback boundary implemented with isolated STA and commo
 Independent typed v1 tools/common scalar-vector getters, QPC model revisions and continuity diagnostics implemented;licensed/current source/physical/CORS/throughput acceptance remains
 
 - Physical/licensed MR, current firmware, actual CORS/local-network policy, clock/source-buffer/sustained-throughput acceptance
-- Legacy/unversioned and future HTTP versions;additional per-channel controls need native specification
+- Earlier/unversioned and future HTTP versions;additional per-channel controls need native specification
 - Complete UDP/landmark/frame/counter format;Acquire SDK/direct USB/radio routes
 - Native MR/C3D/CSV imports, offline recovery and dedicated Noraxon LSL metadata/profile acceptance
 
@@ -335,7 +335,7 @@ Ten numeric types, signal-values-events, exact source clocks/calibration/raw dat
 - Actual Movisens/current exporter/model/firmware recordings and source acquisition/calibration provenance
 - Sustained large-dataset/platform and adversarial filesystem race acceptance;no atomic multi-file snapshot guarantee
 - Proprietary/custom log decoding, archives/encryption, auxiliary context/schema data and live tailing require separate contracts
-- No dataset writing, clock repair/resampling, implicit UTC mapping or guessed legacy writer compatibility
+- No dataset writing, clock repair/resampling, implicit UTC mapping or guessed earlier writer compatibility
 
 ### Mentalab Explore explorepy LSL profile
 
@@ -632,9 +632,9 @@ Unmapped candidates: FatSecret; NutraCheck; Lose It!; Lifesum; MacroFactor.
 
 - Cronometer: File exports;partner cloud API remains gated; [cronometer](../packages/health-codec/integration-catalog.json).
 
-### Installed-base / legacy support
+### Installed-base / earlier support
 
-Unmapped candidates: Zephyr BioHarness / HxM; Legacy Google Fit integrations; Existing proprietary EEG headsets no longer sold.
+Unmapped candidates: Zephyr BioHarness / HxM; Earlier Google Fit integrations; Existing proprietary EEG headsets no longer sold.
 
 - Empatica E4: Archive ingestion;live/retired software route not claimed; [empatica](../packages/health-codec/integration-catalog.json).
 

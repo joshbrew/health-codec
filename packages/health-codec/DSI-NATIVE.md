@@ -17,6 +17,7 @@ const board = createHealthApi({
 }).device('board');
 
 await board.start({});
+
 try {
   const result = await board.getEeg();
   if (result.status === 'ok') consume(result.data.eeg, result.raw);

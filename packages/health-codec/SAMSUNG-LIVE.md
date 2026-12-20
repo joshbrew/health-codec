@@ -5,22 +5,37 @@ This guide covers Samsung's live-profile increment. The [final running workflow/
 ## Minimal common workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {wearDevice} from 'health-codec/api/local-sources';
-import {createWearClient} from 'health-codec/local/wear';
-import {createCapacitorWearBridge} from 'health-codec-wear';
+import { createHealthApi } from 'health-codec/api';
+import { wearDevice } from 'health-codec/api/local-sources';
+import { createWearClient } from 'health-codec/local/wear';
+import { createCapacitorWearBridge } from 'health-codec-wear';
 
-const client=createWearClient(createCapacitorWearBridge());
-const capabilities=await client.capabilities(nodeId,{signal});
+const client = createWearClient(createCapacitorWearBridge());
+const capabilities = await client.capabilities(nodeId, { signal });
 // Select an advertised,permitted stream and arm the open watch companion first.
-const watch=createHealthApi({watch:wearDevice(client,{
-  bodyComposition:['samsung.mf-bia'],
-})}).device('watch');
-await watch.start({nodeId,source,streams:['samsung.mf-bia'],signal,
-  samsungUserProfile:{heightCm:172.5,weightKg:65.25,age:30,gender:0},
+const watch = createHealthApi({
+  watch: wearDevice(client, {
+    bodyComposition: ['samsung.mf-bia'],
+  }),
+}).device('watch');
+await watch.start({
+  nodeId,
+  source,
+  streams: ['samsung.mf-bia'],
+  signal,
+  samsungUserProfile: {
+    heightCm: 172.5,
+    weightKg: 65.25,
+    age: 30,
+    gender: 0,
+  },
 });
-try {await save(await watch.getBodyComposition({signal}));}
-finally {await watch.disconnect();}
+
+try {
+  await save(await watch.getBodyComposition({ signal }));
+} finally {
+  await watch.disconnect();
+}
 ```
 
 `source.deviceId` must equal the explicitly selected `nodeId`;targetUserId and connectionId come from the authorized host. Construction does no I/O. The watch must remain foreground/armed. Use one on-demand stream per session,at most30 seconds;the native engine rejects mixtures with continuous streams. Capability discovery does not grant permissions or prove a particular watch model is supported.

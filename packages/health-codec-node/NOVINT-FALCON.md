@@ -7,23 +7,29 @@ Native stage2/4 now covers Windows x64 FTD2XX and little-endian64-bit Windows/Li
 ## Windows FTD2XX
 
 ```js
-import {createNovintFalcon} from 'health-codec-node/novint-falcon';
+import { createNovintFalcon } from 'health-codec-node/novint-falcon';
 
 const falcon = createNovintFalcon({
   pythonExecutable: 'C:/Python311/python.exe',
   libraryPath: 'C:/trusted-ftdi/ftd2xx64.dll',
   backend: 'ftd2xx-windows-x64',
   firmware: 'preloaded',
-  selection: {serialNumber: new TextEncoder().encode('YOUR_SERIAL')},
+  selection: { serialNumber: new TextEncoder().encode('YOUR_SERIAL') },
   mode: 'zero-command-monitor',
 });
+
 try {
   const metadata = await falcon.ready;
   // Startup performs one liveness exchange; its complete data is retained here.
   console.log(metadata.startup.frames, metadata.startup.raw);
   const reading = await falcon.read();
   for (const frame of reading.frames) {
-    console.log(frame.encoders, frame.gripMask, frame.homingMask, frame.raw);
+    console.log(
+      frame.encoders,
+      frame.gripMask,
+      frame.homingMask,
+      frame.raw,
+    );
   }
   console.log(await falcon.api.FT_GetDeviceInfo());
   console.log(await falcon.api.FT_GetModemStatus());
@@ -78,20 +84,27 @@ Choose `backend: 'libusb-1.0'` on the same factory. The backend literal selects 
 const usb = createNovintFalcon({
   pythonExecutable: '/absolute/python3',
   libraryPath: '/absolute/libusb-1.0.so', // .dll/.dylib on other platforms
-  backend: 'libusb-1.0', firmware: 'preloaded', mode: 'zero-command-monitor',
+  backend: 'libusb-1.0',
+  firmware: 'preloaded',
+  mode: 'zero-command-monitor',
   selection: {
-    busNumber: 2, deviceAddress: 7, portNumbers: new Uint8Array([3, 1]),
+    busNumber: 2,
+    deviceAddress: 7,
+    portNumbers: new Uint8Array([3, 1]),
     languageId: 0x0409,
     serialDescriptor: new Uint8Array([8, 3, 78, 0, 73, 0, 70, 0]),
   },
 });
+
 try {
   const metadata = await usb.ready;
   const reading = await usb.read();
   console.log(reading.frames, reading.raw.transfers);
   console.log(await usb.api.libusb_get_device_descriptor());
   console.log(await usb.api.libusb_get_configuration());
-} finally { console.log(await usb.close()); }
+} finally {
+  console.log(await usb.close());
+}
 ```
 
 These identity values illustrate a fixture, not your device. Obtain the actual bus/address, 1..7 physical port numbers, supported LANGID and complete USB serial string descriptor with your selected USB inspection tool. The serial includes its length/type bytes and original UTF-16LE payload; it is not the D2XX byte serial string. Replugging may change the USB address. The process-local reservation uses bus/physical-port path, so changing address/serial assertions cannot bypass an active reservation. Reservations are backend-specific; cross-process/cross-driver exclusivity depends on native ownership.

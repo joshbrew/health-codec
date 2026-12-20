@@ -8,6 +8,8 @@
 
 Typed receipts and owned capability-driven workflow. Exact headset/browser actuator availability and output acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { webXrHapticsDevice } from "health-codec/local/webxr"
 ~~~
@@ -28,14 +30,19 @@ import { webXrHapticsDevice } from 'health-codec/local/webxr';
 
 // Your app creates/authorizes session and explicitly chooses an active inputSource.
 // Use pulse mode only if inputSource.gamepad.hapticActuators[0].pulse exists.
-const feedback = createHealthApi({left:webXrHapticsDevice('pulse',{
-  session,inputSource,actuatorIndex:0,
-  targetUserId:'participant',connectionId:'xr-feedback',
-})}).device('left');
+const feedback = createHealthApi({
+  left: webXrHapticsDevice('pulse', {
+    session,
+    inputSource,
+    actuatorIndex: 0,
+    targetUserId: 'participant',
+    connectionId: 'xr-feedback',
+  }),
+}).device('left');
 await feedback.start({}); // Borrows objects and installs lifecycle listeners;no output.
 const profile = await feedback.getProfile();
-const r = await feedback.command('play',{value:0.1,duration:100});
-if(r.status==='ok') console.log(r.data.kind,r.data.raw); // pulse,boolean
+const r = await feedback.command('play', { value: 0.1, duration: 100 });
+if (r.status === 'ok') console.log(r.data.kind, r.data.raw); // pulse,boolean
 await feedback.command('stop'); // Native pulse(0,0) request,not fabricated completion.
 await feedback.disconnect(); // Stops owned output/listeners;never calls session.end().
 ```
@@ -43,12 +50,18 @@ await feedback.disconnect(); // Stops owned output/listeners;never calls session
 Choose `effect` instead when the selected input source exposes `gamepad.vibrationActuator.playEffect/reset` and its reported effect list:
 
 ```ts
-const feedback=createHealthApi({right:webXrHapticsDevice('effect',{
-  session,inputSource,targetUserId,connectionId,
-})}).device('right');
+const feedback = createHealthApi({
+  right: webXrHapticsDevice('effect', {
+    session,
+    inputSource,
+    targetUserId,
+    connectionId,
+  }),
+}).device('right');
 await feedback.start({});
-const r=await feedback.command('play',{
-  effect:'trigger-rumble',parameters:{duration:50,leftTrigger:0.1,rightTrigger:0},
+const r = await feedback.command('play', {
+  effect: 'trigger-rumble',
+  parameters: { duration: 50, leftTrigger: 0.1, rightTrigger: 0 },
 });
 // Result is the native effect enum,not a pulse boolean.
 await feedback.disconnect();
@@ -67,7 +80,7 @@ The mode is fixed by registration. There is no pulse/effect substitution,first-a
 | Mozilla pulse source | Public IDL/native implementation defines a vibration pulse API. This establishes the callable contract,not universal WebXR availability or browser/headset support. |
 | Other browser/headset forks | Supported only when the selected runtime actually exposes one of the reviewed callable contracts. No Quest,Vision Pro,SteamVR,OpenXR driver or headset/firmware acceptance is inferred from a profile string or mocked test. |
 
-The WebXR Gamepads module does not itself establish a universal haptic API. [Pinned sources](../../../src/integrations/webxr/source.json) distinguish XR source/session behavior,Gamepad effect shapes and legacy browser pulse behavior. There is no SDK,driver,polyfill or private endpoint bundled or fetched to bypass a missing native API. Physical browser/headset/controller acceptance remains priority1,last. [Web Vibration](../../../WEB-VIBRATION.md) is independently implemented;mobile/native platform haptics and Meta/OpenXR rendering remain queued.
+The WebXR Gamepads module does not itself establish a universal haptic API. [Pinned sources](../../../src/integrations/webxr/source.json) distinguish XR source/session behavior,Gamepad effect shapes and earlier browser pulse behavior. There is no SDK,driver,polyfill or private endpoint bundled or fetched to bypass a missing native API. Physical browser/headset/controller acceptance remains priority1,last. [Web Vibration](../../../WEB-VIBRATION.md) is independently implemented;mobile/native platform haptics and Meta/OpenXR rendering remain queued.
 
 ## Native results and original APIs
 
@@ -79,10 +92,11 @@ Effect requests preserve their own enum results. The common command's `status:'o
 
 ```ts
 import { connectWebXrHaptics } from 'health-codec/local/webxr';
-const owner=connectWebXrHaptics('pulse',options);
-const nativeSession=owner.api.session; // Same borrowed object and concrete host type.
-const receipt=await owner.play({value:0.2,duration:75.5});
-const cleanup=await owner.close();
+
+const owner = connectWebXrHaptics('pulse', options);
+const nativeSession = owner.api.session; // Same borrowed object and concrete host type.
+const receipt = await owner.play({ value: 0.2, duration: 75.5 });
+const cleanup = await owner.close();
 ```
 
 Direct calls through original native objects bypass owned limits,operation tracking and common command authorization. The host owns those calls and can attach its own native event callbacks. Pose/reference-space/frame clocks stay on the native API;no fabricated gaze,pose or physiological measurement getter is added.

@@ -15,27 +15,58 @@ node examples/single-signal.mjs
 This complete example labels a two-second noise burst, then finds it at a different time in a second recording:
 
 ```js
-import { createSignalRecording, createSignalPipeline } from 'dynamic-signal-filter';
+import {
+  createSignalRecording,
+  createSignalPipeline,
+} from 'dynamic-signal-filter';
 
 // Two 30-second signals with the same noise burst at different times.
-const samples = at => Float64Array.from({ length: 600 }, (_, i) => {
-  const t = i / 20 - at;
-  return t >= 0 && t < 2 ? Math.sin(Math.PI * t / 2) : 0;
+const samples = (at) =>
+  Float64Array.from({ length: 600 }, (_, i) => {
+    const t = i / 20 - at;
+    return t >= 0 && t < 2 ? Math.sin((Math.PI * t) / 2) : 0;
+  });
+const training = createSignalRecording({
+  id: 'training',
+  values: samples(5),
+  sampleRateHz: 20,
+  unit: 'mV',
 });
-const training = createSignalRecording({ id: 'training', values: samples(5), sampleRateHz: 20, unit: 'mV' });
-const test = createSignalRecording({ id: 'test', values: samples(15), sampleRateHz: 20, unit: 'mV' });
-const labels = [{ label: 'Noise', type: 'artifact', startTimeMs: 5000, endTimeMs: 7000 }];
+const test = createSignalRecording({
+  id: 'test',
+  values: samples(15),
+  sampleRateHz: 20,
+  unit: 'mV',
+});
+const labels = [
+  { label: 'Noise', type: 'artifact', startTimeMs: 5000, endTimeMs: 7000 },
+];
 
 const filter = createSignalPipeline({
-  recipe: { channelKeys: ['signal'], analysisRateHz: 20, lowpassHz: 8, detrend: 'none' },
+  recipe: {
+    channelKeys: ['signal'],
+    analysisRateHz: 20,
+    lowpassHz: 8,
+    detrend: 'none',
+  },
   scan: { threshold: 0.9 },
   cleanup: { signalChannel: 'signal', method: 'mask' },
 });
+
 try {
   await filter.fit(training, labels);
   const result = await filter.process(test, { mode: 'filter' });
-  console.log('Matches:', result.matches.map(({ startTimeMs, endTimeMs }) => ({ startTimeMs, endTimeMs })));
-  console.log('Samples marked missing:', result.output.mask.filter(value => value === 1).length);
+  console.log(
+    'Matches:',
+    result.matches.map(({ startTimeMs, endTimeMs }) => ({
+      startTimeMs,
+      endTimeMs,
+    })),
+  );
+  console.log(
+    'Samples marked missing:',
+    result.output.mask.filter((value) => value === 1).length,
+  );
   // result.output.values has NaN in matching noise sections. Original readings stay unchanged.
 } finally {
   filter.close();
@@ -60,7 +91,9 @@ const training = createSignalRecording({
 const filter = createSignalPipeline({
   recipe: { channelKeys: ['ppg'], analysisRateHz: 25, lowpassHz: 8 },
   cleanup: {
-    signalChannel: 'ppg', method: 'reference', referenceChannels: ['motion'],
+    signalChannel: 'ppg',
+    method: 'reference',
+    referenceChannels: ['motion'],
   },
 });
 const calibration = await filter.fit(training, labels);
@@ -79,8 +112,12 @@ const live = createSignalPipeline({ prepared });
 
 async function onSamples(values, startTimeMs, sequence) {
   const frame = createSignalRecording({
-    id: 'live', values, sampleRateHz: 20, unit: 'mV',
-    startTimeMs, sequence,
+    id: 'live',
+    values,
+    sampleRateHz: 20,
+    unit: 'mV',
+    startTimeMs,
+    sequence,
   });
   const result = await live.push(frame, { mode: 'filter' });
   console.log(result.matches, result.output);

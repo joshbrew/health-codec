@@ -8,6 +8,8 @@
 
 Six-message source/Capacitor/common/server baseline checked. Community firmware, physical model and optical calibration pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { mendiDevice } from "health-codec/local/mendi"
 ~~~

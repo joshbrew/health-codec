@@ -8,6 +8,8 @@
 
 Typed common/gateway and selected file baseline checked. Proprietary DB/MAT/CSV formats, current vendor and physical acceptance gated.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { nirsitDevice } from "health-codec/local/obelab"
 import { nirsitGatewayDevice } from "health-codec/local/obelab"
@@ -39,23 +41,38 @@ Priority 7, OBELAB **3/3 selected steps complete; overall partial/access-gated**
 ## Minimal Node workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {nirsitDevice} from 'health-codec-node/obelab';
+import { createHealthApi } from 'health-codec/api';
+import { nirsitDevice } from 'health-codec-node/obelab';
 
 // Discover/inspect this publisher first. Keys, quantities and units must match its actual descriptor.
-const head = createHealthApi({head:nirsitDevice({
-  uid: observedUid,
-  model:'nirsit-lite-adult', // host-declared provenance, not device attestation
-  channels:[{
-    key:'channel:0', quantity:'intensity', unit:'counts',
-    wavelengthNm:780, physicalChannel:1,
-  }],
-})}).device('head');
+const head = createHealthApi({
+  head: nirsitDevice({
+    uid: observedUid,
+    model: 'nirsit-lite-adult', // host-declared provenance, not device attestation
+    channels: [
+      {
+        key: 'channel:0',
+        quantity: 'intensity',
+        unit: 'counts',
+        wavelengthNm: 780,
+        physicalChannel: 1,
+      },
+    ],
+  }),
+}).device('head');
+
 try {
-  await head.start({libraryPath, source:authorizedSource, batchSamples:128, capacitySamples:4096});
+  await head.start({
+    libraryPath,
+    source: authorizedSource,
+    batchSamples: 128,
+    capacitySamples: 4096,
+  });
   const r = await head.getNirs();
   if (r.status === 'ok') consume(r.data.nirs, r.raw);
-} finally { await head.disconnect(); }
+} finally {
+  await head.disconnect();
+}
 ```
 
 The example's key, unit, wavelength and physical-channel association are illustrative host assertions, not a default publisher schema. Use the existing `resolveLslStreams` to inspect exact UID, labels, units, format, clock and publisher XML. Rediscover/create a new definition if the UID changes. No fallback to first stream, name match, nearest device or automatic reconnect occurs.

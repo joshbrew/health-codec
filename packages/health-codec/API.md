@@ -6,7 +6,7 @@ typed callback loop with iterator cleanup and no additional queue or sample copy
 
 ## One authoritative data model
 
-health-codec uses one current typed object model and the existing `health-codec/rpc/wire` codec for persistence/transport. We do not maintain parallel internal legacy formats,compatibility aliases or alternate schema versions. Device/cloud/file protocols are boundary adapters;their source formats do not become separate application models.
+health-codec uses one current typed object model and the existing `health-codec/rpc/wire` codec for persistence/transport. We do not maintain parallel internal earlier formats,compatibility aliases or alternate schema versions. Device/cloud/file protocols are boundary adapters;their source formats do not become separate application models.
 
 The common envelope is `data` plus the complete `raw` source response,with optional `standard` projections. Metric contents remain explicitly typed per source when native APIs have different data offerings. We do not invent measurements,coerce units or discard native fields to make unlike data appear equivalent. `.api` remains the sole native-tools property.
 
@@ -39,22 +39,23 @@ go through `command(name, input)`. Remote handles expose only host-approved
 commands, while native SDK objects stay on the host.
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {ouraDevice, whoopDevice} from 'health-codec/api/sources';
+import { createHealthApi } from 'health-codec/api';
+import { ouraDevice, whoopDevice } from 'health-codec/api/sources';
 
 // These are already configured clients from your authorized host/session.
 const health = createHealthApi({
   ring: ouraDevice(ouraClient),
   band: whoopDevice(whoopClient),
 });
+
 const ring = await health.start('ring');
-const result = await ring.getSleep({start: '2026-10-01'});
+const result = await ring.getSleep({ start: '2026-10-01' });
 if (result.status === 'ok') {
   result.data.sleep.data; // Oura sleep documents, with native field hints
-  result.raw;            // the original client response object
+  result.raw; // the original client response object
 }
 ring.api.get('sleep', 'document-id'); // Oura-specific methods/types
-await (await health.start('band')).getSleep({limit: 25}); // WHOOP's own query type
+await (await health.start('band')).getSleep({ limit: 25 }); // WHOOP's own query type
 ```
 
 The configured-client bindings **activate an existing client**. Their `setup()`
@@ -73,30 +74,51 @@ shapes and preserves the concrete object's inferred type.
 
 ```ts
 import {
-  createHealthApi, defineHealthDevice, healthAction, healthReady, healthReading,
+  createHealthApi,
+  defineHealthDevice,
+  healthAction,
+  healthReady,
+  healthReading,
   type HealthOperationContext,
 } from 'health-codec/api';
 
 const optical = defineHealthDevice({
-  id: 'my-optical-device', transport: 'bluetooth',
+  id: 'my-optical-device',
+  transport: 'bluetooth',
   // connectOptical and opticalCommands are your actual device adapter.
   api: opticalCommands,
   async setup(input: OpticalSetupOptions, context: HealthOperationContext) {
-    const connection = await connectOptical({...input, signal: context.signal});
+    const connection = await connectOptical({
+      ...input,
+      signal: context.signal,
+    });
     return healthReady(connection);
   },
-  async getPpg(request: OpticalReadOptions, context: HealthOperationContext<OpticalConnection>) {
-    const raw = await context.session.readPpg({...request, signal: context.signal});
+  async getPpg(
+    request: OpticalReadOptions,
+    context: HealthOperationContext<OpticalConnection>,
+  ) {
+    const raw = await context.session.readPpg({
+      ...request,
+      signal: context.signal,
+    });
     return healthReading(raw); // exact native fields/typed arrays retained
   },
   streams: {
-    async *ppg(request: OpticalStreamOptions, context: HealthOperationContext<OpticalConnection>) {
-      for await (const raw of context.session.ppg({...request, signal: context.signal})) {
+    async *ppg(
+      request: OpticalStreamOptions,
+      context: HealthOperationContext<OpticalConnection>,
+    ) {
+      for await (const raw of context.session.ppg({
+        ...request,
+        signal: context.signal,
+      })) {
         yield healthReading(raw);
       }
     },
   },
-  disconnect: (context: HealthOperationContext<OpticalConnection>) => context.session.close(),
+  disconnect: (context: HealthOperationContext<OpticalConnection>) =>
+    context.session.close(),
 });
 ```
 
@@ -130,12 +152,12 @@ devices. `read('sleep', query)` uses exactly the same request/result types as
 
 ```ts
 const grouped = await ring.getData({
-  sleep: {start: '2026-10-01'},
-  heartRate: {start: '2026-10-01T00:00:00Z'},
+  sleep: { start: '2026-10-01' },
+  heartRate: { start: '2026-10-01T00:00:00Z' },
 });
-grouped.data.sleep;     // source-native sleep page, if successful
+grouped.data.sleep; // source-native sleep page, if successful
 grouped.data.heartRate; // source-native heart-rate page, if successful
-grouped.raw.sleep;     // unchanged native client response
+grouped.raw.sleep; // unchanged native client response
 grouped.results.sleep; // explicit per-metric success/failure
 
 for await (const result of opticalHandle.stream('ppg', streamRequest)) {

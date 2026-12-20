@@ -8,7 +8,9 @@ import { zeppSnapshotDevice } from 'health-codec-zepp/device';
 
 // receiver is an existing authenticated local receiver or Google host.
 const watch = createHealthApi({
-  watch: zeppSnapshotDevice({ readSnapshot: () => receiver.latest()?.raw ?? null }),
+  watch: zeppSnapshotDevice({
+    readSnapshot: () => receiver.latest()?.raw ?? null,
+  }),
 }).device('watch');
 await watch.start({ metrics: ['heartRate', 'steps', 'sleep'] });
 const sleep = await watch.getSleep();
@@ -26,21 +28,31 @@ The native client is preserved exactly on `.api`, including any additional typed
 Keep the existing Google archive format. A validated manifest gives exact file IDs, resource keys and SHA-256 hashes. Pick an explicit record instead of assuming that file order means newest. This example uses a recipient's token obtained by the host's existing login/refresh workflow:
 
 ```js
-import { parseDriveBatch, readGoogleDriveFile } from 'health-codec-zepp/google-drive';
+import {
+  parseDriveBatch,
+  readGoogleDriveFile,
+} from 'health-codec-zepp/google-drive';
 
 // manifest has already passed validateManifest(); descriptor belongs to its batches.
 const source = {
   async readSnapshot({ signal }) {
     const text = await readGoogleDriveFile({
-      fileId: descriptor.fileId, resourceKey: descriptor.resourceKey,
-      accessToken: await getRecipientAccessToken(), signal,
+      fileId: descriptor.fileId,
+      resourceKey: descriptor.resourceKey,
+      accessToken: await getRecipientAccessToken(),
+      signal,
     });
     const batch = await parseDriveBatch(text, descriptor.sha256);
-    if (batch.datasetId !== manifest.datasetId) throw new Error('dataset-mismatch');
-    return batch.records.find(row => row.id === selectedRecordId)?.data ?? null;
+    if (batch.datasetId !== manifest.datasetId)
+      throw new Error('dataset-mismatch');
+    return (
+      batch.records.find((row) => row.id === selectedRecordId)?.data ?? null
+    );
   },
 };
-const archived = createHealthApi({ watch: zeppSnapshotDevice(source) }).device('watch');
+const archived = createHealthApi({
+  watch: zeppSnapshotDevice(source),
+}).device('watch');
 await archived.start({ metrics: ['sleep'] });
 const result = await archived.getSleep(); // Same data.sleep/raw contract as the receiver.
 await archived.disconnect();

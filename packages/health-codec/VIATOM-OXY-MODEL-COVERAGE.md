@@ -62,21 +62,40 @@ Choose `viatomOxy2AutomaticDevice` / `createViatomOxy2Automatic` with profile `o
 ## Few-line selection with concrete type hints
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomOxy2AutomaticDevice} from 'health-codec/local/viatom/oxy2-models';
+import { createHealthApi } from 'health-codec/api';
+import { viatomOxy2AutomaticDevice } from 'health-codec/local/viatom/oxy2-models';
 
-const ring=createHealthApi({
-  ring:viatomOxy2AutomaticDevice({ppg:'raw-optical',accelerometer:true,profile:true},{
-    profile:'oxy2-automatic-sdk139-plaintext',model:'SHQO2Pro',
-    device:authorizedDevice,expectedDeviceId:authorizedDevice.id,
-    expectedInfoPayload:knownNativeInfoBytes,responseCounter:'echo-request',
-    streams:{parameters:false,wave:false,ppg:true,accelerometer:true},
-    source:{targetUserId:'owner',connectionId:'session',transport:'web-bluetooth'},
-  }),
+const ring = createHealthApi({
+  ring: viatomOxy2AutomaticDevice(
+    { ppg: 'raw-optical', accelerometer: true, profile: true },
+    {
+      profile: 'oxy2-automatic-sdk139-plaintext',
+      model: 'SHQO2Pro',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfoPayload: knownNativeInfoBytes,
+      responseCounter: 'echo-request',
+      streams: {
+        parameters: false,
+        wave: false,
+        ppg: true,
+        accelerometer: true,
+      },
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'session',
+        transport: 'web-bluetooth',
+      },
+    },
+  ),
 }).device('ring');
 await ring.start({});
-try {await consume(await ring.getPpg(),await ring.getAccelerometer());}
-finally {await ring.disconnect();}
+
+try {
+  await consume(await ring.getPpg(), await ring.getAccelerometer());
+} finally {
+  await ring.disconnect();
+}
 ```
 
 `ring.api.connection().metadata()` retains model `'SHQO2Pro'` and SDK ID180. Other strict consumers verify O2NCI48,O2R WAVE222 and O2RMed S227,raw command1C versus05 types and absent unselected/mutually exclusive methods. No type alias or alternate spelling is added for a model. The expanded tables do not alter native output formats,pins,budgets,file policies,filtering,clocks or the selected workflow. Full unedited data stays alongside common getters.

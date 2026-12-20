@@ -43,6 +43,7 @@ var healthGetters = {
 
 // src/api/remote.ts
 import { HealthStartError } from "./index.js";
+import { streamControls } from "./recording.js";
 import { encodeHealthWire, decodeHealthWire } from "../rpc/wire.js";
 import { HealthRpcError, HealthRpcAdmission } from "../rpc/types.js";
 function reply(value) {
@@ -334,6 +335,26 @@ async function connectHealthServer(input, options) {
       );
     };
     let starting;
+    async function* stream(metric, request, signal = signalOf(request)) {
+      const streamId = await call("stream.open", request, metric, void 0, void 0, signal);
+      try {
+        while (true) {
+          const next = await call(
+            "stream.next",
+            void 0,
+            void 0,
+            streamId,
+            void 0,
+            signal
+          );
+          if (next.done) return;
+          yield next.value;
+        }
+      } finally {
+        await call("stream.return", void 0, void 0, streamId).catch(() => {
+        });
+      }
+    }
     const handle = {
       source: Object.freeze(item.source),
       setup: (r) => call("setup", r),
@@ -389,27 +410,8 @@ async function connectHealthServer(input, options) {
         }
       },
       disconnect: () => call("disconnect"),
-      async *stream(metric, request) {
-        const streamId = await call("stream.open", request, metric);
-        try {
-          while (true) {
-            const signal = signalOf(request);
-            const next = await call(
-              "stream.next",
-              signal ? { signal } : void 0,
-              void 0,
-              streamId
-            );
-            if (next.done) return;
-            yield next.value;
-          }
-        } finally {
-          await call("stream.return", void 0, void 0, streamId).catch(
-            () => {
-            }
-          );
-        }
-      }
+      stream,
+      ...streamControls(stream)
     };
     for (const [metric, getter] of Object.entries(healthGetters))
       Object.defineProperty(handle, getter, {

@@ -7,28 +7,40 @@ Independent JavaScript orchestration over **host-linked native modules** from th
 ## Minimal common workflow
 
 ```js
-import { NativeModules, NativeEventEmitter, TurboModuleRegistry, Platform } from 'react-native';
+import {
+  NativeModules,
+  NativeEventEmitter,
+  TurboModuleRegistry,
+  Platform,
+} from 'react-native';
 import { createHealthApi } from 'health-codec/api';
-import { createIHealthSdkRuntime, iHealthSdkDevice } from 'health-codec/local/ihealth';
+import {
+  createIHealthSdkRuntime,
+  iHealthSdkDevice,
+} from 'health-codec/local/ihealth';
 
 const runtime = createIHealthSdkRuntime({
   platform: Platform.OS,
-  getModule: name => TurboModuleRegistry.get(name) ?? NativeModules[name],
-  createEmitter: nativeModule => new NativeEventEmitter(nativeModule),
+  getModule: (name) => TurboModuleRegistry.get(name) ?? NativeModules[name],
+  createEmitter: (nativeModule) => new NativeEventEmitter(nativeModule),
 });
 const cuff = createHealthApi({
   cuff: iHealthSdkDevice('BP5S', {
-    runtime, deviceId: selectedDevice.mac,
-    authorize: request => hostPolicy.authorize(request),
+    runtime,
+    deviceId: selectedDevice.mac,
+    authorize: (request) => hostPolicy.authorize(request),
     prepare: (_native, signal) => ensurePermissionsAndSdkReady(signal),
   }),
 }).device('cuff');
 
-await cuff.start({ targetUserId: 'participant-17', connectionId: 'visit-42' });
+await cuff.start({
+  targetUserId: 'participant-17',
+  connectionId: 'visit-42',
+});
 const result = await cuff.getBloodPressure(); // submits one native measurement
 if (result.status === 'ok') {
   show(result.data.bloodPressure.values); // typed systolic/diastolic/pulse/etc.
-  persist(result.raw.native);            // original copied SDK event
+  persist(result.raw.native); // original copied SDK event
 }
 await cuff.disconnect();
 ```
@@ -53,10 +65,18 @@ Literal models generate concrete definition types and native-module hints. A dyn
 Every common getter returns the same canonical **packet** under its metric,with the full packet on `raw`:
 
 ```ts
-{
-  model, platform, source, sequence, receivedTimeMs,
-  kind, values, records?, native, retainedBytes,
-}
+const example = {
+  model,
+  platform,
+  source,
+  sequence,
+  receivedTimeMs,
+  kind,
+  values,
+  records,
+  native,
+  retainedBytes,
+};
 ```
 
 `native` is an owned,bounded copy of the SDK event,including unknown fields. `values` is a small named projection selected by the actual native profile constants;it does not replace or mutate `native`. `records`,when supplied by a history event,contains `{ values,native }` for each source record. No original record is concatenated into a persistent history buffer by this adapter.
@@ -95,12 +115,17 @@ A connection selects one workflow:
 
 ```js
 const scaleDefinition = iHealthSdkDevice('HS2', {
-  runtime, deviceId, authorize,
+  runtime,
+  deviceId,
+  authorize,
   scale: { unit: nativeUnitCode, deviceUserId: nativeDeviceSlot },
 });
 const historyDefinition = iHealthSdkDevice('PO3', {
-  runtime, deviceId, authorize,
-  workflow: 'history', acknowledgeHistorySideEffects: true,
+  runtime,
+  deviceId,
+  authorize,
+  workflow: 'history',
+  acknowledgeHistorySideEffects: true,
 });
 ```
 
@@ -119,7 +144,7 @@ History methods may have SDK/platform side effects. The reviewed PO3 iOS getHist
 
 `getDeviceInfo()` wraps the selected-ID native IDPS callback with host authorization,timeout,copy bounds and serial matching when reported. Native spellings such as protocolstring,accessoryname,firmwareversion,hardwareversion,modenumber,manufacture and platform-specific serialNumber/serialnumber remain unchanged. Reported metadata is not independent hardware attestation. Portraits,cloud credentials or other users are not fetched by this operation.
 
-BP5S native methods include deleteData and enbleOffline;these are available only as explicitly called native tools and are never invoked by the streamlined workflow. Direct `.native` calls bypass safe command serialization,policy and teardown tracking. Keep them under the same host owner and avoid interleaving them with common reads. No `.specific` property or legacy disConnect/startMeasure alias set is added.
+BP5S native methods include deleteData and enbleOffline;these are available only as explicitly called native tools and are never invoked by the streamlined workflow. Direct `.native` calls bypass safe command serialization,policy and teardown tracking. Keep them under the same host owner and avoid interleaving them with common reads. No `.specific` property or earlier disConnect/startMeasure alias set is added.
 
 ## Ownership,backpressure and cleanup
 

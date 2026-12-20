@@ -8,6 +8,8 @@
 
 Independent native decoder and GATT workflow. Physical firmware/radio acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { profileBleDevice } from "health-codec/api/local/profile-ble"
 ~~~

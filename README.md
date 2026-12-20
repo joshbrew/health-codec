@@ -41,28 +41,52 @@ Browse **200 entries** across device families, protocols, file formats and servi
 
 Import just the drivers you need and give each one a name. Your app uses the same [device API](packages/health-codec/DEVICE-ACCESS.md) to start a driver and ask for readings. Each driver handles its own setup, from picking a Bluetooth device to signing in to a cloud account.
 
-### Read a heart-rate strap
+### Show live heart rate
 
-In a browser with Web Bluetooth, call `readHeartRate` from a Connect button and pass the current user's ID.
+In a browser with Web Bluetooth, call `connectStrap(userId)` from a Connect button. The browser asks you to choose a strap.
 
 ```js
-import { createHealthApi } from 'health-codec/api'
-import { heartRateDevice } from 'health-codec/api/local/heart-rate'
+import { createHealthApi } from 'health-codec/api';
+import { heartRateDevice } from 'health-codec/api/local/heart-rate';
 
-async function readHeartRate(targetUserId) {
-  const health = createHealthApi({ strap: heartRateDevice() })
-  try {
-    const strap = await health.start('strap', {
-      targetUserId, connectionId: crypto.randomUUID()
-    })
-    return await strap.getHeartRate()
-  } finally {
-    await health.close()
-  }
+const health = createHealthApi({ strap: heartRateDevice() });
+
+async function connectStrap(targetUserId) {
+  return health.start('strap', {
+    targetUserId,
+    connectionId: crypto.randomUUID(),
+  });
 }
 ```
 
-For a [live feed](packages/health-codec/RECIPES.md#browser-bluetooth-heart-rate-strap), use `strap.stream('heartRate')`. The driver's own methods are available through `strap.api`.
+Pass a function to `subscribe`. It runs each time the strap sends a reading.
+
+```js
+const strap = await connectStrap(userId);
+
+const live = strap.subscribe('heartRate', (measurement) => {
+  console.log(measurement.hr, 'beats per minute');
+});
+```
+
+When the user clicks Stop, call `await live.stop()` and then `await health.close()`.
+For a single reading, use `await strap.getHeartRate()` in place of the subscription.
+
+### Collect samples in batches
+
+On a connected EEG board, set `batchSize` to send 100 samples per channel to your function at a time.
+
+```js
+const recording = board.record('eeg', {
+  batchSize: 100,
+
+  onBatch(batch) {
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+```
+
+Call `await recording.stop()` to receive the last partial batch. See how to [handle errors](packages/health-codec/RECORDING.md#handle-errors-and-stops), [set the history size](packages/health-codec/RECORDING.md#collect-samples-in-batches) or [choose channels and timestamps](packages/health-codec/RECORDING.md#choose-what-to-record). The driver's own methods stay available through `.api`.
 
 ### Core and optional packages
 

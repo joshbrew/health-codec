@@ -8,6 +8,8 @@
 
 Native read/poll contracts and synthetic storage checks. Actual athlete/account/scopes acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { intervalsDevice } from "health-codec/api/sources"
 ~~~
@@ -115,21 +117,33 @@ state/verifier generation, one-use callback handling and secure token storage.
 ## Direct object-tree API
 
 ```js
-import {createIntervalsDataClient} from 'health-codec/cloud/intervals';
+import { createIntervalsDataClient } from 'health-codec/cloud/intervals';
 
 const client = createIntervalsDataClient({
   request: boundedHostRequest,
-  authentication: {kind: 'api-key', apiKey: secretFromHostStore},
-  providerUserId: verifiedAthleteId
+  authentication: { kind: 'api-key', apiKey: secretFromHostStore },
+  providerUserId: verifiedAthleteId,
 });
 const athlete = await client.athlete.get();
-const wellness = await client.wellness.list({oldest: '2026-10-01', newest: '2026-10-21'});
-const calendar = await client.calendar.list({oldest: '2026-10-21', newest: '2026-11-21'});
-const activities = await client.activities.list({oldest: '2026-10-01', limit: 100});
-const channels = await client.activities.streams(activityId, {
-  types: ['time', 'raw_watts', 'heartrate', 'latlng'], includeDefaults: false
+const wellness = await client.wellness.list({
+  oldest: '2026-10-01',
+  newest: '2026-10-21',
 });
-const curve = await client.read('getActivityPowerCurve', {id: activityId});
+const calendar = await client.calendar.list({
+  oldest: '2026-10-21',
+  newest: '2026-11-21',
+});
+const activities = await client.activities.list({
+  oldest: '2026-10-01',
+  limit: 100,
+});
+const channels = await client.activities.streams(activityId, {
+  types: ['time', 'raw_watts', 'heartrate', 'latlng'],
+  includeDefaults: false,
+});
+const curve = await client.read('getActivityPowerCurve', {
+  id: activityId,
+});
 // Generic reads return {data, headers}; convenience tree methods return data.
 ```
 
@@ -164,21 +178,35 @@ by own-account routes; the adapter does not fall back to another author's URL.
 ## Durable polling
 
 ```js
-import {createIntervalsProvider, intervalsReadScopes} from 'health-codec/cloud/intervals';
+import {
+  createIntervalsProvider,
+  intervalsReadScopes,
+} from 'health-codec/cloud/intervals';
 
 const provider = createIntervalsProvider({
-  authentication: {kind: 'api-key'},
+  authentication: { kind: 'api-key' },
   historyStart: '2020-01-01',
   // Optional; bulk stream history can be expensive and is disabled by default.
-  streamTypes: ['time', 'raw_watts', 'heartrate']
+  streamTypes: ['time', 'raw_watts', 'heartrate'],
 });
 // Register with createCloudEngine({providers: [provider], store, authorize, ...}).
-await engine.link({principalId, target: {
-  id: accountId, providerId: 'intervals', environment: 'production',
-  ownerId, targetUserId, providerUserId: verifiedAthleteId
-}, credential: {kind: 'api-key', accessToken: personalKeyFromHostStore,
-  scopes: intervalsReadScopes}});
-await engine.enqueue({principalId, accountId, metric: 'wellness'});
+await engine.link({
+  principalId,
+  target: {
+    id: accountId,
+    providerId: 'intervals',
+    environment: 'production',
+    ownerId,
+    targetUserId,
+    providerUserId: verifiedAthleteId,
+  },
+  credential: {
+    kind: 'api-key',
+    accessToken: personalKeyFromHostStore,
+    scopes: intervalsReadScopes,
+  },
+});
+await engine.enqueue({ principalId, accountId, metric: 'wellness' });
 await engine.runDue();
 // Or explicitly schedule with engine.schedule and run the host scheduler.
 ```

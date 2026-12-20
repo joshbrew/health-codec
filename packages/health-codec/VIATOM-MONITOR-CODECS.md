@@ -5,15 +5,15 @@
 ## One payload,typed native data
 
 ```js
-import { decodeViatomMonitorLive } from "health-codec/local/viatom";
+import { decodeViatomMonitorLive } from 'health-codec/local/viatom';
 
 // Payload supplied by your explicitly selected transport/parser. Family must be known.
-const er3 = decodeViatomMonitorLive("er3", payload);
+const er3 = decodeViatomMonitorLive('er3', payload);
 // er3.parameters: native vitals,flags,lead state,local calendar,raw48-byte block.
 // er3.wave.compressed/raw remain exact;decoded is null by default.
 
-const decoded = decodeViatomMonitorLive("er3", payload, {
-  wave: { codec: "delta8-mask16-v1", calibration: "native-counts" },
+const decoded = decodeViatomMonitorLive('er3', payload, {
+  wave: { codec: 'delta8-mask16-v1', calibration: 'native-counts' },
 });
 const counts = decoded.wave.decoded.values; // Int16Array,sample-interleaved
 const unavailable = decoded.wave.decoded.invalid; // native0x7fff mask
@@ -22,12 +22,12 @@ const unavailable = decoded.wave.decoded.invalid; // native0x7fff mask
 Lepod uses a different40-byte parameter block and10-byte wave header. Decoding requires an explicit expected compression nibble from the exact firmware contract:
 
 ```js
-const lepod = decodeViatomMonitorLive("lepod", payload, {
+const lepod = decodeViatomMonitorLive('lepod', payload, {
   wave: {
-    codec: "delta8-mask16-v1",
+    codec: 'delta8-mask16-v1',
     expectedCompressionType: reviewedCompressionType, // exact0..15,not inferred here
     maxFrames: 4096,
-    calibration: "native-counts",
+    calibration: 'native-counts',
   },
 });
 ```
@@ -82,8 +82,12 @@ Explicit calibration choices are `native-counts` (default),`documented-0.00244` 
 ## Streaming delta grammar and bounds
 
 ```js
-import { createViatomDeltaDecoder } from "health-codec/local/viatom";
-const decoder = createViatomDeltaDecoder({ channels: 8, maxFramesPerPush: 4096 });
+import { createViatomDeltaDecoder } from 'health-codec/local/viatom';
+
+const decoder = createViatomDeltaDecoder({
+  channels: 8,
+  maxFramesPerPush: 4096,
+});
 for (const chunk of compressedChunks) {
   const block = decoder.push(chunk); // complete frames only;no padded partial output
   consume(block.values, block.invalid, block.channels, block.layout);

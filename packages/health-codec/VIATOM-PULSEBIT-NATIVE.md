@@ -13,17 +13,30 @@ import { viatomPulsebitRecordingDevice } from 'health-codec/local/viatom/pulsebi
 // device is already granted; reviewedInfo contains independently known
 // SN/Model/SoftwareVer/FileVer/SPCPVer/BranchCode string pins for this device.
 const board = createHealthApi({
-  board: viatomPulsebitRecordingDevice({ ecg: true, heartRate: true, profile: true }, {
-    profile: 'pulsebit-sdk139-ecg44', model: 'Pulsebit', checksum: 'preserve',
-    source: { transport: 'ble', targetUserId: userId,
-      connectionId, deviceId: device.id },
-    native: {
-      profile: 'pulsebit-classic-sdk139', model: 'Pulsebit',
-      device, expectedDeviceId: device.id, expectedInfo: reviewedInfo,
-      responseCounter: 'preserve', sizeReplyBytes: 4,
-      fileName: knownRecordingName,
+  board: viatomPulsebitRecordingDevice(
+    { ecg: true, heartRate: true, profile: true },
+    {
+      profile: 'pulsebit-sdk139-ecg44',
+      model: 'Pulsebit',
+      checksum: 'preserve',
+      source: {
+        transport: 'ble',
+        targetUserId: userId,
+        connectionId,
+        deviceId: device.id,
+      },
+      native: {
+        profile: 'pulsebit-classic-sdk139',
+        model: 'Pulsebit',
+        device,
+        expectedDeviceId: device.id,
+        expectedInfo: reviewedInfo,
+        responseCounter: 'preserve',
+        sizeReplyBytes: 4,
+        fileName: knownRecordingName,
+      },
     },
-  }),
+  ),
 }).device('board');
 await board.start({}); // INFO -> complete download -> END -> clean owned close
 const ecg = await board.getEcg();
@@ -42,6 +55,7 @@ For listing or multiple explicit downloads, use `createViatomPulsebit(options)` 
 
 ```ts
 const client = createViatomPulsebit({ ...nativeOptions, source });
+
 try {
   await client.ready;
   const index = await client.listFiles();

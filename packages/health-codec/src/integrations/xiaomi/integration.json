@@ -33,7 +33,7 @@
     },
     {
       "kind": "cloud",
-      "status": "Partner/legacy Health Cloud references need current approved Mi Fitness contracts. No vendor account login, token scraper or cloud poller supplied.",
+      "status": "Partner/earlier Health Cloud references need current approved Mi Fitness contracts. No vendor account login, token scraper or cloud poller supplied.",
       "sources": [
         "source.json",
         "final-source.json"

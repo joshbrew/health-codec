@@ -14,7 +14,11 @@ const runtime = await inspectDsiSdkRuntime({
   librarySha256: host.trustedDsiSha256,
   expectedApiVersion: host.expectedDsiApiVersion,
 });
-inspect(runtime.apiVersionBytes, runtime.availableExports, runtime.missingExports);
+inspect(
+  runtime.apiVersionBytes,
+  runtime.availableExports,
+  runtime.missingExports,
+);
 ```
 
 These are trusted host settings. HTTP request bodies must not select executable

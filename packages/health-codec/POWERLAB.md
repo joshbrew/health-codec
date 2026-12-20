@@ -11,8 +11,8 @@ Prepare the source outside this adapter: run a licensed/registered LabChart 8, o
 Native prerequisites are an explicitly selected existing Windows Python 3.10–3.15 executable and host-installed **pywin32==312**. Install those only for this chosen route; importing either JavaScript entry starts or installs nothing. Event subscription also needs the source's registered COM type information and pywin32's normal generated-class cache. No source registration or global runtime installation is performed by health-codec.
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { labChartDevice } from "health-codec-node/powerlab";
+import { createHealthApi } from 'health-codec/api';
+import { labChartDevice } from 'health-codec-node/powerlab';
 
 const board = createHealthApi({
   board: labChartDevice(
@@ -20,25 +20,25 @@ const board = createHealthApi({
       ppg: [
         {
           channelNumber: 1,
-          label: "Host-selected PPG",
-          unit: "configured-unit",
+          label: 'Host-selected PPG',
+          unit: 'configured-unit',
         },
       ],
-      emg: [{ channelNumber: 2, label: "Host-selected EMG" }],
+      emg: [{ channelNumber: 2, label: 'Host-selected EMG' }],
     },
     {
-      pythonExecutable: "C:/path/to/python.exe",
-      documentFullName: "C:/records/session.adicht",
+      pythonExecutable: 'C:/path/to/python.exe',
+      documentFullName: 'C:/records/session.adicht',
       recordNumber: 1,
       source: {
-        targetUserId: "owner",
-        connectionId: "selected-record",
-        deviceId: "selected-document",
-        transport: "labchart-com",
+        targetUserId: 'owner',
+        connectionId: 'selected-record',
+        deviceId: 'selected-document',
+        transport: 'labchart-com',
       },
     },
   ),
-}).device("board");
+}).device('board');
 
 await board.start({});
 const ppg = await board.getPpg();
@@ -81,17 +81,34 @@ The C# example explicitly uses recordNumber−1 for `GetRecordSecsPerTick`, whil
 An aggregate native reading contains:
 
 ```ts
-{
-  kind:'waveform', source,
-  documentBefore, documentAfter,
-  recordNumber, startTick, tickCount, secondsPerTick,
-  mode:'record-snapshot'|'follow-record', done:boolean,
-  channels:[{
-    channelNumber,
-    values:Float64Array,
-    raw:{request:{dataType:0, channelNumber, recordNumber, startTick, tickCount}, result:number[]}
-  }]
-}
+const waveform = {
+  kind: 'waveform',
+  source,
+  documentBefore,
+  documentAfter,
+  recordNumber,
+  startTick,
+  tickCount,
+  secondsPerTick,
+  mode: 'record-snapshot', // or 'follow-record'
+  done,
+  channels: [
+    {
+      channelNumber,
+      values,
+      raw: {
+        request: {
+          dataType: 0,
+          channelNumber,
+          recordNumber,
+          startTick,
+          tickCount,
+        },
+        result,
+      },
+    },
+  ],
+};
 ```
 
 `result` preserves the original post-pywin32 numeric return order, including NaN, infinity and signed zero. `values` is its owned float64 representation, checked against every original numeric result. Python COM VARIANT/VARTYPE wrappers are not serialized as SDK objects. Unexpected nonnumeric values are rejected rather than coerced to zero or a string. Native return length can differ from requested tick count and remains visible.
@@ -99,12 +116,17 @@ An aggregate native reading contains:
 A successful common getter returns `data.ppg`/`data.eeg`/etc with:
 
 ```ts
-{
-  metric:'ppg', source, recordNumber,
-  requestedTickRange:{startTick, tickCount}, secondsPerTick,
-  valueGrid:'native-COM-return-order', acquisitionTime:'not-provided', done,
-  channels:[{channelNumber, label?, unit?, values:Float64Array}]
-}
+const ppg = {
+  metric: 'ppg',
+  source,
+  recordNumber,
+  requestedTickRange: { startTick, tickCount },
+  secondsPerTick,
+  valueGrid: 'native-COM-return-order',
+  acquisitionTime: 'not-provided',
+  done,
+  channels: [{ channelNumber, label, unit, values }],
+};
 ```
 
 The getter's `raw` is the complete native aggregate reading, including unselected channels, both original document snapshots and every exact native request/result. Per-getter/stream declarations retain their actual raw type: waveform calls expose `LabChartReading`, events expose `LabChartEventReading`. There is one application wire representation, the existing canonical graph wire v1; float64/IEEE values and raw arrays survive gateway/HTTP transport.
@@ -138,12 +160,17 @@ Pass literal `events:true` to subscribe and add the common `getEvents` handle. W
 The native queue retains original primitive args and a local monotonic callback sequence. This sequence is delivery order, not device time. Additional primitive args are retained rather than assigned a guessed meaning; unsupported object-valued args fail explicitly. Only a correctly shaped comment callback with integer native block/tick coordinates becomes a canonical `HealthEvent`:
 
 ```ts
-{
-  clock:{kind:'device', value:tickIndex, unit:'labchart-record-tick',
-         clockId:'labchart-native-block:<JSON owner/connection/device/native-block tuple>'},
-  code:{system:'adinstruments:labchart-event', value:'OnCommentAdded'},
-  channel:channelIndex
-}
+const event = {
+  clock: {
+    kind: 'device',
+    value: tickIndex,
+    unit: 'labchart-record-tick',
+    clockId:
+      'labchart-native-block:<JSON owner/connection/device/native-block tuple>',
+  },
+  code: { system: 'adinstruments:labchart-event', value: 'OnCommentAdded' },
+  channel: channelIndex,
+};
 ```
 
 No zero/one-based conversion is guessed for callback indices, and no UTC/receipt clock is substituted. Clockless notifications remain raw. The full event reading, including original comment text and all other callbacks, is the common getter's `raw`; `data.events` is the shared `HealthEventBatch<LabChartNativeEvent>`: `{data:{events:[...]}, raw:[...native callbacks], done:false}`. Its canonical rows contain only clock-bearing comments; `done:false` does not assert an end for this ongoing callback source. Advanced registered digital/guideline/event-data callbacks and historical comment enumeration are not implemented by this basic subscription.

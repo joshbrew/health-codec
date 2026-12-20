@@ -10,23 +10,35 @@ additional exports remain separately scoped. [Route evidence](kistler-step2-audi
 ## Browser or host connector
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {kistlerDatDevice,openKistlerDat} from 'health-codec/files/kistler';
+import { createHealthApi } from 'health-codec/api';
+import {
+  kistlerDatDevice,
+  openKistlerDat,
+} from 'health-codec/files/kistler';
 
-const plate=createHealthApi({
-  plate:kistlerDatDevice({activity:true,profile:true},{
-    connect:(blob,signal)=>openKistlerDat(blob,{
-      profile:'observed-dll1-planar-f32-le',source:authorizedSource,signal,
-    }),
-  }),
+const plate = createHealthApi({
+  plate: kistlerDatDevice(
+    { activity: true, profile: true },
+    {
+      connect: (blob, signal) =>
+        openKistlerDat(blob, {
+          profile: 'observed-dll1-planar-f32-le',
+          source: authorizedSource,
+          signal,
+        }),
+    },
+  ),
 }).device('plate');
 await plate.start(blob);
+
 try {
-  const profile=await plate.getProfile(); // no sample read
+  const profile = await plate.getProfile(); // no sample read
   for await (const reading of plate.stream('activity')) {
-    if(reading.status==='ok') await save(reading.raw);
+    if (reading.status === 'ok') await save(reading.raw);
   }
-} finally { await plate.disconnect(); }
+} finally {
+  await plate.disconnect();
+}
 ```
 
 `blob`, `authorizedSource` and `save` are application-owned. The same factory
@@ -94,18 +106,25 @@ Late connector completion after cancellation is closed before exposure.
 ## Optional readonly Node owner
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {kistlerDatDevice} from 'health-codec-node/kistler';
+import { createHealthApi } from 'health-codec/api';
+import { kistlerDatDevice } from 'health-codec-node/kistler';
 
-const plate=createHealthApi({
-  plate:kistlerDatDevice({activity:true,profile:true},{
-    path:authorizedAbsolutePath,
-    profile:'observed-dll1-planar-f32-le',source:authorizedSource,
-  }),
+const plate = createHealthApi({
+  plate: kistlerDatDevice(
+    { activity: true, profile: true },
+    {
+      path: authorizedAbsolutePath,
+      profile: 'observed-dll1-planar-f32-le',
+      source: authorizedSource,
+    },
+  ),
 }).device('plate');
 await plate.start({}); // path/source/mapping/limits are fixed on the host
-try { await save(await plate.getActivity()); }
-finally { await plate.disconnect(); }
+try {
+  await save(await plate.getActivity());
+} finally {
+  await plate.disconnect();
+}
 ```
 
 Importing/registration creates no worker, file descriptor or backend download.

@@ -8,6 +8,8 @@
 
 Independent native packet decoder. Physical firmware, radio and optical calibration pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { profileBleDevice } from "health-codec/api/local/profile-ble"
 ~~~

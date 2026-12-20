@@ -4,24 +4,38 @@ Import only `health-codec/local/apple-gamecontroller`. The JavaScript contract a
 
 ```js
 import { createHealthApi } from 'health-codec/api';
-import { createWebKitGameControllerHapticsBridge, discoverGameControllers,
-  gameControllerHapticsDevice } from 'health-codec/local/apple-gamecontroller';
+import {
+  createWebKitGameControllerHapticsBridge,
+  discoverGameControllers,
+  gameControllerHapticsDevice,
+} from 'health-codec/local/apple-gamecontroller';
 
 const bridge = createWebKitGameControllerHapticsBridge(window); // explicitly installed native host
 const controllers = await discoverGameControllers(bridge);
 // Present inventory to your user; persist neither the array index nor these connection IDs.
-const selected = controllers.find(c => c.id === selectedControllerId);
-if (!selected?.supportedLocalities.some(l => l.id === selectedLocalityId))
-  throw new Error('Choose a connected controller and one of its reported localities');
-const controller = createHealthApi({ controller: gameControllerHapticsDevice({
-  bridge, target: { controllerId: selected.id, localityId: selectedLocalityId },
-  onEvent(event) { console.log(event.kind, event.controllerId, event.localityId); }
-}) }).device('controller');
+const selected = controllers.find((c) => c.id === selectedControllerId);
+if (!selected?.supportedLocalities.some((l) => l.id === selectedLocalityId))
+  throw new Error(
+    'Choose a connected controller and one of its reported localities',
+  );
+const controller = createHealthApi({
+  controller: gameControllerHapticsDevice({
+    bridge,
+    target: { controllerId: selected.id, localityId: selectedLocalityId },
+    onEvent(event) {
+      console.log(event.kind, event.controllerId, event.localityId);
+    },
+  }),
+}).device('controller');
 await controller.start({}); // ownership only; no output probe
-const prepared = await controller.command('prepare', { ahap: {
-  Version: 1, Pattern: [{ Event: { EventType: 'HapticTransient', Time: 0 } }]
-}});
-if (prepared.status === 'ok') await controller.command('play', prepared.data);
+const prepared = await controller.command('prepare', {
+  ahap: {
+    Version: 1,
+    Pattern: [{ Event: { EventType: 'HapticTransient', Time: 0 } }],
+  },
+});
+if (prepared.status === 'ok')
+  await controller.command('play', prepared.data);
 await controller.disconnect();
 ```
 

@@ -32,29 +32,47 @@ Registration, permitted product use, consent, privacy and retention remain host
 responsibilities; technical route coverage does not confer those rights.
 
 ```js
-import {createConcept2Provider} from 'health-codec/cloud/concept2';
-import {createCloudEngine} from 'health-codec/cloud';
-import {createNodeCloudStore} from 'health-codec/cloud/node';
+import { createConcept2Provider } from 'health-codec/cloud/concept2';
+import { createCloudEngine } from 'health-codec/cloud';
+import { createNodeCloudStore } from 'health-codec/cloud/node';
 
 const provider = createConcept2Provider({
   environment: 'production',
-  authentication: {kind: 'personal-token'},
+  authentication: { kind: 'personal-token' },
   scopes: ['user:read', 'results:read'],
 });
 const store = await createNodeCloudStore({
   path: hostConfig.absoluteDatabasePath,
   encryptionKey: hostSecrets.databaseKey32Bytes,
 });
-const engine = createCloudEngine({providers: [provider], store,
-  authorize: hostAuthorizationPolicy}); // caller, owner/participant, action,
-                                        // current consent and permitted use
-const target = {id: 'own-concept2', providerId: 'concept2', environment: 'production',
-  ownerId: signedInOwnerId, targetUserId: participantId};
-await engine.link({principalId: signedInOwnerId, target,
-  credential: {kind: 'personal-token', accessToken: hostSecrets.concept2PersonalToken,
-    scopes: ['user:read', 'results:read']}});
-await engine.schedule({principalId: signedInOwnerId, accountId: target.id,
-  metric: 'results', everyMs: 3600000});
+const engine = createCloudEngine({
+  providers: [provider],
+  store,
+  authorize: hostAuthorizationPolicy,
+}); // caller, owner/participant, action,
+// current consent and permitted use
+const target = {
+  id: 'own-concept2',
+  providerId: 'concept2',
+  environment: 'production',
+  ownerId: signedInOwnerId,
+  targetUserId: participantId,
+};
+await engine.link({
+  principalId: signedInOwnerId,
+  target,
+  credential: {
+    kind: 'personal-token',
+    accessToken: hostSecrets.concept2PersonalToken,
+    scopes: ['user:read', 'results:read'],
+  },
+});
+await engine.schedule({
+  principalId: signedInOwnerId,
+  accountId: target.id,
+  metric: 'results',
+  everyMs: 3600000,
+});
 // engine.start() explicitly starts scheduling. Stop engine and close store at exit.
 ```
 
@@ -69,7 +87,7 @@ Request only `user:read` and, if needed, `results:read`. Write scopes are delibe
 excluded even though the upstream treats them as including read permission. An
 omitted upstream scope can default to `results:write`, so the provider **always**
 sends the explicit comma-separated read scope on authorization, token exchange
-and refresh. It never relies on that legacy default.
+and refresh. It never relies on that earlier default.
 
 OAuth uses the shared single-use ten-minute state transaction bound to the host
 principal/account/redirect, a confidential host secret and S256 parameters. The

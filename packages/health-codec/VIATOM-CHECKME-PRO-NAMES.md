@@ -4,19 +4,24 @@ ECG,daily-check and sleep list rows now expose **`recordingName:string|null`**,m
 
 ```js
 import {
-  createViatomCheckmePro, openViatomCheckmeProLog,
+  createViatomCheckmePro,
+  openViatomCheckmeProLog,
 } from 'health-codec/local/viatom';
 
 const session = createViatomCheckmePro(reviewedNativeSetup);
 let index;
+
 try {
   await session.ready;
   const file = await session.readLog({ kind: 'ecg' });
   index = openViatomCheckmeProLog(file.bytes, {
-    profile: 'checkme-pro-fixed-records-v1', selection: { kind: 'ecg' }, checksum: 'preserve',
+    profile: 'checkme-pro-fixed-records-v1',
+    selection: { kind: 'ecg' },
+    checksum: 'preserve',
   });
   const row = chooseRecord(index.readBlock().records); // application selection
-  if (row.recordingName === null) throw new Error('Invalid native recording date');
+  if (row.recordingName === null)
+    throw new Error('Invalid native recording date');
   const recording = await session.readFile(row.recordingName);
   consumeRecordingBytes(recording.bytes);
 } finally {

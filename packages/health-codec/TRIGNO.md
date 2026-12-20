@@ -2,7 +2,7 @@
 
 `health-codec/local/trigno` implements the public Trigno TCP protocol independently.
 `health-codec-node/trigno` owns its sockets, framing and float decoding in one
-worker. It covers the documented modern and legacy port layouts, native status/
+worker. It covers the documented modern and earlier port layouts, native status/
 configuration queries and explicitly owned acquisition. No vendor SDK binary,
 account or license key is bundled. A compatible installed Trigno SDK Server/TCU
 and physical base are still required for actual hardware use.
@@ -21,6 +21,7 @@ const health = createHealthApi({
   muscles: trignoDevice({ emg: 'primary', accelerometer: 'aux' }),
 });
 const muscles = health.device('muscles');
+
 try {
   const setup = await muscles.setup({
     source: authorizedWholeBaseSource,
@@ -29,12 +30,15 @@ try {
   });
   if (setup.status !== 'ready') throw new Error('Base unavailable');
   const reading = await muscles.getData({
-    emg: undefined, accelerometer: undefined,
+    emg: undefined,
+    accelerometer: undefined,
   });
   if (reading.status === 'complete') {
     consume(reading.data.emg, reading.data.accelerometer);
   }
-} finally { await muscles.disconnect(); }
+} finally {
+  await muscles.disconnect();
+}
 ```
 
 Metric-to-port mapping is explicit. A primary port may carry EMG, EKG or another
@@ -95,13 +99,11 @@ changing the format during capture.
 | --- | --- | --- | --- |
 | `primary` | 50043 | 16 | Queried max EMG samples / frame interval |
 | `aux` | 50044 | 144 | Queried max AUX samples / frame interval |
-| `legacyPrimary` | 50041 | 16 | Host supplies the exact transported legacy rate |
-| `legacyAux` | 50042 | 48 | Host supplies the exact transported legacy rate |
+| 16-channel primary | 50041 | 16 | Host supplies the exact transported earlier rate |
+| 48-channel auxiliary | 50042 | 48 | Host supplies the exact transported earlier rate |
 
-Legacy output has different sensor eligibility/layout and may duplicate modern
-data. It is not silently merged with modern ports. Configure a legacy route with
-`legacySampleRates: { legacyPrimary: observedRate }`; no modern rate is guessed
-for it. Standalone native options use `ports: ['primary', 'aux']`. Common factory
+Earlier output has different sensor eligibility/layout and may duplicate modern
+data. It is not silently merged with modern ports. Specify the observed sample rate for each of these ports. Standalone native options use `ports: ['primary', 'aux']`. Common factory
 ports come from its metric mapping, so they are not repeated in setup.
 
 The manual describes Avanti/Snap/Spring/EKG/Mini, Duo, Quattro/Galileo, FSR,

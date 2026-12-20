@@ -8,6 +8,8 @@
 
 Typed read/event/storage fixtures checked. Approved app, account, partner scope and hardware acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { whoopDevice } from "health-codec/api/sources"
 ~~~
@@ -34,10 +36,17 @@ Zero third-party runtime dependencies; no old Fitbit/device-decoder implementati
 is imported. [Current overall coverage](../../../COVERAGE.md).
 
 ```js
-import { createWhoopProvider, createWhoopDataClient, revokeWhoopAccess,
-  whoopScopes, whoopCollections } from 'health-codec/cloud/whoop';
-import { createWhoopPartnerReadClient, verifyWhoopPartnerWebhook }
-  from 'health-codec/cloud/whoop/partner';
+import {
+  createWhoopProvider,
+  createWhoopDataClient,
+  revokeWhoopAccess,
+  whoopScopes,
+  whoopCollections,
+} from 'health-codec/cloud/whoop';
+import {
+  createWhoopPartnerReadClient,
+  verifyWhoopPartnerWebhook,
+} from 'health-codec/cloud/whoop/partner';
 ```
 
 The [22-operation audit](../../../whoop-coverage.json) accounts for every schema operation:
@@ -71,7 +80,7 @@ The token's verified subject comes from `/v2/user/profile/basic`; consequently
 `read:profile` is required even when the host does not store profile records.
 Every data object's returned `user_id` is checked against that subject. The host's
 `targetUserId` is a separately authorized participant, not an arbitrary WHOOP member
-selector. Int64 user/cycle/legacy IDs remain exact decimal strings, including values
+selector. Int64 user/cycle/earlier IDs remain exact decimal strings, including values
 beyond JavaScript's safe integer range. Sleep/workout IDs are canonical lowercase
 UUIDs. V1 IDs are not guessed from V2 UUIDs.
 
@@ -114,22 +123,48 @@ import { createNodeCloudStore } from 'health-codec/cloud/node';
 import { createWhoopProvider } from 'health-codec/cloud/whoop';
 
 const provider = createWhoopProvider({
-  clientId, clientSecret, redirectUri,
-  historyStartMs: Date.parse('2025-01-01T00:00:00Z')
+  clientId,
+  clientSecret,
+  redirectUri,
+  historyStartMs: Date.parse('2025-01-01T00:00:00Z'),
 });
-const store = await createNodeCloudStore({ path: absoluteDatabasePath, encryptionKey });
-const engine = createCloudEngine({ providers: [provider], store,
-  authorize: authorizeHealthAccess });
-const flow = await engine.beginAuthorization({ principalId,
-  target: { id: connectionId, providerId: 'whoop', ownerId, targetUserId,
-    environment: 'production' } });
+const store = await createNodeCloudStore({
+  path: absoluteDatabasePath,
+  encryptionKey,
+});
+const engine = createCloudEngine({
+  providers: [provider],
+  store,
+  authorize: authorizeHealthAccess,
+});
+const flow = await engine.beginAuthorization({
+  principalId,
+  target: {
+    id: connectionId,
+    providerId: 'whoop',
+    ownerId,
+    targetUserId,
+    environment: 'production',
+  },
+});
 // Redirect the authenticated caller to flow.authorizationUrl. In the callback:
-const account = await engine.completeAuthorization({ principalId,
-  providerId: 'whoop', state: callbackState, code: callbackCode });
-await engine.enqueue({ principalId, accountId: account.id, metric: 'recoveries' });
+const account = await engine.completeAuthorization({
+  principalId,
+  providerId: 'whoop',
+  state: callbackState,
+  code: callbackCode,
+});
+await engine.enqueue({
+  principalId,
+  accountId: account.id,
+  metric: 'recoveries',
+});
 await engine.runDue();
-const page = await engine.read({ principalId, accountId: account.id,
-  metric: 'recoveries' });
+const page = await engine.read({
+  principalId,
+  accountId: account.id,
+  metric: 'recoveries',
+});
 ```
 
 Client secrets, encryption keys, OAuth state and raw data stay on the host. Supply
@@ -260,7 +295,7 @@ ctx.request, accessToken: ctx.credential.accessToken })`. It exposes `list(metri
 `sleepForCycle(id)`, `recoveryForCycle(id)`, `profile()`, `bodyMeasurements()` and
 `mapActivity(v1Id)`. Every documented consumer read route is available. Positive
 int64 IDs may be supplied as exact decimal strings; unsafe Number IDs are rejected.
-Migration mapping is the sole implemented `/v1/` utility, not a legacy data client.
+Migration mapping is the sole implemented `/v1/` utility, not a earlier data client.
 
 `revokeWhoopAccess({ request, accessToken })` explicitly calls DELETE
 `/v2/user/access` and expects 204/null. WHOOP says this also stops user webhooks.
@@ -280,16 +315,21 @@ do not authorize it. Do not equate its UUID patient/resource IDs to consumer use
 
 ```js
 const partner = createWhoopPartnerReadClient({
-  clientId: partnerClientId, clientSecret: partnerClientSecret,
+  clientId: partnerClientId,
+  clientSecret: partnerClientSecret,
   request: controlledJsonRequest,
   authorize: authorizePartnerResource,
   // Optional: a separate controlled binary transport, described below.
-  requestBytes: controlledBinaryRequest
+  requestBytes: controlledBinaryRequest,
 });
 const requisition = await partner.requisition(authorizedRequisitionId);
-const serviceRequest = await partner.serviceRequest(authorizedServiceRequestId);
+const serviceRequest = await partner.serviceRequest(
+  authorizedServiceRequestId,
+);
 const metadata = await partner.document(authorizedDocumentId);
-const { bytes, contentType } = await partner.downloadDocument(authorizedDocumentId);
+const { bytes, contentType } = await partner.downloadDocument(
+  authorizedDocumentId,
+);
 partner.close();
 ```
 

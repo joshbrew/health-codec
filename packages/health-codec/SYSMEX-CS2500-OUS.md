@@ -7,25 +7,34 @@ The selected OUS3.02 receive-only software profile is complete **3/3**: source a
 ## Select the profile explicitly
 
 ```js
-import {createHealthApi} from 'health-codec/api';
+import { createHealthApi } from 'health-codec/api';
 import {
-  parseSysmexCs2500Message, sysmexCs2500Device,
-  sysmexCs2500Results, sysmexCs2500PlateletResults,
+  parseSysmexCs2500Message,
+  sysmexCs2500Device,
+  sysmexCs2500Results,
+  sysmexCs2500PlateletResults,
 } from 'health-codec/clinical/sysmex-cs2500';
 
 const profile = 'sysmex-cs2500-ous-3.02-e1394-97';
-const report = parseSysmexCs2500Message(applicationBytes, {profile});
+const report = parseSysmexCs2500Message(applicationBytes, { profile });
 const allResults = sysmexCs2500Results(report);
 const plateletResults = sysmexCs2500PlateletResults(report);
 
-const lab = createHealthApi({lab: sysmexCs2500Device({
-  profile,
-  source: {targetUserId: owner, connectionId: 'lis-feed',
-    deviceId: 'configured-cs2500', transport: 'serial'},
-  mode: 'passive-tap', // Authorized sender mirror; its receiver owns acknowledgments.
-  openPort: signal => openSelectedPort(signal),
-})}).device('lab');
+const lab = createHealthApi({
+  lab: sysmexCs2500Device({
+    profile,
+    source: {
+      targetUserId: owner,
+      connectionId: 'lis-feed',
+      deviceId: 'configured-cs2500',
+      transport: 'serial',
+    },
+    mode: 'passive-tap', // Authorized sender mirror; its receiver owns acknowledgments.
+    openPort: (signal) => openSelectedPort(signal),
+  }),
+}).device('lab');
 await lab.start({});
+
 try {
   const reading = await lab.getEvents();
   if (reading.status === 'ok') {
@@ -33,7 +42,9 @@ try {
       console.log(item.kind, item.parameter, item.result.native.value.raw);
     }
   }
-} finally { await lab.disconnect(); }
+} finally {
+  await lab.disconnect();
+}
 ```
 
 `applicationBytes`, `owner` and `openSelectedPort` are supplied by the host. Parsing consumes exactly one CR-terminated H…L application report. Feed setup uses the same authorized port, source attribution, cancellation and bounded read/cleanup options as the US guide. For direct serial or an accepted TCP connection, select receiver mode and provide the awaited `acceptFrame` policy. The IPU is the TCP client; the caller owns the listener. No new server, backend or device chooser is required by this profile.
@@ -71,13 +82,13 @@ Formats have width six; `-` masks replace numeric digits without removing paddin
 
 The 29 maximum-aggregation references are ADP/ADP2–5 (671–675), APAL-1/APAL-10 (676–677), Epi/Epi2–5 (681–685), Col/Col2–5 (701–705), CPAL-1/CPAL-5 (706–707), Ris/Ris2–5 (711–715), and Ara/Ara2–5 (721–725). Names include the native `%` suffix; units are `%`, format `####.#`. These defaults do not identify a remapped assay or establish device capabilities. Unmatched records remain in the generic results.
 
-`Platelet` carries measurement-completion time; code-less `Superimpose` carries image-creation time. Neither time is converted to UTC or replaced by host receipt time. PNG references are not images or waveform samples: this library does not fetch files, access shares or decode curves. Generic CSV/other references also remain native. Legacy absorbance codes 531–582 are not output after software01-70 according to this source; any received records remain unedited without a legacy decoder.
+`Platelet` carries measurement-completion time; code-less `Superimpose` carries image-creation time. Neither time is converted to UTC or replaced by host receipt time. PNG references are not images or waveform samples: this library does not fetch files, access shares or decode curves. Generic CSV/other references also remain native. Earlier absorbance codes 531–582 are not output after software01-70 according to this source; any received records remain unedited without a earlier decoder.
 
 ## Source and boundary
 
 Primary source: Sysmex, **CS-2500 ASTM Host Interface Specifications for out of US**, Revision3.02, November18,2020, [manufacturer-hosted document](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=777341). The 74-page, 1,078,699-byte PDF has SHA256 `3045e208db72661c96ea6a236d294e213482355016dbdbb4c9def3ef049b08b0`. Only factual mappings and original implementation are packaged; the PDF and vendor software are not redistributed.
 
-Transport and settings: pp13–15/62; record tables: pp22–46; platelet evaluation tables15–17: pp37–38; default platelet references: pp65–66; output/calibration notes: pp73–74. CR after every record and explicitly configured ISO-8859-1 are the selected contract. Serial settings must match the site; 9600/8N1 is one documented choice. Maximum frame text is 63,993 bytes plus seven framing bytes. Legacy E1394-95, no-CR streams, other encodings, CN profiles and unspecified software versions require separate work.
+Transport and settings: pp13–15/62; record tables: pp22–46; platelet evaluation tables15–17: pp37–38; default platelet references: pp65–66; output/calibration notes: pp73–74. CR after every record and explicitly configured ISO-8859-1 are the selected contract. Serial settings must match the site; 9600/8N1 is one documented choice. Maximum frame text is 63,993 bytes plus seven framing bytes. Earlier E1394-95, no-CR streams, other encodings, CN profiles and unspecified software versions require separate work.
 
 Platelet host orders are unsupported by this source. Output depends on IPU evaluation/reaction-curve settings; the library does not alter them. CAL/LOT views reuse the native schema; unexpected comments are retained even where platelet/formula results normally omit them. No ordering, re-analysis, calibration control, clinical interpretation or native acquisition-stop acknowledgment is inferred.
 

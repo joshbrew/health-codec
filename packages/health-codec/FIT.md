@@ -11,7 +11,10 @@ have separate requirements in [GARMIN.md](GARMIN.md).
 import { readFit } from 'health-codec/files/fit';
 
 // Apply the host's owner/participant and file-size policy before reading a file.
-const events = readFit(bytes, { maxBytes: 16 * 1024 * 1024, maxRecords: 250_000 });
+const events = readFit(bytes, {
+  maxBytes: 16 * 1024 * 1024,
+  maxRecords: 250_000,
+});
 for (const event of events) {
   if (event.kind === 'message') {
     console.log(event.fileIndex, event.globalMessage, event.timestamp);
@@ -83,7 +86,7 @@ generated SDK source is bundled.
 ## Integrity and transactional imports
 
 All chained file headers and file CRCs are checked **before** the iterator is
-returned. Header CRC may be absent (12-byte legacy header), explicitly omitted
+returned. Header CRC may be absent (12-byte earlier header), explicitly omitted
 (zero), or valid. Header length governs parsing; extended header bytes survive.
 Unsupported protocol major versions, incomplete files, bad signatures, CRC errors,
 malformed definitions and unexplained trailing bytes fail with `FitError`.
@@ -116,7 +119,7 @@ await readFitInWorker(bytes, {
   signal: abortController.signal,
   async onBatch(events) {
     await stagingStore.append({ ownerId, participantId, sourceId, events });
-  }
+  },
 });
 await stagingStore.commit(); // catch errors above and roll back instead
 ```
@@ -144,9 +147,11 @@ using `node:worker_threads`. In the Node worker entry:
 ```js
 import { parentPort } from 'node:worker_threads';
 import { startFitWorker } from 'health-codec/files/fit/worker';
+
 startFitWorker({
-  postMessage: (message, transfer = []) => parentPort.postMessage(message, transfer),
-  onMessage: listener => parentPort.on('message', listener)
+  postMessage: (message, transfer = []) =>
+    parentPort.postMessage(message, transfer),
+  onMessage: (listener) => parentPort.on('message', listener),
 });
 ```
 

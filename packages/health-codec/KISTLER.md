@@ -11,19 +11,25 @@ or a universal BioWare DAT parser. No driver, vendor DLL, BTK, Python or optiona
 backend is required by the shipped reader.
 
 ```js
-import {openKistlerDat} from 'health-codec/files/kistler';
+import { openKistlerDat } from 'health-codec/files/kistler';
 
 const recording = await openKistlerDat(blob, {
-  profile:'observed-dll1-planar-f32-le',
-  source:{targetUserId:'owner',connectionId:'recording',deviceId:'plate',transport:'file'},
-  batchRows:256,
+  profile: 'observed-dll1-planar-f32-le',
+  source: {
+    targetUserId: 'owner',
+    connectionId: 'recording',
+    deviceId: 'plate',
+    transport: 'file',
+  },
+  batchRows: 256,
 });
+
 try {
   const header = recording.metadata(); // no sample read
   for (let batch; (batch = await recording.read()) !== null;) {
     // Eight original channels, unchanged polarity and units not inferred.
     const firstValueOfChannel3 = batch.values[3 * batch.rows];
-    await save({header, batch, firstValueOfChannel3});
+    await save({ header, batch, firstValueOfChannel3 });
   }
 } finally {
   await recording.close();

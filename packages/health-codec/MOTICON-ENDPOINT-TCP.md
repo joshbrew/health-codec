@@ -10,23 +10,38 @@ protobuf dependency is downloaded.
 ## Local setup
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {moticonEndpointDeviceNode} from 'health-codec-node/moticon/endpoint';
+import { createHealthApi } from 'health-codec/api';
+import { moticonEndpointDeviceNode } from 'health-codec-node/moticon/endpoint';
 
-const insole=createHealthApi({
-  insole:moticonEndpointDeviceNode({activity:true,profile:true},{
-    profile:'opengo-guide-3.4-u16be',
-    source:{targetUserId:'wearer',deviceId:'opengo-app',connectionId:'session-unique-id',transport:'tcp'},
-    tcp:{localAddress:'192.168.1.10',localPort:9999,remote:{address:'192.168.1.20'}},
-  }),
+const insole = createHealthApi({
+  insole: moticonEndpointDeviceNode(
+    { activity: true, profile: true },
+    {
+      profile: 'opengo-guide-3.4-u16be',
+      source: {
+        targetUserId: 'wearer',
+        deviceId: 'opengo-app',
+        connectionId: 'session-unique-id',
+        transport: 'tcp',
+      },
+      tcp: {
+        localAddress: '192.168.1.10',
+        localPort: 9999,
+        remote: { address: '192.168.1.20' },
+      },
+    },
+  ),
 }).device('insole');
 await insole.start({}); // listener ready;the phone may connect afterward
 try {
   console.log(await insole.getProfile()); // no byte read
-  for await(const reading of insole.stream('activity')) {
-    if(reading.status==='ok') await consume(reading.raw.frame.payload,reading.raw);
+  for await (const reading of insole.stream('activity')) {
+    if (reading.status === 'ok')
+      await consume(reading.raw.frame.payload, reading.raw);
   }
-} finally {await insole.disconnect();}
+} finally {
+  await insole.disconnect();
+}
 ```
 
 Replace both example addresses with the laptop's selected interface and the
@@ -45,15 +60,19 @@ does not change the selected device. Registration opens no socket.
 ## Native handles and schema integration
 
 ```js
-import {createMoticonEndpointNode} from 'health-codec-node/moticon/endpoint';
-const session=await createMoticonEndpointNode(hostOptions);
+import { createMoticonEndpointNode } from 'health-codec-node/moticon/endpoint';
+
+const session = await createMoticonEndpointNode(hostOptions);
+
 try {
-  console.log(session.tcp().address(),session.tcp().stats());
-  const reading=await session.read();
+  console.log(session.tcp().address(), session.tcp().stats());
+  const reading = await session.read();
   // Optional application-owned matching vendor schema:
-  const decoded=AuthorizedEndpointMessage.decode(reading.frame.payload);
-  await consumeDecoded(decoded,reading); // original bytes/receipt/source stay available
-} finally {await session.close();}
+  const decoded = AuthorizedEndpointMessage.decode(reading.frame.payload);
+  await consumeDecoded(decoded, reading); // original bytes/receipt/source stay available
+} finally {
+  await session.close();
+}
 ```
 
 `AuthorizedEndpointMessage` is an application-supplied decoder from matching
@@ -81,21 +100,34 @@ trusted device-map module. Set `HEALTH_CODEC_MOTICON_LOCAL_ADDRESS`,
 the server process. It exports one device using the server's scoped identity.
 
 ```js
-import {startHealthDemoWorker} from 'health-codec-node/server';
-const server=await startHealthDemoWorker({
-  moduleUrl:new URL('./node_modules/health-codec-node/examples/moticon-endpoint-devices.mjs',import.meta.url),
-  ownerId:'wearer',deviceIds:['insole'],allowedOrigins:['https://your-app.example'],
-  sockets:false,
+import { startHealthDemoWorker } from 'health-codec-node/server';
+
+const server = await startHealthDemoWorker({
+  moduleUrl: new URL(
+    './node_modules/health-codec-node/examples/moticon-endpoint-devices.mjs',
+    import.meta.url,
+  ),
+  ownerId: 'wearer',
+  deviceIds: ['insole'],
+  allowedOrigins: ['https://your-app.example'],
+  sockets: false,
 });
 // Deliver server.url/token only to the authorized application.
 ```
 
 ```js
-import {connectHealthServer} from 'health-codec/api/remote';
-const client=await connectHealthServer(serverUrl,{token});
-const insole=await client.start('insole',{});
-try {await consume(await insole.getActivity());}
-finally {await insole.disconnect();await client.close();}
+import { connectHealthServer } from 'health-codec/api/remote';
+
+const client = await connectHealthServer(serverUrl, { token });
+
+const insole = await client.start('insole', {});
+
+try {
+  await consume(await insole.getActivity());
+} finally {
+  await insole.disconnect();
+  await client.close();
+}
 ```
 
 The existing server runs acquisition in a Node worker and serializes typed data

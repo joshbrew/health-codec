@@ -3,13 +3,20 @@
 **Sidecar increment 2 complete; Clarius selected baseline 3/3 complete.** These readers complement [raw recording playback](CLARIUS.md). They use the same `health-codec/files/clarius` entry without loading YAML packages, Python, a Clarius SDK or a device connection. The [Cast callback adapter](CLARIUS-CAST.md) and [optional native SDK host](CLARIUS-NATIVE.md) are separate selections. [Source pins](src/integrations/clarius/sidecar-source.json) · [sidecar increment audit](clarius-step2-audit.json).
 
 ```js
-import {parseClariusMetadata, checkClariusMetadata, openClariusRaw}
-  from 'health-codec/files/clarius';
+import {
+  parseClariusMetadata,
+  checkClariusMetadata,
+  openClariusRaw,
+} from 'health-codec/files/clarius';
 
 const metadata = parseClariusMetadata(selectedMetadataText);
-const recording = await openClariusRaw(selectedRawFile, {kind: 'rf'});
+const recording = await openClariusRaw(selectedRawFile, { kind: 'rf' });
 checkClariusMetadata(recording.header, metadata); // Explicit same-capture structural check.
-console.log(metadata.native.probe, metadata.native.lines, metadata.native.roi);
+console.log(
+  metadata.native.probe,
+  metadata.native.lines,
+  metadata.native.roi,
+);
 console.log(metadata.quantities['sampling rate']); // E.g. {value:60,unit:'MHz',raw:'60 MHz'}.
 await recording.close();
 ```
@@ -38,10 +45,10 @@ The supported dialect is the manufacturer's string-keyed block/flow maps, sequen
 ## IMU: all fields, one record per demand
 
 ```js
-import {openClariusSidecar} from 'health-codec/files/clarius';
+import { openClariusSidecar } from 'health-codec/files/clarius';
 
 const imu = await openClariusSidecar('imu', selectedImuFile, {
-  onRecord: async record => {
+  onRecord: async (record) => {
     await saveSample(record.native, record.timestampNs); // Your callback.
   },
 });
@@ -49,7 +56,10 @@ const sample = await imu.read();
 if (sample.record) {
   console.log(sample.record.accelerometer, sample.record.gyroscope);
   console.log(sample.record.magnetometer.unit); // 'unresolved' by default.
-  console.log(sample.record.native.orientation, sample.record.native.temperature);
+  console.log(
+    sample.record.native.orientation,
+    sample.record.native.temperature,
+  );
 }
 await imu.close();
 ```
@@ -63,16 +73,21 @@ Timestamps are exact integer nanoseconds in bigint, with no inferred epoch, fixe
 ## Familiar device handles
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {clariusSidecarDevice} from 'health-codec/files/clarius';
+import { createHealthApi } from 'health-codec/api';
+import { clariusSidecarDevice } from 'health-codec/files/clarius';
 
-const api = createHealthApi({imu: clariusSidecarDevice('imu', {
-  open: ({file}, signal) => ({input: file}),
-})});
-const device = await api.device('imu').start({file: selectedImuFile});
+const api = createHealthApi({
+  imu: clariusSidecarDevice('imu', {
+    open: ({ file }, signal) => ({ input: file }),
+  }),
+});
+const device = await api.device('imu').start({ file: selectedImuFile });
 const result = await device.getEvents(); // One complete correlated IMU record.
 if (result.status === 'ok' && result.data.events) {
-  console.log(result.data.events.accelerometer, result.data.events.native.orientation);
+  console.log(
+    result.data.events.accelerometer,
+    result.data.events.native.orientation,
+  );
   console.log(result.raw.record.raw); // Exact native document slice.
 }
 await device.disconnect();

@@ -8,6 +8,8 @@
 
 Selected codecs and shared browser/Capacitor acquisition checked. Product-specific firmware and proprietary extensions need acceptance.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { standardBleDevice } from "health-codec/api/local/standard-ble"
 import { heartRateDevice } from "health-codec/api/local/heart-rate"
@@ -52,7 +54,10 @@ These are characteristic implementations, not a product compatibility certificat
 ## Connect
 
 ```js
-import { connectStandardBle, standardBleProfiles } from 'health-codec/local/standard';
+import {
+  connectStandardBle,
+  standardBleProfiles,
+} from 'health-codec/local/standard';
 
 // Invoke directly from a user gesture when opening the browser chooser.
 const session = await connectStandardBle({
@@ -65,7 +70,7 @@ const session = await connectStandardBle({
     }
   },
   onError: console.error,
-  onDisconnect: reason => console.log(reason)
+  onDisconnect: (reason) => console.log(reason),
 });
 console.log(session.features['blood-pressure']);
 await session.close();
@@ -81,25 +86,30 @@ Inject an already-authorized `device` or a structural `bluetooth` implementation
 
 ```js
 import {
-  connectStandardBle, createFitnessMachineProfile, currentGssLayout,
-  FitnessRecordAssembler
+  connectStandardBle,
+  createFitnessMachineProfile,
+  currentGssLayout,
+  FitnessRecordAssembler,
 } from 'health-codec/local/standard';
 
 const assembler = new FitnessRecordAssembler(); // One instance per session/profile.
 const session = await connectStandardBle({
   profiles: [createFitnessMachineProfile('indoor-bike', currentGssLayout)],
-  targetUserId: 'participant-A', connectionId: crypto.randomUUID(),
+  targetUserId: 'participant-A',
+  connectionId: crypto.randomUUID(),
   onMeasurement({ measurement }) {
     if (measurement.kind !== 'fitness-machine') return;
     const record = assembler.push(measurement);
     if (record) console.log(record.fields.cadence); // raw, value, unit, status
   },
-  onDisconnect() { assembler.reset(); },
-  onError: console.error
+  onDisconnect() {
+    assembler.reset();
+  },
+  onError: console.error,
 });
 ```
 
-Select the wire layout explicitly. `currentGssLayout` follows the dated **2026-09-09 GATT Supplement**: uint8 resistance, uint16 treadmill pace in seconds/500 m, and treadmill MET in units. `legacyFitnessLayout` expresses a common older vendor layout: signed int16 resistance in tenths, uint8 treadmill pace in tenths of minutes/km, and treadmill MET in tenths. It is a selectable compatibility format, not a claim that every older device follows it. The three fields can also be selected individually with `FitnessWireLayout` using the device's documentation. Other quantities follow the dated supplement; devices with additional differences need an explicit custom codec. The implementation never guesses widths from remaining bytes or retries another interpretation after a malformed packet.
+Select the wire layout explicitly. `currentGssLayout` follows the dated **2026-09-09 GATT Supplement**: uint8 resistance, uint16 treadmill pace in seconds/500 m, and treadmill MET in units. The alternate fitness layout follows an earlier vendor convention: signed int16 resistance in tenths, uint8 treadmill pace in tenths of minutes/km, and treadmill MET in tenths. It is a selectable compatibility format, not a claim that every older device follows it. The three fields can also be selected individually with `FitnessWireLayout` using the device's documentation. Other quantities follow the dated supplement; devices with additional differences need an explicit custom codec. The implementation never guesses widths from remaining bytes or retries another interpretation after a malformed packet.
 
 Every fitness output is a **notification fragment** with `moreData`, original flags and receipt time. Optional fields absent in that notification stay absent. The optional assembler merges only a single record and keeps its exact fragments. It requires elapsed time on every split fragment, identical repeated elapsed time, consistent machine identity, nondecreasing receipts, a maximum 2-second receipt span and at most 16 fragments (configurable within hard bounds). Conflicting duplicate fields, budget violations and ambiguous identity reset state and throw. It never carries values from prior records. Reset on a packet error or disconnect if using a custom handling policy. FTMS has no transaction IDs: missing notifications or consecutive records with identical elapsed seconds cannot always be detected. Record assembly is not a loss-free transport guarantee.
 
@@ -146,18 +156,23 @@ notification/indication delivery and feature decoder where one exists.
 All work with `connectStandardBle` and the common `standardBleDevice` factory:
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {standardBleDevice} from 'health-codec/api/local-sources';
-import {standardSensorProfiles} from 'health-codec/local/standard';
-const health=createHealthApi({meter:standardBleDevice({glucose:standardSensorProfiles.glucose})});
-const meter=health.device('meter');
-await meter.setup({targetUserId,connectionId,bluetooth}); // explicit native/browser adapter
+import { createHealthApi } from 'health-codec/api';
+import { standardBleDevice } from 'health-codec/api/local-sources';
+import { standardSensorProfiles } from 'health-codec/local/standard';
+
+const health = createHealthApi({
+  meter: standardBleDevice({ glucose: standardSensorProfiles.glucose }),
+});
+const meter = health.device('meter');
+await meter.setup({ targetUserId, connectionId, bluetooth }); // explicit native/browser adapter
 // Start consuming before issuing a history request; otherwise a bounded callback
 // queue can fill while the device is emitting records.
-const stream=meter.stream('glucose');
-const first=stream.next();
-const completion=meter.api.connection().requestRecords('glucose',{mode:'records',operator:'last'});
-const reading=await first;
+const stream = meter.stream('glucose');
+const first = stream.next();
+const completion = meter.api
+  .connection()
+  .requestRecords('glucose', { mode: 'records', operator: 'last' });
+const reading = await first;
 await completion;
 await stream.return();
 await meter.disconnect();

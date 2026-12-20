@@ -8,6 +8,8 @@
 
 Actual native/browser proofs and selected baseline checked. Proprietary folders/.nirs, controls and current hardware remain limited/gated.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { nirxDevice } from "health-codec/local/nirx"
 import { nirxGatewayDevice } from "health-codec/local/nirx"

@@ -15,21 +15,40 @@ The new session does not inherit the reference implementation's write polling in
 The host supplies verified channel numbers for its selected model. Channel numbers are discovered from the sensor mask; neither an advertised name nor a string such as “ECG” automatically chooses a channel or unit.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {requestGoDirectBluetoothDevice, goDirectDevice} from 'health-codec/local/vernier';
+import { createHealthApi } from 'health-codec/api';
+import {
+  requestGoDirectBluetoothDevice,
+  goDirectDevice,
+} from 'health-codec/local/vernier';
 
 // Inside a user gesture. Inject an initialized Capacitor Bluetooth adapter here if needed.
 const selected = await requestGoDirectBluetoothDevice();
-const board = createHealthApi({board:goDirectDevice({ecg:verifiedEcgChannel}, {
-  device:selected, expectedDeviceId:selected.id, periodUs:10000,
-  source:{targetUserId:'authorized-owner',connectionId:'session-1',deviceId:'registered-sensor',transport:'bluetooth'}
-})}).device('board');
+const board = createHealthApi({
+  board: goDirectDevice(
+    { ecg: verifiedEcgChannel },
+    {
+      device: selected,
+      expectedDeviceId: selected.id,
+      periodUs: 10000,
+      source: {
+        targetUserId: 'authorized-owner',
+        connectionId: 'session-1',
+        deviceId: 'registered-sensor',
+        transport: 'bluetooth',
+      },
+    },
+  ),
+}).device('board');
 await board.start({});
+
 try {
   for await (const reading of board.stream('ecg')) {
-    if (reading.status === 'ok') await consume(reading.data.ecg,reading.raw);
+    if (reading.status === 'ok')
+      await consume(reading.data.ecg, reading.raw);
   }
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 Setup selects no additional device: it opens the already granted transport, performs the native initialization handshake, reads status/device information/default and available masks, queries every available channel (including 31), validates the host's requested channels and period, sets that period, and starts the union once. Remote setup arguments cannot replace the host's source owner, link, channel map or period. There is no silent selection of default channels, period clamping, mutually exclusive channel removal, or automatic reconnect.
@@ -39,16 +58,24 @@ Map `ecg`, `emg`, `ppg`, `heartRate`, `eda`, `respiration`, `temperature`, `pres
 ## Inspect first or manage acquisition directly
 
 ```js
-import {openGoDirect} from 'health-codec/local/vernier';
-const native = await openGoDirect({device:selected,expectedDeviceId:selected.id,source});
+import { openGoDirect } from 'health-codec/local/vernier';
+
+const native = await openGoDirect({
+  device: selected,
+  expectedDeviceId: selected.id,
+  source,
+});
+
 try {
   const inventory = native.metadata(); // Full typed initial discovery snapshot, with raw replies.
-  await native.start({channels:verifiedChannels,periodUs:10000});
+  await native.start({ channels: verifiedChannels, periodUs: 10000 });
   for (;;) {
     const reading = await native.next();
     await consumeNative(reading); // Dispatch on packet.kind, then measurementType/channel.
   }
-} finally { await native.close(); }
+} finally {
+  await native.close();
+}
 ```
 
 Without `acquisition`, native setup performs the handshake/discovery only and does not start measurements. `createGoDirect(options)` returns immediately with a `ready` promise so the common coordinator can cancel a pending open. `openGoDirect(options)` awaits readiness and closes the owned transport on failure. On a common handle, use `board.api.connection()` for this same native session; there is one native-tools location. The common `.api.stats()` and `.api.lastCloseResult` add shared cursor/cleanup diagnostics.
@@ -110,8 +137,13 @@ Bluetooth uses the documented Go Direct service/command/response UUIDs. The user
 ```js
 const hidDevice = await requestGoDirectHidDevice(); // User gesture; VID 08f7 / PID 0010.
 const native = await openGoDirect({
-  hid:{device:hidDevice,reportId:verifiedOutputReportId,inputReportId:verifiedInputReportId},
-  expectedDeviceId:'host-hid-selection',source
+  hid: {
+    device: hidDevice,
+    reportId: verifiedOutputReportId,
+    inputReportId: verifiedInputReportId,
+  },
+  expectedDeviceId: 'host-hid-selection',
+  source,
 });
 ```
 

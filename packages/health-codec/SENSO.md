@@ -11,12 +11,14 @@ The [canonical common definition](SENSO-DEVICE.md) is available from `health-cod
 ## Decode a packet or TCP stream
 
 ```ts
-import {decodeSensoMessage,SensoDecoder} from 'health-codec/local/senso';
-const frame = decodeSensoMessage(bytes,{protocol:'dk3'}); // Complete UDP payload.
-if(frame.kind==='raw_data') console.log(frame.packet.data.imu_0);
-if(frame.kind==='position') console.log(frame.packet.data.ts,frame.packet.data.palm);
-const decoder = new SensoDecoder({protocol:'dk3'});
-for(const frame of decoder.push(tcpChunk)) onFrame(frame);
+import { decodeSensoMessage, SensoDecoder } from 'health-codec/local/senso';
+
+const frame = decodeSensoMessage(bytes, { protocol: 'dk3' }); // Complete UDP payload.
+if (frame.kind === 'raw_data') console.log(frame.packet.data.imu_0);
+if (frame.kind === 'position')
+  console.log(frame.packet.data.ts, frame.packet.data.palm);
+const decoder = new SensoDecoder({ protocol: 'dk3' });
+for (const frame of decoder.push(tcpChunk)) onFrame(frame);
 decoder.finish(); // On source EOF;reject an unterminated record.
 ```
 
@@ -46,10 +48,11 @@ A geometrically grown reusable buffer and one owned copy per completed frame avo
 ## Native command encoding
 
 ```ts
-import {encodeSensoCommand} from 'health-codec/local/senso';
+import { encodeSensoCommand } from 'health-codec/local/senso';
+
 const command = encodeSensoCommand(
-  {type:'vibration',data:{type:'index',code:'20 21 22'}},
-  {protocol:'dk3',transport:'udp'},
+  { type: 'vibration', data: { type: 'index', code: '20 21 22' } },
+  { protocol: 'dk3', transport: 'udp' },
 );
 // command.bytes are native JSON. This function does not dispatch them.
 ```

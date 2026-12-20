@@ -13,26 +13,47 @@ This matrix is a selected SDK1.3.9 protocol baseline,not physical acceptance of 
 ## Compact Si classic workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomSiRecordingDevice} from 'health-codec/local/viatom/oxy-si';
+import { createHealthApi } from 'health-codec/api';
+import { viatomSiRecordingDevice } from 'health-codec/local/viatom/oxy-si';
 
-const ring=createHealthApi({
-  ring:viatomSiRecordingDevice({heartRate:true,activity:true,profile:true},{
-    profile:'oxy-si-classic40-stored-sdk139',model:'Si PO2',expectedVersion:3,
-    source:{targetUserId:'owner',connectionId:'night',deviceId:granted.id,transport:'web-bluetooth'},
-    native:{
-      profile:'oxy-si-files-sdk139-plaintext',model:'Si PO2',wireFamily:'oxy',
-      device:granted,expectedDeviceId:granted.id,
-      expectedInfo:{SN:knownSerial,SoftwareVer:knownSoftware,HardwareVer:knownHardware},
-      fileName:exactNativeName,
+const ring = createHealthApi({
+  ring: viatomSiRecordingDevice(
+    { heartRate: true, activity: true, profile: true },
+    {
+      profile: 'oxy-si-classic40-stored-sdk139',
+      model: 'Si PO2',
+      expectedVersion: 3,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'night',
+        deviceId: granted.id,
+        transport: 'web-bluetooth',
+      },
+      native: {
+        profile: 'oxy-si-files-sdk139-plaintext',
+        model: 'Si PO2',
+        wireFamily: 'oxy',
+        device: granted,
+        expectedDeviceId: granted.id,
+        expectedInfo: {
+          SN: knownSerial,
+          SoftwareVer: knownSoftware,
+          HardwareVer: knownHardware,
+        },
+        fileName: exactNativeName,
+      },
     },
-  }),
+  ),
 }).device('ring');
 await ring.start({});
+
 try {
-  const metadata=(await ring.getProfile()).data.profile;
-  for await(const reading of ring.stream('activity')) consume(reading.data.activity,reading.raw);
-} finally {await ring.disconnect();}
+  const metadata = (await ring.getProfile()).data.profile;
+  for await (const reading of ring.stream('activity'))
+    consume(reading.data.activity, reading.raw);
+} finally {
+  await ring.disconnect();
+}
 ```
 
 Use `bytes:authorizedNativeBytes` instead of `native` for a pure-file source. Exactly one acquisition source is required. Supplied bytes,pins,model/name/download options are captured at definition;no I/O occurs until start. For S2 classic,use `viatomS2RecordingDevice`,stored profile `oxy-s2-classic40-stored-sdk139`,native profile `oxy-s2-files-sdk139-plaintext`,model `BBSM S2` and `wireFamily:'oxy'`. Its model is fixed;Si requires a literal selected model even for supplied bytes,and native/outer models must agree.
@@ -40,20 +61,32 @@ Use `bytes:authorizedNativeBytes` instead of `native` for a pure-file source. Ex
 ## Compact modern S2 sleep workflow
 
 ```js
-import {viatomS2SleepRecordingDevice} from 'health-codec/local/viatom/oxy-s2';
+import { viatomS2SleepRecordingDevice } from 'health-codec/local/viatom/oxy-s2';
 
-const definition=viatomS2SleepRecordingDevice({sleep:true,profile:true},{
-  profile:'oxy-s2-sleep-stored-sdk139',layout:'trailer88',
-  expectedVersion:knownVersion,expectedType:knownFileType,
-  expectedDeviceModel:knownNativeModelWord,expectedChannelType:knownChannelType,
-  expectedChannelBytes:knownChannelWord,checksum:'preserve',source,
-  native:{
-    profile:'oxy-s2-files-sdk139-plaintext',model:'BBSM S2',wireFamily:'oxy2',
-    device:granted,expectedDeviceId:granted.id,expectedInfoPayload:knownBinaryInfo,
-    fileAccess:{mode:'host-prepared-plaintext',maxChunkBytes:512},
-    fileName:exactNativeName,
+const definition = viatomS2SleepRecordingDevice(
+  { sleep: true, profile: true },
+  {
+    profile: 'oxy-s2-sleep-stored-sdk139',
+    layout: 'trailer88',
+    expectedVersion: knownVersion,
+    expectedType: knownFileType,
+    expectedDeviceModel: knownNativeModelWord,
+    expectedChannelType: knownChannelType,
+    expectedChannelBytes: knownChannelWord,
+    checksum: 'preserve',
+    source,
+    native: {
+      profile: 'oxy-s2-files-sdk139-plaintext',
+      model: 'BBSM S2',
+      wireFamily: 'oxy2',
+      device: granted,
+      expectedDeviceId: granted.id,
+      expectedInfoPayload: knownBinaryInfo,
+      fileAccess: { mode: 'host-prepared-plaintext', maxChunkBytes: 512 },
+      fileName: exactNativeName,
+    },
   },
-});
+);
 ```
 
 Use the existing `createHealthApi({device:definition})` start/getter/stream/disconnect workflow. `layout:'header80'` instead takes only required version/type pins;trailer-only checksum/model/channel options reject. [Full shared body offsets and row grammar](VIATOM-OXY-S3-RECORDINGS.md) remain authoritative. S2 modern END invokes that same `dofc` parser;there is no duplicate decoder or relabeling of S3 output. `openViatomS2SleepRecording(bytes,options)` is the pure S2 reader.

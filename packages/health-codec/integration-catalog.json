@@ -1529,7 +1529,7 @@
       "routes": [
         {
           "kind": "codec",
-          "status": "Selected legacy DRI software baseline3/3: independent record/framing,four physiology classes,26named waves and native request wire;exact raw/status/clocks retained. Full model disposition and remaining opaque/newer/network surfaces are documented;no all-model/physical claim.",
+          "status": "Selected earlier DRI software baseline3/3: independent record/framing,four physiology classes,26named waves and native request wire;exact raw/status/clocks retained. Full model disposition and remaining opaque/newer/network surfaces are documented;no all-model/physical claim.",
           "entrypoints": [
             "health-codec/clinical/datex"
           ]
@@ -2334,7 +2334,7 @@
       "routes": [
         {
           "kind": "codec",
-          "status": "Independent pinned Yardl binary1/NDJSON1 readers,all83 reachable schema definitions/22 stream variants,separate noise covariance protocol,exact bigint/numeric arrays/raw bytes and common mixed imaging handle;no legacy fallback,reconstruction or scanner control",
+          "status": "Independent pinned Yardl binary1/NDJSON1 readers,all83 reachable schema definitions/22 stream variants,separate noise covariance protocol,exact bigint/numeric arrays/raw bytes and common mixed imaging handle;no earlier fallback,reconstruction or scanner control",
           "entrypoints": [
             "health-codec/clinical/mrd"
           ]
@@ -2350,7 +2350,7 @@
     },
     {
       "id": "muse",
-      "name": "Muse legacy Bluetooth and Athena native",
+      "name": "Muse Bluetooth and Athena native",
       "folder": "src/integrations/muse",
       "routes": [
         {
@@ -2531,7 +2531,7 @@
         },
         {
           "kind": "native",
-          "status": "typed JSON ThinkGear Connector authorization,telemetry and explicit recording/history/user commands implemented; actual legacy service/OS compatibility pending",
+          "status": "typed JSON ThinkGear Connector authorization,telemetry and explicit recording/history/user commands implemented; actual earlier service/OS compatibility pending",
           "entrypoints": [
             "health-codec/local/neurosky",
             "health-codec-node/neurosky"
@@ -4614,7 +4614,7 @@
       "routes": [
         {
           "kind": "native",
-          "status": "Implemented capability-driven borrowed XR session/input output:explicit legacy pulse slot or reported Gamepad effects,typed native boolean/enum receipts,raw objects and bounded shared actuator ownership. Pinned Chromium XR actuator is null;no universal headset/browser support or SDK fallback claimed. Physical acceptance priority1,last.",
+          "status": "Implemented capability-driven borrowed XR session/input output:explicit earlier pulse slot or reported Gamepad effects,typed native boolean/enum receipts,raw objects and bounded shared actuator ownership. Pinned Chromium XR actuator is null;no universal headset/browser support or SDK fallback claimed. Physical acceptance priority1,last.",
           "entrypoints": [
             "health-codec/local/webxr"
           ]
@@ -4705,7 +4705,7 @@
         },
         {
           "kind": "cloud",
-          "status": "Partner/legacy Health Cloud references need current approved Mi Fitness contracts. No vendor account login, token scraper or cloud poller supplied.",
+          "status": "Partner/earlier Health Cloud references need current approved Mi Fitness contracts. No vendor account login, token scraper or cloud poller supplied.",
           "entrypoints": []
         },
         {

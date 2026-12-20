@@ -8,6 +8,8 @@
 
 Health Connect/emulator and selected 12-tracker software checks. Proprietary AAR/watch and direct phone SDK approval pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { samsungHealthDevice } from "health-codec/local/samsung"
 import { samsungRunningDevice } from "health-codec/local/samsung/running"

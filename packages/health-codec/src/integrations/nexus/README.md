@@ -8,6 +8,8 @@
 
 Standard recording/common/browser/HTTP checks. Vendor export acceptance and live NeXus transport remain separate.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { nexusEdfDevice } from "health-codec/local/nexus"
 import { nexusFileDevice } from "health-codec-node/nexus"
@@ -36,21 +38,37 @@ The [Export Session/BCD instructions](https://help.mindmedia.com/en_US/articles/
 ## Minimal browser setup
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {nexusEdfDevice} from 'health-codec/local/nexus';
-const board = createHealthApi({board:nexusEdfDevice({
-  eeg:[{signalIndex:0,label:'EEG C3'}],
-  ppg:[{signalIndex:2,label:'BVP'}]
-}, {
-  source:{targetUserId:'authorized-owner',connectionId:'export-1',deviceId:'nexus-recording',transport:'file'},
-  open:()=>({input:selectedFile}), events:true
-})}).device('board');
+import { createHealthApi } from 'health-codec/api';
+import { nexusEdfDevice } from 'health-codec/local/nexus';
+
+const board = createHealthApi({
+  board: nexusEdfDevice(
+    {
+      eeg: [{ signalIndex: 0, label: 'EEG C3' }],
+      ppg: [{ signalIndex: 2, label: 'BVP' }],
+    },
+    {
+      source: {
+        targetUserId: 'authorized-owner',
+        connectionId: 'export-1',
+        deviceId: 'nexus-recording',
+        transport: 'file',
+      },
+      open: () => ({ input: selectedFile }),
+      events: true,
+    },
+  ),
+}).device('board');
 await board.start({});
+
 try {
   for await (const reading of board.stream('eeg')) {
-    if (reading.status === 'ok') await consume(reading.data.eeg,reading.raw);
+    if (reading.status === 'ok')
+      await consume(reading.data.eeg, reading.raw);
   } // Ends after the checked final record; no endless EOF polling.
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 `selectedFile` is a browser File/Blob. Replace the example indices/labels with the actual exported signal order. Setup reads the header and validates exact zero-based index/label pins; it does not read any waveform records. Other keys include `ecg`, `eog`, `emg`, `eda`, `temperature`, `pressure`, `bloodPressure`, `respiration`, `heartRate`, `hrv`, `oxygenSaturation`, `accelerometer`, `gyroscope`, `magnetometer`, `activity`, `power` and `nirs`. These describe explicitly selected exported channels, not a promise that a device provides each modality. No derived HRV/diagnosis is calculated by this adapter.
@@ -60,11 +78,17 @@ Literal mappings generate only the matching typed getters. `events:true` adds `g
 ## Minimal Node setup and server reuse
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {nexusFileDevice} from 'health-codec-node/nexus';
-const board = createHealthApi({board:nexusFileDevice({
-  eeg:[{signalIndex:0,label:'EEG C3'}]
-}, {path:trustedAbsolutePath,source,events:true})}).device('board');
+import { createHealthApi } from 'health-codec/api';
+import { nexusFileDevice } from 'health-codec-node/nexus';
+
+const board = createHealthApi({
+  board: nexusFileDevice(
+    {
+      eeg: [{ signalIndex: 0, label: 'EEG C3' }],
+    },
+    { path: trustedAbsolutePath, source, events: true },
+  ),
+}).device('board');
 await board.start({});
 const first = await board.getEeg();
 await board.disconnect();

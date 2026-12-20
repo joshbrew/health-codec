@@ -9,26 +9,42 @@ The source is the Roche-authored **Host Interface Manual — New Mode, Version 1
 ## Common report workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {cobasC311Device,cobasC311Results} from 'health-codec/clinical/cobas-c311';
+import { createHealthApi } from 'health-codec/api';
+import {
+  cobasC311Device,
+  cobasC311Results,
+} from 'health-codec/clinical/cobas-c311';
 
 // Host supplies a selected, owned AstmPort. This mode reads a sender-side mirror
 // whose actual receiver already handles ACKs; it cannot acknowledge an analyzer.
-const lab = createHealthApi({lab:cobasC311Device({
-  source:{targetUserId:owner,connectionId:'lab-mirror',deviceId:'configured-c311',transport:'serial'},
-  mode:'passive-tap',openPort:signal=>openSelectedMirror(signal),
-})}).device('lab');
+const lab = createHealthApi({
+  lab: cobasC311Device({
+    source: {
+      targetUserId: owner,
+      connectionId: 'lab-mirror',
+      deviceId: 'configured-c311',
+      transport: 'serial',
+    },
+    mode: 'passive-tap',
+    openPort: (signal) => openSelectedMirror(signal),
+  }),
+}).device('lab');
 await lab.start({});
-const report=await lab.getEvents();
-if(report.status==='ok'){
-  for(const result of cobasC311Results(report.data.events)){
-    console.log(result.test.applicationCode,result.native.value.raw,result.native.units.raw);
+const report = await lab.getEvents();
+if (report.status === 'ok') {
+  for (const result of cobasC311Results(report.data.events)) {
+    console.log(
+      result.test.applicationCode,
+      result.native.value.raw,
+      result.native.units.raw,
+    );
   }
   // Calibration/absorbance/query/unknown records are in this same typed tree.
-  for(const record of report.data.events.records){
-    if(record.kind==='absorbance') console.log(record.native.deltaAbsorbance.repetitions);
+  for (const record of report.data.events.records) {
+    if (record.kind === 'absorbance')
+      console.log(record.native.deltaAbsorbance.repetitions);
   }
-  console.log(report.raw.rawMessage.raw,report.raw.frames);
+  console.log(report.raw.rawMessage.raw, report.raw.frames);
 }
 await lab.disconnect();
 ```
@@ -40,16 +56,18 @@ For application bytes already obtained from a trusted source, use `parseCobasC31
 ## Direct receiver and serial configuration
 
 ```js
-const connection=await connectCobasC311({
-  source,openPort,mode:'receiver',
-  acceptFrame:async(frame,{signal,source})=>{
+const connection = await connectCobasC311({
+  source,
+  openPort,
+  mode: 'receiver',
+  acceptFrame: async (frame, { signal, source }) => {
     // Explicit host implementation. Complete the required persistence/capacity
     // policy before returning true; propagate failures and observe cancellation.
-    await appendToOwnedJournal(frame.raw,{signal,source});
+    await appendToOwnedJournal(frame.raw, { signal, source });
     return true;
   },
 });
-const batch=await connection.read();
+const batch = await connection.read();
 await connection.close();
 ```
 

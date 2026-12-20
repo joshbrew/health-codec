@@ -7,12 +7,23 @@ matrix route; **it does not provide the original signed ADC samples**.
 ```js
 import { createHealthApi } from 'health-codec/api';
 import { brainFlowProfileDevice } from 'health-codec-node/profiles';
-const sensor = createHealthApi({ sensor: brainFlowProfileDevice('pieeg') }).device('sensor');
+
+const sensor = createHealthApi({
+  sensor: brainFlowProfileDevice('pieeg'),
+}).device('sensor');
+
 try {
-  await sensor.start({ libraryPath, source, params: { serial_port: '/dev/spidev0.0' } });
+  await sensor.start({
+    libraryPath,
+    source,
+    params: { serial_port: '/dev/spidev0.0' },
+  });
   const result = await sensor.getEeg();
-  if (result.status === 'ok') consumeNativeSdkValues(result.data.eeg, result.raw);
-} finally { await sensor.disconnect(); }
+  if (result.status === 'ok')
+    consumeNativeSdkValues(result.data.eeg, result.raw);
+} finally {
+  await sensor.disconnect();
+}
 ```
 
 The new profile is audited against and requires native SDK5.23. Its

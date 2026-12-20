@@ -8,6 +8,8 @@
 
 Independent native decoder, capability and worker/reference proof. Other releases, serial framing and physical monitor acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { intellivueDevice } from "health-codec/clinical/intellivue"
 import { intellivueUdpDevice } from "health-codec-node/intellivue"
@@ -68,15 +70,25 @@ the read-only dialog's wire messages. The pure functions perform no I/O;the
 active session composes them with one explicitly selected peer/source port.
 
 ```js
-import {decodeIntellivueDataExport} from 'health-codec/clinical/intellivue';
-const frame=decodeIntellivueDataExport(capturedPacket,{
-  profile:'philips-data-export-2015-08',contextId:negotiatedContextId,
+import { decodeIntellivueDataExport } from 'health-codec/clinical/intellivue';
+
+const frame = decodeIntellivueDataExport(capturedPacket, {
+  profile: 'philips-data-export-2015-08',
+  contextId: negotiatedContextId,
 });
-if(frame.kind==='result'&&frame.command.kind==='action'&&frame.command.poll){
-  for(const context of frame.command.poll.contexts)
-    for(const observation of context.observations)
-      for(const attribute of observation.attributes)
-        await consume(attribute,{contextId:context.contextId,handle:observation.handle},frame);
+if (
+  frame.kind === 'result' &&
+  frame.command.kind === 'action' &&
+  frame.command.poll
+) {
+  for (const context of frame.command.poll.contexts)
+    for (const observation of context.observations)
+      for (const attribute of observation.attributes)
+        await consume(
+          attribute,
+          { contextId: context.contextId, handle: observation.handle },
+          frame,
+        );
 }
 ```
 

@@ -5,25 +5,31 @@ Import `createViatomCheckmeLe`, `viatomCheckmeLeGatt` and the existing Checkme L
 ## Compact common setup
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { viatomCheckmeLeRecordingDevice } from "health-codec/local/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomCheckmeLeRecordingDevice } from 'health-codec/local/viatom';
 
 const ecg = createHealthApi({
-  recording: viatomCheckmeLeRecordingDevice({ ecg: true, heartRate: true, profile: true }, {
-    source,
-    profile: "checkme-le-ecg-21-v1", checksum: "preserve",
-    native: {
-      profile: "checkme-le-classic-v1",
-      device: grantedDevice, expectedDeviceId: grantedDevice.id,
-      expectedInfo: reviewedInfoPins, // SN,Model,SoftwareVer,FileVer,SPCPVer:exact strings
-      responseCounter: "preserve", // explicit non-echo/correlation limitation
-      sizeReplyBytes: 4, // explicit reviewed four-byte LE size-reply contract
-      fileName: selectedRecordingName,
+  recording: viatomCheckmeLeRecordingDevice(
+    { ecg: true, heartRate: true, profile: true },
+    {
+      source,
+      profile: 'checkme-le-ecg-21-v1',
+      checksum: 'preserve',
+      native: {
+        profile: 'checkme-le-classic-v1',
+        device: grantedDevice,
+        expectedDeviceId: grantedDevice.id,
+        expectedInfo: reviewedInfoPins, // SN,Model,SoftwareVer,FileVer,SPCPVer:exact strings
+        responseCounter: 'preserve', // explicit non-echo/correlation limitation
+        sizeReplyBytes: 4, // explicit reviewed four-byte LE size-reply contract
+        fileName: selectedRecordingName,
+      },
     },
-  }),
-}).device("recording");
+  ),
+}).device('recording');
 
 await ecg.start({});
+
 try {
   consume(await ecg.getEcg());
   consume(await ecg.getHeartRate()); // separate finite cursor
@@ -42,12 +48,13 @@ For fixed lists, use the same `native` option with `viatomCheckmeLeLogDevice` an
 ## Direct native tools
 
 ```ts
-import { createViatomCheckmeLe } from "health-codec/local/viatom";
+import { createViatomCheckmeLe } from 'health-codec/local/viatom';
 
 const device = createViatomCheckmeLe({ ...reviewedNativeOptions, source });
+
 try {
   await device.ready;
-  const list = await device.readLog("oximetry");
+  const list = await device.readLog('oximetry');
   const recording = await device.readFile(selectedRecordingName);
   saveOriginalBytes(recording.bytes);
 } finally {

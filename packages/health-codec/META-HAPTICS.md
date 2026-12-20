@@ -5,12 +5,17 @@
 Selected stage 1: bounded .haptic 1.0.0 assets, actuator settings and pull-based browser/worker/Node DSP. The separate [OpenXR native host and common device route](OPENXR-PCM.md) implements selected stage 2. This renderer remains usable independently of any device handle. No Meta, Unity, Unreal, OpenXR, WASM or native backend is downloaded, imported or installed by this entry.
 
 ~~~js
-import { readMetaHaptic, readMetaHapticsAcf, createMetaHapticsRenderer } from 'health-codec/local/meta-haptics';
+import {
+  readMetaHaptic,
+  readMetaHapticsAcf,
+  createMetaHapticsRenderer,
+} from 'health-codec/local/meta-haptics';
 
 const renderer = createMetaHapticsRenderer({
   clip: readMetaHaptic(effectJson),
   acf: readMetaHapticsAcf(actuatorSettings),
-  mode: 'pcm', sampleRate: 2000,
+  mode: 'pcm',
+  sampleRate: 2000,
 });
 const samples = new Float32Array(256);
 const written = renderer.renderInto(samples); // call when your output backend needs a block

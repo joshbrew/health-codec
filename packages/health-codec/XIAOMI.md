@@ -19,10 +19,14 @@ const band = createHealthApi({
   }),
 }).device('band');
 await band.start({ requestPermissions: true });
+
 try {
   const sleep = await band.getSleep({ fromTimeMs, toTimeMs });
-  if (sleep.status === 'ok') await save(sleep.data.sleep, sleep.raw.nextCursor);
-} finally { await band.disconnect(); }
+  if (sleep.status === 'ok')
+    await save(sleep.data.sleep, sleep.raw.nextCursor);
+} finally {
+  await band.disconnect();
+}
 ```
 
 `storeOptions`, `selectedOrigin`, the history window and `save` are host-owned. See [publisher discovery/selection](HEALTH-ORIGINS.md) and [native setup](HEALTH-HISTORY.md) for the actual Android/Apple bridge. `observeHealthOrigins(page).origins` contains entries with `.origin`; select that native origin object for `selectedOrigin`. Discover through a bounded authorized page and inspect its actual metric/native type rather than scanning all history. The profile supports either an observed Mi Fitness or other explicitly selected Xiaomi-related publisher; it does not assume Mi Fitness, Zepp Life and imported records are interchangeable.

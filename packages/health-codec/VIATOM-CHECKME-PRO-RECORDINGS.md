@@ -4,18 +4,30 @@
 
 ```ts
 import { createHealthApi } from 'health-codec/api';
-import { viatomCheckmeProRecordingDevice, viatomCheckmeProSleepDevice }
-  from 'health-codec/local/viatom';
+import {
+  viatomCheckmeProRecordingDevice,
+  viatomCheckmeProSleepDevice,
+} from 'health-codec/local/viatom';
 
 const api = createHealthApi({
-  ecg: viatomCheckmeProRecordingDevice({ ecg: true, heartRate: true, profile: true }, {
-    profile: 'checkme-pro-ecg-21-v1', checksum: 'preserve', source,
-    native: { ...selectedProNativeSetup, fileName: selectedEcgFileName },
-  }),
-  sleep: viatomCheckmeProSleepDevice({ sleep: true, profile: true }, {
-    profile: 'checkme-pro-sleep-2byte-v1', checksum: 'preserve', source,
-    open: signal => loadSelectedSleepBytes(signal),
-  }),
+  ecg: viatomCheckmeProRecordingDevice(
+    { ecg: true, heartRate: true, profile: true },
+    {
+      profile: 'checkme-pro-ecg-21-v1',
+      checksum: 'preserve',
+      source,
+      native: { ...selectedProNativeSetup, fileName: selectedEcgFileName },
+    },
+  ),
+  sleep: viatomCheckmeProSleepDevice(
+    { sleep: true, profile: true },
+    {
+      profile: 'checkme-pro-sleep-2byte-v1',
+      checksum: 'preserve',
+      source,
+      open: (signal) => loadSelectedSleepBytes(signal),
+    },
+  ),
 });
 const ecg = api.device('ecg');
 await ecg.start(); // native INFO pins → file/END → confirmed close → finite reader
@@ -23,7 +35,9 @@ try {
   const result = await ecg.getEcg();
   if (result.status === 'ok') console.log(result.data.ecg.values); // Int16Array
   console.log(ecg.api.connection().acquisition());
-} finally { await ecg.disconnect(); }
+} finally {
+  await ecg.disconnect();
+}
 ```
 
 The host supplies `source`,authorized selected filenames and either a loader or native setup. `selectedProNativeSetup` has the native profile,granted device or `openLink`,expected device ID,six exact INFO pins,counter policy and4-byte size reply policy from the [native guide](VIATOM-CHECKME-PRO-NATIVE.md). Exactly one loader/native route is allowed. Native recordings require an explicit `fileName`;no default name,extension,user ID or UTC timestamp is fabricated from an unzoned list calendar.
@@ -72,6 +86,7 @@ This selected file is headerless,with consecutive **SpO₂:u8,pulse:u8** pairs. 
 ```ts
 const sleep = api.device('sleep');
 await sleep.start();
+
 try {
   for await (const reading of sleep.stream('sleep')) {
     const points = reading.data.sleep;
@@ -79,7 +94,9 @@ try {
     console.log(points.oxygenSaturation, points.pulseRate);
     console.log(points.startPoint, points.pointIntervalSeconds); // index,2
   }
-} finally { await sleep.disconnect(); }
+} finally {
+  await sleep.disconnect();
+}
 ```
 
 `getSleep()`/sleep streams return `{oxygenSaturation,pulseRate,raw,startPoint,pointIntervalSeconds:2,sampleRateHz:0.5,clockBasis:'point-index',validity:'not-specified'}`. HR and oxygen getter projections use Uint8Array/bpm or percent with the same start index/cadence. Their raw reading still contains both signals. Values0/127/255 are preserved;no invalid mask,desaturation threshold,apnea event or sleep-stage interpretation is synthesized.

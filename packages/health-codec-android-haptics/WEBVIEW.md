@@ -18,20 +18,27 @@ binding.offer(); // after page finish/onResume/window focus,when the JS bootstra
 ```
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {installAndroidViewFeedbackBootstrap,createAndroidViewFeedbackBridge,
-  androidViewFeedbackDevice} from 'health-codec/local/android-view-feedback';
+import { createHealthApi } from 'health-codec/api';
+import {
+  installAndroidViewFeedbackBootstrap,
+  createAndroidViewFeedbackBridge,
+  androidViewFeedbackDevice,
+} from 'health-codec/local/android-view-feedback';
 
 // Register synchronously before page load completes. Do not block module initialization waiting for a port.
-const binding = installAndroidViewFeedbackBootstrap(window,{
+const binding = installAndroidViewFeedbackBootstrap(window, {
   async onHost(host) {
-    const view = createHealthApi({view:androidViewFeedbackDevice({
-      bridge:createAndroidViewFeedbackBridge(host)
-    })}).device('view');
+    const view = createHealthApi({
+      view: androidViewFeedbackDevice({
+        bridge: createAndroidViewFeedbackBridge(host),
+      }),
+    }).device('view');
     await view.start({}); // setup only;no feedback replay
     // Your user flow can now call view.command('play',{type:'CONFIRM'}).
   },
-  onError(error) { console.error(error); }
+  onError(error) {
+    console.error(error);
+  },
 });
 // binding.close() on app teardown. host.signal also aborts its active device on native closure.
 ```

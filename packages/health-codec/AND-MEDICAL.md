@@ -8,9 +8,14 @@ Independent JavaScript acquisition for explicitly documented Bluetooth SIG measu
 import { createHealthApi } from 'health-codec/api';
 import { andMedicalDevice } from 'health-codec/local/and-medical';
 
-const cuff = createHealthApi({ cuff: andMedicalDevice('ua-651ble') }).device('cuff');
+const cuff = createHealthApi({
+  cuff: andMedicalDevice('ua-651ble'),
+}).device('cuff');
 // Call start from a user gesture to open the browser chooser.
-await cuff.start({ targetUserId: 'participant-17', connectionId: 'visit-42' });
+await cuff.start({
+  targetUserId: 'participant-17',
+  connectionId: 'visit-42',
+});
 const result = await cuff.getBloodPressure(); // next final indication
 if (result.status === 'ok') save(result.data.bloodPressure, result.raw);
 await cuff.disconnect();
@@ -42,13 +47,15 @@ Receipt time is host Unix milliseconds. Device calendar components remain `devic
 ```ts
 // Native callback mode; use instead of a common reader for this physical link.
 const native = await connectAndMedical('uc-352ble', {
-  targetUserId, connectionId, device: selectedDevice,
+  targetUserId,
+  connectionId,
+  device: selectedDevice,
   expectedDeviceId: selectedDevice.id,
-  onMeasurement: reading => writeReading(reading),
-  onError: error => recordAcquisitionError(error),
+  onMeasurement: (reading) => writeReading(reading),
+  onError: (error) => recordAcquisitionError(error),
 });
-native.feature;                    // typed WeightFeatures + rawBytes
-await native.readAttribute(uuid);   // explicit read in this selected service
+native.feature; // typed WeightFeatures + rawBytes
+await native.readAttribute(uuid); // explicit read in this selected service
 await native.close();
 ```
 
@@ -60,6 +67,7 @@ Browser setup requires a secure Web Bluetooth context and a gesture when choosin
 
 ```ts
 import { createCapacitorBluetooth } from 'health-codec/local/capacitor';
+
 // BleClient is supplied by your app's optional Capacitor Bluetooth plugin.
 const bluetooth = createCapacitorBluetooth(BleClient);
 await bluetooth.initialize();

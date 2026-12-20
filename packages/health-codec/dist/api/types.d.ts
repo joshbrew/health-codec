@@ -1,3 +1,4 @@
+import type { SubscribeOptions, OnData, RecordOptions, Subscription, Recording } from './recording.js';
 /** Shared vocabulary; the payload for each metric is selected by the concrete source, not by a universal sensor schema. */
 export declare const healthGetters: {
     readonly lipids: 'getLipids';
@@ -188,6 +189,13 @@ type StreamOf<T, M extends HealthMetric> = T extends {
 } ? M extends keyof S ? S[M] : never : never;
 type StreamPayload<F> = F extends HealthOperation ? Awaited<ReturnType<F>> extends AsyncIterable<infer P> ? Extract<P, HealthPayload<unknown, unknown, unknown>> : never : never;
 export type HealthStreamMethod<T, M extends HealthMetric> = (...args: Args<StreamOf<T, M>>) => AsyncGenerator<HealthReadResult<M, StreamPayload<StreamOf<T, M>>>>;
+type Success<T, M extends HealthMetric> = Extract<HealthReadResult<M, StreamPayload<StreamOf<T, M>>>, {
+    status: 'ok';
+}>;
+type DataFor<T, M extends HealthMetric> = StreamPayload<StreamOf<T, M>>['data'];
+type StreamKey<T> = T extends {
+    readonly streams: infer S;
+} ? keyof S & HealthMetric : never;
 type SetupOf<T> = T extends {
     readonly setup: infer F;
 } ? F : never;
@@ -286,6 +294,14 @@ export interface HealthDeviceHandle<T extends HealthDeviceDefinition> {
     getData<M extends HealthMetric>(requests: HealthBatchRequests<T, M>): Promise<HealthBatchResult<T, M>>;
     /** Backpressured native stream. One next() at a time, per-next deadline, source signal, and explicit iterator cleanup. */
     stream<M extends HealthMetric>(metric: M, ...args: Args<StreamOf<T, M>>): ReturnType<HealthStreamMethod<T, M>>;
+    /** Start receiving decoded data. Pass a function or {onData, onError, onStop}.
+     * The optional last argument is the same request you would pass to stream().
+     * Call subscription.stop() to finish or return false from onData. */
+    subscribe<M extends StreamKey<T>>(metric: M, callbacks: OnData<DataFor<T, M>, Success<T, M>> | SubscribeOptions<DataFor<T, M>, Success<T, M>>, ...args: Args<StreamOf<T, M>>): Subscription;
+    /** Keep recent samples in memory. Read latest(n), iterate batches(n) or set onBatch.
+     * Numeric LSL, BrainFlow, SignalBlock, same-rate EDF/BDF and Bluetooth heart rate work directly.
+     * For other formats use select(data, reading) to supply values and timestamps. */
+    record<M extends StreamKey<T>>(metric: M, ...args: [] extends Args<StreamOf<T, M>> ? [options?: RecordOptions<DataFor<T, M>, Success<T, M>>, ...Args<StreamOf<T, M>>] : [options: RecordOptions<DataFor<T, M>, Success<T, M>>, ...Args<StreamOf<T, M>>]): Recording;
     /** Expected registered operations; connection/firmware-specific availability remains the adapter's responsibility. */
     capabilities(): Readonly<{
         read: readonly HealthMetric[];

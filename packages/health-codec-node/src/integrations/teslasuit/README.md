@@ -9,22 +9,33 @@ This implementation uses an **estimated Windows x64 ABI**, as requested while th
 The independently selected `health-codec-node/teslasuit/process` entry supplies a fixed read-only SDK child. It works from an ordinary application main thread **or a server worker**; no custom child module or callback plumbing is required. Only `open`/common `start` forks and loads the SDK.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {teslasuitDevice} from 'health-codec/local/teslasuit';
-import {createTeslasuitProcessHost} from 'health-codec-node/teslasuit/process';
+import { createHealthApi } from 'health-codec/api';
+import { teslasuitDevice } from 'health-codec/local/teslasuit';
+import { createTeslasuitProcessHost } from 'health-codec-node/teslasuit/process';
 
 // Application-owned values from the actual installed SDK/device,not web-document defaults.
-const host = createTeslasuitProcessHost({sdk: pinnedSdk, host: actualSdkPolicies});
-const api = createHealthApi({suit: teslasuitDevice({host,
-  sourceId: 'chosen-suit', selection: exactDevice,
-  expectedSdkVersion: installedVersion, streams: {rawPpg: 'owned'},
-})});
+const host = createTeslasuitProcessHost({
+  sdk: pinnedSdk,
+  host: actualSdkPolicies,
+});
+const api = createHealthApi({
+  suit: teslasuitDevice({
+    host,
+    sourceId: 'chosen-suit',
+    selection: exactDevice,
+    expectedSdkVersion: installedVersion,
+    streams: { rawPpg: 'owned' },
+  }),
+});
+
 try {
   const suit = await api.start('suit');
   const ppg = await suit.getPpg(); // Owned native fields,exact BigUint64Array values.
   const status = await suit.command('status'); // Cached core status;no sensor query.
   const native = await host.api.inspect(); // Reserved cached SDK-owner diagnostics.
-} finally { await api.close(); }
+} finally {
+  await api.close();
+}
 ```
 
 `pinnedSdk` contains an absolute `libraryPath`,64-digit `librarySha256` and literal `abiProfile:'estimated-windows-x64'`. `actualSdkPolicies` supplies the three explicit status-code lists described below,plus actual sensor/joint/channel indexes required by the selected families. `exactDevice` contains `{device:{uuid:Uint8Array(16)},productType,deviceSide,serial?}`;`installedVersion` has exact `major,minor,patch,build`. The documentation snapshot is not a substitute for an installed SDK version. Product and side enums are native values;do not derive them from a friendly model name.
@@ -44,15 +55,23 @@ Missing/malformed receipts,failed owned stops,unrecognized initialization,forced
 ## Authenticated HTTP/socket setup
 
 ```js
-import {teslasuitServerModule} from 'health-codec-node/teslasuit/server';
-import {startHealthDemoWorker} from 'health-codec-node/server';
+import { teslasuitServerModule } from 'health-codec-node/teslasuit/server';
+import { startHealthDemoWorker } from 'health-codec-node/server';
+
 const server = await startHealthDemoWorker({
-  ...teslasuitServerModule({backend: processOptions,resourceId:'studio-suit-domain',
-    audience:[{subject:'local-owner',targetUserId:'local-owner'}],
-    sourceId:'chosen-suit',selection:exactDevice,expectedSdkVersion:installedVersion,
-    streams:{rawPpg:'owned'},
+  ...teslasuitServerModule({
+    backend: processOptions,
+    resourceId: 'studio-suit-domain',
+    audience: [{ subject: 'local-owner', targetUserId: 'local-owner' }],
+    sourceId: 'chosen-suit',
+    selection: exactDevice,
+    expectedSdkVersion: installedVersion,
+    streams: { rawPpg: 'owned' },
   }),
-  ownerId:'local-owner',deviceIds:['suit'],sockets:false,timeoutMs:35000,
+  ownerId: 'local-owner',
+  deviceIds: ['suit'],
+  sockets: false,
+  timeoutMs: 35000,
 });
 // Give server.url/server.token only to the intended client;close when finished.
 ```
@@ -81,7 +100,8 @@ Run this module in a dedicated `node:child_process.fork` child with IPC. A brows
 
 ```js
 // sdk-child.mjs, launched with fork(new URL('./sdk-child.mjs', import.meta.url))
-import {loadTeslasuitSdk} from 'health-codec-node/teslasuit/sdk';
+import { loadTeslasuitSdk } from 'health-codec-node/teslasuit/sdk';
+
 const sdk = await loadTeslasuitSdk({
   libraryPath: process.env.TESLASUIT_LIBRARY_PATH,
   librarySha256: process.env.TESLASUIT_LIBRARY_SHA256,
@@ -89,7 +109,7 @@ const sdk = await loadTeslasuitSdk({
 });
 // Only this explicit call invokes an SDK export; loading itself invokes none.
 const version = sdk.api.ts_get_version();
-process.send({version, vendorValidated: sdk.vendorValidated});
+process.send({ version, vendorValidated: sdk.vendorValidated });
 process.disconnect();
 ```
 
@@ -114,14 +134,21 @@ The existing core [`teslasuitDevice`](../../../../health-codec/TESLASUIT.md) tak
 Inside the dedicated SDK child,compose the existing canonical device with the native host:
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {teslasuitDevice} from 'health-codec/local/teslasuit';
-import {createTeslasuitHost} from 'health-codec-node/teslasuit/host';
+import { createHealthApi } from 'health-codec/api';
+import { teslasuitDevice } from 'health-codec/local/teslasuit';
+import { createTeslasuitHost } from 'health-codec-node/teslasuit/host';
+
 const host = createTeslasuitHost(sdk, actualSdkPolicies);
-const api = createHealthApi({suit: teslasuitDevice({
-  host, sourceId: 'selected-suit', selection: selectedNativeDevice,
-  expectedSdkVersion: installedVersion, streams: {ppg: 'owned', rawPpg: 'owned'},
-})});
+const api = createHealthApi({
+  suit: teslasuitDevice({
+    host,
+    sourceId: 'selected-suit',
+    selection: selectedNativeDevice,
+    expectedSdkVersion: installedVersion,
+    streams: { ppg: 'owned', rawPpg: 'owned' },
+  }),
+});
+
 const suit = await api.start('suit');
 const heartRate = await suit.getHeartRate();
 await api.close();
@@ -159,13 +186,23 @@ Thirty-six focused cases exercise the complete owner and common getters against 
 The output entry is selected separately and requires a real connection from `createTeslasuitHost`. It sends nothing during construction. Configure fixed host profiles,then request one by name:
 
 ```js
-import {createTeslasuitOutput} from 'health-codec-node/teslasuit/output';
+import { createTeslasuitOutput } from 'health-codec-node/teslasuit/output';
+
 const output = createTeslasuitOutput(suit.api.connection(), {
   maxHoldMs: deploymentLimits.maxHoldMs,
   maxStartMs: deploymentLimits.maxStartMs,
-  profiles: {feedback: {kind: 'touch', params: approvedParams, channels: approvedChannels}},
+  profiles: {
+    feedback: {
+      kind: 'touch',
+      params: approvedParams,
+      channels: approvedChannels,
+    },
+  },
 });
-const receipt = await output.run('feedback', {holdMs: requestedHoldMs, signal});
+const receipt = await output.run('feedback', {
+  holdMs: requestedHoldMs,
+  signal,
+});
 ```
 
 Both limits are required positive integer software durations within Node's timer range(1..2147483647ms). They are deployment policy,not medical limits. Up to128 profile names are copied and validated;requests accept only a configured name,`holdMs` and optional cancellation signal. Live parameter,pointer,angle or target overrides are rejected. One controller is allowed per owner lifetime and one cue runs at a time;there is no positive command queue.
@@ -193,13 +230,14 @@ Forty-two focused synthetic native cases cover all three profile kinds,policy/re
 ## Selected native sensor callbacks
 
 ```js
-import {startTeslasuitStreams} from 'health-codec-node/teslasuit/streams';
+import { startTeslasuitStreams } from 'health-codec-node/teslasuit/streams';
+
 const source = await startTeslasuitStreams(sdk, {
   device: openedNativeHandle,
-  streams: {ppg: 'owned', hrv: 'owned', rawPpg: 'owned'},
+  streams: { ppg: 'owned', hrv: 'owned', rawPpg: 'owned' },
   initializedOutputStatuses: actualSdkOutputStatuses,
   successfulCommandStatuses: actualSdkCommandStatuses,
-  onFrame: frame => applicationPipeline.push(frame),
+  onFrame: (frame) => applicationPipeline.push(frame),
 });
 const cleanup = await source.close();
 ```

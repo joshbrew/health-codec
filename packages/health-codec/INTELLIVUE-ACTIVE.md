@@ -9,24 +9,48 @@ physical/clinical acceptance. The [final model/resource audit](INTELLIVUE-AUDIT.
 ## One selected device
 
 ```ts
-import {createHealthApi,consumeHealthStream} from 'health-codec/api';
-import {intellivueUdpDevice} from 'health-codec-node/intellivue';
-const health=createHealthApi({monitor:intellivueUdpDevice({
-  heartRate:{kind:'numeric',physioIds:[0x4182]},
-  profile:true,activity:true,
-},{
-  mode:'active-read-only',source:authorizedSource,
-  association:{profile:'philips-data-export-2015-08',
-    minPollPeriodTicks125us:8000,receiveMtu:1364,transmitMtu:1364},
-  polls:[{kind:'single',objectType:'numerics',attributeGroup:0x0803}],
-  resultClock:{kind:'client-monotonic'},
-  udp:{localAddress:'0.0.0.0',localPort:0,
-    remote:{address:selectedMonitorIp,port:selectedDataExportPort}},
-})});
-const monitor=await health.start('monitor',{});
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { intellivueUdpDevice } from 'health-codec-node/intellivue';
+
+const health = createHealthApi({
+  monitor: intellivueUdpDevice(
+    {
+      heartRate: { kind: 'numeric', physioIds: [0x4182] },
+      profile: true,
+      activity: true,
+    },
+    {
+      mode: 'active-read-only',
+      source: authorizedSource,
+      association: {
+        profile: 'philips-data-export-2015-08',
+        minPollPeriodTicks125us: 8000,
+        receiveMtu: 1364,
+        transmitMtu: 1364,
+      },
+      polls: [
+        { kind: 'single', objectType: 'numerics', attributeGroup: 0x0803 },
+      ],
+      resultClock: { kind: 'client-monotonic' },
+      udp: {
+        localAddress: '0.0.0.0',
+        localPort: 0,
+        remote: {
+          address: selectedMonitorIp,
+          port: selectedDataExportPort,
+        },
+      },
+    },
+  ),
+});
+
+const monitor = await health.start('monitor', {});
+
 try {
-  await consumeHealthStream(monitor.stream('heartRate'),onReading);
-} finally {await health.close();}
+  await consumeHealthStream(monitor.stream('heartRate'), onReading);
+} finally {
+  await health.close();
+}
 ```
 
 The source identity,selected monitor IP/export port and callback belong to the
@@ -80,14 +104,26 @@ transferred while in use. Clone explicitly when another worker needs ownership.
 ## Periodic waves and multiple sources
 
 ```ts
-const association={profile:'philips-data-export-2015-08',
-  minPollPeriodTicks125us:8000,receiveMtu:1364,transmitMtu:1364,
-  extension:{numericPeriod:'realtime',waveforms:true}};
-const polls=[
-  {kind:'extended',objectType:'waves',attributeGroup:0x0803,
-    activePeriodTicks125us:64000},
-  {kind:'extended',objectType:'numerics',attributeGroup:0x0803,
-    activePeriodTicks125us:64000},
+const association = {
+  profile: 'philips-data-export-2015-08',
+  minPollPeriodTicks125us: 8000,
+  receiveMtu: 1364,
+  transmitMtu: 1364,
+  extension: { numericPeriod: 'realtime', waveforms: true },
+};
+const polls = [
+  {
+    kind: 'extended',
+    objectType: 'waves',
+    attributeGroup: 0x0803,
+    activePeriodTicks125us: 64000,
+  },
+  {
+    kind: 'extended',
+    objectType: 'numerics',
+    attributeGroup: 0x0803,
+    activePeriodTicks125us: 64000,
+  },
 ];
 ```
 

@@ -8,6 +8,8 @@
 
 Compiled peer and actual Windows SDK init/destroy checked. Physical probe, endpoint and current firmware acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { clariusRawDevice } from "health-codec/files/clarius"
 import { clariusSidecarDevice } from "health-codec/files/clarius"
@@ -35,11 +37,13 @@ Public Cast, Research, Solum and IMU sources are pinned separately. The [Cast re
 **Priority 9 / ultrasound / Clarius: selected receive/playback baseline 3/3 complete.** The optional `health-codec-node/clarius` entry owns a hash-pinned Cast 13.1 C runtime in an isolated Python process. It uses Python 3.11+ standard-library ctypes, not the reduced vendor Python wrapper, NumPy, Koffi or a bundled SDK. Importing/constructing the device opens nothing. Select this entry only when you need a native SDK; [file playback](../../../CLARIUS.md), [sidecars](../../../CLARIUS-SIDECARS.md) and [supplied-host callbacks](../../../CLARIUS-CAST.md) work independently. [Final evidence](../../../clarius-final-audit.json) · [owned folder](../../../src/integrations/clarius/README.md).
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {clariusCastNativeDevice} from 'health-codec-node/clarius';
+import { createHealthApi } from 'health-codec/api';
+import { clariusCastNativeDevice } from 'health-codec-node/clarius';
 
 // nativeOptions are host configuration, not values accepted from remote requests.
-const api = createHealthApi({probe: clariusCastNativeDevice(nativeOptions)});
+const api = createHealthApi({
+  probe: clariusCastNativeDevice(nativeOptions),
+});
 const probe = await api.device('probe').start({});
 for await (const r of probe.stream('events')) {
   if (r.status === 'ok') await saveNativeEvent(r.data.events);
@@ -67,7 +71,7 @@ const native = probe.api.connection();
 const info = await native.probeInfo(); // version, elements, pitch, radius, frequency.
 const status = await native.status(); // Native queue/connection counters.
 console.log(native.runtime.structures.CusRawImageInfo.offsets.samplingRate);
-console.log(native.stats());          // Local pipe/process counters, no SDK request.
+console.log(native.stats()); // Local pipe/process counters, no SDK request.
 ```
 
 | Native method / field | Expected result |

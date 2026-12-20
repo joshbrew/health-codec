@@ -5,20 +5,32 @@
 ## Compact setup
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { viatomCheckmeMonitorDevice } from "health-codec/local/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomCheckmeMonitorDevice } from 'health-codec/local/viatom';
 
 const monitor = createHealthApi({
-  monitor: viatomCheckmeMonitorDevice({ ecg: true, ppg: true, heartRate: true, oxygenSaturation: true, profile: true }, {
-    profile: "checkme-monitor-a55a43-v1", source,
-    device: grantedDevice, expectedDeviceId: grantedDevice.id,
-    headerByte3: "preserve", // or an exact captured fourth-header-byte pin
-    startup: "passive", // explicit alternative:"request-byte01"
-  }),
-}).device("monitor");
+  monitor: viatomCheckmeMonitorDevice(
+    {
+      ecg: true,
+      ppg: true,
+      heartRate: true,
+      oxygenSaturation: true,
+      profile: true,
+    },
+    {
+      profile: 'checkme-monitor-a55a43-v1',
+      source,
+      device: grantedDevice,
+      expectedDeviceId: grantedDevice.id,
+      headerByte3: 'preserve', // or an exact captured fourth-header-byte pin
+      startup: 'passive', // explicit alternative:"request-byte01"
+    },
+  ),
+}).device('monitor');
 await monitor.start({});
+
 try {
-  for await (const reading of monitor.stream("ecg")) consume(reading);
+  for await (const reading of monitor.stream('ecg')) consume(reading);
 } finally {
   await monitor.disconnect();
 }

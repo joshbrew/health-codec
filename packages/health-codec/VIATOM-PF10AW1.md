@@ -17,24 +17,37 @@ These are five audited SDK model selections,not five physical/current-firmware a
 ## Compact live workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomPf10Aw1Device} from 'health-codec/local/viatom/pf10aw1';
+import { createHealthApi } from 'health-codec/api';
+import { viatomPf10Aw1Device } from 'health-codec/local/viatom/pf10aw1';
 
-const options={
-  profile:'pf10aw1-sdk139',model:'PF-10BWS',device:authorizedDevice,
-  expectedDeviceId:authorizedDevice.id,expectedInfoPayload:knownFullNativeInfo,
-  responseCounter:'echo-request',
-  source:{targetUserId:'owner',connectionId:'session',
-    deviceId:authorizedDevice.id,transport:'bluetooth'},
-  streams:{parameters:true,wave:true},
+const options = {
+  profile: 'pf10aw1-sdk139',
+  model: 'PF-10BWS',
+  device: authorizedDevice,
+  expectedDeviceId: authorizedDevice.id,
+  expectedInfoPayload: knownFullNativeInfo,
+  responseCounter: 'echo-request',
+  source: {
+    targetUserId: 'owner',
+    connectionId: 'session',
+    deviceId: authorizedDevice.id,
+    transport: 'bluetooth',
+  },
+  streams: { parameters: true, wave: true },
 };
-const ox=createHealthApi({
-  ox:viatomPf10Aw1Device({heartRate:true,ppg:true,events:true,profile:true},options),
+const ox = createHealthApi({
+  ox: viatomPf10Aw1Device(
+    { heartRate: true, ppg: true, events: true, profile: true },
+    options,
+  ),
 }).device('ox');
 await ox.start({});
+
 try {
-  for await(const packet of ox.stream('events'))await consume(packet.raw);
-} finally {await ox.disconnect();}
+  for await (const packet of ox.stream('events')) await consume(packet.raw);
+} finally {
+  await ox.disconnect();
+}
 ```
 
 Supply exactly one already authorized browser/Capacitor-compatible `device` or injected `openLink(signal,fail)` from a host BLE provider. Importing starts no scan,chooser,login,SDK install or polling timer. Platform permissions and patient/device authorization stay with the host. `source.targetUserId` associates data with an application account;the sensor does not authenticate that account.
@@ -93,11 +106,13 @@ The PF section does not establish cadence or invalid-value semantics. `sampleRat
 `openViatomPf10Aw1Recording(bytes,policy)` reads an explicit **10-byte header + unsigned SpO2/pulse byte pairs +48-byte trailer**. Required policy:
 
 ```js
-const policy={
-  profile:'pf10aw1-sdk139-oxy10-48',
-  expectedVersion:knownFileVersion,expectedFileType:knownFileType,
-  expectedDeviceModel:knownFileModelWord,expectedMagic:knownTrailerMagic,
-  checksum:'preserve',
+const policy = {
+  profile: 'pf10aw1-sdk139-oxy10-48',
+  expectedVersion: knownFileVersion,
+  expectedFileType: knownFileType,
+  expectedDeviceModel: knownFileModelWord,
+  expectedMagic: knownTrailerMagic,
+  checksum: 'preserve',
 };
 ```
 
@@ -114,18 +129,31 @@ These are authorized file-context pins,not guessed default values. The file's LE
 Start seconds are retained **without the SDK's subtraction of the current host timezone**. Stored common data uses record indexes,unknown cadence and unspecified validity;interval/channel fields do not silently become UTC timestamps or verified rates. No device-authored display correction or clinical interpretation alters stored bytes.
 
 ```js
-import {viatomPf10Aw1RecordingDevice} from 'health-codec/local/viatom/pf10aw1';
-const recording=createHealthApi({
-  rec:viatomPf10Aw1RecordingDevice({oxygenSaturation:true,heartRate:true,profile:true},{
-    ...policy,source:options.source,
-    native:{...options,streams:undefined,fileName:'known-native-name'},
-    // Alternatively supply bytes:downloadedBytes and omit native.
-  }),
+import { viatomPf10Aw1RecordingDevice } from 'health-codec/local/viatom/pf10aw1';
+
+const recording = createHealthApi({
+  rec: viatomPf10Aw1RecordingDevice(
+    { oxygenSaturation: true, heartRate: true, profile: true },
+    {
+      ...policy,
+      source: options.source,
+      native: {
+        ...options,
+        streams: undefined,
+        fileName: 'known-native-name',
+      },
+      // Alternatively supply bytes:downloadedBytes and omit native.
+    },
+  ),
 }).device('rec');
 await recording.start({});
+
 try {
-  for await(const block of recording.stream('oxygenSaturation'))await consume(block);
-} finally {await recording.disconnect();}
+  for await (const block of recording.stream('oxygenSaturation'))
+    await consume(block);
+} finally {
+  await recording.disconnect();
+}
 ```
 
 One native download,required F4 END and clean link close complete before exposing the reader. `.api.connection().acquisition()` returns metadata/download/close receipts,or null for provided files. Complete bytes alone do not override a missing END or forced close. Native finite acquisition uses the existing canonical file-acquisition composition. SpO2 and HR share one finite pair cursor;raw blocks include both channels. Use streams for normal EOF;single getters retain the common API's terminal-read behavior. No PPG getter is invented for these stored files.

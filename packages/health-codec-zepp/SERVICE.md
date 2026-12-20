@@ -66,8 +66,14 @@ Reviewer notices default to loopback/private networking. If a separate trusted b
 // Trusted backend, after checking its authenticated reviewer's access/consent.
 const response = await fetch('http://127.0.0.1:8790/notices', {
   method: 'POST',
-  headers: { authorization: `Bearer ${process.env.HC_REVIEWER_TOKEN}`, 'content-type': 'application/json' },
-  body: JSON.stringify({ id: 'review_episode_123', title: 'Task Manager: review requested' }),
+  headers: {
+    authorization: `Bearer ${process.env.HC_REVIEWER_TOKEN}`,
+    'content-type': 'application/json',
+  },
+  body: JSON.stringify({
+    id: 'review_episode_123',
+    title: 'Task Manager: review requested',
+  }),
 });
 if (response.status !== 202) throw Error('Notice was not queued');
 // POST {id} to /notices/acknowledge or /notices/cancel to remove future reminders.
@@ -84,27 +90,37 @@ import { startHostedService } from 'health-codec-zepp/server';
 import { createTaskManagerNoticeSink } from 'health-codec-zepp/task-manager-notices';
 
 const service = await startHostedService({
-  stateKey, dataDirectory, clientId, clientSecret, calendar: {},
+  stateKey,
+  dataDirectory,
+  clientId,
+  clientSecret,
+  calendar: {},
   // Supply application authorization if this process has authenticated reviewers.
   // Omit reviewerToken unless the separate backend HTTP pathway is needed.
 });
 const ownerId = service.host.ownerId;
-if (!ownerId) throw Error('Complete local owner sign-in before binding notification recipients');
+if (!ownerId)
+  throw Error(
+    'Complete local owner sign-in before binding notification recipients',
+  );
 const recipientNotices = createTaskManagerNoticeSink({
-  recipientUserPid: participant.user_pid, principal: ownerId,
+  recipientUserPid: participant.user_pid,
+  principal: ownerId,
   delivery: {
     enqueue: (notice, principal) => service.host.notify(notice, principal),
     cancel: (id, principal) => service.host.cancelNotice(id, principal),
-    acknowledge: (id, principal) => service.host.acknowledgeNotice(id, principal),
+    acknowledge: (id, principal) =>
+      service.host.acknowledgeNotice(id, principal),
   },
   // Check authoritative server records, not a browser-supplied boolean.
-  authorizeRecord: ({ record, recipientUserPid }) => canNotifyRecipient(record, recipientUserPid),
+  authorizeRecord: ({ record, recipientUserPid }) =>
+    canNotifyRecipient(record, recipientUserPid),
   timezone: participant.timezone,
 });
-await recipientNotices.syncTask(task);           // due date, reminder policy and recipient binding
-await recipientNotices.flag(careAlert);          // one stable ID per review episode
+await recipientNotices.syncTask(task); // due date, reminder policy and recipient binding
+await recipientNotices.flag(careAlert); // one stable ID per review episode
 await recipientNotices.acknowledgeAlert(careAlert);
-await service.close();                          // drains admitted work before releasing the lease
+await service.close(); // drains admitted work before releasing the lease
 ```
 
 Call these after the business record commits, and retry with the same task/episode identity after uncertain replies. One service/state directory is paired to one Drive owner; bind the participant to that owner through trusted configuration. No account lookup is inferred from a PID or email. The adapter validates the recipient PID and calls `authorizeRecord` for every action; only boolean `true` authorizes it. Default notification content is generic. `includeDetails:true` explicitly permits record text in Calendar; opt-in `appUrl` adds a deep link containing the record ID.

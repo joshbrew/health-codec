@@ -1,6 +1,6 @@
 # Datex: explicit active observation sessions
 
-Priority 9 → bedside monitors → GE/Datex: the selected legacy software baseline
+Priority 9 → bedside monitors → GE/Datex: the selected earlier software baseline
 is **3/3 complete**, including the [final model/resource audit](DATEX-AUDIT.md).
 This route uses the independent DRI codecs, the existing common device
 factory and one canonical byte-port owner. It adds no runtime dependency.
@@ -14,23 +14,43 @@ import { openSerialBytePort } from 'health-codec/local/serial-port';
 
 // Host-reviewed configuration for the exact monitor/interface/software in use.
 // Obtain authorizedPort through the host's permission workflow before this call.
-const { startup, shutdown, expectedDriLevels, expectedPlugIds } = reviewedPlan;
+const { startup, shutdown, expectedDriLevels, expectedPlugIds } =
+  reviewedPlan;
 const api = createHealthApi({
-  monitor: datexDevice({
-    profile: true,
-    heartRate: { kind: 'numeric', class: 'basic', group: 'ecg', fields: ['hr'] },
-    ppg: { kind: 'waveform', names: ['PLETH'] },
-  }, {
-    connect: (_input, signal) => openDatexSession({
-      profile: 'datex-dri-40byte', mode: 'active-host-reviewed-requests',
-      source, startup, shutdown, expectedDriLevels, expectedPlugIds, signal,
-      openPort: c => openSerialBytePort(authorizedPort, {
-        ...c.settings, signal: c.signal,
-        timeoutMs: c.timeoutMs, closeTimeoutMs: c.closeTimeoutMs,
-      }),
-    }),
-  }),
+  monitor: datexDevice(
+    {
+      profile: true,
+      heartRate: {
+        kind: 'numeric',
+        class: 'basic',
+        group: 'ecg',
+        fields: ['hr'],
+      },
+      ppg: { kind: 'waveform', names: ['PLETH'] },
+    },
+    {
+      connect: (_input, signal) =>
+        openDatexSession({
+          profile: 'datex-dri-40byte',
+          mode: 'active-host-reviewed-requests',
+          source,
+          startup,
+          shutdown,
+          expectedDriLevels,
+          expectedPlugIds,
+          signal,
+          openPort: (c) =>
+            openSerialBytePort(authorizedPort, {
+              ...c.settings,
+              signal: c.signal,
+              timeoutMs: c.timeoutMs,
+              closeTimeoutMs: c.closeTimeoutMs,
+            }),
+        }),
+    },
+  ),
 });
+
 const monitor = await api.start('monitor', {});
 const heartRate = await monitor.getHeartRate();
 // Or await consumeHealthStream(monitor.stream('ppg'), reading => use(reading));

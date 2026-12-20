@@ -11,7 +11,7 @@
   "routes": [
     {
       "kind": "codec",
-      "status": "Selected legacy DRI software baseline3/3: independent record/framing,four physiology classes,26named waves and native request wire;exact raw/status/clocks retained. Full model disposition and remaining opaque/newer/network surfaces are documented;no all-model/physical claim.",
+      "status": "Selected earlier DRI software baseline3/3: independent record/framing,four physiology classes,26named waves and native request wire;exact raw/status/clocks retained. Full model disposition and remaining opaque/newer/network surfaces are documented;no all-model/physical claim.",
       "sources": [
         "types.ts",
         "validation.ts",

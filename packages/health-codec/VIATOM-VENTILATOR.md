@@ -9,12 +9,21 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomVentilatorDevice } from 'health-codec/local/viatom/ventilator';
 
 const vent = createHealthApi({
-  vent: viatomVentilatorDevice({ respiration: true, events: true, profile: true }, {
-    profile: 'ventilator-sdk139-plaintext-readonly', model: 'R21',
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-    source: { targetUserId: userId, connectionId: sessionId,
-      deviceId: selectedDevice.id, transport: 'ble' },
-  }),
+  vent: viatomVentilatorDevice(
+    { respiration: true, events: true, profile: true },
+    {
+      profile: 'ventilator-sdk139-plaintext-readonly',
+      model: 'R21',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      source: {
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+        transport: 'ble',
+      },
+    },
+  ),
 }).device('vent');
 await vent.start({}); // Subscribe only; zero setup protocol writes.
 const result = await vent.getRespiration(); // One explicit read-only parameter query.
@@ -212,7 +221,8 @@ Every threshold remains a raw setting; no automatic clinical alarm interpretatio
 ```ts
 const native = vent.api.connection();
 const list = await native.getFileList({ startTimeRaw: 0, recordType: 1 });
-const { data, download } = await native.readStatisticsFile('20261030_day.stat');
+const { data, download } =
+  await native.readStatisticsFile('20261030_day.stat');
 saveSummary(data, download); // All15 summary words,12x5 native aggregate words and original file.
 ```
 
@@ -280,6 +290,7 @@ Every metric exposes all five `raw:Uint32Array`, exact unsigned/divisor `values:
 
 ```ts
 import { viatomVentilatorStatisticsDevice } from 'health-codec/local/viatom/ventilator';
+
 const summary = createHealthApi({
   summary: viatomVentilatorStatisticsDevice(
     { respiration: true, heartRate: true, oxygenSaturation: true },
@@ -304,8 +315,11 @@ Native download plus owned parsed raw data retain about2*file bytes plus fixed a
 
 ```ts
 import { viatomVentilatorAccess } from 'health-codec/local/viatom/ventilator';
+
 if (!viatomVentilatorAccess.encryptedSession.implemented) {
-  showAccessRequirements(viatomVentilatorAccess.encryptedSession.requirements);
+  showAccessRequirements(
+    viatomVentilatorAccess.encryptedSession.requirements,
+  );
 }
 ```
 

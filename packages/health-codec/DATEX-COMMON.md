@@ -1,27 +1,50 @@
 # Datex: native physiology, common handles and authorized feeds
 
-The selected GE/Datex legacy software baseline is3/3 complete. It includes four
-typed legacy physiological classes and familiar selected getters over an
+The selected GE/Datex earlier software baseline is3/3 complete. It includes four
+typed earlier physiological classes and familiar selected getters over an
 authorized transmitting byte source. [Explicit reviewed startup/request/stop](DATEX-ACTIVE.md)
 is available,alongside the [completed final audit](DATEX-AUDIT.md). Alarm/network/auxiliary layouts and
 newer assigned regions stay opaque where the selected source is incomplete.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {datexDevice,openDatexFeed} from 'health-codec/clinical/datex';
-const api=createHealthApi({monitor:datexDevice({
-  heartRate:{kind:'numeric',class:'basic',group:'ecg',fields:['hr']},
-  ppg:{kind:'waveform',names:['PLETH']},
-  eeg:{kind:'physiology',classes:['ext2']},
-  profile:true,
-},{connect:(_setup,signal)=>openDatexFeed({
-  profile:'datex-dri-40byte',mode:'passive-authorized-serial',
-  source:{targetUserId:'owner',connectionId:'session',deviceId:'monitor',transport:'serial'},
-  openPort:openAuthorizedTransmittingPort,signal,
-})})});
-const monitor=await api.start('monitor',{});
-const hr=await monitor.getHeartRate();
-if(hr.status==='ok') console.log(hr.data.heartRate.records[0].value.values.hr);
+import { createHealthApi } from 'health-codec/api';
+import { datexDevice, openDatexFeed } from 'health-codec/clinical/datex';
+
+const api = createHealthApi({
+  monitor: datexDevice(
+    {
+      heartRate: {
+        kind: 'numeric',
+        class: 'basic',
+        group: 'ecg',
+        fields: ['hr'],
+      },
+      ppg: { kind: 'waveform', names: ['PLETH'] },
+      eeg: { kind: 'physiology', classes: ['ext2'] },
+      profile: true,
+    },
+    {
+      connect: (_setup, signal) =>
+        openDatexFeed({
+          profile: 'datex-dri-40byte',
+          mode: 'passive-authorized-serial',
+          source: {
+            targetUserId: 'owner',
+            connectionId: 'session',
+            deviceId: 'monitor',
+            transport: 'serial',
+          },
+          openPort: openAuthorizedTransmittingPort,
+          signal,
+        }),
+    },
+  ),
+});
+
+const monitor = await api.start('monitor', {});
+const hr = await monitor.getHeartRate();
+if (hr.status === 'ok')
+  console.log(hr.data.heartRate.records[0].value.values.hr);
 await monitor.disconnect();
 ```
 
@@ -58,7 +81,7 @@ class IDs remain `class:'unknown',data:undefined` with their original body.
 Records with conflicting lengths fail; zeros are not padded in to make a
 truncated structure appear complete.
 
-All named group/field layouts are the pinned legacy
+All named group/field layouts are the pinned earlier
 [PyCollect declarations](https://github.com/UN-GCPDS/python-pycollect/blob/c6cfdc1d204d412a07dc9dfce30e2a84324b71c2/pycollect/headers.py),
 cross-checked against the previously pinned VSCapture structures. The original
 reserved regions remain reserved in this profile. Newer guides assign parts of
@@ -74,7 +97,7 @@ silently reinterpreted as newer structures.
 
 Each group keeps `raw`, `header:{status,label}` (undefined for ECG Extra),
 `values` and `reserved`. Scalar measurements are signed native16-bit words.
-Group status is unsigned32-bit,labels unsigned16-bit; the legacy arrhythmia word
+Group status is unsigned32-bit,labels unsigned16-bit; the earlier arrhythmia word
 remains unsigned32-bit. Montage fields retain unsigned bytes. Original field
 spellings remain in `values`; group names use the documented JS names above.
 For example, airway resistance is `flowVolume2.values.raw`, while
@@ -85,7 +108,7 @@ fields,including four EEG channels,EEG amplitude/frequency/band words,BIS/SQI/EM
 suppression,entropy,NMT,spirometry,gas exchange,tonometry and all unassigned bytes.
 Special/control words and status are not filtered. No units,range/quality flags,
 active-sensor inference,clock alignment or smoothing are invented. In particular,
-the legacy NMT2 first word stays `reservedWord`; it is not silently relabeled
+the earlier NMT2 first word stays `reservedWord`; it is not silently relabeled
 as a newer-version count.
 
 The indexed manufacturer specification distinguishes serial physiological/wave
@@ -124,12 +147,21 @@ stale values. There is one canonical `.api` namespace and no source alias.
 The standard server registry is equally compact:
 
 ```js
-export function createDevices(context){
-  return {monitor:{setup:{},device:datexDevice(mapping,{
-    connect:(_setup,signal)=>openDatexFeed({
-      ...hostOptions,signal,source:context.source('monitor','datex-authorized-serial'),
-    }),
-  }),onReading:async(reading)=>saveToYourAuthorizedBackend(reading)}};
+export function createDevices(context) {
+  return {
+    monitor: {
+      setup: {},
+      device: datexDevice(mapping, {
+        connect: (_setup, signal) =>
+          openDatexFeed({
+            ...hostOptions,
+            signal,
+            source: context.source('monitor', 'datex-authorized-serial'),
+          }),
+      }),
+      onReading: async (reading) => saveToYourAuthorizedBackend(reading),
+    },
+  };
 }
 ```
 
@@ -191,7 +223,7 @@ runtime. Original exhaustive waveform/checksum vectors remain checked.
 Step3 is active:the [request-wire portion](DATEX-CONTROL.md) is complete;
 [opt-in active startup/stop coordination](DATEX-ACTIVE.md) is also implemented;
 the [final resource audit](DATEX-AUDIT.md) is complete.
-The legacy profile's additional/newer assigned regions and
+The earlier profile's additional/newer assigned regions and
 network-only records remain explicit scope gaps. Solar/Dash is a separate native
 protocol,not established by this work. Physical/current firmware/clinical
 acceptance remains priority1,last. [Machine-readable evidence](datex-step2-audit.json).

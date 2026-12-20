@@ -5,7 +5,11 @@
 ## Minimal receive path
 
 ```js
-import { createMllpDecoder, parseHl7V2, hl7Field } from 'health-codec/clinical/hl7-v2';
+import {
+  createMllpDecoder,
+  parseHl7V2,
+  hl7Field,
+} from 'health-codec/clinical/hl7-v2';
 
 const frames = createMllpDecoder(); // one instance per ordered connection
 function receive(bytes) {
@@ -99,29 +103,45 @@ Enhanced application acknowledgements may require an application-specific respon
 ## Optional Node connection: a few lines
 
 ```js
-import {connectHl7V2} from 'health-codec-node/hl7-v2';
+import { connectHl7V2 } from 'health-codec-node/hl7-v2';
 
 const link = await connectHl7V2({
-  endpoint: {security:'tls', host:authorizedHost, port:configuredPort, ca:trustedCa},
-  signal: shutdown.signal
+  endpoint: {
+    security: 'tls',
+    host: authorizedHost,
+    port: configuredPort,
+    ca: trustedCa,
+  },
+  signal: shutdown.signal,
 });
+
 try {
-  for await (const {message, frame, readTimeMs} of link.messages) {
-    await yourAuthorizedInterfaceProcessor(message, {frame, readTimeMs});
+  for await (const { message, frame, readTimeMs } of link.messages) {
+    await yourAuthorizedInterfaceProcessor(message, { frame, readTimeMs });
   }
-} finally { await link.close(); }
+} finally {
+  await link.close();
+}
 ```
 
 `yourAuthorizedInterfaceProcessor`, `authorizedHost`, `configuredPort`, `trustedCa` and `shutdown` are host-owned application values. A processor must establish its interface/version, association, validation and storage boundary. For an agreed enhanced accept-stage profile, the explicit reply path can be:
 
 ```js
-import {hl7AckPolicy, hl7AckRequired, buildHl7Ack} from 'health-codec/clinical/hl7-v2';
+import {
+  hl7AckPolicy,
+  hl7AckRequired,
+  buildHl7Ack,
+} from 'health-codec/clinical/hl7-v2';
 
 await commitToYourDurableInbox(message); // Actual host storage, not a library method.
-if (hl7AckPolicy(message).mode === 'enhanced' && hl7AckRequired(message, 'CA')) {
+if (
+  hl7AckPolicy(message).mode === 'enhanced' &&
+  hl7AckRequired(message, 'CA')
+) {
   const reply = buildHl7Ack(message, {
-    decision: {code:'CA', responsibility:'durably-accepted'},
-    controlId: freshHostControlId, timestamp: hostHl7Timestamp
+    decision: { code: 'CA', responsibility: 'durably-accepted' },
+    controlId: freshHostControlId,
+    timestamp: hostHl7Timestamp,
   });
   await link.send(reply.raw);
 }

@@ -9,6 +9,7 @@ the Wear OS phone/watch bridge.
 
 ```js
 import { createNativeBluetooth } from 'health-codec-capacitor-ble';
+
 const bluetooth = createNativeBluetooth({ onError: console.error });
 await bluetooth.initialize(); // explicit native permission boundary
 // Pass bluetooth to health-codec HR, medical BLE, Polar, Bangle or device-profile clients.

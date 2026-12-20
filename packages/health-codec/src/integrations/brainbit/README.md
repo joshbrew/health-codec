@@ -8,6 +8,8 @@
 
 Descriptor/preset reads and playback checked. Configuration and physical device acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { brainFlowProfileDevice } from "health-codec-node/profiles"
 ~~~

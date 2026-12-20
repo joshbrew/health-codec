@@ -4,21 +4,28 @@
 
 ```ts
 import {
-  encodeEsphomeNativeMessage,createEsphomeNativeFrameDecoder,
+  encodeEsphomeNativeMessage,
+  createEsphomeNativeFrameDecoder,
   decodeEsphomeNativePacket,
 } from 'health-codec/local/esphome/native';
 
 // Explicit serialization only;no bytes are sent.
-const hello = encodeEsphomeNativeMessage('HelloRequest',{
-  client_info:'My app',api_version_major:1,api_version_minor:15,
-},'plaintext');
+const hello = encodeEsphomeNativeMessage(
+  'HelloRequest',
+  {
+    client_info: 'My app',
+    api_version_major: 1,
+    api_version_minor: 15,
+  },
+  'plaintext',
+);
 
-const decoder = createEsphomeNativeFrameDecoder({format:'plaintext'});
+const decoder = createEsphomeNativeFrameDecoder({ format: 'plaintext' });
 for (const packet of decoder.push(receivedBytes)) {
   const event = decodeEsphomeNativePacket(packet);
   if (event.kind === 'message' && event.name === 'SensorStateResponse') {
-    console.log(event.message.data.state,event.message.data.missing_state);
-    console.log(event.packet.bytes,event.message.raw.fields);
+    console.log(event.message.data.state, event.message.data.missing_state);
+    console.log(event.packet.bytes, event.message.raw.fields);
   }
 }
 decoder.finish(); // Call at EOF;rejects a partial frame.
@@ -32,14 +39,21 @@ All184 shapes in the pinned2026.10.1 `api.proto` are typed,covering160 wire IDs,
 
 ```ts
 import {
-  encodeEsphomeProtobuf,decodeEsphomeProtobuf,
-  esphomeNativeSchemas,esphomeNativeEnums,esphomeNativeMessageId,
+  encodeEsphomeProtobuf,
+  decodeEsphomeProtobuf,
+  esphomeNativeSchemas,
+  esphomeNativeEnums,
+  esphomeNativeMessageId,
 } from 'health-codec/local/esphome/native';
-import type {SensorStateResponse} from 'health-codec/local/esphome/native';
+import type { SensorStateResponse } from 'health-codec/local/esphome/native';
 
-const value:SensorStateResponse={key:0x89abcdef,state:0,missing_state:false};
-const bytes = encodeEsphomeProtobuf('SensorStateResponse',value);
-const decoded = decodeEsphomeProtobuf('SensorStateResponse',bytes);
+const value: SensorStateResponse = {
+  key: 0x89abcdef,
+  state: 0,
+  missing_state: false,
+};
+const bytes = encodeEsphomeProtobuf('SensorStateResponse', value);
+const decoded = decodeEsphomeProtobuf('SensorStateResponse', bytes);
 // decoded.data.state is number|undefined;64-bit native fields use bigint.
 const id = esphomeNativeMessageId('SensorStateResponse'); // literal25
 const field = esphomeNativeSchemas.SensorStateResponse.fields.state;
@@ -48,7 +62,7 @@ const debug = esphomeNativeEnums.LogLevel.LOG_LEVEL_DEBUG;
 
 Literal message names select their concrete expected I/O shape. Field hints document native wire number/type,repetition,firmware length/feature metadata and upstream deprecation. `decodeEsphomeNativePacket()` narrows its concrete message type by `kind` and `name`. Unknown future IDs remain `{kind:'unknown',type,packet}`;nested-only structures have no wire ID. Enum values remain numeric and open to future values;the frozen enum tree supplies the known named constants.
 
-The schema's message direction,feature conditions and field limits are descriptive. A low-level encoder can serialize a command;it neither sends it nor grants permission to use it. The future read/session workflow must enforce its own allowed operations. The upstream schema retains old authentication/legacy-named fields for wire compatibility;they are preserved as native facts,without adding an alternate library format,login alias or old-password setup workflow. ESPHome removed password authentication in2026.1.0;the upcoming session will use explicit encryption settings.
+The schema's message direction,feature conditions and field limits are descriptive. A low-level encoder can serialize a command;it neither sends it nor grants permission to use it. The future read/session workflow must enforce its own allowed operations. The upstream schema retains old authentication/earlier-named fields for wire compatibility;they are preserved as native facts,without adding an alternate library format,login alias or old-password setup workflow. ESPHome removed password authentication in2026.1.0;the upcoming session will use explicit encryption settings.
 
 ## Presence and raw data
 
@@ -76,6 +90,6 @@ Protobuf defaults:max64KiB input/output (max8MiB),16,384 field/packed-element wo
 
 Frame defaults:max65,535 payload bytes;plaintext can explicitly raise this to1MiB,Noise remains uint16-limited. Per-push chunks default1MiB,max8MiB. Capacity/field/depth failures use `EsphomeNativeError('capacity')`;invalid caller shapes use `input`,malformed wire data uses `protocol`. Upstream bytes,addresses,keys and exception text do not enter error messages.
 
-The frozen native schema and expected-output interfaces are generated together by `scripts/generate-esphome-native-schema.mjs <local-api.proto> [--check]`. The extractor checks the pinned normalized source SHA256,counts,every field/enum clause,unique message/field IDs and all referenced types. There is one authoritative source contract,not separately maintained legacy schemas. [Pinned source facts](src/integrations/esphome/native-source.json) and [MIT attribution](src/integrations/esphome/NATIVE-NOTICE) accompany the generated metadata;no upstream runtime or firmware is redistributed.
+The frozen native schema and expected-output interfaces are generated together by `scripts/generate-esphome-native-schema.mjs <local-api.proto> [--check]`. The extractor checks the pinned normalized source SHA256,counts,every field/enum clause,unique message/field IDs and all referenced types. There is one authoritative source contract,not separately maintained earlier schemas. [Pinned source facts](src/integrations/esphome/native-source.json) and [MIT attribution](src/integrations/esphome/NATIVE-NOTICE) accompany the generated metadata;no upstream runtime or firmware is redistributed.
 
 199 focused checks cover every message plus framing/presence/bounds/raw behavior. Google's installed protobuf6.33.5 independently decodes all184 encodings and produces reference bytes for all184;17 packed encodings differ while preserving the expected values. Tests consume that reference fixture without installing Python/protobuf for users. Node and an actual browser module worker exercise all184 shapes and160 framed dispatches. Strict installed declaration checks and a core-only offline package proof cover distribution. These are protocol/software checks;native network,Noise security/session interoperability and physical-device acceptance are not claimed by step3a.

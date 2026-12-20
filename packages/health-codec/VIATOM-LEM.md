@@ -9,12 +9,20 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomLemDevice } from 'health-codec/local/viatom/lem';
 
 const massager = createHealthApi({
-  massager: viatomLemDevice({ profile: true, events: true }, {
-    profile: 'lem1-sdk139-readonly',
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-    source: { targetUserId: userId, connectionId: sessionId,
-      deviceId: selectedDevice.id, transport: 'ble' },
-  }),
+  massager: viatomLemDevice(
+    { profile: true, events: true },
+    {
+      profile: 'lem1-sdk139-readonly',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      source: {
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+        transport: 'ble',
+      },
+    },
+  ),
 }).device('massager');
 await massager.start({}); // Subscribe only; no native command on setup.
 const profile = await massager.getProfile(); // One explicit read-only status query.

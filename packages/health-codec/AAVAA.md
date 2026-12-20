@@ -7,9 +7,11 @@ Public import: **`health-codec/local/aavaa`**. Independent bounded V3 frame/noti
 ## Choose the actual wire format and signal role
 
 ```js
-import {createAavaaV3Decoder} from 'health-codec/local/aavaa';
+import { createAavaaV3Decoder } from 'health-codec/local/aavaa';
+
 const decoder = createAavaaV3Decoder({
-  floatByteOrder: 'little', tickByteOrder: 'little',
+  floatByteOrder: 'little',
+  tickByteOrder: 'little',
 }); // Pin these from the actual firmware; they are not inferred from your CPU.
 const reading = decoder.decode(notificationBytes);
 if (reading.batch) consume(reading.batch.electrical, reading.batch);
@@ -17,19 +19,24 @@ decoder.finish(); // For a finite complete capture; rejects incomplete trailing 
 ```
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {aavaaV3Device} from 'health-codec/local/aavaa';
+import { createHealthApi } from 'health-codec/api';
+import { aavaaV3Device } from 'health-codec/local/aavaa';
+
 const board = createHealthApi({
   board: aavaaV3Device('eeg', {
-    floatByteOrder: 'little', tickByteOrder: 'little',
+    floatByteOrder: 'little',
+    tickByteOrder: 'little',
     connect: connectSelectedAavaa, // Your app's selected, owned SDK/BLE bridge.
   }),
 }).device('board');
-await board.setup({source, address: selectedDeviceAddress});
+await board.setup({ source, address: selectedDeviceAddress });
+
 try {
   const result = await board.getEeg();
   if (result.status === 'ok') consume(result.data.eeg, result.raw);
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 `connect(input,callbacks,signal)` is supplied by your application. It returns `closed`, `close()` and optional `start()`/`stop()` methods, passes whole **normal-signal notifications** to `callbacks.push(Uint8Array)`, handles rejection/errors, honors cancellation, and owns platform/device selection and shutdown. All its concrete native methods and setup input types survive through `.api.connection()` and common setup hints. The host must validate device/firmware, signal mode, byte order and permissions before returning the connection. Source routing identifiers are not radio authentication. No device is discovered/configured by these imports/factories.

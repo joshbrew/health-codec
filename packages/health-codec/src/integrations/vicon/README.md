@@ -8,6 +8,8 @@
 
 Independent frame/model/event codec and passive worker proof. Actual Tracker/model/timecode/network acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { viconOscDevice } from "health-codec/local/vicon"
 import { viconOscUdpDevice } from "health-codec-node/vicon"
@@ -40,9 +42,20 @@ import { viconOscUdpDevice } from 'health-codec-node/vicon';
 const tracker = createHealthApi({
   tracker: viconOscUdpDevice({
     profile: 'tracker-4.3-osc',
-    source: { targetUserId: 'owner', connectionId: 'session', deviceId: 'selected-tracker', transport: 'udp' },
-    udp: { localAddress: '127.0.0.1', localPort: 7000, remote: { address: '127.0.0.1' } },
-    channels: { emg: [{ device: 'EMG', output: 'Analog', component: 'Ch1' }] },
+    source: {
+      targetUserId: 'owner',
+      connectionId: 'session',
+      deviceId: 'selected-tracker',
+      transport: 'udp',
+    },
+    udp: {
+      localAddress: '127.0.0.1',
+      localPort: 7000,
+      remote: { address: '127.0.0.1' },
+    },
+    channels: {
+      emg: [{ device: 'EMG', output: 'Analog', component: 'Ch1' }],
+    },
   }),
 }).device('tracker');
 await tracker.start({});
@@ -79,11 +92,18 @@ Every result retains the common `{data:{metric:...},raw}` envelope. `raw.packet`
 ## Native tools,clocks and completeness
 
 ```js
-import { connectViconOsc, decodeViconOscDatagram } from 'health-codec/local/vicon';
-const packet = decodeViconOscDatagram(bytes, { profile: 'tracker-4.3-osc' });
+import {
+  connectViconOsc,
+  decodeViconOscDatagram,
+} from 'health-codec/local/vicon';
+
+const packet = decodeViconOscDatagram(bytes, {
+  profile: 'tracker-4.3-osc',
+});
 const connection = await connectViconOsc({
-  profile: 'tracker-4.3-osc', source,
-  openDatagrams: signal => openSelectedHostDatagramFeed(signal),
+  profile: 'tracker-4.3-osc',
+  source,
+  openDatagrams: (signal) => openSelectedHostDatagramFeed(signal),
 });
 const native = await connection.read();
 const report = await connection.close();

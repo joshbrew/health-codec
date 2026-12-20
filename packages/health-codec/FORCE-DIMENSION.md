@@ -3,13 +3,19 @@
 Pure stage1 native interface inventory and selected typed read-result toolbox. The separately selected [stage2 native monitoring host](FORCE-DIMENSION-MONITORING.md) can open the DHD route;this core entry never loads a native SDK or optional backend.
 
 ```js
-import {decodeForceDimensionRead,forceDimensionFunctions} from 'health-codec/local/force-dimension';
+import {
+  decodeForceDimensionRead,
+  forceDimensionFunctions,
+} from 'health-codec/local/force-dimension';
 
 // Receipt supplied by your native host after an explicit-ID SDK read.
-const position=decodeForceDimensionRead('dhdGetPosition',{
-  deviceId:0,result:0,outputs:{px:0.012,py:-0,pz:0.006},
+const position = decodeForceDimensionRead('dhdGetPosition', {
+  deviceId: 0,
+  result: 0,
+  outputs: { px: 0.012, py: -0, pz: 0.006 },
 });
-if(position.kind==='success')console.log(position.outputs.px,position.cached);
+if (position.kind === 'success')
+  console.log(position.outputs.px, position.cached);
 console.log(forceDimensionFunctions.dhdGetPosition.parameters);
 ```
 
@@ -52,7 +58,7 @@ The serial-number manual prose says unsigned char while the inspected header use
 
 ## Models,selection and native ownership
 
-The official market pages list omega.x,sigma.7,lambda.7 and delta.3. Header identifiers additionally include legacy/custom/controller variants and Falcon;an identifier is not hardware acceptance. Select capabilities from actual `dhdHasBase/Wrist/ActiveWrist/Gripper/ActiveGripper` and `drdIsSupported` results. No brand-level assumption enables wrist/gripper regulation.
+The official market pages list omega.x,sigma.7,lambda.7 and delta.3. Header identifiers additionally include earlier/custom/controller variants and Falcon;an identifier is not hardware acceptance. Select capabilities from actual `dhdHasBase/Wrist/ActiveWrist/Gripper/ActiveGripper` and `drdIsSupported` results. No brand-level assumption enables wrist/gripper regulation.
 
 `dhdOpenID` takes an enumeration index (despite its header parameter being called ID),returns an SDK device ID,and may return an already-open handle. Opening also changes the mutable default device. A backend must own its process/device selection,serialize relevant SDK activity,and use the returned explicit ID for all subsequent calls. This validator accepts explicit0..127 IDs and rejects the default-device sentinel-1. That is a deliberately portable subset of native char IDs,not a claim about every platform's full enumeration range.
 

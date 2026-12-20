@@ -4,12 +4,16 @@ Independent, dependency-free TrainingPeaks Partners API acquisition. Browser-com
 
 ```js
 import {
-  createTrainingPeaksProvider, createTrainingPeaksDataClient,
-  createTrainingPeaksFileClient, assembleTrainingPeaksWindows,
-  deauthorizeTrainingPeaksAccess, trainingPeaksReads
+  createTrainingPeaksProvider,
+  createTrainingPeaksDataClient,
+  createTrainingPeaksFileClient,
+  assembleTrainingPeaksWindows,
+  deauthorizeTrainingPeaksAccess,
+  trainingPeaksReads,
 } from 'health-codec/cloud/trainingpeaks';
 import {
-  createTrainingPeaksSubscriptionAdmin, createTrainingPeaksUploadLogClient
+  createTrainingPeaksSubscriptionAdmin,
+  createTrainingPeaksUploadLogClient,
 } from 'health-codec/cloud/trainingpeaks-admin';
 ```
 
@@ -27,7 +31,7 @@ const provider = createTrainingPeaksProvider({
   environment: 'sandbox',
   metrics: ['profile', 'zones', 'workouts', 'metrics', 'strength'],
   // Optional. Otherwise calendar history starts seven dates before the first sync.
-  historyStartDate: '2026-01-01'
+  historyStartDate: '2026-01-01',
 });
 ```
 
@@ -47,10 +51,10 @@ const selectedAthleteProvider = createTrainingPeaksProvider({
   redirectUri: 'https://your-host.example/oauth/trainingpeaks-coach',
   accountType: 'coach',
   athleteId: '12345',
-  authorizeAthlete: async athleteId => {
+  authorizeAthlete: async (athleteId) => {
     await permissions.requireSelectedAthlete(athleteId);
   },
-  metrics: ['profile', 'workouts', 'workout-details', 'metrics']
+  metrics: ['profile', 'workouts', 'workout-details', 'metrics'],
 });
 ```
 
@@ -89,11 +93,19 @@ const api = createTrainingPeaksDataClient({
   environment: 'sandbox',
   accountType: 'athlete',
   authenticatedUserId: '12345',
-  athleteId: '12345'
+  athleteId: '12345',
 });
 const sensors = await api.workouts.details('9007199254740993');
-const metrics = await api.metrics({startDate: '2026-10-20', endDate: '2026-10-21'});
-const strength = await api.strength({startDate: '2026-10-20', endDate: '2026-10-21', page: 0, pageSize: 50});
+const metrics = await api.metrics({
+  startDate: '2026-10-20',
+  endDate: '2026-10-21',
+});
+const strength = await api.strength({
+  startDate: '2026-10-20',
+  endDate: '2026-10-21',
+  page: 0,
+  pageSize: 50,
+});
 ```
 
 Workout IDs are signed-int64-compatible positive decimal strings. Unsafe JavaScript numeric IDs are rejected; the bounded transport preserves large integer JSON tokens as strings. Native ownership fields and exact workout IDs are checked before returning data. Direct clients cache identity/roster proof only for that instance; create a fresh short-lived client for each host job or request.

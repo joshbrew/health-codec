@@ -5,19 +5,31 @@ Import from `health-codec/local/viatom`. The explicit Pod profiles cover live pu
 ## Compact live setup
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { viatomCheckmePodDevice } from "health-codec/local/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomCheckmePodDevice } from 'health-codec/local/viatom';
 
 const pod = createHealthApi({
-  pod: viatomCheckmePodDevice({ heartRate: true, oxygenSaturation: true, temperature: true, ppg: true, profile: true }, {
-    profile: "checkme-pod-classic-v1", source,
-    device: grantedDevice, expectedDeviceId: grantedDevice.id,
-    expectedInfo: reviewedPodPins, // exact SN,Model,SoftwareVer,FileVer,SPCPVer,BranchCode strings
-    responseCounter: "preserve", // explicit request/response correlation policy
-    sizeReplyBytes: 4,
-  }),
-}).device("pod");
+  pod: viatomCheckmePodDevice(
+    {
+      heartRate: true,
+      oxygenSaturation: true,
+      temperature: true,
+      ppg: true,
+      profile: true,
+    },
+    {
+      profile: 'checkme-pod-classic-v1',
+      source,
+      device: grantedDevice,
+      expectedDeviceId: grantedDevice.id,
+      expectedInfo: reviewedPodPins, // exact SN,Model,SoftwareVer,FileVer,SPCPVer,BranchCode strings
+      responseCounter: 'preserve', // explicit request/response correlation policy
+      sizeReplyBytes: 4,
+    },
+  ),
+}).device('pod');
 await pod.start({});
+
 try {
   consume(await pod.getHeartRate());
   consume(await pod.getPpg());
@@ -70,17 +82,22 @@ Live heart-rate/saturation getters use **`Uint16Array`**, preserve0/65535 and su
 ## Stored list and compact native acquisition
 
 ```ts
-import { viatomCheckmePodLogDevice } from "health-codec/local/viatom";
+import { viatomCheckmePodLogDevice } from 'health-codec/local/viatom';
 
 const saved = createHealthApi({
-  saved: viatomCheckmePodLogDevice({ heartRate: true, temperature: true, profile: true }, {
-    profile: "checkme-pod-oxit17-v1", checksum: "preserve", source,
-    native: reviewedNativeOptionsWithoutSource,
-  }),
-}).device("saved");
+  saved: viatomCheckmePodLogDevice(
+    { heartRate: true, temperature: true, profile: true },
+    {
+      profile: 'checkme-pod-oxit17-v1',
+      checksum: 'preserve',
+      source,
+      native: reviewedNativeOptionsWithoutSource,
+    },
+  ),
+}).device('saved');
 await saved.start({}); // INFO pins → oxi_T.dat → END → fenced native close → finite reader
 try {
-  for await (const reading of saved.stream("heartRate")) consume(reading);
+  for await (const reading of saved.stream('heartRate')) consume(reading);
   inspect(saved.api.connection().acquisition());
 } finally {
   await saved.disconnect();

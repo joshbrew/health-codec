@@ -12,23 +12,36 @@ This integration reads the **vendor-linked dsi2lsl publisher profile**: float32 
 import { createHealthApi } from 'health-codec/api';
 import { dsiDevice } from 'health-codec-node/dsi';
 
-const definition = dsiDevice({
-  uid: observedOutletUid,
-  eeg: ['C3', 'C4'].map((label, i) => ({ key: `channel:${i}`, label })),
-  // Include only if this configured source actually exports the TRG row.
-  triggers: [{ key: 'channel:2', label: 'TRG', bits: 8 }],
-}, {
-  libraryPath: absolutePathToInstalledLiblsl,
-  source: { targetUserId: 'participant-1', connectionId: 'dsi-inlet', deviceId: 'selected-source', transport: 'lsl' },
-});
-const board = await createHealthApi({ headset: definition }).start('headset', {});
+const definition = dsiDevice(
+  {
+    uid: observedOutletUid,
+    eeg: ['C3', 'C4'].map((label, i) => ({ key: `channel:${i}`, label })),
+    // Include only if this configured source actually exports the TRG row.
+    triggers: [{ key: 'channel:2', label: 'TRG', bits: 8 }],
+  },
+  {
+    libraryPath: absolutePathToInstalledLiblsl,
+    source: {
+      targetUserId: 'participant-1',
+      connectionId: 'dsi-inlet',
+      deviceId: 'selected-source',
+      transport: 'lsl',
+    },
+  },
+);
+const board = await createHealthApi({ headset: definition }).start(
+  'headset',
+  {},
+);
 try {
   const result = await board.getEeg();
   if (result.status === 'ok') {
     consume(result.data.eeg.channels, result.data.eeg.timestamps);
     inspect(result.raw.batch, result.raw.dsi); // all native rows + checked descriptor/XML
   }
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 The source acquisition application must already be running. Discover candidates with `resolveLslStreams` from `health-codec-node`, inspect the correct outlet and explicitly choose its observed UID; no first-match selection or recovery by name/source_id runs. Configure channel labels/roles from the actual publisher montage. Removing `triggers` removes the registered event getter from its exact type and capabilities. No physical model, amplifier serial number or consent identity is established by the source metadata.
@@ -43,6 +56,7 @@ The browser does not open native LSL itself. The `health-codec/local/dsi` entry 
 
 ```js
 import { dsiLslDevice } from 'health-codec/local/dsi';
+
 const definition = dsiLslDevice(config, {
   connect: (input, signal) => openYourOwnedInlet(input, signal),
 });

@@ -6,21 +6,32 @@ Enable Remote Data Access in the selected Recorder installation and start monito
 
 ```js
 import { createHealthApi } from 'health-codec/api';
-import { brainProductsDevice, rdaMicrovolts } from 'health-codec/local/brainproducts';
+import {
+  brainProductsDevice,
+  rdaMicrovolts,
+} from 'health-codec/local/brainproducts';
 import { openTcpPort } from 'health-codec-node/ports';
 
 const api = createHealthApi({
   recorder: brainProductsDevice({
     source: {
-      targetUserId: 'participant-1', connectionId: 'recorder-session',
-      deviceId: 'selected-recorder', transport: 'tcp',
+      targetUserId: 'participant-1',
+      connectionId: 'recorder-session',
+      deviceId: 'selected-recorder',
+      transport: 'tcp',
     },
-    openPort: signal => openTcpPort({
-      host: '127.0.0.1', port: 51244, signal, readTimeoutMs: null,
-    }),
+    openPort: (signal) =>
+      openTcpPort({
+        host: '127.0.0.1',
+        port: 51244,
+        signal,
+        readTimeoutMs: null,
+      }),
   }),
 });
+
 const board = await api.start('recorder', {});
+
 try {
   const result = await board.getEeg();
   if (result.status === 'ok') {
@@ -28,7 +39,9 @@ try {
     const displayChannels = rdaMicrovolts(native); // optional channel-major Float64Array[]
     console.log(native.metadata.channels, native.samples, displayChannels);
   }
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 `openTcpPort` uses Node built-ins and an explicitly selected IP literal. A browser cannot connect to raw TCP itself: register this same definition in an existing `health-codec-node/server` acquisition module, then use the authenticated browser client. No browser socket extension, WebSocket-to-RDA server, native RDA binary or new backend is required. Host registration owns IP/port, user, device and source encoding; remote setup cannot retarget those values.
@@ -39,20 +52,41 @@ For an existing module worker/HTTP application:
 // acquisition.mjs
 import { brainProductsDevice } from 'health-codec/local/brainproducts';
 import { openTcpPort } from 'health-codec-node/ports';
+
 export function createDevices() {
-  return { recorder: { setup: {}, device: brainProductsDevice({
-    source: { targetUserId: 'participant-1', connectionId: 'rda', deviceId: 'selected-recorder', transport: 'tcp' },
-    openPort: signal => openTcpPort({ host: '127.0.0.1', port: 51244, signal, readTimeoutMs: null }),
-  }) } };
+  return {
+    recorder: {
+      setup: {},
+      device: brainProductsDevice({
+        source: {
+          targetUserId: 'participant-1',
+          connectionId: 'rda',
+          deviceId: 'selected-recorder',
+          transport: 'tcp',
+        },
+        openPort: (signal) =>
+          openTcpPort({
+            host: '127.0.0.1',
+            port: 51244,
+            signal,
+            readTimeoutMs: null,
+          }),
+      }),
+    },
+  };
 }
 ```
 
 ```js
 // Trusted Node host: keep token/permission policy in your application's host.
 import { startHealthDemoWorker } from 'health-codec-node/server';
+
 const host = await startHealthDemoWorker({
-  moduleUrl: new URL('./acquisition.mjs', import.meta.url), ownerId: 'participant-1',
-  deviceIds: ['recorder'], allowedOrigins: ['https://your-app.example'], sockets: false,
+  moduleUrl: new URL('./acquisition.mjs', import.meta.url),
+  ownerId: 'participant-1',
+  deviceIds: ['recorder'],
+  allowedOrigins: ['https://your-app.example'],
+  sockets: false,
 });
 // Distribute host.url / host.token only through your authenticated application.
 ```
@@ -60,7 +94,9 @@ const host = await startHealthDemoWorker({
 ```js
 // Authorized browser client. Supply your registration type as a generic for exact remote hints.
 import { connectHealthServer } from 'health-codec/api/remote';
+
 const client = await connectHealthServer(url, { token });
+
 const board = await client.start('recorder');
 for await (const result of board.stream('eeg')) {
   if (result.status === 'ok') consume(result.data.eeg, result.raw);
@@ -76,8 +112,15 @@ Omitting `format` keeps the explicit float32 default. Select signed16 together w
 
 ```js
 const definition = brainProductsDevice({
-  format: 'int16', source,
-  openPort: signal => openTcpPort({ host: '127.0.0.1', port: 51234, signal, readTimeoutMs: null }),
+  format: 'int16',
+  source,
+  openPort: (signal) =>
+    openTcpPort({
+      host: '127.0.0.1',
+      port: 51234,
+      signal,
+      readTimeoutMs: null,
+    }),
 });
 const board = createHealthApi({ recorder: definition }).device('recorder');
 await board.start({});

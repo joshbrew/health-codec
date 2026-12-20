@@ -36,14 +36,26 @@ For physical acceptance, use the selected device’s setup guide and record the 
 
 ```js
 import { createBrainFlowSession } from 'health-codec-node';
+
 const board = createBrainFlowSession({
-  libraryPath: absoluteBoardControllerPath, boardId: -1, params: {},
-  source: { targetUserId: authorizedParticipantId, connectionId: crypto.randomUUID(),
-    deviceId: explicitlySelectedDeviceId, transport: 'brainflow' }
+  libraryPath: absoluteBoardControllerPath,
+  boardId: -1,
+  params: {},
+  source: {
+    targetUserId: authorizedParticipantId,
+    connectionId: crypto.randomUUID(),
+    deviceId: explicitlySelectedDeviceId,
+    transport: 'brainflow',
+  },
 });
 await board.ready;
-try { const batch = await board.read(0); if (batch) await consume(batch); }
-finally { await board.close(); }
+
+try {
+  const batch = await board.read(0);
+  if (batch) await consume(batch);
+} finally {
+  await board.close();
+}
 ```
 
 Native calls run in the connection's child process; its native library manages actual acquisition threads. Frames cross standard pipes as bounded binary data, with one pending request. `close()` attempts native stop/release and reports when that could not be confirmed. Do not load this package inside a browser bundle. No general board configuration commands, `release_all_sessions`, automatic reconnection, file streamers or uploads are exposed.
@@ -324,7 +336,7 @@ For a few-line device registry, worker-hosted demo server and reusable HTTP/sock
 
 For secure EMOTIV Cortex acquisition, use `health-codec-node/emotiv` with the independent main-package coordinator. [Setup, stream contracts and licensing](../health-codec/EMOTIV.md), [Node transport](src/integrations/emotiv/README.md). The optional `ws` peer supplies certificate-verified WSS and can run acquisition/DSP in one worker. Real synthetic TLS/worker checks pass; live Launcher/headsets remain pending.
 
-For legacy JSON NeuroSky / ThinkGear Connector, use `health-codec-node/neurosky` with `neuroskyDevice` from the main package. [Protocol, setup, native methods and limits](../health-codec/NEUROSKY.md), [Node integration](src/integrations/neurosky/README.md). Loopback TCP and real acquisition/filter workers are tested with synthetic data; actual vendor service/headsets remain pending.
+For earlier JSON NeuroSky / ThinkGear Connector, use `health-codec-node/neurosky` with `neuroskyDevice` from the main package. [Protocol, setup, native methods and limits](../health-codec/NEUROSKY.md), [Node integration](src/integrations/neurosky/README.md). Loopback TCP and real acquisition/filter workers are tested with synthetic data; actual vendor service/headsets remain pending.
 
 For Pupil Labs Neon, `health-codec-node/neon` supplies explicit RTSP/UDP, status WebSocket and time echo for the main typed common handles. [Guide](../health-codec/NEON.md), [Node sources and limits](src/integrations/neon/README.md). Eight actual synthetic network/worker checks pass; physical Companion/glasses remain pending.
 

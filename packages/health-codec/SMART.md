@@ -3,15 +3,29 @@
 Public import: **`health-codec/clinical/smart`**. Implements pinned-origin SMART configuration discovery, S256 PKCE authorization-code requests, refresh-token exchange and signed backend token requests. No login window, account creation, key registration, automatic storage, EHR registry discovery or background polling runs at construction/import.
 
 ```js
-import {createSmartClient, createSmartTokenProvider} from 'health-codec/clinical/smart';
-import {createFhirClient} from 'health-codec/clinical/fhir';
-const auth = createSmartClient({baseUrl, clientId: registeredClientId});
+import {
+  createSmartClient,
+  createSmartTokenProvider,
+} from 'health-codec/clinical/smart';
+import { createFhirClient } from 'health-codec/clinical/fhir';
+
+const auth = createSmartClient({ baseUrl, clientId: registeredClientId });
 const access = createSmartTokenProvider({
-  obtain: signal => auth.backendToken({
-    scopes: grantedBackendScopes, privateKey, kid, algorithm: 'RS384',
-  }, {signal}),
+  obtain: (signal) =>
+    auth.backendToken(
+      {
+        scopes: grantedBackendScopes,
+        privateKey,
+        kid,
+        algorithm: 'RS384',
+      },
+      { signal },
+    ),
 });
-const clinic = createFhirClient({baseUrl, getAccessToken: access.getAccessToken});
+const clinic = createFhirClient({
+  baseUrl,
+  getAccessToken: access.getAccessToken,
+});
 ```
 
 The private key and backend scopes are host-owned and provisioned for this specific EHR/account/site. Keep a backend key in the backend, not a browser bundle. Public key/JWKS registration and vendor/site approval are external prerequisites; this helper grants no entitlement. ES384/P-384 is also supported. OAuth scopes use the exact syntax/version authorized by the server; no automatic conversion of `.read` into `.rs` or broadening of scopes is attempted.
@@ -27,12 +41,15 @@ const pending = await auth.begin({
 // then navigates/opens pending.authorizationUrl through its chosen UI.
 
 // After callback in that same auth instance:
-const tokens = await auth.exchange({code: callbackCode, state: callbackState});
+const tokens = await auth.exchange({
+  code: callbackCode,
+  state: callbackState,
+});
 ```
 
 For a full navigation/server restart, restore **only** the trusted transaction recovered from your protected session store with `auth.restore(savedTransaction)` before exchange. The record contains a sensitive PKCE verifier. Do not accept it from an untrusted callback query or local network request. The host must atomically consume its persistent session record, bind the browser/user session and reject duplicate callback parameters. Library state is one-use within an instance; it is not distributed persistence or a complete application session manager.
 
-`begin` uses256-bit random state/verifier, S256 and the exact configured FHIR audience including a trailing slash when supplied. The host may pass an explicit EHR `launch` value. There is no plain-PKCE downgrade; an explicitly plain-only server is rejected. If legacy discovery omits code-challenge advertisement, the request still uses S256 and server support must be verified. Redirects support HTTPS or explicitly enabled HTTP loopback; native custom URI schemes are not implemented. OpenID `id_token` is returned **opaque and unverified**. No patient/user identity is inferred from its claims; use a complete OIDC verifier for login identity.
+`begin` uses256-bit random state/verifier, S256 and the exact configured FHIR audience including a trailing slash when supplied. The host may pass an explicit EHR `launch` value. There is no plain-PKCE downgrade; an explicitly plain-only server is rejected. If earlier discovery omits code-challenge advertisement, the request still uses S256 and server support must be verified. Redirects support HTTPS or explicitly enabled HTTP loopback; native custom URI schemes are not implemented. OpenID `id_token` is returned **opaque and unverified**. No patient/user identity is inferred from its claims; use a complete OIDC verifier for login identity.
 
 ## Native methods and token outputs
 

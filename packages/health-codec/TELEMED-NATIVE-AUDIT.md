@@ -5,7 +5,7 @@
 ## Inspect the selected DLL without loading it
 
 ```js
-import {inspectTelemedWrapper} from 'health-codec-node/telemed-inspect';
+import { inspectTelemedWrapper } from 'health-codec-node/telemed-inspect';
 
 const report = await inspectTelemedWrapper({
   libraryPath: 'C:/research/usgfw2wrapper.dll',

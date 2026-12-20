@@ -14,8 +14,8 @@ Physical/current firmware/driver/transport acceptance stays priority1,last.
 ## Minimal workflow
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { tmsiSagaDevice } from "health-codec-node/tmsi/saga";
+import { createHealthApi } from 'health-codec/api';
+import { tmsiSagaDevice } from 'health-codec-node/tmsi/saga';
 
 const board = createHealthApi({
   board: tmsiSagaDevice(
@@ -31,7 +31,7 @@ const board = createHealthApi({
         targetUserId: ownerId,
         connectionId: sessionId,
         deviceId: selectedId,
-        transport: "native",
+        transport: 'native',
       },
       sampling: {
         disableAutoswitch: true,
@@ -40,12 +40,13 @@ const board = createHealthApi({
       },
     },
   ),
-}).device("board");
+}).device('board');
 
 await board.start({});
+
 try {
   const result = await board.getEeg();
-  if (result.status === "ok") {
+  if (result.status === 'ok') {
     consume(result.data.eeg.channels); // Float32 values and exact Uint32 words
   }
   const full = await board.api.connection().getFullStatus();
@@ -76,7 +77,7 @@ import {
   inspectTmsiSagaRuntime,
   discoverTmsiSaga,
   inspectTmsiSagaDevice,
-} from "health-codec-node/tmsi/saga";
+} from 'health-codec-node/tmsi/saga';
 
 const runtime = { pythonExecutable, libraryPath, librarySha256 };
 const abi = await inspectTmsiSagaRuntime(runtime); // no discovery/open/device API calls

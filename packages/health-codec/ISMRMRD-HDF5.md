@@ -9,20 +9,23 @@ The existing [established binary protocol](ISMRMRD.md),HDF5 containers and newer
 The selected interpreter needs h5py and NumPy; h5py's normal installation supplies its NumPy dependency. Tested: Python3.11.0,h5py3.15.1,HDF5 1.14.6 on this Windows host. `ismrmrdHdf5Requirements` exposes this requirement without starting a process. Its informational setup command is `<your Python> -m pip install h5py==3.15.1`. No runtime invokes that command,downloads an interpreter or installs a peer. Existing h5py on this host was used for validation.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {ismrmrdHdf5Device} from 'health-codec-node/ismrmrd/hdf5';
+import { createHealthApi } from 'health-codec/api';
+import { ismrmrdHdf5Device } from 'health-codec-node/ismrmrd/hdf5';
 
-const scan = createHealthApi({scan: ismrmrdHdf5Device()}).device('scan');
-await scan.setup({path: '/host/authorized/scan.mrd', group: '/dataset'});
+const scan = createHealthApi({ scan: ismrmrdHdf5Device() }).device('scan');
+await scan.setup({ path: '/host/authorized/scan.mrd', group: '/dataset' });
+
 try {
-  const readout = await scan.getImaging({kind: 'acquisition', index: 0});
+  const readout = await scan.getImaging({ kind: 'acquisition', index: 0 });
   if (readout.status === 'ok') await consume(readout.data.imaging);
-  for await (const result of scan.stream('imaging', {kind: 'waveform'})) {
+  for await (const result of scan.stream('imaging', { kind: 'waveform' })) {
     if (result.status === 'ok') await consumeWaveform(result.data.imaging);
   }
   const native = scan.api.connection();
   const experimentXml = await native.readText('/dataset/xml');
-} finally { await scan.disconnect(); }
+} finally {
+  await scan.disconnect();
+}
 ```
 
 Windows absolute paths are supported too. `pythonPath` selects an existing interpreter; the default command is `python` on Windows and `python3` elsewhere. It is spawned directly with `shell:false`,isolated Python mode and an owned bridge script. A missing interpreter/import reports `backend-missing`; incompatible native ABI/discovery reports `backend`. The host must authorize both executable and data paths. No API key,account login,scanner connection or reconstruction entitlement is implied.
@@ -32,10 +35,18 @@ Windows absolute paths are supported too. `pythonPath` selects an existing inter
 ## Native file API
 
 ```js
-import {openIsmrmrdHdf5File} from 'health-codec-node/ismrmrd/hdf5';
-import {ismrmrdHdf5Values, ismrmrdHdf5Trajectory, ismrmrdHdf5Text} from 'health-codec/files/ismrmrd-hdf5';
+import { openIsmrmrdHdf5File } from 'health-codec-node/ismrmrd/hdf5';
+import {
+  ismrmrdHdf5Values,
+  ismrmrdHdf5Trajectory,
+  ismrmrdHdf5Text,
+} from 'health-codec/files/ismrmrd-hdf5';
 
-const file = await openIsmrmrdHdf5File({path: '/host/scan.mrd', group: '/dataset'});
+const file = await openIsmrmrdHdf5File({
+  path: '/host/scan.mrd',
+  group: '/dataset',
+});
+
 try {
   const acq = await file.readAcquisition(0);
   const samples = ismrmrdHdf5Values(acq); // complex64,interleaved Float32Array.
@@ -43,7 +54,9 @@ try {
   const xml = ismrmrdHdf5Text(await file.readText('/dataset/xml'));
   const images = file.manifest.images;
   const image = await file.readImage(images[0].path, 0); // Exact image series selection.
-} finally { await file.close(); }
+} finally {
+  await file.close();
+}
 ```
 
 | Method / manifest entry | Expected data |

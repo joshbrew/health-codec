@@ -6,15 +6,20 @@
 import { createHealthApi, consumeHealthStream } from 'health-codec/api';
 import { homeAssistantDevice } from 'health-codec/local/home-assistant';
 
-const home = createHealthApi({home: homeAssistantDevice({
-  heartRate: 'sensor.alice_heart_rate',
-  temperature: 'sensor.bedroom_temperature',
-}, {url: 'https://ha.example', targetUserId, connectionId})}).device('home');
+const home = createHealthApi({
+  home: homeAssistantDevice(
+    {
+      heartRate: 'sensor.alice_heart_rate',
+      temperature: 'sensor.bedroom_temperature',
+    },
+    { url: 'https://ha.example', targetUserId, connectionId },
+  ),
+}).device('home');
 
-await home.start({accessToken: () => credentials.currentAccessToken()});
+await home.start({ accessToken: () => credentials.currentAccessToken() });
 const latest = await home.getHeartRate();
 if (latest.status === 'ok') console.log(latest.data.heartRate, latest.raw);
-await consumeHealthStream(home.stream('temperature'), async reading => {
+await consumeHealthStream(home.stream('temperature'), async (reading) => {
   await saveReading(reading); // awaited;return false to stop this reader
 });
 await home.disconnect();
@@ -53,9 +58,17 @@ Disconnect stops sample callbacks,rejects pending commands,requests unsubscribe 
 ```ts
 // Your selected module exports createDevices();the host supplies its own credentials.
 export function createDevices() {
-  return {home:{setup:{},device:homeAssistantDevice(bindings,{
-    url,accessToken: () => secrets.currentToken(),targetUserId,connectionId,
-  })}};
+  return {
+    home: {
+      setup: {},
+      device: homeAssistantDevice(bindings, {
+        url,
+        accessToken: () => secrets.currentToken(),
+        targetUserId,
+        connectionId,
+      }),
+    },
+  };
 }
 ```
 

@@ -7,6 +7,7 @@ Selected public software/source review **3/3 complete**, overall **partial/gated
 ```ts
 import { createHealthApi } from 'health-codec/api';
 import { oneplusHealthDevice } from 'health-codec/local/oneplus';
+
 // Only in a separately installed Capacitor host:
 import { createCapacitorHealthBridge } from 'health-codec-native';
 
@@ -80,18 +81,28 @@ const capabilities = await native.capabilities(nodeId);
 const live = createHealthApi({
   live: wearDevice(native, { accelerometer: ['android.accelerometer'] }),
 }).device('live');
-await live.start({ nodeId, streams: ['android.accelerometer'],
+await live.start({
+  nodeId,
+  streams: ['android.accelerometer'],
   androidPeriodUs: 20000,
-  source: { targetUserId: authorizedLocalParticipantId,
-    deviceId: nodeId, connectionId: crypto.randomUUID(), transport: 'wear-data-layer' },
+  source: {
+    targetUserId: authorizedLocalParticipantId,
+    deviceId: nodeId,
+    connectionId: crypto.randomUUID(),
+    transport: 'wear-data-layer',
+  },
 });
-await consumeHealthStream(live.stream('accelerometer', {}), async result => {
-  if (result.status === 'ok') await consumeNativeBatch(result.data.accelerometer);
-});
+await consumeHealthStream(
+  live.stream('accelerometer', {}),
+  async (result) => {
+    if (result.status === 'ok')
+      await consumeNativeBatch(result.data.accelerometer);
+  },
+);
 await live.disconnect();
 ```
 
-For stream consumption see [the common API](API.md); a native `session.read()` loop is also available on `.api`. The existing Android provider can discover accelerometer (including gravity), linear acceleration, gyroscope, magnetometer, pressure and heart-rate estimates. A watch may omit or deny any stream; query actual capabilities, do not register everything from a marketing sensor list. HR needs the actual OS/target permission. The native backend already selects legacy `BODY_SENSORS` versus API36/target36 `android.permission.health.READ_HEART_RATE`; it uses SensorManager callbacks on a HandlerThread and copies Android's reused event values once into its bounded queue. No new SDK or per-sample reflection is introduced here.
+For stream consumption see [the common API](API.md); a native `session.read()` loop is also available on `.api`. The existing Android provider can discover accelerometer (including gravity), linear acceleration, gyroscope, magnetometer, pressure and heart-rate estimates. A watch may omit or deny any stream; query actual capabilities, do not register everything from a marketing sensor list. HR needs the actual OS/target permission. The native backend already selects earlier `BODY_SENSORS` versus API36/target36 `android.permission.health.READ_HEART_RATE`; it uses SensorManager callbacks on a HandlerThread and copies Android's reused event values once into its bounded queue. No new SDK or per-sample reflection is introduced here.
 
 Wear batch clocks remain exact `android-elapsed-realtime-ns` bigint ticks with native channel units, validity masks, extras/accuracy, sequence/drop counters and original stop reports. They are not wall-clock Health Connect timestamps. The shared pull coordinator supports awaited callbacks/backpressure and owns stop/cleanup. Normal stream return does not itself stop an otherwise live native session; disconnect explicitly. For simultaneous streams where every batch matters, use **one** `.api.connection().read()` dispatch loop: common metric filtering consumes/skips unrelated batches and exposes the count in `.api.stats().ignored`. Do not start competing native readers. Rates are requested periods, not a guaranteed firmware sampling rate.
 

@@ -10,22 +10,26 @@ download,global native object interface or playback replay.
 Actual WebView2/WinRT/app deployment and device acceptance remain priority1,last.
 
 ~~~js
-import {installWindowsInputHapticsBootstrap,
-  createWindowsInputHapticsBridge,windowsInputHapticsDevice}
-  from 'health-codec/local/windows-input-haptics';
-import {createHealthApi} from 'health-codec/api';
+import {
+  installWindowsInputHapticsBootstrap,
+  createWindowsInputHapticsBridge,
+  windowsInputHapticsDevice,
+} from 'health-codec/local/windows-input-haptics';
+import { createHealthApi } from 'health-codec/api';
 
-installWindowsInputHapticsBootstrap(window,{
+installWindowsInputHapticsBootstrap(window, {
   async onHost(host) {
     const input = createHealthApi({
-      input:windowsInputHapticsDevice({
-        bridge:createWindowsInputHapticsBridge(host)
-      })
+      input: windowsInputHapticsDevice({
+        bridge: createWindowsInputHapticsBridge(host),
+      }),
     }).device('input');
     await input.start({}); // passive;does not send a cue
     // Connect app input callbacks to input.command('play',cue).
   },
-  onError(error) { console.error(error); }
+  onError(error) {
+    console.error(error);
+  },
 });
 ~~~
 

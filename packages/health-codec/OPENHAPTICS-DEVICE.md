@@ -3,40 +3,56 @@
 This common workflow is part of the selected [4/4 monitoring baseline](OPENHAPTICS-SERVER.md):`health-codec-node/openhaptics/device` is the optional common handle over the [native monitor](../health-codec-node/OPENHAPTICS.md). Register only the devices you need. Registration is inert;`start()` opens the selected process/device. The SDK,driver,compiler,Python and native monitor remain explicit external setup requirements. No backend is auto-installed.
 
 ```js
-import {createHealthApi,consumeHealthStream} from 'health-codec/api';
-import {openHapticsDevice} from 'health-codec-node/openhaptics/device';
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { openHapticsDevice } from 'health-codec-node/openhaptics/device';
 
-const api=createHealthApi({arm:openHapticsDevice({
-  pythonExecutable:'/absolute/path/to/python3',
-  bridgeLibraryPath:'/absolute/path/to/health-codec-monitor.so',
-  libraryPath:'/absolute/path/to/libHD.so',
-  profile:'linux-3.4-0-amd64',
-  selection:{configName:'my-configured-device',serialNumber:new Uint8Array([/* exact serial bytes */])},
-  mode:'stopped-scheduler-monitor',
-  reads:[
-    {parameter:'HD_CURRENT_POSITION',accessor:'hdGetDoublev',count:3},
-    {parameter:'HD_CURRENT_ENCODER_VALUES',accessor:'hdGetLongv',count:6},
-    {parameter:'HD_CURRENT_FORCE',accessor:'hdGetDoublev',count:3},
-  ],
-  onObservation:async (observation,{signal})=>{
-    // Optional awaited application hook;never a native servo callback.
-    // observation.metric narrows its selected parameter map in type hints.
-  },
-})});
+const api = createHealthApi({
+  arm: openHapticsDevice({
+    pythonExecutable: '/absolute/path/to/python3',
+    bridgeLibraryPath: '/absolute/path/to/health-codec-monitor.so',
+    libraryPath: '/absolute/path/to/libHD.so',
+    profile: 'linux-3.4-0-amd64',
+    selection: {
+      configName: 'my-configured-device',
+      serialNumber: new Uint8Array([/* exact serial bytes */]),
+    },
+    mode: 'stopped-scheduler-monitor',
+    reads: [
+      {
+        parameter: 'HD_CURRENT_POSITION',
+        accessor: 'hdGetDoublev',
+        count: 3,
+      },
+      {
+        parameter: 'HD_CURRENT_ENCODER_VALUES',
+        accessor: 'hdGetLongv',
+        count: 6,
+      },
+      { parameter: 'HD_CURRENT_FORCE', accessor: 'hdGetDoublev', count: 3 },
+    ],
+    onObservation: async (observation, { signal }) => {
+      // Optional awaited application hook;never a native servo callback.
+      // observation.metric narrows its selected parameter map in type hints.
+    },
+  }),
+});
+
 try {
-  const arm=await api.start('arm');
-  const metadata=await arm.getProfile();
-  const reading=await arm.getActivity();
-  if(reading.status==='ok'){
-    const encoders=reading.data.activity.HD_CURRENT_ENCODER_VALUES;
-    if(encoders.kind==='success')console.log(encoders.values); // six bigint counts
+  const arm = await api.start('arm');
+  const metadata = await arm.getProfile();
+  const reading = await arm.getActivity();
+  if (reading.status === 'ok') {
+    const encoders = reading.data.activity.HD_CURRENT_ENCODER_VALUES;
+    if (encoders.kind === 'success') console.log(encoders.values); // six bigint counts
     console.log(reading.raw); // same native receipt map plus delivery sequence/metric
   }
-  await consumeHealthStream(arm.stream('activity'),async value=>{
+  await consumeHealthStream(arm.stream('activity'), async (value) => {
     // Await your storage/display/processing callback here.
     return false; // Stop this consumer;keep the native session for subsequent reads.
   });
-  const native=await arm.api.connection().api.hdGetDoublev('HD_CURRENT_POSITION');
+  const native = await arm.api
+    .connection()
+    .api.hdGetDoublev('HD_CURRENT_POSITION');
 } finally {
   await api.close();
 }

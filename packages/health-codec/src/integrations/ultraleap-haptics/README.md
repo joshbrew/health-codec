@@ -8,6 +8,8 @@
 
 Synthetic ABI/native/common/HTTP/socket proofs. Real SDK/device and physical output pending. STRATOS SDK2 gated.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { ultraleapHapticsDevice } from "health-codec-node/ultraleap-haptics/device"
 ~~~
@@ -37,7 +39,10 @@ import {
 // Bytes must already be copied from the exact native structures after a
 // successful SDK read. These are not arbitrary USB/HID or network packets.
 const point = decodeUltraleapHapticsControlPoint(copied36Bytes);
-const history = decodeUltraleapHapticsHistory(copiedWrittenPrefix, writtenCount);
+const history = decodeUltraleapHapticsHistory(
+  copiedWrittenPrefix,
+  writtenCount,
+);
 const firmware = decodeUltraleapHapticsFirmwareVersions(copied72Bytes);
 console.log(point.cp, point.time, point.raw);
 console.log(firmware.fpga_solver_version, firmware.hardware_version);

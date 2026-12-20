@@ -9,14 +9,22 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomAd5Device } from 'health-codec/local/viatom/ad5';
 
 const meter = createHealthApi({
-  meter: viatomAd5Device({ heartRate: true, events: true, profile: true }, {
-    profile: 'vtm-ad5-sdk139',
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-    source: { targetUserId: userId, connectionId: sessionId,
-      deviceId: selectedDevice.id, transport: 'ble' },
-    startup: 'realtime', // Deliberately send source enable after SDK2000ms delay.
-    // expectedSerialBytes: previouslyKnownEightBytes,
-  }),
+  meter: viatomAd5Device(
+    { heartRate: true, events: true, profile: true },
+    {
+      profile: 'vtm-ad5-sdk139',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      source: {
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+        transport: 'ble',
+      },
+      startup: 'realtime', // Deliberately send source enable after SDK2000ms delay.
+      // expectedSerialBytes: previouslyKnownEightBytes,
+    },
+  ),
 }).device('meter');
 await meter.start({}); // With explicit startup,ready includes the enable write.
 const next = await meter.getHeartRate();

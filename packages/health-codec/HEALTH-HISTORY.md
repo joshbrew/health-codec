@@ -25,11 +25,18 @@
 `healthMetrics` supplies each canonical unit and exact native record identifier. Unsupported provider/metric combinations fail before native I/O. Common getters select a family; use their typed `record` option or `.api.historyPage()` for the exact subtype. For example, `getNutrition({record:'dietaryProtein',fromTimeMs,toTimeMs})` is a HealthKit quantity query, while `record:'nutrition'` reads correlated food records.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {nativeHealthDevice} from 'health-codec/api/sources';
-const phone = createHealthApi({phone:nativeHealthDevice(store)}).device('phone');
-await phone.setup({metrics:['bloodPressure','nutrition','exercise']});
-const result = await phone.getNutrition({record:'nutrition',fromTimeMs,toTimeMs});
+import { createHealthApi } from 'health-codec/api';
+import { nativeHealthDevice } from 'health-codec/api/sources';
+
+const phone = createHealthApi({ phone: nativeHealthDevice(store) }).device(
+  'phone',
+);
+await phone.setup({ metrics: ['bloodPressure', 'nutrition', 'exercise'] });
+const result = await phone.getNutrition({
+  record: 'nutrition',
+  fromTimeMs,
+  toTimeMs,
+});
 if (result.status === 'ok') {
   // result.data.nutrition and result.raw retain the actual page and its cursor.
 }
@@ -46,7 +53,7 @@ Nutrition uses an ordered `nutrients` array, not a map that overwrites duplicate
 
 Blood pressure remains one paired record. Health Connect preserves body position and location. HealthKit requires exactly one systolic and one diastolic component and retains their IDs; it does not expose independent component timestamps/source metadata in this normalized shape.
 
-Health Connect workouts preserve native laps, segments, repetitions and authorized route locations with per-point time, latitude/longitude and optional altitude/accuracy. `routeState` distinguishes available, consent-required and absent. The adapter never prompts automatically for route consent. HealthKit preserves native workout type, duration, supplied legacy distance/energy and native event intervals/codes. Its route state is `not-requested`; this implementation does not query HealthKit workout routes, all workout statistics or arbitrary workout metadata. It does not fabricate Health Connect laps/segments from Apple events.
+Health Connect workouts preserve native laps, segments, repetitions and authorized route locations with per-point time, latitude/longitude and optional altitude/accuracy. `routeState` distinguishes available, consent-required and absent. The adapter never prompts automatically for route consent. HealthKit preserves native workout type, duration, supplied earlier distance/energy and native event intervals/codes. Its route state is `not-requested`; this implementation does not query HealthKit workout routes, all workout statistics or arbitrary workout metadata. It does not fabricate Health Connect laps/segments from Apple events.
 
 Series use owned Float64 value/timestamp arrays, retain duplicate times and original sample order (native Android serializers sort by sample time). Record intervals are not clipped to the query. IDs identify updates/deletions; overlapping records from separate apps remain separate. The `raw` field of the common handle is the typed native-store page, not a complete proprietary SDK object.
 

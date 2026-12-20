@@ -6,9 +6,13 @@ old Fitbit package or third-party runtime dependency is used. Import separately:
 
 ```js
 import {
-  createOuraProvider, createOuraSandboxProvider, createOuraDataClient,
-  createOuraSubscriptionClient, answerOuraWebhookChallenge,
-  ouraCollections, ouraScopes
+  createOuraProvider,
+  createOuraSandboxProvider,
+  createOuraDataClient,
+  createOuraSubscriptionClient,
+  answerOuraWebhookChallenge,
+  ouraCollections,
+  ouraScopes,
 } from 'health-codec/cloud/oura';
 ```
 
@@ -44,7 +48,7 @@ does not send `fields` or `latest`, which would discard historical detail.
 | `sessions` | `session` | Session type/mood, start/end and HR/HRV/motion samples | `session` |
 | `sleep` | `sleep` | Every sleep period, HR/HRV samples, breathing, stages/movement, durations and algorithm metadata | `daily` |
 | `sleep-time` | `sleep_time` | Bedtime recommendation, optimal window and status | `daily` |
-| `tags` | `tag` | Legacy user tags; retained for old history | `tag` |
+| `tags` | `tag` | Earlier user tags; retained for old history | `tag` |
 | `vo2-max` | **`vO2_max`** | Estimate, day and timestamp | `heart_health` |
 | `workouts` | `workout` | Activity, intensity, source/label, calories, distance and interval | `workout` |
 
@@ -56,7 +60,7 @@ Battery/configuration have no separate documented scope in that schema: host
 authorization and Oura's own authorization remain mandatory. Confirm all enabled
 groups with the actual approved app. HTTP 403 can mean missing permission **or an
 expired Oura membership**; it is never converted into an empty successful page.
-Legacy tags are deprecated upstream; prefer enhanced tags for new use.
+Earlier tags are deprecated upstream; prefer enhanced tags for new use.
 
 ## Units, clocks and missing samples
 
@@ -103,30 +107,59 @@ import { createOuraProvider } from 'health-codec/cloud/oura';
 
 // These values and authorizeHealthAccess come from your server configuration/policy.
 const provider = createOuraProvider({
-  clientId, clientSecret, redirectUri,
+  clientId,
+  clientSecret,
+  redirectUri,
   historyStartMs: Date.parse('2025-01-01T00:00:00Z'),
-  scopes: ['daily', 'heartrate', 'session', 'workout', 'spo2', 'tag', 'heart_health'],
-  // New OAuth clients may explicitly select 'universal-link'. Default: 'legacy'.
-  authorizationMode: 'legacy'
+  scopes: [
+    'daily',
+    'heartrate',
+    'session',
+    'workout',
+    'spo2',
+    'tag',
+    'heart_health',
+  ],
+  // For new clients that use universal links, set authorizationMode to 'universal-link'.
 });
-const store = await createNodeCloudStore({ path: absoluteDatabasePath, encryptionKey });
+const store = await createNodeCloudStore({
+  path: absoluteDatabasePath,
+  encryptionKey,
+});
 const engine = createCloudEngine({
-  providers: [provider], store,
+  providers: [provider],
+  store,
   maxRequestsPerJob: 12,
-  authorize: authorizeHealthAccess
+  authorize: authorizeHealthAccess,
 });
 const { authorizationUrl } = await engine.beginAuthorization({
   principalId,
-  target: { id: connectionId, providerId: 'oura', ownerId, targetUserId,
-    environment: 'production' }
+  target: {
+    id: connectionId,
+    providerId: 'oura',
+    ownerId,
+    targetUserId,
+    environment: 'production',
+  },
 });
 // Redirect the authenticated user to authorizationUrl. In the registered callback:
 const account = await engine.completeAuthorization({
-  principalId, providerId: 'oura', state: callbackState, code: callbackCode
+  principalId,
+  providerId: 'oura',
+  state: callbackState,
+  code: callbackCode,
 });
-await engine.enqueue({ principalId, accountId: account.id, metric: 'sleep' });
+await engine.enqueue({
+  principalId,
+  accountId: account.id,
+  metric: 'sleep',
+});
 await engine.runDue();
-const page = await engine.read({ principalId, accountId: account.id, metric: 'sleep' });
+const page = await engine.read({
+  principalId,
+  accountId: account.id,
+  metric: 'sleep',
+});
 ```
 
 Every owner, participant, account, metric and support/delegation decision belongs
@@ -210,7 +243,10 @@ route. There is no documented HR/battery webhook type: poll their series if need
 For the callback POST, retain the **original body bytes** and pass bounded headers:
 
 ```js
-const result = await engine.ingestWebhook('oura', { headers, body: rawBodyBytes });
+const result = await engine.ingestWebhook('oura', {
+  headers,
+  body: rawBodyBytes,
+});
 // Acknowledge only after the durable ingest resolves. Dispatch reads through runDue/start.
 ```
 
@@ -244,7 +280,9 @@ characters and return the challenge as JSON:
 
 ```js
 const body = await answerOuraWebhookChallenge(
-  verificationSecret, queryVerificationToken, queryChallenge
+  verificationSecret,
+  queryVerificationToken,
+  queryChallenge,
 ); // { challenge: ... }; host returns HTTP 200/application-json
 ```
 

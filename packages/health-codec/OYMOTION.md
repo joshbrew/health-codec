@@ -7,18 +7,21 @@
 ## Start with an explicitly owned device environment
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {brainFlowProfileDevice} from 'health-codec-node/profiles';
+import { createHealthApi } from 'health-codec/api';
+import { brainFlowProfileDevice } from 'health-codec-node/profiles';
 
 const arm = createHealthApi({
   arm: brainFlowProfileDevice('oymotion-gforce-pro'),
 }).device('arm');
 
-await arm.setup({libraryPath, source, allowDiscovery: true});
+await arm.setup({ libraryPath, source, allowDiscovery: true });
+
 try {
   const result = await arm.getEmg();
   if (result.status === 'ok') consume(result.data.emg, result.raw);
-} finally { await arm.disconnect(); }
+} finally {
+  await arm.disconnect();
+}
 ```
 
 `libraryPath` is an absolute path to your installed BoardController shared library. `source` supplies authorized routing identifiers (`targetUserId`, `connectionId`, `deviceId`, `transport: 'brainflow'`); its `deviceId` is not a radio selector or an identity attestation. Imports and factories do not scan. Setup initiates the vendor connection and native acquisition. Use a device environment owned by this acquisition session, with no competing consumer.

@@ -7,27 +7,30 @@ This is a structural profile from the pinned manufacturer SDK/example, not a cla
 ## Familiar finite device handle
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { viatomEcgRecordingDevice } from "health-codec/local/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomEcgRecordingDevice } from 'health-codec/local/viatom';
 
-const api = createHealthApi({ recording: viatomEcgRecordingDevice(
-  { ecg: true, profile: true },
-  {
-    family: "er2",
-    profile: "er1-er2-10-20-v1",
-    expectedVersion: reviewedVersionByte,
-    expectedMagic: reviewedUnsignedMagic,
-    checksum: "preserve",
-    source: selectedFileSource,
-    open: signal => readAuthorizedFileBytes(signal),
-    batchSamples: 256,
-  },
-)});
-const recording = api.device("recording");
+const api = createHealthApi({
+  recording: viatomEcgRecordingDevice(
+    { ecg: true, profile: true },
+    {
+      family: 'er2',
+      profile: 'er1-er2-10-20-v1',
+      expectedVersion: reviewedVersionByte,
+      expectedMagic: reviewedUnsignedMagic,
+      checksum: 'preserve',
+      source: selectedFileSource,
+      open: (signal) => readAuthorizedFileBytes(signal),
+      batchSamples: 256,
+    },
+  ),
+});
+const recording = api.device('recording');
 await recording.start({});
+
 try {
   const profile = await recording.getProfile(); // full typed native header/trailer
-  for await (const result of recording.stream("ecg")) {
+  for await (const result of recording.stream('ecg')) {
     const counts = result.data.ecg.values; // Int16Array
     const invalid = result.data.ecg.invalid; // Uint8Array, native32767 marker
     // result.raw.metadata: file fields, source clock basis and exact family.
@@ -45,14 +48,16 @@ The factory snapshots its primitive options and source identity at definition cr
 ## Pure reader and native tools
 
 ```ts
-import { openViatomEcgRecording } from "health-codec/local/viatom";
+import { openViatomEcgRecording } from 'health-codec/local/viatom';
 
 const reader = openViatomEcgRecording(completedDownload.bytes, {
-  family: "er1", profile: "er1-er2-10-20-v1",
+  family: 'er1',
+  profile: 'er1-er2-10-20-v1',
   expectedVersion: reviewedVersionByte,
   expectedMagic: reviewedUnsignedMagic,
-  checksum: "preserve",
+  checksum: 'preserve',
 });
+
 try {
   const metadata = reader.metadata();
   const first = reader.readBlock(256);

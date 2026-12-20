@@ -8,6 +8,8 @@
 
 Browser/Capacitor/worker and selected v1/v2 software proofs. Wider formats, firmware, cloud/base and physical acceptance remain.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { aranetDevice } from "health-codec/local/aranet"
 ~~~
@@ -27,28 +29,30 @@ Priority10 / Aranet **selected software/source review3/3 complete**,overall **pa
 ## Quick setup
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {aranetDevice} from 'health-codec/local/aranet';
+import { createHealthApi } from 'health-codec/api';
+import { aranetDevice } from 'health-codec/local/aranet';
 
-const room = createHealthApi({room: aranetDevice('aranet4', {
-  targetUserId: authorizedParticipantId,
-  connectionId: crypto.randomUUID(),
-})}).device('room');
+const room = createHealthApi({
+  room: aranetDevice('aranet4', {
+    targetUserId: authorizedParticipantId,
+    connectionId: crypto.randomUUID(),
+  }),
+}).device('room');
 
 // Enable Bluetooth and Smart Home Integration in Aranet Home first.
 // Start from a user gesture for the browser device chooser.
-await room.start({smartHomeEnabled:true});
+await room.start({ smartHomeEnabled: true });
 const result = await room.getTemperature();
 if (result.status === 'ok') {
   consumeAmbientQuantity(result.data.temperature); // raw integer,value or null,unit,valid
-  consumeCompleteReading(result.raw);             // includes CO2,humidity,pressure,etc
+  consumeCompleteReading(result.raw); // includes CO2,humidity,pressure,etc
 }
 await room.disconnect();
 ```
 
 Without explicit `smartHomeEnabled:true`,setup returns Bluetooth guidance before a chooser or radio operation. This is your confirmation,not device-setting detection. Pair using the displayed PIN if the platform requests it;do not pass PINs or account tokens into this package. For a previously selected device,pass `device` in the factory or setup. Factory-pinned device/adapter selections cannot be retargeted by setup. Unknown fields/accessors/credentials and unsupported model/service/format choices fail before IO.
 
-Use `service:'legacy'` explicitly for pre1.2.0 Aranet4 firmware. `aranet4Format:'basic'` selects its9-byte current characteristic;default `extended` selects13 bytes. Other models use the current service and their exact tagged layouts. No failed probe triggers a service/model/length fallback. Model selection and a Bluetooth name are host assertions,not authenticated hardware identity. Call `.api.connection().information('model'|'serial'|'firmware'|'hardware'|'manufacturer')` explicitly for standard Device Information bytes/text;their presence and meaning still need actual firmware acceptance.
+Select the older service explicitly in `service` for pre1.2.0 Aranet4 firmware. `aranet4Format:'basic'` selects its9-byte current characteristic;default `extended` selects13 bytes. Other models use the current service and their exact tagged layouts. No failed probe triggers a service/model/length fallback. Model selection and a Bluetooth name are host assertions,not authenticated hardware identity. Call `.api.connection().information('model'|'serial'|'firmware'|'hardware'|'manufacturer')` explicitly for standard Device Information bytes/text;their presence and meaning still need actual firmware acceptance.
 
 ## Models and typed outputs
 
@@ -65,8 +69,8 @@ The exact generic type propagates from the model literal through `createHealthAp
 ```ts
 const native = room.api.connection();
 const full = await native.current(); // AranetReading<'aranet4'>
-full.current.co2.value;              // number | null,ppm
-full.current.raw;                    // Uint8Array,original GATT value
+full.current.co2.value; // number | null,ppm
+full.current.raw; // Uint8Array,original GATT value
 ```
 
 For a standalone session,use `connectAranet({model:'radiation',targetUserId,connectionId,smartHomeEnabled:true})`,then `current()` and `close()`. The full native API is canonical on `.api.connection()` for common handles;there is no second vendor wrapper/alias. `getProfile()` reads no measurements and reports the software contract,including `historyProtocol:'v2'`. This is not a successful physical firmware capability probe.
@@ -82,10 +86,14 @@ The pinned unsigned/invalid-flag reference and other implementations disagree ab
 No measurement,setting write,notification subscription,background polling or automatic reconnection occurs during construction/setup. Each common getter or stream demand performs one current read. The session serializes its native transaction lease;competing direct/common reads reject as busy. Default `minReadIntervalMs:1000` bounds repeat read demand;set your desired spacing explicitly (0 opts into unthrottled calls). The wait exists only while a consumer requests another reading;no timer,buffer or worker remains polling while idle or while a callback is processing. The device's actual measurement interval can be much slower than the read rate;repeated native measurements are not new acquisitions.
 
 ```ts
-import {consumeHealthStream} from 'health-codec/api';
-await consumeHealthStream(room.stream('temperature',{signal}),async result => {
-  if (result.status === 'ok') await consumeCompleteReading(result.raw);
-});
+import { consumeHealthStream } from 'health-codec/api';
+
+await consumeHealthStream(
+  room.stream('temperature', { signal }),
+  async (result) => {
+    if (result.status === 'ok') await consumeCompleteReading(result.raw);
+  },
+);
 await room.disconnect();
 ```
 
@@ -96,7 +104,8 @@ Awaited callbacks provide demand control. A common stream return ends that consu
 Secure Web Bluetooth is the default browser boundary. It requires browser/platform support and a user-gesture chooser;desktop Node has no built-in Bluetooth radio implementation. Inject an existing structural `DeviceHandle`/`DeviceBluetooth` host when needed. For mobile,select the independent `health-codec/local/capacitor` adapter and supply your explicitly installed `@capacitor-community/bluetooth-le` **BleClient**:
 
 ```ts
-import {createCapacitorBluetooth} from 'health-codec/local/capacitor';
+import { createCapacitorBluetooth } from 'health-codec/local/capacitor';
+
 const bluetooth = createCapacitorBluetooth(BleClient);
 await bluetooth.initialize();
 // Pass bluetooth to aranetDevice(...) or room.start({bluetooth,smartHomeEnabled:true}).
@@ -117,7 +126,10 @@ The implemented v2,advertisement,selected v1 and setting contracts are described
 ```ts
 const native = room.api.connection();
 for await (const page of native.history('co2', {
-  startIndex:1, endIndex:100, maxRecords:100, signal,
+  startIndex: 1,
+  endIndex: 100,
+  maxRecords: 100,
+  signal,
 })) {
   await saveNativePage(page); // await your storage/processing;no next read until demand
 }
@@ -150,12 +162,13 @@ History is lazy until first demand and holds the one native transaction lease ac
 ## Passive advertisements
 
 ```ts
-import {decodeAranetAdvertisement} from 'health-codec/local/aranet';
+import { decodeAranetAdvertisement } from 'health-codec/local/aranet';
+
 const view = event.manufacturerData.get(0x0702); // supplied by your selected host scanner
 if (view) {
   const packet = decodeAranetAdvertisement('aranet4', {
-    manufacturerId:0x0702,
-    data:new Uint8Array(view.buffer,view.byteOffset,view.byteLength),
+    manufacturerId: 0x0702,
+    data: new Uint8Array(view.buffer, view.byteOffset, view.byteLength),
   });
   if (packet.values) consumeAmbientAdvertisement(packet);
 }
@@ -178,19 +191,29 @@ Zero values and native status bits remain unchanged. The counter wraps and does 
 Local `.api` stays complete. For remote business logic,use the existing [optional Node server](../../../../health-codec-node/README.md) and explicitly expose bounded application commands. For example,a host registration can wrap its selected device:
 
 ```ts
-const device = aranetDevice('aranet4',hostOptions);
+const device = aranetDevice('aranet4', hostOptions);
 const registration = {
-  setup:{smartHomeEnabled:true}, commands:['history'], // explicit remote allowlist
-  device:{...device,commands:{
-    async history(_request:{},context:{signal:AbortSignal}) {
-      const pages = [];
-      for await (const page of device.api.connection().history('co2',{
-        startIndex:1,endIndex:100,maxRecords:100,maxPages:100,
-        maxBytes:65536,timeoutMs:5000,signal:context.signal,
-      })) pages.push(page);
-      return pages;
+  setup: { smartHomeEnabled: true },
+  commands: ['history'], // explicit remote allowlist
+  device: {
+    ...device,
+    commands: {
+      async history(_request: {}, context: { signal: AbortSignal }) {
+        const pages = [];
+        for await (const page of device.api.connection().history('co2', {
+          startIndex: 1,
+          endIndex: 100,
+          maxRecords: 100,
+          maxPages: 100,
+          maxBytes: 65536,
+          timeoutMs: 5000,
+          signal: context.signal,
+        }))
+          pages.push(page);
+        return pages;
+      },
     },
-  }},
+  },
 };
 // Return {room:registration} from your server module's createDevices().
 ```
@@ -200,14 +223,24 @@ Keep model,parameter,owner/device identity,transport and bounds under host polic
 ## Native v1 notification windows
 
 ```ts
-const room = createHealthApi({room:aranetDevice('aranet4',{
-  targetUserId,connectionId,notificationHistory:true,
-  // service:'legacy',aranet4Format:'basic', // select only for actual older firmware
-})}).device('room');
-await room.start({smartHomeEnabled:true});
-for await (const window of room.api.connection().notificationHistory('co2',{
-  startIndex:1,endIndex:100,maxRecords:100,windowRecords:16,signal,
-})) await saveNativeWindow(window);
+const room = createHealthApi({
+  room: aranetDevice('aranet4', {
+    targetUserId,
+    connectionId,
+    notificationHistory: true,
+  }),
+}).device('room');
+await room.start({ smartHomeEnabled: true });
+for await (const window of room.api
+  .connection()
+  .notificationHistory('co2', {
+    startIndex: 1,
+    endIndex: 100,
+    maxRecords: 100,
+    windowRecords: 16,
+    signal,
+  }))
+  await saveNativeWindow(window);
 await room.disconnect();
 ```
 

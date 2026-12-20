@@ -9,20 +9,31 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomMd1000Device } from 'health-codec/local/viatom/md1000';
 
 const meter = createHealthApi({
-  meter: viatomMd1000Device({ heartRate: true, events: true, profile: true }, {
-    profile: 'md1000af4-sdk139',
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-    source: { targetUserId: userId, connectionId: sessionId,
-      deviceId: selectedDevice.id, transport: 'ble' },
-    startup: 'realtime', // Deliberate enable;SDK default2000ms delay.
-    // expectedSerialBytes: previouslyKnownEightNativeBytes,
-  }),
+  meter: viatomMd1000Device(
+    { heartRate: true, events: true, profile: true },
+    {
+      profile: 'md1000af4-sdk139',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      source: {
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+        transport: 'ble',
+      },
+      startup: 'realtime', // Deliberate enable;SDK default2000ms delay.
+      // expectedSerialBytes: previouslyKnownEightNativeBytes,
+    },
+  ),
 }).device('meter');
 await meter.start({});
 const result = await meter.getHeartRate();
 if (result.status === 'ok') {
-  saveNativeChannels(result.data.heartRate.values,
-    result.data.heartRate.channels, result.raw);
+  saveNativeChannels(
+    result.data.heartRate.values,
+    result.data.heartRate.channels,
+    result.raw,
+  );
 }
 // Literal MD1000 model/ID hints also survive getProfile and native tools:
 const model: 'MD1000AF4' = meter.api.connection().metadata().model;

@@ -8,11 +8,15 @@
 
 ```js
 import {
-  decodeOpenLifuPacket, decodeOpenLifuObservation, createOpenLifuDecoder,
+  decodeOpenLifuPacket,
+  decodeOpenLifuObservation,
+  createOpenLifuDecoder,
 } from 'health-codec/local/openlifu';
 
 const packet = decodeOpenLifuPacket(nativePacketBytes);
-const view = decodeOpenLifuObservation(packet, {component: 'transmitter'});
+const view = decodeOpenLifuObservation(packet, {
+  component: 'transmitter',
+});
 if (view.kind === 'temperature') {
   console.log(view.sensor, view.value, view.bits, view.unit);
 }
@@ -24,8 +28,8 @@ console.log(view.packet.payload, view.packet.raw); // Unedited owned bytes.
 For fragmented captures:
 
 ```js
-const decoder = createOpenLifuDecoder({maxPayloadBytes: 4096});
-const consumed = decoder.feed(nativeChunk, packet => {
+const decoder = createOpenLifuDecoder({ maxPayloadBytes: 4096 });
+const consumed = decoder.feed(nativeChunk, (packet) => {
   saveNativePacket(packet); // Caller-supplied synchronous callback.
   return false; // Stop after this packet;retain nativeChunk.subarray(consumed) yourself.
 });

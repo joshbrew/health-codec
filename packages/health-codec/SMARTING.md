@@ -17,11 +17,13 @@ import { smartingLslDevice } from 'health-codec-node/smarting';
 
 const board = createHealthApi({
   board: smartingLslDevice(observedOutletPins, {
-    libraryPath: host.liblslPath, source: host.sourceIdentity,
+    libraryPath: host.liblslPath,
+    source: host.sourceIdentity,
   }),
 }).device('board');
 
 await board.start({});
+
 try {
   const result = await board.getEeg();
   if (result.status === 'ok') consume(result.data.eeg, result.raw);
@@ -43,7 +45,10 @@ Add literal selections to enable the corresponding typed getters:
 const selections = {
   eeg: { rows: ['channel:0', 'channel:1'], unit: 'uV' },
   gyroscope: {
-    x: 'channel:2', y: 'channel:3', z: 'channel:4', unit: 'dps',
+    x: 'channel:2',
+    y: 'channel:3',
+    z: 'channel:4',
+    unit: 'dps',
   },
 } as const;
 ```

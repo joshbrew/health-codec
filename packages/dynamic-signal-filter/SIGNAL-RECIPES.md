@@ -48,25 +48,44 @@ const training = {
   channels: {
     ppg: { streamId: 'optical', key: 'infrared' },
   },
-  streams: [{
-    source: {
-      targetUserId: 'participant-1',
-      connectionId: 'connection-A',
-      deviceId: 'sensor-1',
-      transport: 'simulation', // use the actual acquisition transport
+  streams: [
+    {
+      source: {
+        targetUserId: 'participant-1',
+        connectionId: 'connection-A',
+        deviceId: 'sensor-1',
+        transport: 'simulation', // use the actual acquisition transport
+      },
+      streamId: 'optical',
+      sequence: 0,
+      clockId: 'device-boot-A',
+      startTimeMs: 0,
+      sampleRateHz: 100,
+      channels: [{ key: 'infrared', unit: 'mV', values: ppgSamples }],
     },
-    streamId: 'optical', sequence: 0,
-    clockId: 'device-boot-A',
-    startTimeMs: 0, sampleRateHz: 100,
-    channels: [{ key: 'infrared', unit: 'mV', values: ppgSamples }],
-  }],
+  ],
 };
 // ppgSamples is a Float32Array or Float64Array containing your measurements.
 
 const labels = [
-  { startTimeMs: 5000, endTimeMs: 7000, label: 'Pulse change', type: 'event' },
-  { startTimeMs: 15000, endTimeMs: 17000, label: 'Motion', type: 'artifact' },
-  { startTimeMs: 23000, endTimeMs: 26000, label: 'Quiet', type: 'background' },
+  {
+    startTimeMs: 5000,
+    endTimeMs: 7000,
+    label: 'Pulse change',
+    type: 'event',
+  },
+  {
+    startTimeMs: 15000,
+    endTimeMs: 17000,
+    label: 'Motion',
+    type: 'artifact',
+  },
+  {
+    startTimeMs: 23000,
+    endTimeMs: 26000,
+    label: 'Quiet',
+    type: 'background',
+  },
 ];
 ```
 
@@ -101,8 +120,8 @@ const pipeline = createSignalPipeline({ recipe, scan });
 await pipeline.fit(training, labels);
 
 const result = await pipeline.process(test); // default mode: 'tag'
-console.log(result.matches);                 // typed intervals and similarity
-console.log(result.output);                  // null: nothing was filtered
+console.log(result.matches); // typed intervals and similarity
+console.log(result.output); // null: nothing was filtered
 pipeline.close();
 ```
 
@@ -114,7 +133,8 @@ Use a separate `test` recording to assess generalization. Processing the trainin
 
 ```js
 const pipeline = createSignalPipeline({
-  recipe, scan,
+  recipe,
+  scan,
   cleanup: { signalChannel: 'ppg', method: 'mask' },
 });
 await pipeline.fit(training, labels);
@@ -154,9 +174,11 @@ Add a `motion` role and its native block to both recordings, then:
 
 ```js
 const pipeline = createSignalPipeline({
-  recipe, scan,
+  recipe,
+  scan,
   cleanup: {
-    signalChannel: 'ppg', method: 'reference',
+    signalChannel: 'ppg',
+    method: 'reference',
     referenceChannels: ['motion'],
     reference: { contextSamples: 25, maxLagMs: 500 },
     application: { contextSamples: 25, maxInterpolationMs: 5000 },
@@ -181,9 +203,11 @@ Bind `ax`, `ay`, `az` to the signed native axes. References must already be appr
 
 ```js
 const pipeline = createSignalPipeline({
-  recipe, scan,
+  recipe,
+  scan,
   cleanup: {
-    signalChannel: 'ppg', method: 'fir',
+    signalChannel: 'ppg',
+    method: 'fir',
     referenceChannels: ['ax', 'ay', 'az'],
     fir: { sampleRateHz: 50, taps: 9 },
     application: { contextSamples: 25, maxInterpolationMs: 5000 },
@@ -219,6 +243,7 @@ For Node file storage:
 
 ```js
 import { readFile, writeFile } from 'node:fs/promises';
+
 await writeFile('prepared.json', JSON.stringify(await pipeline.export()));
 const prepared = JSON.parse(await readFile('prepared.json', 'utf8'));
 ```
@@ -238,9 +263,13 @@ const live = createSignalPipeline({ prepared });
 const stop = new AbortController();
 
 try {
-  await live.read(chunks, async result => {
-    await storeOrDisplay(result); // awaited: no unbounded callback queue
-  }, { mode: 'filter', signal: stop.signal });
+  await live.read(
+    chunks,
+    async (result) => {
+      await storeOrDisplay(result); // awaited: no unbounded callback queue
+    },
+    { mode: 'filter', signal: stop.signal },
+  );
 } finally {
   live.close();
 }
@@ -289,7 +318,8 @@ The UI can redraw cheaply from cached/raw samples between analysis checks. Cache
 
 ```js
 const recording = {
-  id: 'session-B', clockId: 'host-session',
+  id: 'session-B',
+  clockId: 'host-session',
   channels: {
     ppg: { streamId: 'optical', key: 'infrared' },
     ax: { streamId: 'acceleration', key: 'x' },
@@ -318,7 +348,9 @@ Browser:
 
 ```js
 import { createBrowserSignalPipeline } from 'dynamic-signal-filter/browser';
+
 const pipeline = await createBrowserSignalPipeline({ prepared });
+
 try {
   await pipeline.read(chunks, render, { mode: 'filter' });
 } finally {
@@ -330,7 +362,9 @@ Node:
 
 ```js
 import { createNodeSignalPipeline } from 'dynamic-signal-filter/node';
+
 const pipeline = await createNodeSignalPipeline({ prepared });
+
 try {
   const result = await pipeline.process(recording, { mode: 'filter' });
 } finally {
@@ -383,9 +417,12 @@ Both inputs are optional and never used for fitting or selecting artifact masks.
 
 ```js
 const knownCleanSignal = {
-  recordingId: test.id, clockId: test.clockId,
-  channelKey: 'ppg', unit: 'mV',
-  startTimeMs: 0, sampleRateHz: 100,
+  recordingId: test.id,
+  clockId: test.clockId,
+  channelKey: 'ppg',
+  unit: 'mV',
+  startTimeMs: 0,
+  sampleRateHz: 100,
   values: cleanSamples,
 };
 ```
@@ -414,7 +451,9 @@ For request/response code, pass decoded input to the handle directly:
 
 ```js
 // An HTTP handler receives a complete window; it must not append it repeatedly.
-const response = await pipeline.process(decodedRecording, { mode: 'filter' });
+const response = await pipeline.process(decodedRecording, {
+  mode: 'filter',
+});
 
 // A persistent socket/device session receives new chunks, in order.
 const update = await pipeline.push(decodedFrame, { mode: 'filter' });
@@ -436,11 +475,14 @@ The optional advanced analyzer can load the pipeline's canonical prepared state 
 import { createBrowserEventAnalyzer } from 'dynamic-signal-filter/browser';
 
 const advanced = createBrowserEventAnalyzer();
+
 try {
   await advanced.register([test]);
   await advanced.loadPrepared(prepared);
   const result = await advanced.scan([test.id], {
-    backend: 'webgpu', method: 'template', threshold: 0.72,
+    backend: 'webgpu',
+    method: 'template',
+    threshold: 0.72,
   });
   const onnx = await advanced.exportOnnx(); // onnx.bytes + metadata
 } finally {

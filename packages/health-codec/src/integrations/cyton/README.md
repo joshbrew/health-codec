@@ -8,6 +8,8 @@
 
 Native packets, start policy and common EEG implemented. Physical board/firmware acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { profileSerialDevice } from "health-codec/api/local/profile-serial"
 ~~~

@@ -23,9 +23,10 @@ Direct native callbacks now accept an optional typed synchronous `filter`,which 
 
 ```ts
 const connection = await connectHomeAssistant(options, {
-  filter: batch => batch.observations.some(o => o.entityId === selectedEntity),
-  push: batch => pipeline.consume(batch),
-  fail: error => pipeline.sourceFailed(error.code),
+  filter: (batch) =>
+    batch.observations.some((o) => o.entityId === selectedEntity),
+  push: (batch) => pipeline.consume(batch),
+  fail: (error) => pipeline.sourceFailed(error.code),
 });
 // Initial state is available through connection.snapshot();push receives later changes.
 await connection.close();

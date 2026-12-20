@@ -8,6 +8,8 @@
 
 Typed adapter and fixtures implemented. Live account, entitlements, ring and data acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { ultrahumanDevice } from "health-codec/api/sources"
 ~~~
@@ -30,11 +32,13 @@ Independent access to the published Vision/UltraSignal APIs. No vendor SDK or ol
 
 ```ts
 const ring = await createHealthApi({
-  ring: ultrahumanDevice(createUltrahumanPersonalClient({token, request: authorizedTransport})),
+  ring: ultrahumanDevice(
+    createUltrahumanPersonalClient({ token, request: authorizedTransport }),
+  ),
 }).start('ring');
-const reading = await ring.getSleep({date: '2026-10-22'});
+const reading = await ring.getSleep({ date: '2026-10-22' });
 // reading.data.sleep: selected native sleep objects by date; reading.raw: whole daily response.
-await ring.api.ppgRecordings({status: 'completed', limit: 50});
+await ring.api.ppgRecordings({ status: 'completed', limit: 50 });
 ```
 
 `authorizedTransport` implements `CloudContext['request']`: the host enforces fixed origins, authorization, request/response byte limits, quotas, timeouts and cancellation. Direct clients retain their native transport policy. Common authorization/deadlines apply to common handle calls; native `.api` calls use the supplied client's policy.
@@ -90,4 +94,4 @@ The [machine-readable audit](../../../ultrahuman-coverage.json) records all seve
 
 Focused synthetic protocol, parser, authorization/download, common type and real encrypted-worker engine tests are used. No personal account/OAuth token, ring/PPG recording, Home device, blood report, live sharing grant, actual file download or provider quota has been validated. No account keys or source examples are distributed.
 
-Primary sources reviewed 2026-10-22: [Vision personal documentation](https://vision.ultrahuman.com/developer-docs), [OAuth documentation](https://vision.ultrahuman.com/developer-docs?type=oauth). Client-side tabs were audited from their public documentation bundle; its hash is in the coverage report. The older Notion documentation has a different legacy path and is not used as a fallback endpoint.
+Primary sources reviewed 2026-10-22: [Vision personal documentation](https://vision.ultrahuman.com/developer-docs), [OAuth documentation](https://vision.ultrahuman.com/developer-docs?type=oauth). Client-side tabs were audited from their public documentation bundle; its hash is in the coverage report. The older Notion documentation has a different earlier path and is not used as a fallback endpoint.

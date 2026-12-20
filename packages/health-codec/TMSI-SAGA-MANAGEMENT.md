@@ -16,17 +16,24 @@ Tests use synthetic packed C calls,not physical hardware.
 ## Short setup and familiar native handles
 
 ```ts
-import { openTmsiSaga } from "health-codec-node/tmsi/saga";
+import { openTmsiSaga } from 'health-codec-node/tmsi/saga';
+
 const device = openTmsiSaga({
-  pythonExecutable: host.python3,libraryPath: host.sagaLibrary,
-  librarySha256: host.sagaSha256,deviceId: observed.TMSiDeviceID,
-  expectedSerial: observed.DRSerialNr,expectedDockSerial: observed.DSSerialNr,
+  pythonExecutable: host.python3,
+  libraryPath: host.sagaLibrary,
+  librarySha256: host.sagaSha256,
+  deviceId: observed.TMSiDeviceID,
+  expectedSerial: observed.DRSerialNr,
+  expectedDockSerial: observed.DSSerialNr,
 });
+
 try {
   await device.ready;
   const configuration = await device.getConfiguration();
   const recordings = await device.getRecordings();
-} finally { await device.close(); }
+} finally {
+  await device.close();
+}
 ```
 
 Disconnect a live common handle before opening management. Close management
@@ -65,11 +72,18 @@ The adapter never rolls it back or retries it on the assumption it failed.
 The pure core helper preserves observed fields and complete native channel names:
 
 ```ts
-import { createTmsiSagaConfiguration } from "health-codec/local/tmsi/saga";
-const request = createTmsiSagaConfiguration(await device.getConfiguration(), {
-  PinKey: host.pinBytes,StoreAsDefault: 0,PerformFactoryReset: 0,WebIfCtrl: 0,
-  SetBaseSampleRateHz: 4096,
-});
+import { createTmsiSagaConfiguration } from 'health-codec/local/tmsi/saga';
+
+const request = createTmsiSagaConfiguration(
+  await device.getConfiguration(),
+  {
+    PinKey: host.pinBytes,
+    StoreAsDefault: 0,
+    PerformFactoryReset: 0,
+    WebIfCtrl: 0,
+    SetBaseSampleRateHz: 4096,
+  },
+);
 await device.setConfiguration(request);
 ```
 
@@ -101,7 +115,11 @@ create a copy with the desired nested fields,and submit the full object:
 
 ```ts
 const current = await device.getRecordingConfiguration();
-await device.setRecordingConfiguration({ ...current,PreImp: 1,PreImpSec: 10 });
+await device.setRecordingConfiguration({
+  ...current,
+  PreImp: 1,
+  PreImpSec: 10,
+});
 ```
 
 Original schedule flags,intervals,civil-time conventions,status words and
@@ -143,13 +161,16 @@ proves the historical impedance/signal layout. No physical unit is guessed.
 const details = await device.startRecordingDownload({
   fileId: selectedFileId,
   channelIndices: savedRecording.activeChannelIndices,
-  layoutProvenance: "host-declared-recording-layout",
+  layoutProvenance: 'host-declared-recording-layout',
   maxSampleSets: requestedSampleLimit,
 });
+
 try {
   const chunk = await device.readRecording();
   // Original sample-major chunk.samples and actual chunk.dataType === 3.
-} finally { await device.stopRecordingDownload(); }
+} finally {
+  await device.stopRecordingDownload();
+}
 ```
 
 The native metadata has no historical channel descriptor/row count. A trusted

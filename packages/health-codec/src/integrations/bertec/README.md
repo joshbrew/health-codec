@@ -8,6 +8,8 @@
 
 Selected ABI, controls and cleanup baseline checked. SDK/device/platform acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { bertecSourceDevice } from "health-codec/local/bertec"
 import { bertecDevice } from "health-codec-node/bertec"

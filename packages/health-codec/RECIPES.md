@@ -2,7 +2,9 @@
 
 These recipes select one acquisition path and keep its setup and cleanup explicit. Examples run inside an application with the built local packages installed. Browser modules use your bundler and distributed worker assets. Call device choosers directly from the user's Connect action. The app supplies its authorized participant, callbacks and abort signal.
 
-Each concrete factory retains its setup, getter, command and native .api types. The callback receives the complete reading with status, source, metric payload and available raw response. Await your consumer before requesting another batch. Return false to stop or abort the stream signal, then close the owner. For several consumers of one native frame, dispatch within one awaited callback. [Typed factory index](DEVICE-ACCESS-COVERAGE.md)
+For a connected device, start with [a callback](RECORDING.md#show-each-reading) or [a batch of samples](RECORDING.md#collect-samples-in-batches). Check `(await device.capabilities()).stream` for available metrics.
+
+The longer examples use `consumeHealthStream` when you want to inspect the full result of each read, including failures. The next read waits for your callback. Return `false` to finish or abort the stream signal to cancel. Each driver retains its own setup, getters, commands and native `.api` types. [Typed factory index](DEVICE-ACCESS-COVERAGE.md)
 
 ### Install selected packages
 
@@ -18,21 +20,41 @@ In a separate app, install the generated core tarball from release/. For a Node 
 
 ### Browser Bluetooth heart-rate strap
 
-Call this function directly from your Connect handler. Retain an AbortController in the app and pass its signal so your Stop handler can abort the stream. Inspect each reading's status in your callback.
+With a [connected strap](QUICKSTART.md#a-local-browser-device), pass your callback directly.
 
 ~~~js
-import { createHealthApi, consumeHealthStream } from 'health-codec/api'
-import { heartRateDevice } from 'health-codec/api/local/heart-rate'
+const live = strap.subscribe('heartRate', (measurement) => {
+  console.log(measurement.hr, 'beats per minute');
+});
+~~~
+
+Call `await live.stop()` and then `await health.close()` when finished.
+
+#### Inspect each result and cancel a pending read
+
+Use this version when your app already manages an `AbortController`. Call
+`readStrap` from Connect, pass `controller.signal`, and call `controller.abort()`
+from Stop. Check each reading's status in `onReading`.
+
+~~~js
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { heartRateDevice } from 'health-codec/api/local/heart-rate';
 
 export async function readStrap({ targetUserId, signal, onReading }) {
-  const health = createHealthApi({ strap: heartRateDevice() })
+  const health = createHealthApi({ strap: heartRateDevice() });
+
   try {
     const strap = await health.start('strap', {
-      targetUserId, connectionId: crypto.randomUUID(),
-    })
-    await consumeHealthStream(strap.stream('heartRate', { signal }), onReading)
+      targetUserId,
+      connectionId: crypto.randomUUID(),
+    });
+
+    await consumeHealthStream(
+      strap.stream('heartRate', { signal }),
+      onReading,
+    );
   } finally {
-    await health.close()
+    await health.close();
   }
 }
 ~~~
@@ -44,20 +66,22 @@ For one pull use strap.getHeartRate(). The active local native session is availa
 This selects the registered Blueberry2 long optical stream. The packet retains native counts and raw fields. Select another device's own factory and stream names for its wire format.
 
 ~~~js
-import { createHealthApi, consumeHealthStream } from 'health-codec/api'
-import { profileBleDevice } from 'health-codec/api/local/profile-ble'
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { profileBleDevice } from 'health-codec/api/local/profile-ble';
 
 export async function readOptical({ targetUserId, signal, onReading }) {
   const health = createHealthApi({
     optical: profileBleDevice('blueberry2', { ppg: ['long'] }),
-  })
+  });
   try {
     const optical = await health.start('optical', {
-      targetUserId, connectionId: crypto.randomUUID(), streams: ['long'],
-    })
-    await consumeHealthStream(optical.stream('ppg', { signal }), onReading)
+      targetUserId,
+      connectionId: crypto.randomUUID(),
+      streams: ['long'],
+    });
+    await consumeHealthStream(optical.stream('ppg', { signal }), onReading);
   } finally {
-    await health.close()
+    await health.close();
   }
 }
 ~~~
@@ -69,20 +93,22 @@ export async function readOptical({ targetUserId, signal, onReading }) {
 The serial worker owns acquisition and decoding. This explicitly opts into the Cyton profile's start command. Close the handle when acquisition is finished.
 
 ~~~js
-import { createHealthApi, consumeHealthStream } from 'health-codec/api'
-import { profileSerialDevice } from 'health-codec/api/local/profile-serial'
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { profileSerialDevice } from 'health-codec/api/local/profile-serial';
 
 export async function readCyton({ targetUserId, signal, onReading }) {
   const health = createHealthApi({
     board: profileSerialDevice('cyton', ['eeg'], { startOnSetup: true }),
-  })
+  });
   try {
     const board = await health.start('board', {
-      targetUserId, connectionId: crypto.randomUUID(), signal,
-    })
-    await consumeHealthStream(board.stream('eeg', { signal }), onReading)
+      targetUserId,
+      connectionId: crypto.randomUUID(),
+      signal,
+    });
+    await consumeHealthStream(board.stream('eeg', { signal }), onReading);
   } finally {
-    await health.close()
+    await health.close();
   }
 }
 ~~~
@@ -94,21 +120,30 @@ For custom firmware, serialDevice accepts an explicit baud rate, framing, channe
 Install and sync health-codec-capacitor-ble and its @capacitor-community/bluetooth-le peer in the native app. Initialize the transport, inject it into the selected device, then close acquisition before the native adapter.
 
 ~~~js
-import { createHealthApi, consumeHealthStream } from 'health-codec/api'
-import { heartRateDevice } from 'health-codec/api/local/heart-rate'
-import { createNativeBluetooth } from 'health-codec-capacitor-ble'
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { heartRateDevice } from 'health-codec/api/local/heart-rate';
+import { createNativeBluetooth } from 'health-codec-capacitor-ble';
 
 export async function readPhoneStrap({ targetUserId, signal, onReading }) {
-  const bluetooth = createNativeBluetooth()
-  const health = createHealthApi({ strap: heartRateDevice() })
+  const bluetooth = createNativeBluetooth();
+  const health = createHealthApi({ strap: heartRateDevice() });
   try {
-    await bluetooth.initialize()
+    await bluetooth.initialize();
     const strap = await health.start('strap', {
-      bluetooth, targetUserId, connectionId: crypto.randomUUID(),
-    })
-    await consumeHealthStream(strap.stream('heartRate', { signal }), onReading)
+      bluetooth,
+      targetUserId,
+      connectionId: crypto.randomUUID(),
+    });
+    await consumeHealthStream(
+      strap.stream('heartRate', { signal }),
+      onReading,
+    );
   } finally {
-    try { await health.close() } finally { await bluetooth.close() }
+    try {
+      await health.close();
+    } finally {
+      await bluetooth.close();
+    }
   }
 }
 ~~~
@@ -120,31 +155,42 @@ export async function readPhoneStrap({ targetUserId, signal, onReading }) {
 Install koffi@3.3.3 on the Node acquisition host. Supply the absolute liblsl path and intended publisher source ID. Select one exact stream. This example labels a host-verified EEG publisher as EEG.
 
 ~~~js
-import { createHealthApi, consumeHealthStream } from 'health-codec/api'
-import { lslDevice, resolveLslStreams } from 'health-codec-node/lsl'
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { lslDevice, resolveLslStreams } from 'health-codec-node/lsl';
 
 export async function readLsl({
-  libraryPath, publisherSourceId, targetUserId, signal, onReading,
+  libraryPath,
+  publisherSourceId,
+  targetUserId,
+  signal,
+  onReading,
 }) {
   const matches = await resolveLslStreams({
     libraryPath,
     selector: { property: 'source_id', value: publisherSourceId },
-  })
-  if (matches.length !== 1) throw new Error('Select one exact LSL publisher')
-  const uid = matches[0].id
-  const health = createHealthApi({ inlet: lslDevice(['eeg'], { preserveRaw: true }) })
+  });
+  if (matches.length !== 1)
+    throw new Error('Select one exact LSL publisher');
+  const uid = matches[0].id;
+  const health = createHealthApi({
+    inlet: lslDevice(['eeg'], { preserveRaw: true }),
+  });
   try {
     const inlet = await health.start('inlet', {
-      libraryPath, selector: { property: 'uid', value: uid },
+      libraryPath,
+      selector: { property: 'uid', value: uid },
       source: {
-        targetUserId, connectionId: crypto.randomUUID(),
-        deviceId: uid, transport: 'lsl',
+        targetUserId,
+        connectionId: crypto.randomUUID(),
+        deviceId: uid,
+        transport: 'lsl',
       },
-      includeXml: true, batchSamples: 128,
-    })
-    await consumeHealthStream(inlet.stream('eeg', { signal }), onReading)
+      includeXml: true,
+      batchSamples: 128,
+    });
+    await consumeHealthStream(inlet.stream('eeg', { signal }), onReading);
   } finally {
-    await health.close()
+    await health.close();
   }
 }
 ~~~
@@ -156,28 +202,42 @@ Native inlets, clock correction and createLslOutlet are available from the same 
 Install koffi@3.3.3 and supply the BoardController library path. Board -1 is synthetic. Hardware requires its exact board ID and documented transport params. Map verified EEG channels using row:N keys, or choose a named brainFlowProfileDevice that binds the actual native descriptors.
 
 ~~~js
-import { createHealthApi, consumeHealthStream } from 'health-codec/api'
-import { brainFlowDevice } from 'health-codec-node/brainflow'
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { brainFlowDevice } from 'health-codec-node/brainflow';
 
 export async function readBrainFlow({
-  libraryPath, targetUserId, boardId = -1, params = {},
-  eegChannels, signal, onReading,
+  libraryPath,
+  targetUserId,
+  boardId = -1,
+  params = {},
+  eegChannels,
+  signal,
+  onReading,
 }) {
-  const eeg = { preset: 0, ...(eegChannels ? { channels: eegChannels } : {}) }
+  const eeg = {
+    preset: 0,
+    ...(eegChannels ? { channels: eegChannels } : {}),
+  };
   const health = createHealthApi({
     board: brainFlowDevice({ eeg }, { preserveRaw: true }),
-  })
+  });
   try {
     const board = await health.start('board', {
-      libraryPath, boardId, params, presets: [0], batchSamples: 128,
+      libraryPath,
+      boardId,
+      params,
+      presets: [0],
+      batchSamples: 128,
       source: {
-        targetUserId, connectionId: crypto.randomUUID(),
-        deviceId: 'selected-brainflow-board', transport: 'brainflow',
+        targetUserId,
+        connectionId: crypto.randomUUID(),
+        deviceId: 'selected-brainflow-board',
+        transport: 'brainflow',
       },
-    })
-    await consumeHealthStream(board.stream('eeg', { signal }), onReading)
+    });
+    await consumeHealthStream(board.stream('eeg', { signal }), onReading);
   } finally {
-    await health.close()
+    await health.close();
   }
 }
 ~~~
@@ -199,16 +259,20 @@ node node_modules/health-codec-node/examples/one-device-gateway.mjs --serve brai
 The host prints its URL and stream ID selected. Supply its token privately to the client. Stop the host with Ctrl+C.
 
 ~~~js
-import { createHealthApi, consumeHealthStream } from 'health-codec/api'
-import { gatewayDevice } from 'health-codec/api/bridges'
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { gatewayDevice } from 'health-codec/api/bridges';
 
 export async function readGateway({ url, token, signal, onReading }) {
-  const health = createHealthApi({ inlet: gatewayDevice(['eeg']) })
+  const health = createHealthApi({ inlet: gatewayDevice(['eeg']) });
   try {
-    const inlet = await health.start('inlet', { url, token, streamId: 'selected' })
-    await consumeHealthStream(inlet.stream('eeg', { signal }), onReading)
+    const inlet = await health.start('inlet', {
+      url,
+      token,
+      streamId: 'selected',
+    });
+    await consumeHealthStream(inlet.stream('eeg', { signal }), onReading);
   } finally {
-    await health.close()
+    await health.close();
   }
 }
 ~~~
@@ -220,24 +284,25 @@ Use the EEG label with the synthetic board or a host-verified EEG publisher. The
 Install the core and Node packages on the host. Select koffi@3.3.3 for this native BrainFlow example. Save this trusted registration as devices.mjs in your Node app.
 
 ~~~js
-import { brainFlowDevice } from 'health-codec-node/brainflow'
-import { exposeHealthDevice } from 'health-codec-node/server'
+import { brainFlowDevice } from 'health-codec-node/brainflow';
+import { exposeHealthDevice } from 'health-codec-node/server';
 
 export function createDevices(context) {
   return {
     board: exposeHealthDevice(brainFlowDevice({ eeg: { preset: 0 } }), {
       libraryPath: process.env.BOARD_CONTROLLER_PATH,
-      boardId: -1, batchSamples: 128,
+      boardId: -1,
+      batchSamples: 128,
       source: context.source('synthetic-board', 'brainflow'),
     }),
-  }
+  };
 }
 ~~~
 
 Save this as host.mjs. Set HEALTH_CODEC_DEMO_OWNER to the authorized owner and HEALTH_CODEC_DEMO_ORIGIN to the exact app origin, then run node host.mjs. The server and selected acquisition run through the owned backend workers.
 
 ~~~js
-import { startHealthDemoWorker } from 'health-codec-node/server'
+import { startHealthDemoWorker } from 'health-codec-node/server';
 
 const server = await startHealthDemoWorker({
   moduleUrl: new URL('./devices.mjs', import.meta.url),
@@ -245,31 +310,31 @@ const server = await startHealthDemoWorker({
   ownerId: process.env.HEALTH_CODEC_DEMO_OWNER,
   allowedOrigins: [process.env.HEALTH_CODEC_DEMO_ORIGIN],
   resourceKeys: { board: 'selected-physical-resource' },
-})
-console.log(server.url)
-console.log(server.token) // Ephemeral local development handoff.
+});
+console.log(server.url);
+console.log(server.token); // Ephemeral local development handoff.
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.once(signal, async () => {
-    await server.close()
-    process.exit(0)
-  })
+    await server.close();
+    process.exit(0);
+  });
 }
 ~~~
 
 The client receives the printed URL and token. Setup paths, credentials, native parameters and participant authorization belong to the host registration.
 
 ~~~js
-import { consumeHealthStream } from 'health-codec/api'
-import { connectHealthServer } from 'health-codec/api/remote'
+import { consumeHealthStream } from 'health-codec/api';
+import { connectHealthServer } from 'health-codec/api/remote';
 
 export async function readRemote({ url, token, signal, onReading }) {
-  const health = await connectHealthServer(url, { token })
+  const health = await connectHealthServer(url, { token });
   try {
-    const board = await health.start('board')
-    await consumeHealthStream(board.stream('eeg', { signal }), onReading)
+    const board = await health.start('board');
+    await consumeHealthStream(board.stream('eeg', { signal }), onReading);
   } finally {
-    await health.close()
+    await health.close();
   }
 }
 ~~~
@@ -281,25 +346,33 @@ For persistent WebSocket, install ws@8.22.0 on the host, set sockets:true on the
 Select a protocol decoder and its byte transport separately. This reads a configured Nonin OEM III format 7 TCP feed. The same definition can be registered with the worker server.
 
 ~~~js
-import { createHealthApi, consumeHealthStream } from 'health-codec/api'
-import { noninDevice } from 'health-codec/local/nonin'
-import { openTcpPort } from 'health-codec-node/ports'
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { noninDevice } from 'health-codec/local/nonin';
+import { openTcpPort } from 'health-codec-node/ports';
 
-export async function readNonin({ host, port, targetUserId, signal, onReading }) {
+export async function readNonin({
+  host,
+  port,
+  targetUserId,
+  signal,
+  onReading,
+}) {
   const health = createHealthApi({
     pulse: noninDevice(7, {
       source: {
-        targetUserId, connectionId: crypto.randomUUID(),
-        deviceId: 'selected-nonin-oem3', transport: 'tcp',
+        targetUserId,
+        connectionId: crypto.randomUUID(),
+        deviceId: 'selected-nonin-oem3',
+        transport: 'tcp',
       },
       openPort: () => openTcpPort({ host, port, readTimeoutMs: null }),
     }),
-  })
+  });
   try {
-    const pulse = await health.start('pulse', {})
-    await consumeHealthStream(pulse.stream('ppg', { signal }), onReading)
+    const pulse = await health.start('pulse', {});
+    await consumeHealthStream(pulse.stream('ppg', { signal }), onReading);
   } finally {
-    await health.close()
+    await health.close();
   }
 }
 ~~~
@@ -311,27 +384,30 @@ UDP, OSC, native callback and file integrations keep their own source setup and 
 Install/sync health-codec-wear in the phone app and install/open the watch companion. Discover nodes with wear.devices(), let the user select one and inspect wear.capabilities(nodeId). This example requests Android SensorManager acceleration. Samsung's selected tracker routes also require the approved AAR, supported watch and grants.
 
 ~~~js
-import { createWearClient } from 'health-codec/local/wear'
-import { createCapacitorWearBridge } from 'health-codec-wear'
+import { createWearClient } from 'health-codec/local/wear';
+import { createCapacitorWearBridge } from 'health-codec-wear';
 
 export async function readWatch({ nodeId, targetUserId, signal, onBatch }) {
-  const wear = createWearClient(createCapacitorWearBridge())
+  const wear = createWearClient(createCapacitorWearBridge());
   const session = await wear.start({
     nodeId,
     source: {
-      targetUserId, connectionId: crypto.randomUUID(),
-      deviceId: nodeId, transport: 'wear-data-layer',
+      targetUserId,
+      connectionId: crypto.randomUUID(),
+      deviceId: nodeId,
+      transport: 'wear-data-layer',
     },
-    streams: ['android.accelerometer'], androidPeriodUs: 20_000,
-  })
+    streams: ['android.accelerometer'],
+    androidPeriodUs: 20_000,
+  });
   try {
     while (!signal.aborted) {
-      const batch = await session.read()
-      if (batch && await onBatch(batch) === false) break
-      if (!batch) await new Promise(resolve => setTimeout(resolve, 100))
+      const batch = await session.read();
+      if (batch && (await onBatch(batch)) === false) break;
+      if (!batch) await new Promise((resolve) => setTimeout(resolve, 100));
     }
   } finally {
-    await session.stop()
+    await session.stop();
   }
 }
 ~~~
@@ -343,29 +419,44 @@ Use one native reader and dispatch by stream when retaining every selected batch
 Install/sync health-codec-native in your Capacitor app. Configure its HealthKit entitlement or Android metric-specific read permissions. Invoke the permission request from the user's access flow.
 
 ~~~js
-import { Capacitor } from '@capacitor/core'
-import { createHealthKit, createHealthConnect } from 'health-codec/local/health'
-import { createCapacitorHealthBridge } from 'health-codec-native'
+import { Capacitor } from '@capacitor/core';
+import {
+  createHealthKit,
+  createHealthConnect,
+} from 'health-codec/local/health';
+import { createCapacitorHealthBridge } from 'health-codec-native';
 
 export async function importSteps({
-  targetUserId, storeId, fromTimeMs, toTimeMs, signal, savePage,
+  targetUserId,
+  storeId,
+  fromTimeMs,
+  toTimeMs,
+  signal,
+  savePage,
 }) {
-  const platform = Capacitor.getPlatform()
-  if (!['ios', 'android'].includes(platform)) throw new Error('Open the native app')
-  const createStore = platform === 'ios' ? createHealthKit : createHealthConnect
+  const platform = Capacitor.getPlatform();
+  if (!['ios', 'android'].includes(platform))
+    throw new Error('Open the native app');
+  const createStore =
+    platform === 'ios' ? createHealthKit : createHealthConnect;
   const store = createStore({
     bridge: createCapacitorHealthBridge(),
-    targetUserId, deviceId: storeId, connectionId: crypto.randomUUID(),
-  })
+    targetUserId,
+    deviceId: storeId,
+    connectionId: crypto.randomUUID(),
+  });
   try {
-    await store.requestReadAccess(['steps'], { signal })
+    await store.requestReadAccess(['steps'], { signal });
     for await (const page of store.history({
-      metric: 'steps', fromTimeMs, toTimeMs, signal,
+      metric: 'steps',
+      fromTimeMs,
+      toTimeMs,
+      signal,
     })) {
-      await savePage(page)
+      await savePage(page);
     }
   } finally {
-    store.close()
+    store.close();
   }
 }
 ~~~
@@ -377,13 +468,14 @@ Keep the logical storeId stable. For Android, save beginChanges(metric) before b
 Pass the browser-selected File to the selected format reader. The worker awaits each batch and closes at EOF, abort or failure. Stage an import until successful EOF establishes completion.
 
 ~~~js
-import { readRecordingInWorker } from 'health-codec/files/recording-worker'
+import { readRecordingInWorker } from 'health-codec/files/recording-worker';
 
 export function importRecording(file, saveBatch, signal) {
   return readRecordingInWorker(file, {
-    format: 'xdf', signal,
-    onBatch: events => saveBatch(events),
-  })
+    format: 'xdf',
+    signal,
+    onBatch: (events) => saveBatch(events),
+  });
 }
 ~~~
 
@@ -394,25 +486,40 @@ Select each documented format for EDF/BDF, Apple Health XML, GPX, TCX, Avro or o
 Run this in Node 22.18+ with a dedicated SQLite path and stable 32-byte encryption key. Supply your host's authorization policy for the authenticated principal, account and target participant. Scheduled sync also checks the durable grant while no interactive principal is present. The provider example selects Google Health steps.
 
 ~~~js
-import { createCloudEngine } from 'health-codec/cloud'
-import { createNodeCloudStore } from 'health-codec/cloud/node'
-import { createGoogleHealthProvider } from 'health-codec/cloud/google-health'
+import { createCloudEngine } from 'health-codec/cloud';
+import { createNodeCloudStore } from 'health-codec/cloud/node';
+import { createGoogleHealthProvider } from 'health-codec/cloud/google-health';
 
 export async function createCloudService({
-  clientId, clientSecret, redirectUri, historyStart,
-  databasePath, encryptionKey, authorize,
+  clientId,
+  clientSecret,
+  redirectUri,
+  historyStart,
+  databasePath,
+  encryptionKey,
+  authorize,
 }) {
   const provider = createGoogleHealthProvider({
-    clientId, clientSecret, redirectUri, historyStart,
+    clientId,
+    clientSecret,
+    redirectUri,
+    historyStart,
     scopes: [
       'https://www.googleapis.com/auth/googlehealth.profile.readonly',
       'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly',
     ],
     dataTypes: ['steps'],
-  })
-  const store = await createNodeCloudStore({ path: databasePath, encryptionKey })
-  const cloud = createCloudEngine({ providers: [provider], store, authorize })
-  cloud.start()
+  });
+  const store = await createNodeCloudStore({
+    path: databasePath,
+    encryptionKey,
+  });
+  const cloud = createCloudEngine({
+    providers: [provider],
+    store,
+    authorize,
+  });
+  cloud.start();
 
   return {
     // Authenticated link route. Redirect to the returned URL.
@@ -420,36 +527,49 @@ export async function createCloudService({
       const flow = await cloud.beginAuthorization({
         principalId,
         target: {
-          id: accountId, providerId: provider.id,
-          ownerId, targetUserId, environment: 'production',
+          id: accountId,
+          providerId: provider.id,
+          ownerId,
+          targetUserId,
+          environment: 'production',
         },
-      })
-      return flow.authorizationUrl
+      });
+      return flow.authorizationUrl;
     },
 
     // OAuth callback supplies the bound principal, code and one-use state.
     async complete({ principalId, state, code }) {
       const account = await cloud.completeAuthorization({
-        principalId, providerId: provider.id, state, code,
-      })
+        principalId,
+        providerId: provider.id,
+        state,
+        code,
+      });
       await cloud.schedule({
-        principalId, accountId: account.id, metric: 'steps', everyMs: 3_600_000,
-      })
-      return account.id
+        principalId,
+        accountId: account.id,
+        metric: 'steps',
+        everyMs: 3_600_000,
+      });
+      return account.id;
     },
 
     // Persist the returned after cursor after committing the records.
     read({ principalId, accountId, after = 0 }) {
       return cloud.read({
-        principalId, accountId, metric: 'steps', after, limit: 100,
-      })
+        principalId,
+        accountId,
+        metric: 'steps',
+        after,
+        limit: 100,
+      });
     },
 
     async close() {
-      await cloud.stop()
-      await store.close()
+      await cloud.stop();
+      await store.close();
     },
-  }
+  };
 }
 ~~~
 
@@ -475,21 +595,35 @@ Open the printed local dashboard, sign in and create/select a dataset. Pair the 
 Read sparse rows using the recipient's authorized Google token. This bounded example requires a complete result window. Split a busy window or filter it before committing.
 
 ~~~js
-import { readWearableSheet } from 'health-codec-zepp/google-sheets'
+import { readWearableSheet } from 'health-codec-zepp/google-sheets';
 
 export async function importSheetWindow({
-  spreadsheet, getAccessToken, fromTimeMs, toTimeMs,
-  provider, deviceId, metric, signal, upsertRows,
+  spreadsheet,
+  getAccessToken,
+  fromTimeMs,
+  toTimeMs,
+  provider,
+  deviceId,
+  metric,
+  signal,
+  upsertRows,
 }) {
   const result = await readWearableSheet({
-    spreadsheet, getAccessToken, fromTimeMs, toTimeMs,
-    provider, deviceId, metric, signal, limit: 2_000,
-  })
+    spreadsheet,
+    getAccessToken,
+    fromTimeMs,
+    toTimeMs,
+    provider,
+    deviceId,
+    metric,
+    signal,
+    limit: 2_000,
+  });
   if (result.matches > result.rows.length) {
-    throw new Error('Split the window or filter by device/metric')
+    throw new Error('Split the window or filter by device/metric');
   }
-  await upsertRows(result.rows)
-  return result
+  await upsertRows(result.rows);
+  return result;
 }
 ~~~
 
@@ -500,26 +634,36 @@ Use windows up to seven days with inclusive start and exclusive end. Upsert by s
 Supply the site's approved FHIR R4 URL, authorized patient ID, source identity and token callback backed by your SMART flow. This reads one observation page. Native pagination and Bulk Data are explicit choices for larger authorized reads.
 
 ~~~js
-import { createHealthApi } from 'health-codec/api'
-import { createFhirClient, fhirDevice } from 'health-codec/clinical/fhir'
+import { createHealthApi } from 'health-codec/api';
+import { createFhirClient, fhirDevice } from 'health-codec/clinical/fhir';
 
 export async function readClinic({
-  baseUrl, getAccessToken, patientId, source, date, onPage,
+  baseUrl,
+  getAccessToken,
+  patientId,
+  source,
+  date,
+  onPage,
 }) {
-  const client = createFhirClient({ baseUrl, getAccessToken })
+  const client = createFhirClient({ baseUrl, getAccessToken });
   const health = createHealthApi({
     clinic: fhirDevice(client, {
       patientId,
       metrics: { heartRate: { code: 'http://loinc.org|8867-4' } },
     }),
-  })
+  });
   try {
-    const clinic = await health.start('clinic', { source })
-    const result = await clinic.getHeartRate({ date })
-    if (result.status !== 'ok') throw new Error(result.code ?? result.status)
-    await onPage(result.data.heartRate, result.raw)
+    const clinic = await health.start('clinic', { source });
+    const result = await clinic.getHeartRate({ date });
+    if (result.status !== 'ok')
+      throw new Error(result.code ?? result.status);
+    await onPage(result.data.heartRate, result.raw);
   } finally {
-    try { await health.close() } finally { client.close() }
+    try {
+      await health.close();
+    } finally {
+      client.close();
+    }
   }
 }
 ~~~
@@ -539,7 +683,7 @@ import { SignalProcessor, filterPresets } from 'health-codec/processing';
 
 const health = createHealthCodec({
   local: { bluetooth: { heartRate: { connect: connectHeartRate } } },
-  processing: { SignalProcessor, presets: filterPresets }
+  processing: { SignalProcessor, presets: filterPresets },
 });
 // health.local.bluetooth.heartRate.connect(options)
 ```
@@ -559,17 +703,17 @@ Optional branches: `cloud`, `local.bluetooth`, `local.serial`, `local.native`, `
 | `health-codec/cloud/whoop` | WHOOP V2 OAuth, six data branches, raw event logs, exact sleep/cycle recovery routing, polling and explicit data/revocation helpers; fixtures only |
 | `health-codec/cloud/garmin/business` | Public Business OAuth/account controls only; no Business sensor-feed or webhook support claimed |
 | `health-codec/cloud/garmin/personal` | Personal key/token acquisition, 23 polling branches, all explicit JSON/file reads; live authentication smoke passed |
-| `health-codec/cloud/polar` | Polar AccessLink cloud: 17 history/data branches, full declared raw fields, explicit registration/admin/legacy/export clients and signed events |
+| `health-codec/cloud/polar` | Polar AccessLink cloud: 17 history/data branches, full declared raw fields, explicit registration/admin/earlier/export clients and signed events |
 | `health-codec/cloud/whoop/partner` | Separate approved-partner token and metadata reads, optional controlled binary transport, independent signature helper; no automatic patient routing or workflow writes |
 | `health-codec/cloud/nightscout` | User-owned v3 polling/raw reads, subject-token/JWT sessions, explicit v1/v2 compatibility and bounded CSV/XML bytes |
 | `health-codec/cloud/nightscout-storage` | Optional host-injected Socket.IO storage stream, bounded queue, source-bound hints/previews and REST catch-up |
 | `health-codec/cloud/google-health` | Google Health v4 OAuth/polling, raw/reconciled/rollup windows and explicit TCX; opt-in beta temperature |
 | `health-codec/cloud/google-health-webhooks` | Bounded built-in Tink-prefix/ECDSA signature verification and source-bound notification hints; host range queue required |
 | `health-codec/cloud/google-health-admin` | Separate project credential for explicit subscriber/subscription provisioning and reads |
-| `health-codec/cloud/suunto` | Suunto current/explicit legacy data reads,37 selectors, bounded history/sample snapshots, explicit exports and deauthorization |
+| `health-codec/cloud/suunto` | Suunto current/explicit earlier data reads,37 selectors, bounded history/sample snapshots, explicit exports and deauthorization |
 | `health-codec/cloud/trainingpeaks` | TrainingPeaks pinned athlete/coach reads, 14 polling branches, sensor details, structured files, windows and explicit unlink |
 | `health-codec/cloud/biostrap` | Current Sensor Bio raw data clients, selected-member OAuth/organization polling, native clocks/units and completed windows |
-| `health-codec/cloud/biostrap-admin` | Explicit host-authorized legacy EVO export requests/status and backend-only single-use native SDK token issuance |
+| `health-codec/cloud/biostrap-admin` | Explicit host-authorized earlier EVO export requests/status and backend-only single-use native SDK token issuance |
 | `health-codec/cloud/biostrap-node` | Dependency-free pooled built-in Node HTTP/2 fetch transport, verified TLS, bounded queues/bytes/deadlines and close |
 | `health-codec/cloud/dexcom` | Official v3 glucose, events, calibrations, alerts, devices/dataRange and region-bound OAuth/backfill polling |
 | `health-codec/cloud/dexcom-node` | Optional built-in Node HTTPS transport with mandatory verified TLS1.3, pooled sockets and bounded jobs/bytes/deadlines |
@@ -581,7 +725,7 @@ Optional branches: `cloud`, `local.bluetooth`, `local.serial`, `local.native`, `
 | `health-codec/files/myfitnesspal-worker` | Optional worker transfer,acknowledged batches,deadlines and branded errors |
 | `health-codec/workers/cronometer-browser` | Browser module-worker entry for explicit local export imports |
 | `health-codec/cloud/trainingpeaks-admin` | Explicit subscription administration and existing upload status/logs with host permission callbacks |
-| `health-codec/cloud/suunto-webhooks` | Built-in HMAC verification for five current notification types and signed legacy forms; hints require host authorization/re-query |
+| `health-codec/cloud/suunto-webhooks` | Built-in HMAC verification for five current notification types and signed earlier forms; hints require host authorization/re-query |
 | `health-codec/files/fit` | Independent raw FIT wire iterator; integrity/limits, unknown fields, exact int64, developer metadata and clocks |
 | `health-codec/files/fit/worker` | Bounded transferable imports with consumer acknowledgements; browser worker entry and explicit Node host runtime |
 | `health-codec/local` | Web Bluetooth Heart Rate Service connection |
@@ -611,7 +755,7 @@ Native BrainFlow/LSL streams, clock/format limits and browser setup are document
 
 Standard blood pressure/cuff, scale, spot/continuous oximetry and six fitness-machine formats are documented in [STANDARD-BLE.md](STANDARD-BLE.md). The [Bluetooth lab](examples/standard.html) has an explicit device path and synthetic eleven-profile replay. Current and older vendor wire layouts are selected explicitly; no packet-length guessing, machine control or cloud calls. Physical BLE validation remains pending.
 
-The [device migration guide](DEVICE-PROFILES.md) covers every rebuilt legacy family, exact fields/units/clocks, explicit firmware choices, native/browser/worker setup and validation limits. The [Capacitor BLE guide](CAPACITOR-BLE.md) covers native permissions, discovery, MTU and ownership. Run `node examples/devices.mjs` for a fully synthetic packet/framing/DSP-conversion replay.
+The [device migration guide](DEVICE-PROFILES.md) covers every rebuilt earlier family, exact fields/units/clocks, explicit firmware choices, native/browser/worker setup and validation limits. The [Capacitor BLE guide](CAPACITOR-BLE.md) covers native permissions, discovery, MTU and ownership. Run `node examples/devices.mjs` for a fully synthetic packet/framing/DSP-conversion replay.
 
 ## Cloud accounts
 
@@ -631,21 +775,37 @@ Use `availability`, `readAccess`, `requestReadAccess`, `historyPage`/`history`, 
 import { createSource } from 'health-codec';
 import { SignalProcessor, filterPresets } from 'health-codec/processing';
 
-const source = createSource({ targetUserId: authorizedParticipantId,
-  connectionId: crypto.randomUUID(), deviceId: 'sensor-01', transport: 'custom' });
-const config = { channels: {
-  eeg1: filterPresets.eeg({ lowHz: 0.5, highHz: 40, mainsHz: 50 }),
-  eeg2: [{ type: 'affine', scale: 0.02235, outputUnit: 'uV' },
-         ...filterPresets.eeg()]
-} };
+const source = createSource({
+  targetUserId: authorizedParticipantId,
+  connectionId: crypto.randomUUID(),
+  deviceId: 'sensor-01',
+  transport: 'custom',
+});
+const config = {
+  channels: {
+    eeg1: filterPresets.eeg({ lowHz: 0.5, highHz: 40, mainsHz: 50 }),
+    eeg2: [
+      { type: 'affine', scale: 0.02235, outputUnit: 'uV' },
+      ...filterPresets.eeg(),
+    ],
+  },
+};
 const processor = new SignalProcessor(config);
 const result = processor.process({
-  source, streamId: 'eeg', sequence: 0, sampleRateHz: 250,
-  startTimeMs: 0, clockId: 'device:boot-session-01',
+  source,
+  streamId: 'eeg',
+  sequence: 0,
+  sampleRateHz: 250,
+  startTimeMs: 0,
+  clockId: 'device:boot-session-01',
   channels: [
     { key: 'eeg1', unit: 'uV', values: new Float64Array([1, 2, 1, 0]) },
-    { key: 'eeg2', unit: 'count', values: new Float64Array([100, 105, 103, 101]) }
-  ]
+    {
+      key: 'eeg2',
+      unit: 'count',
+      values: new Float64Array([100, 105, 103, 101]),
+    },
+  ],
 });
 // Next block: sequence 1, startTimeMs 16. State continues across blocks.
 // processor.release(source, 'eeg') or processor.reset() frees state.
@@ -690,12 +850,16 @@ Cutoffs must lie strictly between DC and Nyquist; unstable/numerically degenerat
 
 ```js
 import { createBrowserSignalProcessor } from 'health-codec/browser';
+
 const processor = createBrowserSignalProcessor(config, { maxInFlight: 2 });
 await processor.ready;
+
 try {
   const result = await processor.process(block); // default clones input
   // await processor.process(nextBlock, { transfer: true }); // detaches input
-} finally { processor.close(); }
+} finally {
+  processor.close();
+}
 ```
 
 Node uses `createNodeSignalProcessor` from `health-codec/node` with the same methods. Browser builds never import Node modules. Preserve the worker files' relative paths when copying `dist`; browser bundlers can supply `workerUrl`. CSP must permit the module worker. No Blob worker, eval or code serialization is used.
@@ -716,19 +880,29 @@ The decoder preserves unsigned UINT8/UINT16 BPM, contact flags, optional accumul
 
 ```js
 import { connectSerial } from 'health-codec/local/serial';
+
 connectButton.onclick = async () => {
   connection = await connectSerial({
     targetUserId: authorizedParticipantId,
-    connectionId: crypto.randomUUID(), deviceId: 'my-logical-sensor',
+    connectionId: crypto.randomUUID(),
+    deviceId: 'my-logical-sensor',
     filters: [{ usbVendorId: YOUR_USB_VENDOR_ID }],
     open: { baudRate: 115200, bufferSize: 65536 },
     profile: 'interleaved',
-    settings: { sampleRateHz: 100, format: 'int16', littleEndian: true,
-      channels: [{ key: 'ppg', unit: 'count' }] },
-    batchSamples: 128, maxInFlight: 2,
+    settings: {
+      sampleRateHz: 100,
+      format: 'int16',
+      littleEndian: true,
+      channels: [{ key: 'ppg', unit: 'count' }],
+    },
+    batchSamples: 128,
+    maxInFlight: 2,
     processing: { channels: { ppg: filterPresets.ppg() } },
-    async onBlock(block) { await boundedRecorder.write(block); },
-    onError: showError, onDisconnect: showDisconnected
+    async onBlock(block) {
+      await boundedRecorder.write(block);
+    },
+    onError: showError,
+    onDisconnect: showDisconnected,
   });
 };
 // await connection.close(); an AbortSignal is also supported.
@@ -746,9 +920,16 @@ Custom codecs are ordinary imported object modules in an application-built worke
 
 ```js
 // my-serial-worker.js, built as an ESM worker
-import { startSerialWorker, interleavedProfile } from 'health-codec/local/serial-worker';
+import {
+  startSerialWorker,
+  interleavedProfile,
+} from 'health-codec/local/serial-worker';
 import { mySensorProfile } from './my-sensor-profile.js';
-startSerialWorker({ interleaved: interleavedProfile, mySensor: mySensorProfile });
+
+startSerialWorker({
+  interleaved: interleavedProfile,
+  mySensor: mySensorProfile,
+});
 // Host: profile:'mySensor', settings:{...}, workerUrl:new URL('./my-serial-worker.js', import.meta.url)
 ```
 

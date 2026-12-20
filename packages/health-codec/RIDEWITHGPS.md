@@ -54,20 +54,29 @@ actual API key, unlike Intervals.icu's literal `API_KEY`. OAuth uses a Bearer to
 No key/token is placed in a URL by the authentication helpers.
 
 ```js
-import {createRideWithGpsProvider} from 'health-codec/cloud/ridewithgps';
+import { createRideWithGpsProvider } from 'health-codec/cloud/ridewithgps';
 
 const provider = createRideWithGpsProvider({
-  authentication: {kind: 'personal-token', apiKey: apiKeyFromHostStore}
+  authentication: { kind: 'personal-token', apiKey: apiKeyFromHostStore },
 });
 // Register in createCloudEngine({providers: [provider], store, authorize, ...}).
 await engine.link({
   principalId,
-  target: {id: accountId, providerId: 'ridewithgps', environment: 'production',
-    ownerId, targetUserId, providerUserId: expectedRideWithGpsUserId},
-  credential: {kind: 'personal-token', accessToken: authTokenFromHostStore,
-    scopes: ['user']}
+  target: {
+    id: accountId,
+    providerId: 'ridewithgps',
+    environment: 'production',
+    ownerId,
+    targetUserId,
+    providerUserId: expectedRideWithGpsUserId,
+  },
+  credential: {
+    kind: 'personal-token',
+    accessToken: authTokenFromHostStore,
+    scopes: ['user'],
+  },
 });
-await engine.enqueue({principalId, accountId, metric: 'trips'});
+await engine.enqueue({ principalId, accountId, metric: 'trips' });
 await engine.runDue();
 ```
 
@@ -81,9 +90,14 @@ members' personal sensor history. Drive/task sharing does not share this grant.
 Multi-user applications use a confidential OAuth app:
 
 ```js
-const provider = createRideWithGpsProvider({authentication: {
-  kind: 'oauth2', clientId, clientSecret, redirectUri: 'https://host.example/callback'
-}});
+const provider = createRideWithGpsProvider({
+  authentication: {
+    kind: 'oauth2',
+    clientId,
+    clientSecret,
+    redirectUri: 'https://host.example/callback',
+  },
+});
 // Use engine.beginAuthorization / engine.completeAuthorization for one-use state.
 ```
 
@@ -108,22 +122,26 @@ and configure them through the host's secure store.
 ## Direct object-tree client
 
 ```js
-import {createRideWithGpsDataClient} from 'health-codec/cloud/ridewithgps';
+import { createRideWithGpsDataClient } from 'health-codec/cloud/ridewithgps';
 
 const client = createRideWithGpsDataClient({
   request: boundedHostRequest,
-  authentication: {kind: 'oauth2', accessToken},
-  providerUserId: verifiedUserId
+  authentication: { kind: 'oauth2', accessToken },
+  providerUserId: verifiedUserId,
 });
-const trips = await client.trips.list({page: 1, page_size: 50, stationary: 'false'});
+const trips = await client.trips.list({
+  page: 1,
+  page_size: 50,
+  stationary: 'false',
+});
 const fullTrip = await client.trips.get(tripId);
 const fullRoute = await client.routes.get(routeId);
 const geometry = await client.routes.polyline(routeId);
 const pins = await client.collections.pinned();
-const events = await client.events.list({archived: 'true'});
+const events = await client.events.list({ archived: 'true' });
 const changes = await client.sync(lastServerWatermark, 'routes,trips');
 const task = await client.task(existingTaskId);
-const raw = await client.read('getTrip', {id: tripId}); // {data, headers}
+const raw = await client.read('getTrip', { id: tripId }); // {data, headers}
 ```
 
 Convenience methods return complete JSON envelopes, including unknown future
@@ -222,7 +240,12 @@ that authenticated request returned. Missing rows during a full scan do not
 delete historical records. Exact rechecks are available for list-backed branches:
 
 ```js
-await engine.enqueueObject({principalId, accountId, metric: 'trips', objectId: tripId});
+await engine.enqueueObject({
+  principalId,
+  accountId,
+  metric: 'trips',
+  objectId: tripId,
+});
 ```
 
 Only a fresh authenticated exact 404 produces a tombstone, meaning the item is no
@@ -277,8 +300,12 @@ error `code`, stay intact. Credentials remain in the encrypted host grant store.
 ## Files, webhook security, quotas and lifecycle
 
 ```js
-import {createRideWithGpsFileClient} from 'health-codec/cloud/ridewithgps';
-const files = createRideWithGpsFileClient({...clientOptions, requestBytes});
+import { createRideWithGpsFileClient } from 'health-codec/cloud/ridewithgps';
+
+const files = createRideWithGpsFileClient({
+  ...clientOptions,
+  requestBytes,
+});
 const fit = await files.download('trip', tripId, 'fit');
 const cues = await files.download('route', routeId, 'tcx');
 ```

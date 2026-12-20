@@ -3,17 +3,21 @@
 Priority10,Android selected source route **complete (6/6 stages)**;platform6/8. UI/frame feedback,direct/manager effects,envelopes/frequency/timelines and the [final shared transport/resource review](ANDROID-FINAL.md) are implemented. Native source and both app examples compile against SDK37.2/D8-min26. Gradle/AAR/APK,Android runtime and physical output remain priority1,last.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {createAndroidViewFeedbackBridge,androidViewFeedbackDevice}
-  from 'health-codec/local/android-view-feedback';
+import { createHealthApi } from 'health-codec/api';
+import {
+  createAndroidViewFeedbackBridge,
+  androidViewFeedbackDevice,
+} from 'health-codec/local/android-view-feedback';
 
 // Your app-owned,authenticated native transport forwards to AndroidViewFeedbackSession.request.
 // It resolves the native {ok,value}/{ok:false,error} envelope. No global bridge is installed.
 const bridge = createAndroidViewFeedbackBridge(nativeTransport);
-const view = createHealthApi({view:androidViewFeedbackDevice({bridge})}).device('view');
+const view = createHealthApi({
+  view: androidViewFeedbackDevice({ bridge }),
+}).device('view');
 await view.start({}); // owns a session;no cue or user-action authorization probe
-const result = await view.command('play',{type:'CONFIRM'});
-if(result.status==='ok') console.log(result.data.performed); // exact Android boolean
+const result = await view.command('play', { type: 'CONFIRM' });
+if (result.status === 'ok') console.log(result.data.performed); // exact Android boolean
 await view.disconnect();
 ```
 

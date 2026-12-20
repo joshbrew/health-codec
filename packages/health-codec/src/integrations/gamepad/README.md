@@ -8,6 +8,8 @@
 
 Window/injected-actuator and native receipt checks. Availability and physical output depend on reported device capabilities.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { gamepadHapticsDevice } from "health-codec/local/gamepad"
 ~~~
@@ -24,24 +26,34 @@ import { gamepadHapticsDevice } from "health-codec/local/gamepad"
 
 ```ts
 import { createHealthApi } from 'health-codec/api';
-import { gamepadHapticsDevice, discoverGamepads } from 'health-codec/local/gamepad';
+import {
+  gamepadHapticsDevice,
+  discoverGamepads,
+} from 'health-codec/local/gamepad';
 
 // Run in a visible Window after the user interacts with a controller.
 const pads = discoverGamepads(); // Original sparse array;null slots are preserved.
 const selected = pads[0]; // Let your application/user choose the actual slot.
-if (!selected) throw new Error('Interact with and select a controller first');
-const feedback = createHealthApi({feedback:gamepadHapticsDevice({
-  index:selected.index,expectedId:selected.id,
-  targetUserId:'participant',connectionId:'feedback-session',
-})}).device('feedback');
+if (!selected)
+  throw new Error('Interact with and select a controller first');
+const feedback = createHealthApi({
+  feedback: gamepadHapticsDevice({
+    index: selected.index,
+    expectedId: selected.id,
+    targetUserId: 'participant',
+    connectionId: 'feedback-session',
+  }),
+}).device('feedback');
 
 await feedback.start({}); // Selects only;no vibration.
 const profile = await feedback.getProfile();
 // Explicit application action;apply your host authorization/consent policy.
-const result = await feedback.command('play',{
-  effect:'dual-rumble',parameters:{duration:100,strongMagnitude:0.2,weakMagnitude:0},
+const result = await feedback.command('play', {
+  effect: 'dual-rumble',
+  parameters: { duration: 100, strongMagnitude: 0.2, weakMagnitude: 0 },
 });
-if (result.status === 'ok') console.log(result.data.result,result.data.raw);
+if (result.status === 'ok')
+  console.log(result.data.result, result.data.raw);
 await feedback.command('stop'); // Explicit native reset.
 await feedback.disconnect();
 ```
@@ -58,11 +70,19 @@ The W3C result strings are `complete` and `preempted`;Chromium's pinned implemen
 
 ```ts
 import { connectGamepadHaptics } from 'health-codec/local/gamepad';
+
 const owner = connectGamepadHaptics(options);
 const profile = owner.profile();
-const receipt = await owner.play({effect:'trigger-rumble',parameters:{
-  duration:50,leftTrigger:0.1,rightTrigger:0,strongMagnitude:0,weakMagnitude:0,
-}});
+const receipt = await owner.play({
+  effect: 'trigger-rumble',
+  parameters: {
+    duration: 50,
+    leftTrigger: 0.1,
+    rightTrigger: 0,
+    strongMagnitude: 0,
+    weakMagnitude: 0,
+  },
+});
 await owner.stop();
 const cleanup = await owner.close();
 ```

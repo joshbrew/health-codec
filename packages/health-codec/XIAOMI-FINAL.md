@@ -10,7 +10,7 @@ The selected public software review is complete at **3/3**. Overall coverage rem
 | Other Smart Band/Redmi/S-series/local protocols | Observed phone-store/actual-format tools only where authorized;no inherited Wear model or private decoder | Exact public protocol/firmware/capture or model-specific approved native API before dedicated implementation |
 | TCXv2 route/activity files | Existing canonical parser,isolated finite common replay,native raw XML,existing worker pipeline | Actual exported Xiaomi file acceptance;not full XSD validation,not all health history |
 | Mi Fitness account archive | Documented user-owned download flow | Actual archive members,columns,units,clocks and approved sample/schema;no guessed CSV/JSON parser |
-| Legacy/partner Health Cloud | Public historical SDK reference and tracked access gate | Current entitlement,production endpoints/auth/refresh,authorized subjects/scopes,delivery/rate limits and exact responses;no running vendor client/poller claimed |
+| Earlier/partner Health Cloud | Public historical SDK reference and tracked access gate | Current entitlement,production endpoints/auth/refresh,authorized subjects/scopes,delivery/rate limits and exact responses;no running vendor client/poller claimed |
 
 Model names and platform boundaries are deliberate. The six broadcast identifiers remain those listed in the [local source matrix](src/integrations/xiaomi/local-source.json); device names/publisher metadata do not authenticate physical identity. Wear OS on Watch2/Pro is not an API guarantee for every Xiaomi/Redmi product. A phone app can contain imported/historical records; generic read grants do not establish a universal Xiaomi sync field map.
 

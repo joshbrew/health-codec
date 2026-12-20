@@ -22,30 +22,36 @@ import { createGarminBusinessAccountProvider } from 'health-codec/cloud/garmin/b
 
 const store = await createNodeCloudStore({
   path: './private-health.sqlite',
-  encryptionKey: await applicationSecrets.getHealthStoreKey()
+  encryptionKey: await applicationSecrets.getHealthStoreKey(),
 });
 const provider = createGarminBusinessAccountProvider({
   clientId: await applicationSecrets.getGarminBusinessClientId(),
   clientSecret: await applicationSecrets.getGarminBusinessClientSecret(),
-  redirectUri: 'https://your-app.example/oauth/garmin-business'
+  redirectUri: 'https://your-app.example/oauth/garmin-business',
 });
 const engine = createCloudEngine({
-  providers: [provider], store,
-  authorize: applicationHealthPolicy
+  providers: [provider],
+  store,
+  authorize: applicationHealthPolicy,
 });
 const flow = await engine.beginAuthorization({
   principalId: ownerId,
   target: {
-    id: 'my-garmin-business-link', providerId: 'garmin-business', ownerId,
-    targetUserId: participantId, environment: 'production'
-  }
+    id: 'my-garmin-business-link',
+    providerId: 'garmin-business',
+    ownerId,
+    targetUserId: participantId,
+    environment: 'production',
+  },
 });
 // Navigate the consenting user to flow.authorizationUrl.
 // In the registered server callback, bind the session's principalId and validate
 // the returned error/code/state before calling completeAuthorization:
 const account = await engine.completeAuthorization({
-  principalId: ownerId, providerId: 'garmin-business',
-  state: callbackState, code: callbackCode
+  principalId: ownerId,
+  providerId: 'garmin-business',
+  state: callbackState,
+  code: callbackCode,
 });
 ```
 

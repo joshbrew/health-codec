@@ -5,12 +5,21 @@
 Priority 10, Apple haptics **selected source baseline complete;native acceptance pending**. This independently selected route provides typed impact, notification, selection and canvas feedback through an optional native host. JavaScript contracts and Swift source are implemented; actual UIKit SDK compilation and physical output remain unverified. Native build/device acceptance is priority 1, last.
 
 ```ts
-import { connectUIKitFeedback, createWebKitUIKitFeedbackBridge } from 'health-codec/local/apple-uikit';
+import {
+  connectUIKitFeedback,
+  createWebKitUIKitFeedbackBridge,
+} from 'health-codec/local/apple-uikit';
 
 // The native app installs the UIKit Swift host first. No SDK/backend is loaded by this import.
-const feedback = await connectUIKitFeedback({ bridge: createWebKitUIKitFeedbackBridge(window) });
+const feedback = await connectUIKitFeedback({
+  bridge: createWebKitUIKitFeedbackBridge(window),
+});
 await feedback.prepare({ kind: 'impact', style: 'soft' });
-const receipt = await feedback.play({ kind: 'impact', style: 'soft', intensity: 0.5 });
+const receipt = await feedback.play({
+  kind: 'impact',
+  style: 'soft',
+  intensity: 0.5,
+});
 await feedback.close();
 ```
 
@@ -27,7 +36,7 @@ The JavaScript import does not include Core Haptics, AHAP, Capacitor, a native p
 
 Coordinates are UIKit **points in the fixed host UIView**, not CSS pixels or screen pixels. The host owns any layout/scale conversion. Negative/fractional coordinates and intensity zero survive unchanged. Omitted intensity/location selects the overload without that argument; no implicit values, coordinates or applied-intensity estimates are supplied. Intensity must be finite and within 0–1. The native generator still decides how to deliver a cue. See Apple's [impact methods](https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator), [notification methods](https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator) and [selection generator](https://developer.apple.com/documentation/uikit/uiselectionfeedbackgenerator).
 
-Location-aware methods, view-bound initialization and canvas APIs require iOS/iPadOS/Mac Catalyst 17.5. On older supported iOS releases, the host uses legacy generator initialization for ordinary impact/notification/selection cues. Unsupported location/canvas requests fail before native dispatch; their arguments are not silently removed. Canvas API availability does not establish compatible Apple Pencil or other actuator hardware. See [UIKit canvas feedback](https://developer.apple.com/documentation/uikit/uicanvasfeedbackgenerator) and the exact [source snapshots](src/integrations/apple-haptics/uikit-source.json).
+Location-aware methods, view-bound initialization and canvas APIs require iOS/iPadOS/Mac Catalyst 17.5. On older supported iOS releases, the host uses earlier generator initialization for ordinary impact/notification/selection cues. Unsupported location/canvas requests fail before native dispatch; their arguments are not silently removed. Canvas API availability does not establish compatible Apple Pencil or other actuator hardware. See [UIKit canvas feedback](https://developer.apple.com/documentation/uikit/uicanvasfeedbackgenerator) and the exact [source snapshots](src/integrations/apple-haptics/uikit-source.json).
 
 `profile().capabilities` reports API availability, the native platform, the five impact styles, three notification types and the fixed eight-generator maximum. `physicalOutput:'unknown'`, `physicalStop:false` and `completion:false` deliberately distinguish API availability from hardware/settings or physical delivery. Setup allocates no generators and dispatches no cue. `prepare` optionally creates/warms the selected native generator; it does not promise lasting readiness. Cached generators are reused on subsequent calls. `release` drops that generator's owned reference without allocating or playing anything. `snapshot().generatorKeys` lists cached keys, not current prepared/physical state.
 
@@ -37,10 +46,15 @@ UIKit methods return no physical completion information. Receipts preserve the n
 
 ```ts
 import { createHealthApi } from 'health-codec/api';
-import { uikitFeedbackDevice, createWebKitUIKitFeedbackBridge } from 'health-codec/local/apple-uikit';
+import {
+  uikitFeedbackDevice,
+  createWebKitUIKitFeedbackBridge,
+} from 'health-codec/local/apple-uikit';
 
 const device = createHealthApi({
-  feedback: uikitFeedbackDevice({ bridge: createWebKitUIKitFeedbackBridge(window) }),
+  feedback: uikitFeedbackDevice({
+    bridge: createWebKitUIKitFeedbackBridge(window),
+  }),
 }).device('feedback');
 await device.start({});
 await device.command('play', { kind: 'notification', type: 'success' });

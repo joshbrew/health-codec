@@ -13,14 +13,18 @@ The supported immediate route is a file the user intentionally exports. Cronomet
 ## CSV API and data preservation
 
 ```js
-import {readCronometerCsv, cronometerCells} from 'health-codec/files/cronometer';
+import {
+  readCronometerCsv,
+  cronometerCells,
+} from 'health-codec/files/cronometer';
+
 let header;
-for (const event of readCronometerCsv(bytes, {kind: 'servings'})) {
+for (const event of readCronometerCsv(bytes, { kind: 'servings' })) {
   if (event.type === 'header') header = event;
   else {
     // Exact source strings, with all duplicate matching columns retained.
     const values = cronometerCells(header, event, 'Energy (kcal)');
-    consume({rowIndex: event.rowIndex, cells: event.cells, values});
+    consume({ rowIndex: event.rowIndex, cells: event.cells, values });
   }
 }
 ```
@@ -40,11 +44,16 @@ Limits default to 16 MiB input, 1,000,000 data rows, 512 columns, 65,536 UTF-16 
 `readCronometerCsvStream(asyncByteChunks, options)` incrementally decodes UTF-8 across chunk/character/quote/newline boundaries, preserving line positions and enforcing a total input limit. Its memory is bounded by one owned producer chunk, decoder text and one row. It pulls more input only when the consumer advances and closes the source iterator when consumption ends. Producer I/O and cancellation while awaiting a producer remain host-owned; pass the same AbortSignal to your file/stream source. No file watcher or recurring upload is started.
 
 ```js
-import {readCronometerCsvInWorker} from 'health-codec/files/cronometer-worker';
+import { readCronometerCsvInWorker } from 'health-codec/files/cronometer-worker';
+
 await readCronometerCsvInWorker(bytes, {
-  kind: 'notes', batchSize: 128, timeoutMs: 30000,
+  kind: 'notes',
+  batchSize: 128,
+  timeoutMs: 30000,
   signal: controller.signal,
-  onBatch: async events => { await stageLocally(events); },
+  onBatch: async (events) => {
+    await stageLocally(events);
+  },
 });
 ```
 

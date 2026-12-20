@@ -8,6 +8,8 @@
 
 Source/common/socket/worker proofs. Host SDK/managed assemblies and physical scanner remain required.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { intersonRfDevice } from "health-codec/local/interson"
 import { intersonOpenIgtLinkDevice } from "health-codec-node/interson"
@@ -30,10 +32,12 @@ Older SeeMore C++ SDK,SDK1 C++/CLI,Array SDK2 and PLUS/OpenIGTLink routes retain
 **Priority9 / ultrasound / Interson: selected software scope3/3 audited;direct access partial/gated.** The source/access audit and independent RF callback decoder are implemented. [Common/source handles and optional OpenIGTLink receive](../../../INTERSON-SOURCE.md) are implemented; direct USB/managed-SDK acquisition is separate and unimplemented. [Owned folder](../../../src/integrations/interson/README.md) · [source/commit pins](../../../src/integrations/interson/source.json) · [step1 audit](../../../interson-step1-audit.json) · [candidate queue](../../../ULTRASOUND.md).
 
 ```js
-import {decodeIntersonRf} from 'health-codec/local/interson';
+import { decodeIntersonRf } from 'health-codec/local/interson';
 
 // Bytes copied by your authorized native host from one complete RF callback.
-const frame = decodeIntersonRf(callbackBytes, {format:'simpli-array-sdk2-rf'});
+const frame = decodeIntersonRf(callbackBytes, {
+  format: 'simpli-array-sdk2-rf',
+});
 console.log(frame.shape, frame.samples, frame.raw);
 ```
 

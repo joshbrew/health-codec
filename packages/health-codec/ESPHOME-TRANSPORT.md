@@ -6,20 +6,28 @@
 import { connectEsphomeNative } from 'health-codec-node/esphome';
 
 const node = await connectEsphomeNative({
-  host:'192.168.1.50', // Host-selected IP literal;port defaults6053.
-  encryption:{mode:'noise',psk:await hostSecrets.get('bedroom-esphome')},
-  expectedName:'bedroom',expectedMac:'aa:bb:cc:dd:ee:ff',
-  targetUserId,connectionId,
+  host: '192.168.1.50', // Host-selected IP literal;port defaults6053.
+  encryption: {
+    mode: 'noise',
+    psk: await hostSecrets.get('bedroom-esphome'),
+  },
+  expectedName: 'bedroom',
+  expectedMac: 'aa:bb:cc:dd:ee:ff',
+  targetUserId,
+  connectionId,
 });
+
 try {
-  await node.send('SubscribeStatesRequest',{});
+  await node.send('SubscribeStatesRequest', {});
   for await (const reading of node.messages) {
-    const event=reading.event;
-    if (event.kind==='message' && event.name==='SensorStateResponse') {
-      await save(event.message.data,event.message.raw,reading.wireBytes);
+    const event = reading.event;
+    if (event.kind === 'message' && event.name === 'SensorStateResponse') {
+      await save(event.message.data, event.message.raw, reading.wireBytes);
     }
   }
-} finally { await node.close(); }
+} finally {
+  await node.close();
+}
 ```
 
 Select `health-codec-node` only in the host that wants native TCP. Importing this entry opens nothing. Byte-port code loads at connect;Noise/OpenSSL crypto loads only for `mode:'noise'`. There is no external SDK,Python,Noise package,native binary,device backend or protobuf runtime to install for production. Browser applications use a host-owned worker/server/gateway or the separate [browser-native web routes](ESPHOME.md);a browser import never acquires arbitrary TCP access.
@@ -36,9 +44,11 @@ Explicit plaintext is available only on a private/loopback/link-local IP route:
 
 ```ts
 const node = await connectEsphomeNative({
-  host:'127.0.0.1',port:6053,
-  encryption:{mode:'plaintext',allowInsecureLocal:true},
-  targetUserId,connectionId,
+  host: '127.0.0.1',
+  port: 6053,
+  encryption: { mode: 'plaintext', allowInsecureLocal: true },
+  targetUserId,
+  connectionId,
 });
 ```
 
@@ -49,10 +59,11 @@ This does not authenticate the peer or encrypt the data. There is no fallback be
 `send(name,data)` exposes the pinned **client/both-direction messages** with their concrete native I/O hints. Server-only messages and nested-only shapes reject;the removed password-authentication workflow is absent from its type union. Commands,proxy writes and key-change requests remain available as explicit native messages,so the low-level transport does not hide device functionality. Sending a command is the host's policy decision and may actuate hardware or change configuration. The library automatically sends only Hello/DeviceInfo setup and driven peer ping/disconnect acknowledgements. It does not subscribe to states/logs,camera,Bluetooth,serial or other feeds automatically.
 
 ```ts
-await node.send('ListEntitiesRequest',{});
-await node.send('SubscribeLogsRequest',{level:6,dump_config:false});
-await node.send('BluetoothGATTReadRequest',{
-  address:18446744073709551615n,handle:1,
+await node.send('ListEntitiesRequest', {});
+await node.send('SubscribeLogsRequest', { level: 6, dump_config: false });
+await node.send('BluetoothGATTReadRequest', {
+  address: 18446744073709551615n,
+  handle: 1,
 });
 ```
 

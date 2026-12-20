@@ -5,8 +5,8 @@
 ## Compact use
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { viatomDevice, viatomHid } from "health-codec/local/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomDevice, viatomHid } from 'health-codec/local/viatom';
 
 // Run the chooser from a browser user gesture.
 const granted = await navigator.hid.requestDevice({
@@ -17,31 +17,32 @@ const granted = await navigator.hid.requestDevice({
     },
   ],
 });
-if (granted.length !== 1) throw Error("Select one ring");
+if (granted.length !== 1) throw Error('Select one ring');
 const device = granted[0];
 const ring = createHealthApi({
   ring: viatomDevice(
     { heartRate: true, oxygenSaturation: true, ppg: true, profile: true },
     {
-      family: "oxy2",
-      expectedDeviceId: "ring-usb",
+      family: 'oxy2',
+      expectedDeviceId: 'ring-usb',
       // expectedSerial:'an independently known native INFO serial',
-      hid: { id: "ring-usb", device },
+      hid: { id: 'ring-usb', device },
       source: {
-        targetUserId: "user-123",
-        connectionId: "usb-1",
-        transport: "web-hid",
+        targetUserId: 'user-123',
+        connectionId: 'usb-1',
+        transport: 'web-hid',
       },
       fileAccess: {
-        mode: "o2rings-hid-no-reply",
-        expectedBranch: "2D010001",
+        mode: 'o2rings-hid-no-reply',
+        expectedBranch: '2D010001',
         autoRtSwitch: 0,
         clearFileReadState: true,
       },
     },
   ),
-}).device("ring");
+}).device('ring');
 await ring.start({});
+
 try {
   const pulse = await ring.getHeartRate();
   const list = await ring.api.connection().listFiles();
@@ -103,7 +104,7 @@ Optional `hid.onReport(report)` is awaited and receives:
 
 ```ts
 {
-  direction: "received" | "written";
+  direction: 'received' | 'written';
   reportId: 0;
   raw: Uint8Array; // complete64-byte container
   bytes: Uint8Array; // exact count-selected payload

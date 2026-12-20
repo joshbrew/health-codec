@@ -8,6 +8,8 @@
 
 Standard HRS workflow implemented. Actual broadcast/firmware acceptance pending. Private history/raw PPG unresolved.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { helioStrapDevice } from "health-codec/local/helio-strap"
 ~~~
@@ -29,18 +31,27 @@ Zepp/Amazfit/Helio step1/3 adds a dedicated `helioStrapDevice` over the existing
 ## Minimal workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {helioStrapDevice} from 'health-codec/local/helio-strap';
+import { createHealthApi } from 'health-codec/api';
+import { helioStrapDevice } from 'health-codec/local/helio-strap';
 
-const strap=createHealthApi({strap:helioStrapDevice()}).device('strap');
+const strap = createHealthApi({ strap: helioStrapDevice() }).device(
+  'strap',
+);
 // Enable Zepp > Device > Amazfit Helio Strap > Health Monitoring > Heart Rate Push.
 // Call start from the browser's device-selection user gesture.
-await strap.start({targetUserId,connectionId,heartRatePushEnabled:true});
+await strap.start({
+  targetUserId,
+  connectionId,
+  heartRatePushEnabled: true,
+});
+
 try {
   for await (const result of strap.stream('heartRate')) {
-    if(result.status==='ok')await save(result.raw);
+    if (result.status === 'ok') await save(result.raw);
   }
-} finally {await strap.disconnect();}
+} finally {
+  await strap.disconnect();
+}
 ```
 
 The host owns participant authorization,persistence and the connection ID. Without explicit broadcast confirmation,`setup()` returns an action-required Bluetooth instruction before any chooser/radio call;`start()` exposes that action through `HealthStartError`. Confirmation is a host assertion of the setting,not a firmware or model check. The user then selects the actual device. No brand-name prefix or package ID is guessed,and another device can advertise the same standard service.
@@ -52,10 +63,16 @@ For one reading,use `getHeartRate()`. For native lifecycle access,use `.api.conn
 For Capacitor,initialize the existing shared facade explicitly and supply it in the same setup:
 
 ```js
-import {createCapacitorBluetooth} from 'health-codec/local/capacitor';
-const bluetooth=createCapacitorBluetooth(hostBleClient);
+import { createCapacitorBluetooth } from 'health-codec/local/capacitor';
+
+const bluetooth = createCapacitorBluetooth(hostBleClient);
 await bluetooth.initialize();
-await strap.start({targetUserId,connectionId,heartRatePushEnabled:true,bluetooth});
+await strap.start({
+  targetUserId,
+  connectionId,
+  heartRatePushEnabled: true,
+  bluetooth,
+});
 // Consume and disconnect the strap;close the facade when the host is finished with it.
 ```
 

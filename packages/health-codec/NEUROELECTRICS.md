@@ -35,15 +35,21 @@ This example explicitly selects **two EEG columns with no motion/auxiliary colum
 ## Companion metadata and motion
 
 ```ts
-import { readNeuroelectricsInfo, neuroelectricsDevice } from 'health-codec/local/neuroelectrics';
+import {
+  readNeuroelectricsInfo,
+  neuroelectricsDevice,
+} from 'health-codec/local/neuroelectrics';
 
 const info = readNeuroelectricsInfo(await selectedInfoFile.text());
-const definition = neuroelectricsDevice({
-  eeg: [{ label: 'C3' }, { label: 'C4' }],
-  accelerometer: { unit: 'mm/s^2' },
-  additional: { label: 'AddSensor' }, // only when this column actually exists
-  info,
-}, { open: (file: File) => file.stream() });
+const definition = neuroelectricsDevice(
+  {
+    eeg: [{ label: 'C3' }, { label: 'C4' }],
+    accelerometer: { unit: 'mm/s^2' },
+    additional: { label: 'AddSensor' }, // only when this column actually exists
+    info,
+  },
+  { open: (file: File) => file.stream() },
+);
 ```
 
 Motion appears in the exact handle's type only when `accelerometer` is supplied. Its unit is explicit because published vendor examples contain both `mm/s^2` and `mg` notations. Acquisition-rate metadata may report 100Hz motion alongside 500Hz EEG; output motion values remain aligned to the source recording rows. No deduplication, interpolation or acceleration conversion occurs. The optional additional sensor stays fully accessible in `raw.columns`; it is not assigned an inferred common metric.
@@ -82,13 +88,23 @@ Use built-in `createReadStream` in a host-owned module, pin the recording path i
 ```js
 import { createReadStream } from 'node:fs';
 import { neuroelectricsDevice } from 'health-codec/local/neuroelectrics';
+
 export function createDevices() {
-  return { board: {
-    device: neuroelectricsDevice({ eeg: [{ label: 'C3' }, { label: 'C4' }] }, {
-      open: (_input, signal) => createReadStream(selectedHostPath, { signal, highWaterMark: 65536 }),
-    }),
-    setup: {},
-  } };
+  return {
+    board: {
+      device: neuroelectricsDevice(
+        { eeg: [{ label: 'C3' }, { label: 'C4' }] },
+        {
+          open: (_input, signal) =>
+            createReadStream(selectedHostPath, {
+              signal,
+              highWaterMark: 65536,
+            }),
+        },
+      ),
+      setup: {},
+    },
+  };
 }
 ```
 

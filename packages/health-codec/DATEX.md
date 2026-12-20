@@ -1,22 +1,23 @@
 # GE / Datex-Ohmeda DRI: passive record and serial foundation
 
-Priority 9 → bedside monitors → GE: selected Datex legacy software baseline3/3 is complete.
+Priority 9 → bedside monitors → GE: selected Datex earlier software baseline3/3 is complete.
 The public `health-codec/clinical/datex` import contains an independent bounded
 record decoder and incremental serial deframer. It imports no Node, Python,
 serial, Java/DDS, LSL, BrainFlow or vendor backend. The selected IntelliVue
 baseline remains3/3 complete. [Native physiology and common getters](DATEX-COMMON.md)
-now add the selected legacy class layouts over authorized transmitting feeds.
+now add the selected earlier class layouts over authorized transmitting feeds.
 [Explicit host-reviewed startup/stop](DATEX-ACTIVE.md) is implemented.
 The [final model/resource audit](DATEX-AUDIT.md) is complete;physical GE monitor
 compatibility has not been established.
 
 ```js
-import {createDatexFramer} from 'health-codec/clinical/datex';
-const decoder=createDatexFramer({profile:'datex-dri-40byte'});
-for(const chunk of authorizedSerialChunks){
-  for(const {record} of decoder.push(chunk)){
-    for(const item of record.subrecords){
-      if(item.kind==='waveform') onWave(item.name,item.samples,record);
+import { createDatexFramer } from 'health-codec/clinical/datex';
+
+const decoder = createDatexFramer({ profile: 'datex-dri-40byte' });
+for (const chunk of authorizedSerialChunks) {
+  for (const { record } of decoder.push(chunk)) {
+    for (const item of record.subrecords) {
+      if (item.kind === 'waveform') onWave(item.name, item.samples, record);
     }
   }
 }
@@ -143,7 +144,7 @@ lifecycle. Independent Python struct vectors cover256records, all65,536signed
 words and all256checksums. Strict public type hints, actual browser module-worker
 and offline core-only installation proofs are recorded in the audit.
 
-Step2 is complete for the selected legacy physiology and authorized-feed scope;
+Step2 is complete for the selected earlier physiology and authorized-feed scope;
 see [the common guide](DATEX-COMMON.md) for native layouts and gaps. Step3 is
 complete for reviewed startup/request/stop,ownership/cleanup and the
 [final model audit](DATEX-AUDIT.md). Additional/newer and network-only layouts remain explicit follow-ups.

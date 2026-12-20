@@ -7,23 +7,47 @@ Model65 is not an alias for BBSM S3/model199. Registry65→1523→`doah.doad` se
 ## Compact common setup
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomS2Device} from 'health-codec/local/viatom/oxy-s2';
+import { createHealthApi } from 'health-codec/api';
+import { viatomS2Device } from 'health-codec/local/viatom/oxy-s2';
 
-const monitor=createHealthApi({
-  monitor:viatomS2Device({heartRate:true,ppg:'raw-optical',accelerometer:true,sleep:true,profile:true},{
-    profile:'oxy-s2-sdk139-plaintext',model:'BBSM S2',
-    device:authorizedDevice,expectedDeviceId:authorizedDevice.id,
-    expectedInfoPayload:knownNativeInfoBody,responseCounter:'echo-request',
-    streams:{parameters:true,wave:false,ppg:true,accelerometer:true},
-    source:{targetUserId:'owner',connectionId:'s2-session',transport:'web-bluetooth'},
-  }),
+const monitor = createHealthApi({
+  monitor: viatomS2Device(
+    {
+      heartRate: true,
+      ppg: 'raw-optical',
+      accelerometer: true,
+      sleep: true,
+      profile: true,
+    },
+    {
+      profile: 'oxy-s2-sdk139-plaintext',
+      model: 'BBSM S2',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfoPayload: knownNativeInfoBody,
+      responseCounter: 'echo-request',
+      streams: {
+        parameters: true,
+        wave: false,
+        ppg: true,
+        accelerometer: true,
+      },
+      source: {
+        targetUserId: 'owner',
+        connectionId: 's2-session',
+        transport: 'web-bluetooth',
+      },
+    },
+  ),
 }).device('monitor');
 await monitor.start({});
+
 try {
-  const result=await monitor.getPpg();
-  if(result.status==='ok')await consume(result.data.ppg,result.raw);
-} finally {await monitor.disconnect();}
+  const result = await monitor.getPpg();
+  if (result.status === 'ok') await consume(result.data.ppg, result.raw);
+} finally {
+  await monitor.disconnect();
+}
 ```
 
 Supply exactly one granted browser/Capacitor-compatible `device` or injected `openLink(signal,fail)`. Construction is inert;`start({})` claims/subscribes the selected link,reads INFO and checks identity before optional feeds. Direct `createViatomS2(options)` starts immediately;await `.ready` and close in `finally`. Host permissions/account routing remain the application's responsibility;the sensor does not authenticate `targetUserId`.

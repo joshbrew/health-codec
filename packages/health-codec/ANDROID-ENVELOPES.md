@@ -5,15 +5,17 @@
 These capabilities extend the existing `health-codec/local/android-vibrator` and `health-codec/local/android-vibrator-manager` entries. The same effect tree, SDK gates, native worker, ownership and stop/close workflow cover both routes. No new device factory, alternate payload format, backend download or JS scheduler is introduced.
 
 ```ts
-const c = await connectAndroidVibrator({bridge});
+const c = await connectAndroidVibrator({ bridge });
 const hardware = await c.getFrequencyProfile(); // SDK36+
-await c.play({effect:{
-  kind:'basic-envelope',
-  points:[
-    {intensity:0.5, sharpness:0, durationMs:20},
-    {intensity:0, sharpness:1, durationMs:40}
-  ]
-}});
+await c.play({
+  effect: {
+    kind: 'basic-envelope',
+    points: [
+      { intensity: 0.5, sharpness: 0, durationMs: 20 },
+      { intensity: 0, sharpness: 1, durationMs: 40 },
+    ],
+  },
+});
 await c.close();
 ```
 
@@ -32,19 +34,36 @@ Basic intensity/sharpness and waveform amplitude are in [0,1]; waveform frequenc
 Hardware `maxSize` is reported, not confused with the library's256-point payload bound. Android can split an envelope that exceeds its hardware control-point count. The wrapper does not truncate points, clamp frequencies or silently adjust hardware timing limits. Waveform envelopes have no automatic haptics fallback; unsupported frequencies can result in no output. Basic-envelope timeline elements can use the SDK's newer fallback path. Native construction and playback errors remain native errors.
 
 ```ts
-await c.play({effect:{
-  kind:'timeline',
-  initialEffect:{kind:'one-shot',durationMs:5,amplitude:-1},
-  elements:[
-    {kind:'preset',startTimeMs:100,id:1,scale:0.5},
-    {kind:'envelope',startTimeMs:200,envelope:{kind:'basic-envelope',points:[
-      {intensity:0.5,sharpness:0.3,durationMs:20},
-      {intensity:0,sharpness:0.3,durationMs:40}
-    ]}},
-    {kind:'events',startTimeShiftMs:500,effect:{kind:'predefined',id:0}}
-  ],
-  repeat:{startTimeMs:2000,effect:{kind:'waveform',timingsMs:[0,20]},cycleDurationMs:1000}
-}});
+await c.play({
+  effect: {
+    kind: 'timeline',
+    initialEffect: { kind: 'one-shot', durationMs: 5, amplitude: -1 },
+    elements: [
+      { kind: 'preset', startTimeMs: 100, id: 1, scale: 0.5 },
+      {
+        kind: 'envelope',
+        startTimeMs: 200,
+        envelope: {
+          kind: 'basic-envelope',
+          points: [
+            { intensity: 0.5, sharpness: 0.3, durationMs: 20 },
+            { intensity: 0, sharpness: 0.3, durationMs: 40 },
+          ],
+        },
+      },
+      {
+        kind: 'events',
+        startTimeShiftMs: 500,
+        effect: { kind: 'predefined', id: 0 },
+      },
+    ],
+    repeat: {
+      startTimeMs: 2000,
+      effect: { kind: 'waveform', timingsMs: [0, 20] },
+      cycleDurationMs: 1000,
+    },
+  },
+});
 ```
 
 Timeline mappings preserve the order supplied:
@@ -63,18 +82,19 @@ The library does not sort elements, estimate preset lengths, resolve overlaps, r
 
 ```ts
 const r = await c.getFrequencyProfile({
-  frequenciesHz:[120,150,120],
-  minimumOutputAccelerationsGs:[0.5,100]
+  frequenciesHz: [120, 150, 120],
+  minimumOutputAccelerationsGs: [0.5, 100],
 });
 // Native null when this target has no independent frequency-control profile.
 if (r.profile) console.log(r.profile.samples, r.profile.ranges);
-const presets = await c.getPresetSupport([1,7,8]); // SDK37.2+
-for (const p of presets.presets) if (p.supported) console.log(p.duration.seconds,p.duration.nano);
+const presets = await c.getPresetSupport([1, 7, 8]); // SDK37.2+
+for (const p of presets.presets)
+  if (p.supported) console.log(p.duration.seconds, p.duration.nano);
 ```
 
 `getFrequencyProfile` returns native resonance/Q factor, envelope support and max/min control-point durations, and the optional frequency profile. Its SparseArray remains ordered `{frequencyHz,maxOutputAccelerationGs}` rows. Up to64 requested frequencies and64 acceleration thresholds retain their original order/duplicates. Interpolation and range calculation execute through the **native SDK**, not a JS approximation. A null SDK profile stays null; an unattainable acceleration threshold stays a null range. No dense frequency grid or zero-filled synthetic measurements.
 
-Native float results use numbers, or exact JSON-safe `"NaN"`, `"Infinity"`, `"-Infinity"` markers. Java long values remain safe numbers; values outside JS's safe-integer range use canonical signed64-bit decimal text. This is one transport representation, not a second legacy format. Requested numeric values are retained in result rows; SDK calls use native float conversion.
+Native float results use numbers, or exact JSON-safe `"NaN"`, `"Infinity"`, `"-Infinity"` markers. Java long values remain safe numbers; values outside JS's safe-integer range use canonical signed64-bit decimal text. This is one transport representation, not a second earlier format. Requested numeric values are retained in result rows; SDK calls use native float conversion.
 
 Preset support retains native booleans and ordered IDs. Supported rows include the exact `java.time.Duration` `{seconds,nano}` fields. These are **SDK estimates**, not measured completion, and are never rounded to milliseconds. Unsupported rows omit duration because getPresetDuration would throw for an unsupported preset. A support/duration race remains a native error rather than a fabricated fallback result.
 

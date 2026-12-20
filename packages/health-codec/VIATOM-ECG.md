@@ -9,8 +9,8 @@ Manufacturer documentation groups ER1 with VisualBeat/VBeat, HHM1 and several ER
 ## Compact setup and familiar handles
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { viatomEcgDevice, viatomEcgGatt } from "health-codec/local/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomEcgDevice, viatomEcgGatt } from 'health-codec/local/viatom';
 
 // Call the chooser from a user gesture with a filter for your intended device.
 const device = await navigator.bluetooth.requestDevice({
@@ -18,20 +18,28 @@ const device = await navigator.bluetooth.requestDevice({
   optionalServices: [viatomEcgGatt.service],
 });
 const ecg = createHealthApi({
-  ecg: viatomEcgDevice({ ecg: true, heartRate: true, profile: true }, {
-    family: "er1", // choose the exact known ER1 or ER2 protocol
-    device, expectedDeviceId: device.id,
-    source: { targetUserId: "user-123", connectionId: "ecg-1", transport: "web-bluetooth" },
-    calibration: "native-counts", // default;calibrated output is explicitly opt-in
-    // expectedSerial, expectedBranch, expectedFirmware can pin independently known identity.
-  }),
-}).device("ecg");
+  ecg: viatomEcgDevice(
+    { ecg: true, heartRate: true, profile: true },
+    {
+      family: 'er1', // choose the exact known ER1 or ER2 protocol
+      device,
+      expectedDeviceId: device.id,
+      source: {
+        targetUserId: 'user-123',
+        connectionId: 'ecg-1',
+        transport: 'web-bluetooth',
+      },
+      calibration: 'native-counts', // default;calibrated output is explicitly opt-in
+      // expectedSerial, expectedBranch, expectedFirmware can pin independently known identity.
+    },
+  ),
+}).device('ecg');
 
 await ecg.start({}); // connect,subscribe,INFO only;no waveform poll or clock write
 try {
   const profile = await ecg.getProfile(); // metadata does not poll ECG
   const reading = await ecg.getEcg();
-  if (reading.status === "ok") {
+  if (reading.status === 'ok') {
     const counts = reading.data.ecg.values; // Int16Array,exact signed native samples
     const invalid = reading.data.ecg.invalid; // Uint8Array,1 for native0x7fff
     const frame = reading.raw.frame; // original reply payload and full envelope
@@ -88,7 +96,9 @@ const listing = await native.listFiles();
 if (listing.files.length) {
   const file = await native.readFile(listing.files[0].name, {
     maxBytes: 4 * 1024 * 1024,
-    onChunk(chunk) { /* chunk.offset,total,block,done and original chunk.raw */ },
+    onChunk(chunk) {
+      /* chunk.offset,total,block,done and original chunk.raw */
+    },
   });
   // file.bytes is the complete opaque native recording,not an oximetry file or PDF.
   // Return/write/parse it only through your application's explicit storage policy.
@@ -113,10 +123,15 @@ Trusted Node acquisition-worker registration uses the same factory:
 
 ```js
 export function createDevices() {
-  return { ecg: {
-    device: viatomEcgDevice({ ecg: true, heartRate: true, profile: true }, trustedDeviceOptions),
-    setup: {},
-  } };
+  return {
+    ecg: {
+      device: viatomEcgDevice(
+        { ecg: true, heartRate: true, profile: true },
+        trustedDeviceOptions,
+      ),
+      setup: {},
+    },
+  };
 }
 ```
 

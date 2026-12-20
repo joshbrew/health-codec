@@ -27,13 +27,13 @@ Direct CuSDK requires exact approved vendor C++ declarations/libraries and data 
 **Priority 9 / ultrasound / Cephasonics: source review, selected decoder and final audit complete; direct CuSDK/US-Server access remains gated.** `health-codec/local/cephasonics` independently decodes one specifically observed64-channel packed12-bit CHCAP payload. It is not a current CuSDK C++ ABI, a server client or brand-wide device support. No SDK, SUPRA, CUDA, Node/Python backend or other profile is loaded. [Owned folder](../../../src/integrations/cephasonics/README.md) · [source pins](../../../src/integrations/cephasonics/source.json) · [audit](../../../cephasonics-audit.json) · [ultrasound queue](../../../ULTRASOUND.md).
 
 ```js
-import {decodeCephasonicsChcap12} from 'health-codec/local/cephasonics';
+import { decodeCephasonicsChcap12 } from 'health-codec/local/cephasonics';
 
 // Use dimensions established by your exact capture source, not a guessed header.
-const frame = decodeCephasonicsChcap12(packedPayload, {beams, samples});
-console.log(frame.shape);   // [beams,64,samples], sample-fast channel rows.
+const frame = decodeCephasonicsChcap12(packedPayload, { beams, samples });
+console.log(frame.shape); // [beams,64,samples], sample-fast channel rows.
 console.log(frame.samples); // Int16Array of signed12 native digital counts.
-console.log(frame.raw);     // Independent exact packed-byte snapshot.
+console.log(frame.raw); // Independent exact packed-byte snapshot.
 ```
 
 This selected format is based on [SUPRA's pinned Cephasonics input kernel](https://github.com/IFL-CAMP/supra/blob/d960f9d344a60430ef2c24e62f67ac7331e092e1/src/SupraLib/InputOutput/UsIntCephasonicsCc.cu) and its [CHCAP processor](https://github.com/IFL-CAMP/supra/blob/d960f9d344a60430ef2c24e62f67ac7331e092e1/src/SupraLib/InputOutput/UsIntCephasonicsCcProc.cpp). They show a64-channel packed capture and platform/subframe callbacks, not a public SDK struct declaration package or US-Server schema. A current firmware/model cannot be identified from payload length or these older source paths. Only select this decoder after establishing that your capture uses exactly this packing. Do not pass an arbitrary TCP chunk, a SUPRA decoded int16 recording, an already-unscrambled payload or a modern capture with a different ADC format.
@@ -60,9 +60,13 @@ Frame/shape descriptors are frozen; sample/raw arrays remain caller-owned and mu
 ## Output reuse and compute limits
 
 ```js
-const output = new Int16Array(beams*64*samples);
+const output = new Int16Array(beams * 64 * samples);
 // For each subsequent complete payload with the same shape:
-const frame = decodeCephasonicsChcap12(nextPayload, {beams, samples, output});
+const frame = decodeCephasonicsChcap12(nextPayload, {
+  beams,
+  samples,
+  output,
+});
 // Consume/copy what you need before reusing output again.
 ```
 

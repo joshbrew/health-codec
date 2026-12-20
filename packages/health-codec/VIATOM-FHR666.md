@@ -9,14 +9,21 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomFhr666Device } from 'health-codec/local/viatom/fhr666';
 
 const meter = createHealthApi({
-  meter: viatomFhr666Device({ heartRate: true, audio: true,
-    events: true, profile: true }, {
-    profile: 'fhr666-sdk139',
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-    source: { targetUserId: userId, connectionId: sessionId,
-      deviceId: selectedDevice.id, transport: 'ble' },
-    // expectedDeviceNameBytes: knownFourSourceNameBytes,
-  }),
+  meter: viatomFhr666Device(
+    { heartRate: true, audio: true, events: true, profile: true },
+    {
+      profile: 'fhr666-sdk139',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      source: {
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+        transport: 'ble',
+      },
+      // expectedDeviceNameBytes: knownFourSourceNameBytes,
+    },
+  ),
 }).device('meter');
 await meter.start({}); // Subscribe only;zero native writes.
 // Use events/native read for a lossless ordered mixed info/audio stream:
@@ -52,7 +59,7 @@ Grant this exact service before opening. The command UUID is retained for source
 | 5..physical-end-3 | Complete payload |
 | Final2 bytes | Unparsed `trailerRaw` |
 
-Normally physical size is `4+declaredLengthRaw`. **When declared length is15,the SDK adds one physical byte,so size is20 rather than19.** Both the source dispatcher and payload extractor are followed. The payload therefore has13 bytes for declared15,as it also does for declared16. `length15ExtraByte` records that exact branch. No alternative legacy/probing layout is added.
+Normally physical size is `4+declaredLengthRaw`. **When declared length is15,the SDK adds one physical byte,so size is20 rather than19.** Both the source dispatcher and payload extractor are followed. The payload therefore has13 bytes for declared15,as it also does for declared16. `length15ExtraByte` records that exact branch. No alternative earlier/probing layout is added.
 
 Minimum declared length3 yields a7-byte frame;maximum4095 yields4099 bytes. The source scans for headers;this bounded independent reader accepts an explicitly aligned split/coalesced stream and fails closed on unexpected header/invalid length/cap overflow instead of guessing a resynchronization boundary. Embedded header bytes within audio remain ordinary payload. Duplicate valid packets remain readable.
 

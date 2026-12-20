@@ -8,6 +8,8 @@
 
 Native boolean and browser/injected-pattern checks. Browser policy, actuator availability and physical output acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { webVibrationDevice } from "health-codec/local/web-vibration"
 ~~~
@@ -26,13 +28,16 @@ import { webVibrationDevice } from "health-codec/local/web-vibration"
 import { createHealthApi } from 'health-codec/api';
 import { webVibrationDevice } from 'health-codec/local/web-vibration';
 
-const phone=createHealthApi({phone:webVibrationDevice({
-  targetUserId:'participant',connectionId:'phone-feedback',
-})}).device('phone');
+const phone = createHealthApi({
+  phone: webVibrationDevice({
+    targetUserId: 'participant',
+    connectionId: 'phone-feedback',
+  }),
+}).device('phone');
 await phone.start({}); // Selects the current Window API;no vibration.
 // Run output from your app's explicit authorized interaction.
-const r=await phone.command('play',{pattern:[50,100,50]});
-if(r.status==='ok') console.log(r.data.result,r.data.raw); // Native boolean.
+const r = await phone.command('play', { pattern: [50, 100, 50] });
+if (r.status === 'ok') console.log(r.data.result, r.data.raw); // Native boolean.
 await phone.command('stop'); // Explicit native vibrate(0).
 await phone.disconnect();
 ```
@@ -61,11 +66,12 @@ The page must satisfy its browser's activation,visibility,embedding and user-set
 
 ```ts
 import { connectWebVibration } from 'health-codec/local/web-vibration';
-const owner=connectWebVibration({targetUserId,connectionId});
-const profile=owner.profile();
-const receipt=await owner.play({pattern:75});
-const originalNavigator=owner.api.navigator;
-const cleanup=await owner.close();
+
+const owner = connectWebVibration({ targetUserId, connectionId });
+const profile = owner.profile();
+const receipt = await owner.play({ pattern: 75 });
+const originalNavigator = owner.api.navigator;
+const cleanup = await owner.close();
 ```
 
 `.api.connection()` is the canonical native owner on common handles. Its `.api.navigator` is the original object,and a supplied concrete navigator type keeps its extra native methods/fields in hints. Default handles retain the browser `Navigator` type. `getProfile().raw` is that native object,not a JSON representation;applications should select appropriate serializable information for any remote endpoint. Direct native calls bypass owned validation,tracking and common command authorization.

@@ -6,17 +6,23 @@
 import { createHealthApi } from 'health-codec/api';
 import { homeAssistantRestDevice } from 'health-codec/local/home-assistant/rest';
 
-const home = createHealthApi({home: homeAssistantRestDevice({
-  heartRate: 'sensor.alice_heart_rate',
-  sleep: 'sensor.alice_sleep',
-}, {url:'https://ha.example', targetUserId, connectionId})}).device('home');
+const home = createHealthApi({
+  home: homeAssistantRestDevice(
+    {
+      heartRate: 'sensor.alice_heart_rate',
+      sleep: 'sensor.alice_sleep',
+    },
+    { url: 'https://ha.example', targetUserId, connectionId },
+  ),
+}).device('home');
 
-await home.start({accessToken: () => credentials.validAccessToken()});
+await home.start({ accessToken: () => credentials.validAccessToken() });
 const current = await home.getHeartRate();
-const history = await home.getHeartRate({mode:'history',
-  start:'2026-10-01T00:00:00.000000+02:00',
-  end:'2026-10-02T00:00:00.000000+02:00',
-  minimalResponse:true,
+const history = await home.getHeartRate({
+  mode: 'history',
+  start: '2026-10-01T00:00:00.000000+02:00',
+  end: '2026-10-02T00:00:00.000000+02:00',
+  minimalResponse: true,
 });
 if (history.status === 'ok') {
   console.log(history.data.heartRate, history.raw);
@@ -68,23 +74,34 @@ Native returned ISO text remains authoritative. The host receipt clock is separa
 
 ```ts
 import { createHomeAssistantAuthClient } from 'health-codec/local/home-assistant/rest';
-const auth = createHomeAssistantAuthClient({url:'https://ha.example'});
+
+const auth = createHomeAssistantAuthClient({ url: 'https://ha.example' });
 const loginUrl = auth.authorizationUrl({
-  clientId, redirectUri, state:hostRandomState, codeChallenge:hostS256Challenge,
+  clientId,
+  redirectUri,
+  state: hostRandomState,
+  codeChallenge: hostS256Challenge,
 });
 // Host navigates,checks the returned state/server/consent,and retrieves code.
-const initial = await auth.exchangeCode({clientId,code,codeVerifier:hostVerifier});
+const initial = await auth.exchangeCode({
+  clientId,
+  code,
+  codeVerifier: hostVerifier,
+});
 await credentialVault.store(initial.data);
-const renewed = await auth.refresh({clientId,refreshToken:initial.data.refresh_token});
+const renewed = await auth.refresh({
+  clientId,
+  refreshToken: initial.data.refresh_token,
+});
 // Host atomically updates access token/expiry;retain the existing refresh token.
 await credentialVault.updateAccess(renewed.data);
-await auth.revoke({refreshToken:initial.data.refresh_token}); // explicit logout
+await auth.revoke({ refreshToken: initial.data.refresh_token }); // explicit logout
 await auth.close();
 ```
 
 The auth helper uses the same fixed base/prefix and bounded HTTP transport. `authorizationUrl` builds a URL;it does not open a window or claim callback verification. S256 challenge and RFC7636 verifier formats are checked. The host generates cryptographically unpredictable state/PKCE values,binds them to the selected server,validates callback state and consent,chooses/declares its redirect URI and stores secrets. The exact client-ID string is sent;there is no client-secret registration invented here. Code exchange supports the native optional verifier;use it whenever the host initiated a challenge. Refresh responses do not promise a rotated `refresh_token`,and the types prevent assuming one. Native access/refresh credentials are intentionally returned only by auth methods;their raw responses contain secrets and belong in the host credential flow,not sensor logs,URLs,public sharing or the remote demo API. A single-flight host token provider can call `auth.refresh` when needed,commit credentials atomically and serve requests;the library starts no refresh timer or automatic401 retry.
 
-The helper uses current `/auth/revoke` with `token` form data;no legacy `action=revoke` alias is added. An empty200 does not prove a token existed. Revoke affects the refresh token and its grants;ordinary close does not log out. Grant failures expose sanitized status/code,not upstream descriptions or credentials. Auth result objects/bytes remain exact and are deliberately separate from sensor source labels.
+The helper uses current `/auth/revoke` with `token` form data;no earlier `action=revoke` alias is added. An empty200 does not prove a token existed. Revoke affects the refresh token and its grants;ordinary close does not log out. Grant failures expose sanitized status/code,not upstream descriptions or credentials. Auth result objects/bytes remain exact and are deliberately separate from sensor source labels.
 
 ## Transport,limits and deployment
 

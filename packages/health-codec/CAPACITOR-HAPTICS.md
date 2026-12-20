@@ -6,13 +6,19 @@
 import { createHealthApi } from 'health-codec/api';
 import { capacitorHapticsDevice } from 'health-codec/local/capacitor-haptics';
 
-const feedback=createHealthApi({phone:capacitorHapticsDevice({
-  loadPlugin:()=>import('@capacitor/haptics'),
-  targetUserId:'participant',connectionId:'mobile-feedback',
-})}).device('phone');
+const feedback = createHealthApi({
+  phone: capacitorHapticsDevice({
+    loadPlugin: () => import('@capacitor/haptics'),
+    targetUserId: 'participant',
+    connectionId: 'mobile-feedback',
+  }),
+}).device('phone');
 await feedback.start({}); // Loads the supplied module;no output or selection preparation.
-const r=await feedback.command('play',{kind:'impact',options:{style:'LIGHT'}});
-if(r.status==='ok') console.log(r.data.outcome,r.data.raw); // Native acknowledgement.
+const r = await feedback.command('play', {
+  kind: 'impact',
+  options: { style: 'LIGHT' },
+});
+if (r.status === 'ok') console.log(r.data.outcome, r.data.raw); // Native acknowledgement.
 await feedback.disconnect();
 ```
 
@@ -39,8 +45,14 @@ Options and acknowledgements are retained without enum/unit conversion or JSON c
 await feedback.command('selectionStart');
 await feedback.command('selectionChanged');
 await feedback.command('selectionEnd');
-await feedback.command('play',{kind:'notification',options:{type:'WARNING'}});
-await feedback.command('play',{kind:'vibrate',options:{duration:100}});
+await feedback.command('play', {
+  kind: 'notification',
+  options: { type: 'WARNING' },
+});
+await feedback.command('play', {
+  kind: 'vibrate',
+  options: { duration: 100 },
+});
 ```
 
 SDK typings declare void. Native bridge paths can deliver empty acknowledgement objects/null;`raw` keeps the actual fulfilled payload and the concrete plugin method's expected return type remains available in hints. `outcome:'resolved'` describes promise fulfillment only. The web SDK discards the underlying `navigator.vibrate` boolean;the adapter cannot recover it or infer hardware/enabled state. Native iOS methods queue UI work and resolve before that queued work necessarily executes.

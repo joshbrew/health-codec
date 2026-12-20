@@ -8,6 +8,8 @@
 
 Actual liblsl, synthetic C descriptors and worker proofs. SDK/platform, physical models, stored layouts and device acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 <details>
 <summary>Show all 7 factory imports</summary>
 
@@ -66,19 +68,24 @@ import { createHealthApi } from 'health-codec/api';
 import { tmsiDevice } from 'health-codec-node/tmsi';
 
 const board = createHealthApi({
-  board: tmsiDevice({
-    uid: observedUid,
-    sourceId: 'tmsi-123456',
-    eeg: [{ key: 'channel:0', label: 'C3', unit: 'uV' }],
-    emg: [{ key: 'channel:1', label: 'BIP1', unit: 'uV' }],
-  }, {
-    libraryPath: explicitLiblslPath,
-    source: {
-      targetUserId: authorizedUserId, connectionId: 'session-1',
-      deviceId: 'selected-amplifier', transport: 'lsl',
+  board: tmsiDevice(
+    {
+      uid: observedUid,
+      sourceId: 'tmsi-123456',
+      eeg: [{ key: 'channel:0', label: 'C3', unit: 'uV' }],
+      emg: [{ key: 'channel:1', label: 'BIP1', unit: 'uV' }],
     },
-    batchSamples: 128,
-  }),
+    {
+      libraryPath: explicitLiblslPath,
+      source: {
+        targetUserId: authorizedUserId,
+        connectionId: 'session-1',
+        deviceId: 'selected-amplifier',
+        transport: 'lsl',
+      },
+      batchSamples: 128,
+    },
+  ),
 }).device('board');
 await board.start({});
 const eeg = await board.getEeg();
@@ -97,10 +104,15 @@ Find observed descriptors with the existing explicit `resolveLslStreams` workflo
 ```ts
 // For a host-owned inlet or gateway, including browser workers:
 import { tmsiLslDevice } from 'health-codec/local/tmsi';
-const definition = tmsiLslDevice({
-  uid: observedUid, sourceId: observedSourceId,
-  emg: [{ key: 'channel:0', label: 'UNI1', unit: observedUnit }],
-}, { connect: (input, signal) => openSelectedHostInlet(input, signal) });
+
+const definition = tmsiLslDevice(
+  {
+    uid: observedUid,
+    sourceId: observedSourceId,
+    emg: [{ key: 'channel:0', label: 'UNI1', unit: observedUnit }],
+  },
+  { connect: (input, signal) => openSelectedHostInlet(input, signal) },
+);
 ```
 
 The publisher labels UNI rows other than CREF as `EEG`, even for EMG workflows. Bipolar/auxiliary/reference rows get `-`; native STATUS and COUNTER rows get their respective types. Therefore the adapter does not infer physiology from advertised type or electrode name. A host explicitly assigns the intended electrical rows to the appropriate common metric. Rows cannot be assigned to competing metrics; STATUS/COUNTER cannot become physiological signals. CREF stays an ordinary native row unless explicitly selected; no subtraction or rereferencing is applied.

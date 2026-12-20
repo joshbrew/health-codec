@@ -3,28 +3,41 @@
 Independent read-only health acquisition for a host-approved Nightscout installation. Imports have no networking, timers or third-party runtime dependencies. Nothing uploads health data, edits treatments, changes a pump/loop or shares an account automatically.
 
 ```js
-import {createNightscoutProvider} from 'health-codec/cloud/nightscout';
+import { createNightscoutProvider } from 'health-codec/cloud/nightscout';
 
 const provider = createNightscoutProvider({
   id: 'nightscout-family',
   serverUrl: trustedConfiguration.nightscoutUrl,
-  collections: ['entries', 'treatments', 'devicestatus', 'profile', 'food']
+  collections: ['entries', 'treatments', 'devicestatus', 'profile', 'food'],
 });
 // Supply provider to createCloudEngine with an authorized owner/participant policy.
 await engine.link({
   principalId: authenticatedOwner.id,
   target: {
-    id: 'nightscout-account', providerId: provider.id, environment: 'production',
-    ownerId: authenticatedOwner.id, targetUserId: consentingParticipant.id
+    id: 'nightscout-account',
+    providerId: provider.id,
+    environment: 'production',
+    ownerId: authenticatedOwner.id,
+    targetUserId: consentingParticipant.id,
   },
   credential: {
-    kind: 'personal-token', accessToken: secretStore.nightscoutReadSubjectToken,
-    scopes: ['entries','treatments','devicestatus','profile','food']
-      .map(collection => `api:${collection}:read`)
-  }
+    kind: 'personal-token',
+    accessToken: secretStore.nightscoutReadSubjectToken,
+    scopes: [
+      'entries',
+      'treatments',
+      'devicestatus',
+      'profile',
+      'food',
+    ].map((collection) => `api:${collection}:read`),
+  },
 });
-await engine.schedule({principalId: authenticatedOwner.id,
-  accountId: 'nightscout-account', metric: 'entries', everyMs: 300000});
+await engine.schedule({
+  principalId: authenticatedOwner.id,
+  accountId: 'nightscout-account',
+  metric: 'entries',
+  everyMs: 300000,
+});
 // Explicit host scheduler start is required; see CLOUD.md for lifecycle and persistence.
 ```
 
@@ -74,67 +87,96 @@ The path-history timestamp is **exclusive**, and upstream sorts by `srvModified`
 
 Cursors bind instance/configuration/metric and have a 14 KB adapter budget under the coordinator's 16 KB ceiling. Pending IDs, page count and response sizes fail visibly rather than silently truncating. Configuration changes require a host-managed fresh cursor/account flow; never splice cursors across participants. The coordinator's default eight requests per job accommodates one mint + five grant probes and staged reads. Large individual profile/loop documents may need an explicitly larger bounded `maxResponseBytes`; oversize data remains an error.
 
-These APIs are not a database snapshot. Offset baselines can race concurrent writes; source versions/uploaders may not consistently stamp legacy/direct MongoDB modifications, retain tombstones or emit socket events. Full scans catch present documents but cannot prove deletion of a hard-removed record without history. Server clock rollback is a visible protocol error. No gap-free or transactionally consistent mirror is claimed. The host should monitor capacity, blocked/auth jobs, server upgrades and uploader behavior; retain periodic REST reconciliation even with sockets.
+These APIs are not a database snapshot. Offset baselines can race concurrent writes; source versions/uploaders may not consistently stamp earlier/direct MongoDB modifications, retain tombstones or emit socket events. Full scans catch present documents but cannot prove deletion of a hard-removed record without history. Server clock rollback is a visible protocol error. No gap-free or transactionally consistent mirror is claimed. The host should monitor capacity, blocked/auth jobs, server upgrades and uploader behavior; retain periodic REST reconciliation even with sockets.
 
-## Explicit raw and legacy clients
+## Explicit raw and earlier clients
 
 ```js
-import {createNightscoutSession, createNightscoutDataClient,
-  createNightscoutFileClient} from 'health-codec/cloud/nightscout';
+import {
+  createNightscoutSession,
+  createNightscoutDataClient,
+  createNightscoutFileClient,
+} from 'health-codec/cloud/nightscout';
 
-const session = createNightscoutSession({serverUrl, accessToken: readSubjectToken});
-const api = createNightscoutDataClient({request: boundedHostRequest, session});
+const session = createNightscoutSession({
+  serverUrl,
+  accessToken: readSubjectToken,
+});
+const api = createNightscoutDataClient({
+  request: boundedHostRequest,
+  session,
+});
 const envelope = await api.search('entries', {
-  limit: 100, sort: 'date', descending: true,
-  filters: [{field:'date', operator:'gte', value:sinceMs}]
+  limit: 100,
+  sort: 'date',
+  descending: true,
+  filters: [{ field: 'date', operator: 'gte', value: sinceMs }],
 });
 await api.get('profile', exactIdentifier);
 await api.history('treatments', sinceMs, 100); // exclusive milliseconds
 await api.historySinceHeader('treatments', sinceMs); // inclusive, floors to seconds
-await api.version(); await api.status(); await api.lastModified();
+await api.version();
+await api.status();
+await api.lastModified();
 
 // Explicit compatibility reads only; there is no v3→v1 fallback.
-await api.legacy.read('activity', {limit:100});
-await api.legacy.read('entries-spec', {limit:100}, 'sgv');
-await api.derived.properties(['iob','bgnow']);
+await api.earlier.read('activity', { limit: 100 });
+await api.earlier.read('entries-spec', { limit: 100 }, 'sgv');
+await api.derived.properties(['iob', 'bgnow']);
 await api.derived.summary(24);
 
 const files = createNightscoutFileClient({
-  request: boundedHostRequest, session, requestBytes: boundedHostByteRequest
+  request: boundedHostRequest,
+  session,
+  requestBytes: boundedHostByteRequest,
 });
-const csv = await files.download('entries','csv',{limit:100});
-const xml = await files.get('profile',exactIdentifier,'xml');
-await files.history('treatments',sinceMs,'csv',100);
+const csv = await files.download('entries', 'csv', { limit: 100 });
+const xml = await files.get('profile', exactIdentifier, 'xml');
+await files.history('treatments', sinceMs, 'csv', 100);
 session.clear();
 ```
 
 `request` is the `CloudContext.request` contract: the host enforces fixed allowed origin, no redirects/cookies, deadlines, bounded body/JSON, authentication policy and quota. Direct calls outside the coordinator require the host's equivalent transport; **do not pass plain unbounded `fetch`**. Search supports limit/skip, field projection, sort/descending and typed `eq/ne/gt/gte/lt/lte/in/nin` filters; string values are quoted for v3 type preservation. Duplicate filter keys, arbitrary URLs/Mongo code, regex, prototype fields and unbounded queries are rejected. Direct JSON calls return full sanitized upstream envelopes, not only arrays. History/get retain all fields; conditional ETag/304 caching is not implemented.
 
-V1 reads: `entries`, `entries-spec` (sgv/mbg/cal), `treatments`, `profile`, `status`, `devicestatus`, `food`, `food-quickpicks`, `food-regular`, `activity`. Native find/count/skip semantics vary by version/route; **without an explicit date filter, legacy entries/treatments can default to a short recent window**. These helpers aren't a claim of complete historical enumeration. Legacy regex/slicing/echo/time-debug routes and administrative settings are excluded. Derived properties/summary are explicit UI/plugin calculations, remain separate from raw measurements and can require broader read permissions (summary uses `api:*:read`). The additional derived `ddata/at` projection is not implemented; raw entries/treatments/profile plus properties/summary supply acquisition coverage. No treatment/control, alarm/notification acknowledgment or subject/role administration is exposed.
+V1 reads: `entries`, `entries-spec` (sgv/mbg/cal), `treatments`, `profile`, `status`, `devicestatus`, `food`, `food-quickpicks`, `food-regular`, `activity`. Native find/count/skip semantics vary by version/route; **without an explicit date filter, earlier entries/treatments can default to a short recent window**. These helpers aren't a claim of complete historical enumeration. Earlier regex/slicing/echo/time-debug routes and administrative settings are excluded. Derived properties/summary are explicit UI/plugin calculations, remain separate from raw measurements and can require broader read permissions (summary uses `api:*:read`). The additional derived `ddata/at` projection is not implemented; raw entries/treatments/profile plus properties/summary supply acquisition coverage. No treatment/control, alarm/notification acknowledgment or subject/role administration is exposed.
 
 Byte requests use the same fixed server and cached bearer, default **8 MiB**, maximum **32 MiB**, with an additional result-length check and owned output copy. The byte transport must enforce the bound while streaming, plus no redirects/cookies/deadline/origin/quota rules. Downloads support v3 search/read/path-history CSV/XML as opaque files. CSV formulas are not evaluated, XML entities are not parsed and files aren't automatically ingested or shared. Files are not JSON-sanitized and may contain upstream private text or credential-bearing fields; the host controls their storage/access. JSON uses the data client. No history-header file helper or automatic conditional-cache retry is claimed.
 
 ## Optional live Socket.IO storage channel
 
 ```js
-import {io} from 'socket.io-client'; // optional host dependency; not bundled by health-codec
-import {createNightscoutStorageStream} from 'health-codec/cloud/nightscout-storage';
+import { io } from 'socket.io-client'; // optional host dependency; not bundled by health-codec
+import { createNightscoutStorageStream } from 'health-codec/cloud/nightscout-storage';
 
 const stream = createNightscoutStorageStream({
-  serverUrl, accessToken: readSubjectToken, targetUserId: consentingParticipant.id,
-  collections: ['entries','treatments'],
-  socketFactory: (url, options) => io(url,{...options,transports:[...options.transports]}),
+  serverUrl,
+  accessToken: readSubjectToken,
+  targetUserId: consentingParticipant.id,
+  collections: ['entries', 'treatments'],
+  socketFactory: (url, options) =>
+    io(url, { ...options, transports: [...options.transports] }),
   async onReconcile(grantedCollections) {
     for (const metric of grantedCollections)
-      await engine.enqueue({principalId:authenticatedOwner.id,accountId,metric});
+      await engine.enqueue({
+        principalId: authenticatedOwner.id,
+        accountId,
+        metric,
+      });
   },
   async onChange(change) {
     // The coordinator generates its own notification time; server payload cannot inject health data.
-    await engine.enqueueObject({principalId:authenticatedOwner.id,accountId,
-      metric:change.collection,objectId:change.identifier});
+    await engine.enqueueObject({
+      principalId: authenticatedOwner.id,
+      accountId,
+      metric: change.collection,
+      objectId: change.identifier,
+    });
   },
-  onError(error) { hostStatus.setLiveError(error.code); }
+  onError(error) {
+    hostStatus.setLiveError(error.code);
+  },
 });
+
 const actualCollections = await stream.start();
 // Later: stream.stop(); provider.clearSessions(); then disconnect/purge per host policy.
 ```
@@ -145,6 +187,6 @@ Socket.IO is **not native WebSocket framing**. The application injects a compati
 
 The queue defaults to **64 events**, is configurable 1–4096, and has one async consumer. Default event JSON bound is 1 MiB (maximum 4 MiB), depth 32 / 65,536 nodes. An oversized/invalid/ungranted event, consumer error or queue overflow closes the connection, clears unsent events and reports a sanitized error. It does not silently drop data while pretending to remain synchronized. Start/subscription and reconciliation have bounded deadlines (default 10 seconds); reconnect exhaustion has an outer three-minute deadline. `AbortSignal` and explicit stop remove listeners/timers, disconnect and fence queued callbacks. An already-running host callback cannot be undone; host enqueue/commit generation/authorization checks still apply. Keep callbacks short and enqueue durable work rather than performing long processing inside them. The injected transport should enforce wire-size limits too.
 
-The source socket documentation describes APIv3 modifications only; behavior differs across server releases, legacy writes and direct database writes. A dropped connection clears stale hints and requires REST catch-up; it is not a replay protocol. Retain periodic REST reconciliation. Closing a live stream doesn't disconnect the coordinator account or revoke a remote subject.
+The source socket documentation describes APIv3 modifications only; behavior differs across server releases, earlier writes and direct database writes. A dropped connection clears stale hints and requires REST catch-up; it is not a replay protocol. Retain periodic REST reconciliation. Closing a live stream doesn't disconnect the coordinator account or revoke a remote subject.
 
 Primary protocol sources: [v3 OpenAPI](https://github.com/nightscout/cgm-remote-monitor/blob/c6a0d8ed65637bc90d3090e6e7a0f752041c57fd/lib/api3/swagger.yaml), [v1 OpenAPI](https://github.com/nightscout/cgm-remote-monitor/blob/c6a0d8ed65637bc90d3090e6e7a0f752041c57fd/lib/server/swagger.yaml), [authentication](https://github.com/nightscout/cgm-remote-monitor/blob/c6a0d8ed65637bc90d3090e6e7a0f752041c57fd/lib/api3/doc/security.md), [storage socket](https://github.com/nightscout/cgm-remote-monitor/blob/c6a0d8ed65637bc90d3090e6e7a0f752041c57fd/lib/api3/doc/socket.md), [deployment security](https://nightscout.github.io/nightscout/security/). Exact source hashes and additional routes are recorded in the machine audit.

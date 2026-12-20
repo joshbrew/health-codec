@@ -8,25 +8,41 @@ Call the chooser from a user gesture in a supported secure browser,then register
 
 ```js
 import { createHealthApi } from 'health-codec/api';
-import { requestMetaWearDevice, metaWearDevice } from 'health-codec/local/metawear';
+import {
+  requestMetaWearDevice,
+  metaWearDevice,
+} from 'health-codec/local/metawear';
 
 const device = await requestMetaWearDevice();
 const motion = createHealthApi({
-  motion: metaWearDevice({ accelerometer: true, gyroscope: true, temperature: 0 }, {
-    profile: 'metawear-1', device, expectedDeviceId: device.id,
-    source: { targetUserId: 'owner', connectionId: 'motion-session', deviceId: device.id, transport: 'bluetooth' },
-    acquisition: {
-      accelerometer: { rateHz: 100, rangeG: 4, packed: true },
-      gyroscope: { rateHz: 100, rangeDps: 500, packed: true },
+  motion: metaWearDevice(
+    { accelerometer: true, gyroscope: true, temperature: 0 },
+    {
+      profile: 'metawear-1',
+      device,
+      expectedDeviceId: device.id,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'motion-session',
+        deviceId: device.id,
+        transport: 'bluetooth',
+      },
+      acquisition: {
+        accelerometer: { rateHz: 100, rangeG: 4, packed: true },
+        gyroscope: { rateHz: 100, rangeDps: 500, packed: true },
+      },
     },
-  }),
+  ),
 }).device('motion');
 await motion.start({});
+
 try {
   for await (const r of motion.streams.accelerometer()) {
     if (r.status === 'ok') consume(r.data.accelerometer, r.raw);
   }
-} finally { await motion.disconnect(); }
+} finally {
+  await motion.disconnect();
+}
 ```
 
 `consume` is your application callback. `getAccelerometer()`, `getGyroscope()`, `getMagnetometer()`, `getActivity()`, `getTemperature()` and `getEvents()` appear only for the explicitly selected mapping. A stream and getters share one exclusive cursor. To collect simultaneous native signals,read `motion.api.connection().next()` and dispatch by `packet.kind`/`packet.sensor`;separate getters discard unrelated packets while searching,as other pull integrations do. A completed getter/iterator leaves acquisition running until `disconnect()`.
@@ -55,14 +71,28 @@ Modules are discovered before writes;model names are not used as substitutes for
 Raw IMU acquisition and fusion are mutually exclusive configuration trees. Use `activity` for firmware outputs:
 
 ```js
-const definition = metaWearDevice({ activity: true }, {
-  profile: 'metawear-1', device, expectedDeviceId: device.id,
-  source: { targetUserId: 'owner', connectionId: 'orientation', deviceId: device.id, transport: 'bluetooth' },
-  acquisition: { fusion: {
-    mode: 'ndof', rangeG: 4, rangeDps: 500,
-    outputs: ['quaternion', 'euler', 'gravity', 'linearAcceleration'],
-  } },
-});
+const definition = metaWearDevice(
+  { activity: true },
+  {
+    profile: 'metawear-1',
+    device,
+    expectedDeviceId: device.id,
+    source: {
+      targetUserId: 'owner',
+      connectionId: 'orientation',
+      deviceId: device.id,
+      transport: 'bluetooth',
+    },
+    acquisition: {
+      fusion: {
+        mode: 'ndof',
+        rangeG: 4,
+        rangeDps: 500,
+        outputs: ['quaternion', 'euler', 'gravity', 'linearAcceleration'],
+      },
+    },
+  },
+);
 ```
 
 NDoF/IMU Plus configure accel/gyro100Hz;Compass accel25Hz;M4G accel50Hz. Modes using magnetometer configure25Hz/XY9/Z15. The plan reads configuration back before starting. Output availability and cadence remain firmware/mode dependent;requested output bits are not a promise of equal-rate/aligned channels. Fusion's native units stay **mg**,**deg/s**,**uT**,**m/s2**,or unitless;quaternion order is **WXYZ**,Euler order is **heading,pitch,roll,yaw**. No automatic normalization,orientation conversion,tare or calibration writes. Field/firmware-specific Euler conventions and magnetic distortion matter. Native calibration state/data can be read with `readRegister(25, register)` using registers11,12,13 or14;unknown calibration bytes are retained. Writing stored calibration requires a verified native workflow and is not attempted automatically.

@@ -13,23 +13,36 @@ import { createHealthApi } from 'health-codec/api';
 import { bertecDevice } from 'health-codec-node/bertec';
 
 const plate = createHealthApi({
-  plate: bertecDevice({
-    force: [{ serial: 'YOUR-SERIAL', channel: 2, unit: 'N', axis: 'z' }],
-    torque: [{ serial: 'YOUR-SERIAL', channel: 3, unit: 'N*m', axis: 'x' }],
-    profile: true,
-  }, {
-    profile: 'bertec-2.57-le-pack8',
-    source: { targetUserId: 'owner', connectionId: 'force-session', deviceId: 'selected-plates', transport: 'native' },
-    serialNumbers: ['YOUR-SERIAL'],
-    pythonExecutable: 'C:/absolute/path/python.exe',
-    libraryPath: 'C:/absolute/path/x64/BertecDevice.dll',
-  }),
+  plate: bertecDevice(
+    {
+      force: [{ serial: 'YOUR-SERIAL', channel: 2, unit: 'N', axis: 'z' }],
+      torque: [
+        { serial: 'YOUR-SERIAL', channel: 3, unit: 'N*m', axis: 'x' },
+      ],
+      profile: true,
+    },
+    {
+      profile: 'bertec-2.57-le-pack8',
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'force-session',
+        deviceId: 'selected-plates',
+        transport: 'native',
+      },
+      serialNumbers: ['YOUR-SERIAL'],
+      pythonExecutable: 'C:/absolute/path/python.exe',
+      libraryPath: 'C:/absolute/path/x64/BertecDevice.dll',
+    },
+  ),
 }).device('plate');
 await plate.start({});
+
 try {
   const reading = await plate.getForce();
   if (reading.status === 'ok') consume(reading.data.force, reading.raw);
-} finally { await plate.disconnect(); }
+} finally {
+  await plate.disconnect();
+}
 ```
 
 Replace the serial,paths,and channel/unit bindings using your verified device configuration. `consume` is your callback. Channel2/3 above are examples,not a universal channel order. Generic `getForce()` and `getTorque()` now join the shared lexicon;unregistered getters remain unavailable in typed handles. Both return explicitly bound native channels and host-declared units/axes. No force is inferred from body mass,voltage or pressure,and no area/calibration/coordinate transform is applied.

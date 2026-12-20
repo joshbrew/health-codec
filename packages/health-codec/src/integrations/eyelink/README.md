@@ -8,6 +8,8 @@
 
 Selected synthetic acquisition, recording, controls and worker proof. Licensed SDK, physical tracker and platform acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { eyeLinkSourceDevice } from "health-codec/local/eyelink"
 import { eyeLinkDevice } from "health-codec-node/eyelink"
@@ -47,7 +49,11 @@ import { eyeLinkSourceDevice } from 'health-codec/local/eyelink';
 // A host may still supply its own EyeLinkConnection.
 // It owns SDK setup, ordered pulls, metadata, cancellation and native cleanup.
 const eyes = createHealthApi({
-  eyes: eyeLinkSourceDevice({ source, address: '100.1.1.1', connect: openOwnedEyeLink }),
+  eyes: eyeLinkSourceDevice({
+    source,
+    address: '100.1.1.1',
+    connect: openOwnedEyeLink,
+  }),
 }).device('eyes');
 await eyes.start({});
 const gaze = await eyes.getGaze(); // same handle also offers getPupil/getEvents/getProfile
@@ -67,12 +73,19 @@ and an explicit owned recording workflow. No calibration renderer is implied.
 import { createHealthApi } from 'health-codec/api';
 import { eyeLinkDevice } from 'health-codec-node/eyelink';
 
-const eyes = createHealthApi({ eyes: eyeLinkDevice({
-  pythonExecutable: '/absolute/path/to/python', // Windows absolute paths also supported
-  address: '100.1.1.1', recording: 'owned-link',
-  source: { targetUserId: 'participant', connectionId: 'session-1',
-    deviceId: 'selected-tracker', transport: 'native' },
-}) }).device('eyes');
+const eyes = createHealthApi({
+  eyes: eyeLinkDevice({
+    pythonExecutable: '/absolute/path/to/python', // Windows absolute paths also supported
+    address: '100.1.1.1',
+    recording: 'owned-link',
+    source: {
+      targetUserId: 'participant',
+      connectionId: 'session-1',
+      deviceId: 'selected-tracker',
+      transport: 'native',
+    },
+  }),
+}).device('eyes');
 await eyes.start({});
 const result = await eyes.getGaze();
 await eyes.disconnect();
@@ -163,18 +176,43 @@ with no automatic stop/configure/restart hidden inside a read or setter.
 
 ```js
 const definition = eyeLinkDevice({
-  pythonExecutable, address:'100.1.1.1', source, recording:'manual-link',
-  controls:['configuration','calibration','messages','files'],
-  graphicsModulePath:'/absolute/path/to/your_display.py', // optional until calibrate()
-  edf:{remoteName:'TRIAL_1.EDF',localDirectory:'/existing/owned/results',maxBytes:67108864},
+  pythonExecutable,
+  address: '100.1.1.1',
+  source,
+  recording: 'manual-link',
+  controls: ['configuration', 'calibration', 'messages', 'files'],
+  graphicsModulePath: '/absolute/path/to/your_display.py', // optional until calibrate()
+  edf: {
+    remoteName: 'TRIAL_1.EDF',
+    localDirectory: '/existing/owned/results',
+    maxBytes: 67108864,
+  },
 });
-const eyes = createHealthApi({eyes:definition}).device('eyes');
+const eyes = createHealthApi({ eyes: definition }).device('eyes');
 await eyes.start({});
 const native = eyes.api.connection();
-await native.configure({screenPixelCoords:[0,0,1919,1079],
-  linkSampleData:['LEFT','RIGHT','GAZE','HREF','PUPIL','AREA','STATUS'],
-  linkEventFilter:['LEFT','RIGHT','FIXATION','SACCADE','BLINK','MESSAGE'],
-  pupilDiameter:true,calibrationType:'HV9'});
+await native.configure({
+  screenPixelCoords: [0, 0, 1919, 1079],
+  linkSampleData: [
+    'LEFT',
+    'RIGHT',
+    'GAZE',
+    'HREF',
+    'PUPIL',
+    'AREA',
+    'STATUS',
+  ],
+  linkEventFilter: [
+    'LEFT',
+    'RIGHT',
+    'FIXATION',
+    'SACCADE',
+    'BLINK',
+    'MESSAGE',
+  ],
+  pupilDiameter: true,
+  calibrationType: 'HV9',
+});
 const calibration = await native.calibrate(); // inspect native result/message before continuing
 await native.openDataFile();
 await native.startRecording(); // file samples/events enabled only for this session's opened EDF
@@ -268,12 +306,17 @@ remain available when the host explicitly installs/enables its optional socket b
 `read()` yields null when idle or a batch with exactly:
 
 ```js
-{
+const example = {
   source: { targetUserId, connectionId, deviceId, transport: 'native' },
   clock: { unit: 'ms', epoch: null, domain: 'eyelink-tracker' },
-  records: [{ kind: 'message', sequence: 0,
-    data: { getTime: 42, getType: 24, getText: 'trial 1' } }]
-}
+  records: [
+    {
+      kind: 'message',
+      sequence: 0,
+      data: { getTime: 42, getType: 24, getText: 'trial 1' },
+    },
+  ],
+};
 ```
 
 `data` keys name **results of SDK getters**, not remotely callable functions.

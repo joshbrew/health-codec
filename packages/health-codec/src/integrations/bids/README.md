@@ -8,6 +8,8 @@
 
 Bounded typed metadata reader. Full dataset-validator and actual producer acceptance remain.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { bidsDevice } from "health-codec/files/bids"
 ~~~
@@ -25,11 +27,15 @@ No filesystem traversal, remote-link fetching, image decoding, backend dependenc
 Selected import: `health-codec/files/bids`. Browser, worker and Node compatible; no filesystem, network, scanner SDK, YAML package or third-party runtime is imported. This is a read-only dataset inventory and sidecar resolver. Image, EEG, NIRS and other payload readers remain separate imports.
 
 ```js
-import {openBidsDataset, bidsBrowserFiles} from 'health-codec/files/bids';
+import { openBidsDataset, bidsBrowserFiles } from 'health-codec/files/bids';
 
 // Files from an explicit browser directory selection; pass its actual leading folder name.
-const dataset = await openBidsDataset(bidsBrowserFiles(Array.from(input.files), 'my-dataset'));
-const scan = await dataset.metadata('sub-01/func/sub-01_task-rest_bold.nii.gz');
+const dataset = await openBidsDataset(
+  bidsBrowserFiles(Array.from(input.files), 'my-dataset'),
+);
+const scan = await dataset.metadata(
+  'sub-01/func/sub-01_task-rest_bold.nii.gz',
+);
 console.log(scan.data.EchoTime, scan.origins.EchoTime?.path);
 await dataset.close();
 ```
@@ -39,13 +45,16 @@ For uploaded, remote or host-owned files, supply `{path, source: {size, read(off
 ## Common workflow and native access
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {bidsDevice} from 'health-codec/files/bids';
+import { createHealthApi } from 'health-codec/api';
+import { bidsDevice } from 'health-codec/files/bids';
 
-const dataset = createHealthApi({study: bidsDevice()}).device('study');
+const dataset = createHealthApi({ study: bidsDevice() }).device('study');
 await dataset.setup(files); // explicit array of {path, source}
-const result = await dataset.getImaging({path: 'sub-01/anat/sub-01_T1w.nii'});
-if (result.status === 'ok') console.log(result.data.imaging.data.Manufacturer);
+const result = await dataset.getImaging({
+  path: 'sub-01/anat/sub-01_T1w.nii',
+});
+if (result.status === 'ok')
+  console.log(result.data.imaging.data.Manufacturer);
 const native = dataset.api.connection();
 native.reference('bids:raw:sub-01/anat/sub-01_T1w.nii');
 await dataset.disconnect();
@@ -75,21 +84,21 @@ A nested `dataset_description.json` marks a dataset boundary. Metadata and file 
 
 ## BIDS URIs and ownership
 
-`reference('bids::sub-01/...')` returns `{kind:'local', dataset:'', path, exists}`. Named references require an own, nonempty string entry in `DatasetLinks` and return `{kind:'linked', dataset, base, path}`. A base may be relative, `file:`, HTTPS, DOI or another native string; the library does not concatenate, normalize, resolve a DOI, open a file, download a dataset or follow a link. `DatasetLinks['']` is rejected because the empty dataset identifier is reserved. A local reference describes inventory membership, not existence on a remote host or access authorization. Legacy plain relative paths in native metadata remain native strings; no current-dataset or participant-relative meaning is invented.
+`reference('bids::sub-01/...')` returns `{kind:'local', dataset:'', path, exists}`. Named references require an own, nonempty string entry in `DatasetLinks` and return `{kind:'linked', dataset, base, path}`. A base may be relative, `file:`, HTTPS, DOI or another native string; the library does not concatenate, normalize, resolve a DOI, open a file, download a dataset or follow a link. `DatasetLinks['']` is rejected because the empty dataset identifier is reserved. A local reference describes inventory membership, not existence on a remote host or access authorization. Earlier plain relative paths in native metadata remain native strings; no current-dataset or participant-relative meaning is invented.
 
 Portable file paths reject absolute paths, traversal/empty segments, backslashes, URI/query/fragment/percent syntax, controls, unpaired surrogates, Windows reserved names, trailing dots/spaces and more than 64 components/4096 code units. Inventory collisions include exact duplicates, case-only file/directory names and file/directory conflicts. This deliberately conservative portability profile is narrower than arbitrary URI-encoded paths. Sources remain caller-owned: `close` releases this logical resolver and aborts active JSON work, not shared files or host transports.
 
 ## Compose with NIfTI and existing backends
 
 ```js
-import {openNifti, niftiValues} from 'health-codec/files/nifti';
+import { openNifti, niftiValues } from 'health-codec/files/nifti';
 
 const metadata = await dataset.metadata('sub-01/anat/sub-01_T1w.nii');
 const recording = await openNifti({
   ...dataset.file(metadata.path),
   async close() {}, // the dataset's source is caller-owned
 });
-const block = await recording.readVoxels({start: 0n, count: 64});
+const block = await recording.readVoxels({ start: 0n, count: 64 });
 const values = niftiValues(block);
 await recording.close();
 ```

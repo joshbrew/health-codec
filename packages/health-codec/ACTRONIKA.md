@@ -5,11 +5,12 @@ Priority10,Actronika stages1,2 and4/4 are implemented for the explicitly supplie
 ## Use copied SDK records
 
 ```ts
-import {decodeActronikaRecord} from 'health-codec/local/actronika';
+import { decodeActronikaRecord } from 'health-codec/local/actronika';
+
 // copiedDeviceInfo comes from an explicitly owned native bridge,archive or test fixture.
-const result=decodeActronikaRecord('DeviceInfo',copiedDeviceInfo);
-const serial=result.data.serialNumber;
-const source=result.raw.value; // Same owned tree as data,including unknown extensions.
+const result = decodeActronikaRecord('DeviceInfo', copiedDeviceInfo);
+const serial = result.data.serialNumber;
+const source = result.raw.value; // Same owned tree as data,including unknown extensions.
 ```
 
 The input is an already copied JavaScript DTO,not a pointer,native struct buffer,Bluetooth/HID/WiFi packet,.spn document or JSON text. `raw.contractVersion:'1.6.1'` identifies the reviewed schema;it does not detect an installed SDK. `ActronikaRecords` and the generic decoder preserve the selected record's editor hints. Unknown native enum/status integers stay representable. No sensor measurements or medical interpretation are inferred from this haptic output SDK.
@@ -33,9 +34,10 @@ One internal owned-data engine is shared with HaptX. It copies source views befo
 ## Native declarations and editor hints
 
 ```ts
-import {actronikaSdkFunctions} from 'health-codec/local/actronika/catalog';
-import type {ActronikaSdkApi} from 'health-codec/local/actronika';
-const declaration=actronikaSdkFunctions.ski_playEffect;
+import { actronikaSdkFunctions } from 'health-codec/local/actronika/catalog';
+import type { ActronikaSdkApi } from 'health-codec/local/actronika';
+
+const declaration = actronikaSdkFunctions.ski_playEffect;
 // declaration.parameters describes the original native argument names/types.
 // ActronikaSdkApi describes an actual future/injected native provider;there is no SDK instance here.
 ```
@@ -80,23 +82,33 @@ SDK/platform/model/firmware/transport and physical acceptance stays priority1,la
 ## Common device workflow
 
 ```ts
-import {createHealthApi,consumeHealthStream} from 'health-codec/api';
-import {actronikaDevice,actronikaSdkEnums} from 'health-codec/local/actronika';
-import {host} from './my-actronika-host.mjs'; // Explicit native provider;SDK backend is a later stage.
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import {
+  actronikaDevice,
+  actronikaSdkEnums,
+} from 'health-codec/local/actronika';
+import { host } from './my-actronika-host.mjs'; // Explicit native provider;SDK backend is a later stage.
 
-const api=createHealthApi({vest:actronikaDevice({
-  host,sourceId:'workstation-sdk',
-  selection:{serialNumber:configuredSerial,outputType:2,
-    deviceType:actronikaSdkEnums.DeviceType.E_SKINETICVEST},
-})});
-const vest=await api.start('vest');
-const profile=await vest.getProfile();
-await consumeHealthStream(vest.stream('events'),async reading=>{
-  if(reading.status==='ok')await handleEvent(reading.data.events);
+const api = createHealthApi({
+  vest: actronikaDevice({
+    host,
+    sourceId: 'workstation-sdk',
+    selection: {
+      serialNumber: configuredSerial,
+      outputType: 2,
+      deviceType: actronikaSdkEnums.DeviceType.E_SKINETICVEST,
+    },
+  }),
+});
+
+const vest = await api.start('vest');
+const profile = await vest.getProfile();
+await consumeHealthStream(vest.stream('events'), async (reading) => {
+  if (reading.status === 'ok') await handleEvent(reading.data.events);
   return false; // One callback for this example;omit to keep consuming.
 });
 await api.close();
-const cleanup=vest.api.lastCloseResult; // Inspect cleanup?.forced.
+const cleanup = vest.api.lastCloseResult; // Inspect cleanup?.forced.
 ```
 
 The serial comes from the application's deliberate selection. Common setup rejects first-found0,unavailable0xFFFFFFFF,auto-detect transport0 and unknown model-1. Choose SDK Bluetooth1,USB2 or WiFi3 and the exact expected model;an optional `selection.deviceVersion` pins the original firmware string. No scan,pairing,audio selection or firmware/backend switch occurs implicitly. Expected SDK version is the reviewed1.6.1 contract. The original model/firmware compatibility limits still apply;matching a descriptor is not physical certification.
@@ -123,22 +135,40 @@ The serial comes from the application's deliberate selection. Common setup rejec
 The immutable open request contains `{sourceId,selection,expectedSdkVersion:'1.6.1',logs}`. The provider owns its native instance and confirms actual SDK version,serial,output,model,optional firmware and connected state before returning. Its original connection exposes an own-data `descriptor`,a boolean `closed` state and idempotent `close()` method. Descriptor/close accessors are rejected without executing them. The descriptor contains:
 
 ```ts
-{sourceId,sessionId,sdkVersion:'1.6.1',instanceId,
- device:{outputType,serialNumber,deviceType,deviceVersion},
- connectionState:0,logs}
+const sessionInfo = {
+  sourceId,
+  sessionId,
+  sdkVersion: '1.6.1',
+  instanceId,
+  device: { outputType, serialNumber, deviceType, deviceVersion },
+  connectionState: 0,
+  logs,
+};
 ```
 
 `sessionId` is a unique forwarding/acquisition lifetime;`instanceId` is the actual nonnegative native SDK ID. Neither is patient identity or authentication. Native source callbacks must be copied/bounded by the provider before thread-owned memory is reused. The common wrapper then snapshots the entire supplied event once and validates its already owned `record` subtree without another copy:
 
 ```ts
 // Connection callback:
-{sourceId,sessionId,sequence,receivedMonotonicNs,
- recordType:'ConnectionCallback',scope:'device',
- record:{state,error,serialNumber}}
+const connectionEvent = {
+  sourceId,
+  sessionId,
+  sequence,
+  receivedMonotonicNs,
+  recordType: 'ConnectionCallback',
+  scope: 'device',
+  record: { state, error, serialNumber },
+};
 // Explicitly enabled log callback:
-{sourceId,sessionId,sequence,receivedMonotonicNs,
- recordType:'LogCallback',scope:'sdk-global',
- record:{level,scope,message}}
+const logEvent = {
+  sourceId,
+  sessionId,
+  sequence,
+  receivedMonotonicNs,
+  recordType: 'LogCallback',
+  scope: 'sdk-global',
+  record: { level, scope, message },
+};
 ```
 
 The inner `record.scope` is the original SDK log namespace. The outer scope deliberately says SDK-global:the native log callback does not identify a device. `sessionId` scopes forwarding ownership,not the originating device of every log. Enable logs only when the host can own and authorize that SDK-wide stream;separate owners may require isolated SDK runtimes. No log file is selected and no text is printed/persisted automatically. Even when two native instances exist,an SDK-global log registration requires provider-level ownership;per-host JavaScript markers do not establish that lock across unrelated host objects/processes.
@@ -158,8 +188,18 @@ Use one common consumer per native lifetime. Await `callbacks.push()` in a pausa
 The provider's `close()` returns this scoped authored receipt:
 
 ```ts
-{sourceId,sessionId,serialNumber,outputType,instanceId,
- callbacksDrained,disconnected,sdkReleased,ownedLogCallbackReleased,forced}
+{
+  (sourceId,
+    sessionId,
+    serialNumber,
+    outputType,
+    instanceId,
+    callbacksDrained,
+    disconnected,
+    sdkReleased,
+    ownedLogCallbackReleased,
+    forced);
+}
 ```
 
 A clean receipt matches this source/session/serial/output and the known SDK instance,has all four release booleans true,and has `forced:false`. A null instance ID is accepted only for failed startup that never obtained an instance. Release only the SDK-global callback owned by this host;when none was acquired,`ownedLogCallbackReleased:true` reports that no owned callback remains. Preserve extra native receipt fields. These booleans are the host's observations,not new vendor SDK return values or physical stop confirmation. The vendor's void free call or integer stop result alone cannot certify callback quiescence.
@@ -173,18 +213,20 @@ Stage2's29 lifecycle checks and the17 record checks pass with simulated injected
 ## Finite effects over an owned native host
 
 ```ts
-import {createActronikaEffectController} from 'health-codec/local/actronika';
+import { createActronikaEffectController } from 'health-codec/local/actronika';
 
 // The application's native provider owns nativeLifetime and the acquired instance.
 // vest.api.native must supply the six synchronous SDK tools listed below.
-const effects=createActronikaEffectController({
-  sdk:vest.api.native,connection:vest.api.connection(),signal:nativeLifetime.signal,
+const effects = createActronikaEffectController({
+  sdk: vest.api.native,
+  connection: vest.api.connection(),
+  signal: nativeLifetime.signal,
 });
-const playing=effects.play({
-  patternId:loadedPatternId,
-  properties:{...configuredEffect,maxDuration:1}, // Full18-field native shape.
+const playing = effects.play({
+  patternId: loadedPatternId,
+  properties: { ...configuredEffect, maxDuration: 1 }, // Full18-field native shape.
 });
-const receipt=await playing.done; // Or playing.stop() for an immediate stop request.
+const receipt = await playing.done; // Or playing.stop() for an immediate stop request.
 effects.close(); // Stop pending owned effects before closing/releasing the native instance.
 ```
 
@@ -217,16 +259,24 @@ Stage4's selected source/worker/server review is implemented below. Native loadi
 ## Worker server and terminal diagnostics
 
 ```ts
-import {actronikaServerModule} from 'health-codec-node/actronika/server';
-import {startHealthDemoWorker} from 'health-codec-node/server';
+import { actronikaServerModule } from 'health-codec-node/actronika/server';
+import { startHealthDemoWorker } from 'health-codec-node/server';
 
-const registry=actronikaServerModule({
-  providerModule:new URL('./my-actronika-host.mjs',import.meta.url).href,
-  resourceId:'workstation-skinetic-sdk',sourceId:'owned-sdk',
-  selection:{serialNumber:configuredSerial,outputType:2,deviceType:17826049},
+const registry = actronikaServerModule({
+  providerModule: new URL('./my-actronika-host.mjs', import.meta.url).href,
+  resourceId: 'workstation-skinetic-sdk',
+  sourceId: 'owned-sdk',
+  selection: {
+    serialNumber: configuredSerial,
+    outputType: 2,
+    deviceType: 17826049,
+  },
 });
-const server=await startHealthDemoWorker({
-  ...registry,deviceIds:['vest'],ownerId:'local-owner',sockets:false,
+const server = await startHealthDemoWorker({
+  ...registry,
+  deviceIds: ['vest'],
+  ownerId: 'local-owner',
+  sockets: false,
 });
 // Use server.url/server.token with connectHealthServer. Close with await server.close().
 ```

@@ -9,16 +9,30 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomPc100Device } from 'health-codec/local/viatom/pc100';
 
 const monitor = createHealthApi({
-  pc: viatomPc100Device({ bloodPressure: true, oxygenSaturation: true,
-    heartRate: true, ppg: true, events: true, profile: true }, {
-    profile: 'pc100-sdk139', device: selectedDevice,
-    expectedDeviceId: selectedDevice.id,
-    expectedIdentityPayload: knownHandshakeBody,
-    expectedNativeIdPayload: knownIdBody,
-    expectedInfoPayload: knownInfoBody,
-    source: { targetUserId: userId, connectionId: sessionId,
-      deviceId: selectedDevice.id, transport: 'ble' },
-  }),
+  pc: viatomPc100Device(
+    {
+      bloodPressure: true,
+      oxygenSaturation: true,
+      heartRate: true,
+      ppg: true,
+      events: true,
+      profile: true,
+    },
+    {
+      profile: 'pc100-sdk139',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      expectedIdentityPayload: knownHandshakeBody,
+      expectedNativeIdPayload: knownIdBody,
+      expectedInfoPayload: knownInfoBody,
+      source: {
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+        transport: 'ble',
+      },
+    },
+  ),
 }).device('pc');
 await monitor.start({}); // identity/ID/INFO only;does not start the cuff
 const next = await monitor.getBloodPressure();

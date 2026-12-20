@@ -7,21 +7,26 @@
 ## Common device workflow
 
 ```js
-import {createHealthApi,consumeHealthStream} from 'health-codec/api';
-import {haplyDevice} from 'health-codec/local/haply/device';
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { haplyDevice } from 'health-codec/local/haply/device';
 
-const api=createHealthApi({arm:haplyDevice({
-  url:'ws://127.0.0.1:10001/',
-  expectedServiceVersion:'3.5.0', // pin your actual /version project_version
-  selection:{family:'inverse3',deviceId:configuredDeviceId},
-  endpointAccess:true,
-})});
+const api = createHealthApi({
+  arm: haplyDevice({
+    url: 'ws://127.0.0.1:10001/',
+    expectedServiceVersion: '3.5.0', // pin your actual /version project_version
+    selection: { family: 'inverse3', deviceId: configuredDeviceId },
+    endpointAccess: true,
+  }),
+});
+
 try {
-  const arm=await api.device('arm').start();
-  await consumeHealthStream(arm.stream('activity'),async reading=>{
+  const arm = await api.device('arm').start();
+  await consumeHealthStream(arm.stream('activity'), async (reading) => {
     await onActivity(reading); // return false when this consumer is finished
   });
-} finally {await api.close();}
+} finally {
+  await api.close();
+}
 ```
 
 Registration validates/snapshots configuration but opens nothing. Setup first reads the bounded native `/version`,requires the exact configured3.5.x version,and only then opens a fresh WebSocket and checks the initial inventory. Setup cannot retarget endpoints,selection,permissions or output. A common startup cancellation token detaches after readiness;the factory's optional `signal` instead controls the permanent connection lifetime.
@@ -45,10 +50,13 @@ Wire/JSON/validation caps are shared with the [protocol tools](HAPLY.md). Versio
 ## Independent service-wide events
 
 ```js
-import {haplyEventsDevice} from 'health-codec/local/haply/device';
-const events=haplyEventsDevice({
-  url:'ws://127.0.0.1:10020/',serviceUrl:'http://127.0.0.1:10001/',
-  expectedServiceVersion:'3.5.0',serviceWideAccess:true,
+import { haplyEventsDevice } from 'health-codec/local/haply/device';
+
+const events = haplyEventsDevice({
+  url: 'ws://127.0.0.1:10020/',
+  serviceUrl: 'http://127.0.0.1:10001/',
+  expectedServiceVersion: '3.5.0',
+  serviceWideAccess: true,
 });
 // Register events in createHealthApi;use start/getEvents/stream('events')/close.
 ```

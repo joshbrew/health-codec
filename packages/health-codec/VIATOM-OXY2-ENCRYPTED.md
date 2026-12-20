@@ -7,30 +7,53 @@
 ## Compact setup with an optional backend
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomOxy2EncryptedAutomaticDevice} from 'health-codec/local/viatom/oxy2-models';
-import {createViatomNodeCipher} from 'health-codec-node/viatom'; // Optional Node builtin provider.
+import { createHealthApi } from 'health-codec/api';
+import { viatomOxy2EncryptedAutomaticDevice } from 'health-codec/local/viatom/oxy2-models';
+import { createViatomNodeCipher } from 'health-codec-node/viatom'; // Optional Node builtin provider.
 
-const ring=createHealthApi({
-  ring:viatomOxy2EncryptedAutomaticDevice({
-    ppg:'raw-optical',accelerometer:true,sleep:true,profile:true,
-  },{
-    profile:'oxy2-automatic-sdk139-key-reply',model:'O2Ring S',
-    device:authorizedDevice,expectedDeviceId:authorizedDevice.id,
-    expectedInfoPayload:knownNativeInfoBytes,responseCounter:'echo-request',
-    authentication:{
-      authEncoding:'sdk-bit-shifts',transport:confirmedTransport,
-      createCipher:createViatomNodeCipher,
+const ring = createHealthApi({
+  ring: viatomOxy2EncryptedAutomaticDevice(
+    {
+      ppg: 'raw-optical',
+      accelerometer: true,
+      sleep: true,
+      profile: true,
     },
-    streams:{parameters:true,wave:false,ppg:true,accelerometer:true},
-    source:{targetUserId:'owner',connectionId:'session',transport:'web-bluetooth'},
-  }),
+    {
+      profile: 'oxy2-automatic-sdk139-key-reply',
+      model: 'O2Ring S',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfoPayload: knownNativeInfoBytes,
+      responseCounter: 'echo-request',
+      authentication: {
+        authEncoding: 'sdk-bit-shifts',
+        transport: confirmedTransport,
+        createCipher: createViatomNodeCipher,
+      },
+      streams: {
+        parameters: true,
+        wave: false,
+        ppg: true,
+        accelerometer: true,
+      },
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'session',
+        transport: 'web-bluetooth',
+      },
+    },
+  ),
 }).device('ring');
 await ring.start({});
+
 try {
-  const result=await ring.getPpg();
-  if(result.status==='ok')await consume(result.data.ppg,result.raw.frame);
-} finally {await ring.disconnect();}
+  const result = await ring.getPpg();
+  if (result.status === 'ok')
+    await consume(result.data.ppg, result.raw.frame);
+} finally {
+  await ring.disconnect();
+}
 ```
 
 The definition is inert. `start({})` opens exactly one granted structural browser/Capacitor device or host-owned `openLink(signal,fail)` and runs the selected setup. Direct `createViatomOxy2EncryptedAutomatic(options)` starts immediately;await `ready`,then close in `finally`. `fileAccess`,HID,classic identity fields,demand options and a top-level cipher factory reject before I/O. Authentication has one canonical nested object. There is no chooser,scan,backend installation,clock/config/file/measurement/reset write or automatic polling timer.

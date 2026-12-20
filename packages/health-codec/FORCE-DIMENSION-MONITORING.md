@@ -3,23 +3,32 @@
 Stage2 implements a separately imported Node host for the21 selected DHD/Haptic SDK3.17.7 reads. The [common device workflow](FORCE-DIMENSION-DEVICE.md) adds selected getters/streams/callbacks,and [authenticated server hosting](FORCE-DIMENSION-SERVER.md) completes the selected baseline4/4. The [pure native-contract toolbox](FORCE-DIMENSION.md) stays independent.
 
 ```js
-import {createForceDimension} from 'health-codec-node/force-dimension';
+import { createForceDimension } from 'health-codec-node/force-dimension';
 
-const device=createForceDimension({
-  pythonExecutable:'/absolute/path/to/python3',
-  libraryPath:'/absolute/path/to/libdhd.so',
-  selection:{index:0,serialNumber:12345},
-  mode:'brake-monitor',
-  operations:['dhdGetPosition','dhdGetOrientationFrame','dhdGetStatus'],
+const device = createForceDimension({
+  pythonExecutable: '/absolute/path/to/python3',
+  libraryPath: '/absolute/path/to/libdhd.so',
+  selection: { index: 0, serialNumber: 12345 },
+  mode: 'brake-monitor',
+  operations: ['dhdGetPosition', 'dhdGetOrientationFrame', 'dhdGetStatus'],
 });
+
 try {
   await device.ready;
-  const position=await device.api.dhdGetPosition();
-  if(position.kind==='success')console.log(position.outputs,position.cached);
-  const [frame,status]=await device.readBatch(['dhdGetOrientationFrame','dhdGetStatus']);
+  const position = await device.api.dhdGetPosition();
+  if (position.kind === 'success')
+    console.log(position.outputs, position.cached);
+  const [frame, status] = await device.readBatch([
+    'dhdGetOrientationFrame',
+    'dhdGetStatus',
+  ]);
 } finally {
-  const receipt=await device.close();
-  console.log(receipt.stopAcknowledged,receipt.handleClosed,receipt.forced);
+  const receipt = await device.close();
+  console.log(
+    receipt.stopAcknowledged,
+    receipt.handleClosed,
+    receipt.forced,
+  );
 }
 ```
 

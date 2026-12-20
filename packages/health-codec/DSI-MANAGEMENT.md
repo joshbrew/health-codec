@@ -14,6 +14,7 @@ physical headset acceptance remain separate work.
 import { openDsiSdk } from 'health-codec-node/dsi/sdk';
 
 const headset = openDsiSdk(host.dsiManagementOptions);
+
 try {
   await headset.ready;
   const configuration = await headset.getConfiguration();

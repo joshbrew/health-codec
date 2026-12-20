@@ -7,28 +7,33 @@ This is a protocol implementation, **not a verified encrypted-firmware product l
 ## Minimal Node registration
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { viatomDevice } from "health-codec/local/viatom";
-import { createViatomNodeCipher } from "health-codec-node/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomDevice } from 'health-codec/local/viatom';
+import { createViatomNodeCipher } from 'health-codec-node/viatom';
 
 // selectedOptions already contains one granted device/openLink or HID selection,
 // expectedDeviceId, source ownership, and optionally expectedSerial.
 // pinnedBranch/pinnedFirmware come from the exact reviewed device contract.
 const ring = createHealthApi({
-  ring: viatomDevice({ heartRate: true, oxygenSaturation: true, ppg: true, profile: true }, {
-    ...selectedOptions, family: "oxy2",
-    fileAccess: {
-      mode: "oxy2-ble-key-reply",
-      expectedBranch: pinnedBranch,
-      expectedFirmware: pinnedFirmware, // [byte, byte, byte, byte]
-      transport: confirmedTransport, // deviceId, attMtu247..517, notificationMode
-      authEncoding: "sdk-bit-shifts", // explicit; desktop-u32le is a different packing
-      autoRtSwitch: 0,
-      createCipher: createViatomNodeCipher,
+  ring: viatomDevice(
+    { heartRate: true, oxygenSaturation: true, ppg: true, profile: true },
+    {
+      ...selectedOptions,
+      family: 'oxy2',
+      fileAccess: {
+        mode: 'oxy2-ble-key-reply',
+        expectedBranch: pinnedBranch,
+        expectedFirmware: pinnedFirmware, // [byte, byte, byte, byte]
+        transport: confirmedTransport, // deviceId, attMtu247..517, notificationMode
+        authEncoding: 'sdk-bit-shifts', // explicit; desktop-u32le is a different packing
+        autoRtSwitch: 0,
+        createCipher: createViatomNodeCipher,
+      },
     },
-  }),
-}).device("ring");
+  ),
+}).device('ring');
 await ring.start({});
+
 try {
   const ppg = await ring.getPpg();
   const native = ring.api.connection();

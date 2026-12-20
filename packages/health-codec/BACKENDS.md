@@ -58,7 +58,11 @@ These backend packages are **optional peers**, not `optionalDependencies`: an or
 ## Discover requirements without starting anything
 
 ```js
-import {nodeBackendRequirements, nodeBackendStatus} from 'health-codec-node/backends';
+import {
+  nodeBackendRequirements,
+  nodeBackendStatus,
+} from 'health-codec-node/backends';
+
 const status = nodeBackendStatus('native-ffi');
 if (!status.installed) console.info(status.requirement.install);
 ```
@@ -68,10 +72,12 @@ The typed IDs are `websocket`, `native-ffi`, `pupil-zmq`, `snirf-hdf5`, `ros2`. 
 ## HTTP first; sockets explicitly enabled
 
 ```js
-import {startHealthDemoWorker} from 'health-codec-node/server';
+import { startHealthDemoWorker } from 'health-codec-node/server';
+
 const host = await startHealthDemoWorker({
   moduleUrl: new URL('./devices.mjs', import.meta.url),
-  deviceIds: ['your-device'], ownerId: authorizedOwner
+  deviceIds: ['your-device'],
+  ownerId: authorizedOwner,
 }); // HTTP only; no ws or native SDK needed merely to serve a registry.
 ```
 

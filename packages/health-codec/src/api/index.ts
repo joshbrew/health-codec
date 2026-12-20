@@ -1,4 +1,7 @@
 import { healthGetters, HealthStartError } from './types.js';
+import { streamControls } from './recording.js';
+export type * from './recording.js';
+export * from './sample-buffer.js';
 import type {
   HealthApiOptions,
   HealthDeviceDefinition,
@@ -403,7 +406,7 @@ export function createHealthApi<S extends Record<string, HealthDeviceDefinition>
       }
       return result;
     }
-    async function* stream(metric: HealthMetric, ...args: unknown[]): AsyncGenerator<unknown> {
+    async function* stream(metric: HealthMetric, request?: unknown, external = signalOf(request)): AsyncGenerator<unknown> {
       if (!Object.hasOwn(healthGetters, metric)) throw new TypeError('Unknown health metric');
       const name = 'stream:' + metric,
         fn = streamReaders.get(metric);
@@ -420,7 +423,6 @@ export function createHealthApi<S extends Record<string, HealthDeviceDefinition>
         return;
       }
       const generation = epoch,
-        external = signalOf(args[0]),
         slot = { abort: new AbortController(), iterator: undefined as AsyncIterator<unknown> | undefined };
       let failed = false;
       if (external?.aborted) {
@@ -434,7 +436,7 @@ export function createHealthApi<S extends Record<string, HealthDeviceDefinition>
         const native = await invoke(
           fn,
           name,
-          args.length ? [args[0]] : [undefined],
+          [request],
           slot.abort.signal,
           false,
           undefined,
@@ -610,6 +612,7 @@ export function createHealthApi<S extends Record<string, HealthDeviceDefinition>
       read,
       getData,
       stream,
+      ...streamControls(stream),
       disconnect,
       capabilities: () =>
         Object.freeze({

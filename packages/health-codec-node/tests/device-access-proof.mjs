@@ -6,6 +6,8 @@ import {
   healthReady,
 } from "health-codec/api";
 import { lslDevice } from "health-codec-node/lsl";
+import { heartRateDevice } from "health-codec/api/local/heart-rate";
+import { edfDevice } from "health-codec/files/edf-device";
 import { brainFlowDevice } from "health-codec-node/brainflow";
 import { nodeBackendStatus } from "health-codec-node/backends";
 import { readFile } from "node:fs/promises";
@@ -60,7 +62,7 @@ assert.equal(closed, 0);
 assert.equal(one.api.nativeTool(), 7);
 await health.close();
 assert.equal(closed, 1);
-for (const path of ["DEVICE-ACCESS.md", "DEVICE-ACCESS-COVERAGE.md"]) {
+for (const path of ["DEVICE-ACCESS.md", "DEVICE-ACCESS-COVERAGE.md", "RECORDING.md"]) {
   const coreEntry = import.meta.resolve("health-codec");
   await readFile(new URL("../../" + path, coreEntry), "utf8");
 }
@@ -104,6 +106,38 @@ assert.deepEqual(await replayEdf({
     assert.equal(native.header.signals[0].unit, 'uV');
   },
 }), { readings: 2, reason: 'done' });
+
+const sensors = createHealthApi({
+  strap: heartRateDevice(),
+  file: edfDevice({ eeg: [{ signalIndex: 0, label: 'EEG C3' }] }, {
+    source: { targetUserId: 'owner', deviceId: 'demo', connectionId: 'replay', transport: 'file' },
+    format: 'edf',
+    physical: false,
+    open: () => ({ input: new Blob([edf]) }),
+  }),
+  board: brainFlowDevice({ eeg: { preset: 0 } }),
+  inlet: lslDevice(['eeg']),
+});
+for (const key of ['board', 'inlet', 'file', 'strap']) {
+  const handle = sensors.device(key);
+  assert.equal(typeof handle.subscribe, 'function');
+  assert.equal(typeof handle.record, 'function');
+  assert.ok(handle.capabilities().stream.includes(key === 'strap' ? 'heartRate' : 'eeg'));
+}
+const strap = await sensors.start('strap', { targetUserId: 'owner', connectionId: 'record', device });
+const live = strap.record('heartRate', { batchSize: 1, onBatch: () => false });
+assert.equal((await live.done).reason, 'stopped');
+assert.equal(live.latest(1).channels[0].values[0], 72);
+const file = await sensors.start('file', {});
+const sizes = [];
+const recording = file.record('eeg', {
+  batchSize: 3,
+  onBatch(batch) { sizes.push(batch.count); },
+});
+assert.deepEqual(await recording.done, { reason: 'done' });
+assert.deepEqual(sizes, [3, 3, 2]);
+assert.deepEqual([...recording.latest(4).channels[0].values], [-32768, -1, 0, 32767]);
+await sensors.close();
 
 const checkScript = fileURLToPath(new URL('../examples/one-device-gateway.mjs', import.meta.resolve('health-codec-node')));
 const diagnostics = spawnSync(process.execPath, [checkScript, '--check', 'lsl', fileURLToPath(new URL('missing.dll', import.meta.url))], {

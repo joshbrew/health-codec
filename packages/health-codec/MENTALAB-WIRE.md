@@ -21,30 +21,31 @@ routes with their native timing and output types.
 ## A few lines to read a recording
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { mentalabRecordingDevice } from "health-codec/local/mentalab/wire";
+import { createHealthApi } from 'health-codec/api';
+import { mentalabRecordingDevice } from 'health-codec/local/mentalab/wire';
 
 const board = createHealthApi({
   board: mentalabRecordingDevice(
     { exgPacketId: 151, eeg: [0, 1], events: true },
     {
-      profile: "explorepy-e0263d7",
+      profile: 'explorepy-e0263d7',
       timestampBytes: 8,
       source: {
-        targetUserId: "owner",
-        connectionId: "this-recording",
-        deviceId: "selected-headset",
-        transport: "file",
+        targetUserId: 'owner',
+        connectionId: 'this-recording',
+        deviceId: 'selected-headset',
+        transport: 'file',
       },
       bytes: recordingBytes, // Uint8Array obtained by your browser/Node app
     },
   ),
-}).device("board");
+}).device('board');
 
 await board.start({});
+
 try {
   const result = await board.getEeg();
-  if (result.status === "ok") {
+  if (result.status === 'ok') {
     consume(result.data.eeg.channels); // channel-major Float64Array uV
     inspect(result.raw.packet); // raw frame, counts, status, exact source clock
   }
@@ -83,12 +84,12 @@ to another sensor family. Sequential getters can consume different observations.
 ## Passive host feeds
 
 ```js
-import { mentalabWireDevice } from "health-codec/local/mentalab/wire";
+import { mentalabWireDevice } from 'health-codec/local/mentalab/wire';
 
 const definition = mentalabWireDevice(
   { exgPacketId: 151, eeg: [0, 1] },
   {
-    profile: "explorepy-e0263d7",
+    profile: 'explorepy-e0263d7',
     timestampBytes: 8,
     source,
     openPort: (signal) => openMyOwnedBytePort(signal),

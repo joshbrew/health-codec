@@ -144,7 +144,7 @@ const report = parseMindrayAseriesObservations(body, {
 await consumeNative(report);
 for (const wave of report.waveforms) {
   if (wave.resolution.presence === 'value') {
-    await consumeAmplitude(mindrayAseriesWaveformValues(wave),wave.units);
+    await consumeAmplitude(mindrayAseriesWaveformValues(wave), wave.units);
   }
 }
 ```
@@ -227,7 +227,7 @@ const report = parseMindrayAseriesAlerts(body, {
   profile: 'a-series-dsp-03.03.00',
 });
 await consumeNative(report); // No ACK or stateful alarm delivery is started.
-const settings = findMindrayAseriesTerms({kind: 'setting'});
+const settings = findMindrayAseriesTerms({ kind: 'setting' });
 ```
 
 R40 uses its own `IHE_PCD_ACM_001` profile and OID
@@ -315,16 +315,18 @@ and are never downloaded or invoked by importing/using a device.
 ## Common handles and authorized Ethernet feeds (step 2c)
 
 ```js
-import {createHealthApi,consumeHealthStream} from 'health-codec/api';
-import {mindrayAseriesDevice} from 'health-codec-node/mindray-a-series';
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { mindrayAseriesDevice } from 'health-codec-node/mindray-a-series';
 
-const api = createHealthApi({anesthesia: mindrayAseriesDevice()});
+const api = createHealthApi({ anesthesia: mindrayAseriesDevice() });
+
 const device = await api.start('anesthesia', {
   endpoint: authorizedEndpoint,
-  codec: {profile: 'a-series-dsp-03.03.00'},
+  codec: { profile: 'a-series-dsp-03.03.00' },
 });
+
 try {
-  await consumeHealthStream(device.stream('events'),async reading => {
+  await consumeHealthStream(device.stream('events'), async (reading) => {
     if (reading.status === 'ok') await consumeNative(reading.data.events);
   });
 } finally {
@@ -428,23 +430,28 @@ does not imply optimized serial semantic interpretation.
 ## Source-owned raw serial feed (step 2c complete)
 
 ```js
-import {createHealthApi,consumeHealthStream} from 'health-codec/api';
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
 import {
-  mindrayAseriesSerialDevice,mindrayAseriesSerialSettings,
+  mindrayAseriesSerialDevice,
+  mindrayAseriesSerialSettings,
 } from 'health-codec/clinical/mindray-a-series';
-import {openSerialBytePort} from 'health-codec/local/serial-port';
+import { openSerialBytePort } from 'health-codec/local/serial-port';
 
-const api = createHealthApi({anesthesia: mindrayAseriesSerialDevice()});
+const api = createHealthApi({ anesthesia: mindrayAseriesSerialDevice() });
+
 const device = await api.start('anesthesia', {
   profile: 'a-series-dsp-03.03.00',
   mode: 'passive-authorized-serial',
   source: hostOwnedAttribution,
-  openPort: signal => openSerialBytePort(authorizedPort,{
-    ...mindrayAseriesSerialSettings,signal,
-  }),
+  openPort: (signal) =>
+    openSerialBytePort(authorizedPort, {
+      ...mindrayAseriesSerialSettings,
+      signal,
+    }),
 });
+
 try {
-  await consumeHealthStream(device.stream('events'),async result => {
+  await consumeHealthStream(device.stream('events'), async (result) => {
     if (result.status === 'ok') await consumeNative(result.data.events);
   });
 } finally {
@@ -537,7 +544,7 @@ worker HTTP. These are synthetic software tests,not physical or clinical accepta
 Single-protocol browser bundle checks prove that a serial-only consumer drops the
 unused Ethernet catalog and an observation-only consumer drops serial CRC code.
 No other device/SDK/backend contributes to either checked bundle. Source tables
-and selector initialization remain removable by bundlers;no separate legacy format
+and selector initialization remain removable by bundlers;no separate earlier format
 or compatibility alias is shipped. Core-only and core/Node offline installations
 exercise the selected routes without optional SDKs. Original native close evidence
 remains accessible in the single owned cleanup-report structure described above.

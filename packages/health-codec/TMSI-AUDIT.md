@@ -29,6 +29,7 @@ Live acquisition and idle management have separate explicit workflows:
 import { openTmsiApex } from 'health-codec-node/tmsi/apex';
 
 const device = openTmsiApex(host.apexOptions);
+
 try {
   await device.ready;
   const configuration = await device.getConfiguration();

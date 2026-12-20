@@ -8,6 +8,8 @@
 
 Typed requests/subscriptions/common handles implemented. Host Cortex license, grants and headset acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { emotivDevice } from "health-codec/local/emotiv"
 ~~~
@@ -39,21 +41,36 @@ Install and sign in through EMOTIV Launcher first, register an application, appr
 import { createHealthApi } from 'health-codec/api';
 import { emotivDevice } from 'health-codec/local/emotiv';
 
-const headset = createHealthApi({ headset: emotivDevice({
-  eeg: 'eeg', accelerometer: 'mot', events: ['dev', 'eq', 'met', 'sys'],
-}, {
-  source: { targetUserId, connectionId, deviceId: headsetId, transport: 'cortex-wss' },
-  headsetId, expectedUser,
-  credentials: () => hostCredentials,
-  sessionStatus: 'active', // explicit licensed activation; omit for an open session
-}) }).device('headset');
+const headset = createHealthApi({
+  headset: emotivDevice(
+    {
+      eeg: 'eeg',
+      accelerometer: 'mot',
+      events: ['dev', 'eq', 'met', 'sys'],
+    },
+    {
+      source: {
+        targetUserId,
+        connectionId,
+        deviceId: headsetId,
+        transport: 'cortex-wss',
+      },
+      headsetId,
+      expectedUser,
+      credentials: () => hostCredentials,
+      sessionStatus: 'active', // explicit licensed activation; omit for an open session
+    },
+  ),
+}).device('headset');
 
 const setup = await headset.setup({});
 if (setup.status === 'ready') {
   try {
     const result = await headset.getEeg(); // one batch, then native unsubscribe
     if (result.status === 'ok') consume(result.data.eeg, result.raw);
-  } finally { await headset.disconnect(); }
+  } finally {
+    await headset.disconnect();
+  }
 } else if (setup.status === 'action-required') {
   showSetupAction(setup.action);
 }
@@ -78,12 +95,21 @@ import { createCortexNodeSocketFactory } from 'health-codec-node/emotiv';
 
 const ca = await readFile(hostApprovedCaPath, 'utf8');
 const connection = await connectCortex({
-  source, expectedUser, headsetId, credentials: () => hostCredentials,
+  source,
+  expectedUser,
+  headsetId,
+  credentials: () => hostCredentials,
   createSocket: createCortexNodeSocketFactory({ ca }),
-  onBatch: batch => consume(batch),
+  onBatch: (batch) => consume(batch),
 });
-try { await connection.subscribe(['dev']); /* host controls acquisition lifetime */ }
-finally { await connection.close(); }
+
+try {
+  await connection.subscribe([
+    'dev',
+  ]); /* host controls acquisition lifetime */
+} finally {
+  await connection.close();
+}
 ```
 
 Without `ca`, Node uses its normal trust roots. An explicit CA is copied from host input; no certificate or key is bundled/read automatically. Verification of both certificate chain and hostname is always enabled. TLS >=1.2, no redirects/compression and a 1MiB native payload ceiling are defaults. Never use global TLS environment bypasses.
@@ -118,8 +144,10 @@ For explicit DSP projection:
 
 ```js
 import { cortexBatchToSignalBlock } from 'health-codec/local/emotiv';
+
 const block = cortexBatchToSignalBlock(eegBatch, {
-  channels: ['AF3', 'AF4'], unit: 'uV',
+  channels: ['AF3', 'AF4'],
+  unit: 'uV',
 });
 ```
 
@@ -141,7 +169,9 @@ Use `headset.api.connection().call(method,params)` for scoped tools. It injects 
 ```js
 const native = headset.api.connection();
 const profiles = await native.call('queryProfile', {});
-const record = await native.call('createRecord', { title: 'Explicit user session' });
+const record = await native.call('createRecord', {
+  title: 'Explicit user session',
+});
 // Explicitly stop the record, select permitted record IDs and request export if needed.
 ```
 

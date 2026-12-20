@@ -8,6 +8,8 @@
 
 Selected byte layout implemented. Actual optical transport and voltage calibration acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { profileSerialDevice } from "health-codec/api/local/profile-serial"
 ~~~

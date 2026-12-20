@@ -25,7 +25,7 @@ Follow the [plugin's official native setup](https://github.com/capacitor-communi
 - iOS: provide an accurate `NSBluetoothAlwaysUsageDescription`. Enable
   `bluetooth-central` background mode only when the host implements and needs it.
   iOS Simulator does not validate Bluetooth radio acquisition.
-- Android: the plugin declares Bluetooth permissions and legacy location
+- Android: the plugin declares Bluetooth permissions and earlier location
   permissions. `initialize()` explicitly requests the permissions its configuration
   needs. Choose `androidNeverForLocation: true` only if the host actually makes
   that assertion, and apply the corresponding official manifest configuration.
@@ -43,7 +43,7 @@ import { connectHeartRate } from 'health-codec/local';
 const bluetooth = createNativeBluetooth({
   operationTimeoutMs: 10000,
   maxPendingOperations: 16,
-  onError: console.error
+  onError: console.error,
 });
 
 // Explicit host action; may present the native permission dialog.
@@ -54,7 +54,7 @@ const session = await connectHeartRate({
   connectionId: crypto.randomUUID(),
   onMeasurement(reading) {
     console.log(reading.hr, reading.rrIntervalsMs, reading.source);
-  }
+  },
 });
 
 // Disconnect the acquisition client, then await complete native cleanup.
@@ -71,7 +71,10 @@ To supply another compatible implementation without the optional package:
 
 ```js
 import { createCapacitorBluetooth } from 'health-codec/local/capacitor';
-const bluetooth = createCapacitorBluetooth(myBleClient, { maxPendingOperations: 8 });
+
+const bluetooth = createCapacitorBluetooth(myBleClient, {
+  maxPendingOperations: 8,
+});
 ```
 
 Inject the serialized **BleClient wrapper**, not the raw `BluetoothLe` plugin.

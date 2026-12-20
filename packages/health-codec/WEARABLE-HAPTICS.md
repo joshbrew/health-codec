@@ -7,14 +7,20 @@ The approved wearable source review is complete. Six routes have selected softwa
 Every common definition is inert until setup. Register the definitions your app needs, call `start()` with the route's typed setup request, use the supported getters or streams, and close the coordinator. The selected device type supplies its actual methods and native `.api`; unsupported sensor families do not gain invented getters. Common readings retain `data` alongside source-specific `raw` values.
 
 ```js
-import {createHealthApi, consumeHealthStream} from 'health-codec/api';
-import {senseGloveDevice} from 'health-codec/local/senseglove';
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { senseGloveDevice } from 'health-codec/local/senseglove';
 
 // host, deviceId and onFrame come from your application's chosen native bridge.
-const api = createHealthApi({hand: senseGloveDevice({host, model: 'nova2'})});
+const api = createHealthApi({
+  hand: senseGloveDevice({ host, model: 'nova2' }),
+});
+
 try {
-  const hand = await api.device('hand').start({deviceId, hand: 'right'});
-  await consumeHealthStream(hand.stream('activity', {intervalMs: 20}), onFrame);
+  const hand = await api.device('hand').start({ deviceId, hand: 'right' });
+  await consumeHealthStream(
+    hand.stream('activity', { intervalMs: 20 }),
+    onFrame,
+  );
 } finally {
   await api.close();
 }

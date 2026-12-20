@@ -7,21 +7,29 @@
 ```js
 import { createHealthApi } from 'health-codec/api';
 import { viatomEcgModelDevice } from 'health-codec/local/viatom/ecg-models';
+
 const board = createHealthApi({
-  board: viatomEcgModelDevice({ ecg: true, profile: true }, {
-    profile: 'ecg-models-sdk139-readonly', model: 'ER1',
-    source, expectedDeviceId: granted.id, device: granted,
-    expectedSerial: knownSerial, expectedBranch: knownEightByteBranch,
-    expectedFirmware: knownFirmwareTuple,
-  }),
+  board: viatomEcgModelDevice(
+    { ecg: true, profile: true },
+    {
+      profile: 'ecg-models-sdk139-readonly',
+      model: 'ER1',
+      source,
+      expectedDeviceId: granted.id,
+      device: granted,
+      expectedSerial: knownSerial,
+      expectedBranch: knownEightByteBranch,
+      expectedFirmware: knownFirmwareTuple,
+    },
+  ),
 }).device('board');
 await board.start({}); // pinned INFO only
 try {
   const config = await board.api.connection().getConfig();
-  config.data.vibration;       // boolean, ER1-specific hint
-  config.data.threshold1;      // number | null; never an invented zero default
-  config.payload;              // original unedited configuration payload
-  config.raw;                  // complete original native wire frame
+  config.data.vibration; // boolean, ER1-specific hint
+  config.data.threshold1; // number | null; never an invented zero default
+  config.payload; // original unedited configuration payload
+  config.raw; // complete original native wire frame
   const reading = await board.getEcg();
 } finally {
   await board.disconnect();
@@ -70,13 +78,15 @@ An application can explicitly bind a native query to its own backend route throu
 ```js
 import { pullDevice } from 'health-codec/api/local';
 import { createViatomEcgModel } from 'health-codec/local/viatom/ecg-models';
+
 const device = pullDevice({
-  id: 'reviewed-ecg-configuration', transport: 'ble',
+  id: 'reviewed-ecg-configuration',
+  transport: 'ble',
   connect: (_input, signal) => createViatomEcgModel({ ...options, signal }),
   routes: {
     profile: {
-      read: connection => connection.getConfig(),
-      select: packet => packet,
+      read: (connection) => connection.getConfig(),
+      select: (packet) => packet,
     },
   },
 });

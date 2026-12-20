@@ -8,6 +8,8 @@
 
 283 typed native paths and common gaze/pupil/motion/events implemented. Physical/current firmware and media acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { glasses3Device } from "health-codec/local/tobii-glasses3"
 ~~~
@@ -40,8 +42,20 @@ const glasses = createHealthApi({
   glasses: glasses3Device({
     url: 'ws://selected-recording-unit.local/websocket',
     serial: selectedRecordingUnitSerial,
-    source: { targetUserId: 'owner', connectionId: 'session', deviceId: 'selected-unit', transport: 'websocket' },
-    metrics: ['gaze', 'pupil', 'accelerometer', 'gyroscope', 'magnetometer', 'events'],
+    source: {
+      targetUserId: 'owner',
+      connectionId: 'session',
+      deviceId: 'selected-unit',
+      transport: 'websocket',
+    },
+    metrics: [
+      'gaze',
+      'pupil',
+      'accelerometer',
+      'gyroscope',
+      'magnetometer',
+      'events',
+    ],
   }),
 }).device('glasses');
 await glasses.start({});
@@ -83,7 +97,10 @@ const battery = await client.get('/system/battery.level');
 const recordings = await client.describe('/recordings'); // current child IDs/metadata
 const snapshot = await client.get('/rudimentary.gaze-sample');
 // Native controls are explicit and remain in the host unless separately allowlisted:
-const result = await client.call('/rudimentary!send-event', ['trial', { value: 7 }]);
+const result = await client.call('/rudimentary!send-event', [
+  'trial',
+  { value: 7 },
+]);
 ```
 
 The native client types cover **173 properties (51 writable),54 actions and56 signals across30 object templates**. They include recorder/recording metadata, battery/storage/head-unit/scenecamera status, network, calibration, settings, firmware-upgrade and WebRTC control endpoints. Read/write distinction and action argument order are checked. Dynamic UUID/serial path segments cannot inject a second path or operation. Native `get`, `set` and `call` return `{data,raw,text}`; signal callbacks receive `{path,signalId,body,raw,text}`.
@@ -92,8 +109,11 @@ The independently generated [signature reference](../../../TOBII-GLASSES3-API.md
 
 ```js
 import { connectGlasses3 } from 'health-codec/local/tobii-glasses3';
+
 const client = await connectGlasses3({ url: selectedUrl }); // explicit native-only connection
-const sub = await client.subscribe('/rudimentary:gaze', signal => consume(signal.body));
+const sub = await client.subscribe('/rudimentary:gaze', (signal) =>
+  consume(signal.body),
+);
 await client.call('/rudimentary!keepalive', []); // native-only users own renewal policy
 await sub.stop();
 const logs = await client.downloadLogs(); // owned Uint8Array;opaque encrypted firmware data

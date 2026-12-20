@@ -10,12 +10,15 @@ attribute IDs. No new import,backend,dependency or compatibility alias is added.
 ## Native attributes
 
 ```js
-import {decodeIntellivueDataExport} from 'health-codec/clinical/intellivue';
-const frame=decodeIntellivueDataExport(packet,hostDecodeOptions);
-if(frame.kind==='result'&&frame.command.kind==='get-result'){
-  for(const attribute of frame.command.attributes){
-    if(attribute.kind==='alarm-list') await consume(attribute.alarms,frame);
-    if(attribute.kind==='text') await consumeText(attribute.value.text,frame);
+import { decodeIntellivueDataExport } from 'health-codec/clinical/intellivue';
+
+const frame = decodeIntellivueDataExport(packet, hostDecodeOptions);
+if (frame.kind === 'result' && frame.command.kind === 'get-result') {
+  for (const attribute of frame.command.attributes) {
+    if (attribute.kind === 'alarm-list')
+      await consume(attribute.alarms, frame);
+    if (attribute.kind === 'text')
+      await consumeText(attribute.value.text, frame);
   }
 }
 ```
@@ -63,15 +66,22 @@ opaque. This is not all-firmware or all-attribute support.
 ## Bounded linked replies
 
 ```js
-import {createIntellivueTransactionTracker} from 'health-codec/clinical/intellivue';
-const tracker=createIntellivueTransactionTracker();
+import { createIntellivueTransactionTracker } from 'health-codec/clinical/intellivue';
+
+const tracker = createIntellivueTransactionTracker();
+
 try {
-  for await(const bytes of authorizedPacketSource){
-    const result=tracker.push(decodeIntellivueDataExport(bytes,hostDecodeOptions));
-    if(result.kind==='complete') await consume(result.transaction.frames);
+  for await (const bytes of authorizedPacketSource) {
+    const result = tracker.push(
+      decodeIntellivueDataExport(bytes, hostDecodeOptions),
+    );
+    if (result.kind === 'complete')
+      await consume(result.transaction.frames);
   }
   tracker.finish(); // finite input only:rejects incomplete linked replies
-} finally {tracker.close();}
+} finally {
+  tracker.close();
+}
 ```
 
 The tracker retains full individual packets and returns a completed list. It

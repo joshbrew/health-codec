@@ -7,9 +7,9 @@
 ## Minimal native and common use
 
 ```js
-import {openClariusRaw} from 'health-codec/files/clarius';
+import { openClariusRaw } from 'health-codec/files/clarius';
 
-const recording = await openClariusRaw(selectedFile, {kind: 'iq'});
+const recording = await openClariusRaw(selectedFile, { kind: 'iq' });
 const reading = await recording.read();
 if (reading.frame) {
   console.log(reading.frame.timestampNs, reading.frame.shape);
@@ -24,13 +24,16 @@ await recording.close();
 `selectedFile` is a caller-selected Blob/File,Uint8Array or structural `BinaryFileSource`. Index examples require a recording containing those frames. A Blob/custom source reads only20 header bytes during setup,then one complete frame per demand. Uint8Array/Buffer input is snapshotted once for input ownership;use Blob or a range source for large recordings. No path,URL,archive,probe chooser or SDK is implicitly opened.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {clariusRawDevice} from 'health-codec/files/clarius';
+import { createHealthApi } from 'health-codec/api';
+import { clariusRawDevice } from 'health-codec/files/clarius';
 
-const api = createHealthApi({scan: clariusRawDevice({kind: 'rf',
-  open: ({file}, signal) => ({input: file}),
-})});
-const scan = await api.device('scan').start({file: selectedFile});
+const api = createHealthApi({
+  scan: clariusRawDevice({
+    kind: 'rf',
+    open: ({ file }, signal) => ({ input: file }),
+  }),
+});
+const scan = await api.device('scan').start({ file: selectedFile });
 const image = await scan.getImaging();
 if (image.status === 'ok' && image.data.imaging) {
   console.log(image.data.imaging.samples); // Native signed16 digital counts.

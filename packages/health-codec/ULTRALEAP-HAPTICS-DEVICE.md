@@ -3,25 +3,32 @@
 `health-codec-node/ultraleap-haptics/device` provides the canonical `ultraleapHapticsDevice` factory over the optional SDK 4.1.1 Windows x64 HDK-REC192 [native owner](../health-codec-node/ULTRALEAP-HAPTICS.md). Registration is inert: it validates and snapshots only this device's configuration. `start()` starts its isolated native process. Python, the trusted compatible SDK library, adjacent dependencies and device access remain explicit external requirements; nothing is installed or downloaded automatically. STRATOS SDK 2 access remains separately gated.
 
 ```js
-import {createHealthApi, consumeHealthStream} from 'health-codec/api';
-import {ultraleapHapticsDevice} from 'health-codec-node/ultraleap-haptics/device';
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { ultraleapHapticsDevice } from 'health-codec-node/ultraleap-haptics/device';
 
-const bytes = text => new TextEncoder().encode(text); // known ASCII identities only
-const api = createHealthApi({haptics: ultraleapHapticsDevice({
-  pythonExecutable: 'C:/Python311/python.exe',
-  libraryPath: 'C:/approved-sdk/ulhaptics.dll', // actual compatible DLL path
-  profile: 'ultraleap-haptics-4.1.1-windows-x64-hdk-rec192',
-  selection: {
-    kind: 'device', candidateIndex: 0,
-    identifier: bytes('EXACT SDK IDENTIFIER'),
-    modelName: bytes('HDK-REC192'), serialNumber: bytes('YOUR SERIAL'),
-  },
-  mode: 'nonemitting-monitor', historyMode: 'peek', historyCapacity: 256,
-  onObservation: async (observation, {signal}) => {
-    // Optional: await your storage/processing. Observe signal for cancellation.
-    // observation.reading preserves the entire original native history response.
-  },
-})});
+const bytes = (text) => new TextEncoder().encode(text); // known ASCII identities only
+const api = createHealthApi({
+  haptics: ultraleapHapticsDevice({
+    pythonExecutable: 'C:/Python311/python.exe',
+    libraryPath: 'C:/approved-sdk/ulhaptics.dll', // actual compatible DLL path
+    profile: 'ultraleap-haptics-4.1.1-windows-x64-hdk-rec192',
+    selection: {
+      kind: 'device',
+      candidateIndex: 0,
+      identifier: bytes('EXACT SDK IDENTIFIER'),
+      modelName: bytes('HDK-REC192'),
+      serialNumber: bytes('YOUR SERIAL'),
+    },
+    mode: 'nonemitting-monitor',
+    historyMode: 'peek',
+    historyCapacity: 256,
+    onObservation: async (observation, { signal }) => {
+      // Optional: await your storage/processing. Observe signal for cancellation.
+      // observation.reading preserves the entire original native history response.
+    },
+  }),
+});
+
 try {
   const board = await api.start('haptics');
   const profile = await board.getProfile();
@@ -29,13 +36,17 @@ try {
   if (result.status === 'ok') {
     console.log(result.data.activity.points, result.raw.reading.raw);
   }
-  await consumeHealthStream(board.stream('activity'), async result => {
+  await consumeHealthStream(board.stream('activity'), async (result) => {
     // Await downstream processing; false ends this stream and keeps setup alive.
     return false;
   });
   console.log(await board.command('status'));
-  console.log(await board.api.connection().api.ulh_device_get_firmware_versions());
-} finally { await api.close(); }
+  console.log(
+    await board.api.connection().api.ulh_device_get_firmware_versions(),
+  );
+} finally {
+  await api.close();
+}
 ```
 
 The candidate index and all three expected identity byte strings are required for physical selection. Identity is available only after opening that candidate and is checked before telemetry. Opaque non-UTF-8 bytes must be supplied directly as `Uint8Array`. There is no open-all search or absent-device fallback. An SDK mock instead requires an explicit `selection: {kind: 'sdk-mock', modelName, serialNumber}` and remains labeled as such. SDK identity checks are not independent physical acceptance.

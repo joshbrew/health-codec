@@ -9,12 +9,21 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomLpm311Device } from 'health-codec/local/viatom/lpm311';
 
 const analyzer = createHealthApi({
-  analyzer: viatomLpm311Device({ lipids: true, events: true, profile: true }, {
-    profile: 'lpm311-sdk139', startup: 'request-data',
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-    source: { targetUserId: userId, connectionId: sessionId,
-      deviceId: selectedDevice.id, transport: 'ble' },
-  }),
+  analyzer: viatomLpm311Device(
+    { lipids: true, events: true, profile: true },
+    {
+      profile: 'lpm311-sdk139',
+      startup: 'request-data',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      source: {
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+        transport: 'ble',
+      },
+    },
+  ),
 }).device('analyzer');
 await analyzer.start({}); // Subscribe, then one delayed source data request.
 const result = await analyzer.getLipids();

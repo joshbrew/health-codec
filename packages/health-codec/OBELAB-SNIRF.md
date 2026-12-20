@@ -7,19 +7,24 @@ The host supplies an authorized, immutable recording and the exact native Subjec
 ## A few lines in Node
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {nirsitSnirfDevice} from 'health-codec-node/obelab/snirf';
+import { createHealthApi } from 'health-codec/api';
+import { nirsitSnirfDevice } from 'health-codec-node/obelab/snirf';
 
-const head = createHealthApi({head:nirsitSnirfDevice({
-  path:approvedAbsolutePath,
-  subject:'/nirs1', // mandatory when the file has multiple subjects
-  expected:{subjectId:permittedNativeSubjectId},
-  batchRows:256,
-})}).device('head');
+const head = createHealthApi({
+  head: nirsitSnirfDevice({
+    path: approvedAbsolutePath,
+    subject: '/nirs1', // mandatory when the file has multiple subjects
+    expected: { subjectId: permittedNativeSubjectId },
+    batchRows: 256,
+  }),
+}).device('head');
+
 try {
   await head.start({});
   for await (const r of head.stream('nirs')) consume(r.data.nirs, r.raw);
-} finally { await head.disconnect(); }
+} finally {
+  await head.disconnect();
+}
 ```
 
 Install the optional `h5wasm@0.10.3` peer on the host when using this Node route. Its HDF5 runtime loads inside one owned file worker on start. Import/construction performs no I/O and works without that peer. The core entry instead accepts `open(input, signal)` returning a fresh owned `SnirfRecording`, so a browser or another trusted HDF5 backend can use the same common handle without the Node package. No manufacturer SDK, analysis executable, MATLAB runtime or recording is bundled.

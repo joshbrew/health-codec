@@ -29,26 +29,48 @@ import { nirsDevice } from 'health-codec-node/nirs';
 const optical = nirsDevice({
   uid: observedUid,
   channels: [
-    { key: 'channel:0', quantity: 'intensity', unit: 'counts',
-      wavelengthNm: 760, sourceId: 'S1', detectorId: 'D1' },
-    { key: 'channel:1', quantity: 'intensity', unit: 'counts',
-      wavelengthNm: 850, sourceId: 'S1', detectorId: 'D1' },
+    {
+      key: 'channel:0',
+      quantity: 'intensity',
+      unit: 'counts',
+      wavelengthNm: 760,
+      sourceId: 'S1',
+      detectorId: 'D1',
+    },
+    {
+      key: 'channel:1',
+      quantity: 'intensity',
+      unit: 'counts',
+      wavelengthNm: 850,
+      sourceId: 'S1',
+      detectorId: 'D1',
+    },
   ],
-  probe: { lengthUnit: 'mm',
+  probe: {
+    lengthUnit: 'mm',
     sources: [{ id: 'S1', position: [0, 0, 0] }],
-    detectors: [{ id: 'D1', position: [30, 0, 0] }] },
+    detectors: [{ id: 'D1', position: [30, 0, 0] }],
+  },
 });
 const health = createHealthApi({ head: optical });
 const head = health.device('head');
+
 try {
-  const setup = await head.setup({ libraryPath, source: authorizedSource,
-    batchSamples: 128, capacitySamples: 4096 });
-  if (setup.status !== 'ready') throw new Error('Optical inlet unavailable');
+  const setup = await head.setup({
+    libraryPath,
+    source: authorizedSource,
+    batchSamples: 128,
+    capacitySamples: 4096,
+  });
+  if (setup.status !== 'ready')
+    throw new Error('Optical inlet unavailable');
   const reading = await head.getNirs();
   if (reading.status === 'ok') {
     consume(reading.data.nirs.channels, reading.raw);
   }
-} finally { await head.disconnect(); }
+} finally {
+  await head.disconnect();
+}
 ```
 
 The chosen numeric values, wavelengths and geometry above are illustrative,
@@ -80,9 +102,15 @@ estimate is supplied by this transport layer.
 
 ```js
 import { nirsGatewayDevice } from 'health-codec/local/nirs';
-const head = createHealthApi({ head: nirsGatewayDevice(mapping) }).device('head');
-await head.setup({ url: gatewayUrl, token: authorizedToken,
-  streamId: approvedGatewayStream });
+
+const head = createHealthApi({ head: nirsGatewayDevice(mapping) }).device(
+  'head',
+);
+await head.setup({
+  url: gatewayUrl,
+  token: authorizedToken,
+  streamId: approvedGatewayStream,
+});
 const reading = await head.getNirs();
 await head.disconnect();
 ```

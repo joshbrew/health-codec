@@ -3,29 +3,34 @@
 Stage3 adds an inert,typed common device definition over the [optional native monitoring host](FORCE-DIMENSION-MONITORING.md). Register only this device and choose the native readers your app needs. The [pure core toolbox](FORCE-DIMENSION.md) remains independent;[server hosting](FORCE-DIMENSION-SERVER.md) completes the selected baseline4/4.
 
 ```js
-import {createHealthApi,consumeHealthStream} from 'health-codec/api';
-import {forceDimensionDevice} from 'health-codec-node/force-dimension/device';
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { forceDimensionDevice } from 'health-codec-node/force-dimension/device';
 
-const health=createHealthApi({
-  board:forceDimensionDevice({
-    pythonExecutable:'/absolute/path/to/python3',
-    libraryPath:'/absolute/path/to/libdhd.so',
-    selection:{index:0,serialNumber:12345},
-    mode:'brake-monitor',
-    operations:['dhdGetPosition','dhdGetForceAndTorque','dhdGetStatus'],
+const health = createHealthApi({
+  board: forceDimensionDevice({
+    pythonExecutable: '/absolute/path/to/python3',
+    libraryPath: '/absolute/path/to/libdhd.so',
+    selection: { index: 0, serialNumber: 12345 },
+    mode: 'brake-monitor',
+    operations: ['dhdGetPosition', 'dhdGetForceAndTorque', 'dhdGetStatus'],
   }),
 });
+
 try {
-  const board=await health.start('board');
-  const profile=await board.getProfile();
-  const reading=await board.getForce();
-  if(reading.status==='ok'){
-    const native=reading.data.force.dhdGetForceAndTorque;
-    if(native.kind==='success')console.log(native.outputs,native.cached);
+  const board = await health.start('board');
+  const profile = await board.getProfile();
+  const reading = await board.getForce();
+  if (reading.status === 'ok') {
+    const native = reading.data.force.dhdGetForceAndTorque;
+    if (native.kind === 'success')
+      console.log(native.outputs, native.cached);
   }
   // Familiar metric aggregation;each metric retains native call names/outputs.
-  const grouped=await board.getData({force:undefined,torque:undefined});
-  await consumeHealthStream(board.stream('activity'),async sample=>{
+  const grouped = await board.getData({
+    force: undefined,
+    torque: undefined,
+  });
+  await consumeHealthStream(board.stream('activity'), async (sample) => {
     await saveToYourApp(sample); // Your callback controls demand.
     return false; // Ends this consumer after one sample;does not disconnect.
   });
@@ -57,9 +62,9 @@ The generic envelope groups data as `{activity:{...}}`, `{force:{...}}` or `{tor
 ## Native escape hatch
 
 ```js
-const native=board.api.connection();
-const position=await native.api.dhdGetPosition();
-const batch=await native.readBatch(['dhdGetPosition','dhdGetStatus']);
+const native = board.api.connection();
+const position = await native.api.dhdGetPosition();
+const batch = await native.readBatch(['dhdGetPosition', 'dhdGetStatus']);
 ```
 
 This is the original typed native connection,including only the configured native methods. It retains `ready`, `metadata`, `stats`, `closedPromise`,close receipts and ordered native batches. Native calls through this escape hatch bypass the common observation callback/counters. Do not interleave them with an active common consumer:the native process owns one IPC credit. The common layer does not hide more device features or substitute a separate native API implementation. Wider expert/diagnostic/DRD/actuator operations remain outside this selected monitoring backend.

@@ -16,8 +16,8 @@ byte decoding still needs a verified protocol;this route uses the installed C AP
 ## Minimal common workflow
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { brainAccessSdkDevice } from "health-codec-node/brainaccess/sdk";
+import { createHealthApi } from 'health-codec/api';
+import { brainAccessSdkDevice } from 'health-codec-node/brainaccess/sdk';
 
 const board = createHealthApi({
   board: brainAccessSdkDevice(
@@ -31,22 +31,23 @@ const board = createHealthApi({
         targetUserId: ownerId,
         connectionId: sessionId,
         deviceId: selected.id,
-        transport: "native",
+        transport: 'native',
       },
       channels: [
-        { channelId: 1, label: "C3" },
-        { channelId: 2, label: "C4" },
+        { channelId: 1, label: 'C3' },
+        { channelId: 2, label: 'C4' },
       ],
     },
   ),
-}).device("board");
+}).device('board');
 
 await board.start({});
+
 try {
   const profile = await board.getProfile(); // no callback consumed
   const status = await board.api.connection().getStatus();
-  for await (const result of board.stream("eeg")) {
-    if (result.status !== "ok") break;
+  for await (const result of board.stream('eeg')) {
+    if (result.status !== 'ok') break;
     consume(result.data.eeg.channels, result.raw.rows);
     if (finished()) break;
   }
@@ -100,14 +101,14 @@ import {
   inspectBrainAccessRuntime,
   inspectBrainAccessDevice,
   discoverBrainAccessSdk,
-} from "health-codec-node/brainaccess/sdk";
+} from 'health-codec-node/brainaccess/sdk';
 
 const runtime = { pythonExecutable, libraryPath };
 const abi = await inspectBrainAccessRuntime(runtime); // version/symbols;no core init
 const found = await discoverBrainAccessSdk(runtime); // explicit native Bluetooth scan
 const selected = await inspectBrainAccessDevice({
   ...runtime,
-  deviceName: "BA TEST 007", // replace with your selected actual broadcast name
+  deviceName: 'BA TEST 007', // replace with your selected actual broadcast name
 });
 saveSelection(selected.deviceInfo.serialNumber, selected.features);
 ```
@@ -255,18 +256,18 @@ const definition = brainAccessSdkDevice(
   { eeg: [1, 2] },
   {
     ...pinnedOptions,
-    controls: ["stream", "annotate", "charging"], // literal grants -> exact methods
+    controls: ['stream', 'annotate', 'charging'], // literal grants -> exact methods
     channels: [
-      { channelId: 1, label: "C3", gain: 8, bias: true },
-      { channelId: 2, label: "C4", gain: 8 },
+      { channelId: 1, label: 'C3', gain: 8, bias: true },
+      { channelId: 2, label: 'C4', gain: 8 },
     ],
     coreConfig: { chunkSize: 25, enableLogs: false },
   },
 );
-const board = createHealthApi({ board: definition }).device("board");
+const board = createHealthApi({ board: definition }).device('board');
 await board.start({});
 const native = board.api.connection();
-await native.annotate("session marker");
+await native.annotate('session marker');
 const paused = await native.pause();
 const resumed = await native.resume();
 const settings = await native.setChargingSettings({

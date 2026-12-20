@@ -15,29 +15,30 @@ These are external device wire modes. Applications receive the existing authorit
 The same public import now also owns a separate read-only **7500/7500FO ASCII route**. It does not reinterpret either model as an OEM III binary device. The manufacturer’s [7500 manual](https://www.nonin.com/wp-content/uploads/7500-English.pdf), PDF page 28 / numbered 22, and [7500FO manual](https://www.nonin.com/wp-content/uploads/Model-7500FO_Operators-Manual_11MAR24.pdf), PDF page 31 / numbered 25, specify 9600 baud, 8 data bits, 2 stop bits, CRLF lines, one reported reading per second and a trailing asterisk event marker. Their model/date/time startup header is mentioned without a complete grammar. Exact source hashes/pages are in [machine coverage](nonin-coverage.json); PDFs/rendered pages remain temporary research material.
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { nonin7500Device } from "health-codec/local/nonin";
-import { openSerialBytePort } from "health-codec/local/serial-port";
+import { createHealthApi } from 'health-codec/api';
+import { nonin7500Device } from 'health-codec/local/nonin';
+import { openSerialBytePort } from 'health-codec/local/serial-port';
 
 const native = await navigator.serial.requestPort(); // user gesture
 const monitor = createHealthApi({
-  monitor: nonin7500Device("7500FO", {
-    source: { targetUserId, connectionId, deviceId, transport: "serial" },
+  monitor: nonin7500Device('7500FO', {
+    source: { targetUserId, connectionId, deviceId, transport: 'serial' },
     openPort: (signal) =>
       openSerialBytePort(native, {
         baudRate: 9600,
         dataBits: 8,
         stopBits: 2,
-        parity: "none",
-        flowControl: "none",
+        parity: 'none',
+        flowControl: 'none',
         signal,
       }),
   }),
-}).device("monitor");
+}).device('monitor');
 await monitor.start({});
+
 try {
   const reading = await monitor.getHeartRate();
-  if (reading.status === "ok") {
+  if (reading.status === 'ok') {
     consume(reading.data.heartRate, reading.raw); // native token/value, no transmitted validity bit
   }
 } finally {
@@ -73,28 +74,28 @@ The shared Web Serial helper now accepts explicit dataBits 7|8, stopBits 1|2, pa
 The host selects an authorized physical port and configures the actual device to the matching output mode. The documented UART settings are **9600 baud, 8 data bits, no parity, 1 stop bit, no flow control**. This adapter does not write a mode/start/stop command, change firmware or scan for devices.
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { noninDevice } from "health-codec/local/nonin";
-import { openSerialBytePort } from "health-codec/local/serial-port";
+import { createHealthApi } from 'health-codec/api';
+import { noninDevice } from 'health-codec/local/nonin';
+import { openSerialBytePort } from 'health-codec/local/serial-port';
 
 // Call the browser chooser in a user gesture. Port permissions stay host-owned.
 const native = await navigator.serial.requestPort();
 const pulse = createHealthApi({
   pulse: noninDevice(7, {
     source: {
-      targetUserId: "consented-user",
-      connectionId: "clinic-link",
-      deviceId: "configured-oem3",
-      transport: "serial",
+      targetUserId: 'consented-user',
+      connectionId: 'clinic-link',
+      deviceId: 'configured-oem3',
+      transport: 'serial',
     },
     openPort: () => openSerialBytePort(native, { baudRate: 9600 }),
   }),
-}).device("pulse");
+}).device('pulse');
 
 await pulse.start({}); // Link ready; first getter verifies actual incoming packets.
 try {
   const reading = await pulse.getPpg();
-  if (reading.status === "ok") {
+  if (reading.status === 'ok') {
     console.log(reading.data.ppg.samples); // Uint16Array; format 2 instead yields Uint8Array.
     console.log(reading.data.ppg.statuses); // Quality for each native sample.
     console.log(reading.raw.packet.raw); // All 125 original bytes.
@@ -111,8 +112,10 @@ Each getter/stream pull consumes the **next** packet. Sequential `getPpg()`, `ge
 Without the common coordinator:
 
 ```js
-import { connectNonin } from "health-codec/local/nonin";
+import { connectNonin } from 'health-codec/local/nonin';
+
 const connection = await connectNonin({ format: 7, source, openPort });
+
 try {
   const batch = await connection.read();
   // batch.packet holds every native reading, sample, flag and raw byte.
@@ -130,11 +133,12 @@ No imports start workers, open ports or download software. The pure decoder and 
 For Node, reuse the optional existing worker server with a trusted registration module. [Runnable registration](../health-codec-node/examples/nonin-devices.mjs) takes host-owned `HEALTH_CODEC_NONIN_HOST`, `HEALTH_CODEC_NONIN_PORT` and `HEALTH_CODEC_NONIN_OWNER` environment values for an already-configured UART-to-TCP bridge. It uses only Node built-ins and `health-codec-node/ports`, with no serial SDK:
 
 ```js
-import { startHealthDemoWorker } from "health-codec-node/server";
+import { startHealthDemoWorker } from 'health-codec-node/server';
+
 const host = await startHealthDemoWorker({
-  moduleUrl: new URL("./nonin-devices.mjs", import.meta.url),
+  moduleUrl: new URL('./nonin-devices.mjs', import.meta.url),
   ownerId: process.env.HEALTH_CODEC_NONIN_OWNER,
-  deviceIds: ["pulse"],
+  deviceIds: ['pulse'],
   allowedOrigins: [],
   sockets: false,
 });

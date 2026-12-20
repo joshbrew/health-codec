@@ -4,21 +4,24 @@ Stage1/4 implements independent browser/Node-compatible packet tools and a pinne
 
 ```js
 import {
-  decodeNovintFalconFrame,NovintFalconFrameDecoder,
-  decodeNovintFalconUsbPacket,encodeNovintFalconCommand,novintFalconContract,
+  decodeNovintFalconFrame,
+  NovintFalconFrameDecoder,
+  decodeNovintFalconUsbPacket,
+  encodeNovintFalconCommand,
+  novintFalconContract,
 } from 'health-codec/local/novint-falcon';
 
 // Payload supplied by your explicitly configured transport,after FTDI status removal.
-const parser=new NovintFalconFrameDecoder();
-for(const frame of parser.push(payloadBytes)){
-  console.log(frame.encoders,frame.gripMask,frame.homingMask,frame.raw);
+const parser = new NovintFalconFrameDecoder();
+for (const frame of parser.push(payloadBytes)) {
+  console.log(frame.encoders, frame.gripMask, frame.homingMask, frame.raw);
 }
 // If this is exactly one raw native USB transfer (2..64 bytes):
-const usb=decodeNovintFalconUsbPacket(rawUsbTransfer);
-const frames=parser.push(usb.payload); // usb.modemStatus remains available separately.
+const usb = decodeNovintFalconUsbPacket(rawUsbTransfer);
+const frames = parser.push(usb.payload); // usb.modemStatus remains available separately.
 
 // Pure data construction only;this function sends nothing.
-const zeroPacket=encodeNovintFalconCommand({motorCommands:[0,0,0]});
+const zeroPacket = encodeNovintFalconCommand({ motorCommands: [0, 0, 0] });
 ```
 
 The public entry has no FTDI,libusb,libnifalcon,firmware,Node or worker dependency. You can register the decoder in your own serial/USB pipeline without installing a backend. Drivers/firmware/permissions remain transport-specific;the bytes alone do not establish a browser-accessible device or a calibrated measurement.

@@ -8,6 +8,8 @@
 
 All 16 native voxel types, metadata and finite reads. Actual producer/platform and clinical imaging acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { niftiDevice } from "health-codec/files/nifti"
 ~~~
@@ -25,19 +27,22 @@ import { niftiDevice } from "health-codec/files/nifti"
 `health-codec/files/nifti` is an independent, dependency-free read-only NIfTI-1/2 reader. `health-codec-node/nifti` adds an owned file worker using Node built-ins. These are file formats, not scanner drivers: a dataset can contain anatomical images, fMRI, statistical maps, vectors, complex values or other producer-defined data. The intent and native metadata remain authoritative.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {niftiDevice} from 'health-codec-node/nifti';
+import { createHealthApi } from 'health-codec/api';
+import { niftiDevice } from 'health-codec-node/nifti';
 
-const scan = createHealthApi({scan: niftiDevice()}).device('scan');
-await scan.setup({path: '/host/authorized/scan.nii'});
+const scan = createHealthApi({ scan: niftiDevice() }).device('scan');
+await scan.setup({ path: '/host/authorized/scan.nii' });
+
 try {
-  const result = await scan.getImaging({start: 0n, count: 4096});
+  const result = await scan.getImaging({ start: 0n, count: 4096 });
   if (result.status === 'ok') use(result.data.imaging); // Same native block as result.raw.
   for await (const result of scan.stream('imaging')) {
     if (result.status === 'ok') await consume(result.data.imaging);
   } // Finite, x-fastest linear blocks; no polling or background prefetch.
   const header = scan.api.connection().manifest.header;
-} finally { await scan.disconnect(); }
+} finally {
+  await scan.disconnect();
+}
 ```
 
 Paths must be absolute and authorized by the host. Windows absolute paths work too. Paired files require both `path: '/host/scan.hdr'` and `imagePath: '/host/scan.img'`. The reader never searches sibling paths, follows an auxiliary filename, scans directories, fetches URLs or chooses files from patient metadata. The host must enforce path permissions, symlink policy and file immutability while open. Opening a local path does not establish patient identity or consent.
@@ -45,13 +50,21 @@ Paths must be absolute and authorized by the host. Windows absolute paths work t
 ## Browser and direct file access
 
 ```js
-import {openNifti, niftiBlobSource, niftiValues, niftiAffine} from 'health-codec/files/nifti';
+import {
+  openNifti,
+  niftiBlobSource,
+  niftiValues,
+  niftiAffine,
+} from 'health-codec/files/nifti';
+
 const recording = await openNifti(niftiBlobSource(selectedFile)); // Browser File or Blob.
 try {
-  const block = await recording.readVoxels({start: 0n, count: 128});
+  const block = await recording.readVoxels({ start: 0n, count: 128 });
   const native = niftiValues(block); // Explicit owned typed copy; no scaling.
   const affine = niftiAffine(recording.manifest.header, 'sform'); // Explicit choice; may throw.
-} finally { await recording.close(); }
+} finally {
+  await recording.close();
+}
 ```
 
 The core accepts any `NiftiSource = {size, read(offset,length,signal), close()}`. Sizes and file positions must be safe nonnegative JS integers. Reads must return the exact requested range and honor cancellation. `openNifti` owns its supplied source(s), closes them on initialization failure, and rejects reads after close. Source errors can retain the host's own detail; the Node worker exposes only fixed error codes. A custom source must arrange its own I/O deadlines and actually cancel pending I/O when closed. `niftiBlobSource` reads slices, releases its Blob reference on close and fences late replies; a running `Blob.arrayBuffer()` cannot itself be interrupted. Use your own Web Worker when CPU isolation is needed in a browser; no browser worker starts implicitly.

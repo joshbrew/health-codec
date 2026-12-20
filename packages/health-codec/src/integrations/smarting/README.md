@@ -8,6 +8,8 @@
 
 Actual liblsl/worker proofs and standard synthetic recordings. Real vendor exports, publisher/quality schema and hardware pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { smartingLslSourceDevice } from "health-codec/local/smarting"
 import { smartingLslDevice } from "health-codec-node/smarting"

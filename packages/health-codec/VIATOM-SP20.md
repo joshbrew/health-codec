@@ -15,24 +15,42 @@ The manufacturer SDK initiates its encryption workflow and clock synchronization
 ## Compact common workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomSp20Device} from 'health-codec/local/viatom/sp20';
+import { createHealthApi } from 'health-codec/api';
+import { viatomSp20Device } from 'health-codec/local/viatom/sp20';
 
-const ox=createHealthApi({
-  ox:viatomSp20Device({oxygenSaturation:true,heartRate:true,ppg:true,temperature:true,events:true},{
-    profile:'sp20-sdk139',model:'SP-20-WPS',device:authorizedDevice,
-    expectedDeviceId:authorizedDevice.id,
-    expectedSerialPayload:knownFullNativeSerialReply,
-    expectedInfoPayload:knownFullNativeInfoReply,
-    source:{targetUserId:'owner',connectionId:'session',
-      deviceId:authorizedDevice.id,transport:'bluetooth'},
-    streams:{parameters:true,wave:true}, // Optional explicit feed controls.
-  }),
+const ox = createHealthApi({
+  ox: viatomSp20Device(
+    {
+      oxygenSaturation: true,
+      heartRate: true,
+      ppg: true,
+      temperature: true,
+      events: true,
+    },
+    {
+      profile: 'sp20-sdk139',
+      model: 'SP-20-WPS',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedSerialPayload: knownFullNativeSerialReply,
+      expectedInfoPayload: knownFullNativeInfoReply,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'session',
+        deviceId: authorizedDevice.id,
+        transport: 'bluetooth',
+      },
+      streams: { parameters: true, wave: true }, // Optional explicit feed controls.
+    },
+  ),
 }).device('ox');
 await ox.start({});
+
 try {
-  for await(const packet of ox.stream('events'))await consume(packet.raw);
-} finally {await ox.disconnect();}
+  for await (const packet of ox.stream('events')) await consume(packet.raw);
+} finally {
+  await ox.disconnect();
+}
 ```
 
 Supply exactly one already authorized browser/Capacitor-compatible `device` or injected `openLink(signal,fail)` from the host's chosen BLE provider. Imports start no chooser,scan,login,backend download or timer. Platform/device/patient permissions remain with the host;`targetUserId` associates data with an application account and is not authenticated by the sensor.

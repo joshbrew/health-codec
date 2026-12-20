@@ -7,24 +7,36 @@ This is the Checkme **LE** file profile. Checkme Pro/Plus/Lite, Checkme Pod/WPS,
 ## Compact use
 
 ```ts
-import { createHealthApi } from "health-codec/api";
+import { createHealthApi } from 'health-codec/api';
 import {
   viatomCheckmeLeLogDevice,
   viatomCheckmeLeRecordingDevice,
-} from "health-codec/local/viatom";
+} from 'health-codec/local/viatom';
 
 const health = createHealthApi({
-  checks: viatomCheckmeLeLogDevice({ heartRate: true, oxygenSaturation: true, profile: true }, {
-    profile: "checkme-le-fixed-records-v1", kind: "daily-check", checksum: "preserve",
-    source, open: signal => loadAuthorizedDailyChecks(signal),
-  }),
-  ecg: viatomCheckmeLeRecordingDevice({ ecg: true, heartRate: true, profile: true }, {
-    profile: "checkme-le-ecg-21-v1", checksum: "preserve",
-    source, open: signal => loadAuthorizedEcgFile(signal),
-  }),
+  checks: viatomCheckmeLeLogDevice(
+    { heartRate: true, oxygenSaturation: true, profile: true },
+    {
+      profile: 'checkme-le-fixed-records-v1',
+      kind: 'daily-check',
+      checksum: 'preserve',
+      source,
+      open: (signal) => loadAuthorizedDailyChecks(signal),
+    },
+  ),
+  ecg: viatomCheckmeLeRecordingDevice(
+    { ecg: true, heartRate: true, profile: true },
+    {
+      profile: 'checkme-le-ecg-21-v1',
+      checksum: 'preserve',
+      source,
+      open: (signal) => loadAuthorizedEcgFile(signal),
+    },
+  ),
 });
-const ecg = health.device("ecg");
+const ecg = health.device('ecg');
 await ecg.start({});
+
 try {
   const waveform = await ecg.getEcg();
   const rates = await ecg.getHeartRate(); // independent 1 Hz cursor

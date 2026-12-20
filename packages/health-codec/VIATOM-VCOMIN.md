@@ -9,12 +9,20 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomVcominDevice } from 'health-codec/local/viatom/vcomin';
 
 const meter = createHealthApi({
-  meter: viatomVcominDevice({ heartRate: true, events: true, profile: true }, {
-    profile: 'vcomin-sdk139',
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-    source: { targetUserId: userId, connectionId: sessionId,
-      deviceId: selectedDevice.id, transport: 'ble' },
-  }),
+  meter: viatomVcominDevice(
+    { heartRate: true, events: true, profile: true },
+    {
+      profile: 'vcomin-sdk139',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      source: {
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+        transport: 'ble',
+      },
+    },
+  ),
 }).device('meter');
 await meter.start({}); // Notification subscription only;zero native writes.
 const next = await meter.getHeartRate();

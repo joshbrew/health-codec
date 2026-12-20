@@ -8,6 +8,8 @@
 
 Shared source/software baseline checked. Region/model differences, private BLE/cloud/export and physical acceptance remain.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { oppoHealthDevice } from "health-codec/local/oppo"
 ~~~
@@ -18,7 +20,7 @@ import { oppoHealthDevice } from "health-codec/local/oppo"
 
 `health-codec/local/oppo` supplies one observed native-store profile over the existing canonical Health Connect/HealthKit client and common coordinator. Exact publisher/type observation is required. The iOS app listing documents steps written to Apple Health and calories read from it; pairing/in-app values do not imply every metric is exported. Getters retain concrete native types and full `.api`.
 
-Global Wear OS models can use the independently selected existing Wear companion;supported OHealth workout transfer can use the separate existing Strava adapter. China/legacy/S/Free/Band/OEM models and private cloud/radio/archive routes remain distinct. No platform SDK,cloud client,Wear backend,radio or other profile is forced by the phone-history import.
+Global Wear OS models can use the independently selected existing Wear companion;supported OHealth workout transfer can use the separate existing Strava adapter. China/earlier/S/Free/Band/OEM models and private cloud/radio/archive routes remain distinct. No platform SDK,cloud client,Wear backend,radio or other profile is forced by the phone-history import.
 
 <!-- generated driver guide -->
 
@@ -29,24 +31,27 @@ Selected public software/source review **3/3 complete**, overall **partial/gated
 ## Few-line phone-history setup
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {oppoHealthDevice} from 'health-codec/local/oppo';
-// In a separately selected native host:
-import {createCapacitorHealthBridge} from 'health-codec-native';
+import { createHealthApi } from 'health-codec/api';
+import { oppoHealthDevice } from 'health-codec/local/oppo';
 
-const watch = createHealthApi({watch: oppoHealthDevice({
-  provider: 'health-connect', // use 'healthkit' for actually published Apple records
-  bridge: createCapacitorHealthBridge(),
-  targetUserId: authorizedLocalParticipantId,
-  deviceId: stableLogicalPhoneStoreId,
-  connectionId: crypto.randomUUID(),
-  originAppIds: observedOHealthOrHeyTapPublisherIds,
-  records: {steps: 'steps'},
-})}).device('watch');
+// In a separately selected native host:
+import { createCapacitorHealthBridge } from 'health-codec-native';
+
+const watch = createHealthApi({
+  watch: oppoHealthDevice({
+    provider: 'health-connect', // use 'healthkit' for actually published Apple records
+    bridge: createCapacitorHealthBridge(),
+    targetUserId: authorizedLocalParticipantId,
+    deviceId: stableLogicalPhoneStoreId,
+    connectionId: crypto.randomUUID(),
+    originAppIds: observedOHealthOrHeyTapPublisherIds,
+    records: { steps: 'steps' },
+  }),
+}).device('watch');
 
 // Explicit user access flow; omit requestPermissions to check without prompting.
-await watch.start({requestPermissions: true});
-const steps = await watch.getSteps({fromTimeMs, toTimeMs});
+await watch.start({ requestPermissions: true });
+const steps = await watch.getSteps({ fromTimeMs, toTimeMs });
 if (steps.status === 'ok') consume(steps.data.steps); // canonical native page
 await watch.disconnect();
 ```
@@ -90,19 +95,30 @@ Existing native source filtering and version2 cursor scope prevent a cursor/page
 
 Selected documented international Watch X/X2/X2 Mini/X3 models can use the existing [Wear client/optional companion](../../../WEAR.md), subject to actual runtime compatibility. Import `createWearClient` from `health-codec/local/wear` and `wearDevice` from the isolated `health-codec/local/wear/device`; install `health-codec-wear` only for that chosen native route. There is no `oppoWearDevice` alias or new native backend.
 
-Select a nearby node explicitly, inspect capabilities/grants, arm the foreground companion and choose only actual supported streams. The Android provider discovers accelerometer (including gravity), separate linear acceleration, gyro, magnetometer, pressure and HR estimates. Existing code chooses legacy/body versus API36/target36 granular HR permission, uses a HandlerThread and copies Android's reused event values once into bounded queues. Sensor availability/permission is not implied by a model name. The companion's actual minimum is Android API30; original Wear OS2-era pairing does not establish compatibility with this current companion.
+Select a nearby node explicitly, inspect capabilities/grants, arm the foreground companion and choose only actual supported streams. The Android provider discovers accelerometer (including gravity), separate linear acceleration, gyro, magnetometer, pressure and HR estimates. Existing code chooses earlier/body versus API36/target36 granular HR permission, uses a HandlerThread and copies Android's reused event values once into bounded queues. Sensor availability/permission is not implied by a model name. The companion's actual minimum is Android API30; original Wear OS2-era pairing does not establish compatibility with this current companion.
 
 ```ts
-import {createHealthApi, consumeHealthStream} from 'health-codec/api';
-import {wearDevice} from 'health-codec/local/wear/device';
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { wearDevice } from 'health-codec/local/wear/device';
+
 // native is your explicitly created Wear client; nodeId/capabilities were selected/checked.
-const live = createHealthApi({live: wearDevice(native, {
-  accelerometer: ['android.accelerometer'],
-})}).device('live');
-await live.start({nodeId, streams:['android.accelerometer'], source: authorizedSource});
-await consumeHealthStream(live.stream('accelerometer', {signal}), async result => {
-  if (result.status === 'ok') await consumeNativeBatch(result.data.accelerometer);
+const live = createHealthApi({
+  live: wearDevice(native, {
+    accelerometer: ['android.accelerometer'],
+  }),
+}).device('live');
+await live.start({
+  nodeId,
+  streams: ['android.accelerometer'],
+  source: authorizedSource,
 });
+await consumeHealthStream(
+  live.stream('accelerometer', { signal }),
+  async (result) => {
+    if (result.status === 'ok')
+      await consumeNativeBatch(result.data.accelerometer);
+  },
+);
 await live.disconnect();
 ```
 

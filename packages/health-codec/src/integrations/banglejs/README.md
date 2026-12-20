@@ -8,6 +8,8 @@
 
 Companion, timestamps and credited transport implemented. Real watch/firmware acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { bangleDevice } from "health-codec/api/local"
 ~~~
@@ -57,7 +59,7 @@ const watch = await connectBangle({
     await consumeLocally(batch);
   },
   onError: showError,
-  onDisconnect: showDisconnect
+  onDisconnect: showDisconnect,
 });
 console.log(watch.capabilities); // board, firmware, streams, callback clock, lease
 await watch.start(['ppg', 'accelerometer']); // choose from capabilities.streams
@@ -80,7 +82,7 @@ An injected `transport` provides a stable `deviceId`, optional `deviceName`, tra
 | `pressure` | `pressure` | `temperature`: °C; `pressure`: hPa; `altitude`: metres |
 | `heartRate` | `HRM` | `bpm`: BPM; `confidence`: % |
 
-Magnetic counts are not relabeled as calibrated microtesla. Values retain floating-point fractions and signed ranges; the new wire protocol uses float64 for timestamps and values, avoiding the legacy integer scaling/truncation. Missing/nonfinite sensor fields become NaN with `invalidValues` counted. No missing value is replaced with zero. Heading/estimates can be unavailable even when raw axes/PPG are present.
+Magnetic counts are not relabeled as calibrated microtesla. Values retain floating-point fractions and signed ranges; the new wire protocol uses float64 for timestamps and values, avoiding the earlier integer scaling/truncation. Missing/nonfinite sensor fields become NaN with `invalidValues` counted. No missing value is replaced with zero. Heading/estimates can be unavailable even when raw axes/PPG are present.
 
 The firmware-filtered PPG channel is not raw ADC data. Repeated BPM in raw PPG callbacks is the latest estimate, not a new beat event. Neither BPM differences nor inferred `60000/bpm` intervals are reported as HRV or measured RR. RR extraction, signal-quality metrics, calibrated magnetic units, GPS, steps and historical watch records remain separate work.
 
@@ -92,12 +94,13 @@ Raw event batches are intentionally separate from uniformly sampled `SignalBlock
 
 ```js
 import { bangleBatchToSignalBlock } from 'health-codec/local/bangle';
+
 // Only if this batch actually matches the chosen timing:
 const block = bangleBatchToSignalBlock(batch, {
   sequence: nextPpgBlockSequence++,
   sampleRateHz: 25,
   toleranceMs: 1,
-  channels: ['raw']
+  channels: ['raw'],
 });
 const processed = await dsp.process(block, { transfer: true });
 ```

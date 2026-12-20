@@ -8,6 +8,8 @@
 
 Actual native loopback and Windows worker/browser proofs. Physical publishers, cross-host clocks and other platforms need acceptance.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { lslDevice } from "health-codec-node/lsl"
 ~~~
@@ -34,31 +36,42 @@ Imports remain inert. Real account access, hardware support and validation limit
 Install koffi@3.3.3 on the Node acquisition host. Supply the absolute liblsl path and intended publisher source ID. Select one exact stream. This example labels a host-verified EEG publisher as EEG.
 
 ~~~js
-import { createHealthApi, consumeHealthStream } from 'health-codec/api'
-import { lslDevice, resolveLslStreams } from 'health-codec-node/lsl'
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { lslDevice, resolveLslStreams } from 'health-codec-node/lsl';
 
 export async function readLsl({
-  libraryPath, publisherSourceId, targetUserId, signal, onReading,
+  libraryPath,
+  publisherSourceId,
+  targetUserId,
+  signal,
+  onReading,
 }) {
   const matches = await resolveLslStreams({
     libraryPath,
     selector: { property: 'source_id', value: publisherSourceId },
-  })
-  if (matches.length !== 1) throw new Error('Select one exact LSL publisher')
-  const uid = matches[0].id
-  const health = createHealthApi({ inlet: lslDevice(['eeg'], { preserveRaw: true }) })
+  });
+  if (matches.length !== 1)
+    throw new Error('Select one exact LSL publisher');
+  const uid = matches[0].id;
+  const health = createHealthApi({
+    inlet: lslDevice(['eeg'], { preserveRaw: true }),
+  });
   try {
     const inlet = await health.start('inlet', {
-      libraryPath, selector: { property: 'uid', value: uid },
+      libraryPath,
+      selector: { property: 'uid', value: uid },
       source: {
-        targetUserId, connectionId: crypto.randomUUID(),
-        deviceId: uid, transport: 'lsl',
+        targetUserId,
+        connectionId: crypto.randomUUID(),
+        deviceId: uid,
+        transport: 'lsl',
       },
-      includeXml: true, batchSamples: 128,
-    })
-    await consumeHealthStream(inlet.stream('eeg', { signal }), onReading)
+      includeXml: true,
+      batchSamples: 128,
+    });
+    await consumeHealthStream(inlet.stream('eeg', { signal }), onReading);
   } finally {
-    await health.close()
+    await health.close();
   }
 }
 ~~~

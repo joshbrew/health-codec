@@ -7,25 +7,46 @@ The SDK registry maps all three IDs→1267→`doah.doah` (`OxySiBleInterface`),w
 ## Compact common use
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomSiDevice,viatomSiGatt} from 'health-codec/local/viatom/oxy-si';
+import { createHealthApi } from 'health-codec/api';
+import {
+  viatomSiDevice,
+  viatomSiGatt,
+} from 'health-codec/local/viatom/oxy-si';
 
 // Grant the selected device deliberately,with BOTH service UUIDs available.
 // optionalServices:[viatomSiGatt.classic.service,viatomSiGatt.automatic.service]
-const ox=createHealthApi({
-  ox:viatomSiDevice({ppg:'raw-optical',accelerometer:true,sleep:true,profile:true},{
-    profile:'oxy-si-sdk139-plaintext',model:'Si PO2',
-    device:authorizedDevice,expectedDeviceId:authorizedDevice.id,
-    expectedInfoPayload:knownBinaryBoxInfoBody,responseCounter:'echo-request',
-    streams:{parameters:true,wave:false,ppg:true,accelerometer:true},
-    source:{targetUserId:'owner',connectionId:'si-session',transport:'web-bluetooth'},
-  }),
+const ox = createHealthApi({
+  ox: viatomSiDevice(
+    { ppg: 'raw-optical', accelerometer: true, sleep: true, profile: true },
+    {
+      profile: 'oxy-si-sdk139-plaintext',
+      model: 'Si PO2',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfoPayload: knownBinaryBoxInfoBody,
+      responseCounter: 'echo-request',
+      streams: {
+        parameters: true,
+        wave: false,
+        ppg: true,
+        accelerometer: true,
+      },
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'si-session',
+        transport: 'web-bluetooth',
+      },
+    },
+  ),
 }).device('ox');
 await ox.start({});
+
 try {
-  const result=await ox.getPpg();
-  if(result.status==='ok')await consume(result.data.ppg,result.raw);
-} finally {await ox.disconnect();}
+  const result = await ox.getPpg();
+  if (result.status === 'ok') await consume(result.data.ppg, result.raw);
+} finally {
+  await ox.disconnect();
+}
 ```
 
 `viatomSiDevice` is inert;`start({})` opens/subscribes both pairs under one device lease,reads/pins binary INFO and optionally sends the explicit feed mask. Direct `createViatomSi(options)` starts immediately;await `.ready` and close in `finally`. Supply exactly one granted browser/Capacitor-compatible `device` or host-injected `openLink`. No chooser,scan,SDK install,backend download,polling/heartbeat/reconnect or automatic clock/auth command runs on import.

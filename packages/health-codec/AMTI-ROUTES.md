@@ -12,24 +12,30 @@ physical/vendor-runtime acceptance remains priority1,last.
 ## Minimal Node workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {amtiBsfDevice} from 'health-codec-node/amti';
+import { createHealthApi } from 'health-codec/api';
+import { amtiBsfDevice } from 'health-codec-node/amti';
 
 const recording = createHealthApi({
-  recording: amtiBsfDevice({profile:true,activity:true}, {
-    path:approvedAbsolutePath,
-    profile:'bsf105-968-948-le',
-    source:authorizedSource,
-  }),
+  recording: amtiBsfDevice(
+    { profile: true, activity: true },
+    {
+      path: approvedAbsolutePath,
+      profile: 'bsf105-968-948-le',
+      source: authorizedSource,
+    },
+  ),
 }).device('recording');
 
 await recording.start({});
+
 try {
   const header = await recording.getProfile(); // no sample read
-  for await(const batch of recording.stream('activity')) {
-    consume(batch.data.activity,batch.raw);
+  for await (const batch of recording.stream('activity')) {
+    consume(batch.data.activity, batch.raw);
   }
-} finally { await recording.disconnect(); }
+} finally {
+  await recording.disconnect();
+}
 ```
 
 `approvedAbsolutePath` and `authorizedSource` are supplied by the host. The source
@@ -51,10 +57,10 @@ column2 is stored Fz in lbf and column5 is stored Mz in lbf·in,the mapping is:
 
 ```js
 const mapping = {
-  profile:true,
-  activity:true,
-  force:[{column:2,unit:'lbf',axis:'z'}],
-  torque:[{column:5,unit:'lbf*in',axis:'z'}],
+  profile: true,
+  activity: true,
+  force: [{ column: 2, unit: 'lbf', axis: 'z' }],
+  torque: [{ column: 5, unit: 'lbf*in', axis: 'z' }],
 };
 ```
 
@@ -111,12 +117,15 @@ contract;they are not calibration or adversarial file-integrity attestations.
 ## Core/browser connector workflow
 
 ```js
-import {amtiBsfDevice,openAmtiBsf} from 'health-codec/files/amti';
+import { amtiBsfDevice, openAmtiBsf } from 'health-codec/files/amti';
 
 const definition = amtiBsfDevice(mapping, {
-  connect:(blob,signal)=>openAmtiBsf(blob,{
-    profile:'bsf105-968-948-le',source:authorizedSource,signal,
-  }),
+  connect: (blob, signal) =>
+    openAmtiBsf(blob, {
+      profile: 'bsf105-968-948-le',
+      source: authorizedSource,
+      signal,
+    }),
 });
 // Register definition with createHealthApi,then start(blob).
 ```

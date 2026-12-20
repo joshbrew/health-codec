@@ -13,8 +13,11 @@ import { createHealthApi } from 'health-codec/api';
 import { brainFlowProfileDevice } from 'health-codec-node/profiles';
 
 const head = createHealthApi({
-  head: brainFlowProfileDevice('muse-s-athena', { metrics: ['eeg', 'nirs'] }),
+  head: brainFlowProfileDevice('muse-s-athena', {
+    metrics: ['eeg', 'nirs'],
+  }),
 }).device('head');
+
 try {
   await head.start({
     libraryPath: brainFlowNativeLibrary,
@@ -26,9 +29,12 @@ try {
   });
   const optical = await head.getNirs();
   const eeg = await head.getEeg();
-  if (optical.status === 'ok') consumeOptics(optical.data.nirs, optical.raw);
+  if (optical.status === 'ok')
+    consumeOptics(optical.data.nirs, optical.raw);
   if (eeg.status === 'ok') consumeEeg(eeg.data.eeg, eeg.raw);
-} finally { await head.disconnect(); }
+} finally {
+  await head.disconnect();
+}
 ```
 
 Use native `mac_address` or `serial_number` (the SDK's advertised name/serial
@@ -76,7 +82,7 @@ values; `raw` is the unedited **SDK matrix**, not original ADC words or BLE byte
 Unknown units remain `unknown` unless the host supplies verified row annotations.
 The SDK skips DRL/reference tag0x53, unknown payloads and parts of status/battery
 messages. Full original packet/status logs need a future independent Athena
-transport/decoder route. Its legacy Muse characteristics and packed12-bit EEG
+transport/decoder route. Its earlier Muse characteristics and packed12-bit EEG
 decoder must not be reused for Athena.
 
 ## Timing, native tools and delivery

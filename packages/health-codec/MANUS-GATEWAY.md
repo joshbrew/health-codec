@@ -19,29 +19,51 @@ This builds `health_codec_manus_gateway` alongside the native libraries. Deploy 
 ## Common application workflow
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {manusDevice} from 'health-codec/local/manus';
-import {createManusProcessHost} from 'health-codec-node/manus';
+import { createHealthApi } from 'health-codec/api';
+import { manusDevice } from 'health-codec/local/manus';
+import { createManusProcessHost } from 'health-codec-node/manus';
 
-const host=createManusProcessHost({
-  executable:'C:/your/build/Release/health_codec_manus_gateway.exe',
-  sdk:{
-    mode:'remote',exclusiveSdk:true,endpointRawAccess:true,
-    expectedSdkVersion:'3.2.1',
-    host:{hostName:'your-reported-host',ipAddress:'127.0.0.1'},
-    coordinates:{kind:'vuh',view:3,up:6,handedness:2,
-      unitScale:1,useWorldCoordinates:true},
-    streams:['landscape','ergonomics','rawDevices'],
+const host = createManusProcessHost({
+  executable: 'C:/your/build/Release/health_codec_manus_gateway.exe',
+  sdk: {
+    mode: 'remote',
+    exclusiveSdk: true,
+    endpointRawAccess: true,
+    expectedSdkVersion: '3.2.1',
+    host: { hostName: 'your-reported-host', ipAddress: '127.0.0.1' },
+    coordinates: {
+      kind: 'vuh',
+      view: 3,
+      up: 6,
+      handedness: 2,
+      unitScale: 1,
+      useWorldCoordinates: true,
+    },
+    streams: ['landscape', 'ergonomics', 'rawDevices'],
     // Optional explicit native output policy:
-    haptics:{exclusiveActuators:true,maxHoldMs:1000,maxPower:.5,
-      gloves:[{id:42,familyType:9,side:1,dongleID:7,netDeviceID:5}]},
+    haptics: {
+      exclusiveActuators: true,
+      maxHoldMs: 1000,
+      maxPower: 0.5,
+      gloves: [
+        { id: 42, familyType: 9, side: 1, dongleID: 7, netDeviceID: 5 },
+      ],
+    },
   },
 });
-const api=createHealthApi({hands:manusDevice({host,expectedSdkVersion:'3.2.1'})});
-const hands=await api.device('hands').start({gloves:[{id:42,familyType:9,side:1}]});
-const reading=await hands.getActivity();
-const cue=await hands.command('output',{gloveId:42,holdMs:120,powers:[.1,0,0,0,0]});
-const stopped=await hands.command('stop',{gloveId:42});
+const api = createHealthApi({
+  hands: manusDevice({ host, expectedSdkVersion: '3.2.1' }),
+});
+const hands = await api
+  .device('hands')
+  .start({ gloves: [{ id: 42, familyType: 9, side: 1 }] });
+const reading = await hands.getActivity();
+const cue = await hands.command('output', {
+  gloveId: 42,
+  holdMs: 120,
+  powers: [0.1, 0, 0, 0, 0],
+});
+const stopped = await hands.command('stop', { gloveId: 42 });
 await api.close();
 ```
 
@@ -73,7 +95,7 @@ Replies are correlated by increasing request IDs and may arrive out of order. A 
 
 ## Canonical framing and limits
 
-The private inherited pipe uses the existing four-byte little-endian length prefix and `health-codec/rpc/wire` version1 envelope. There is no new legacy/native wire format. Native stdout is reserved for this pipe;SDK stdout is redirected to stderr before initialization. The parent drains stderr and retains only its byte count. Explicit SDK log callbacks still carry their original byte data when selected.
+The private inherited pipe uses the existing four-byte little-endian length prefix and `health-codec/rpc/wire` version1 envelope. There is no new earlier/native wire format. Native stdout is reserved for this pipe;SDK stdout is redirected to stderr before initialization. The parent drains stderr and retains only its byte count. Explicit SDK log callbacks still carry their original byte data when selected.
 
 Requests use a bounded object/array/scalar/unsigned-bigint subset of canonical wire. Unsupported map/date/buffer nodes,cycles,duplicate JSON/object keys,invalid references,invalid Unicode,uint64 overflow,truncated frames and oversized input reject before unsafe request data reaches the SDK. The parser is independent C++ source and adds no third-party runtime. It is a request decoder,not a proprietary SDK ABI/packet decoder.
 
@@ -114,11 +136,20 @@ import { manusServerModule } from './manus-server-devices.mjs';
 
 // hostOptions and selection are the same explicit configuration used locally above.
 const server = await startHealthDemoWorker({
-  ...manusServerModule({ host: hostOptions, selection, commands: ['stop'] }),
-  ownerId: 'owner', deviceIds: ['hands'], sockets: false,
+  ...manusServerModule({
+    host: hostOptions,
+    selection,
+    commands: ['stop'],
+  }),
+  ownerId: 'owner',
+  deviceIds: ['hands'],
+  sockets: false,
   cleanupTimeoutMs: 7000, // Above the configured native/process cleanup budget.
 });
-const client = await connectHealthServer(server.url, { token: server.token });
+const client = await connectHealthServer(server.url, {
+  token: server.token,
+});
+
 const hands = await client.start('hands');
 const reading = await hands.getActivity();
 await client.close();

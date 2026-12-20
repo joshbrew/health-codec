@@ -9,12 +9,20 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomBs1Device } from 'health-codec/local/viatom/bbsm-bs1';
 
 const bs1 = createHealthApi({
-  baby: viatomBs1Device({ respiration: true, temperature: true, events: true }, {
-    profile: 'bbsm-bs1-sdk139-plaintext-readonly',
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-    source: { targetUserId: userId, connectionId: sessionId,
-      deviceId: selectedDevice.id, transport: 'ble' },
-  }),
+  baby: viatomBs1Device(
+    { respiration: true, temperature: true, events: true },
+    {
+      profile: 'bbsm-bs1-sdk139-plaintext-readonly',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      source: {
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+        transport: 'ble',
+      },
+    },
+  ),
 }).device('baby');
 await bs1.start({}); // Subscribe only: no protocol writes.
 const result = await bs1.getRespiration(); // Exactly one explicit live query.
@@ -134,7 +142,9 @@ The source API returns **`FileContent{fileName,content:byte[]}`**. Its internal 
 const native = bs1.api.connection();
 const directory = await native.getFileList(); // One empty0xF1 request.
 const selected = directory.data.files[0];
-const result = await native.readFileContent(selected, { maxBytes: 4 * 1024 * 1024 });
+const result = await native.readFileContent(selected, {
+  maxBytes: 4 * 1024 * 1024,
+});
 saveOriginalBytes(result.data.fileName, result.data.content);
 // result.download retains source, declared size, chunks, original START/END frames.
 // result.data.content and result.download.bytes share one authoritative file buffer.
@@ -173,9 +183,12 @@ import { viatomBs1FileDevice } from 'health-codec/local/viatom/bbsm-bs1';
 
 // Close any earlier connection owning this selected link before starting a new one.
 const stored = createHealthApi({
-  recording: viatomBs1FileDevice({ events: true, profile: true }, {
-    native: { ...connectionOptions, fileName: selectedDirectoryEntry },
-  }),
+  recording: viatomBs1FileDevice(
+    { events: true, profile: true },
+    {
+      native: { ...connectionOptions, fileName: selectedDirectoryEntry },
+    },
+  ),
 }).device('recording');
 await stored.start({}); // One download, acknowledged END and clean close before readiness.
 const result = await stored.getEvents(); // One finite uninterpreted-file event.

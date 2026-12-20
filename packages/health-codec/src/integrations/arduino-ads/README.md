@@ -8,6 +8,8 @@
 
 Selected protocol/worker implementation. Firmware, scaling and physical acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { profileSerialDevice } from "health-codec/api/local/profile-serial"
 ~~~

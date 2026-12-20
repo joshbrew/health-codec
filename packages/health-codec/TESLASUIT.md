@@ -7,11 +7,15 @@ For an application main thread or ordinary server worker,use `createTeslasuitPro
 ## Minimal copied-data use
 
 ```ts
-import {decodeTeslasuitRecord,classifyTeslasuitStatus} from 'health-codec/local/teslasuit';
-const frame=decodeTeslasuitRecord('TsMocapSensor',copiedSensorRecord);
-const timestamp=frame.data.timestamp; // Exact bigint;no guessed epoch or tick unit.
-const original=frame.raw.value; // Same owned record,including unknown source metadata.
-const status=classifyTeslasuitStatus(nativeStatus);
+import {
+  decodeTeslasuitRecord,
+  classifyTeslasuitStatus,
+} from 'health-codec/local/teslasuit';
+
+const frame = decodeTeslasuitRecord('TsMocapSensor', copiedSensorRecord);
+const timestamp = frame.data.timestamp; // Exact bigint;no guessed epoch or tick unit.
+const original = frame.raw.value; // Same owned record,including unknown source metadata.
+const status = classifyTeslasuitStatus(nativeStatus);
 ```
 
 Inputs are already copied JavaScript named-field DTOs from an explicitly supplied bridge,archive or test fixture. They are not native addresses,ABI buffers,Bluetooth/WiFi packets,JSON text or SDK callbacks whose memory has not been copied. Native callback containers are opaque and deliberately excluded from the record decoder. The common host below can be started when an application supplies a real provider;these copied-record helpers themselves start no source.
@@ -80,9 +84,14 @@ One existing private snapshot engine provides owned data without importing anoth
 ## Original native API and I/O hints
 
 ```ts
-import {teslasuitNativeFunctions} from 'health-codec/local/teslasuit/catalog';
-import type {TeslasuitNativeApi,TsHrv,TsMocapSensor} from 'health-codec/local/teslasuit';
-const declaration=teslasuitNativeFunctions.ts_ppg_raw_get_green_data;
+import { teslasuitNativeFunctions } from 'health-codec/local/teslasuit/catalog';
+import type {
+  TeslasuitNativeApi,
+  TsHrv,
+  TsMocapSensor,
+} from 'health-codec/local/teslasuit';
+
+const declaration = teslasuitNativeFunctions.ts_ppg_raw_get_green_data;
 // Exact return/parameter C types,directions,preconditions and primary source URL.
 ```
 
@@ -123,18 +132,33 @@ Focused checks cover all14 record shapes,49 fields,exact uint64/UUID/BIA copies,
 ## Selected common host
 
 ```ts
-import {createHealthApi,consumeHealthStream} from 'health-codec/api';
-import {teslasuitDevice} from 'health-codec/local/teslasuit';
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { teslasuitDevice } from 'health-codec/local/teslasuit';
+
 // host is an explicitly supplied TeslasuitHost. Stage3 ships the feasible optional native backend.
-const api=createHealthApi({suit:teslasuitDevice({
-  host,sourceId:'workstation-sdk',
-  selection:{device:{uuid:selectedUuidBytes},productType:1,deviceSide:0},
-  expectedSdkVersion:configuredSdkVersion, // All four actual configured components.
-  streams:{mocapSensors:'owned',ppg:'owned',hrv:'owned',rawPpg:'owned',emg:'owned'},
-})});
-const suit=await api.start('suit');
-await consumeHealthStream(suit.stream('events'),async reading=>{
-  if(reading.status==='ok')await handleSourceFrame(reading.data.events);
+const api = createHealthApi({
+  suit: teslasuitDevice({
+    host,
+    sourceId: 'workstation-sdk',
+    selection: {
+      device: { uuid: selectedUuidBytes },
+      productType: 1,
+      deviceSide: 0,
+    },
+    expectedSdkVersion: configuredSdkVersion, // All four actual configured components.
+    streams: {
+      mocapSensors: 'owned',
+      ppg: 'owned',
+      hrv: 'owned',
+      rawPpg: 'owned',
+      emg: 'owned',
+    },
+  }),
+});
+
+const suit = await api.start('suit');
+await consumeHealthStream(suit.stream('events'), async (reading) => {
+  if (reading.status === 'ok') await handleSourceFrame(reading.data.events);
   return false; // One callback in this example;omit to continue.
 });
 await api.close();
@@ -168,8 +192,19 @@ Only the selected sensor getters/streams are registered. Concrete literal stream
 Every sensor getter returns the complete selected envelope in both its generic metric slot and `raw`,sharing one owned tree:
 
 ```ts
-{sourceId,sessionId,device:{uuid},sequence,receivedMonotonicNs,
- kind:'rawPpg',data:{number_of_nodes,node_indexes,nodes:[/* native getter results */]}}
+const ppgEvent = {
+  sourceId,
+  sessionId,
+  device: { uuid },
+  sequence,
+  receivedMonotonicNs,
+  kind: 'rawPpg',
+  data: {
+    number_of_nodes,
+    node_indexes,
+    nodes: [/* native getter results */],
+  },
+};
 ```
 
 `sequence` is positive and strictly increasing across all forwarded callback kinds. `receivedMonotonicNs` is a nondecreasing host bigint receipt clock0..uint64max. Sensor timestamps stay inside native results without comparison to that clock or conversion to UTC. Unknown owned fields are retained. The nine `TeslasuitStreamData` shapes aggregate copied native getter outputs;they are authored provider I/O contracts,not vendor structs or a serialized opaque callback container. A provider copies/extracts native callback memory under its valid lifetime before passing a complete envelope to this wrapper.
@@ -177,9 +212,17 @@ Every sensor getter returns the complete selected envelope in both its generic m
 Each getter output is `TeslasuitValue<T>`:
 
 ```ts
-{status:originalNativeStatus,available:true,value:copiedOutput}
+const availableResult = {
+  status: originalNativeStatus,
+  available: true,
+  value: copiedOutput,
+};
 // or
-{status:originalNativeStatus,available:false,value:null}
+const unavailableResult = {
+  status: originalNativeStatus,
+  available: false,
+  value: null,
+};
 ```
 
 Availability is independent of native success-family and physiological validity. A bad-family status cannot contain available output. A good-family status may still have `available:false` when the SDK did not initialize output memory;the provider must establish that fact using its actual SDK contract. Native `is_heart_rate_valid` remains a separate getter result,so an invalid measurement is not silently removed. The host must retain actual native statuses rather than invent success/unsupported codes for calls it did not perform. Unknown status bits remain visible. No null output becomes zero,an empty synthetic channel or a guessed timestamp.
@@ -203,9 +246,18 @@ The complete structural contracts and editor hints are defined in [device-types.
 The native provider's idempotent `close()` reports this authored receipt:
 
 ```ts
-{sourceId,sessionId,device:{uuid},handleId,
- streams:[{subsystem,mode,callbacksDrained,ownedStreamingStopped}],
- callbacksDrained,deviceEventCallbackReleased,deviceHandleClosed,sdkReleased,forced}
+const closeReport = {
+  sourceId,
+  sessionId,
+  device: { uuid },
+  handleId,
+  streams: [{ subsystem, mode, callbacksDrained, ownedStreamingStopped }],
+  callbacksDrained,
+  deviceEventCallbackReleased,
+  deviceHandleClosed,
+  sdkReleased,
+  forced,
+};
 ```
 
 Motion callback kinds share one `mocap` release record,and processed PPG/HRV share one `ppg` record. Other groups are `rawPpg,emg,bia,currentFeedback,forcePositions`. Exactly the requested groups/modes are required. A clean receipt matches exact source/session/UUID/known handle ID,has all owned callback/handle/SDK release flags true,and `forced:false`. Each owned producer reports its own stop;an attached producer requires `ownedStreamingStopped:null` and must only release this host's callbacks. Attached BIA therefore cannot claim to have stopped someone else's excitation. `handleId:null` is accepted only when failed startup never acquired a known handle. Extra provider receipt fields retain their types and raw values.

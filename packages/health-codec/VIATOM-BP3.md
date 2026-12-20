@@ -7,27 +7,50 @@ The manufacturer groups BP3A/B/C/D/E/F/G/H/K/L/Z under this API. Select a model 
 ## Common live workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomBp3Device} from 'health-codec/local/viatom/bp3';
+import { createHealthApi } from 'health-codec/api';
+import { viatomBp3Device } from 'health-codec/local/viatom/bp3';
 
-const source={targetUserId:'owner',connectionId:'visit',
-  deviceId:authorizedDevice.id,transport:'bluetooth'};
-const nativeOptions={profile:'bp3-sdk139-rt',model:'BP3A',
-  device:authorizedDevice,expectedDeviceId:authorizedDevice.id,
-  expectedInfo:{serial:knownSerial,branch:knownEightByteBranch,
-    firmware:knownFourByteFirmware,deviceType:knownDeviceType},
-  responseStatus:reviewedSuccessByte,responseCounter:'echo-request'};
-const cuff=createHealthApi({cuff:viatomBp3Device(
-  {ecg:true,pressure:true,bloodPressure:true,heartRate:true,profile:true},
-  {...nativeOptions,source},
-)}).device('cuff');
+const source = {
+  targetUserId: 'owner',
+  connectionId: 'visit',
+  deviceId: authorizedDevice.id,
+  transport: 'bluetooth',
+};
+const nativeOptions = {
+  profile: 'bp3-sdk139-rt',
+  model: 'BP3A',
+  device: authorizedDevice,
+  expectedDeviceId: authorizedDevice.id,
+  expectedInfo: {
+    serial: knownSerial,
+    branch: knownEightByteBranch,
+    firmware: knownFourByteFirmware,
+    deviceType: knownDeviceType,
+  },
+  responseStatus: reviewedSuccessByte,
+  responseCounter: 'echo-request',
+};
+const cuff = createHealthApi({
+  cuff: viatomBp3Device(
+    {
+      ecg: true,
+      pressure: true,
+      bloodPressure: true,
+      heartRate: true,
+      profile: true,
+    },
+    { ...nativeOptions, source },
+  ),
+}).device('cuff');
 await cuff.start({}); // Subscribe and verify INFO only;no SDK UTC sync or measurement write.
 try {
-  const r=await cuff.getEcg();
-  if(r.status==='ok')await consume(r.data.ecg,r.raw);
-  const config=await cuff.api.connection().getConfig();
-  console.log(config.data.averageMode,config.data.volume);
-} finally {await cuff.disconnect();}
+  const r = await cuff.getEcg();
+  if (r.status === 'ok') await consume(r.data.ecg, r.raw);
+  const config = await cuff.api.connection().getConfig();
+  console.log(config.data.averageMode, config.data.volume);
+} finally {
+  await cuff.disconnect();
+}
 ```
 
 Provide exactly one already granted browser/Capacitor-compatible `device` or owned host `openLink(signal,fail)`. The adapter performs no chooser,scan,SDK install,cloud login or autonomous polling. The application establishes patient/device authorization. INFO pins verify selected metadata,not hardware attestation. Definitions capture source,identity pins and selected model before connection. The configured model label is reported as configuration,not inferred device identity.
@@ -59,17 +82,33 @@ Configuration sound is byte24 bit0,average mode byte25 and volume byte26. Mode0 
 ## User and measurement indexes
 
 ```js
-import {viatomBp3IndexDevice} from 'health-codec/local/viatom/bp3';
-const filePolicy={profile:'bp3-sdk139-stored',
-  expectedVersion:reviewedFileVersion,expectedType:reviewedFileType};
-const history=createHealthApi({bp:viatomBp3IndexDevice(
-  {bloodPressure:true,profile:true},
-  {...filePolicy,kind:'blood-pressure',expectedUid:selectedDeviceUid,
-    source,native:nativeOptions,batchRecords:64},
-)}).device('bp');
+import { viatomBp3IndexDevice } from 'health-codec/local/viatom/bp3';
+
+const filePolicy = {
+  profile: 'bp3-sdk139-stored',
+  expectedVersion: reviewedFileVersion,
+  expectedType: reviewedFileType,
+};
+const history = createHealthApi({
+  bp: viatomBp3IndexDevice(
+    { bloodPressure: true, profile: true },
+    {
+      ...filePolicy,
+      kind: 'blood-pressure',
+      expectedUid: selectedDeviceUid,
+      source,
+      native: nativeOptions,
+      batchRecords: 64,
+    },
+  ),
+}).device('bp');
 await history.start({}); // INFO,index download,END and clean link close before exposing rows.
-try {for await(const r of history.stream('bloodPressure'))await consume(r.data.bloodPressure.records,r.raw);}
-finally {await history.disconnect();}
+try {
+  for await (const r of history.stream('bloodPressure'))
+    await consume(r.data.bloodPressure.records, r.raw);
+} finally {
+  await history.disconnect();
+}
 ```
 
 Use `bytes:authorizedIndexBytes` instead of `native` for supplied data. `decodeViatomBp3Index(bytes,{...filePolicy,kind})` is the corresponding pure decoder. File version/type pins are explicit;one universal version/type is not guessed for every model. Native downloads use these exact filenames rather than a guessed generic F1 index. Ten-byte index headers,raw bodies and all reserved fields survive. Fixed-row tails and variable user lengths must be complete and advance;malformed data is rejected instead of silently truncated.
@@ -87,16 +126,32 @@ Device AID/UID is not a host `targetUserId`,Google account ID or access permissi
 ## ECG and pressure waveform files
 
 ```js
-import {viatomBp3RecordingDevice} from 'health-codec/local/viatom/bp3';
-const recording=createHealthApi({ecg:viatomBp3RecordingDevice(
-  {ecg:true,profile:true},
-  {...filePolicy,kind:'ecg',source,batchSamples:256,
-    context:{uid:authorizedIndexRow.uid,timeRawSeconds:authorizedIndexRow.timeRawSeconds},
-    native:{...nativeOptions,fileName:explicitNativeFilename}},
-)}).device('ecg');
+import { viatomBp3RecordingDevice } from 'health-codec/local/viatom/bp3';
+
+const recording = createHealthApi({
+  ecg: viatomBp3RecordingDevice(
+    { ecg: true, profile: true },
+    {
+      ...filePolicy,
+      kind: 'ecg',
+      source,
+      batchSamples: 256,
+      context: {
+        uid: authorizedIndexRow.uid,
+        timeRawSeconds: authorizedIndexRow.timeRawSeconds,
+      },
+      native: { ...nativeOptions, fileName: explicitNativeFilename },
+    },
+  ),
+}).device('ecg');
 await recording.start({});
-try {for await(const r of recording.stream('ecg'))await consume(r.data.ecg,r.raw);}
-finally {await recording.disconnect();}
+
+try {
+  for await (const r of recording.stream('ecg'))
+    await consume(r.data.ecg, r.raw);
+} finally {
+  await recording.disconnect();
+}
 ```
 
 Pressure files use `kind:'pressure'`, `{pressure:true,profile:true}` and the reviewed pressure file version/type. Both accept provided `bytes` instead of native acquisition. The pure `openViatomBp3Recording(bytes,options)` returns detached `metadata()`, `bytes()`, sequential bounded `readBlock(1..4096)` and idempotent `close()`. Known-name native acquisition acknowledges F4 and cleanly closes the native link before parser exposure. Failed END,forced/unsettled cleanup,wrong header pins or mismatched native time prevents exposure. `.acquisition()` retains checked INFO/transfer/close evidence without a duplicate full-file body,or null for supplied bytes.

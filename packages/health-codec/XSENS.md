@@ -14,9 +14,25 @@ const suit = createHealthApi({
   suit: mvnUdpDevice({
     profile: 'mvn2019-cpp68',
     characterId: 0,
-    source: { targetUserId: 'owner', connectionId: 'session', deviceId: 'selected-mvn', transport: 'udp' },
-    udp: { localAddress: '127.0.0.1', localPort: 9763, remote: { address: '127.0.0.1' } },
-    metrics: ['activity', 'accelerometer', 'gyroscope', 'magnetometer', 'profile', 'events'],
+    source: {
+      targetUserId: 'owner',
+      connectionId: 'session',
+      deviceId: 'selected-mvn',
+      transport: 'udp',
+    },
+    udp: {
+      localAddress: '127.0.0.1',
+      localPort: 9763,
+      remote: { address: '127.0.0.1' },
+    },
+    metrics: [
+      'activity',
+      'accelerometer',
+      'gyroscope',
+      'magnetometer',
+      'profile',
+      'events',
+    ],
   }),
 }).device('suit');
 await suit.start({});
@@ -75,12 +91,17 @@ The PDF's older44-byte type23 and the pinned C++68-byte type23 are incompatible.
 
 ```js
 import { decodeMvnDatagram, connectMvn } from 'health-codec/local/xsens';
-const packet = decodeMvnDatagram(selectedBytes, { profile: 'mvn2019-cpp68' });
+
+const packet = decodeMvnDatagram(selectedBytes, {
+  profile: 'mvn2019-cpp68',
+});
 
 // Browser/worker/custom bridge: the host explicitly supplies its owned feed.
 const connection = await connectMvn({
-  profile: 'mvn2019-cpp68', characterId: 0, source,
-  openDatagrams: signal => openSelectedHostDatagramFeed(signal),
+  profile: 'mvn2019-cpp68',
+  characterId: 0,
+  source,
+  openDatagrams: (signal) => openSelectedHostDatagramFeed(signal),
 });
 const native = await connection.read(); // every character,unknown code and partial datagram
 const report = await connection.close();

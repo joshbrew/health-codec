@@ -13,26 +13,42 @@ functions;this authorized-feed session still performs no active monitor dialog.
 ## Compact device setup
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {intellivueDevice,openIntellivueFeed} from 'health-codec/clinical/intellivue';
+import { createHealthApi } from 'health-codec/api';
+import {
+  intellivueDevice,
+  openIntellivueFeed,
+} from 'health-codec/clinical/intellivue';
 
-const monitor=createHealthApi({
-  monitor:intellivueDevice({
-    heartRate:{kind:'numeric',physioIds:[0x4182]},
-    ecg:{kind:'wave',physioIds:hostSelectedEcgIds},
-    events:{kind:'attributes',attributeIds:[0x0902,0x0904]},
-    activity:true,profile:true,
-  },{connect:(_input,signal)=>openIntellivueFeed({
-    profile:'philips-data-export-2015-08',contextId:negotiatedContextId,
-    mode:'passive-authorized-packets',source:authorizedSource,
-    openDatagrams:openAuthorizedPacketPort,signal,
-  })}),
+const monitor = createHealthApi({
+  monitor: intellivueDevice(
+    {
+      heartRate: { kind: 'numeric', physioIds: [0x4182] },
+      ecg: { kind: 'wave', physioIds: hostSelectedEcgIds },
+      events: { kind: 'attributes', attributeIds: [0x0902, 0x0904] },
+      activity: true,
+      profile: true,
+    },
+    {
+      connect: (_input, signal) =>
+        openIntellivueFeed({
+          profile: 'philips-data-export-2015-08',
+          contextId: negotiatedContextId,
+          mode: 'passive-authorized-packets',
+          source: authorizedSource,
+          openDatagrams: openAuthorizedPacketPort,
+          signal,
+        }),
+    },
+  ),
 }).device('monitor');
 await monitor.start({});
+
 try {
-  const r=await monitor.getHeartRate();
-  if(r.status==='ok')await consume(r.data.heartRate.records,r.raw);
-} finally {await monitor.disconnect();}
+  const r = await monitor.getHeartRate();
+  if (r.status === 'ok') await consume(r.data.heartRate.records, r.raw);
+} finally {
+  await monitor.disconnect();
+}
 ```
 
 The source identity,negotiated context,ECG IDs,port opener and consumer are host
@@ -88,8 +104,8 @@ cache,background drain or data replay is added by common getters.
 ## Native API and ownership
 
 ```js
-const native=monitor.api.connection();
-console.log(native.source,native.metadata(),native.stats());
+const native = monitor.api.connection();
+console.log(native.source, native.metadata(), native.stats());
 // Choose native.read() or common getters for a capture;do not interleave cursors.
 ```
 
@@ -128,13 +144,21 @@ Consumers/upstream source buffers remain outside the decoder's packet bounds.
 Put the same definition in a trusted server device map:
 
 ```js
-export function createDevices(context){
-  return {monitor:{setup:{},device:intellivueDevice(hostMapping,{
-    connect:(_input,signal)=>openIntellivueFeed({
-      ...hostPacketOptions,source:context.source('monitor','authorized-packets'),
-      signal,openDatagrams:openAuthorizedPacketPort,
-    }),
-  })}};
+export function createDevices(context) {
+  return {
+    monitor: {
+      setup: {},
+      device: intellivueDevice(hostMapping, {
+        connect: (_input, signal) =>
+          openIntellivueFeed({
+            ...hostPacketOptions,
+            source: context.source('monitor', 'authorized-packets'),
+            signal,
+            openDatagrams: openAuthorizedPacketPort,
+          }),
+      }),
+    },
+  };
 }
 ```
 
@@ -144,11 +168,18 @@ replace source/binding/authorization by supplying native options. Native methods
 are not implicit remote commands;no poll/write command is registered here.
 
 ```js
-import {connectHealthServer} from 'health-codec/api/remote';
-const client=await connectHealthServer(serverUrl,{token});
-const monitor=await client.start('monitor',{});
-try {await consume(await monitor.getHeartRate());}
-finally {await monitor.disconnect();await client.close();}
+import { connectHealthServer } from 'health-codec/api/remote';
+
+const client = await connectHealthServer(serverUrl, { token });
+
+const monitor = await client.start('monitor', {});
+
+try {
+  await consume(await monitor.getHeartRate());
+} finally {
+  await monitor.disconnect();
+  await client.close();
+}
 ```
 
 The existing server runs acquisition in a worker and uses the canonical typed

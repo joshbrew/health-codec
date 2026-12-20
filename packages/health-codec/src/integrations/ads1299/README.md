@@ -8,6 +8,8 @@
 
 Frame/bulk decoding implemented. Host supplies acquisition and transport.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { ads1299Device } from "health-codec/local/ads1299"
 ~~~
@@ -29,11 +31,12 @@ voltage scaling. It does not reuse a vendor SDK's converted waveform.
 
 ```js
 import { createAds1299Decoder } from 'health-codec/local/ads1299';
+
 const adc = createAds1299Decoder({ channels: 8 });
 const frame = adc.decode(rawSpiTransaction);
 frame.counts; // Int32Array: exact signed24-bit words
 frame.status; // raw word, positive/negative lead-off masks, GPIO data
-frame.raw;    // owned unchanged27-byte conversion transaction
+frame.raw; // owned unchanged27-byte conversion transaction
 ```
 
 Channel count is explicit; transaction sizes are15,21 and27 bytes. The status
@@ -48,7 +51,10 @@ lead-off sensing. A zero mask alone does not establish electrode contact.
 ```js
 const adc = createAds1299Decoder({
   channels: 8,
-  scale: { referenceVolts: verifiedDifferentialReference, gain: actualPgaGain },
+  scale: {
+    referenceVolts: verifiedDifferentialReference,
+    gain: actualPgaGain,
+  },
 });
 const frame = adc.decode(rawSpiTransaction);
 frame.nominalVolts; // optional Float64Array; counts/raw remain unchanged
@@ -74,7 +80,7 @@ batch.nominalVolts; // optional matching Float64 matrix
 batch.status.words; // Uint32Array, one unchanged status word per sample
 batch.status.leadOffPositive; // Uint8Array
 batch.status.leadOffNegative; // Uint8Array
-batch.status.gpio;           // Uint8Array
+batch.status.gpio; // Uint8Array
 batch.raw; // joined original transactions; frameBytes locates each boundary
 ```
 
@@ -89,14 +95,21 @@ raw transaction bridge:
 ```js
 import { createHealthApi } from 'health-codec/api';
 import { ads1299Device } from 'health-codec/local/ads1299';
+
 const sensor = createHealthApi({
-  sensor: ads1299Device('eeg', { channels: 8, connect: openOwnedSpiBridge }),
+  sensor: ads1299Device('eeg', {
+    channels: 8,
+    connect: openOwnedSpiBridge,
+  }),
 }).device('sensor');
+
 try {
   await sensor.start(hostBridgeSetup);
   const result = await sensor.getEeg();
   if (result.status === 'ok') consume(result.data.eeg.counts, result.raw);
-} finally { await sensor.disconnect(); }
+} finally {
+  await sensor.disconnect();
+}
 ```
 
 `openOwnedSpiBridge(input,callbacks,signal)` is the **host integration point**,

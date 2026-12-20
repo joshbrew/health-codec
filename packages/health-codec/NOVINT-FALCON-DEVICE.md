@@ -3,47 +3,60 @@
 `health-codec-node/novint-falcon/device` provides the canonical `novintFalconDevice` factory over either optional [native owner](../health-codec-node/NOVINT-FALCON.md). Register only this device if it is all your application needs. Registration validates and snapshots configuration without loading a library, spawning a process, reserving hardware or acquiring samples. `start()` performs the selected native setup. Python, compatible native libraries, drivers/permissions and preloaded firmware remain explicit external requirements; no backend or firmware is installed automatically.
 
 ```js
-import {createHealthApi, consumeHealthStream} from 'health-codec/api';
-import {novintFalconDevice} from 'health-codec-node/novint-falcon/device';
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { novintFalconDevice } from 'health-codec-node/novint-falcon/device';
 
-const api = createHealthApi({arm: novintFalconDevice({
-  pythonExecutable: 'C:/Python311/python.exe',
-  libraryPath: 'C:/trusted-ftdi/ftd2xx64.dll',
-  backend: 'ftd2xx-windows-x64',
-  firmware: 'preloaded', mode: 'zero-command-monitor',
-  selection: {serialNumber: new TextEncoder().encode('YOUR_SERIAL')},
-  onObservation: async (observation, {signal}) => {
-    // Optional application hook. Await storage/processing and observe signal.
-    // observation.reading preserves the selected backend's native data.
-  },
-})});
+const api = createHealthApi({
+  arm: novintFalconDevice({
+    pythonExecutable: 'C:/Python311/python.exe',
+    libraryPath: 'C:/trusted-ftdi/ftd2xx64.dll',
+    backend: 'ftd2xx-windows-x64',
+    firmware: 'preloaded',
+    mode: 'zero-command-monitor',
+    selection: { serialNumber: new TextEncoder().encode('YOUR_SERIAL') },
+    onObservation: async (observation, { signal }) => {
+      // Optional application hook. Await storage/processing and observe signal.
+      // observation.reading preserves the selected backend's native data.
+    },
+  }),
+});
+
 try {
   const arm = await api.start('arm');
   const profile = await arm.getProfile();
   const activity = await arm.getActivity();
   if (activity.status === 'ok') {
     for (const frame of activity.data.activity.frames) {
-      console.log(frame.encoders, frame.buttons, frame.homingMask, frame.raw);
+      console.log(
+        frame.encoders,
+        frame.buttons,
+        frame.homingMask,
+        frame.raw,
+      );
     }
     console.log(activity.raw.reading.raw); // D2XX chunks and native receipts
   }
-  await consumeHealthStream(arm.stream('activity'), async result => {
+  await consumeHealthStream(arm.stream('activity'), async (result) => {
     // Await your downstream consumer here. Returning false stops this stream.
     return false;
   });
   console.log(await arm.command('status'));
   console.log(await arm.api.connection().api.FT_GetDeviceInfo());
-} finally { await api.close(); }
+} finally {
+  await api.close();
+}
 ```
 
 For libusb, use the same factory with `backend: 'libusb-1.0'`, an explicit compatible library/interpreter path and this backend's selection:
 
 ```js
-selection: {
-  busNumber: 2, deviceAddress: 7, portNumbers: new Uint8Array([3, 1]),
+const selection = {
+  busNumber: 2,
+  deviceAddress: 7,
+  portNumbers: new Uint8Array([3, 1]),
   languageId: 0x0409,
   serialDescriptor: new Uint8Array([8, 3, 78, 0, 73, 0, 70, 0]),
-}
+};
 ```
 
 Those USB values illustrate a test fixture. Use your device's actual physical path, supported LANGID and complete serial string descriptor. It includes length/type and raw UTF-16LE bytes, rather than D2XX's non-NUL serial string. The [native guide](../health-codec-node/NOVINT-FALCON.md#libusb-same-lifecycle-original-usb-data) explains selection, platform/library limits, driver ownership, finite timeouts and required endpoints. The backend literal selects precise hints for callbacks, profile, raw transfers, cleanup and native tools; it does not erase those differences into an untyped object.

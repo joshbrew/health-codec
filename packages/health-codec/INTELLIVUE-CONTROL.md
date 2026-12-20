@@ -10,17 +10,27 @@ authorized,already-associated packet sources.
 
 ```ts
 import {
-  encodeIntellivueAssociationRequest,decodeIntellivueAssociation,
+  encodeIntellivueAssociationRequest,
+  decodeIntellivueAssociation,
   negotiateIntellivueAssociation,
 } from 'health-codec/clinical/intellivue';
-const offer={
-  profile:'philips-data-export-2015-08',
-  minPollPeriodTicks125us:8000,receiveMtu:1364,transmitMtu:1364,
-  extension:{numericPeriod:'realtime',waveforms:true,enumerations:true},
+
+const offer = {
+  profile: 'philips-data-export-2015-08',
+  minPollPeriodTicks125us: 8000,
+  receiveMtu: 1364,
+  transmitMtu: 1364,
+  extension: {
+    numericPeriod: 'realtime',
+    waveforms: true,
+    enumerations: true,
+  },
 } as const;
-const requestBytes=encodeIntellivueAssociationRequest(offer);
-const response=decodeIntellivueAssociation(authorizedResponseBytes,{profile:offer.profile});
-const accepted=negotiateIntellivueAssociation(offer,response);
+const requestBytes = encodeIntellivueAssociationRequest(offer);
+const response = decodeIntellivueAssociation(authorizedResponseBytes, {
+  profile: offer.profile,
+});
+const accepted = negotiateIntellivueAssociation(offer, response);
 ```
 
 `authorizedResponseBytes` belongs to the host's selected monitor transport;
@@ -62,19 +72,31 @@ no scheduler,keepalive or clock mapping starts automatically.
 
 ```ts
 import {
-  decodeIntellivueDataExport,decodeIntellivueMdsCreate,
-  encodeIntellivueMdsCreateResult,encodeIntellivuePollRequest,
+  decodeIntellivueDataExport,
+  decodeIntellivueMdsCreate,
+  encodeIntellivueMdsCreateResult,
+  encodeIntellivuePollRequest,
 } from 'health-codec/clinical/intellivue';
-const frame=decodeIntellivueDataExport(createPacket,{
-  profile:offer.profile,contextId:accepted.contextId,
+
+const frame = decodeIntellivueDataExport(createPacket, {
+  profile: offer.profile,
+  contextId: accepted.contextId,
 });
-const mds=decodeIntellivueMdsCreate(frame);
-const acknowledgment=encodeIntellivueMdsCreateResult(mds,hostResultTicks125us);
-const poll=encodeIntellivuePollRequest({
-  profile:offer.profile,mds,kind:'extended',negotiated:accepted,
-  invokeId:nextInvokeId,pollNumber:nextPollNumber,
-  objectType:'numerics',attributeGroup:documentedAttributeGroup,
-  activePeriodTicks125us:80000,
+const mds = decodeIntellivueMdsCreate(frame);
+const acknowledgment = encodeIntellivueMdsCreateResult(
+  mds,
+  hostResultTicks125us,
+);
+const poll = encodeIntellivuePollRequest({
+  profile: offer.profile,
+  mds,
+  kind: 'extended',
+  negotiated: accepted,
+  invokeId: nextInvokeId,
+  pollNumber: nextPollNumber,
+  objectType: 'numerics',
+  attributeGroup: documentedAttributeGroup,
+  activePeriodTicks125us: 80000,
 });
 ```
 

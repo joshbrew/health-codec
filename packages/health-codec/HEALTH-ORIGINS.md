@@ -7,24 +7,38 @@ The same API works with the existing HealthKit and Health Connect clients. Healt
 ## Small workflow
 
 ```js
-import { createHealthConnect, observeHealthOrigins } from 'health-codec/local/health';
+import {
+  createHealthConnect,
+  observeHealthOrigins,
+} from 'health-codec/local/health';
 import { nativeHealthDevice } from 'health-codec/api/sources';
 import { createHealthApi } from 'health-codec/api';
 
 // storeOptions supplies the native bridge and host-authorized user/store/connection IDs.
 const store = createHealthConnect(storeOptions);
-const page = await store.historyPage({ metric: 'sleep', fromTimeMs, toTimeMs });
+const page = await store.historyPage({
+  metric: 'sleep',
+  fromTimeMs,
+  toTimeMs,
+});
 const choices = observeHealthOrigins(page).origins;
 // Your user chooses an observed publisher. An app may represent multiple watches/rings.
 const origin = await choosePublisher(choices);
 store.close();
-const selected = createHealthConnect({ ...storeOptions, originAppIds: [origin.appId] });
-const device = await createHealthApi({ ring: nativeHealthDevice(selected) })
-  .start('ring', { metrics: ['sleep', 'heartRate'] });
+const selected = createHealthConnect({
+  ...storeOptions,
+  originAppIds: [origin.appId],
+});
+const device = await createHealthApi({
+  ring: nativeHealthDevice(selected),
+}).start('ring', { metrics: ['sleep', 'heartRate'] });
+
 try {
   const sleep = await device.getSleep({ fromTimeMs, toTimeMs });
   await consume(sleep); // selected native-store page,origin fields and cursor survive
-} finally { await device.disconnect(); }
+} finally {
+  await device.disconnect();
+}
 ```
 
 `choosePublisher`, `consume`, time window and `storeOptions` belong to the application. `observeHealthOrigins(page).origins` entries contain an `origin` object plus counts/window information; return the chosen entry's **`.origin`** from your selection UI. For Apple, use `createHealthKit` with the same options and platform bridge. Select the publisher from actual records instead of hard-coding guessed brand/package aliases. No vendor-specific login is introduced for store access.

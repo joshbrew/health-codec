@@ -42,27 +42,40 @@ The manufacturer dispatcher supports additional A5/E8FB and FE60/FE61/FE62 trans
 ## Compact common workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomOxyModelDevice} from 'health-codec/local/viatom/oxy-models';
+import { createHealthApi } from 'health-codec/api';
+import { viatomOxyModelDevice } from 'health-codec/local/viatom/oxy-models';
 
-const ring=createHealthApi({
-  ring:viatomOxyModelDevice({oxygenSaturation:true,heartRate:true,ppg:true,profile:true},{
-    profile:'oxy-classic-models-sdk139',model:'SleepU',
-    device:authorizedDevice,expectedDeviceId:authorizedDevice.id,
-    expectedInfo:knownStableIdentity,
-    waveform:true,
-    source:{targetUserId:'owner',connectionId:'overnight-session',transport:'web-bluetooth'},
-  }),
+const ring = createHealthApi({
+  ring: viatomOxyModelDevice(
+    { oxygenSaturation: true, heartRate: true, ppg: true, profile: true },
+    {
+      profile: 'oxy-classic-models-sdk139',
+      model: 'SleepU',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfo: knownStableIdentity,
+      waveform: true,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'overnight-session',
+        transport: 'web-bluetooth',
+      },
+    },
+  ),
 }).device('ring');
 await ring.start({});
+
 try {
-  const result=await ring.getOxygenSaturation();
-  if(result.status==='ok')await consume(result.data.oxygenSaturation,result.raw);
-  const native=ring.api.connection();
-  const info=await native.getInfo();
-  const files=await native.listFiles();
-  await inspect(info,files);
-} finally {await ring.disconnect();}
+  const result = await ring.getOxygenSaturation();
+  if (result.status === 'ok')
+    await consume(result.data.oxygenSaturation, result.raw);
+  const native = ring.api.connection();
+  const info = await native.getInfo();
+  const files = await native.listFiles();
+  await inspect(info, files);
+} finally {
+  await ring.disconnect();
+}
 ```
 
 Supply exactly one granted browser/Capacitor-compatible `device` or host-owned `openLink(signal,fail)` from the application's BLE provider. The common definition is inert;`start({})` opens the link and reads INFO before any demand data/file operation. Direct `createViatomOxyModel(options)` starts immediately;await `.ready` and close in `finally`. No chooser,scan,clock write,login,heartbeat,SDK/backend installation or background polling happens on import. Host permissions and target-user authorization remain the application's responsibility.
@@ -116,23 +129,36 @@ Definitions compose with the existing lazy worker/demo HTTP host and canonical t
 Select **`ppg:'raw-optical'`** in the same common factory to request native infrared/red optical words rather than the display waveform. No additional package/backend is needed:
 
 ```js
-const ring=createHealthApi({
-  ring:viatomOxyModelDevice({ppg:'raw-optical',heartRate:true,profile:true},{
-    profile:'oxy-classic-models-sdk139',model:'SleepU',
-    device:authorizedDevice,expectedDeviceId:authorizedDevice.id,
-    expectedInfo:knownStableIdentity,
-    source:{targetUserId:'owner',connectionId:'raw-optical',transport:'web-bluetooth'},
-  }),
+const ring = createHealthApi({
+  ring: viatomOxyModelDevice(
+    { ppg: 'raw-optical', heartRate: true, profile: true },
+    {
+      profile: 'oxy-classic-models-sdk139',
+      model: 'SleepU',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfo: knownStableIdentity,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'raw-optical',
+        transport: 'web-bluetooth',
+      },
+    },
+  ),
 }).device('ring');
 await ring.start({});
+
 try {
-  const result=await ring.getPpg();
-  if(result.status==='ok') {
-    const ppg=result.data.ppg;
-    if(ppg.kind==='samples')await consume(ppg.infrared,ppg.red,ppg.motion,result.raw);
+  const result = await ring.getPpg();
+  if (result.status === 'ok') {
+    const ppg = result.data.ppg;
+    if (ppg.kind === 'samples')
+      await consume(ppg.infrared, ppg.red, ppg.motion, result.raw);
     else await inspect(ppg.raw); // Successful short native response,not fabricated samples.
   }
-} finally {await ring.disconnect();}
+} finally {
+  await ring.disconnect();
+}
 ```
 
 For explicit control,use `await ring.api.connection().getRawPpg()`. That native method is also present on classic `createViatom({family:'oxy',...})` connections. OxyII now exposes its own separately typed [05/0701 raw optical contract](VIATOM-OXY2-MODELS.md). Finite recording definitions reject raw optical acquisition before I/O;strict public consumers verify the distinct protocol/data hints. Classic `ppg:true` retains its existing1B display-waveform behavior and requires `waveform:true`. The raw selection does not require that option;other common getters still use their normal parameter reads and any explicitly requested display-waveform polling. Selecting raw data does not change sensor behavior automatically.

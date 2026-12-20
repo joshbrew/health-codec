@@ -7,23 +7,37 @@ The selected Haply monitoring software baseline is **4/4 stages complete**:nativ
 ## Minimal HTTP demo
 
 ```js
-import {haplyServerModule} from 'health-codec-node/haply/server';
-import {startHealthDemoWorker} from 'health-codec-node/server';
-import {connectHealthServer} from 'health-codec/api/remote';
+import { haplyServerModule } from 'health-codec-node/haply/server';
+import { startHealthDemoWorker } from 'health-codec-node/server';
+import { connectHealthServer } from 'health-codec/api/remote';
 
-const registry=haplyServerModule({
-  device:{url:'ws://127.0.0.1:10001/',expectedServiceVersion:'3.5.0',
-    selection:{family:'inverse3',deviceId:configuredId},endpointAccess:true},
-  audience:[{subject:'owner',targetUserId:'owner',endpointAccess:true}],
+const registry = haplyServerModule({
+  device: {
+    url: 'ws://127.0.0.1:10001/',
+    expectedServiceVersion: '3.5.0',
+    selection: { family: 'inverse3', deviceId: configuredId },
+    endpointAccess: true,
+  },
+  audience: [
+    { subject: 'owner', targetUserId: 'owner', endpointAccess: true },
+  ],
 });
-const host=await startHealthDemoWorker({...registry,ownerId:'owner',
-  deviceIds:['device'],sockets:false});
-const client=await connectHealthServer(host.url,{token:host.token});
+const host = await startHealthDemoWorker({
+  ...registry,
+  ownerId: 'owner',
+  deviceIds: ['device'],
+  sockets: false,
+});
+const client = await connectHealthServer(host.url, { token: host.token });
+
 try {
-  const arm=await client.start('device');
-  const frame=await arm.getActivity();
+  const arm = await client.start('device');
+  const frame = await arm.getActivity();
   await onFrame(frame);
-} finally {await client.close();await host.close();}
+} finally {
+  await client.close();
+  await host.close();
+}
 ```
 
 The demo binds loopback and generates an ephemeral token. It is a single-owner demo,not an account/consent/sharing database. Its `ownerId` becomes both subject and target,so that exact pair must appear in the registry. No data is acquired until setup/start. Pass all returned registry options intact,including native-close grace and operation timeout. HTTP needs only the core and optional Node server package;`sockets:true` explicitly selects the existing optional WebSocket hosting backend.
@@ -51,12 +65,21 @@ The audience is1..64 unique exact `{subject,targetUserId}` pairs. Labels are not
 For a shared/LAN service,use your application's authorization:
 
 ```js
-import {createHealthService} from 'health-codec-node/server';
-const service=createHealthService({...registry,authorize:async auth=>{
-  const account=await authenticateAndAuthorize(auth);
-  return account && {subject:account.subject,targetUserId:account.target,
-    deviceIds:account.allowedHaplyRegistrations};
-}});
+import { createHealthService } from 'health-codec-node/server';
+
+const service = createHealthService({
+  ...registry,
+  authorize: async (auth) => {
+    const account = await authenticateAndAuthorize(auth);
+    return (
+      account && {
+        subject: account.subject,
+        targetUserId: account.target,
+        deviceIds: account.allowedHaplyRegistrations,
+      }
+    );
+  },
+});
 // Your HTTP/socket/framework handler forwards service.request(auth,sessionId,command).
 ```
 

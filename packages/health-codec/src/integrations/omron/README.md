@@ -8,6 +8,8 @@
 
 OAuth/native/common and notification-triggered reads implemented. Partner/live-account acceptance and direct SDK access pending/gated.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { omronUsDevice } from "health-codec/api/sources"
 ~~~
@@ -37,12 +39,21 @@ import { omronUsDevice } from 'health-codec/api/sources';
 
 // These values come from your server's verified account and authorized job.
 const native = createOmronUsDataClient({
-  environment: 'sandbox', accessToken, providerUserId, request,
-  authorizeRead: ({ providerUserId, type }) => job.authorize(providerUserId, type),
+  environment: 'sandbox',
+  accessToken,
+  providerUserId,
+  request,
+  authorizeRead: ({ providerUserId, type }) =>
+    job.authorize(providerUserId, type),
 });
-const device = createHealthApi({ omron: omronUsDevice(native) }).device('omron');
+const device = createHealthApi({ omron: omronUsDevice(native) }).device(
+  'omron',
+);
 await device.start();
-const result = await device.getBloodPressure({ since: '2026-01-01', limit: 100 });
+const result = await device.getBloodPressure({
+  since: '2026-01-01',
+  limit: 100,
+});
 if (result.status === 'ok') {
   consume(result.data.bloodPressure, result.raw);
 }

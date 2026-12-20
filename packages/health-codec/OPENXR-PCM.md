@@ -4,14 +4,23 @@ Selected source route: XR_FB_haptic_pcm on an explicitly bound app-owned OpenXR 
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
-import { createOpenXrPcmHost, openXrPcmDevice } from 'health-codec/local/openxr-pcm';
+import {
+  createOpenXrPcmHost,
+  openXrPcmDevice,
+} from 'health-codec/local/openxr-pcm';
 
 // Your authenticated native/worker dispatcher implements the five typed request handlers below.
 const host = createOpenXrPcmHost(nativeRpc);
-const left = createHealthApi({ left: openXrPcmDevice({ host }) }).device('left');
-await left.start({});                         // attaches only; no feedback
+const left = createHealthApi({ left: openXrPcmDevice({ host }) }).device(
+  'left',
+);
+await left.start({}); // attaches only; no feedback
 const rate = await left.command('getDeviceSampleRate', {});
-await left.command('play', { samples: pcm, sampleRate: 2000, append: false });
+await left.command('play', {
+  samples: pcm,
+  sampleRate: 2000,
+  append: false,
+});
 await left.command('stop', {});
 await left.disconnect();
 ~~~
@@ -43,7 +52,8 @@ import { createOpenXrPcmPump } from 'health-codec/local/openxr-pcm';
 
 // renderer is a fresh PCM MetaHapticsRenderer, configured at the queried device rate.
 const pump = await createOpenXrPcmPump(left.api.connection(), renderer, {
-  bufferSamples: 80, rangePolicy: 'reject', // e.g. 40ms at 2kHz; choose for your update cadence
+  bufferSamples: 80,
+  rangePolicy: 'reject', // e.g. 40ms at 2kHz; choose for your update cadence
 });
 // Call from your existing output/update callback, awaiting the prior call:
 const receipt = await pump.tick();

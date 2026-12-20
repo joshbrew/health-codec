@@ -8,6 +8,8 @@
 
 Vendor recording references, actual C-outlet/inlet and browser/HTTP proofs. Physical/current NIC and vendor runtime acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 <details>
 <summary>Show all 7 factory imports</summary>
 
@@ -111,7 +113,7 @@ shape. A MATLAB return value is not evidence of applied hardware state; the
 guide describes requests that NIC can ignore without a returned error.
 
 The search-indexed 2021 MatNIC manual URL returned **HTTP 404** during this review.
-Search excerpts describe MATLAB functions and some legacy statuses; they do not
+Search excerpts describe MATLAB functions and some earlier statuses; they do not
 provide a reviewed, complete wire contract. These are specification-required
 follow-ups, not implemented controls. A current authorized toolkit or a versioned
 public wire specification and fixtures would allow independent implementation.

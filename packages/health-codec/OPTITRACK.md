@@ -15,13 +15,24 @@ import { natNetUdpDevice } from 'health-codec-node/optitrack';
 const mocap = createHealthApi({
   mocap: natNetUdpDevice({
     profile: 'natnet-4.2',
-    source: { targetUserId: 'owner', connectionId: 'session', deviceId: 'selected-motive', transport: 'udp' },
-    udp: {
-      localAddress: '0.0.0.0', localPort: 1511,
-      remote: { address: selectedMotiveIp },
-      multicast: { group: '239.255.42.99', interfaceAddress: selectedLocalAdapterIp },
+    source: {
+      targetUserId: 'owner',
+      connectionId: 'session',
+      deviceId: 'selected-motive',
+      transport: 'udp',
     },
-    channels: { emg: [{ kind: 'device', id: selectedDeviceId, channel: 0 }] },
+    udp: {
+      localAddress: '0.0.0.0',
+      localPort: 1511,
+      remote: { address: selectedMotiveIp },
+      multicast: {
+        group: '239.255.42.99',
+        interfaceAddress: selectedLocalAdapterIp,
+      },
+    },
+    channels: {
+      emg: [{ kind: 'device', id: selectedDeviceId, channel: 0 }],
+    },
   }),
 }).device('mocap');
 await mocap.start({});
@@ -67,11 +78,16 @@ Default getters are `getActivity()`, `getEvents()` and the configured sensor key
 `getProfile()` is **opt-in** through `metrics:['profile',...]` and requires model-description packets in the selected feed. The passive multicast path does not request those command-channel replies. A host/session/forwarder can deliver them explicitly. Readiness does not claim a model catalog is available. Native `.api.connection().read()` also exposes descriptions,server metadata,logs,responses and unknown packets without a common projection.
 
 ```js
-import { connectNatNet, decodeNatNetDatagram } from 'health-codec/local/optitrack';
+import {
+  connectNatNet,
+  decodeNatNetDatagram,
+} from 'health-codec/local/optitrack';
+
 const packet = decodeNatNetDatagram(bytes, { profile: 'natnet-4.2' });
 const connection = await connectNatNet({
-  profile: 'natnet-4.2', source,
-  openDatagrams: signal => openSelectedHostDatagramFeed(signal),
+  profile: 'natnet-4.2',
+  source,
+  openDatagrams: (signal) => openSelectedHostDatagramFeed(signal),
 });
 const native = await connection.read();
 const report = await connection.close();

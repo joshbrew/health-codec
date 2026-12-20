@@ -17,7 +17,7 @@ The audits are [Garmin coverage](garmin-coverage.json), the [Personal inventory]
 Tier sources: [current overview](https://developer.garmin.com/gc-developer-program/overview/)
 and [developer portal](https://developerportal.garmin.com/developer-programs/connect-developer-api).
 Older indexed business-only/no-fee Health/FAQ statements are not applied as a current
-Personal/Starter/Enterprise contract; some legacy URLs now return 404.
+Personal/Starter/Enterprise contract; some earlier URLs now return 404.
 
 ## Personal is available now
 

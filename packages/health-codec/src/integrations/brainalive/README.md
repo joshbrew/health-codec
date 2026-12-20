@@ -8,6 +8,8 @@
 
 Selected frame/source contract implemented. Direct radio, startup and physical acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { brainAliveDevice } from "health-codec/local/brainalive"
 ~~~
@@ -31,25 +33,29 @@ This is a **codec plus host-supplied notification bridge**, not a shipped direct
 ## Decode or use the common workflow
 
 ```js
-import {createBrainAliveDecoder} from 'health-codec/local/brainalive';
+import { createBrainAliveDecoder } from 'health-codec/local/brainalive';
+
 const decoder = createBrainAliveDecoder();
 const reading = decoder.decode(notificationBytes);
 if (reading.kind === 'signal') consume(reading.eeg.counts, reading);
 ```
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {brainAliveDevice} from 'health-codec/local/brainalive';
+import { createHealthApi } from 'health-codec/api';
+import { brainAliveDevice } from 'health-codec/local/brainalive';
 
 // connectSelectedBrainAlive is your app's explicitly selected SDK/BLE bridge.
 const brain = createHealthApi({
-  brain: brainAliveDevice({connect: connectSelectedBrainAlive}),
+  brain: brainAliveDevice({ connect: connectSelectedBrainAlive }),
 }).device('brain');
-await brain.setup({source, deviceId: selectedDeviceId});
+await brain.setup({ source, deviceId: selectedDeviceId });
+
 try {
   const result = await brain.getEeg();
   if (result.status === 'ok') consume(result.data.eeg, result.raw);
-} finally { await brain.disconnect(); }
+} finally {
+  await brain.disconnect();
+}
 ```
 
 The host's `connect(input, callbacks, signal)` returns a concrete connection with `closed` and `close()`, and optional `start()`/`stop()`. It routes **whole individual notification Uint8Arrays** to `callbacks.push(bytes)`, handles rejected pushes, honors the lifetime signal, and reports errors with `callbacks.fail(error)`. SDK/device methods remain concretely typed on `.api.connection()`. The host-defined input shape also survives setup autocomplete. `source` is authorized routing context, not proof of physical identity. The host must select/own the actual headset, validate its firmware/configuration, and implement cancellation/teardown; supplying this callback does not grant radio or SDK permissions.
@@ -87,12 +93,14 @@ The old native motion conversion subtracts65535 from negative words. This decode
 Default outputs are raw counts. If the host has independently verified the analog configuration, supply:
 
 ```js
-const decoder = createBrainAliveDecoder({scale: {
-  referenceVolts: actualReferenceVolts,
-  referenceRaw: verifiedConfigurationReferenceCode,
-  internalGain: actualInternalGain,
-  externalGain: actualExternalGain,
-}});
+const decoder = createBrainAliveDecoder({
+  scale: {
+    referenceVolts: actualReferenceVolts,
+    referenceRaw: verifiedConfigurationReferenceCode,
+    internalGain: actualInternalGain,
+    externalGain: actualExternalGain,
+  },
+});
 ```
 
 This adds `eeg.nominalMicrovolts:Float64Array` alongside counts using `counts * referenceVolts *1e6 /(internalGain * externalGain *8388607)`, matching the source denominator convention with an explicitly supplied physical reference. It is **nominal scaling, not measured calibration**. Configuration responses expose a `referenceRaw` integer whose encoding/physical unit is not inferred. Observed configuration gains/reference must match the pinned scale or decoding fails. No packet absence proves unchanged hardware state: the host must verify actual acquisition settings. Configuration is snapshotted at construction, and zero/invalid calibration settings are rejected.

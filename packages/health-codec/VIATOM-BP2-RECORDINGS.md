@@ -7,11 +7,17 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomBp2RecordingDevice } from 'health-codec/local/viatom';
 
 const d = createHealthApi({
-  bp2: viatomBp2RecordingDevice({ ecg: true, heartRate: true, profile: true }, {
-    profile: 'bp2-sdk139-stored', kind: 'ecg',
-    expectedVersion: reviewedFileVersion, checksum: 'preserve', source,
-    open: () => storedBytes,
-  }),
+  bp2: viatomBp2RecordingDevice(
+    { ecg: true, heartRate: true, profile: true },
+    {
+      profile: 'bp2-sdk139-stored',
+      kind: 'ecg',
+      expectedVersion: reviewedFileVersion,
+      checksum: 'preserve',
+      source,
+      open: () => storedBytes,
+    },
+  ),
 }).device('bp2');
 await d.start();
 for await (const row of d.stream('ecg')) consume(row.data.ecg, row.raw);
@@ -26,11 +32,17 @@ For BP,select `kind:'blood-pressure'` and `{bloodPressure:true,heartRate:true,pr
 Replace `open` with `native:{...reviewedNativeSetup,fileName}`. The nested native setup is the [BP2 native profile](VIATOM-BP2-NATIVE.md) without `source`/`signal`:selected granted device or owned host link,exact serial/branch/firmware/device-type pins,explicit reply status/counter policy and profile`bp2-sdk139-rt`. `fileName` is required;the factory never guesses a file or chooses the first list item.
 
 ```js
-const definition = viatomBp2RecordingDevice({ ecg: true, heartRate: true }, {
-  profile: 'bp2-sdk139-stored', kind: 'ecg',
-  expectedVersion: reviewedFileVersion, checksum: 'preserve', source,
-  native: { ...reviewedNativeSetup, fileName: selectedFileName },
-});
+const definition = viatomBp2RecordingDevice(
+  { ecg: true, heartRate: true },
+  {
+    profile: 'bp2-sdk139-stored',
+    kind: 'ecg',
+    expectedVersion: reviewedFileVersion,
+    checksum: 'preserve',
+    source,
+    native: { ...reviewedNativeSetup, fileName: selectedFileName },
+  },
+);
 ```
 
 Native acquisition connects/subscribes/verifies INFO,downloads F2/F3/F4,confirms END and a nonforced fenced close,then exposes the finite reader. No live connection is left running beside the file reader. `.api.connection().acquisition()` returns the verified metadata,download receipt without a duplicate `bytes` buffer,and close report. It is null for a host loader. `bytes()` explicitly returns a detached full-file copy;the implementation retains one owned file snapshot and allocates only requested ECG blocks.

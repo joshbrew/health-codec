@@ -24,7 +24,7 @@
     },
     {
       "kind": "native",
-      "status": "typed JSON ThinkGear Connector authorization,telemetry and explicit recording/history/user commands implemented; actual legacy service/OS compatibility pending",
+      "status": "typed JSON ThinkGear Connector authorization,telemetry and explicit recording/history/user commands implemented; actual earlier service/OS compatibility pending",
       "sources": [
         "connector-contracts.ts",
         "connector.ts",

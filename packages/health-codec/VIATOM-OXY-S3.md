@@ -7,23 +7,41 @@ This is an explicit route,not automatic compatibility detection for every Oxy ri
 ## Few-line common setup
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomS3Device} from 'health-codec/local/viatom/oxy-s3';
+import { createHealthApi } from 'health-codec/api';
+import { viatomS3Device } from 'health-codec/local/viatom/oxy-s3';
 
-const sensor=createHealthApi({
-  sensor:viatomS3Device({ppg:'raw-optical',accelerometer:true,sleep:true,profile:true},{
-    profile:'oxy-s3-sdk139-plaintext',model:'BBSM S3',
-    device:authorizedDevice,expectedDeviceId:authorizedDevice.id,
-    expectedInfoPayload:knownNativeInfoBody,responseCounter:'echo-request',
-    streams:{parameters:true,wave:false,ppg:true,accelerometer:true},
-    source:{targetUserId:'owner',connectionId:'s3-session',transport:'web-bluetooth'},
-  }),
+const sensor = createHealthApi({
+  sensor: viatomS3Device(
+    { ppg: 'raw-optical', accelerometer: true, sleep: true, profile: true },
+    {
+      profile: 'oxy-s3-sdk139-plaintext',
+      model: 'BBSM S3',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfoPayload: knownNativeInfoBody,
+      responseCounter: 'echo-request',
+      streams: {
+        parameters: true,
+        wave: false,
+        ppg: true,
+        accelerometer: true,
+      },
+      source: {
+        targetUserId: 'owner',
+        connectionId: 's3-session',
+        transport: 'web-bluetooth',
+      },
+    },
+  ),
 }).device('sensor');
 await sensor.start({});
+
 try {
-  const result=await sensor.getPpg();
-  if(result.status==='ok')await consume(result.data.ppg,result.raw);
-} finally {await sensor.disconnect();}
+  const result = await sensor.getPpg();
+  if (result.status === 'ok') await consume(result.data.ppg, result.raw);
+} finally {
+  await sensor.disconnect();
+}
 ```
 
 The common definition is inert. `start({})` opens one granted browser/Capacitor-compatible `device` or injected `openLink(signal,fail)`,subscribes,reads INFO E1 and checks identity. Supply exactly one provider. `expectedDeviceId` must match the opened link and pins emitted `source.deviceId`. `targetUserId` is host account routing;the sensor does not authenticate an application user or patient. Device consent/account permissions remain with the host.

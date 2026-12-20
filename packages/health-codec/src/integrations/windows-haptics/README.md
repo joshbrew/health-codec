@@ -8,6 +8,8 @@
 
 Published SDK source/demo compilation and synthetic frame/ownership checks. Actual WinRT/runtime/device output acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { windowsInputHapticsDevice } from "health-codec/local/windows-input-haptics"
 ~~~
@@ -37,20 +39,24 @@ backend is installed by the JavaScript entry. Windows SDK/runtime and physical
 device acceptance are separate.
 
 ~~~js
-import {createHealthApi} from 'health-codec/api';
-import {windowsInputHapticsDevice,createWindowsInputHapticsBridge}
-  from 'health-codec/local/windows-input-haptics';
+import { createHealthApi } from 'health-codec/api';
+import {
+  windowsInputHapticsDevice,
+  createWindowsInputHapticsBridge,
+} from 'health-codec/local/windows-input-haptics';
 
 // Your app-owned transport forwards to the native InputSession.Request.
 const bridge = createWindowsInputHapticsBridge(nativeHost);
 const input = createHealthApi({
-  input:windowsInputHapticsDevice({bridge})
+  input: windowsInputHapticsDevice({ bridge }),
 }).device('input');
 await input.start({}); // passive setup;does not send a cue
-await input.command('play',{
-  kind:'waveform',waveform:0,waveformFallback:0
+await input.command('play', {
+  kind: 'waveform',
+  waveform: 0,
+  waveformFallback: 0,
 });
-await input.command('stop',{});
+await input.command('stop', {});
 await input.disconnect();
 ~~~
 

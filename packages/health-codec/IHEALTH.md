@@ -5,18 +5,29 @@ Independent server-side JavaScript client for the documented global OpenAPI V2 u
 ## Account-bound use
 
 ```ts
-import { createIHealthDataClient, parseIHealthApiNames } from 'health-codec/cloud/ihealth';
+import {
+  createIHealthDataClient,
+  parseIHealthApiNames,
+} from 'health-codec/cloud/ihealth';
 import { createHealthApi } from 'health-codec/api';
 import { iHealthDevice } from 'health-codec/api/sources';
 
 // grant is from your server's completed OAuth flow,stored under a verified account.
 const native = createIHealthDataClient({
-  clientId, clientSecret, redirectUri, sc, sv,
-  accessToken: grant.AccessToken, providerUserId: grant.UserID,
-  apiNames: parseIHealthApiNames(grant.APIName), request,
-  authorizeRead: input => job.authorizeIHealthRead(input),
+  clientId,
+  clientSecret,
+  redirectUri,
+  sc,
+  sv,
+  accessToken: grant.AccessToken,
+  providerUserId: grant.UserID,
+  apiNames: parseIHealthApiNames(grant.APIName),
+  request,
+  authorizeRead: (input) => job.authorizeIHealthRead(input),
 });
-const device = createHealthApi({ iHealth: iHealthDevice(native) }).device('iHealth');
+const device = createHealthApi({ iHealth: iHealthDevice(native) }).device(
+  'iHealth',
+);
 await device.start();
 const result = await device.getBloodPressure({ startTime: 0, count: 100 });
 if (result.status === 'ok') consume(result.data.bloodPressure, result.raw);
@@ -31,7 +42,7 @@ await device.disconnect();
 
 ## Coverage and expected results
 
-`native.measurements(metric, query)` returns `{ providerUserId, metric, records, nextPageIndex, raw }`. A literal metric narrows its record/envelope type. Native fields remain native; there is no second normalized measurement schema or legacy alias.
+`native.measurements(metric, query)` returns `{ providerUserId, metric, records, nextPageIndex, raw }`. A literal metric narrows its record/envelope type. Native fields remain native; there is no second normalized measurement schema or alias.
 
 | Metric / common getter | Path / native array / grant | Expected fields beyond shared record metadata |
 | --- | --- | --- |
@@ -61,9 +72,16 @@ BP uses HP for systolic and LP for diastolic. `IsArr: -1` means unavailable rath
 Queries accept `startTime`/`endTime` in Unix **seconds**, `pageIndex` starting at one, `count` from 1 to 1000 (local default 100), and locale `default`, `en_US`, `en_UK` or `user`. Omitted history bounds accept provider defaults;they do not request all historical data. Count is a local bound,not a claim about plan entitlement or the provider's maximum.
 
 ```ts
-for await (const page of device.api.pages('sleep', {
-  startTime, endTime, count: 100, locale: 'user',
-}, { maxPages: 50 })) {
+for await (const page of device.api.pages(
+  'sleep',
+  {
+    startTime,
+    endTime,
+    count: 100,
+    locale: 'user',
+  },
+  { maxPages: 50 },
+)) {
   await persist(page.records, page.raw);
 }
 ```
@@ -78,11 +96,23 @@ HTTP-success bodies can still contain provider errors. Rate-limit bodies become 
 
 ```ts
 import { createIHealthOAuth } from 'health-codec/cloud/ihealth';
-const oauth = createIHealthOAuth({ clientId, clientSecret, redirectUri, request });
-const login = oauth.authorizationRequest({ apiNames: ['OpenApiBP'], state: oneUseNonce });
+
+const oauth = createIHealthOAuth({
+  clientId,
+  clientSecret,
+  redirectUri,
+  request,
+});
+const login = oauth.authorizationRequest({
+  apiNames: ['OpenApiBP'],
+  state: oneUseNonce,
+});
 // Store login and nonce server-side;send login.url to the user's browser.
 // On callback,verify session/nonce/consent/error and consume the transaction once.
-const grant = await oauth.exchangeCode({ code, redirectUri: login.redirectUri });
+const grant = await oauth.exchangeCode({
+  code,
+  redirectUri: login.redirectUri,
+});
 const rotated = await oauth.refresh({
   refreshToken: grant.RefreshToken,
   providerUserId: grant.UserID,

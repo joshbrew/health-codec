@@ -2,7 +2,7 @@
 
 Import `createWithingsProvider` from `health-codec/cloud/withings` and pass the
 returned object to `createCloudEngine`. This is an independent implementation of
-the documented Withings Health Data API, with no Withings/legacy wrapper dependency.
+the documented Withings Health Data API, with no Withings/earlier wrapper dependency.
 The core [cloud guide](CLOUD.md) covers host authorization, encryption, workers,
 leases, schedules and storage. The dated, endpoint-by-endpoint audit is
 [withings-coverage.json](withings-coverage.json).
@@ -39,29 +39,52 @@ const withings = createWithingsProvider({
   clientId: process.env.WITHINGS_CLIENT_ID,
   clientSecret: process.env.WITHINGS_CLIENT_SECRET,
   redirectUri: 'https://your-host.example/oauth/withings',
-  historyStartMs: Date.UTC(2025, 0, 1) // explicit earliest wanted record date
+  historyStartMs: Date.UTC(2025, 0, 1), // explicit earliest wanted record date
 });
-const store = await createNodeCloudStore({ path: absoluteDatabasePath,
-  encryptionKey: stable32ByteKeyFromYourSecretManager });
-const cloud = createCloudEngine({ providers: [withings], store,
+const store = await createNodeCloudStore({
+  path: absoluteDatabasePath,
+  encryptionKey: stable32ByteKeyFromYourSecretManager,
+});
+const cloud = createCloudEngine({
+  providers: [withings],
+  store,
   authorize: yourCurrentParticipantAndSupportPolicy,
-  onEvent: event => yourRestrictedDiagnosticSink(event) });
+  onEvent: (event) => yourRestrictedDiagnosticSink(event),
+});
 
 const { authorizationUrl } = await cloud.beginAuthorization({
   principalId: authenticatedUserId,
-  target: { id: 'withings-grant-01', providerId: 'withings', ownerId: authenticatedUserId,
-    targetUserId: authorizedParticipantId, environment: 'production' }
+  target: {
+    id: 'withings-grant-01',
+    providerId: 'withings',
+    ownerId: authenticatedUserId,
+    targetUserId: authorizedParticipantId,
+    environment: 'production',
+  },
 });
 // Redirect the authenticated user to authorizationUrl; persist their server session.
 // Your callback validates that session and supplies only its principal:
-const account = await cloud.completeAuthorization({ principalId: authenticatedUserId,
-  providerId: 'withings', state: callbackState, code: callbackCode });
+const account = await cloud.completeAuthorization({
+  principalId: authenticatedUserId,
+  providerId: 'withings',
+  state: callbackState,
+  code: callbackCode,
+});
 
-await cloud.schedule({ principalId: authenticatedUserId, accountId: account.id,
-  metric: 'measurements', everyMs: 60 * 60 * 1000 });
+await cloud.schedule({
+  principalId: authenticatedUserId,
+  accountId: account.id,
+  metric: 'measurements',
+  everyMs: 60 * 60 * 1000,
+});
 cloud.start(); // one explicit durable scheduler for all linked accounts
-const page = await cloud.read({ principalId: authenticatedUserId, accountId: account.id,
-  metric: 'measurements', after: savedReadSequence, limit: 100 });
+const page = await cloud.read({
+  principalId: authenticatedUserId,
+  accountId: account.id,
+  metric: 'measurements',
+  after: savedReadSequence,
+  limit: 100,
+});
 // Process every page.records entry, then persist page.after for the next read.
 ```
 
@@ -238,17 +261,26 @@ needed start date and do not mistake it for a real-time local stream.
 ## Optional contracted data
 
 ```js
-const withings = createWithingsProvider({ ...baseOptions,
-  scopes: ['user.info','user.metrics','user.activity','user.sleepevents','user.data'],
+const withings = createWithingsProvider({
+  ...baseOptions,
+  scopes: [
+    'user.info',
+    'user.metrics',
+    'user.activity',
+    'user.sleepevents',
+    'user.data',
+  ],
   partner: {
     profile: true,
     answers: true,
     surveyIds: ['approved-survey-id'],
     surveyLanguage: 'en',
     featureModels: [93],
-    rawDevicesByUser: { 'verified-withings-user-id': ['linked-device-hash'] },
-    rawWindowSeconds: 60
-  }
+    rawDevicesByUser: {
+      'verified-withings-user-id': ['linked-device-hash'],
+    },
+    rawWindowSeconds: 60,
+  },
 });
 ```
 
@@ -287,16 +319,26 @@ Cloud HRV estimates remain separate from such derived waveform processing.
 Configure a separate random callback secret and explicit categories:
 
 ```js
-const withings = createWithingsProvider({ ...baseOptions,
-  scopes: ['user.info','user.metrics','user.activity','user.sleepevents'],
+const withings = createWithingsProvider({
+  ...baseOptions,
+  scopes: [
+    'user.info',
+    'user.metrics',
+    'user.activity',
+    'user.sleepevents',
+  ],
   notifications: {
     secret: secretFromHostSecretManager, // 32–256 random printable ASCII characters
     callbackUrl: 'https://your-host.example/webhooks/withings', // no query
-    categories: [1,2,4,16,44,46,50,51,52,54,55,58,61,62,63]
-  }
+    categories: [1, 2, 4, 16, 44, 46, 50, 51, 52, 54, 55, 58, 61, 62, 63],
+  },
 });
 // Per grant, only when you explicitly want the remote subscriptions:
-await cloud.enqueue({ principalId, accountId, metric: 'subscriptions-create' });
+await cloud.enqueue({
+  principalId,
+  accountId,
+  metric: 'subscriptions-create',
+});
 await cloud.runDue(); // or let the explicitly started scheduler process it
 ```
 
@@ -318,9 +360,14 @@ and **replace** any caller-supplied internal token header:
 ```js
 // Inside your server's authenticated/network-checked Withings POST route:
 const url = new URL(request.url, yourConfiguredPublicOrigin);
-const headers = { 'content-type': request.headers['content-type'] ?? '',
-  'x-health-codec-withings-token': url.searchParams.get('token') ?? '' };
-const result = await cloud.ingestWebhook('withings', { headers, body: exactRawBytes });
+const headers = {
+  'content-type': request.headers['content-type'] ?? '',
+  'x-health-codec-withings-token': url.searchParams.get('token') ?? '',
+};
+const result = await cloud.ingestWebhook('withings', {
+  headers,
+  body: exactRawBytes,
+});
 // Only after its durable transaction succeeds, return HTTP 2xx.
 ```
 

@@ -8,6 +8,8 @@
 
 Typed matrices, native metadata and selected finite/common recording baseline checked. Direct SDK/COM/live hardware and other vendor editions remain contract-gated.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { tekscanMovieDevice } from "health-codec/files/tekscan"
 import { tekscanMovieDevice } from "health-codec-node/tekscan"

@@ -18,14 +18,14 @@ Physical/runtime/firmware/platform acceptance is priority1,last.
 ## Common workflow
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { brainAccessSdkSourceDevice } from "health-codec/local/brainaccess/sdk";
+import { createHealthApi } from 'health-codec/api';
+import { brainAccessSdkSourceDevice } from 'health-codec/local/brainaccess/sdk';
 
 const source = {
   targetUserId: signedInOwner,
   connectionId: sessionId,
   deviceId: selectedDeviceId,
-  transport: "native",
+  transport: 'native',
 };
 const board = createHealthApi({
   board: brainAccessSdkSourceDevice(
@@ -35,13 +35,14 @@ const board = createHealthApi({
       connect: (signal) => myOwnedSdkProvider.open({ source, signal }),
     },
   ),
-}).device("board");
+}).device('board');
 
 await board.start({});
+
 try {
   const profile = await board.getProfile(); // snapshot;consumes no callback
-  for await (const reading of board.stream("eeg")) {
-    if (reading.status !== "ok") break;
+  for await (const reading of board.stream('eeg')) {
+    if (reading.status !== 'ok') break;
     consume(reading.data.eeg.channels); // original Float32Array/Float64Array uV
     inspect(reading.raw); // every contact/digital/counter/unknown SDK row
     if (finished()) break;
@@ -69,13 +70,13 @@ replace the trusted provider, identity, channel selection or limits.
 A newly owned provider connection implements `BrainAccessSdkConnection`:
 
 ```ts
-{
+const connection = {
   source, // same four identity fields pinned by the registration
   ready: Promise.resolve({ metadata }),
   closed: false, // getter reflecting actual lifecycle
   read: async () => callbackChunkOrNull,
   close: async () => originalNativeCloseReceipt,
-}
+};
 ```
 
 The provider must own its real resources, honor the signal, settle pending I/O and
@@ -110,13 +111,13 @@ capabilities. Duplicate labels remain positional; duplicate channel IDs fail.
 `read()` returns `BrainAccessSdkChunk | null`:
 
 ```ts
-{
+const chunk = {
   source,
   sequence: 0, // host delivery number;must increase across actual chunks
   sampleCount: 128,
   receivedTimeNs: 1234567890123456789n, // host monotonic receipt,not UTC
   rows: [/* every original SDK row,in observed index order */],
-}
+};
 ```
 
 All rows must have `sampleCount` values. A single owned copy per row preserves the

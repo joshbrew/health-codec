@@ -1,12 +1,14 @@
-# Muse legacy Bluetooth and Athena native
+# Muse Bluetooth and Athena native
 
 <!-- generated overview -->
 
 [Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
 
-**Legacy Muse BLE plus Athena BrainFlow native profile**
+**Earlier Muse BLE plus Athena BrainFlow native profile**
 
-Independent legacy formats and actual Athena SDK playback. Newer direct BLE, firmware and physical/platform acceptance pending.
+Independent earlier formats and actual Athena SDK playback. Newer direct BLE, firmware and physical/platform acceptance pending.
+
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
 
 ~~~js
 import { profileBleDevice } from "health-codec/api/local/profile-ble"
@@ -22,7 +24,7 @@ Integration ID: `muse`. [Full guide](../../../DEVICE-PROFILES.md). [Machine-read
 The older Bluetooth profile/decoder below is distinct from Athena.
 [Muse S Athena native workflow](../../../MUSE-ATHENA.md) adds EEG, motion and
 raw optical/NIR processing through the optional version-gated BrainFlow
-profile; the13/14 multiplexed Athena characteristics are not the legacy data format.
+profile; the13/14 multiplexed Athena characteristics are not the earlier data format.
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |

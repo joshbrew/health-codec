@@ -8,6 +8,8 @@
 
 515 public frames compared with pinned reference. Owned browser/host serial checked. Physical descriptor/platform acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { senselDevice } from "health-codec/local/sensel"
 ~~~
@@ -27,35 +29,54 @@ See [../../../SENSEL.md](../../../SENSEL.md) for native types,SDK-versus-raw uni
 ## Start a selected device
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {senselDevice} from 'health-codec/local/sensel';
-import {openSerialBytePort} from 'health-codec/local/serial-port';
+import { createHealthApi } from 'health-codec/api';
+import { senselDevice } from 'health-codec/local/sensel';
+import { openSerialBytePort } from 'health-codec/local/serial-port';
 
 // Run the chooser in a browser user gesture. Keep the granted port explicitly selected.
 const port = await navigator.serial.requestPort({
-  filters: [{usbVendorId: 0x2c2f, usbProductId: 0x0003}],
+  filters: [{ usbVendorId: 0x2c2f, usbProductId: 0x0003 }],
 });
-const board = createHealthApi({morph: senselDevice(
-  {force: true, accelerometer: true, activity: true, events: true, profile: true},
-  {profile: 'morph-cdc-v1',
-   source: {targetUserId: 'owner', connectionId: 'morph-session',
-            deviceId: 'selected-morph', transport: 'sensel-cdc'},
-   detail: 1, contentMask: 0x0f, contactMask: 0x0f,
-   openPort: signal => openSerialBytePort(port, {baudRate: 115200, signal}),
-   // serial: savedNativeSerial, // optional exact native serial-register pin
-  },
-)}).device('morph');
+const board = createHealthApi({
+  morph: senselDevice(
+    {
+      force: true,
+      accelerometer: true,
+      activity: true,
+      events: true,
+      profile: true,
+    },
+    {
+      profile: 'morph-cdc-v1',
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'morph-session',
+        deviceId: 'selected-morph',
+        transport: 'sensel-cdc',
+      },
+      detail: 1,
+      contentMask: 0x0f,
+      contactMask: 0x0f,
+      openPort: (signal) =>
+        openSerialBytePort(port, { baudRate: 115200, signal }),
+      // serial: savedNativeSerial, // optional exact native serial-register pin
+    },
+  ),
+}).device('morph');
 
 await board.start({});
+
 try {
   const profile = await board.getProfile(); // observed serial,firmware,scales,geometry
   for await (const reading of board.stream('force')) {
     if (reading.status === 'ok') {
       consume(reading.data.force); // image and/or native contacts,with native clock
-      saveRaw(reading.raw);        // complete native frame,labels,contacts and bytes
+      saveRaw(reading.raw); // complete native frame,labels,contacts and bytes
     }
   }
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 The chooser supplies selection even when no serial pin is configured. The optional `serial` compares the device's native serial register,which can differ from the operating system's USB serial identifier. Metadata returns the observed native string and original padded serial bytes. The adapter verifies magic,protocol1,Morph deviceID3,185×105 sensor dimensions,supported requested content and sane geometry/contact/scales before configuration writes. It rejects a sensor already scanning before setup; it does not stop another application's acquisition. These are protocol/selection checks,not cryptographic hardware authentication.

@@ -9,17 +9,35 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomPc300Device } from 'health-codec/local/viatom/pc300';
 
 const monitor = createHealthApi({
-  monitor: viatomPc300Device({ ecg: true, bloodPressure: true,
-    oxygenSaturation: true, ppg: true, heartRate: true,
-    glucose: true, temperature: true, events: true, profile: true }, {
-    profile: 'pc300-sdk139', model: 'PC_300SNT', infoEdition: 'ff04',
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-    expectedIdentityPayload: knownNativeNameBody,
-    expectedNativeIdPayload: knownNativeIdBody,
-    expectedInfoPayload: knownInfoBody,
-    source: { targetUserId: userId, connectionId: sessionId,
-      deviceId: selectedDevice.id, transport: 'ble' },
-  }),
+  monitor: viatomPc300Device(
+    {
+      ecg: true,
+      bloodPressure: true,
+      oxygenSaturation: true,
+      ppg: true,
+      heartRate: true,
+      glucose: true,
+      temperature: true,
+      events: true,
+      profile: true,
+    },
+    {
+      profile: 'pc300-sdk139',
+      model: 'PC_300SNT',
+      infoEdition: 'ff04',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      expectedIdentityPayload: knownNativeNameBody,
+      expectedNativeIdPayload: knownNativeIdBody,
+      expectedInfoPayload: knownInfoBody,
+      source: {
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+        transport: 'ble',
+      },
+    },
+  ),
 }).device('monitor');
 await monitor.start({}); // Three pinned identity/INFO reads;no measurement start.
 // Only when your application deliberately requests ECG acquisition:

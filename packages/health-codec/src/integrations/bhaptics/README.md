@@ -8,6 +8,8 @@
 
 Typed inventory and selected finite output implemented. Host supplies SDK. Runtime/model/output acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { bhapticsDevice } from "health-codec/local/bhaptics"
 ~~~
@@ -38,14 +40,16 @@ const api = createHealthApi({
   suit: bhapticsDevice({
     sdk,
     targets: { vest: { position: 'Vest', deviceIndex: 0, motorCount: 40 } },
-    eventKeys: ['pulse']
-  })
+    eventKeys: ['pulse'],
+  }),
 });
 const suit = await api.device('suit').start({ appId, apiKey }); // host supplies credentials
 try {
   const inventory = await suit.getDevices(); // data.devices + untouched raw JSON text
   const result = await suit.command('play', {
-    kind: 'event', eventKey: 'pulse', deviceIndex: 0
+    kind: 'event',
+    eventKey: 'pulse',
+    deviceIndex: 0,
   });
   console.log(result); // SDK request ID; physicalOutput: 'unknown'
 } finally {

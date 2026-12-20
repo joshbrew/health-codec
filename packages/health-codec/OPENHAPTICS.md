@@ -3,16 +3,24 @@
 The selected software monitoring baseline is complete4/4:these pure contracts,the [optional native host](../health-codec-node/OPENHAPTICS.md),[common device handle](OPENHAPTICS-DEVICE.md),and [authenticated server/resource handling](OPENHAPTICS-SERVER.md). This pure core entry remains a native-contract toolbox:it does not open a device,load the SDK,start a scheduler or create an OpenGL/HL context. Vendor/physical acceptance and wider native/output routes remain separate.
 
 ```js
-import {decodeOpenHapticsRead,openHapticsCatalogs} from 'health-codec/local/openhaptics';
+import {
+  decodeOpenHapticsRead,
+  openHapticsCatalogs,
+} from 'health-codec/local/openhaptics';
 
 // Receipt captured independently by your native host,not an SDK wire protocol.
-const position=decodeOpenHapticsRead('HD_CURRENT_POSITION',{
-  profile:'windows-3.5.0-x64',deviceHandle:7,
-  accessor:'hdGetDoublev',values:[12,-0,8],
-  errors:[],errorsComplete:true,
+const position = decodeOpenHapticsRead('HD_CURRENT_POSITION', {
+  profile: 'windows-3.5.0-x64',
+  deviceHandle: 7,
+  accessor: 'hdGetDoublev',
+  values: [12, -0, 8],
+  errors: [],
+  errorsComplete: true,
 });
-if(position.kind==='success')console.log(position.values); // Native millimeters.
-console.log(openHapticsCatalogs['windows-3.5.0-x64'].functions.hdBeginFrame);
+if (position.kind === 'success') console.log(position.values); // Native millimeters.
+console.log(
+  openHapticsCatalogs['windows-3.5.0-x64'].functions.hdBeginFrame,
+);
 ```
 
 Your host must actually make the corresponding native call in the correct frame/thread,allocate the appropriate native buffer,and capture errors. The profile identifies a reviewed artifact/target ABI,not a verified running SDK version. These tools validate data only;they cannot prove that a device/frame/callback ran.

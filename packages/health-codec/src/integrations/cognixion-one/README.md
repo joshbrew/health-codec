@@ -8,6 +8,8 @@
 
 Independent packet/profile implementation. Device firmware, startup and physical acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { profileBleDevice } from "health-codec/api/local/profile-ble"
 import { profileSerialDevice } from "health-codec/api/local/profile-serial"

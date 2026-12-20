@@ -8,6 +8,8 @@
 
 Canonical history, changes and native provenance implemented. Direct ring BLE/cloud/export and physical acceptance unresolved.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { ringConnDevice } from "health-codec/local/ringconn"
 ~~~
@@ -27,21 +29,34 @@ Health Connect and HealthKit remain separate providers. Android adds the feature
 `health-codec/local/ringconn` supplies a small,typed RingConn workflow through an explicitly selected Health Connect or HealthKit publisher. It reuses the canonical [native-store client](../../../HEALTH-HISTORY.md),[source predicates](../../../HEALTH-ORIGINS.md) and common device workflow. It does not connect directly to the ring or log into RingConn's cloud.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {ringConnDevice} from 'health-codec/local/ringconn';
+import { createHealthApi } from 'health-codec/api';
+import { ringConnDevice } from 'health-codec/local/ringconn';
 
 // bridge is your installed optional native host;origin.appId was selected
 // from this user's actual records using observeHealthOrigins(page).
-const ring = createHealthApi({ring:ringConnDevice({
-  provider:'health-connect',bridge,
-  targetUserId,connectionId,deviceId:'phone-store',originAppIds:[origin.appId],
-})}).device('ring');
-await ring.start({metrics:['sleep','heartRate','skinTemperature'],requestPermissions:true});
+const ring = createHealthApi({
+  ring: ringConnDevice({
+    provider: 'health-connect',
+    bridge,
+    targetUserId,
+    connectionId,
+    deviceId: 'phone-store',
+    originAppIds: [origin.appId],
+  }),
+}).device('ring');
+await ring.start({
+  metrics: ['sleep', 'heartRate', 'skinTemperature'],
+  requestPermissions: true,
+});
+
 try {
-  const sleep = await ring.getSleep({fromTimeMs,toTimeMs});
-  const skin = await ring.getTemperature({fromTimeMs,toTimeMs});
-  await persistPage(sleep);await persistPage(skin);
-} finally {await ring.disconnect();}
+  const sleep = await ring.getSleep({ fromTimeMs, toTimeMs });
+  const skin = await ring.getTemperature({ fromTimeMs, toTimeMs });
+  await persistPage(sleep);
+  await persistPage(skin);
+} finally {
+  await ring.disconnect();
+}
 ```
 
 Identity,bridge,time window and persistence are application inputs. Native setup is separate from RingConn app syncing. Defaults request only `sleep` and `heartRate`;permission prompts occur only with `requestPermissions:true`. An unavailable platform,source-filter capability or selected record family returns a setup action before requesting permissions. An empty setup metric list rejects. No data is read during construction,setup or `getProfile()`.

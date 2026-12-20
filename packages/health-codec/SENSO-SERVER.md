@@ -7,25 +7,41 @@ The selected Senso software baseline is **4/4 stages complete**. `health-codec-n
 ## Minimal loopback demo
 
 ```js
-import {sensoServerModule} from 'health-codec-node/senso/server';
-import {startHealthDemoWorker} from 'health-codec-node/server';
-import {connectHealthServer} from 'health-codec/api/remote';
+import { sensoServerModule } from 'health-codec-node/senso/server';
+import { startHealthDemoWorker } from 'health-codec-node/server';
+import { connectHealthServer } from 'health-codec/api/remote';
 
 const registry = sensoServerModule({
-  device:{protocol:'driver',transport:'tcp',remote,selection,
-    output:{maxDurationMs:500,maxStrength:3,maxSourceAgeMs:1000}},
-  audience:[{subject:'owner',targetUserId:'owner',output:true}],
+  device: {
+    protocol: 'driver',
+    transport: 'tcp',
+    remote,
+    selection,
+    output: { maxDurationMs: 500, maxStrength: 3, maxSourceAgeMs: 1000 },
+  },
+  audience: [{ subject: 'owner', targetUserId: 'owner', output: true }],
 });
 const host = await startHealthDemoWorker({
-  ...registry,ownerId:'owner',deviceIds:['glove'],sockets:false,
+  ...registry,
+  ownerId: 'owner',
+  deviceIds: ['glove'],
+  sockets: false,
 });
-const client = await connectHealthServer(host.url,{token:host.token});
+const client = await connectHealthServer(host.url, { token: host.token });
+
 try {
   const glove = await client.start('glove');
   const sample = await glove.getActivity();
-  await glove.command('vibrate',{motor:'index',durationMs:150,strength:2});
+  await glove.command('vibrate', {
+    motor: 'index',
+    durationMs: 150,
+    strength: 2,
+  });
   await glove.command('stopVibration');
-} finally { await client.close();await host.close(); }
+} finally {
+  await client.close();
+  await host.close();
+}
 ```
 
 Supply the actual trusted peer and MAC/hand selection described in the [connection guide](../health-codec-node/src/integrations/senso/README.md). `sensoServerModule` validates/snapshots its configuration but opens nothing. Setup begins the already configured vendor feed only when requested;it does not install or launch vendor software. The single-owner demo uses loopback and a generated token. Its `ownerId` is both subject and target;the audience pair must match. For DK3 UDP,use the same explicit bind/keepalive options as the native connection and omit output policy/permission.
@@ -43,13 +59,19 @@ It prints the local URL/token once. `--sockets` explicitly selects the optional 
 `audience` contains1..64 exact `subject`+`targetUserId` pairs with no duplicates. These are matched against authenticated service context **before native acquisition**. The server's host `authorize()` still runs before each operation and before response egress;registry labels are not authentication. For a shared/LAN service,use your existing authorization and transport deployment:
 
 ```js
-import {createHealthService} from 'health-codec-node/server';
+import { createHealthService } from 'health-codec-node/server';
+
 const service = createHealthService({
   ...registry,
-  authorize:async auth => {
+  authorize: async (auth) => {
     const account = await authenticateAndAuthorize(auth);
-    return account && {subject:account.subject,targetUserId:account.target,
-      deviceIds:['glove']};
+    return (
+      account && {
+        subject: account.subject,
+        targetUserId: account.target,
+        deviceIds: ['glove'],
+      }
+    );
   },
 });
 // Your HTTP/socket/request handler can forward service.request(auth,sessionId,command).

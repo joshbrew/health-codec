@@ -8,6 +8,8 @@
 
 Four model labels, native/QC/image fields and worker/HTTP source checks. Actual firmware/region/site acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { sysmexCnDevice } from "health-codec/clinical/sysmex-cn"
 ~~~
@@ -36,10 +38,12 @@ Selected CN9.03 analyzer-to-host **software3/3 complete**:source/typed applicati
 
 ```js
 import {
-  parseSysmexCnMessage, sysmexCnResults, sysmexCnComments,
+  parseSysmexCnMessage,
+  sysmexCnResults,
+  sysmexCnComments,
 } from 'health-codec/clinical/sysmex-cn';
 
-const report = parseSysmexCnMessage(applicationBytes, {model: 'CN-6500'});
+const report = parseSysmexCnMessage(applicationBytes, { model: 'CN-6500' });
 for (const result of sysmexCnResults(report)) {
   console.log(result.model, result.sampleKind, result.test.code);
   console.log(result.native.value.raw, result.native.units.raw);

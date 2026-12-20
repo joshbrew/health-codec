@@ -5,34 +5,43 @@ The selected software monitoring baseline now includes pinned packet tools,optio
 `health-codec-node/novint-falcon/server` exports `novintFalconServerModule`. It builds an inert data-only registry for the existing HTTP/socket service. Only the selected device/backend is registered. Native libraries,drivers,Python and firmware remain explicit external requirements; the library installs none automatically. HTTP uses Node's built-in transport; sockets load the optional `ws` backend only when explicitly enabled.
 
 ```js
-import {novintFalconServerModule} from 'health-codec-node/novint-falcon/server';
-import {startHealthDemoWorker} from 'health-codec-node/server';
-import {connectHealthServer} from 'health-codec/api/remote';
+import { novintFalconServerModule } from 'health-codec-node/novint-falcon/server';
+import { startHealthDemoWorker } from 'health-codec-node/server';
+import { connectHealthServer } from 'health-codec/api/remote';
 
 const registry = novintFalconServerModule({
   resourceId: 'lab-falcon-1',
-  audience: [{subject: 'owner', targetUserId: 'owner'}],
+  audience: [{ subject: 'owner', targetUserId: 'owner' }],
   device: {
     pythonExecutable: 'C:/Python311/python.exe',
     libraryPath: 'C:/trusted-ftdi/ftd2xx64.dll',
-    backend: 'ftd2xx-windows-x64', firmware: 'preloaded',
-    selection: {serialNumber: new TextEncoder().encode('YOUR_SERIAL')},
+    backend: 'ftd2xx-windows-x64',
+    firmware: 'preloaded',
+    selection: { serialNumber: new TextEncoder().encode('YOUR_SERIAL') },
     mode: 'zero-command-monitor',
   },
 });
 const host = await startHealthDemoWorker({
-  ...registry, ownerId: 'owner', deviceIds: ['device'], sockets: false,
+  ...registry,
+  ownerId: 'owner',
+  deviceIds: ['device'],
+  sockets: false,
 });
 let client;
+
 try {
-  client = await connectHealthServer(host.url, {token: host.token});
+  client = await connectHealthServer(host.url, { token: host.token });
   const arm = await client.start('device');
   const reading = await arm.getActivity();
-  if (reading.status === 'ok') console.log(reading.data.activity.frames, reading.raw);
+  if (reading.status === 'ok')
+    console.log(reading.data.activity.frames, reading.raw);
   console.log(await arm.getProfile());
   console.log(await arm.command('status'));
   await arm.disconnect();
-} finally { await client?.close(); await host.close(); }
+} finally {
+  await client?.close();
+  await host.close();
+}
 ```
 
 The demo binds loopback only and issues an ephemeral runtime token; it does not persist credentials or start acquiring on construction. For a deployed HTTP application use `createHealthService({...registry, authorize})` and `createHealthRequestHandler(service)`, supplying your application's authenticated `{subject, targetUserId, deviceIds}` grant. The framework-neutral `service.request()` returns an encoded response for other request/response or socket servers. See [the shared server guide](SERVER.md) for authorization,business hooks,transport limits and custom registries.

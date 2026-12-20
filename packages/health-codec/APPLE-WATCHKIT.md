@@ -5,10 +5,15 @@
 Priority 10, Apple haptics **selected source baseline complete;native acceptance pending**. Typed JavaScript contracts, a watchOS-native endpoint and an optional iOS WatchConnectivity/WebKit relay are source-implemented. Actual watchOS/iOS SDK compilation, pairing and physical output are unverified. These native checks remain priority 1, last.
 
 ```ts
-import { connectWatchKitFeedback, createWebKitWatchKitFeedbackBridge } from 'health-codec/local/apple-watchkit';
+import {
+  connectWatchKitFeedback,
+  createWebKitWatchKitFeedbackBridge,
+} from 'health-codec/local/apple-watchkit';
 
 // Runs in the paired iPhone app's configured WKWebView,not in a watch browser.
-const watch = await connectWatchKitFeedback({ bridge: createWebKitWatchKitFeedbackBridge(window) });
+const watch = await connectWatchKitFeedback({
+  bridge: createWebKitWatchKitFeedbackBridge(window),
+});
 const profile = watch.profile();
 await watch.play({ type: 'success' });
 const state = await watch.snapshot();
@@ -49,10 +54,15 @@ Receipts retain session ID, exact cue name, accepted method, host/app-state snap
 
 ```ts
 import { createHealthApi } from 'health-codec/api';
-import { watchKitFeedbackDevice, createWebKitWatchKitFeedbackBridge } from 'health-codec/local/apple-watchkit';
+import {
+  watchKitFeedbackDevice,
+  createWebKitWatchKitFeedbackBridge,
+} from 'health-codec/local/apple-watchkit';
 
 const device = createHealthApi({
-  watch: watchKitFeedbackDevice({ bridge: createWebKitWatchKitFeedbackBridge(window) }),
+  watch: watchKitFeedbackDevice({
+    bridge: createWebKitWatchKitFeedbackBridge(window),
+  }),
 }).device('watch');
 await device.start({});
 await device.command('play', { type: 'click' });

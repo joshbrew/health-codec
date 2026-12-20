@@ -8,6 +8,8 @@
 
 History, changes and XML implemented. Native Swift/Xcode and iPhone acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { nativeHealthDevice } from "health-codec/api/sources"
 ~~~
@@ -36,29 +38,44 @@ Imports remain inert. Real account access, hardware support and validation limit
 Install/sync health-codec-native in your Capacitor app. Configure its HealthKit entitlement or Android metric-specific read permissions. Invoke the permission request from the user's access flow.
 
 ~~~js
-import { Capacitor } from '@capacitor/core'
-import { createHealthKit, createHealthConnect } from 'health-codec/local/health'
-import { createCapacitorHealthBridge } from 'health-codec-native'
+import { Capacitor } from '@capacitor/core';
+import {
+  createHealthKit,
+  createHealthConnect,
+} from 'health-codec/local/health';
+import { createCapacitorHealthBridge } from 'health-codec-native';
 
 export async function importSteps({
-  targetUserId, storeId, fromTimeMs, toTimeMs, signal, savePage,
+  targetUserId,
+  storeId,
+  fromTimeMs,
+  toTimeMs,
+  signal,
+  savePage,
 }) {
-  const platform = Capacitor.getPlatform()
-  if (!['ios', 'android'].includes(platform)) throw new Error('Open the native app')
-  const createStore = platform === 'ios' ? createHealthKit : createHealthConnect
+  const platform = Capacitor.getPlatform();
+  if (!['ios', 'android'].includes(platform))
+    throw new Error('Open the native app');
+  const createStore =
+    platform === 'ios' ? createHealthKit : createHealthConnect;
   const store = createStore({
     bridge: createCapacitorHealthBridge(),
-    targetUserId, deviceId: storeId, connectionId: crypto.randomUUID(),
-  })
+    targetUserId,
+    deviceId: storeId,
+    connectionId: crypto.randomUUID(),
+  });
   try {
-    await store.requestReadAccess(['steps'], { signal })
+    await store.requestReadAccess(['steps'], { signal });
     for await (const page of store.history({
-      metric: 'steps', fromTimeMs, toTimeMs, signal,
+      metric: 'steps',
+      fromTimeMs,
+      toTimeMs,
+      signal,
     })) {
-      await savePage(page)
+      await savePage(page);
     }
   } finally {
-    store.close()
+    store.close();
   }
 }
 ~~~

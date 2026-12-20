@@ -5,29 +5,37 @@
 `health-codec/local/android-vibrator-manager` independently selects Android's SDK31+ `VibratorManager`/`CombinedVibration` route. No Android SDK, native source package, Capacitor, server or other integration is imported or installed. The direct-vibrator and manager entries share one runtime error identity, the canonical effect DTO/validator and per-target capability shapes. Native workers share one implementation and one exclusive actuator lease.
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {androidVibratorManagerDevice, createAndroidVibratorManagerBridge}
-  from 'health-codec/local/android-vibrator-manager';
+import { createHealthApi } from 'health-codec/api';
+import {
+  androidVibratorManagerDevice,
+  createAndroidVibratorManagerBridge,
+} from 'health-codec/local/android-vibrator-manager';
 
 // Caller-owned, authenticated transport to AndroidVibratorManagerSession.request.
 const bridge = createAndroidVibratorManagerBridge(nativeHost);
-const motors = createHealthApi({motors: androidVibratorManagerDevice({bridge})}).device('motors');
+const motors = createHealthApi({
+  motors: androidVibratorManagerDevice({ bridge }),
+}).device('motors');
 await motors.start({}); // discovery/ownership, no output
 const c = motors.api.connection();
 const ids = c.profile().capabilities.vibratorIds; // native order, may be empty; ID0 is valid
 if (ids.length) {
   await motors.command('play', {
-    combination: {kind:'parallel', effects:ids.map(vibratorId => ({
-      vibratorId, effect:{kind:'predefined', id:0}
-    }))},
-    attributes:{kind:'vibration', usage:18} // SDK31 manager overload; USAGE_TOUCH
+    combination: {
+      kind: 'parallel',
+      effects: ids.map((vibratorId) => ({
+        vibratorId,
+        effect: { kind: 'predefined', id: 0 },
+      })),
+    },
+    attributes: { kind: 'vibration', usage: 18 }, // SDK31 manager overload; USAGE_TOUCH
   });
 }
 await motors.command('stop'); // manager-wide SDK cancel, session retained
-await motors.disconnect();   // cancel acknowledged before shared lease release
+await motors.disconnect(); // cancel acknowledged before shared lease release
 ```
 
-`connectAndroidVibratorManager({bridge})` is the direct connection equivalent. Common handles provide `getProfile()`, `start`, `command` and `disconnect`; `.api.connection()` retains the complete typed connection. The connection's `.api.bridge` and envelope adapter's `.api.bridge.host` retain concrete app extensions. The public `AndroidVibratorError` is the same runtime class as in the direct-vibrator entry. No duplicate legacy format or aliases.
+`connectAndroidVibratorManager({bridge})` is the direct connection equivalent. Common handles provide `getProfile()`, `start`, `command` and `disconnect`; `.api.connection()` retains the complete typed connection. The connection's `.api.bridge` and envelope adapter's `.api.bridge.host` retain concrete app extensions. The public `AndroidVibratorError` is the same runtime class as in the direct-vibrator entry. No duplicate earlier format or aliases.
 
 ## Native combinations and targets
 
@@ -45,9 +53,9 @@ The profile preserves `vibratorIds` order and per-ID `vibrators[].capabilities`.
 ```ts
 const target = await c.getVibratorProfile('default');
 const vibratorId = ids[0] ?? 'default';
-const support = await c.getEffectSupport(vibratorId, [0,1,2,5]);
-const primitive = await c.getPrimitiveSupport(vibratorId, [1,7,8]);
-const durations = await c.getPrimitiveDurations('default', [1,8]);
+const support = await c.getEffectSupport(vibratorId, [0, 1, 2, 5]);
+const primitive = await c.getPrimitiveSupport(vibratorId, [1, 7, 8]);
+const durations = await c.getPrimitiveDurations('default', [1, 8]);
 ```
 
 Common commands are `targetProfile:{vibratorId}` and `effectSupport`/`primitiveSupport`/`primitiveDurations:{vibratorId,ids}`. Native codes0 UNKNOWN,1 YES,2 NO, result order/duplicates, unsupported zero durations and false support values stay intact. Manager starts at SDK31, where individual primitive support is reliable. Per-target capability `vibrationAttributes` describes that **Vibrator's** direct overload (SDK33+); the manager's root `vibrationAttributes:true` describes its own SDK31 overload. No contradictory SDK fallback or namespace conversion.

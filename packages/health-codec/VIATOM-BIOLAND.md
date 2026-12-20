@@ -9,15 +9,29 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomBiolandDevice } from 'health-codec/local/viatom/bioland';
 
 const meter = createHealthApi({
-  meter: viatomBiolandDevice({ glucose: true, events: true, profile: true }, {
-    profile: 'bioland-bgm-sdk139',
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-    source: { targetUserId: userId, connectionId: sessionId,
-      deviceId: selectedDevice.id, transport: 'ble' },
-    // Explicit request clock. Omit this property for zero-write passive startup.
-    startupInfoClock: { year: 2026, month: 10, day: 30,
-      hour: 9, minute: 0, second: 0 },
-  }),
+  meter: viatomBiolandDevice(
+    { glucose: true, events: true, profile: true },
+    {
+      profile: 'bioland-bgm-sdk139',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      source: {
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+        transport: 'ble',
+      },
+      // Explicit request clock. Omit this property for zero-write passive startup.
+      startupInfoClock: {
+        year: 2026,
+        month: 10,
+        day: 30,
+        hour: 9,
+        minute: 0,
+        second: 0,
+      },
+    },
+  ),
 }).device('meter');
 await meter.start({});
 const next = await meter.getGlucose(); // passive;never generates a clock or command
@@ -53,8 +67,14 @@ The single bounded passive FIFO is consumed across getters/native `read()`. Diff
 
 ```ts
 const native = meter.api.connection();
-const clock = { year: 2026, month: 10, day: 30,
-  hour: 9, minute: 5, second: 0 };
+const clock = {
+  year: 2026,
+  month: 10,
+  day: 30,
+  hour: 9,
+  minute: 5,
+  second: 0,
+};
 const info = await native.getInfo(clock); // explicit00 request,includes clock
 const latest = await native.getGlucose(clock); // explicit03 request,includes clock
 // latest.reading.data is glucose or no-data;latest.request retains exact outbound bytes.

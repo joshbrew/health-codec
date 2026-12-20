@@ -8,6 +8,8 @@
 
 Public-spec/software baseline checked. Enterprise/region grants, live account and native SDK remain gated.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { honorDevice } from "health-codec/cloud/honor"
 ~~~
@@ -41,7 +43,9 @@ const client = createHonorClient(
   ({ signal }) => authorizedHonorContext({ signal }),
   { appId: serverConfig.honorAppId, secretId: serverSecrets.honorSecretId },
 );
-const watch = createHealthApi({ watch: honorDevice(client) }).device('watch');
+const watch = createHealthApi({ watch: honorDevice(client) }).device(
+  'watch',
+);
 await watch.start(); // Inert activation of the configured client.
 const result = await watch.getHeartRate({ fromMs, toMs });
 if (result.status === 'ok') {

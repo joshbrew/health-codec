@@ -6,26 +6,40 @@ Import `health-codec/local/viatom/aoj20a`. Selected manufacturer SDK1.3.9 model1
 
 ```js
 import { createHealthApi } from 'health-codec/api';
-import { viatomAoj20aDevice, viatomAoj20aGatt } from 'health-codec/local/viatom/aoj20a';
+import {
+  viatomAoj20aDevice,
+  viatomAoj20aGatt,
+} from 'health-codec/local/viatom/aoj20a';
+
 const granted = await navigator.bluetooth.requestDevice({
   filters: [{ name: 'AOJ-20A' }],
   optionalServices: [viatomAoj20aGatt.service],
 });
 const options = {
   profile: 'aoj20a-sdk139-readonly',
-  source: { targetUserId, connectionId: 'thermometer-session', deviceId: granted.id, transport: 'ble' },
-  expectedDeviceId: granted.id, device: granted,
+  source: {
+    targetUserId,
+    connectionId: 'thermometer-session',
+    deviceId: granted.id,
+    transport: 'ble',
+  },
+  expectedDeviceId: granted.id,
+  device: granted,
   // expectedVersionRaw: knownVersionByte, // optional independent pin, not a serial
 };
 const thermometer = createHealthApi({
-  thermometer: viatomAoj20aDevice({ temperature: true, events: true, profile: true }, options),
+  thermometer: viatomAoj20aDevice(
+    { temperature: true, events: true, profile: true },
+    options,
+  ),
 }).device('thermometer');
 await thermometer.start({}); // D5 INFO only
 try {
   const r = await thermometer.getTemperature(); // waits for a native live/error packet
   if (r.status === 'ok') {
     const data = r.data.temperature;
-    if (data.kind === 'temperature') console.log(data.valueCelsius, data.mode);
+    if (data.kind === 'temperature')
+      console.log(data.valueCelsius, data.mode);
     else console.log(data.codeRaw, data.reason); // explicit device report, no fabricated number
   }
 } finally {
@@ -89,7 +103,8 @@ try {
       // Await storage/backpressure. Callback snapshots cannot alter the returned history.
     },
   });
-  for (const row of history.records) console.log(row.year, row.minute, row.valueCelsius);
+  for (const row of history.records)
+    console.log(row.year, row.minute, row.valueCelsius);
 } finally {
   await thermometer.disconnect();
 }

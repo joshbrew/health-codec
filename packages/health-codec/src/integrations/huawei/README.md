@@ -8,6 +8,8 @@
 
 Public-spec read/poll implementation. Vendor approval, scopes, region and live-account acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { huaweiDevice } from "health-codec/api/sources"
 ~~~
@@ -35,16 +37,26 @@ import { createHealthApi } from 'health-codec/api';
 
 // Run on your authenticated backend. The host owns the token and bounded transport.
 const client = createHuaweiClient({
-  request: boundedHostRequest, accessToken, clientId, appVersion: 'and_wear_1.0.0'
+  request: boundedHostRequest,
+  accessToken,
+  clientId,
+  appVersion: 'and_wear_1.0.0',
 });
-const watch = await createHealthApi({ watch: huaweiDevice(client) }).start('watch');
+const watch = await createHealthApi({ watch: huaweiDevice(client) }).start(
+  'watch',
+);
+
 try {
   const sleep = await watch.getSleep({ fromMs, toMs });
   await saveForAuthorizedParticipant(sleep.raw.data.healthRecords);
   // Native methods and all provider fields remain available:
-  const latest = await watch.api.samples.latest(['com.huawei.heart_rate_variability']);
+  const latest = await watch.api.samples.latest([
+    'com.huawei.heart_rate_variability',
+  ]);
   await saveNativeEnvelope(latest);
-} finally { await watch.disconnect(); }
+} finally {
+  await watch.disconnect();
+}
 ```
 
 Application functions, credentials, identities and time ranges above are supplied by the host. `boundedHostRequest` implements the [CloudContext request contract](../../../src/cloud/types.ts): fixed approved origins, deadlines, response-byte limits, redirects/cookies disabled, lower-case response headers, quota accounting, cancellation, and `lossless-integers` JSON parsing. The existing cloud engine supplies this transport within provider operations. Never proxy arbitrary URLs or put the client secret in browser code. The [offline example](../../../examples/huawei.mjs) runs without an account.
@@ -103,12 +115,26 @@ import { createCloudEngine } from 'health-codec/cloud';
 
 const sleepScope = 'https://www.huawei.com/healthkit/sleep.read';
 const provider = createHuaweiProvider({
-  clientId, clientSecret, redirectUri, appVersion: 'and_wear_1.0.0',
-  scopes: [sleepScope], historyStartMs,
-  feeds: [{ metric: 'sleep', kind: 'health-records',
-    dataType: 'com.huawei.health.record.sleep', scopes: [sleepScope] }]
+  clientId,
+  clientSecret,
+  redirectUri,
+  appVersion: 'and_wear_1.0.0',
+  scopes: [sleepScope],
+  historyStartMs,
+  feeds: [
+    {
+      metric: 'sleep',
+      kind: 'health-records',
+      dataType: 'com.huawei.health.record.sleep',
+      scopes: [sleepScope],
+    },
+  ],
 });
-const cloud = createCloudEngine({ providers: [provider], store, authorize });
+const cloud = createCloudEngine({
+  providers: [provider],
+  store,
+  authorize,
+});
 const login = await cloud.beginAuthorization({ principalId, target });
 // Send login.authorizationUrl to the user; complete the one-use authenticated callback.
 ```

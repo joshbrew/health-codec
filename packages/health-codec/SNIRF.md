@@ -19,13 +19,16 @@ import { snirfDevice } from 'health-codec-node/snirf';
 
 const health = createHealthApi({ head: snirfDevice({ batchRows: 256 }) });
 const head = health.device('head');
+
 try {
   const setup = await head.setup({ path: approvedAbsolutePath });
   if (setup.status !== 'ready') throw new Error('Recording unavailable');
   for await (const reading of head.stream('nirs')) {
     consume(reading.data.nirs, reading.raw);
   }
-} finally { await head.disconnect(); }
+} finally {
+  await head.disconnect();
+}
 ```
 
 `getNirs({ start: 0, count: 128 })` returns the first bounded block from the
@@ -65,13 +68,20 @@ Always close that standalone recording in `finally`.
 An optical block contains:
 
 ```js
-{
-  format: 'snirf', formatVersion,
-  subject, path, start, totalSamples,
+const example = {
+  format: 'snirf',
+  formatVersion,
+  subject,
+  path,
+  start,
+  totalSamples,
   samples: { values, shape: [rows, columns], layout: 'row-major' },
   time: { values, raw, encoding, unit, origin: 'file-relative' },
-  measurements, probe, dataOffset, name
-}
+  measurements,
+  probe,
+  dataOffset,
+  name,
+};
 ```
 
 `reading.raw` is that same native block. The shared handle aggregates it under
@@ -117,15 +127,19 @@ provides random access without copying the whole browser File into MEMFS:
 
 ```js
 import * as h5 from 'h5wasm';
-import { openSnirf, createSnirfHdf5Backend } from 'health-codec/files/snirf';
+import {
+  openSnirf,
+  createSnirfHdf5Backend,
+} from 'health-codec/files/snirf';
 
 const { FS } = await h5.ready;
 FS.mkdir('/optical');
 FS.mount(FS.filesystems.WORKERFS, { files: [selectedFile] }, '/optical');
 let recording;
 try {
-  recording = await openSnirf(createSnirfHdf5Backend(h5,
-    `/optical/${selectedFile.name}`));
+  recording = await openSnirf(
+    createSnirfHdf5Backend(h5, `/optical/${selectedFile.name}`),
+  );
   // Read bounded rows here; send only requested data to your app.
 } finally {
   await recording?.close();

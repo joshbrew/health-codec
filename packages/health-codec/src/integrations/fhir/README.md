@@ -8,6 +8,8 @@
 
 Generated resource types and synthetic/local HAPI evidence. Site grants and actual patient/resource acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { fhirDevice } from "health-codec/clinical/fhir"
 ~~~
@@ -25,17 +27,23 @@ No hospital, patient account or public sandbox was connected. Native resource da
 Public import: **`health-codec/clinical/fhir`**. Independent read/search/version/history JSON access with complete R4 resource type hints and preserved native responses. This is the first clinical standards foundation, not a claim of access to every EHR or all vendor-specific APIs. It has no SDK/runtime dependency, automatic patient matching, write operation, data upload, endpoint registry scan or background polling.
 
 ```js
-import {createFhirClient, fhirDevice} from 'health-codec/clinical/fhir';
-import {createHealthApi} from 'health-codec/api';
-const client = createFhirClient({baseUrl: authorizedClinicFhirUrl, getAccessToken});
+import { createFhirClient, fhirDevice } from 'health-codec/clinical/fhir';
+import { createHealthApi } from 'health-codec/api';
+
+const client = createFhirClient({
+  baseUrl: authorizedClinicFhirUrl,
+  getAccessToken,
+});
 const patient = createHealthApi({
   clinic: fhirDevice(client, {
     patientId: selectedFhirPatientId,
-    metrics: {heartRate: {code: 'http://loinc.org|8867-4'}},
+    metrics: { heartRate: { code: 'http://loinc.org|8867-4' } },
   }),
 }).device('clinic');
-await patient.setup({source});
-const result = await patient.getHeartRate({date: ['ge2026-01-01', 'lt2026-02-01']});
+await patient.setup({ source });
+const result = await patient.getHeartRate({
+  date: ['ge2026-01-01', 'lt2026-02-01'],
+});
 if (result.status === 'ok') consume(result.data.heartRate, result.raw);
 ```
 

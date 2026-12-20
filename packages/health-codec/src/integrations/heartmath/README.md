@@ -8,6 +8,8 @@
 
 Readonly SQLite/source/browser/common/HTTP baseline checked. Current database variants, live hardware and cloud remain gated.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { emWaveSessionDevice } from "health-codec/files/heartmath-emdb"
 import { emWaveDatabaseDevice } from "health-codec-node/heartmath/emdb"
@@ -43,15 +45,28 @@ import { emWaveSessionDevice } from 'health-codec/files/heartmath-emdb';
 
 const session = createHealthApi({
   session: emWaveSessionDevice({
-    source: { targetUserId: 'alice', connectionId: 'recording', deviceId: 'emwave', transport: 'file' },
-    parser: { expected: { clientRecId: selectedNativeClientId, testRecId: selectedNativeSessionId } },
+    source: {
+      targetUserId: 'alice',
+      connectionId: 'recording',
+      deviceId: 'emwave',
+      transport: 'file',
+    },
+    parser: {
+      expected: {
+        clientRecId: selectedNativeClientId,
+        testRecId: selectedNativeSessionId,
+      },
+    },
     ibiUnit: null, // explicit unknown,or 'ms' after establishing this exact stored session's unit
     sampledIbiRateHz: null, // explicit unknown;not inferred from IBIIntervalTime or duration
-    open: () => ({ input: { databaseVersion: observedVersion, row: selectedPrimaryData } }),
+    open: () => ({
+      input: { databaseVersion: observedVersion, row: selectedPrimaryData },
+    }),
   }),
 }).device('session');
 
 await session.start({});
+
 try {
   for await (const result of session.stream('hrv')) {
     if (result.status === 'ok') {
@@ -127,21 +142,36 @@ The common handle reuses the canonical owned-input lifecycle. Its internal input
 ```ts
 import { createHealthApi } from 'health-codec/api';
 import { emWaveDatabaseDevice } from 'health-codec-node/heartmath/emdb';
+
 const session = createHealthApi({
   session: emWaveDatabaseDevice({
     path: absoluteDatabasePath,
     pythonExecutable: installedPythonPath,
-    source: { targetUserId: 'alice', connectionId: 'recording', deviceId: 'emwave', transport: 'file' },
-    parser: { expected: { clientRecId: permittedNativeClientId, testRecId: selectedNativeSessionId } },
-    ibiUnit: null, sampledIbiRateHz: null,
+    source: {
+      targetUserId: 'alice',
+      connectionId: 'recording',
+      deviceId: 'emwave',
+      transport: 'file',
+    },
+    parser: {
+      expected: {
+        clientRecId: permittedNativeClientId,
+        testRecId: selectedNativeSessionId,
+      },
+    },
+    ibiUnit: null,
+    sampledIbiRateHz: null,
   }),
 }).device('session');
 await session.start({});
+
 try {
   for await (const r of session.stream('hrv')) {
     if (r.status === 'ok') await yourStore.append('alice', r);
   }
-} finally { await session.disconnect(); }
+} finally {
+  await session.disconnect();
+}
 ```
 
 Construction is inert. Only empty plain-object setup is accepted;paths,interpreter,SQL,native IDs and source attribution remain host configuration. The same core getter/raw shapes and optional `ppg:true` apply. No broad session/user enumeration or account-table export is performed. Integer IDs retain exact signed64 values,including values beyond JavaScript's safe number range.

@@ -62,10 +62,10 @@ export interface MyFitnessPalProviderOptions {
 }
 export declare function createMyFitnessPalProvider(options: MyFitnessPalProviderOptions): CloudProvider;
 export declare function assembleMyFitnessPalWindows(records: readonly CloudProviderRecord[]): ({
-    metric?: undefined;
     windowId: Json;
     status: 'updating';
     parts: Json[];
+    metric?: undefined;
     date?: undefined;
     zone?: undefined;
 } | {

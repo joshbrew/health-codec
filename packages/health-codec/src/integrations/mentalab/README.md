@@ -8,6 +8,8 @@
 
 Independent 29-ID packet/control baseline, native liblsl and worker proofs. Actual model/current firmware/radio acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 <details>
 <summary>Show all 6 factory imports</summary>
 
@@ -57,13 +59,25 @@ import { createHealthApi } from 'health-codec/api';
 import { mentalabDevice } from 'health-codec-node/mentalab';
 
 const board = createHealthApi({
-  board: mentalabDevice({
-    kind: 'exg', uid: observedUid, deviceName: 'Explore_1234',
-    sampleRateHz: 250, channelNames: ['C3', 'C4'], eeg: [0, 1],
-  }, {
-    libraryPath: '/explicit/path/to/liblsl',
-    source: { targetUserId: 'owner', connectionId: 'session', deviceId: 'selected-headset', transport: 'lsl' },
-  }),
+  board: mentalabDevice(
+    {
+      kind: 'exg',
+      uid: observedUid,
+      deviceName: 'Explore_1234',
+      sampleRateHz: 250,
+      channelNames: ['C3', 'C4'],
+      eeg: [0, 1],
+    },
+    {
+      libraryPath: '/explicit/path/to/liblsl',
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'session',
+        deviceId: 'selected-headset',
+        transport: 'lsl',
+      },
+    },
+  ),
 }).device('board');
 await board.start({});
 const result = await board.getEeg();
@@ -105,12 +119,23 @@ Orientation XML always describes13 rows, even on a9-channel data outlet. The pro
 Motion values have already been scaled upstream. In both audited packet versions explorepy flips the magnetometer X sign. The receiver preserves those values; it makes no coordinate-frame, handedness, quaternion normalization or clinical interpretation claim. A9-row configuration's quaternion property is typed `undefined`; a13-row configuration's quaternion is fully typed with Float32Array components.
 
 ```js
-const motion = mentalabDevice({
-  kind: 'orientation', uid: motionUid, deviceName: 'Explore_1234', channelCount: 13,
-}, hostOptions);
-const markers = mentalabDevice({
-  kind: 'markers', uid: markerUid, deviceName: 'Explore_1234',
-}, markerHostOptions);
+const motion = mentalabDevice(
+  {
+    kind: 'orientation',
+    uid: motionUid,
+    deviceName: 'Explore_1234',
+    channelCount: 13,
+  },
+  hostOptions,
+);
+const markers = mentalabDevice(
+  {
+    kind: 'markers',
+    uid: markerUid,
+    deviceName: 'Explore_1234',
+  },
+  markerHostOptions,
+);
 // Register these definitions in createHealthApi alongside the ExG definition.
 ```
 

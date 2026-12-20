@@ -31,7 +31,7 @@ const board = createHealthApi({
 }).device('board');
 await board.start({}); // INFO only
 const axis = await board.getAccelerometer(); // one09/empty request
-const ecg = await board.getEcg();             // next03/7D request
+const ecg = await board.getEcg(); // next03/7D request
 const nativeAxis = await board.api.connection().getAxis(); // same session/lease
 await board.disconnect();
 ```

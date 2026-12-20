@@ -5,6 +5,7 @@ import { createOuraDataClient } from 'health-codec/cloud/oura';
 import { ouraDevice } from 'health-codec/api/sources';
 import { lslDevice } from 'health-codec-node/lsl';
 import { brainFlowDevice } from 'health-codec-node/brainflow';
+import type { RemoteHealthDevice } from 'health-codec/api/remote';
 
 declare const recordingBytes: Blob;
 const source = { targetUserId: 'owner', connectionId: 'test', deviceId: 'source', transport: 'fixture' };
@@ -75,3 +76,35 @@ async function checkPublicTypes() {
   await health.close();
 }
 void checkPublicTypes;
+
+function checkStreamTypes(remote: RemoteHealthDevice<ReturnType<typeof heartRateDevice>>) {
+  remote.subscribe('heartRate', (measurement, reading) => {
+    const bpm: number = measurement.hr;
+    const intervals: Float64Array = reading.raw.rrIntervalsMs;
+    return bpm > 0 && intervals.length > 0;
+  });
+  remote.record('heartRate', { batchSize: 10 });
+  health.device('serial').record('ppg', {
+    select(block) {
+      const rate: number = block.sampleRateHz;
+      return { ...block, sampleRateHz: rate };
+    },
+  });
+  health.device('inlet').subscribe('eeg', (batch) => {
+    const timestamps: Float64Array = batch.timestamps;
+    return timestamps.length > 0;
+  });
+  health.device('board').record('eeg', {
+    batchSize: 100,
+    onBatch(batch) {
+      const times: Float64Array = batch.timestampsMs;
+      void times;
+    },
+  });
+  health.device('file').record('eeg');
+  // @ts-expect-error The selected board only has an EEG route.
+  health.device('board').record('ppg');
+  // @ts-expect-error History queries do not expose a live sleep stream.
+  health.device('ring').subscribe('sleep', () => {});
+}
+void checkStreamTypes;

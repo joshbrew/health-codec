@@ -14,19 +14,34 @@ import { pupilCoreDevice } from 'health-codec/local/pupil-core';
 import { createPupilCoreNodeTransport } from 'health-codec-node/pupil-core';
 
 const health = createHealthApi({
-  eyes: pupilCoreDevice({ gaze: 'gaze', pupil: 'pupil', video: 'frame' }, {
-    source: { targetUserId: authorizedUserId, deviceId: selectedCoreInstanceId,
-      connectionId: crypto.randomUUID(), transport: 'pupil-core-zmq' },
-    openTransport: createPupilCoreNodeTransport({ host: '127.0.0.1', port: 50020 }),
-    authorize: () => checkCurrentAccess(authorizedUserId, selectedCoreInstanceId)
-  })
+  eyes: pupilCoreDevice(
+    { gaze: 'gaze', pupil: 'pupil', video: 'frame' },
+    {
+      source: {
+        targetUserId: authorizedUserId,
+        deviceId: selectedCoreInstanceId,
+        connectionId: crypto.randomUUID(),
+        transport: 'pupil-core-zmq',
+      },
+      openTransport: createPupilCoreNodeTransport({
+        host: '127.0.0.1',
+        port: 50020,
+      }),
+      authorize: () =>
+        checkCurrentAccess(authorizedUserId, selectedCoreInstanceId),
+    },
+  ),
 });
+
 const eyes = await health.start('eyes', {});
+
 try {
   const result = await eyes.getGaze();
   if (result.status === 'ok') await consume(result.data.gaze);
   const pupil = await eyes.getPupil();
-} finally { await eyes.disconnect(); }
+} finally {
+  await eyes.disconnect();
+}
 ```
 
 `authorizedUserId`, `selectedCoreInstanceId`, `checkCurrentAccess` and `consume` are host-owned business logic. `deviceId` identifies the explicitly selected **Core software instance**, not an authenticated hardware serial. Core Pupil Remote does not provide device authentication or TLS. The Node adapter pins an explicit IPv4/IPv6 address and port, and advertised IPC ports can only reuse that host. Use an authorized local network or secured gateway. No discovery, arbitrary server URLs, credential guessing or hardware-ID inference is included.
@@ -103,19 +118,22 @@ Keep the entire registry/client in a Node worker to move native I/O, parsing and
 ## Explicit image pipeline
 
 ```js
-import {createPupilCoreImageWorker} from 'health-codec/local/pupil-core';
+import { createPupilCoreImageWorker } from 'health-codec/local/pupil-core';
 
 // Works on a native handle or a browser's authenticated remote handle.
 // One reusable worker; no worker or codec starts until a frame is requested.
-const images=createPupilCoreImageWorker();
-try{
-  for await(const result of eyes.stream('video')){
-    if(result.status!=='ok')continue;
-    const image=await images.decode(result.data.video);
+const images = createPupilCoreImageWorker();
+
+try {
+  for await (const result of eyes.stream('video')) {
+    if (result.status !== 'ok') continue;
+    const image = await images.decode(result.data.video);
     await consumeRgba(image.data); // typed width,height,stride,pixels
     await retainNative(image.raw); // complete original multipart and metadata
   }
-}finally{images.close();}
+} finally {
+  images.close();
+}
 ```
 
 The helpers use the existing `data/raw` payload and wire v1. `readPupilCoreImage(message)` inspects owned native bytes synchronously: tightly packed `gray` becomes `gray8`, tightly packed `bgr` becomes `bgr24`, supported JPEG stays encoded with checked header metadata, and unconfigured YUV/custom formats remain `opaque` with every attachment. An explicit YUV source profile enables the planar pipeline below. `pupilCoreImageToRgba(message)` expands raw gray/BGR and explicitly configured YUV without a backend. Prefer applying it in an existing acquisition worker when one already owns these frames, avoiding a second worker. The returned image always preserves native topic/index/Pupil timestamp; receipt time stays in `raw.receivedTimeMs`.
@@ -127,7 +145,9 @@ There is one in-flight decode and no application frame queue. A competing reques
 For an intentional global publisher change, use the typed native operation:
 
 ```js
-await eyes.api.connection().client.notify('frame_publishing.set_format',{format:'bgr'});
+await eyes.api
+  .connection()
+  .client.notify('frame_publishing.set_format', { format: 'bgr' });
 // Other documented values: gray,jpeg,yuv. Observe later frame metadata;
 // forwarding acknowledgement does not establish that every camera switched.
 ```
@@ -149,15 +169,23 @@ Core's world/eye publishers forward a backend's `frame.yuv_buffer` under `format
 Configure the profile from your selected source/JPEG subsampling evidence. Byte length cannot determine it:4×4 planar444 and422 can both occupy48bytes after row alignment. For an audited source producing planar422 JPEG YCbCr:
 
 ```js
-const yuvProfile={
-  layout:'turbojpeg-planar',subsampling:'422',
-  rgba:{matrix:'jpeg-bt601',range:'full',chromaReconstruction:'nearest'},
+const yuvProfile = {
+  layout: 'turbojpeg-planar',
+  subsampling: '422',
+  rgba: {
+    matrix: 'jpeg-bt601',
+    range: 'full',
+    chromaReconstruction: 'nearest',
+  },
 };
-const images=createPupilCoreImageWorker({yuvProfile});
-try{
-  const result=await images.decode(nativeFrame);
-  consumeRgba(result.data.pixels,result.raw);
-}finally{images.close();}
+const images = createPupilCoreImageWorker({ yuvProfile });
+
+try {
+  const result = await images.decode(nativeFrame);
+  consumeRgba(result.data.pixels, result.raw);
+} finally {
+  images.close();
+}
 ```
 
 The same `yuvProfile` option works with `readPupilCoreImage`,`pupilCoreImageToRgba` and `createPupilCoreImageDecoder`. It is validated/snapshotted at decoder/worker construction and carried to the worker as ordinary data. No publisher setting,source subscription,worker,backend download or device connection is started at construction. Omitting the profile keeps YUV opaque. Omit `rgba` within a profile to inspect native planes without asserting a display color policy;requesting RGBA then rejects `unsupported`. Unknown layout/subsampling/color fields reject explicitly. Other custom formats stay opaque even when a YUV profile is configured.

@@ -7,25 +7,37 @@ PC68 shares reviewed AA55 framing and basic waveform/scalar primitives with PC60
 ## Compact live workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomPc68Device} from 'health-codec/local/viatom/pc68';
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc68Device } from 'health-codec/local/viatom/pc68';
 
-const oximeter=createHealthApi({
-  finger:viatomPc68Device({oxygenSaturation:true,heartRate:true,ppg:true,events:true},{
-    profile:'pc68-sdk139',model:'PC-68B',device:authorizedDevice,
-    expectedDeviceId:authorizedDevice.id,
-    expectedInfoPayload:knownNativeInfoBody,
-    expectedSerialPayload:knownNativeSerialReplyBody,
-    source:{targetUserId:'owner',connectionId:'session',
-      deviceId:authorizedDevice.id,transport:'bluetooth'},
-    streams:{parameters:true,wave:true}, // Explicit opt-in after identity reads.
-    // heartbeatIntervalMs:5000, // Optional owned heartbeat for accepted firmware.
-  }),
+const oximeter = createHealthApi({
+  finger: viatomPc68Device(
+    { oxygenSaturation: true, heartRate: true, ppg: true, events: true },
+    {
+      profile: 'pc68-sdk139',
+      model: 'PC-68B',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfoPayload: knownNativeInfoBody,
+      expectedSerialPayload: knownNativeSerialReplyBody,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'session',
+        deviceId: authorizedDevice.id,
+        transport: 'bluetooth',
+      },
+      streams: { parameters: true, wave: true }, // Explicit opt-in after identity reads.
+      // heartbeatIntervalMs:5000, // Optional owned heartbeat for accepted firmware.
+    },
+  ),
 }).device('finger');
 await oximeter.start({});
+
 try {
-  for await(const r of oximeter.stream('events'))await consume(r.raw);
-} finally {await oximeter.disconnect();}
+  for await (const r of oximeter.stream('events')) await consume(r.raw);
+} finally {
+  await oximeter.disconnect();
+}
 ```
 
 Provide exactly one already granted browser/Capacitor-compatible `device` or owned `openLink(signal,fail)` host byte-link. `viatomPc68Gatt` declares service `0000FFB0-0000-1000-8000-00805F9B34FB` and **the same `0000FFB2` characteristic for both writes and notifications**. The shared GATT owner supports that duplex case. No chooser,scan,driver/backend installation,account login or sampling timer starts on import.
@@ -37,13 +49,13 @@ The host selects/authorizes the physical link and participant. `source.targetUse
 The connection is available directly through `createViatomPc68(options)` or on the common handle's canonical `.api.connection()`:
 
 ```js
-const native=oximeter.api.connection();
-const config=await native.getConfig();
-const time=await native.getTime();
-await native.setStreaming('wave',false);
-const heartbeat=await native.heartbeat();
-const directory=await native.listFiles();
-const file=await native.readFile(directory.entries[0].index);
+const native = oximeter.api.connection();
+const config = await native.getConfig();
+const time = await native.getTime();
+await native.setStreaming('wave', false);
+const heartbeat = await native.heartbeat();
+const directory = await native.listFiles();
+const file = await native.readFile(directory.entries[0].index);
 ```
 
 `getInfo()`,`getSerial()`,`getConfig()`,`getTime()`,`setStreaming()` and `heartbeat()` return typed `{data,frame}`. INFO/serial re-reads enforce the original pins. Metadata/profile reads do not send a command. Native hints include the selected PC68 methods and their full output structures;there is one `.api` property and no duplicate native alias.
@@ -98,18 +110,27 @@ Both operations are exclusive with other native commands,but the separate bounde
 The inspected stored body is interleaved **unsigned SpO2 byte,pulse byte** per record. It is not the live LE16 pulse structure. No historical cadence,timestamp,sentinel/clinical-validity or PPG trace is established by that body.
 
 ```js
-import {viatomPc68RecordingDevice} from 'health-codec/local/viatom/pc68';
+import { viatomPc68RecordingDevice } from 'health-codec/local/viatom/pc68';
 
-const stored=createHealthApi({
-  recording:viatomPc68RecordingDevice({oxygenSaturation:true,heartRate:true,profile:true},{
-    native:{...options,fileIndex:selectedDirectoryIndex,
-      streams:{parameters:false,wave:false}},
-    batchRecords:512,
-  }),
+const stored = createHealthApi({
+  recording: viatomPc68RecordingDevice(
+    { oxygenSaturation: true, heartRate: true, profile: true },
+    {
+      native: {
+        ...options,
+        fileIndex: selectedDirectoryIndex,
+        streams: { parameters: false, wave: false },
+      },
+      batchRecords: 512,
+    },
+  ),
 }).device('recording');
 await stored.start({}); // Identity,complete transfer,clean native close,then finite readiness.
-try {for await(const r of stored.stream('oxygenSaturation'))await consume(r);}
-finally {await stored.disconnect();}
+try {
+  for await (const r of stored.stream('oxygenSaturation')) await consume(r);
+} finally {
+  await stored.disconnect();
+}
 ```
 
 The native branch does not expose a finite reader until complete transfer and clean link close both succeed. Forced/unsettled close prevents readiness. `.api.connection().acquisition()` returns the retained native metadata/download/close receipt. The application owns authorization for those raw identity/recording details. No request/close state is falsely described as stopping physical acquisition.

@@ -8,6 +8,8 @@
 
 Synthetic OAuth, storage, window and signature checks. Live Google project/user/data acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { googleHealthDevice } from "health-codec/api/sources"
 ~~~

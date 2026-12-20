@@ -15,14 +15,21 @@ Physical/current firmware/transport acceptance is priority1,last.
 ## Compact setup and native controls
 
 ```ts
-import { openTmsiApex } from "health-codec-node/tmsi/apex";
+import { openTmsiApex } from 'health-codec-node/tmsi/apex';
+
 const device = openTmsiApex(host.apexOptions);
+
 try {
   await device.ready;
   const current = await device.getConfiguration();
-  await device.setConfiguration({ ...current.configuration,BaseSampleRate: 1024 });
+  await device.setConfiguration({
+    ...current.configuration,
+    BaseSampleRate: 1024,
+  });
   const files = await device.getRecordings();
-} finally { await device.close(); }
+} finally {
+  await device.close();
+}
 ```
 
 Options use the same exact device ID/recorder serial,USB1(default) or
@@ -86,12 +93,19 @@ annotations. No SAGA-only recurrence/patient fields are invented for APEX.
 ## Explicit pairing
 
 ```ts
-import { discoverTmsiApex,pairTmsiApex } from "health-codec-node/tmsi/apex";
-const found = await discoverTmsiApex({ ...host.runtime,interface: 6 });
+import {
+  discoverTmsiApex,
+  pairTmsiApex,
+} from 'health-codec-node/tmsi/apex';
+
+const found = await discoverTmsiApex({ ...host.runtime, interface: 6 });
 await pairTmsiApex({
-  ...host.runtime,interface: 6,
-  deviceId: selected.TMSiDeviceID,expectedSerial: selected.SerialNumberDataRecorder,
-  dongleId: dongle.TMSiDongleID,expectedDongleSerial: dongle.SerialNumber,
+  ...host.runtime,
+  interface: 6,
+  deviceId: selected.TMSiDeviceID,
+  expectedSerial: selected.SerialNumberDataRecorder,
+  dongleId: dongle.TMSiDongleID,
+  expectedDongleSerial: dongle.SerialNumber,
 });
 ```
 
@@ -146,12 +160,17 @@ extension;truncation is not hidden or called complete.
 
 ```ts
 const start = await device.startRecordingDownload({
-  fileId: selectedFileId,startCounter: 0,numberOfSamples: requestedSets,
+  fileId: selectedFileId,
+  startCounter: 0,
+  numberOfSamples: requestedSets,
 });
+
 try {
   const chunk = await device.readRecording();
   // chunk.channelIndices follows start.descriptor.channels,not current live rows.
-} finally { await device.stopRecordingDownload(); }
+} finally {
+  await device.stopRecordingDownload();
+}
 ```
 
 Start reads the native file header/metadata,checks the selected file ID,allocates

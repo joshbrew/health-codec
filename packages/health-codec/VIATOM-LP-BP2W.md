@@ -5,29 +5,43 @@
 ## Live device
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomLpBp2wDevice} from 'health-codec/local/viatom/lpbp2w';
+import { createHealthApi } from 'health-codec/api';
+import { viatomLpBp2wDevice } from 'health-codec/local/viatom/lpbp2w';
 
 const nativeOptions = {
-  profile:'lpbp2w-sdk139-rt', device:authorizedDevice,
-  expectedDeviceId:authorizedDevice.id,
-  expectedInfo:{serial:knownSerial,branch:knownEightByteBranch,
-    firmware:knownFourByteFirmware,deviceType:knownDeviceType},
-  responseStatus:reviewedSuccessByte,responseCounter:'echo-request',
+  profile: 'lpbp2w-sdk139-rt',
+  device: authorizedDevice,
+  expectedDeviceId: authorizedDevice.id,
+  expectedInfo: {
+    serial: knownSerial,
+    branch: knownEightByteBranch,
+    firmware: knownFourByteFirmware,
+    deviceType: knownDeviceType,
+  },
+  responseStatus: reviewedSuccessByte,
+  responseCounter: 'echo-request',
 };
-const source = {targetUserId:'owner',connectionId:'visit',
-  deviceId:authorizedDevice.id,transport:'bluetooth'};
-const live = createHealthApi({cuff:viatomLpBp2wDevice(
-  {ecg:true,heartRate:true,bloodPressure:true,profile:true},
-  {...nativeOptions,source},
-)}).device('cuff');
+const source = {
+  targetUserId: 'owner',
+  connectionId: 'visit',
+  deviceId: authorizedDevice.id,
+  transport: 'bluetooth',
+};
+const live = createHealthApi({
+  cuff: viatomLpBp2wDevice(
+    { ecg: true, heartRate: true, bloodPressure: true, profile: true },
+    { ...nativeOptions, source },
+  ),
+}).device('cuff');
 await live.start({}); // Subscribe and verify E1 INFO only.
 try {
   const r = await live.getEcg();
-  if(r.status==='ok') await consume(r.data.ecg,r.raw);
+  if (r.status === 'ok') await consume(r.data.ecg, r.raw);
   const config = await live.api.connection().getConfig();
-  console.log(config.data.volume,config.data.averageMode);
-} finally {await live.disconnect();}
+  console.log(config.data.volume, config.data.averageMode);
+} finally {
+  await live.disconnect();
+}
 ```
 
 Select exactly one already granted browser/Capacitor-compatible `device` or owned host `openLink(signal,fail)`. The application selects and authorizes the device; no automatic chooser or scan runs here. INFO checks the exact serial, eight branch bytes, four firmware bytes and device-type word. These checks establish metadata matching, not hardware attestation or patient authorization. Successful status/counter policy must match the selected firmware; the SDK's shared service UUID does not establish compatibility with every LP/BP product.
@@ -58,20 +72,34 @@ Configuration sound is byte24 bit0. Average byte25 is 0 for single, 1–4 for th
 ## Device users and stored indexes
 
 ```js
-import {viatomLpBp2wIndexDevice} from 'health-codec/local/viatom/lpbp2w';
-const filePolicy = {profile:'lpbp2w-sdk139-stored',
-  expectedVersion:reviewedFileVersion,expectedType:reviewedFileType};
-const history = createHealthApi({bp:viatomLpBp2wIndexDevice(
-  {bloodPressure:true,profile:true},
-  {...filePolicy,kind:'blood-pressure',expectedUid:selectedDeviceUid,source,
-    native:nativeOptions,batchRecords:64},
-)}).device('bp');
+import { viatomLpBp2wIndexDevice } from 'health-codec/local/viatom/lpbp2w';
+
+const filePolicy = {
+  profile: 'lpbp2w-sdk139-stored',
+  expectedVersion: reviewedFileVersion,
+  expectedType: reviewedFileType,
+};
+const history = createHealthApi({
+  bp: viatomLpBp2wIndexDevice(
+    { bloodPressure: true, profile: true },
+    {
+      ...filePolicy,
+      kind: 'blood-pressure',
+      expectedUid: selectedDeviceUid,
+      source,
+      native: nativeOptions,
+      batchRecords: 64,
+    },
+  ),
+}).device('bp');
 await history.start({}); // INFO,known index download,END and clean link close.
 try {
-  for await(const r of history.stream('bloodPressure')) {
-    await consume(r.data.bloodPressure.records,r.raw);
+  for await (const r of history.stream('bloodPressure')) {
+    await consume(r.data.bloodPressure.records, r.raw);
   }
-} finally {await history.disconnect();}
+} finally {
+  await history.disconnect();
+}
 ```
 
 Use `bytes:authorizedIndexBytes` instead of `native` for a supplied index. Input bytes, file pins, source and native options are snapshotted when defining the handle. A start cannot silently retarget the host user or device. The pure `decodeViatomLpBp2wIndex(bytes,{...filePolicy,kind})` offers the same decoding without transport. File version/type pins are explicit because the inspected constructors preserve them without establishing one universal accepted version/type for all firmware. Ten-byte headers, including eight reserved bytes, are retained. Exact row widths and lengths are checked; malformed tails are rejected rather than discarded.
@@ -91,15 +119,28 @@ BP-index `getBloodPressure()` returns `{records:[...]}` preserving native pressu
 ## Stored ECG waveforms
 
 ```js
-import {viatomLpBp2wRecordingDevice} from 'health-codec/local/viatom/lpbp2w';
-const stored = createHealthApi({ecg:viatomLpBp2wRecordingDevice(
-  {ecg:true,heartRate:true,profile:true},
-  {...filePolicy,expectedUid:selectedDeviceUid,source,batchSamples:256,
-    native:{...nativeOptions,fileName:explicitNativeFilename}},
-)}).device('ecg');
+import { viatomLpBp2wRecordingDevice } from 'health-codec/local/viatom/lpbp2w';
+
+const stored = createHealthApi({
+  ecg: viatomLpBp2wRecordingDevice(
+    { ecg: true, heartRate: true, profile: true },
+    {
+      ...filePolicy,
+      expectedUid: selectedDeviceUid,
+      source,
+      batchSamples: 256,
+      native: { ...nativeOptions, fileName: explicitNativeFilename },
+    },
+  ),
+}).device('ecg');
 await stored.start({});
-try {for await(const r of stored.stream('ecg'))await consume(r.data.ecg,r.raw);}
-finally {await stored.disconnect();}
+
+try {
+  for await (const r of stored.stream('ecg'))
+    await consume(r.data.ecg, r.raw);
+} finally {
+  await stored.disconnect();
+}
 ```
 
 Alternatively supply `bytes` without `native`. The pure `openViatomLpBp2wRecording(bytes,{...filePolicy,expectedUid})` returns `metadata()`, `bytes()`, sequential `readBlock(1..4096)`, independent `readHeartRateBlock()` and idempotent `close()`. Native acquisition acknowledges F4 and cleanly closes the link before exposing any parsed result; failed END, forced/unsettled cleanup, wrong UID or invalid body prevents exposure. `.acquisition()` retains INFO, transfer and close evidence, omitting a duplicate full-file byte body, or returns null for supplied bytes.

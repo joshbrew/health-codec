@@ -7,22 +7,44 @@ calibration,owned scalar controls,direct IPv4 network access and recording/playb
 Common/native handles retain typed data and source provenance. The host-selected optional backend is
 `pyorbbecsdk2==2.1.3` with native SDK`2.10.6`;the import name is `pyorbbecsdk`.
 SDK-v1 and SDK-v2 are incompatible selected routes,not automatic fallbacks.
-The [legacy SDK-v1/OpenNI compatibility guide](ORBBEC-LEGACY.md) covers its
+The [SDK-v1/OpenNI compatibility guide](ORBBEC-V1.md) covers its
 host-pinned binary,model/driver routes and nullable fields;the workflow below
 describes SDK-v2 unless a family is named.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {orbbecDevice} from 'health-codec-node/orbbec';
+import { createHealthApi } from 'health-codec/api';
+import { orbbecDevice } from 'health-codec-node/orbbec';
 
-const camera=createHealthApi({camera:orbbecDevice({
-  sdk:'v2',pythonExecutable:'/absolute/host/python',serial:'YOUR_SELECTED_SERIAL',
-  source:{targetUserId:'owner',connectionId:'session',deviceId:'camera',transport:'native'},
-  streams:[{sensorIndex:0,stream:'depth',format:'Y16',width:640,height:480,fps:30}],
-})}).device('camera');
+const camera = createHealthApi({
+  camera: orbbecDevice({
+    sdk: 'v2',
+    pythonExecutable: '/absolute/host/python',
+    serial: 'YOUR_SELECTED_SERIAL',
+    source: {
+      targetUserId: 'owner',
+      connectionId: 'session',
+      deviceId: 'camera',
+      transport: 'native',
+    },
+    streams: [
+      {
+        sensorIndex: 0,
+        stream: 'depth',
+        format: 'Y16',
+        width: 640,
+        height: 480,
+        fps: 30,
+      },
+    ],
+  }),
+}).device('camera');
 await camera.start({});
-try {const depth=await camera.getImaging();}
-finally {await camera.disconnect();}
+
+try {
+  const depth = await camera.getImaging();
+} finally {
+  await camera.disconnect();
+}
 ```
 
 This example is a requested fingerprint,not a promise that every model offers
@@ -48,11 +70,17 @@ declare `acquisition:'injected'` or their original known acquisition provenance.
 ## Explicit discovery and profile selection
 
 ```js
-import {findOrbbecDevices,inspectOrbbec} from 'health-codec-node/orbbec';
-const runtime={sdk:'v2',pythonExecutable:'/absolute/host/python'};
-const found=await findOrbbecDevices(runtime);
-const page=await inspectOrbbec({...runtime,serial:'YOUR_SELECTED_SERIAL',
-  sensorIndex:0,offset:0,limit:128});
+import { findOrbbecDevices, inspectOrbbec } from 'health-codec-node/orbbec';
+
+const runtime = { sdk: 'v2', pythonExecutable: '/absolute/host/python' };
+const found = await findOrbbecDevices(runtime);
+const page = await inspectOrbbec({
+  ...runtime,
+  serial: 'YOUR_SELECTED_SERIAL',
+  sensorIndex: 0,
+  offset: 0,
+  limit: 128,
+});
 // Repeat pages/sensor indexes as needed;choose page.profiles[n].selection.
 ```
 
@@ -220,12 +248,16 @@ After common `start({})`,use `const native=camera.api.connection()` for the nati
 methods. Property access is demand-driven;there is no property polling or cache.
 
 ```js
-const page=await native.listProperties({offset:0,limit:128});
-const readable=await native.getProperty({propertyId:YOUR_NATIVE_PROPERTY_ID});
+const page = await native.listProperties({ offset: 0, limit: 128 });
+const readable = await native.getProperty({
+  propertyId: YOUR_NATIVE_PROPERTY_ID,
+});
 // Register this exact grant in host options before starting the device:
 // writableProperties:[{propertyId:YOUR_NATIVE_PROPERTY_ID,kind:'int'}]
-const actual=await native.setProperty({
-  propertyId:YOUR_NATIVE_PROPERTY_ID,kind:'int',value:YOUR_VALUE,
+const actual = await native.setProperty({
+  propertyId: YOUR_NATIVE_PROPERTY_ID,
+  kind: 'int',
+  value: YOUR_VALUE,
 });
 ```
 
@@ -274,18 +306,25 @@ cannot replace this host-selected endpoint or any write/file grants.
 ## Owned ROS1 recording
 
 ```js
-import {createOrbbec} from 'health-codec-node/orbbec';
-const native=createOrbbec({...hostOptions,recording:{
-  directory:'/absolute/existing/recordings',fileName:'session.bag',
-  compression:false,maxBytes:64*1024**3,
-}});
+import { createOrbbec } from 'health-codec-node/orbbec';
+
+const native = createOrbbec({
+  ...hostOptions,
+  recording: {
+    directory: '/absolute/existing/recordings',
+    fileName: 'session.bag',
+    compression: false,
+    maxBytes: 64 * 1024 ** 3,
+  },
+});
+
 try {
   await native.ready;
   // Demand frames normally;recording attaches before selected sensors start.
-  await native.recordingPause();  // {paused:true};live frames continue
+  await native.recordingPause(); // {paused:true};live frames continue
   await native.recordingResume(); // {paused:false}
 } finally {
-  const receipt=await native.close();
+  const receipt = await native.close();
   // receipt.recording is published or retains its private recovery directory.
 }
 ```
@@ -327,15 +366,23 @@ additional native memory/disk/timestamp constraints and is explicitly opt-in.
 ## Paused recorded-device playback
 
 ```js
-const file=createOrbbec({...hostOptions,playback:{
-  path:'/absolute/existing/session.bag',rate:1,startMs:0,
-}});
+const file = createOrbbec({
+  ...hostOptions,
+  playback: {
+    path: '/absolute/existing/session.bag',
+    rate: 1,
+    startMs: 0,
+  },
+});
+
 try {
   await file.ready; // selected recorded profiles are opened while paused
-  const status=await file.playbackResume();
-  const batch=await file.read();
+  const status = await file.playbackResume();
+  const batch = await file.read();
   await file.playbackPause();
-} finally {await file.close();}
+} finally {
+  await file.close();
+}
 ```
 
 The existing host file is canonicalized before helper launch. The SDK
@@ -390,13 +437,13 @@ automatic firmware/protocol upgrade or device-wide clock synchronization is appl
 The vendor separates v2-compatible Gemini/Femto/Astra/UVC firmware from historical
 v1 routes. The same marketed model can need different firmware/protocol handling.
 Astra+,Astra Pro Plus and Gemini2XL are specifically tracked in the v1 guide;
-they use the explicit [SDK-v1 route](ORBBEC-LEGACY.md),not this v2 route. All model/firmware and
+they use the explicit [SDK-v1 route](ORBBEC-V1.md),not this v2 route. All model/firmware and
 sensor/format availability must come from actual SDK inspection. See the
 [vendor support comparison](https://github.com/orbbec/OrbbecSDK_v2#readme).
 
 1. **Implemented:** typed v2 acquisition/discovery/selected calibration/common/HTTP.
 2. **Implemented:** explicitly owned v2 controls,network and recording/playback workflows.
-3. **Implemented:** explicit legacy SDK-v1/OpenNI compatibility/model routes,typed missing fields and host binary fingerprint.
+3. **Implemented:** explicit SDK-v1/OpenNI compatibility/model routes,typed missing fields and host binary fingerprint.
 4. **Implemented:** final model/ABI/capability/resource/performance and offline installed-package audit.
 
 Physical cameras,current firmware,actual SDK/driver/platform/USB/network behavior,
@@ -410,7 +457,7 @@ facts;[coverage](orbbec-coverage.json) owns expected SDK-source facts and limits
 This is exact-profile admission,not certification of every sensor/format on every
 marketed model. The current [vendor family comparison](https://orbbec.github.io/pyorbbecsdk/source/1_overview/Introduction.html)
 and pinned SDK2.10.6 support table separate newer Gemini/Femto/Astra routes from
-legacy Astra+/Astra Pro Plus/Gemini2XL and original OpenNI firmware.
+earlier Astra+/Astra Pro Plus/Gemini2XL and original OpenNI firmware.
 
 The pinned SDK2.10.6 table advertises27 models. Twenty-five are candidates for
 actual supported fixed RGB-D/IMU profile inspection;Pulsar SL450/ME450 advertise
@@ -418,7 +465,7 @@ LiDAR capabilities outside this grammar. Their presence in vendor marketing does
 not imply decoded range/point-cloud coverage. Native compressed/H26x/MJPG,packed,
 confidence/raw-phase,perception/pose/filter/alignment pipelines and structured/
 write-only/preset/firmware/IP controls remain outside the selected baseline.
-The legacy guide records the separate firmware/driver/model qualifications.
+The earlier guide records the separate firmware/driver/model qualifications.
 
 Runtime policy is standard-GIL CPython3.11–3.14,with matching host ABI/SDK libraries.
 The exact pyorbbecsdk2 2.1.3 release metadata contains28wheel descriptors;16target
@@ -506,4 +553,4 @@ No vendor code body is redistributed. Original simulated SDK tests exercise the
 production capsule copy,queue,wire,ownership,cleanup and authenticated worker HTTP.
 32focused Orbbec checks (4core+15v2 simulated process+8v1 simulated process+2HTTP
 +3shared process),full core build/consumer types and strict Node hints pass.
-The legacy contract adds19wrapper/header/build+6document metadata hashes. Actual SDK/device acceptance is separate.
+The earlier contract adds19wrapper/header/build+6document metadata hashes. Actual SDK/device acceptance is separate.

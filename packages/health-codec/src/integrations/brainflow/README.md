@@ -8,6 +8,8 @@
 
 Actual SDK synthetic board/playback checked. Physical board, driver, presets and platform acceptance remain per model.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { brainFlowDevice } from "health-codec-node/brainflow"
 ~~~
@@ -34,28 +36,42 @@ Imports remain inert. Real account access, hardware support and validation limit
 Install koffi@3.3.3 and supply the BoardController library path. Board -1 is synthetic. Hardware requires its exact board ID and documented transport params. Map verified EEG channels using row:N keys, or choose a named brainFlowProfileDevice that binds the actual native descriptors.
 
 ~~~js
-import { createHealthApi, consumeHealthStream } from 'health-codec/api'
-import { brainFlowDevice } from 'health-codec-node/brainflow'
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { brainFlowDevice } from 'health-codec-node/brainflow';
 
 export async function readBrainFlow({
-  libraryPath, targetUserId, boardId = -1, params = {},
-  eegChannels, signal, onReading,
+  libraryPath,
+  targetUserId,
+  boardId = -1,
+  params = {},
+  eegChannels,
+  signal,
+  onReading,
 }) {
-  const eeg = { preset: 0, ...(eegChannels ? { channels: eegChannels } : {}) }
+  const eeg = {
+    preset: 0,
+    ...(eegChannels ? { channels: eegChannels } : {}),
+  };
   const health = createHealthApi({
     board: brainFlowDevice({ eeg }, { preserveRaw: true }),
-  })
+  });
   try {
     const board = await health.start('board', {
-      libraryPath, boardId, params, presets: [0], batchSamples: 128,
+      libraryPath,
+      boardId,
+      params,
+      presets: [0],
+      batchSamples: 128,
       source: {
-        targetUserId, connectionId: crypto.randomUUID(),
-        deviceId: 'selected-brainflow-board', transport: 'brainflow',
+        targetUserId,
+        connectionId: crypto.randomUUID(),
+        deviceId: 'selected-brainflow-board',
+        transport: 'brainflow',
       },
-    })
-    await consumeHealthStream(board.stream('eeg', { signal }), onReading)
+    });
+    await consumeHealthStream(board.stream('eeg', { signal }), onReading);
   } finally {
-    await health.close()
+    await health.close();
   }
 }
 ~~~

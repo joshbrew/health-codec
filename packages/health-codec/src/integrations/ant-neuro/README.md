@@ -8,6 +8,8 @@
 
 Versioned model descriptors and SDK playback checked. Physical amplifier, driver and controls acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { brainFlowProfileDevice } from "health-codec-node/profiles"
 ~~~
@@ -30,14 +32,24 @@ trigger/counter/resistance rows remain in its unedited native matrix.
 ```js
 import { createHealthApi } from 'health-codec/api';
 import { brainFlowProfileDevice } from 'health-codec-node/profiles';
+
 const amp = createHealthApi({
-  amp: brainFlowProfileDevice('ant-neuro-ee-214', { metrics: ['eeg', 'emg'] }),
+  amp: brainFlowProfileDevice('ant-neuro-ee-214', {
+    metrics: ['eeg', 'emg'],
+  }),
 }).device('amp');
+
 try {
-  await amp.start({ libraryPath, source, params: { serial_number: selectedAmplifierSerial } });
+  await amp.start({
+    libraryPath,
+    source,
+    params: { serial_number: selectedAmplifierSerial },
+  });
   const result = await amp.getEeg();
   if (result.status === 'ok') consume(result.data.eeg, result.raw);
-} finally { await amp.disconnect(); }
+} finally {
+  await amp.disconnect();
+}
 ```
 
 The audited native version is5.23, required by these new profiles. A live

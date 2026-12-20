@@ -8,6 +8,8 @@
 
 Preset mappings and native playback checked. Physical models, configuration and driver acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { brainFlowProfileDevice } from "health-codec-node/profiles"
 ~~~

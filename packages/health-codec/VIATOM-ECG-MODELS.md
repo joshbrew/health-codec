@@ -46,17 +46,24 @@ import { viatomEcgModelDevice } from 'health-codec/local/viatom/ecg-models';
 // reviewed contains an independently known serial, eight-byte branch and
 // displayed firmware tuple for this device and selected protocol edition.
 const board = createHealthApi({
-  board: viatomEcgModelDevice({ ecg: true, heartRate: true, profile: true }, {
-    profile: 'ecg-models-sdk139-readonly', model: 'DuoEK', device,
-    expectedDeviceId: device.id,
-    expectedSerial: reviewed.serial,
-    expectedBranch: reviewed.branch,
-    expectedFirmware: reviewed.firmware,
-    source: {
-      transport: 'ble', targetUserId: userId,
-      connectionId: connectionId, deviceId: device.id,
+  board: viatomEcgModelDevice(
+    { ecg: true, heartRate: true, profile: true },
+    {
+      profile: 'ecg-models-sdk139-readonly',
+      model: 'DuoEK',
+      device,
+      expectedDeviceId: device.id,
+      expectedSerial: reviewed.serial,
+      expectedBranch: reviewed.branch,
+      expectedFirmware: reviewed.firmware,
+      source: {
+        transport: 'ble',
+        targetUserId: userId,
+        connectionId: connectionId,
+        deviceId: device.id,
+      },
     },
-  }),
+  ),
 }).device('board');
 await board.start({}); // subscribe + pinned E1 INFO only
 const reading = await board.getEcg(); // one demand poll

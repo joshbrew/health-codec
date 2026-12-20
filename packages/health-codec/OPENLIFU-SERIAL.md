@@ -9,25 +9,47 @@
 Install only `health-codec`. Select a console from a user gesture on HTTPS/localhost:
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {openLifuDevice, openLifuSerialConfig} from 'health-codec/local/openlifu';
-import {openSerialBytePort} from 'health-codec/local/serial-port';
+import { createHealthApi } from 'health-codec/api';
+import {
+  openLifuDevice,
+  openLifuSerialConfig,
+} from 'health-codec/local/openlifu';
+import { openSerialBytePort } from 'health-codec/local/serial-port';
 
 // In a click handler: explicit browser permission workflow.
-const port = await navigator.serial.requestPort({filters: [{
-  usbVendorId: openLifuSerialConfig.usbVendorId,
-  usbProductId: openLifuSerialConfig.consoleProductId,
-}]});
-const source = {targetUserId: 'operator', connectionId: 'console-session',
-  deviceId: 'configured-console', transport: 'serial'};
-const api = createHealthApi({console: openLifuDevice({component: 'console', source,
-  openPort: signal => openSerialBytePort(port, {baudRate: 921600, signal}),
-}, {temperature: 'primary', profile: 'version'})});
+const port = await navigator.serial.requestPort({
+  filters: [
+    {
+      usbVendorId: openLifuSerialConfig.usbVendorId,
+      usbProductId: openLifuSerialConfig.consoleProductId,
+    },
+  ],
+});
+const source = {
+  targetUserId: 'operator',
+  connectionId: 'console-session',
+  deviceId: 'configured-console',
+  transport: 'serial',
+};
+const api = createHealthApi({
+  console: openLifuDevice(
+    {
+      component: 'console',
+      source,
+      openPort: (signal) =>
+        openSerialBytePort(port, { baudRate: 921600, signal }),
+    },
+    { temperature: 'primary', profile: 'version' },
+  ),
+});
 
 const device = await api.device('console').start({});
 const reading = await device.getTemperature();
 if (reading.status === 'ok') {
-  console.log(reading.data.temperature.value, reading.data.temperature.unit);
+  console.log(
+    reading.data.temperature.value,
+    reading.data.temperature.unit,
+  );
   console.log(reading.raw.request.raw, reading.raw.observation.packet.raw);
 }
 const native = await device.api.connection().query('voltageMonitor');
@@ -42,18 +64,21 @@ The host pins component, source, opener and mapping at construction; setup accep
 ## Native queries and callbacks
 
 ```js
-import {connectOpenLifu} from 'health-codec/local/openlifu';
+import { connectOpenLifu } from 'health-codec/local/openlifu';
 
-const tx = await connectOpenLifu({component: 'transmitter', source,
-  openPort: signal => openSerialBytePort(transmitterPort, {baudRate: 921600, signal}),
-  onPacket: async (reading, {disposition, request}) => {
+const tx = await connectOpenLifu({
+  component: 'transmitter',
+  source,
+  openPort: (signal) =>
+    openSerialBytePort(transmitterPort, { baudRate: 921600, signal }),
+  onPacket: async (reading, { disposition, request }) => {
     await savePacket(reading, disposition, request);
   },
 });
 const trigger = await tx.query('trigger');
 console.log(trigger.observation.native.TriggerFrequencyHz);
-const module = await tx.query('ambientTemperature', {module: 2});
-const preset = await tx.query('preset', {index: 3});
+const module = await tx.query('ambientTemperature', { module: 2 });
+const preset = await tx.query('preset', { index: 3 });
 console.log(module.observation.sensor, preset.observation.settingsCrc);
 await tx.close();
 ```
@@ -74,7 +99,7 @@ All requests have empty payloads and exactly 12 wire bytes. Module is a native a
 | Transmitter | `ambientTemperature` | EA / 07 | `{module?}` | `temperature`, ambient |
 | Transmitter | `trigger` | EA / 14 | None | `trigger` |
 | Transmitter | `moduleCount` | EA / 1A | None | `module-count` |
-| Transmitter | `legacyModuleCount` | E6 / 2C | None | `module-count` |
+| Transmitter | Module count (2C) | E6 / 2C | None | `module-count` |
 | Transmitter | `moduleMode` | EA / 1B | `{module?}` | `module-mode` |
 | Transmitter | `delayProfile` | EA / 1E | `{module?}` | `delay-profile` |
 | Transmitter | `patternProfile` | EA / 29 | `{module?}` | `pattern-profile` |
@@ -90,7 +115,7 @@ All requests have empty payloads and exactly 12 wire bytes. Module is a native a
 | Console | `voltageMonitor` | EB / 40 | None | `voltage-monitor` |
 | Console | `preset` | EB / 44 | `{index}` | `console-preset` |
 
-This is 23 component/query combinations and 21 distinct opcodes. `legacyModuleCount` is a separate native command, not an alias or automatic fallback. Other configuration/register/control commands remain outside this reviewed surface. [Native output field layouts](OPENLIFU.md#observation-views) accompany the exported JSDoc/types.
+This is 23 component/query combinations and 21 distinct opcodes. Module count (2C) is a separate native command, not an alias or automatic fallback. Other configuration/register/control commands remain outside this reviewed surface. [Native output field layouts](OPENLIFU.md#observation-views) accompany the exported JSDoc/types.
 
 ## Correlation, limits and lifetime
 
@@ -111,9 +136,14 @@ The same code runs in a browser module worker. Grant Web Serial access from a ma
 Install `health-codec-node` only on a server host. The [trusted example](../health-codec-node/examples/openlifu-devices.mjs) registers a selected component against an authorized UART-over-TCP bridge; it does not assume firmware exposes TCP. Configure that external bridge for 921600/8N1. Set host environment variables `HEALTH_CODEC_OPENLIFU_COMPONENT`, `HEALTH_CODEC_OPENLIFU_HOST` and `HEALTH_CODEC_OPENLIFU_PORT`, then use the existing server:
 
 ```js
-import {startHealthDemoWorker} from 'health-codec-node/server';
-const host = await startHealthDemoWorker({moduleUrl: trustedDeviceModuleUrl,
-  ownerId: authenticatedOwnerId, deviceIds: ['openlifu'], sockets: false});
+import { startHealthDemoWorker } from 'health-codec-node/server';
+
+const host = await startHealthDemoWorker({
+  moduleUrl: trustedDeviceModuleUrl,
+  ownerId: authenticatedOwnerId,
+  deviceIds: ['openlifu'],
+  sockets: false,
+});
 // Deliver host.url/token through your authenticated application.
 ```
 

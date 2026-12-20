@@ -14,11 +14,13 @@ import { smartingLslMarkerDevice } from 'health-codec-node/smarting';
 
 const markers = createHealthApi({
   markers: smartingLslMarkerDevice(observedMarkerPins, {
-    libraryPath: host.liblslPath, source: host.markerSource,
+    libraryPath: host.liblslPath,
+    source: host.markerSource,
   }),
 }).device('markers');
 
 await markers.start({});
+
 try {
   const result = await markers.getEvents();
   if (result.status === 'ok') consume(result.data.events, result.raw);
@@ -91,7 +93,9 @@ import { edfDevice } from 'health-codec/files/edf-device';
 
 const board = createHealthApi({
   board: edfDevice(actualHeaderMapping, {
-    source: host.fileSource, format: 'bdf', physical: false,
+    source: host.fileSource,
+    format: 'bdf',
+    physical: false,
     open: (file: File) => ({ input: file }),
   }),
 }).device('board');
@@ -114,6 +118,7 @@ guessed. Checked EOF and original file cleanup receipts remain unchanged.
 
 ```ts
 import { readXdf } from 'health-codec/files/xdf';
+
 for await (const event of readXdf(selectedFile, { requireFooters: true })) {
   consume(event);
 }

@@ -5,23 +5,25 @@ Priority10,MANUS source stages1–4 are implemented. The selected common **data 
 ## Minimal application workflow
 
 ```ts
-import {createHealthApi,consumeHealthStream} from 'health-codec/api';
-import {manusDevice} from 'health-codec/local/manus';
-import type {ManusHost} from 'health-codec/local/manus';
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { manusDevice } from 'health-codec/local/manus';
+import type { ManusHost } from 'health-codec/local/manus';
 
 // An app-owned bridge to the separate health-codec-manus native Service.
 // This import does not install/start a native gateway or vendor SDK.
-declare const host:ManusHost;
-const api=createHealthApi({hands:manusDevice({host,expectedSdkVersion:'3.2.1'})});
-const hands=await api.device('hands').start({
-  gloves:[{id:42,familyType:9,side:1}], // your exact discovered glove identity
+declare const host: ManusHost;
+const api = createHealthApi({
+  hands: manusDevice({ host, expectedSdkVersion: '3.2.1' }),
 });
-const reading=await hands.getActivity({stream:'rawDevices'});
-if(reading.status==='ok'){
+const hands = await api.device('hands').start({
+  gloves: [{ id: 42, familyType: 9, side: 1 }], // your exact discovered glove identity
+});
+const reading = await hands.getActivity({ stream: 'rawDevices' });
+if (reading.status === 'ok') {
   console.log(reading.data.activity); // selected glove data,discriminated by stream
-  console.log(reading.raw);           // complete owned native source DTO
+  console.log(reading.raw); // complete owned native source DTO
 }
-await consumeHealthStream(hands.stream('activity'),async reading=>{
+await consumeHealthStream(hands.stream('activity'), async (reading) => {
   // Await storage/app work here;no next read is issued until this completes.
   // Return false to stop this consumer without disconnecting acquisition.
 });
@@ -62,7 +64,7 @@ Implement the exported `ManusHost<YourNativeApi>` using your application's authe
 | `signal` | Optional lifetime/transport-loss AbortSignal;aborting it initiates cleanup even while the consumer is idle. |
 | `api` | App-owned native functions/types. Preserve the native owner's callback/lifetime/exclusivity rules when using them. |
 
-See [the native owner](MANUS-NATIVE.md) and [C++ build/setup](../health-codec-manus/README.md). Core ships no native loader,SDK binary,Node addon or turnkey server. The host interface is independently implementable;the browser cannot load the C++ SDK directly. The existing wire format preserves uint64 bigint,float NaN/infinities/signed zero and binary log bytes. There is one canonical format,no legacy/native framing alternative.
+See [the native owner](MANUS-NATIVE.md) and [C++ build/setup](../health-codec-manus/README.md). Core ships no native loader,SDK binary,Node addon or turnkey server. The host interface is independently implementable;the browser cannot load the C++ SDK directly. The existing wire format preserves uint64 bigint,float NaN/infinities/signed zero and binary log bytes. There is one canonical format,no earlier/native framing alternative.
 
 ## Validation,budgets and cleanup
 

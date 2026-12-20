@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "muse",
-  "name": "Muse legacy Bluetooth and Athena native",
+  "name": "Muse Bluetooth and Athena native",
   "kind": "integration",
   "guide": "../../../DEVICE-PROFILES.md",
   "routes": [

@@ -3,24 +3,47 @@
 Independent Suunto Cloud API reads for workouts, sensor extensions, 24/7 activity/sleep/recovery, routes, points of interest, app-owned guides and existing upload diagnostics. Zero third-party runtime dependencies. No import-time networking, polling, credential discovery, subscriptions, device control, health writes or uploads.
 
 ```js
-import {createSuuntoProvider} from 'health-codec/cloud/suunto';
+import { createSuuntoProvider } from 'health-codec/cloud/suunto';
+
 const provider = createSuuntoProvider({
   clientId: hostSecrets.suuntoClientId,
   clientSecret: hostSecrets.suuntoClientSecret,
   subscriptionKey: hostSecrets.suuntoSubscriptionKey,
-  redirectUri:'https://your-host.example/oauth/suunto',
-  metrics:['workouts','activity','sleep','recovery','daily-statistics'],
+  redirectUri: 'https://your-host.example/oauth/suunto',
+  metrics: [
+    'workouts',
+    'activity',
+    'sleep',
+    'recovery',
+    'daily-statistics',
+  ],
   // Optional fixed sample-history lower bound; default is seven days before the first cycle.
-  sampleHistoryStartMs:Date.UTC(2026,9,1)
+  sampleHistoryStartMs: Date.UTC(2026, 9, 1),
 });
 // Supply provider to createCloudEngine with encrypted storage and host authorization.
-const flow = await engine.beginAuthorization({principalId:owner.id,target:{
-  id:'suunto-account',providerId:provider.id,environment:'production',
-  ownerId:owner.id,targetUserId:consentingParticipant.id
-}});
+const flow = await engine.beginAuthorization({
+  principalId: owner.id,
+  target: {
+    id: 'suunto-account',
+    providerId: provider.id,
+    environment: 'production',
+    ownerId: owner.id,
+    targetUserId: consentingParticipant.id,
+  },
+});
 // Open flow.authorizationUrl in the system browser. The host callback supplies state/code.
-await engine.completeAuthorization({principalId:owner.id,providerId:provider.id,state,code});
-await engine.schedule({principalId:owner.id,accountId:'suunto-account',metric:'workouts',everyMs:86400000});
+await engine.completeAuthorization({
+  principalId: owner.id,
+  providerId: provider.id,
+  state,
+  code,
+});
+await engine.schedule({
+  principalId: owner.id,
+  accountId: 'suunto-account',
+  metric: 'workouts',
+  everyMs: 86400000,
+});
 engine.start(); // explicit scheduler start; no collection starts from importing the provider
 ```
 
@@ -28,9 +51,9 @@ The runnable [offline example](examples/suunto.mjs) uses actual encrypted SQLite
 
 ## Coverage audit and validation
 
-Reviewed **2026-10-21** against Suunto's public developer catalog, all **10 API groups / 32 operations**, and **110 schema entries / 278 declared property entries** across nine schema documents. Repeated legacy/current schemas are counted as separate entries, not 110 unique health types. The [machine audit](suunto-coverage.json) retains protocol facts, parameters, schema shapes, source hashes, all **37 workout extension selectors**, explicit write exclusions and documentation conflicts. Vendor prose, code examples and example credentials are omitted.
+Reviewed **2026-10-21** against Suunto's public developer catalog, all **10 API groups / 32 operations**, and **110 schema entries / 278 declared property entries** across nine schema documents. Repeated earlier/current schemas are counted as separate entries, not 110 unique health types. The [machine audit](suunto-coverage.json) retains protocol facts, parameters, schema shapes, source hashes, all **37 workout extension selectors**, explicit write exclusions and documentation conflicts. Vendor prose, code examples and example credentials are omitted.
 
-Implemented **20 data-read operations**: 16 JSON and four explicit file routes. The three OAuth operations cover browser authorization, token exchange/refresh and separate remote deauthorization. Nine health/navigation/guide/upload writes are excluded. Two operation-detail resources return public HTTP 400; their legacy FIT/deauthorization methods remain documented in the public operation catalog and associated schemas. No authentication or access restriction was bypassed to retrieve these public references.
+Implemented **20 data-read operations**: 16 JSON and four explicit file routes. The three OAuth operations cover browser authorization, token exchange/refresh and separate remote deauthorization. Nine health/navigation/guide/upload writes are excluded. Two operation-detail resources return public HTTP 400; their earlier FIT/deauthorization methods remain documented in the public operation catalog and associated schemas. No authentication or access restriction was bypassed to retrieve these public references.
 
 Validation covers synthetic HTTP and real encrypted SQLite, with independent Node HMAC fixtures. Build/public declarations, the offline example and focused integration checks pass. No authenticated Suunto account/app, subscription entitlement, actual token rotation, extension/FIT/GPX/ZIP data, notification delivery, watch or Production quota has been validated. New partner access is not inferred from public documentation availability.
 
@@ -72,9 +95,13 @@ There are real reference conflicts. The FAQ/examples describe workout start/stop
 `suuntoWorkoutExtensions` exposes the complete 37-name selector list. Categories include altitude, battery, cadence, depth, distance/step/stroke deltas, HR/IBI, power, EPOC, speed/vertical speed, pressure, temperature, location, laps, intervals, pauses/multisport markers, swimming/dive/ski data, fitness/intensity/performance, weather, summary and SuuntoPlus `ZappChannelsExtension`.
 
 ```js
-await api.workouts.get(workoutKey,[
-  'HeartrateStreamExtension','IBIStreamExtension','PowerStreamExtension',
-  'LocationStreamExtension','SummaryExtension','ZappChannelsExtension'
+await api.workouts.get(workoutKey, [
+  'HeartrateStreamExtension',
+  'IBIStreamExtension',
+  'PowerStreamExtension',
+  'LocationStreamExtension',
+  'SummaryExtension',
+  'ZappChannelsExtension',
 ]);
 // Or use suuntoWorkoutExtensions for every published selector.
 ```
@@ -84,29 +111,50 @@ The schema models extension payloads as an **open object**, not 37 complete type
 ## Explicit client and file API
 
 ```js
-import {createSuuntoDataClient,createSuuntoFileClient,suuntoWorkoutExtensions}
-  from 'health-codec/cloud/suunto';
-const api=createSuuntoDataClient({request:boundedHostRequest,accessToken,
-  subscriptionKey,providerUserId:linkedSuuntoUsername});
-await api.workouts.list({since:0,until:Date.now(),limit:20,offset:0,
-  filterByModificationTime:true});
-await api.workouts.get(workoutKey,suuntoWorkoutExtensions);
-await api.samples.activity(fromMs,toMs);
-await api.samples.sleep(fromMs,toMs);
-await api.samples.recovery(fromMs,toMs);
-await api.samples.dailyStatistics('2026-10-20T00:00:00Z','2026-10-21T00:00:00Z');
-await api.routes.list({page:0,size:20,since:0,sort:'asc'});
+import {
+  createSuuntoDataClient,
+  createSuuntoFileClient,
+  suuntoWorkoutExtensions,
+} from 'health-codec/cloud/suunto';
+
+const api = createSuuntoDataClient({
+  request: boundedHostRequest,
+  accessToken,
+  subscriptionKey,
+  providerUserId: linkedSuuntoUsername,
+});
+await api.workouts.list({
+  since: 0,
+  until: Date.now(),
+  limit: 20,
+  offset: 0,
+  filterByModificationTime: true,
+});
+await api.workouts.get(workoutKey, suuntoWorkoutExtensions);
+await api.samples.activity(fromMs, toMs);
+await api.samples.sleep(fromMs, toMs);
+await api.samples.recovery(fromMs, toMs);
+await api.samples.dailyStatistics(
+  '2026-10-20T00:00:00Z',
+  '2026-10-21T00:00:00Z',
+);
+await api.routes.list({ page: 0, size: 20, since: 0, sort: 'asc' });
 await api.routes.get(routeId);
-await api.pointsOfInterest.list({limit:20,offset:0});
+await api.pointsOfInterest.list({ limit: 20, offset: 0 });
 await api.pointsOfInterest.get(poiKey);
-await api.guides.list({limit:20,offset:0});
+await api.guides.list({ limit: 20, offset: 0 });
 await api.uploadStatus(existingUploadId);
 
-const files=createSuuntoFileClient({request:boundedHostRequest,accessToken,
-  subscriptionKey,providerUserId:linkedSuuntoUsername,requestBytes:boundedHostByteRequest});
-const fit=await files.workoutFit(workoutKey);
-const gpx=await files.routeGpx(routeId);
-const zip=await files.guideZip(guideId);
+const files = createSuuntoFileClient({
+  request: boundedHostRequest,
+  accessToken,
+  subscriptionKey,
+  providerUserId: linkedSuuntoUsername,
+  requestBytes: boundedHostByteRequest,
+});
+const fit = await files.workoutFit(workoutKey);
+const gpx = await files.routeGpx(routeId);
+const zip = await files.guideZip(guideId);
 ```
 
 `request` is the `CloudContext.request` contract: the host must enforce allowed fixed origin, quota, deadlines, no redirects/cookies and bounded response/JSON. Direct calls outside the coordinator need equivalent policy; unbounded fetch does not satisfy it. Nothing follows a returned web/icon/blob/upload URL. Username/ID fields, when present, are checked against the bound subject/requested key. `accessible:false` is not deletion. Guide endpoints are restricted by Suunto to guides created for that user by the calling app; no per-guide metadata GET exists.
@@ -115,7 +163,7 @@ All lists have bounded local page sizes (1–100), offsets/pages and repeat dete
 
 24/7 sample and daily-statistic requests are limited to **28 days**. Statistics use explicit zoned ISO strings; sample queries use integer milliseconds. The public descriptions do not specify inclusivity for both 24/7 endpoints, so query boundaries remain labeled `upstream-unspecified`. The collector preserves possible boundary duplicates instead of blindly deduplicating timestamps. Typed waveform conversion and cross-window aggregation must account for those native semantics.
 
-Explicit legacy compatibility is under `api.legacy`: `workouts`, `workout`, `summary`, `dailyStatistics`; `files.legacyWorkoutFit` exposes the deprecated v2 FIT route. There is no automatic v3→v2 fallback. Numeric workout IDs are accepted by both documented `workoutIdOrKey` FIT routes, including exact decimal strings beyond JavaScript's safe integer range; unsafe numeric inputs are rejected. Hex keys receive an exact JSON ownership/access check first. A numeric-only FIT ID has no documented JSON lookup endpoint, so its ownership enforcement is Suunto's authenticated binary endpoint; the adapter does not invent a JSON lookup. Prefer current v3/key calls where possible.
+The v2 client includes: `workouts`, `workout`, `summary`, `dailyStatistics`; the file client also exposes the deprecated v2 FIT route. There is no automatic v3→v2 fallback. Numeric workout IDs are accepted by both documented `workoutIdOrKey` FIT routes, including exact decimal strings beyond JavaScript's safe integer range; unsafe numeric inputs are rejected. Hex keys receive an exact JSON ownership/access check first. A numeric-only FIT ID has no documented JSON lookup endpoint, so its ownership enforcement is Suunto's authenticated binary endpoint; the adapter does not invent a JSON lookup. Prefer current v3/key calls where possible.
 
 Byte downloads default to **8 MiB**, configurable 1 byte–32 MiB. The byte transport enforces the limit while streaming plus origin/auth/no redirects/cookies/deadline/quota; the adapter checks returned size and copies Uint8Array/Buffer output. FIT/GPX/ZIP bytes are opaque, not automatically parsed, unzipped, ingested, uploaded or shared. Guide ZIP may contain application content and private instructions; the host controls storage and any later bounded parsing. Use `readFit`/a FIT worker explicitly for wire fields, CRCs and developer metadata. Binary downloads do not imply a complete FIT Profile semantic dictionary.
 
@@ -134,11 +182,13 @@ If a sample response exceeds the bounded HTTP/JSON capacity, returns 413, or exc
 Each successful sample request produces a `sample-window-part` with exact from/to and complete native array. A matching `sample-window-manifest` identifies the active cycle and part count. Duplicate timestamps/nulls/source groups are retained without manufacturing individual sample IDs. When a re-query returns empty or needs fewer split parts, older trailing parts remain in storage but are inactive under the new manifest.
 
 ```js
-import {assembleSuuntoSampleWindows} from 'health-codec/cloud/suunto';
+import { assembleSuuntoSampleWindows } from 'health-codec/cloud/suunto';
+
 // First page through engine.read to gather all relevant stored parts/manifests.
-for(const window of assembleSuuntoSampleWindows(allRelevantRecords)) {
-  if(window.status==='complete') {
-    for(const part of window.parts) consumeNativeArray(part.raw,part.fromMs,part.toMs);
+for (const window of assembleSuuntoSampleWindows(allRelevantRecords)) {
+  if (window.status === 'complete') {
+    for (const part of window.parts)
+      consumeNativeArray(part.raw, part.fromMs, part.toMs);
   } else showUpdating(window.windowId);
 }
 ```
@@ -150,24 +200,34 @@ The API is not a gap-free or transactionally consistent mirror. Offset/page scan
 ## Signed notifications
 
 ```js
-import {createSuuntoWebhookVerifier} from 'health-codec/cloud/suunto-webhooks';
-const verifier=await createSuuntoWebhookVerifier({notificationSecret:hostSecrets.suuntoNotificationSecret});
-const hint=await verifier.verify({headers:requestHeaders,body:untouchedRawBodyBytes});
-const account=await resolveAndAuthorizeSuuntoAccount(hint.providerUserId);
-if(hint.objectId) {
-  await engine.enqueueObject({principalId:account.authorizedOwnerId,
-    accountId:account.id,metric:hint.metric,objectId:hint.objectId});
+import { createSuuntoWebhookVerifier } from 'health-codec/cloud/suunto-webhooks';
+
+const verifier = await createSuuntoWebhookVerifier({
+  notificationSecret: hostSecrets.suuntoNotificationSecret,
+});
+const hint = await verifier.verify({
+  headers: requestHeaders,
+  body: untouchedRawBodyBytes,
+});
+const account = await resolveAndAuthorizeSuuntoAccount(hint.providerUserId);
+if (hint.objectId) {
+  await engine.enqueueObject({
+    principalId: account.authorizedOwnerId,
+    accountId: account.id,
+    metric: hint.metric,
+    objectId: hint.objectId,
+  });
 } else {
   // Durable host range/file job using this account's actual bearer and quota.
   // sampleRangeMs is a native first/last timestamp hint, not an invented [from,to) interval.
-  await hostNotificationQueue.enqueueAuthorized(account,hint);
+  await hostNotificationQueue.enqueueAuthorized(account, hint);
 }
 return httpResponse(200); // after durable receipt, within Suunto's documented two seconds
 ```
 
-Set notification URLs/secret explicitly in the owner's ApiZone OAuth settings. This package does not provision URLs or change sharing. The current reference supports **WORKOUT_CREATED, ROUTE_CREATED, SUUNTO_247_ACTIVITY_CREATED, SUUNTO_247_SLEEP_CREATED, SUUNTO_247_RECOVERY_CREATED**. Legacy form workoutid/username notifications are supported only with the same required signature. Numeric legacy workout IDs appear as `legacyWorkoutId` rather than a fake hex workout key; hosts may explicitly fetch a FIT or reconcile their existing mapping.
+Set notification URLs/secret explicitly in the owner's ApiZone OAuth settings. This package does not provision URLs or change sharing. The current reference supports **WORKOUT_CREATED, ROUTE_CREATED, SUUNTO_247_ACTIVITY_CREATED, SUUNTO_247_SLEEP_CREATED, SUUNTO_247_RECOVERY_CREATED**. Earlier form workoutid/username notifications are supported only with the same required signature. Numeric workout IDs retain their original format; hosts may explicitly fetch a FIT or reconcile their existing mapping.
 
-The verifier uses built-in Web Crypto HMAC-SHA256 over a byte-for-byte owned snapshot, including Node Buffer input, and compares the documented 64-character hex `X-HMAC-SHA256-Signature`. It checks content type, event/user/key shape, source timestamps, duplicate legacy form fields, byte/depth/node/sample bounds. Default body 256 KiB, maximum 1 MiB, depth 32/65,536 nodes and at most 10,000 samples. Invalid or unsigned requests do not enqueue anything automatically. Raw bounded event content is available as transient private diagnostics; it is never an authoritative health record or automatically archived.
+The verifier uses built-in Web Crypto HMAC-SHA256 over a byte-for-byte owned snapshot, including Node Buffer input, and compares the documented 64-character hex `X-HMAC-SHA256-Signature`. It checks content type, event/user/key shape, source timestamps, duplicate earlier form fields, byte/depth/node/sample bounds. Default body 256 KiB, maximum 1 MiB, depth 32/65,536 nodes and at most 10,000 samples. Invalid or unsigned requests do not enqueue anything automatically. Raw bounded event content is available as transient private diagnostics; it is never an authoritative health record or automatically archived.
 
 There is no documented signed event ID/creation timestamp: output states `hintOnly:true` and `signedFreshness:false`. A valid old body can still be authentic. The body fingerprint is useful for short-lived coalescing, not permanent freshness or a permission to erase data. Resolve the username under current host owner/participant/generation policy; never choose an arbitrary account from a callback. Native sample first/last times are returned for an explicit host durable range re-query, with no guessed end inclusivity. Local exact object jobs re-read current server data, not the old callback body.
 

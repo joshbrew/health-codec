@@ -5,10 +5,10 @@
 Priority 7, Mendi **3/3 selected steps complete; overall partial/access-gated**. This guide documents the original independent six-message codec. See the [BLE/common/native workflow](MENDI-BLE.md) and [final model/resource/access audit](MENDI-AUDIT.md). Entry remains `health-codec/local/mendi`. The codec itself opens no radio. Official research/API/export access and physical acceptance remain separate.
 
 ```js
-import { decodeMendiMessage } from "health-codec/local/mendi";
+import { decodeMendiMessage } from 'health-codec/local/mendi';
 
 // A complete value from the explicitly identified Frame characteristic:
-const packet = decodeMendiMessage("frame", notificationBytes);
+const packet = decodeMendiMessage('frame', notificationBytes);
 console.log(packet.value.ir_l, packet.value.red_l, packet.value.amb_l);
 console.log(packet.present, packet.raw); // encoded fields and original owned bytes
 ```

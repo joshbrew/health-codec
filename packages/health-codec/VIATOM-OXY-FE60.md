@@ -21,25 +21,41 @@ The public SDK registry maps the35 selected classic labels to common dispatcher 
 ## Few-line common setup
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomFe60Device} from 'health-codec/local/viatom/oxy-fe60';
+import { createHealthApi } from 'health-codec/api';
+import { viatomFe60Device } from 'health-codec/local/viatom/oxy-fe60';
 
-const ring=createHealthApi({
-  ring:viatomFe60Device({ppg:'raw-optical',heartRate:true,profile:true},{
-    profile:'oxy-classic-fe60-sdk139',model:'OxyU SE',
-    device:authorizedDevice,expectedDeviceId:authorizedDevice.id,
-    expectedInfo:knownStableIdentity,
-    source:{targetUserId:'owner',connectionId:'optical-session',transport:'web-bluetooth'},
-  }),
+const ring = createHealthApi({
+  ring: viatomFe60Device(
+    { ppg: 'raw-optical', heartRate: true, profile: true },
+    {
+      profile: 'oxy-classic-fe60-sdk139',
+      model: 'OxyU SE',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfo: knownStableIdentity,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'optical-session',
+        transport: 'web-bluetooth',
+      },
+    },
+  ),
 }).device('ring');
 await ring.start({});
+
 try {
-  const result=await ring.getPpg();
-  if(result.status==='ok' && result.data.ppg.kind==='samples')
-    await consume(result.data.ppg.infrared,result.data.ppg.red,result.raw);
-  const native=ring.api.connection();
-  await inspect(await native.listFiles(),native.metadata());
-} finally {await ring.disconnect();}
+  const result = await ring.getPpg();
+  if (result.status === 'ok' && result.data.ppg.kind === 'samples')
+    await consume(
+      result.data.ppg.infrared,
+      result.data.ppg.red,
+      result.raw,
+    );
+  const native = ring.api.connection();
+  await inspect(await native.listFiles(), native.metadata());
+} finally {
+  await ring.disconnect();
+}
 ```
 
 Definitions are inert. `start({})` opens one granted browser/Capacitor-compatible structural device and sends only INFO14 hex before any data/file operation. Supply exactly one `device` or host-owned `openLink(signal,fail)`; a host provider must select and own the complete FE60 classic session itself. Host metadata's radio/GATT values describe this selected contract, not independently verified radio negotiation. Browser/plugin objects are not assumed transferable to workers. Imports never open a chooser, scan, authenticate, change clocks, enable feeds or install a backend.

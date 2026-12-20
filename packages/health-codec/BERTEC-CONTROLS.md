@@ -12,28 +12,39 @@ Use the existing `bertecDevice(mapping,options)` and `start({})` workflow. Add o
 the startup policies your physical setup needs:
 
 ```js
-import {bertecDevice} from 'health-codec-node/bertec';
-import {createHealthApi} from 'health-codec/api';
+import { bertecDevice } from 'health-codec-node/bertec';
+import { createHealthApi } from 'health-codec/api';
 
 const plate = createHealthApi({
-  plate: bertecDevice({activity:true,profile:true}, {
-    ...approvedHostOptions, // profile,source,entire serial set,Python/DLL paths
-    streamControl: {syncPinMode:6,auxPinMode:0},
-    averaging:1,
-    lowpassFiltering:1,
-  }),
+  plate: bertecDevice(
+    { activity: true, profile: true },
+    {
+      ...approvedHostOptions, // profile,source,entire serial set,Python/DLL paths
+      streamControl: { syncPinMode: 6, auxPinMode: 0 },
+      averaging: 1,
+      lowpassFiltering: 1,
+    },
+  ),
 }).device('plate');
 await plate.start({});
+
 try {
   const profile = await plate.getProfile(); // native effective startup readback
   const native = plate.api.connection();
-  const current = await native.command('currentControl',{});
-  const settings = await native.command('settings',{});
-  const limits = await native.command('frequencyGenerationLimits',{deviceIndex:0});
-  const noise = await native.command('zeroLevelNoise',{deviceIndex:0,channelIndex:2});
+  const current = await native.command('currentControl', {});
+  const settings = await native.command('settings', {});
+  const limits = await native.command('frequencyGenerationLimits', {
+    deviceIndex: 0,
+  });
+  const noise = await native.command('zeroLevelNoise', {
+    deviceIndex: 0,
+    channelIndex: 2,
+  });
   const reading = await plate.getActivity();
   // Consume the complete native batch and explicit native status/unit semantics.
-} finally { await plate.disconnect(); }
+} finally {
+  await plate.disconnect();
+}
 ```
 
 `approvedHostOptions` is the explicit configuration from the baseline guide;

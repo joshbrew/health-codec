@@ -7,7 +7,7 @@
   "routes": [
     {
       "kind": "codec",
-      "status": "Independent pinned Yardl binary1/NDJSON1 readers,all83 reachable schema definitions/22 stream variants,separate noise covariance protocol,exact bigint/numeric arrays/raw bytes and common mixed imaging handle;no legacy fallback,reconstruction or scanner control",
+      "status": "Independent pinned Yardl binary1/NDJSON1 readers,all83 reachable schema definitions/22 stream variants,separate noise covariance protocol,exact bigint/numeric arrays/raw bytes and common mixed imaging handle;no earlier fallback,reconstruction or scanner control",
       "sources": [
         "types.ts",
         "model.ts",

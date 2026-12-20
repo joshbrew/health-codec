@@ -8,6 +8,8 @@
 
 Actual liblsl/browser path checked. Proprietary formats, direct radio/controls and current models remain gated.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { artinisDevice } from "health-codec/local/artinis"
 import { artinisGatewayDevice } from "health-codec/local/artinis"

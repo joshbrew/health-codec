@@ -3,17 +3,25 @@
 Import from `health-codec/local/viatom`. These pure browser/worker/Node functions decode the explicitly selected **`bp2-sdk139-rt` unencrypted realtime layout**. They add no backend,SDK,radio access or polling task. [Native connection and common getters](VIATOM-BP2-NATIVE.md) now compose them with the shared demand-session layer.
 
 ```js
-import { createViatomDecoder, decodeViatomBp2Live, decodeViatomBp2Status } from 'health-codec/local/viatom';
+import {
+  createViatomDecoder,
+  decodeViatomBp2Live,
+  decodeViatomBp2Status,
+} from 'health-codec/local/viatom';
 
 const wire = createViatomDecoder('bp2', 8192);
 for (const frame of wire.push(notificationBytes)) {
   // Your reviewed session owns reply status/sequence/command correlation and identity.
   if (frame.command === 8) {
-    const data = decodeViatomBp2Live(frame.payload, { profile: 'bp2-sdk139-rt' });
+    const data = decodeViatomBp2Live(frame.payload, {
+      profile: 'bp2-sdk139-rt',
+    });
     consume(data.parameter, data.wave.values, data.raw);
   }
   if (frame.command === 6) {
-    consumeStatus(decodeViatomBp2Status(frame.payload, { profile: 'bp2-sdk139-rt' }));
+    consumeStatus(
+      decodeViatomBp2Status(frame.payload, { profile: 'bp2-sdk139-rt' }),
+    );
   }
 }
 ```
@@ -40,7 +48,7 @@ The complete payload,status,parameters,battery bytes,wave bytes and typed projec
 
 The public manufacturer example groups BP2/BP2A/BP2T and lists service14839ac4-7d7e-415c-9a42-167340cf2339,write8b00ace7-eb0b-49b0-bbe9-9aee0a26e1a3,notify0734594a-a8e7-4b1a-a6b1-cd5243059a57. Shared UUIDs do not establish identical firmware or identity. The pure codec remains separate;[selected native GATT/Capacitor/host-link access](VIATOM-BP2-NATIVE.md) now adds mandatory INFO identity/branch/firmware and explicit reply-policy checks.
 
-Native INFO/read-only demand08/status06/config00 and common ECG/HR/blood-pressure/events/profile handles are now implemented in the [native guide](VIATOM-BP2-NATIVE.md). [Selected stored BP/ECG readers and bounded transfer](VIATOM-BP2-RECORDINGS.md) are now implemented. Next:Pro recording names and remaining Viatom audit. BP2W/LeBP2W,encrypted paths,Wi-Fi/configuration writes,physiotherapy/reset/measurement controls and unreviewed firmware remain outside this profile. Older public `LepuBle` code treats pulse code0 as true;SDK1.3.9 treats code1 as true. There is one explicit authoritative profile here,no runtime guessing or legacy alias.
+Native INFO/read-only demand08/status06/config00 and common ECG/HR/blood-pressure/events/profile handles are now implemented in the [native guide](VIATOM-BP2-NATIVE.md). [Selected stored BP/ECG readers and bounded transfer](VIATOM-BP2-RECORDINGS.md) are now implemented. Next:Pro recording names and remaining Viatom audit. BP2W/LeBP2W,encrypted paths,Wi-Fi/configuration writes,physiotherapy/reset/measurement controls and unreviewed firmware remain outside this profile. Older public `LepuBle` code treats pulse code0 as true;SDK1.3.9 treats code1 as true. There is one explicit authoritative profile here,no runtime guessing or alias.
 
 ## Sources and validation
 

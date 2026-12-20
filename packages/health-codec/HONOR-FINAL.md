@@ -9,14 +9,19 @@ HONOR's endpoint examples name `heartRateData` and `stepData`. Its separate web 
 ```ts
 // client is the existing createHonorClient(...) host-configured read client.
 const weight = await client.sampleRecords('WEIGHT', {
-  fromMs, toMs, field: observedWeightCollection, maxRecords: 10000,
+  fromMs,
+  toMs,
+  field: observedWeightCollection,
+  maxRecords: 10000,
 });
 weight.data?.[0]?.detail?.weightKilo; // number | null | undefined, native kg
 weight.data?.[0]?.detail?.bodyFatRate; // native percentage, e.g. 20.5
 weight.raw; // same original CloudResponse, including body/header identity
 
 const temperature = await watch.getTemperature({
-  fromMs, toMs, field: observedTemperatureCollection,
+  fromMs,
+  toMs,
+  field: observedTemperatureCollection,
 });
 if (temperature.status === 'ok') {
   const native = temperature.data.temperature?.[0]?.detail;
@@ -82,7 +87,7 @@ The [current global catalogue](https://www.honor.com/global/wearables/) lists th
 | Family candidates in current catalogue | Supported access claim |
 | --- | --- |
 | Watch6, Watch5 Ultra, Watch5, Watch4 Pro/4, Watch Fit, X5 Play/X5i | Existing cloud/API reads may retrieve only what an approved account/app actually supplies. No raw sensor matrix, private GATT or native app entitlement inferred |
-| GS3, GS Pro, ES, MagicWatch2 46/42mm, Watch Magic | Legacy app/brand generations require their own actual publisher/app/account evidence; neither Huawei nor current HONOR compatibility is inherited |
+| GS3, GS Pro, ES, MagicWatch2 46/42mm, Watch Magic | Earlier app/brand generations require their own actual publisher/app/account evidence; neither Huawei nor current HONOR compatibility is inherited |
 | Band10/9/7/6/5i/5/4 Running | Same account/app/firmware/region distinction; a feature brochure does not specify a direct BLE wire |
 | Scale4/3; CHOICE/InfoWear and other partner-branded hardware | Different app/publisher/OEM contract must be identified; no weight/body-composition decoder or all-brand API access claim |
 

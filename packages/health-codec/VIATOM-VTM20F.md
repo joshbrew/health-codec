@@ -9,12 +9,20 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomVtm20fDevice } from 'health-codec/local/viatom/vtm20f';
 
 const meter = createHealthApi({
-  meter: viatomVtm20fDevice({ oxygenSaturation: true, ppg: true, profile: true }, {
-    profile: 'vtm20f-sdk139',
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-    source: { targetUserId: userId, connectionId: sessionId,
-      deviceId: selectedDevice.id, transport: 'ble' },
-  }),
+  meter: viatomVtm20fDevice(
+    { oxygenSaturation: true, ppg: true, profile: true },
+    {
+      profile: 'vtm20f-sdk139',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      source: {
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+        transport: 'ble',
+      },
+    },
+  ),
 }).device('meter');
 await meter.start({}); // Subscribe only; no native protocol writes.
 const result = await meter.getOxygenSaturation();
@@ -102,7 +110,8 @@ const records = await native.readBatch(64);
 for (const record of records) {
   persistNative(record);
   if (record.data.kind === 'parameters') useVitals(record.data);
-  if (record.data.kind === 'wave') usePpg(record.data, record.waveStartIndex);
+  if (record.data.kind === 'wave')
+    usePpg(record.data, record.waveStartIndex);
 }
 ```
 

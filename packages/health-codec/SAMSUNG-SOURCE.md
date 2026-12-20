@@ -3,16 +3,28 @@
 **Priority10 / Samsung step1/3:** current access audit and typed phone-store workflow. `health-codec/local/samsung` exports `samsungHealthDevice` over the canonical Health Connect/source-profile coordinator. It is not the proprietary Samsung Health Data SDK or the live watch Sensor SDK. [Source observations](src/integrations/samsung/source.json) · [route matrix](SAMSUNG-HISTORY.md).
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {samsungHealthDevice} from 'health-codec/local/samsung';
+import { createHealthApi } from 'health-codec/api';
+import { samsungHealthDevice } from 'health-codec/local/samsung';
 
-const phone = createHealthApi({phone:samsungHealthDevice({
-  bridge,targetUserId,connectionId,deviceId:'phone-store',
-  originAppIds:[origin.appId], // selected from actual authorized native records
-})}).device('phone');
-await phone.start({metrics:['sleep','heartRate','exercise'],requestPermissions:true});
-try {await savePage(await phone.getSleep({fromTimeMs,toTimeMs}));}
-finally {await phone.disconnect();}
+const phone = createHealthApi({
+  phone: samsungHealthDevice({
+    bridge,
+    targetUserId,
+    connectionId,
+    deviceId: 'phone-store',
+    originAppIds: [origin.appId], // selected from actual authorized native records
+  }),
+}).device('phone');
+await phone.start({
+  metrics: ['sleep', 'heartRate', 'exercise'],
+  requestPermissions: true,
+});
+
+try {
+  await savePage(await phone.getSleep({ fromTimeMs, toTimeMs }));
+} finally {
+  await phone.disconnect();
+}
 ```
 
 The application supplies the optional native host,authorized identities,time window and persistence. Defaults select only sleep and heart rate. Construction,setup and the static profile read no records;native prompts occur only when requested. The selected publisher IDs are mandatory and immutable. Select an entry's `.origin.appId` using [bounded source observation](HEALTH-ORIGINS.md),not a guessed brand/package alias. One publisher may include several wearables,connected accessories or imported app data;it is not a ring/watch serial or model check.

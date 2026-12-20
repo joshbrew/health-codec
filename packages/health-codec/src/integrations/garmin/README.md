@@ -8,6 +8,8 @@
 
 Live auth/settings/subject preflight and official FIT sample checked. Other live data and Business sensor feeds remain pending/gated.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { garminPersonalDevice } from "health-codec/api/sources"
 ~~~
@@ -103,36 +105,44 @@ through its separate approved program; see [GARMIN.md](../../../GARMIN.md).
 import { createCloudEngine } from 'health-codec/cloud';
 import { createNodeCloudStore } from 'health-codec/cloud/node';
 import {
-  createGarminPersonalProvider, garminPersonalReadScope
+  createGarminPersonalProvider,
+  garminPersonalReadScope,
 } from 'health-codec/cloud/garmin/personal';
 
 const store = await createNodeCloudStore({
   path: './private-health.sqlite',
-  encryptionKey: await applicationSecrets.getHealthStoreKey()
+  encryptionKey: await applicationSecrets.getHealthStoreKey(),
 });
 const provider = createGarminPersonalProvider({
   historyStartDate: '2026-10-01', // deliberate user-local start date
   windowDays: 7,
-  reconcileDays: 7
+  reconcileDays: 7,
 });
 const engine = createCloudEngine({
-  providers: [provider], store,
-  authorize: applicationHealthPolicy // required; check owner/subject/action/metric
+  providers: [provider],
+  store,
+  authorize: applicationHealthPolicy, // required; check owner/subject/action/metric
 });
 await engine.link({
   principalId: ownerId,
   target: {
-    id: 'my-garmin', providerId: 'garmin-personal', ownerId,
-    targetUserId: myParticipantId, environment: 'production'
+    id: 'my-garmin',
+    providerId: 'garmin-personal',
+    ownerId,
+    targetUserId: myParticipantId,
+    environment: 'production',
   },
   credential: {
-    kind: 'api-key', accessToken: await applicationSecrets.getGarminPersonalKey(),
-    scopes: [garminPersonalReadScope]
-  }
+    kind: 'api-key',
+    accessToken: await applicationSecrets.getGarminPersonalKey(),
+    scopes: [garminPersonalReadScope],
+  },
 });
 await engine.schedule({
-  principalId: ownerId, accountId: 'my-garmin', metric: 'heart-rate',
-  everyMs: 15 * 60 * 1000
+  principalId: ownerId,
+  accountId: 'my-garmin',
+  metric: 'heart-rate',
+  everyMs: 15 * 60 * 1000,
 });
 engine.start(); // explicit opt-in; construction/linking do not start collection
 // await engine.schedule({ ..., everyMs: null }); // remove that schedule
@@ -206,13 +216,24 @@ the same host policy. This avoids hidden request amplification.
 Examples:
 
 ```js
-const data = createGarminPersonalClient({ request: controlledRequest, accessToken });
+const data = createGarminPersonalClient({
+  request: controlledRequest,
+  accessToken,
+});
 await data.read('heart-rate', {}, { date: '2026-10-21' });
 await data.read('activity', { activityId: '9007199254740998' });
-await data.read('activities', {}, {
-  start: 0, limit: 99, startDate: '2026-10-01', endDate: '2026-10-21',
-  requiredField: ['averageHR', 'averagePower'], excludedActivitySubType: ['indoor_cycling']
-});
+await data.read(
+  'activities',
+  {},
+  {
+    start: 0,
+    limit: 99,
+    startDate: '2026-10-01',
+    endDate: '2026-10-21',
+    requiredField: ['averageHR', 'averagePower'],
+    excludedActivitySubType: ['indoor_cycling'],
+  },
+);
 ```
 
 ## Cursors, corrections and data shape

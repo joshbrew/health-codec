@@ -8,6 +8,8 @@
 
 Typed demand inference, calibration and worker/source checks. Camera/runtime/browser and application accuracy acceptance required.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { webGazerDevice } from "health-codec/local/webgazer"
 ~~~
@@ -47,33 +49,34 @@ interpretations, or calibrated physical screen coordinates. See the
 ## Common workflow
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { webGazerDevice } from "health-codec/local/webgazer";
+import { createHealthApi } from 'health-codec/api';
+import { webGazerDevice } from 'health-codec/local/webgazer';
 
 const gaze = createHealthApi({
   camera: webGazerDevice({
     source: {
-      targetUserId: "signed-in-user-id",
-      connectionId: "this-browser-session",
-      deviceId: "webcam-gaze",
-      transport: "browser",
+      targetUserId: 'signed-in-user-id',
+      connectionId: 'this-browser-session',
+      deviceId: 'webcam-gaze',
+      transport: 'browser',
     },
     runtime: {
-      scriptUrl: new URL("/optional/webgazer/webgazer.js", location.href).href,
+      scriptUrl: new URL('/optional/webgazer/webgazer.js', location.href)
+        .href,
       solutionPath: new URL(
-        "/optional/webgazer/mediapipe/face_mesh",
+        '/optional/webgazer/mediapipe/face_mesh',
         location.href,
       ).href,
     },
   }),
-}).device("camera");
+}).device('camera');
 
 await gaze.start({}); // SDK assets, one camera permission, one model warmup
 try {
   // Display a calibration target here and ask the user to look at it before recording.
   await gaze.api.connection().recordScreenPosition({ x: 300, y: 200 });
   const result = await gaze.getGaze();
-  if (result.status === "ok") {
+  if (result.status === 'ok') {
     console.log(result.data.gaze.prediction); // native x/y, eyeFeatures, all;or null
     console.log(result.raw); // same reading object, not a rewritten second response
   }
@@ -220,7 +223,8 @@ client. With a bundler, emit that bootstrap module explicitly and pass
 
 ```js
 // health-gaze-frame.js:bundle this as the explicit frame entry.
-import { serveWebGazerFrame } from "health-codec/local/webgazer-frame";
+import { serveWebGazerFrame } from 'health-codec/local/webgazer-frame';
+
 serveWebGazerFrame();
 ```
 
@@ -228,7 +232,7 @@ serveWebGazerFrame();
 webGazerDevice({
   source,
   runtime,
-  frameUrl: new URL("/health-gaze-frame.html", location.href),
+  frameUrl: new URL('/health-gaze-frame.html', location.href),
 });
 ```
 

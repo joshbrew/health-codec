@@ -11,17 +11,39 @@ is `pyrealsense2==2.59.1.11053`; the vendor labels SDK2.59.1 a beta in its
 This version pin is an audited implementation baseline,not a device certification.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {realSenseDevice} from 'health-codec-node/realsense';
+import { createHealthApi } from 'health-codec/api';
+import { realSenseDevice } from 'health-codec-node/realsense';
 
-const camera = createHealthApi({camera:realSenseDevice({
-  pythonExecutable:'/absolute/path/to/python', serial:'YOUR_SELECTED_SERIAL',
-  source:{targetUserId:'owner',connectionId:'session',deviceId:'camera',transport:'native'},
-  streams:[{sensorIndex:0,stream:'depth',index:0,format:'z16',width:640,height:480,fps:30}],
-})}).device('camera');
+const camera = createHealthApi({
+  camera: realSenseDevice({
+    pythonExecutable: '/absolute/path/to/python',
+    serial: 'YOUR_SELECTED_SERIAL',
+    source: {
+      targetUserId: 'owner',
+      connectionId: 'session',
+      deviceId: 'camera',
+      transport: 'native',
+    },
+    streams: [
+      {
+        sensorIndex: 0,
+        stream: 'depth',
+        index: 0,
+        format: 'z16',
+        width: 640,
+        height: 480,
+        fps: 30,
+      },
+    ],
+  }),
+}).device('camera');
 await camera.start({});
-try { const depth = await camera.getImaging(); }
-finally { await camera.disconnect(); }
+
+try {
+  const depth = await camera.getImaging();
+} finally {
+  await camera.disconnect();
+}
 ```
 
 The profile in this example is an explicit requested fingerprint,not an assertion
@@ -36,11 +58,20 @@ from `health-codec/local/realsense`;that entry is safe in browsers without a bac
 ## Explicit selection and inspection
 
 ```js
-import {findRealSenseDevices,inspectRealSense} from 'health-codec-node/realsense';
-const runtime={pythonExecutable:'/absolute/path/to/python'};
-const found=await findRealSenseDevices(runtime); // SDK-reported info,not owner assignment
-const page=await inspectRealSense({...runtime,serial:'YOUR_SELECTED_SERIAL',
-  sensorIndex:0,offset:0,limit:128});
+import {
+  findRealSenseDevices,
+  inspectRealSense,
+} from 'health-codec-node/realsense';
+
+const runtime = { pythonExecutable: '/absolute/path/to/python' };
+const found = await findRealSenseDevices(runtime); // SDK-reported info,not owner assignment
+const page = await inspectRealSense({
+  ...runtime,
+  serial: 'YOUR_SELECTED_SERIAL',
+  sensorIndex: 0,
+  offset: 0,
+  limit: 128,
+});
 // Iterate offset while needed;choose supported profile.selection for acquisition.
 ```
 
@@ -71,7 +102,7 @@ The first selected format set is:
 
 These are D400/D500-style SDK contracts,not blanket claims for every product or
 transport. Actual model/firmware/profiles,USB/Ethernet/DDS dependencies,platform and
-driver permissions remain host-specific. Pose/T-series legacy SDKs,packed/compressed
+driver permissions remain host-specific. Pose/T-series earlier SDKs,packed/compressed
 and framed payloads,combined motion,perception/GPU extensions,point clouds and
 calibration writes are outside this first selected route. Such native offerings
 remain visible in inspection when returned by the installed SDK.
@@ -207,12 +238,23 @@ pipeline. Oversize replies fail rather than truncating images.
 Native tools stay on `camera.api.connection()` after `camera.start({})`:
 
 ```js
-const native=camera.api.connection();
-const page=await native.listOptions({sensorIndex:0,offset:0,limit:32});
-const state=await native.getOption({sensorIndex:0,optionId:YOUR_NATIVE_OPTION_ID});
+const native = camera.api.connection();
+const page = await native.listOptions({
+  sensorIndex: 0,
+  offset: 0,
+  limit: 32,
+});
+const state = await native.getOption({
+  sensorIndex: 0,
+  optionId: YOUR_NATIVE_OPTION_ID,
+});
 // To permit writes,pin writableOptions:[{sensorIndex:0,optionId:YOUR_NATIVE_OPTION_ID}]
 // in realSenseDevice(hostOptions) BEFORE starting. Default[] permits no writes.
-const applied=await native.setOption({sensorIndex:0,optionId:YOUR_NATIVE_OPTION_ID,value:20});
+const applied = await native.setOption({
+  sensorIndex: 0,
+  optionId: YOUR_NATIVE_OPTION_ID,
+  value: 20,
+});
 ```
 
 `listOptions` returns `{sensorIndex,offset,total,options:[{id,name}]}` in original
@@ -243,18 +285,25 @@ can remain visible in the page even when their data contract is outside this rou
 ## Owned recording and file receipts
 
 ```js
-const options={...hostOptions,recording:{
-  directory:'/absolute/existing/host-recordings',fileName:'session.bag',
-  container:'ros1-bag',compression:false,maxBytes:1024*1024*1024,
-}};
-const c=createRealSense(options);
+const options = {
+  ...hostOptions,
+  recording: {
+    directory: '/absolute/existing/host-recordings',
+    fileName: 'session.bag',
+    container: 'ros1-bag',
+    compression: false,
+    maxBytes: 1024 * 1024 * 1024,
+  },
+};
+const c = createRealSense(options);
+
 try {
   await c.ready; // recorder wraps only this selected device BEFORE sensor open
-  const first=await c.read();
+  const first = await c.read();
   await c.recordingPause(); // file pause only;live callbacks continue
   await c.recordingResume();
 } finally {
-  const closed=await c.close(); // publication/hash waits for helper exit
+  const closed = await c.close(); // publication/hash waits for helper exit
   // closed.recording.status === 'published' or 'unpublished'
 }
 ```
@@ -306,17 +355,25 @@ and physical writer behavior still require acceptance;no SDK was run here.
 ## Playback with the same device workflow
 
 ```js
-const replay=createRealSense({...hostOptions,
-  source:{...hostOptions.source,connectionId:'recorded-session'},
-  playback:{path:'/absolute/host-recordings/session.bag',realTime:false,startUs:0},
+const replay = createRealSense({
+  ...hostOptions,
+  source: { ...hostOptions.source, connectionId: 'recorded-session' },
+  playback: {
+    path: '/absolute/host-recordings/session.bag',
+    realTime: false,
+    startUs: 0,
+  },
 });
+
 try {
   await replay.ready; // initially PAUSED,even before selected sensors open
-  const initial=await replay.playbackStatus();
+  const initial = await replay.playbackStatus();
   await replay.playbackResume();
-  const data=await replay.read(); // same typed depth/video/IMU/native timestamps
+  const data = await replay.read(); // same typed depth/video/IMU/native timestamps
   await replay.playbackPause();
-} finally {await replay.close();}
+} finally {
+  await replay.close();
+}
 ```
 
 `inspectRealSense({...runtime,serial,playback:{path},sensorIndex,offset,limit})`

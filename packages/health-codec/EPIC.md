@@ -5,8 +5,15 @@
 `health-codec/clinical/epic` exposes `createEpicFhirClient(options)` and the common `fhirDevice` workflow. The factory deliberately delegates to the canonical independent [FHIR R4 client](FHIR.md), rather than creating a second HTTP/type implementation. Supply the actual authorized organization's service base and host token provider. The optional [SMART client](SMART.md) handles standards-based app launch/refresh/backend assertions where that site's registration/configuration permits them.
 
 ```js
-import {createEpicFhirClient, fhirDevice} from 'health-codec/clinical/epic';
-const client = createEpicFhirClient({baseUrl: approvedSiteFhirUrl, getAccessToken});
+import {
+  createEpicFhirClient,
+  fhirDevice,
+} from 'health-codec/clinical/epic';
+
+const client = createEpicFhirClient({
+  baseUrl: approvedSiteFhirUrl,
+  getAccessToken,
+});
 const report = await client.read('DiagnosticReport', selectedReportId);
 // Or register fhirDevice(client,{patientId,metrics}) in the common coordinator.
 ```

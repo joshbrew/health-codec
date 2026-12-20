@@ -53,6 +53,10 @@ var HealthStartError = class extends Error {
   action;
 };
 
+// src/api/index.ts
+import { streamControls } from "./recording.js";
+export * from "./sample-buffer.js";
+
 // src/api/stream.ts
 async function consumeHealthStream(stream, onReading) {
   if (typeof onReading !== "function")
@@ -336,7 +340,7 @@ function createHealthApi(sources, options = {}) {
       }
       return result;
     }
-    async function* stream(metric, ...args) {
+    async function* stream(metric, request, external = signalOf(request)) {
       if (!Object.hasOwn(healthGetters, metric)) throw new TypeError("Unknown health metric");
       const name = "stream:" + metric, fn = streamReaders.get(metric);
       if (!fn) {
@@ -351,7 +355,7 @@ function createHealthApi(sources, options = {}) {
         yield failure("busy", name);
         return;
       }
-      const generation = epoch, external = signalOf(args[0]), slot = { abort: new AbortController(), iterator: void 0 };
+      const generation = epoch, slot = { abort: new AbortController(), iterator: void 0 };
       let failed = false;
       if (external?.aborted) {
         yield failure("aborted", name);
@@ -364,7 +368,7 @@ function createHealthApi(sources, options = {}) {
         const native = await invoke2(
           fn,
           name,
-          args.length ? [args[0]] : [void 0],
+          [request],
           slot.abort.signal,
           false,
           void 0,
@@ -516,6 +520,7 @@ function createHealthApi(sources, options = {}) {
       read,
       getData,
       stream,
+      ...streamControls(stream),
       disconnect: disconnect2,
       capabilities: () => Object.freeze({
         read: Object.freeze([...readers.keys()]),

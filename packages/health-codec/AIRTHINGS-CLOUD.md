@@ -14,26 +14,50 @@ The cloud entries import no BLE,Atom,MQTT client,Node server,SQLite,Python or na
 ## Minimal confidential-host polling
 
 ```ts
-import {createCloudEngine} from 'health-codec/cloud';
-import {createNodeCloudStore} from 'health-codec/cloud/node'; // explicit optional Node host
+import { createCloudEngine } from 'health-codec/cloud';
+import { createNodeCloudStore } from 'health-codec/cloud/node'; // explicit optional Node host
 import {
-  fetchAirthingsCredentials,createAirthingsConsumerProvider,
+  fetchAirthingsCredentials,
+  createAirthingsConsumerProvider,
 } from 'health-codec/cloud/airthings-consumer';
 
-const clientCredentials = {clientId,clientSecret}; // host secret manager
-const credential = await fetchAirthingsCredentials('consumer',clientCredentials);
+const clientCredentials = { clientId, clientSecret }; // host secret manager
+const credential = await fetchAirthingsCredentials(
+  'consumer',
+  clientCredentials,
+);
 const provider = createAirthingsConsumerProvider({
-  accountId:verifiedAirthingsAccountId,
-  serialNumbers:selectedSerialNumbers,
+  accountId: verifiedAirthingsAccountId,
+  serialNumbers: selectedSerialNumbers,
   clientCredentials,
 });
-const store = await createNodeCloudStore({path:hostDbPath,encryptionKey:hostEncryptionKey});
-const engine = createCloudEngine({providers:[provider],store,authorize:authorizeHostPrincipal});
-await engine.link({principalId:ownerId,target:{
-  id:localConnectionId,providerId:'airthings-consumer',environment:'production',
-  ownerId,targetUserId,providerUserId:verifiedAirthingsAccountId,
-},credential});
-await engine.schedule({principalId:ownerId,accountId:localConnectionId,metric:'current',everyMs:900000});
+const store = await createNodeCloudStore({
+  path: hostDbPath,
+  encryptionKey: hostEncryptionKey,
+});
+const engine = createCloudEngine({
+  providers: [provider],
+  store,
+  authorize: authorizeHostPrincipal,
+});
+await engine.link({
+  principalId: ownerId,
+  target: {
+    id: localConnectionId,
+    providerId: 'airthings-consumer',
+    environment: 'production',
+    ownerId,
+    targetUserId,
+    providerUserId: verifiedAirthingsAccountId,
+  },
+  credential,
+});
+await engine.schedule({
+  principalId: ownerId,
+  accountId: localConnectionId,
+  metric: 'current',
+  everyMs: 900000,
+});
 engine.start();
 // On shutdown:
 await engine.stop();
@@ -51,20 +75,37 @@ The coordinator's `refreshWithoutToken:true` is an explicit trusted-provider cap
 ## Discovery,native tools and common handles
 
 ```ts
-import {createAirthingsConsumerClient,airthingsConsumerDevice} from 'health-codec/cloud/airthings-consumer';
-import {createHealthApi} from 'health-codec/api';
+import {
+  createAirthingsConsumerClient,
+  airthingsConsumerDevice,
+} from 'health-codec/cloud/airthings-consumer';
+import { createHealthApi } from 'health-codec/api';
 
-const discovery = createAirthingsConsumerClient({request:authorizedBoundedRequest,accessToken:hostTokenSource});
+const discovery = createAirthingsConsumerClient({
+  request: authorizedBoundedRequest,
+  accessToken: hostTokenSource,
+});
 const memberships = await discovery.accounts(); // no account required yet
 // Host/user chooses an authorized membership,then pins it:
-const native = createAirthingsConsumerClient({request:authorizedBoundedRequest,accessToken:hostTokenSource,accountId});
+const native = createAirthingsConsumerClient({
+  request: authorizedBoundedRequest,
+  accessToken: hostTokenSource,
+  accountId,
+});
 const devices = await native.devices();
-const room = createHealthApi({room:airthingsConsumerDevice(native,serialNumber,{
-  temperature:observedTemperatureSensorType,pressure:observedPressureSensorType,
-})}).device('room');
+const room = createHealthApi({
+  room: airthingsConsumerDevice(native, serialNumber, {
+    temperature: observedTemperatureSensorType,
+    pressure: observedPressureSensorType,
+  }),
+}).device('room');
 await room.start();
 const temperature = await room.getTemperature();
-await room.api.sensors({sn:[serialNumber],pageNumber:1,unit:'metric'});
+await room.api.sensors({
+  sn: [serialNumber],
+  pageNumber: 1,
+  unit: 'metric',
+});
 await room.disconnect();
 ```
 
@@ -88,11 +129,22 @@ All operation parameter/result shapes derive from the pinned read-only contract.
 ## Business historical feeds
 
 ```ts
-import {createAirthingsBusinessProvider} from 'health-codec/cloud/airthings-business';
-const provider = createAirthingsBusinessProvider({accountId,clientCredentials,feeds:[
-  {metric:'room',serialNumber,collection:'latestSamples'},
-  {metric:'radon',serialNumber,collection:'hourlyRadon',historyStartMs,windowMs:86400000},
-]});
+import { createAirthingsBusinessProvider } from 'health-codec/cloud/airthings-business';
+
+const provider = createAirthingsBusinessProvider({
+  accountId,
+  clientCredentials,
+  feeds: [
+    { metric: 'room', serialNumber, collection: 'latestSamples' },
+    {
+      metric: 'radon',
+      serialNumber,
+      collection: 'hourlyRadon',
+      historyStartMs,
+      windowMs: 86400000,
+    },
+  ],
+});
 // Register with the same engine. Use providerId:'airthings-business',then schedule each chosen metric.
 ```
 

@@ -18,10 +18,15 @@ Device codecs stay in [their own integration folders](INTEGRATIONS.md). A transp
 The application obtains a granted device from its own gesture-driven chooser. The API never installs prompts or picks a matching physical device automatically.
 
 ```js
-import {openUsbPort} from 'health-codec/local/ports';
+import { openUsbPort } from 'health-codec/local/ports';
+
 const port = openUsbPort(grantedDevice, {
-  configurationValue:1, interfaceNumber:2,
-  inputEndpoint:5, outputEndpoint:6, readLength:64, signal
+  configurationValue: 1,
+  interfaceNumber: 2,
+  inputEndpoint: 5,
+  outputEndpoint: 6,
+  readLength: 64,
+  signal,
 });
 await port.ready;
 const packet = await port.read(); // owned bytes + host receipt time
@@ -42,8 +47,10 @@ Desktop Web Serial supports paired RFCOMM/SPP routes on supporting browsers/plat
 
 ```js
 const request = {
-  filters:[{bluetoothServiceClassId:'00001101-0000-1000-8000-00805f9b34fb'}],
-  allowedBluetoothServiceClassIds:['00001101-0000-1000-8000-00805f9b34fb']
+  filters: [
+    { bluetoothServiceClassId: '00001101-0000-1000-8000-00805f9b34fb' },
+  ],
+  allowedBluetoothServiceClassIds: ['00001101-0000-1000-8000-00805f9b34fb'],
 };
 // Supply request to profile serial setup; use the device's actual framing/profile.
 ```

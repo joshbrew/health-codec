@@ -1,6 +1,6 @@
 # GE / Datex selected baseline: final audit
 
-The selected **legacy DRI software baseline is 3/3 complete**: passive wire
+The selected **earlier DRI software baseline is 3/3 complete**: passive wire
 decoding, typed common/native access, and explicit reviewed active request/stop
 sessions with the final resource audit. This completion describes the library's
 selected wire profile, not every GE monitor, firmware, interface or clinical use.
@@ -17,12 +17,12 @@ serial driver or optional acquisition backend is installed by this import.
 
 | Family or surface | Audited boundary | Remaining acceptance/access |
 | --- | --- | --- |
-| Legacy S/5, AS/3, CS/3, Light, Cardiocap/5 | Selected 40-byte DRI envelope, four 278-byte legacy physiology classes, 26 named waveforms, passive serial and reviewed observation requests | Exact firmware, channels, masks, clock meaning, native stop behavior and authorized physical endpoint must be established by the host |
+| Earlier S/5, AS/3, CS/3, Light, Cardiocap/5 | Selected 40-byte DRI envelope, four 278-byte earlier physiology classes, 26 named waveforms, passive serial and reviewed observation requests | Exact firmware, channels, masks, clock meaning, native stop behavior and authorized physical endpoint must be established by the host |
 | B40 | Named in the indexed 2013 manufacturer output guide; its cabling exception is retained in the setup guide | No direct hardware or firmware compatibility claim |
 | CARESCAPE B450/B650/B850 | Indexed output guide lists a particular USB/serial-adapter route | Connector names do not establish support for another connector, software revision or platform generation |
-| Solar/Dash | Distinct big-endian bed-message candidate in the pinned MD PnP source audit | Not decoded by this Datex profile; its legacy guard/field-size conflict remains unresolved |
+| Solar/Dash | Distinct big-endian bed-message candidate in the pinned MD PnP source audit | Not decoded by this Datex profile; its earlier guard/field-size conflict remains unresolved |
 | CARESCAPE Canvas/ONE, Central/Gateway and newer variants | Separate product/network interfaces; manufacturer platform material describes gateway integration | Obtain the actual approved output contract; do not infer DRI, SDC or an HL7 mapping from product names |
-| Newer physiological assignments, auxiliary records and network-only alarm/patient/device records | Raw bytes/unknown fields remain accessible; selected legacy reserved regions stay reserved | Additional exact layouts and permissions are required before adding semantic decoders |
+| Newer physiological assignments, auxiliary records and network-only alarm/patient/device records | Raw bytes/unknown fields remain accessible; selected earlier reserved regions stay reserved | Additional exact layouts and permissions are required before adding semantic decoders |
 
 The manufacturer [S/5 Collect manual, 8005016, March 2003](https://documents.cdn.ifixit.com/hjJOlVXkL1qSMdTU.pdf)
 was retrieved and selected compatibility/bandwidth sections reviewed. Its old

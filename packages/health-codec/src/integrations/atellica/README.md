@@ -8,6 +8,8 @@
 
 Selected native records and synthetic worker/HTTP checked. Physical analyzer/site acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { atellicaDevice } from "health-codec/clinical/atellica"
 ~~~
@@ -37,29 +39,29 @@ The profile expects **analyzer-to-LIS** data. Select the analyzer's outgoing dir
 ## Few-line common workflow
 
 ```js
-import { createHealthApi } from "health-codec/api";
+import { createHealthApi } from 'health-codec/api';
 import {
   atellicaDevice,
   atellicaResults,
-} from "health-codec/clinical/atellica";
-import { openTcpPort } from "health-codec-node/ports";
+} from 'health-codec/clinical/atellica';
+import { openTcpPort } from 'health-codec-node/ports';
 
 const lab = createHealthApi({
   lab: atellicaDevice({
     source: {
-      targetUserId: "authorized-lab-operator",
-      connectionId: "lis-feed",
-      deviceId: "configured-analyzer",
-      transport: "tcp",
+      targetUserId: 'authorized-lab-operator',
+      connectionId: 'lis-feed',
+      deviceId: 'configured-analyzer',
+      transport: 'tcp',
     },
     openPort: (signal) =>
       openTcpPort({
-        host: "127.0.0.1",
+        host: '127.0.0.1',
         port: 5000,
         signal,
         readTimeoutMs: null,
       }),
-    mode: "receiver",
+    mode: 'receiver',
     acceptFrame: async (frame, context) => {
       await journal.append({
         source: context.source,
@@ -69,12 +71,13 @@ const lab = createHealthApi({
       return true;
     },
   }),
-}).device("lab");
+}).device('lab');
 
 await lab.start({});
+
 try {
   const report = await lab.getEvents();
-  if (report.status === "ok") {
+  if (report.status === 'ok') {
     for (const result of atellicaResults(report.data.events)) {
       console.log(
         result.sampleKind,
@@ -101,8 +104,10 @@ For continuous active receiving, advance `lab.stream('events')` promptly in a wo
 Without the common coordinator:
 
 ```js
-import { connectAtellica } from "health-codec/clinical/atellica";
+import { connectAtellica } from 'health-codec/clinical/atellica';
+
 const feed = await connectAtellica(options);
+
 try {
   const batch = await feed.read(); /* batch.message, rawMessage, frames */
 } finally {
@@ -118,7 +123,8 @@ The parser is browser-compatible and dependency-free:
 import {
   parseAtellicaMessage,
   atellicaResults,
-} from "health-codec/clinical/atellica";
+} from 'health-codec/clinical/atellica';
+
 const message = parseAtellicaMessage(applicationBytes);
 const results = atellicaResults(message);
 ```

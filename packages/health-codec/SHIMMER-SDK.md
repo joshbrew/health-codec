@@ -10,21 +10,32 @@ separate work.
 
 ```js
 import { createHealthApi } from 'health-codec/api';
-import { shimmerDevice, createShimmerProjection } from 'health-codec/local/shimmer';
+import {
+  shimmerDevice,
+  createShimmerProjection,
+} from 'health-codec/local/shimmer';
+
 // Shimmer3Client and transport come from the host's pinned official Shimmer SDK.
 const groups = {
   gyroscope: [{ name: 'GYRO_X', kind: 'raw' }],
   events: [{ name: 'TIMESTAMP', kind: 'raw' }],
 };
 const sensor = createHealthApi({
-  sensor: shimmerDevice({
-    model: 'shimmer3', transport: 'serial', ownership: 'exclusive',
-    expectedDeviceId: expectedSdkLabel,
-    createClient: () => new Shimmer3Client({ debug: false, transport: selectedTransport }),
-    batchFrames: 16,
-  }, groups),
+  sensor: shimmerDevice(
+    {
+      model: 'shimmer3',
+      transport: 'serial',
+      ownership: 'exclusive',
+      expectedDeviceId: expectedSdkLabel,
+      createClient: () =>
+        new Shimmer3Client({ debug: false, transport: selectedTransport }),
+      batchFrames: 16,
+    },
+    groups,
+  ),
 }).device('sensor');
 const project = createShimmerProjection(groups);
+
 try {
   await sensor.start();
   const result = await sensor.getGyroscope();
@@ -32,7 +43,9 @@ try {
     const sameFrames = project(result.raw);
     consume(sameFrames.gyroscope, sameFrames.events, result.raw);
   }
-} finally { await sensor.disconnect(); }
+} finally {
+  await sensor.disconnect();
+}
 ```
 
 Choose/pair the device in a user gesture before setup when required. Web Serial
@@ -60,7 +73,7 @@ implement or validate Shimmer on Capacitor, iOS or Android.
 Every raw batch contains its descriptor and complete owned snapshots:
 
 ```js
-result.raw.frames[0]
+result.raw.frames[0];
 // { deviceId, fields:[{name,value,unit,kind}], raw:Uint8Array|null,
 //   crcOk:boolean|null, timestampValid:boolean, sequence, extensions }
 ```

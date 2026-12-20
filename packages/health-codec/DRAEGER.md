@@ -62,6 +62,7 @@ host-authorized ER7 message without a vendor-specific interpretation:
 
 ```js
 import { parseHl7V2, hl7Field } from 'health-codec/clinical/hl7-v2';
+
 const native = parseHl7V2(messageBytes, { encoding: 'ascii' });
 const value = hl7Field(native, { segment: 'OBX', occurrence: 0, field: 5 });
 // Native lexeme/presence, raw message, segments, identifiers and clocks remain.

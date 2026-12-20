@@ -8,6 +8,8 @@
 
 Watch build, synthetic queues and selected software checks. Physical GTR4, background reliability and live Google acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { zeppSnapshotDevice } from "health-codec-zepp/device"
 ~~~

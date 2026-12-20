@@ -18,27 +18,50 @@ The automatic workflow deliberately has no file/config/battery/auth/demand metho
 ## Compact common setup
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomOxy2AutomaticDevice} from 'health-codec/local/viatom/oxy2-models';
+import { createHealthApi } from 'health-codec/api';
+import { viatomOxy2AutomaticDevice } from 'health-codec/local/viatom/oxy2-models';
 
-const ring=createHealthApi({
-  ring:viatomOxy2AutomaticDevice({
-    heartRate:true,ppg:'raw-optical',accelerometer:true,sleep:true,profile:true,
-  },{
-    profile:'oxy2-automatic-sdk139-plaintext',model:'O2Ring SP',
-    device:authorizedDevice,expectedDeviceId:authorizedDevice.id,
-    expectedInfoPayload:knownNativeInfoBytes,responseCounter:'echo-request',
-    streams:{parameters:true,wave:false,ppg:true,accelerometer:true},
-    source:{targetUserId:'owner',connectionId:'automatic-session',transport:'web-bluetooth'},
-  }),
+const ring = createHealthApi({
+  ring: viatomOxy2AutomaticDevice(
+    {
+      heartRate: true,
+      ppg: 'raw-optical',
+      accelerometer: true,
+      sleep: true,
+      profile: true,
+    },
+    {
+      profile: 'oxy2-automatic-sdk139-plaintext',
+      model: 'O2Ring SP',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfoPayload: knownNativeInfoBytes,
+      responseCounter: 'echo-request',
+      streams: {
+        parameters: true,
+        wave: false,
+        ppg: true,
+        accelerometer: true,
+      },
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'automatic-session',
+        transport: 'web-bluetooth',
+      },
+    },
+  ),
 }).device('ring');
 await ring.start({});
+
 try {
-  const ppg=await ring.getPpg();
-  if(ppg.status==='ok')await consume(ppg.data.ppg.infrared,ppg.data.ppg.red,ppg.raw);
-  const acceleration=await ring.getAccelerometer();
-  await inspect(acceleration,ring.api.connection().metadata());
-} finally {await ring.disconnect();}
+  const ppg = await ring.getPpg();
+  if (ppg.status === 'ok')
+    await consume(ppg.data.ppg.infrared, ppg.data.ppg.red, ppg.raw);
+  const acceleration = await ring.getAccelerometer();
+  await inspect(acceleration, ring.api.connection().metadata());
+} finally {
+  await ring.disconnect();
+}
 ```
 
 The definition is inert. `start({})` opens the selected link and checks E1 INFO before any optional mask write. `streams` is an **explicit full four-boolean state**; mapping getters alone does not enable feeds. Omit `streams` for INFO-only/passive setup. An empty FIFO returns native `null` and the common unavailable result; it does not poll the device, enable streams or replay cached observations. If using generic common streams, the caller selects the drain cadence; there is no hidden native polling/heartbeat timer.

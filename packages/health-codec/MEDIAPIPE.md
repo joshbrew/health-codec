@@ -9,19 +9,40 @@ runtime dependency. Importing it or registering a device downloads nothing and
 requests no camera permission. The host supplies assets;startup loads them.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {mediaPipeDevice,mediaPipeCamera} from 'health-codec/local/mediapipe';
-const body=createHealthApi({body:mediaPipeDevice({
-  task:'pose',source:{targetUserId:'owner',connectionId:'session',
-    deviceId:'camera',transport:'browser'},
-  runtime:{moduleUrl:new URL('/ml/vision_bundle.mjs',location.href).href,
-    wasmRoot:new URL('/ml/wasm',location.href).href,
-    modelAssetPath:new URL('/ml/pose.task',location.href).href},
-  frames:mediaPipeCamera({width:{ideal:640},height:{ideal:480},frameRate:{max:15}}),
-})}).device('body');
+import { createHealthApi } from 'health-codec/api';
+import {
+  mediaPipeDevice,
+  mediaPipeCamera,
+} from 'health-codec/local/mediapipe';
+
+const body = createHealthApi({
+  body: mediaPipeDevice({
+    task: 'pose',
+    source: {
+      targetUserId: 'owner',
+      connectionId: 'session',
+      deviceId: 'camera',
+      transport: 'browser',
+    },
+    runtime: {
+      moduleUrl: new URL('/ml/vision_bundle.mjs', location.href).href,
+      wasmRoot: new URL('/ml/wasm', location.href).href,
+      modelAssetPath: new URL('/ml/pose.task', location.href).href,
+    },
+    frames: mediaPipeCamera({
+      width: { ideal: 640 },
+      height: { ideal: 480 },
+      frameRate: { max: 15 },
+    }),
+  }),
+}).device('body');
 await body.start({});
-try {const activity=await body.getActivity();}
-finally {await body.disconnect();}
+
+try {
+  const activity = await body.getActivity();
+} finally {
+  await body.disconnect();
+}
 ```
 
 This example expects the host to serve those selected assets. It never chooses a
@@ -41,13 +62,26 @@ stay at `body.api.connection()`;no `.specific` or convenience alias is introduce
 ## Native workflow and frame sources
 
 ```js
-import {createMediaPipe} from 'health-codec/local/mediapipe';
-const processor=createMediaPipe({task:'hand',source,runtime,
-  options:{numHands:2},runningMode:'VIDEO',clockId:'camera-media-ms'});
+import { createMediaPipe } from 'health-codec/local/mediapipe';
+
+const processor = createMediaPipe({
+  task: 'hand',
+  source,
+  runtime,
+  options: { numHands: 2 },
+  runningMode: 'VIDEO',
+  clockId: 'camera-media-ms',
+});
+
 try {
   await processor.ready;
-  const result=await processor.infer({image:ownedBitmap,timestampMs:sourceTimeMs});
-} finally {await processor.close();}
+  const result = await processor.infer({
+    image: ownedBitmap,
+    timestampMs: sourceTimeMs,
+  });
+} finally {
+  await processor.close();
+}
 ```
 
 Native tools are `ready`, `infer(frame)`, `read()`, `metadata()`, `stats()`,
@@ -105,12 +139,14 @@ frame pipeline without changing task getters.
 Every native reading is one authoritative plain snapshot:
 
 ```js
-{
-  source:{targetUserId,connectionId,deviceId,transport:'browser'},
-  task:'pose',kind:'model-inference',sequence:0,
-  input:{timestampMs,clockId,width,height,rotationDegrees},
-  result:{landmarks,worldLandmarks,segmentationMasks},
-}
+const example = {
+  source: { targetUserId, connectionId, deviceId, transport: 'browser' },
+  task: 'pose',
+  kind: 'model-inference',
+  sequence: 0,
+  input: { timestampMs, clockId, width, height, rotationDegrees },
+  result: { landmarks, worldLandmarks, segmentationMasks },
+};
 ```
 
 `sequence` is host admission order,not a camera frame counter. `result` retains

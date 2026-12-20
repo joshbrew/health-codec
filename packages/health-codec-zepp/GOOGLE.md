@@ -38,7 +38,11 @@ Each `health-codec.drive.batch.v1` batch has the same `datasetId` and an array o
   "id": "<sha256 of dataset ID + host device ID + native snapshot>",
   "observedAt": 1792627200000,
   "receivedAt": 1792627201200,
-  "source": { "provider": "zepp-os", "deviceId": "<host-assigned>", "capture": "background-passive" },
+  "source": {
+    "provider": "zepp-os",
+    "deviceId": "<host-assigned>",
+    "capture": "background-passive"
+  },
   "data": {
     "schema": "health-codec.zepp.snapshot.v1",
     "observedAt": 1792627200000,
@@ -83,9 +87,15 @@ The collector owns one bounded watch outbox (`app/lib/watch-outbox.js`) and a na
 
 ```js
 // Watch → phone; payload remains the unchanged canonical Zepp snapshot.
-{ method: 'HEALTH_CODEC_BACKGROUND', params: { packetId, payload } }
+const watchMessage = {
+  method: 'HEALTH_CODEC_BACKGROUND',
+  params: { packetId, payload },
+};
 // Phone → watch, only after its persisted outbox accepts the payload.
-{ method: 'HEALTH_CODEC_RECEIPT', params: { packetId, accepted: true, storage: 'queued' } }
+const phoneReceipt = {
+  method: 'HEALTH_CODEC_RECEIPT',
+  params: { packetId, accepted: true, storage: 'queued' },
+};
 ```
 
 Packet IDs are opaque random correlation identifiers on the existing paired BLE channel, not authentication credentials. A packet keeps its ID and exact payload across retries and journal restoration. The companion validates its envelope and snapshot, persists through the existing endpoint-bound phone queue, then sends the receipt independently of HTTP delivery. Replaying a lost receipt uses the same native snapshot and the phone queue's canonical deduplication. Transport completion alone never advances the watch queue; duplicate, unknown, out-of-order, non-boolean or non-durable receipts cannot remove its head. Foreground `HEALTH_CODEC_SNAPSHOT`/`HEALTH_CODEC_BATCH` request receipts retain their existing contract. Watch and companion must be installed together for the background protocol.
@@ -148,7 +158,7 @@ const queue = createSensorDriveQueue({ archive, dataset, deviceId, store });
 // Your authenticated HTTP/socket handler resolves owner/device; never trust
 // a participant ID, token or destination supplied inside the sensor payload.
 await queue.enqueue(nativeSnapshot); // acknowledge only after this resolves
-await queue.flush();                 // one bounded batch, driven by your scheduler
+await queue.flush(); // one bounded batch, driven by your scheduler
 ```
 
 `store.load/save` must be atomic and isolated per owner/device. A custom transport can be injected as `request`; its security/deadline/size contract is documented in the types. No import starts timers or uploads. To initialize a dataset, call `prepareDataset()`, persist the returned plan, then `createDataset(plan)` and persist the result. The queue likewise persists the exact batch plan **before** upload. Pre-generated Drive file IDs let ambiguous retries recover via existing files instead of creating duplicates. [Drive file creation](https://developers.google.com/workspace/drive/api/guides/create-file).
@@ -167,22 +177,40 @@ Private recipient and public reader examples:
 
 ```js
 import {
-  readPublicDriveFile, readGoogleDriveFile, validateManifest, parseDriveBatch, walkDriveManifests,
+  readPublicDriveFile,
+  readGoogleDriveFile,
+  validateManifest,
+  parseDriveBatch,
+  walkDriveManifests,
 } from 'health-codec-zepp/google-drive';
 
-const text = await readGoogleDriveFile({ fileId: manifestId, accessToken: recipientToken });
+const text = await readGoogleDriveFile({
+  fileId: manifestId,
+  accessToken: recipientToken,
+});
 // Alternatively, only after the owner enabled link access:
 // const text = await readPublicDriveFile({ fileId: manifestId, apiKey, resourceKey });
 const manifest = validateManifest(JSON.parse(text));
-for await (const page of walkDriveManifests({ manifest,
-  readPage: link => readGoogleDriveFile({ fileId: link.fileId, resourceKey: link.resourceKey, accessToken: recipientToken }),
-})) for (const descriptor of page.batches) {
-  const body = await readGoogleDriveFile({ fileId: descriptor.fileId, accessToken: recipientToken,
-    resourceKey: descriptor.resourceKey });
-  const batch = await parseDriveBatch(body, descriptor.sha256);
-  if (batch.datasetId !== manifest.datasetId) throw Error('Wrong dataset');
-  // Route batch.records to your app; de-duplicate using each stable record.id.
-}
+for await (const page of walkDriveManifests({
+  manifest,
+  readPage: (link) =>
+    readGoogleDriveFile({
+      fileId: link.fileId,
+      resourceKey: link.resourceKey,
+      accessToken: recipientToken,
+    }),
+}))
+  for (const descriptor of page.batches) {
+    const body = await readGoogleDriveFile({
+      fileId: descriptor.fileId,
+      accessToken: recipientToken,
+      resourceKey: descriptor.resourceKey,
+    });
+    const batch = await parseDriveBatch(body, descriptor.sha256);
+    if (batch.datasetId !== manifest.datasetId)
+      throw Error('Wrong dataset');
+    // Route batch.records to your app; de-duplicate using each stable record.id.
+  }
 ```
 
 A public API key identifies the reading app; it does not unlock private files. Restrict that key for the intended API/origins. For public history, use `readPublicDriveFile` for the root, each linked page and batch, forwarding each link's resource key. `walkDriveManifests` hash-checks pages, checks dataset/folder identity, detects cycles and bounds traversal. This sample processes batches sequentially; production consumers can bound date ranges using descriptors and cache immutable hash-verified files instead of reloading the entire history.
@@ -273,16 +301,21 @@ Daily goal monitoring uses `latestPerDayTimezone` with an exact provider, device
 
 ```js
 const daily = await readWearableSheet({
-  spreadsheet, getAccessToken,
-  provider: 'zepp-os', deviceId: 'my-watch', metric: 'steps',
-  fromTimeMs: Date.now() - 24 * 60 * 60_000, toTimeMs: Date.now(),
-  latestPerDayTimezone: 'America/Los_Angeles', limit: 28,
+  spreadsheet,
+  getAccessToken,
+  provider: 'zepp-os',
+  deviceId: 'my-watch',
+  metric: 'steps',
+  fromTimeMs: Date.now() - 24 * 60 * 60_000,
+  toTimeMs: Date.now(),
+  latestPerDayTimezone: 'America/Los_Angeles',
+  limit: 28,
 });
 ```
 
 ## Google Health and Fitbit
 
-Google Health is the supported cloud route for Fitbit and Pixel Watch data after the legacy Fitbit Web API shutdown. It can also return records from other sources. The publisher supports steps, heart rate, HRV (RMSSD), sleep minutes, oxygen saturation, nutrition energy and hydration volume. Google Health and Drive use separate OAuth grants. [Migration and device coverage](https://developers.google.com/health/about) · [Cloud adapter and native data types](../health-codec/GOOGLE-HEALTH.md)
+Google Health is the supported cloud route for Fitbit and Pixel Watch data after the earlier Fitbit Web API shutdown. It can also return records from other sources. The publisher supports steps, heart rate, HRV (RMSSD), sleep minutes, oxygen saturation, nutrition energy and hydration volume. Google Health and Drive use separate OAuth grants. [Migration and device coverage](https://developers.google.com/health/about) · [Cloud adapter and native data types](../health-codec/GOOGLE-HEALTH.md)
 
 To use the existing `npm run zepp:google` host, enable Google Health API for a Web OAuth client and register `http://127.0.0.1:8789/oauth/google-health/callback`. Provide `HC_GOOGLE_HEALTH_CLIENT_ID`, `HC_GOOGLE_HEALTH_CLIENT_SECRET`, `HC_GOOGLE_HEALTH_OWNER_ID`, `HC_GOOGLE_HEALTH_TARGET_USER_ID`, and the existing `HC_STORE_KEY` in the host environment. The owner and participant IDs are host-assigned identifiers for the authorized pairing. `HC_GOOGLE_HEALTH_METRICS` accepts comma-separated native type names, with `steps,heart-rate,sleep` as the default. Set `HC_GOOGLE_HEALTH_HISTORY_START` to an optional `YYYY-MM-DD` to control backfill. The client also needs the existing Drive and Sheets project setup. [Google Health setup](https://developers.google.com/health/setup)
 
@@ -320,11 +353,25 @@ For an existing OAuth app, pass its token callback to the optional publisher. Ch
 import { createHealthKit } from 'health-codec/local/health';
 import { createHealthKitSheetPublisher } from 'health-codec-zepp/healthkit-sheets';
 
-const client = createHealthKit({ bridge, targetUserId, deviceId, connectionId });
+const client = createHealthKit({
+  bridge,
+  targetUserId,
+  deviceId,
+  connectionId,
+});
+
 try {
   await client.requestReadAccess(['steps', 'heartRate', 'sleep']);
-  const spreadsheet = await archive.privateWearableSpreadsheet('healthkit', { create: true });
-  const publisher = createHealthKitSheetPublisher({ client, spreadsheet, getAccessToken, fromTimeMs });
+  const spreadsheet = await archive.privateWearableSpreadsheet(
+    'healthkit',
+    { create: true },
+  );
+  const publisher = createHealthKitSheetPublisher({
+    client,
+    spreadsheet,
+    getAccessToken,
+    fromTimeMs,
+  });
   const result = await publisher.sync();
   // If result.pending is true, continue with another sync.
 } finally {

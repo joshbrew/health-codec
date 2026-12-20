@@ -17,19 +17,31 @@ The public `health-codec-node/plux` import is inert. Supply absolute paths to an
 ```js
 import { createHealthApi } from 'health-codec/api';
 import { pluxDevice } from 'health-codec-node/plux';
+
 const board = createHealthApi({
-  board: pluxDevice({ ecg: [{ port: 3, channel: 0 }], events: true }, {
-    pythonPath, modulePath, path: selectedNativePath,
-    source: { targetUserId, connectionId, deviceId, transport: 'native' },
-    acquisition: { baseFreq: 1000, sources: [{ port: 3, freqDivisor: 2 }] },
-    // expected: { uid: expectedNativeUid }, // recommended consistency guard
-  }),
+  board: pluxDevice(
+    { ecg: [{ port: 3, channel: 0 }], events: true },
+    {
+      pythonPath,
+      modulePath,
+      path: selectedNativePath,
+      source: { targetUserId, connectionId, deviceId, transport: 'native' },
+      acquisition: {
+        baseFreq: 1000,
+        sources: [{ port: 3, freqDivisor: 2 }],
+      },
+      // expected: { uid: expectedNativeUid }, // recommended consistency guard
+    },
+  ),
 }).device('board');
 await board.start({});
+
 try {
   const reading = await board.getEcg(); // typed data.ecg plus complete raw callback batch
   const native = await board.command('describe'); // SDK properties and sensor Map
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 This example asserts that the host physically connected ECG to port3. It does not detect sensor identity from ADC values. Declared common families are ECG, EEG, EMG, EOG, PPG, NIRS, EDA, temperature, accelerometer, pressure, respiration and oxygen saturation; only selected keys generate getters. A label does not calculate that metric. In particular, raw RED/IR channels from an oximeter/fNIRS source are not derived clinical SpO₂, hemoglobin, oxygenation or calibrated optical density. Keep them labeled PPG/NIRS with native ADC counts unless the host supplies a validated interpretation. Use one multi-metric read to consume related columns from the same batch; independent getters consume successive native batches.
@@ -80,15 +92,26 @@ Native calendar writes accept valid calendar fields directly and require zone-fr
 // Explicitly stop and drain before an idle-only control.
 await device.stop();
 let remaining;
-do { remaining = await device.read({maxFrames:4096}); }
-while (remaining.bufferedFrames);
+do {
+  remaining = await device.read({ maxFrames: 4096 });
+} while (remaining.bufferedFrames);
 await device.setTime({
-  year:2026,month:11,day:3,hour:4,minute:5,second:6,
-  microsecond:0,fold:0,utcOffsetSeconds:null,
+  year: 2026,
+  month: 11,
+  day: 3,
+  hour: 4,
+  minute: 5,
+  second: 6,
+  microsecond: 0,
+  fold: 0,
+  utcOffsetSeconds: null,
 });
 const receipt = await device.addSchedule({
-  startTime:1, // documented digital-input trigger
-  duration:30,baseFreq:1000,sources:[{port:3}],text:'selected session',
+  startTime: 1, // documented digital-input trigger
+  duration: 30,
+  baseFreq: 1000,
+  sources: [{ port: 3 }],
+  text: 'selected session',
 });
 ```
 
@@ -101,9 +124,10 @@ Common handles expose the eight control names via `command()`, plus `stop`,`read
 ```js
 await board.command('stop');
 let batch;
-do { batch = (await board.command('read',{maxFrames:4096})).data; }
-while (batch.bufferedFrames);
-const written = await board.command('addSchedule',schedule);
+do {
+  batch = (await board.command('read', { maxFrames: 4096 })).data;
+} while (batch.bufferedFrames);
+const written = await board.command('addSchedule', schedule);
 await board.command('start'); // same pinned acquisition
 ```
 
@@ -116,7 +140,11 @@ await board.command('start'); // same pinned acquisition
 Use the same native connection and batch reader. An explicit `MemoryDev` connection is required:
 
 ```js
-const device = await connectPlux({ ...nativeOptions, deviceClass: 'MemoryDev' });
+const device = await connectPlux({
+  ...nativeOptions,
+  deviceClass: 'MemoryDev',
+});
+
 try {
   const sessions = await device.getSessions();
   const selected = sessions[selectedIndex]; // host/user chooses an actual header
@@ -126,7 +154,9 @@ try {
     batch = await device.read({ maxFrames: 256 });
     await consume(batch); // consumer demand gates the next SDK callback batch
   } while (!batch.replay.ended);
-} finally { await device.close(); }
+} finally {
+  await device.close();
+}
 ```
 
 `startReplay` prepares one exact native recording; it does not begin reading frames. Before readiness, the owner fetches fresh native session headers and requires exactly one matching `startTime`, base frequency, source ordering/divisors/width/mask and native `nFrames`. Missing, duplicate or changed headers reject `ownership` without closing a healthy connection. The original native Python datetime is passed to the SDK; no epoch conversion or reconstruction from the host timezone occurs. Metadata matching is a consistency check, not a content hash, cryptographic identity or protection against another process modifying the device during replay. An expected physical UID guard remains recommended. Local controls must be idle and prior live frames/events drained; replay does not stop/discard them automatically.
@@ -145,15 +175,22 @@ The common device workflow selects **either** `acquisition` or `replay`:
 
 ```js
 const stored = createHealthApi({
-  stored: pluxDevice({ ecg: [{ port: 3, channel: 0 }], events: true }, {
-    ...nativeOptions, source,
-    replay: { session: selectedHeader, initialFrame: 0n }, // MemoryDev selected automatically
-  }),
+  stored: pluxDevice(
+    { ecg: [{ port: 3, channel: 0 }], events: true },
+    {
+      ...nativeOptions,
+      source,
+      replay: { session: selectedHeader, initialFrame: 0n }, // MemoryDev selected automatically
+    },
+  ),
 }).device('stored');
 await stored.start({});
+
 try {
   for await (const reading of stored.stream('ecg')) await consume(reading);
-} finally { await stored.disconnect(); }
+} finally {
+  await stored.disconnect();
+}
 ```
 
 The stream finishes at native EOF. It emits a final partial/event-containing batch and suppresses a completely empty EOF-only stream item. A getter at EOF returns an empty projection with the explicit raw replay end state. Normal stream return releases its consumer lease while keeping replay paused; another getter/stream resumes that same replay call. Explicit stop/disconnect cancels it. `describe` uses cached device properties and the selected stored sensor header during replay, with `sensorOrigin:'stored-session'`; outside replay it reports the live SDK inventory. It never interleaves a new SDK query into a paused callback. Native battery/other direct SDK reads remain `busy` until replay ends.

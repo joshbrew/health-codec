@@ -12,23 +12,26 @@ The manufacturer example uses `Er1HrFile` for `MODEL_ER1_N` (VBeat), and `Er2Ana
 ## Compact setup with typed common handles
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { viatomEcgLogDevice } from "health-codec/local/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomEcgLogDevice } from 'health-codec/local/viatom';
 
-const api = createHealthApi({ log: viatomEcgLogDevice(
-  { heartRate: true, events: true, profile: true },
-  {
-    profile: "er2-analysis-32byte-v1",
-    family: "er2",
-    expectedVersion: reviewedVersionByte,
-    checksum: "preserve",
-    source: selectedFileSource,
-    open: signal => readAuthorizedLogBytes(signal),
-    batchRecords: 256,
-  },
-)});
-const log = api.device("log");
+const api = createHealthApi({
+  log: viatomEcgLogDevice(
+    { heartRate: true, events: true, profile: true },
+    {
+      profile: 'er2-analysis-32byte-v1',
+      family: 'er2',
+      expectedVersion: reviewedVersionByte,
+      checksum: 'preserve',
+      source: selectedFileSource,
+      open: (signal) => readAuthorizedLogBytes(signal),
+      batchRecords: 256,
+    },
+  ),
+});
+const log = api.device('log');
 await log.start({});
+
 try {
   const profile = await log.getProfile(); // cached typed metadata, no cursor movement
   const summary = await log.getHeartRate(); // Uint16Array of native summary words
@@ -88,9 +91,10 @@ An event clock is `{ kind: "device", value: recordIndex, unit: "record-index", c
 ## Native reader, bounds and ownership
 
 ```ts
-import { openViatomEcgLog } from "health-codec/local/viatom";
+import { openViatomEcgLog } from 'health-codec/local/viatom';
 
 const reader = openViatomEcgLog(completedFile.bytes, reviewedLogOptions);
+
 try {
   const header = reader.metadata();
   const block = reader.readBlock(256);

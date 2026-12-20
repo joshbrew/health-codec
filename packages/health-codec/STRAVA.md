@@ -38,7 +38,9 @@ Web Crypto/ES2022; browser networking/CORS and mobile OAuth are not validated.
 
 ```js
 import {
-  createStravaTransport, createStravaAuthorization, createStravaClient,
+  createStravaTransport,
+  createStravaAuthorization,
+  createStravaClient,
 } from 'health-codec/cloud/strava';
 
 const transport = createStravaTransport();
@@ -50,7 +52,7 @@ const auth = createStravaAuthorization({
 });
 // Bind this flow to the signed-in host user/session. Store flow.state there;
 // compare it before calling complete. Never accept a callback for another user.
-const flow = auth.begin({scopes: ['read', 'activity:read']});
+const flow = auth.begin({ scopes: ['read', 'activity:read'] });
 // Redirect that user to flow.url. In their authenticated callback handler:
 // const credential = await auth.complete(actualCallbackUrl);
 // Encrypt/save credentials atomically in a host-only credential store.

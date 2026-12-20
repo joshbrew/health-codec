@@ -12,7 +12,8 @@ import { createSignalPipeline } from 'dynamic-signal-filter';
 const pipeline = createSignalPipeline({
   recipe: { channelKeys: ['ppg'], analysisRateHz: 25, lowpassHz: 8 },
   cleanup: {
-    signalChannel: 'ppg', method: 'fir',
+    signalChannel: 'ppg',
+    method: 'fir',
     referenceChannels: ['ax', 'ay', 'az'],
   },
 });
@@ -20,9 +21,13 @@ await pipeline.fit(trainingRecording, labels);
 const prepared = await pipeline.export(); // JSON.stringify(prepared) to save
 
 const live = createSignalPipeline({ prepared }); // no fit() needed
-await live.read(deviceFrames, result => {
-  console.log(result.matches, result.output, result.metrics);
-}, { mode: 'filter' }); // 'tag' leaves readings untouched; this is the default
+await live.read(
+  deviceFrames,
+  (result) => {
+    console.log(result.matches, result.output, result.metrics);
+  },
+  { mode: 'filter' },
+); // 'tag' leaves readings untouched; this is the default
 ```
 
 `trainingRecording` and each item in `deviceFrames` use the existing `AnalysisRecording` / `SignalBlock` format. Labels use one small shape:
@@ -30,9 +35,19 @@ await live.read(deviceFrames, result => {
 ```js
 const labels = [
   { startTimeMs: 5000, endTimeMs: 6000, label: 'Pulse', type: 'event' },
-  { startTimeMs: 10000, endTimeMs: 14000, label: 'Motion', type: 'artifact' },
+  {
+    startTimeMs: 10000,
+    endTimeMs: 14000,
+    label: 'Motion',
+    type: 'artifact',
+  },
   // More explicitly reviewed examples as needed.
-  { startTimeMs: 15000, endTimeMs: 19000, label: 'Quiet', type: 'background' },
+  {
+    startTimeMs: 15000,
+    endTimeMs: 19000,
+    label: 'Quiet',
+    type: 'background',
+  },
 ];
 ```
 
@@ -46,12 +61,13 @@ Bind physical channels to logical roles once. Channel groups can have different 
 
 ```js
 const frame = {
-  id: 'live-session-1', clockId: 'device-boot-1',
+  id: 'live-session-1',
+  clockId: 'device-boot-1',
   channels: {
     ppg: { streamId: 'optical', key: 'infrared' },
-    ax:  { streamId: 'accel', key: 'x' },
-    ay:  { streamId: 'accel', key: 'y' },
-    az:  { streamId: 'accel', key: 'z' },
+    ax: { streamId: 'accel', key: 'x' },
+    ay: { streamId: 'accel', key: 'y' },
+    az: { streamId: 'accel', key: 'z' },
   },
   streams: receivedBlocks,
 };
@@ -107,7 +123,7 @@ const result = await live.process(testRecording, {
   mode: 'filter',
   evaluation: {
     labels: independentlyReviewedTestLabels, // optional
-    clean: knownCleanSignal,                // optional; PipelineSignal with units/clock
+    clean: knownCleanSignal, // optional; PipelineSignal with units/clock
   },
 });
 ```
@@ -122,6 +138,7 @@ Only the factory import changes; methods and result types remain the same:
 
 ```js
 import { createBrowserSignalPipeline } from 'dynamic-signal-filter/browser';
+
 const pipeline = await createBrowserSignalPipeline({ prepared });
 await pipeline.read(deviceFrames, handleResult, { mode: 'filter' });
 pipeline.close();
@@ -129,6 +146,7 @@ pipeline.close();
 
 ```js
 import { createNodeSignalPipeline } from 'dynamic-signal-filter/node';
+
 const pipeline = await createNodeSignalPipeline({ prepared });
 const result = await pipeline.push(frame, { mode: 'tag' });
 pipeline.close();

@@ -8,6 +8,8 @@
 
 Synthetic ABI/SDK, browser and installed-package proof. Vendor runtime, physical hardware and managed output pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { forceDimensionDevice } from "health-codec-node/force-dimension/device"
 ~~~
@@ -29,37 +31,45 @@ Owned protocol/native contract folder. [integration.json](integration.json) list
 The selected software monitoring baseline is complete:the [pure contract toolbox](../../../FORCE-DIMENSION.md),[optional DHD native host](../../../FORCE-DIMENSION-MONITORING.md),[typed common workflow](../../../FORCE-DIMENSION-DEVICE.md),and authenticated HTTP/socket hosting are independently selected. This is the21-reader DHD3.17.7 BRAKE-monitoring route,not a full233-call native executor or actuator controller. Vendor SDK/ABI and physical acceptance remain separate priority1 work.
 
 ```js
-import {forceDimensionServerModule} from 'health-codec-node/force-dimension/server';
-import {startHealthDemoWorker} from 'health-codec-node/server';
+import { forceDimensionServerModule } from 'health-codec-node/force-dimension/server';
+import { startHealthDemoWorker } from 'health-codec-node/server';
 
-const registry=forceDimensionServerModule({
-  device:{
-    pythonExecutable:'/absolute/path/to/python3',
-    libraryPath:'/absolute/path/to/libdhd.so',
-    selection:{index:0,serialNumber:12345},
-    mode:'brake-monitor',
-    operations:['dhdGetPosition','dhdGetForceAndTorque','dhdGetStatus'],
+const registry = forceDimensionServerModule({
+  device: {
+    pythonExecutable: '/absolute/path/to/python3',
+    libraryPath: '/absolute/path/to/libdhd.so',
+    selection: { index: 0, serialNumber: 12345 },
+    mode: 'brake-monitor',
+    operations: ['dhdGetPosition', 'dhdGetForceAndTorque', 'dhdGetStatus'],
   },
-  audience:[{subject:'owner',targetUserId:'owner'}],
+  audience: [{ subject: 'owner', targetUserId: 'owner' }],
 });
-const host=await startHealthDemoWorker({
-  ...registry,ownerId:'owner',deviceIds:['device'],sockets:false,
+const host = await startHealthDemoWorker({
+  ...registry,
+  ownerId: 'owner',
+  deviceIds: ['device'],
+  sockets: false,
 });
 // Give your client host.url and host.token through your application's own channel.
 // Keep the host alive for the session,then await host.close().
 ```
 
 ```js
-import {connectHealthServer} from 'health-codec/api/remote';
-const client=await connectHealthServer(hostUrl,{token:hostToken});
+import { connectHealthServer } from 'health-codec/api/remote';
+
+const client = await connectHealthServer(hostUrl, { token: hostToken });
+
 try {
-  const device=await client.start('device');
-  const readings=await device.getData({force:undefined,torque:undefined});
-  for await(const reading of device.stream('activity')){
+  const device = await client.start('device');
+  const readings = await device.getData({
+    force: undefined,
+    torque: undefined,
+  });
+  for await (const reading of device.stream('activity')) {
     await saveToYourApp(reading);
     break; // Ends this consumer;disconnect/close retires the native session.
   }
-  const status=await device.command('status');
+  const status = await device.command('status');
 } finally {
   await client.close();
 }

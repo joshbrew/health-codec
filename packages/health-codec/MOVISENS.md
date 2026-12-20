@@ -17,22 +17,47 @@ Where the web table omits scaling details, the registry uses the pinned vendor a
 Select a device inside a browser user gesture, or use a device selected by the existing initialized Capacitor adapter:
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {requestMovisensDevice,movisensDevice} from 'health-codec/local/movisens';
+import { createHealthApi } from 'health-codec/api';
+import {
+  requestMovisensDevice,
+  movisensDevice,
+} from 'health-codec/local/movisens';
+
 const device = await requestMovisensDevice();
-const board = createHealthApi({board:movisensDevice({
-  heartRate:'hrMean', hrv:'rmssd', temperature:'skinTemperature'
-}, {
-  protocol:'docs-1.15', security:'unprotected', device,
-  expectedDeviceId:device.id,
-  source:{targetUserId:'authorized-owner',connectionId:'capture-1',deviceId:'sensor-registration',transport:'bluetooth'}
-})}, {timeoutMs:120000}).device('board');
+const board = createHealthApi(
+  {
+    board: movisensDevice(
+      {
+        heartRate: 'hrMean',
+        hrv: 'rmssd',
+        temperature: 'skinTemperature',
+      },
+      {
+        protocol: 'docs-1.15',
+        security: 'unprotected',
+        device,
+        expectedDeviceId: device.id,
+        source: {
+          targetUserId: 'authorized-owner',
+          connectionId: 'capture-1',
+          deviceId: 'sensor-registration',
+          transport: 'bluetooth',
+        },
+      },
+    ),
+  },
+  { timeoutMs: 120000 },
+).device('board');
 await board.start({});
+
 try {
   for await (const result of board.stream('heartRate')) {
-    if (result.status === 'ok') await consume(result.data.heartRate,result.raw);
+    if (result.status === 'ok')
+      await consume(result.data.heartRate, result.raw);
   }
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 This attaches to the selected sensor and its configured/active measurement. It does not start recording, set the clock, delete stored data, change participant inputs, disable encryption or stop recording on close. Set `allowWrites:true` only when the host will explicitly manage that workflow.
@@ -44,10 +69,14 @@ Common mappings generate only their specific getter/output types. `getHeartRate(
 ## Fixed buffered subscriptions
 
 ```js
-const definition = movisensDevice({
-  heartRate:'hrMeanBuffered', hrv:'rmssdBuffered',
-  temperature:'skinTemperature1sBuffered'
-}, {...options,bufferedHistory:'resume-same-set'});
+const definition = movisensDevice(
+  {
+    heartRate: 'hrMeanBuffered',
+    hrv: 'rmssdBuffered',
+    temperature: 'skinTemperature1sBuffered',
+  },
+  { ...options, bufferedHistory: 'resume-same-set' },
+);
 ```
 
 Buffered selection requires `bufferedHistory:'new-measurement'` or `'resume-same-set'`. This is the host's explicit history declaration, not a source verification. The documented sensor resume behavior requires exactly the same buffered set after reconnecting, and can replay duplicate timestamps. A new client cannot infer that set from an advertisement. Persist the selected native key list with the host's measurement/session state.
@@ -85,7 +114,9 @@ For example:
 ```js
 const native = board.api.connection();
 const state = await native.read('measurementStatus');
-const receipt = await native.write('currentTimeMs',{time:BigInt(Date.now())});
+const receipt = await native.write('currentTimeMs', {
+  time: BigInt(Date.now()),
+});
 // Only available if this factory was created with allowWrites:true.
 ```
 
@@ -115,10 +146,13 @@ All common getters share one native notification queue. Reading one metric consu
 A current authenticated host supplies:
 
 ```js
-const definition = movisensDevice(mapping,{
-  protocol:'gattlib-5',source,expectedDeviceId,
-  bufferedHistory:'resume-same-set',
-  openLink:(signal,fail)=>authorizedHost.openMovisensPlaintextLink(signal,fail)
+const definition = movisensDevice(mapping, {
+  protocol: 'gattlib-5',
+  source,
+  expectedDeviceId,
+  bufferedHistory: 'resume-same-set',
+  openLink: (signal, fail) =>
+    authorizedHost.openMovisensPlaintextLink(signal, fail),
 });
 ```
 

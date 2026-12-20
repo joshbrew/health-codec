@@ -7,25 +7,38 @@ The six model selections below describe reviewed SDK routing,not six physical-de
 ## Compact common workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomPc60Device} from 'health-codec/local/viatom/pc60';
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc60Device } from 'health-codec/local/viatom/pc60';
 
 const oximeter = createHealthApi({
-  finger: viatomPc60Device({oxygenSaturation:true,heartRate:true,ppg:true,events:true}, {
-    profile:'pc60-sdk139',model:'PC-60FW',device:authorizedDevice,
-    expectedDeviceId:authorizedDevice.id,
-    expectedInfoPayload:knownNativeInfoBytes,
-    expectedSerialPayload:knownNativeSerialReplyBytes,
-    source:{targetUserId:'owner',connectionId:'session',deviceId:authorizedDevice.id,
-      transport:'bluetooth'},
-    streams:{parameters:true,wave:true}, // Explicit opt-in stream writes after identity reads.
-    // heartbeatIntervalMs:5000, // Optional owned timer if this firmware needs it.
-  }),
+  finger: viatomPc60Device(
+    { oxygenSaturation: true, heartRate: true, ppg: true, events: true },
+    {
+      profile: 'pc60-sdk139',
+      model: 'PC-60FW',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfoPayload: knownNativeInfoBytes,
+      expectedSerialPayload: knownNativeSerialReplyBytes,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'session',
+        deviceId: authorizedDevice.id,
+        transport: 'bluetooth',
+      },
+      streams: { parameters: true, wave: true }, // Explicit opt-in stream writes after identity reads.
+      // heartbeatIntervalMs:5000, // Optional owned timer if this firmware needs it.
+    },
+  ),
 }).device('finger');
 await oximeter.start({});
+
 try {
-  for await (const reading of oximeter.stream('events')) await consume(reading.raw);
-} finally {await oximeter.disconnect();}
+  for await (const reading of oximeter.stream('events'))
+    await consume(reading.raw);
+} finally {
+  await oximeter.disconnect();
+}
 ```
 
 Only selected getter methods appear in type hints. `getOxygenSaturation()` returns a one-point `%` array; `getHeartRate()` returns a one-point `bpm` array. Both retain the **complete correlated native parameter object**,including perfusion index,probe/search flags,battery bits and out-of-documentation-range values. `getPpg()` returns five SDK seven-bit samples alongside the full original sample bytes,high bits,extensions and nominal50Hz metadata. `getEvents()` yields every passive native packet,including working status,battery,optical-frequency and opaque messages. Add `profile:true` for `getProfile()` and setup metadata.
@@ -50,16 +63,20 @@ Metadata reports `selected-link-info-and-serial` or `selected-link-and-info`. Ne
 ## Native API and output contracts
 
 ```js
-import {createViatomPc60} from 'health-codec/local/viatom/pc60';
+import { createViatomPc60 } from 'health-codec/local/viatom/pc60';
+
 const connection = createViatomPc60(options);
 await connection.ready;
+
 try {
   const info = await connection.getInfo();
   const branch = await connection.getBranch();
-  await connection.setStreaming('wave',true);
+  await connection.setStreaming('wave', true);
   await connection.heartbeat(); // Manual request;no timer is created by this call.
   const packet = await connection.read(); // One packet,or null immediately.
-} finally {await connection.close();}
+} finally {
+  await connection.close();
+}
 ```
 
 The same native connection is accessible through `oximeter.api.connection()`. `.api` is the canonical native entry;there is no duplicate alias. `getInfo()`,F0-profile `getSerial()`,`getBranch()`,`setStreaming()` and `heartbeat()` return typed `{data,frame}` responses. INFO/serial re-reads enforce the original pins. `getSerial()` rejects on0F profiles without sending a command. Metadata reads do not send a device request.

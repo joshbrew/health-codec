@@ -6,17 +6,27 @@
 
 ```js
 import { createHealthApi } from 'health-codec/api';
-import { bitalinoDevice, openBitalinoSerialPort } from 'health-codec/local/bitalino';
+import {
+  bitalinoDevice,
+  openBitalinoSerialPort,
+} from 'health-codec/local/bitalino';
 
 // Inside a user gesture; the user chooses the already paired/authorized port.
 const port = await navigator.serial.requestPort();
-const board = createHealthApi({ biosignals: bitalinoDevice('bitalino-2', {
-  ecg: [0], emg: [1], // explicit attached sensors: connector A1 -> channel 0
-}, {
-  sampleRateHz: 1000,
-  source: { targetUserId, connectionId, deviceId, transport: 'serial' },
-  openPort: signal => openBitalinoSerialPort(port, { signal }),
-}) }).device('biosignals');
+const board = createHealthApi({
+  biosignals: bitalinoDevice(
+    'bitalino-2',
+    {
+      ecg: [0],
+      emg: [1], // explicit attached sensors: connector A1 -> channel 0
+    },
+    {
+      sampleRateHz: 1000,
+      source: { targetUserId, connectionId, deviceId, transport: 'serial' },
+      openPort: (signal) => openBitalinoSerialPort(port, { signal }),
+    },
+  ),
+}).device('biosignals');
 
 await board.start({}); // opens an idle port; acquisition starts on the first read
 try {
@@ -24,7 +34,9 @@ try {
     if (item.status !== 'ok') break;
     consume(item.data.ecg.analog, item.raw); // selected ECG + complete native batch
   }
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 Only the mapped common getters appear in TypeScript: the example has `getEcg()` and `getEmg()`. Attach PPG, EEG, EDA, respiration, accelerometer or another supported sensor explicitly with the matching metric/channel map. A connector number cannot establish which sensor is attached or what its physical unit is. Selecting one metric still acquires **every analog channel in this definition**, plus all four native digital bits. `data.ecg.analog` projects the ECG channel; `raw` retains all selected channels. Apply authorization to that entire batch before exposing it to another user/app.
@@ -43,8 +55,9 @@ For Node, use an explicitly configured transparent TCP-to-BITalino bridge with t
 
 ```js
 import { openTcpPort } from 'health-codec-node/ports';
+
 // Supply to the same bitalinoDevice options; host is an authorized IP literal.
-const openPort = signal => openTcpPort({ host, port, signal });
+const openPort = (signal) => openTcpPort({ host, port, signal });
 ```
 
 That is raw device bytes, **not OpenSignals TCP JSON**, TLS, cloud discovery or a native Node serial implementation. Custom `openPort(signal)` implementations use the small `BitalinoPort` interface: `ready`, `closed`, `read()`, `write(bytes)` and `close()`. Reads preserve packet receipt time, do not return empty packets, and close must wake pending I/O. Return owned, non-shared `Uint8Array` chunks of at most 64KiB. A structural adapter's own transport must implement its stated close/abort behavior.

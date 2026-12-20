@@ -8,6 +8,8 @@
 
 Versioned multi-metric bindings and actual SDK playback checked. Physical/vendor runtime and direct wire acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { brainFlowProfileDevice } from "health-codec-node/profiles"
 ~~~
@@ -30,19 +32,39 @@ No vendor JavaScript wrapper or SDK binary is bundled.
 
 ```js
 import { createHealthApi } from 'health-codec/api';
-import { brainFlowProfileDevice, groupBrainFlowProfileBatch }
-  from 'health-codec-node/profiles';
+import {
+  brainFlowProfileDevice,
+  groupBrainFlowProfileBatch,
+} from 'health-codec-node/profiles';
+
 const sensor = createHealthApi({
-  sensor: brainFlowProfileDevice('galea', { metrics: ['eeg', 'emg', 'eog'] }),
+  sensor: brainFlowProfileDevice('galea', {
+    metrics: ['eeg', 'emg', 'eog'],
+  }),
 }).device('sensor');
+
 try {
-  await sensor.start({ libraryPath, source, params: { ip_address: selectedAddress } });
+  await sensor.start({
+    libraryPath,
+    source,
+    params: { ip_address: selectedAddress },
+  });
   const result = await sensor.getEog();
   if (result.status === 'ok') {
-    const simultaneous = groupBrainFlowProfileBatch(result.raw, sensor.api.profile());
-    consume(simultaneous.data.eog, simultaneous.data.eeg, simultaneous.data.emg, result.raw);
+    const simultaneous = groupBrainFlowProfileBatch(
+      result.raw,
+      sensor.api.profile(),
+    );
+    consume(
+      simultaneous.data.eog,
+      simultaneous.data.eeg,
+      simultaneous.data.emg,
+      result.raw,
+    );
   }
-} finally { await sensor.disconnect(); }
+} finally {
+  await sensor.disconnect();
+}
 ```
 
 This profile is audited against SDK5.23 and requires that native version. Board3

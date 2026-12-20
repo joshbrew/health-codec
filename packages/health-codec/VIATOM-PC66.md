@@ -7,25 +7,37 @@ These are two explicit SDK model selections,not two physical/current-firmware ac
 ## Compact common workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomPc66Device} from 'health-codec/local/viatom/pc66';
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc66Device } from 'health-codec/local/viatom/pc66';
 
-const oximeter=createHealthApi({
-  finger:viatomPc66Device({oxygenSaturation:true,heartRate:true,ppg:true,events:true},{
-    profile:'pc66-sdk139',model:'PC-66B',device:authorizedDevice,
-    expectedDeviceId:authorizedDevice.id,
-    expectedInfoPayload:knownNativeInfoBytes,
-    expectedSerialPayload:knownNativeSerialReplyBytes,
-    source:{targetUserId:'owner',connectionId:'session',
-      deviceId:authorizedDevice.id,transport:'bluetooth'},
-    streams:{parameters:true,wave:true}, // Explicit opt-in after identity reads.
-    // heartbeatIntervalMs:5000, // Optional owned heartbeat for accepted firmware.
-  }),
+const oximeter = createHealthApi({
+  finger: viatomPc66Device(
+    { oxygenSaturation: true, heartRate: true, ppg: true, events: true },
+    {
+      profile: 'pc66-sdk139',
+      model: 'PC-66B',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfoPayload: knownNativeInfoBytes,
+      expectedSerialPayload: knownNativeSerialReplyBytes,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'session',
+        deviceId: authorizedDevice.id,
+        transport: 'bluetooth',
+      },
+      streams: { parameters: true, wave: true }, // Explicit opt-in after identity reads.
+      // heartbeatIntervalMs:5000, // Optional owned heartbeat for accepted firmware.
+    },
+  ),
 }).device('finger');
 await oximeter.start({});
+
 try {
-  for await(const r of oximeter.stream('events'))await consume(r.raw);
-} finally {await oximeter.disconnect();}
+  for await (const r of oximeter.stream('events')) await consume(r.raw);
+} finally {
+  await oximeter.disconnect();
+}
 ```
 
 Use `model:'PC66B-VE'` for the separately selected VE policy. Both selected policies use service `0000FFF0`,write `0000FFF2`,notify `0000FFF1`,with suffix `-0000-1000-8000-00805F9B34FB`. `viatomPc66Profiles` exposes the frozen table. There is no Nordic-UART fallback,model auto-detection or acceptance based only on an advertised name/shared UUID.
@@ -39,17 +51,21 @@ Setup subscribes,requests native F0/02 serial,then native F0/01 INFO. Both **com
 F0 INFO requires at least three bytes:software bytes0/1,hardware byte2,and original name bytes thereafter. The decoder retains full bytes,SDK decimal nibble strings,printable-ASCII-or-null name and the SDK's exact Java signed-byte-to-character name view. Version strings are not semantic-version comparisons. The host's Bluetooth name never replaces native name bytes. Serial and branch bytes are not trimmed,re-encoded or guessed from names.
 
 ```js
-import {createViatomPc66} from 'health-codec/local/viatom/pc66';
-const native=createViatomPc66(options);
+import { createViatomPc66 } from 'health-codec/local/viatom/pc66';
+
+const native = createViatomPc66(options);
 await native.ready;
+
 try {
-  const info=await native.getInfo();
-  const serial=await native.getSerial();
-  const branch=await native.getBranch();
-  await native.setStreaming('wave',true);
+  const info = await native.getInfo();
+  const serial = await native.getSerial();
+  const branch = await native.getBranch();
+  await native.setStreaming('wave', true);
   await native.heartbeat(); // Manual call;does not create a timer.
-  const packet=await native.read(); // One queued native packet,or null immediately.
-} finally {await native.close();}
+  const packet = await native.read(); // One queued native packet,or null immediately.
+} finally {
+  await native.close();
+}
 ```
 
 Common handles expose the same native connection on `.api.connection()`. `getInfo()`,`getSerial()`,`getBranch()`,`setStreaming()` and `heartbeat()` return typed `{data,frame}` responses with original wire bytes. INFO/serial re-reads enforce the original pins. `metadata()` and common `getProfile()` do not send a request. Output profile/model/frame hints remain PC66-specific:profile `pc66-sdk139`,model `PC-66B|PC66B-VE`,frame family `pc66`,reading kind `pc66-data`. One canonical `.api` property owns native access.

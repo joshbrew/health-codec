@@ -3,21 +3,36 @@
 Public import: `health-codec/local/viatom/oxy2-models` (also the aggregate `health-codec/local/viatom`). Profile: **`oxy2-sdk139-ppg138`**. This is the selected SDK1.3.9 `com.lepu.blepro.ext.oxy2.PpgFile` / `doae.dofn` body contract,independent of the existing finalized SpO2 file reader and live05 optical decoder. Explicit source version/type pins are required. A model,filename,service UUID or claimed sample size does not select a decoder.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomOxy2PpgRecordingDevice} from 'health-codec/local/viatom/oxy2-models';
+import { createHealthApi } from 'health-codec/api';
+import { viatomOxy2PpgRecordingDevice } from 'health-codec/local/viatom/oxy2-models';
 
-const ring=createHealthApi({
-  ring:viatomOxy2PpgRecordingDevice({ppg:true,profile:true},{
-    profile:'oxy2-sdk139-ppg138',expectedVersion:3,expectedType:7,
-    source:{targetUserId:'owner',connectionId:'recording',deviceId:'selected',transport:'file'},
-    open:signal=>loadAuthorizedNativeFile(signal),batchWords:256,
-  }),
+const ring = createHealthApi({
+  ring: viatomOxy2PpgRecordingDevice(
+    { ppg: true, profile: true },
+    {
+      profile: 'oxy2-sdk139-ppg138',
+      expectedVersion: 3,
+      expectedType: 7,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'recording',
+        deviceId: 'selected',
+        transport: 'file',
+      },
+      open: (signal) => loadAuthorizedNativeFile(signal),
+      batchWords: 256,
+    },
+  ),
 }).device('ring');
 await ring.start({});
+
 try {
-  const header=(await ring.getProfile()).data.profile;
-  for await(const reading of ring.stream('ppg')) consume(reading.data.ppg,reading.raw);
-} finally {await ring.disconnect();}
+  const header = (await ring.getProfile()).data.profile;
+  for await (const reading of ring.stream('ppg'))
+    consume(reading.data.ppg, reading.raw);
+} finally {
+  await ring.disconnect();
+}
 ```
 
 The literal3/7 above is an explicitly selected example,not automatic compatibility detection. `open` may read an app-owned file or return a complete native download. It runs only at start,receives cancellation,and must enforce the app's ownership/permissions. No SDK,filesystem,radio,cloud account or optional backend loads at import/definition time.

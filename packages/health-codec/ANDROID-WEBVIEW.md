@@ -3,19 +3,26 @@
 The optional frame transport now accompanies `health-codec/local/android-view-feedback`. It uses stock Android ports and a top-frame exact-origin handoff;AndroidX,Capacitor and an all-frame JavaScript interface are not required.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {installAndroidViewFeedbackBootstrap,createAndroidViewFeedbackBridge,
-  androidViewFeedbackDevice} from 'health-codec/local/android-view-feedback';
+import { createHealthApi } from 'health-codec/api';
+import {
+  installAndroidViewFeedbackBootstrap,
+  createAndroidViewFeedbackBridge,
+  androidViewFeedbackDevice,
+} from 'health-codec/local/android-view-feedback';
 
-const binding=installAndroidViewFeedbackBootstrap(window,{
-  async onHost(host){
-    const view=createHealthApi({view:androidViewFeedbackDevice({
-      bridge:createAndroidViewFeedbackBridge(host)
-    })}).device('view');
+const binding = installAndroidViewFeedbackBootstrap(window, {
+  async onHost(host) {
+    const view = createHealthApi({
+      view: androidViewFeedbackDevice({
+        bridge: createAndroidViewFeedbackBridge(host),
+      }),
+    }).device('view');
     await view.start({});
     // Call view.command('play',{type:'CONFIRM'}) from your authorized app flow.
   },
-  onError(error){console.error(error);}
+  onError(error) {
+    console.error(error);
+  },
 });
 ```
 

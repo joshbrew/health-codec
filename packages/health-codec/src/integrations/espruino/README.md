@@ -8,6 +8,8 @@
 
 Generic byte/profile workflow implemented. App protocol and physical firmware acceptance are host specific.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { profileBleDevice } from "health-codec/api/local/profile-ble"
 ~~~

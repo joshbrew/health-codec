@@ -28,14 +28,15 @@ All imports are explicit and local. Parsers do not fetch URLs, select participan
 `health-codec/files/edf-device` also exposes `connectEdf(input,options,signal)` for direct owned header/record access without a common facade. Await `ready`,inspect `metadata()` or pull `read()`,then await `close()` and check its forced receipt. It shares the same source snapshot,whole-operation deadlines,late-open cleanup and finite reader as `edfDevice`;it adds no second parser. The ResMed card index uses this owner for bounded header-only inspection.
 
 ```js
-import {readRecordingInWorker} from 'health-codec/files/recording-worker';
+import { readRecordingInWorker } from 'health-codec/files/recording-worker';
+
 await readRecordingInWorker(selectedFile, {
   format: 'xdf', // also edf/BDF, apple-health, gpx, tcx, avro, embraceplus; Empatica CSV formats require options.kind
   signal,
-  onBatch: async events => {
+  onBatch: async (events) => {
     // Await owner-authorized staging/persistence before granting the next batch.
     await stageForSelectedOwner(events);
-  }
+  },
 });
 ```
 

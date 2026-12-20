@@ -15,7 +15,12 @@ const board = createHealthApi({
 }).device('board');
 await board.start({
   libraryPath: '/explicit/path/to/BoardController',
-  source: { targetUserId: 'owner', connectionId: 'session', deviceId: 'selected-board', transport: 'brainflow' },
+  source: {
+    targetUserId: 'owner',
+    connectionId: 'session',
+    deviceId: 'selected-board',
+    transport: 'brainflow',
+  },
   params: { serial_port: 'COM3' },
 });
 const r = await board.getEeg();
@@ -60,11 +65,16 @@ Getters for the same preset consume successive native ring pulls. To inspect sig
 
 ```js
 import { groupBrainFlowProfileBatch } from 'health-codec-node/profiles';
+
 const r = await board.getAccelerometer(); // Knight IMU handle
 if (r.status === 'ok') {
   const together = groupBrainFlowProfileBatch(r.raw, board.api.profile());
-  consume(together.data.eeg, together.data.accelerometer,
-          together.data.gyroscope, together.data.magnetometer);
+  consume(
+    together.data.eeg,
+    together.data.accelerometer,
+    together.data.gyroscope,
+    together.data.magnetometer,
+  );
 }
 ```
 

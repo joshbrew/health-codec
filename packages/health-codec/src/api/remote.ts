@@ -1,5 +1,6 @@
 import { healthGetters } from "./types.js";
 import { HealthStartError } from "./index.js";
+import { streamControls } from "./recording.js";
 import type {
   HealthDeviceDefinition,
   HealthDeviceHandle,
@@ -507,6 +508,20 @@ export async function connectHealthServer<
       );
     };
     let starting: { input: unknown; promise: Promise<unknown> } | undefined;
+    async function* stream(metric: HealthMetric, request?: unknown, signal = signalOf(request)) {
+      const streamId = (await call("stream.open", request, metric, undefined, undefined, signal)) as string;
+      try {
+        while (true) {
+          const next = (await call(
+            "stream.next", undefined, undefined, streamId, undefined, signal,
+          )) as IteratorResult<unknown>;
+          if (next.done) return;
+          yield next.value;
+        }
+      } finally {
+        await call("stream.return", undefined, undefined, streamId).catch(() => {});
+      }
+    }
     const handle = {
       source: Object.freeze(item.source),
       setup: (r?: unknown) => call("setup", r),
@@ -564,27 +579,8 @@ export async function connectHealthServer<
         }
       },
       disconnect: () => call("disconnect"),
-      async *stream(metric: HealthMetric, request?: unknown) {
-        const streamId = (await call("stream.open", request, metric)) as string;
-        try {
-          while (true) {
-            // Query settings belong to stream.open; repeated pulls carry only cancellation, not the original payload.
-            const signal = signalOf(request);
-            const next = (await call(
-              "stream.next",
-              signal ? { signal } : undefined,
-              undefined,
-              streamId,
-            )) as IteratorResult<unknown>;
-            if (next.done) return;
-            yield next.value;
-          }
-        } finally {
-          await call("stream.return", undefined, undefined, streamId).catch(
-            () => {},
-          );
-        }
-      },
+      stream,
+      ...streamControls(stream),
     };
     for (const [metric, getter] of Object.entries(healthGetters))
       Object.defineProperty(handle, getter, {

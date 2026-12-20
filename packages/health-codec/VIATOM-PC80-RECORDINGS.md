@@ -5,21 +5,25 @@ Import from `health-codec/local/viatom`. This is an explicit manufacturer **9,79
 ## Read a saved file
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { viatomPc80RecordingDevice } from "health-codec/local/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc80RecordingDevice } from 'health-codec/local/viatom';
 
 const ecg = createHealthApi({
-  recording: viatomPc80RecordingDevice({ ecg: true, profile: true }, {
-    source, // caller-owned user, connection, device and transport identity
-    profile: "pc80b-scp-fixed-9796-v1",
-    waveCodec: "raw12le-centered2048",
-    open: signal => loadAuthorizedFile(signal), // Uint8Array; caller chooses the file
-  }),
-}).device("recording");
+  recording: viatomPc80RecordingDevice(
+    { ecg: true, profile: true },
+    {
+      source, // caller-owned user, connection, device and transport identity
+      profile: 'pc80b-scp-fixed-9796-v1',
+      waveCodec: 'raw12le-centered2048',
+      open: (signal) => loadAuthorizedFile(signal), // Uint8Array; caller chooses the file
+    },
+  ),
+}).device('recording');
 await ecg.start({});
+
 try {
   const profile = await ecg.getProfile();
-  for await (const reading of ecg.stream("ecg")) {
+  for await (const reading of ecg.stream('ecg')) {
     consume(reading); // typed native words, counts, raw bytes and source metadata
   }
 } finally {
@@ -34,20 +38,21 @@ For direct parsing, `openViatomPc80Recording(bytes, options)` exposes `metadata(
 ## Receive a device-led native transfer
 
 ```ts
-import { createViatomPc80 } from "health-codec/local/viatom";
+import { createViatomPc80 } from 'health-codec/local/viatom';
 
 const client = createViatomPc80({
   ...reviewedNativeOptions, // session:"native", exact INFO/serial/model pins, granted device or host link
   recording: {
-    profile: "pc80b-scp-fixed-9796-v1",
-    waveCodec: "raw12le-centered2048",
-    checksum: "require",
-    onChunk: async chunk => {
+    profile: 'pc80b-scp-fixed-9796-v1',
+    waveCodec: 'raw12le-centered2048',
+    checksum: 'require',
+    onChunk: async (chunk) => {
       // Optional processing/persistence before this data ACK; bounded by native timeoutMs.
       await acceptChunk(chunk.offset, chunk.bytes);
     },
   },
 });
+
 try {
   await client.ready; // pinned INFO only; native55 separately verifies serial/model/filter
   const download = await client.readRecording({ signal });

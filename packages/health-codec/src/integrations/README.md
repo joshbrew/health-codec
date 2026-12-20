@@ -93,7 +93,7 @@ Choose a family below or use the [support table](../../SUPPORT.md) to compare va
 | [Ganglion](ganglion/README.md) | Bluetooth, Codec | Core |
 | [IronBCI32](ironbci/README.md) | Native | Node |
 | [Mentalab Explore](mentalab/README.md) | Native, Codec, Files, Bluetooth, Serial | Node, Core |
-| [Muse legacy Bluetooth and Athena native](muse/README.md) | Bluetooth, Codec, Native | Core, Node |
+| [Muse Bluetooth and Athena native](muse/README.md) | Bluetooth, Codec, Native | Core, Node |
 | [Neuroelectrics Enobio / Starstim EASY,NEDF,NIC TCP and LSL](neuroelectrics/README.md) | Files, Codec, Native | Core, Node |
 | [NeuroPawn Knight / Knight IMU](neuropawn/README.md) | Native | Node |
 | [Neurosity Crown / Notion](neurosity/README.md) | Native, Bluetooth | Core, Node |

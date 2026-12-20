@@ -5,15 +5,23 @@
 **Protocol/types/codecs implemented.** This entry is a pure toolbox. Import `health-codec/local/haply`;no service,SDK,socket,worker,driver or other backend is downloaded,launched or imported. The independently selected [monitoring connection and common handles](HAPLY-MONITORING.md) and [authenticated server review](HAPLY-SERVER.md) complete the selected software baseline4/4. Managed output remains gated;physical/service/model/firmware acceptance remains priority1,last.
 
 ```js
-import {decodeHaplyFrame,haplyProbe,encodeHaplyCommand} from 'health-codec/local/haply';
+import {
+  decodeHaplyFrame,
+  haplyProbe,
+  encodeHaplyCommand,
+} from 'health-codec/local/haply';
 
 // A complete message received by your separately selected transport:
-const frame=decodeHaplyFrame(receivedBytes,{kind:'inventory'});
-const native=frame.packet.inverse3?.find(device=>device.device_id===selectedId);
-const position=native?.state?.cursor_position;
+const frame = decodeHaplyFrame(receivedBytes, { kind: 'inventory' });
+const native = frame.packet.inverse3?.find(
+  (device) => device.device_id === selectedId,
+);
+const position = native?.state?.cursor_position;
 
 // Prepared bytes only. Monitoring probe,not a force command;no I/O here.
-const request=encodeHaplyCommand(haplyProbe({family:'inverse3',deviceId:selectedId}));
+const request = encodeHaplyCommand(
+  haplyProbe({ family: 'inverse3', deviceId: selectedId }),
+);
 ```
 
 ## Version and expected data
@@ -29,10 +37,20 @@ The [published WebSocket](https://docs.haply.co/specs/asyncapi/service_ws.yaml) 
 ## Native HTTP without a second response format
 
 ```js
-import {prepareHaplyHttpRequest,decodeHaplyHttpResponse} from 'health-codec/local/haply';
-const request=prepareHaplyHttpRequest('getSessionProfile',{path:{session_id:7}});
+import {
+  prepareHaplyHttpRequest,
+  decodeHaplyHttpResponse,
+} from 'health-codec/local/haply';
+
+const request = prepareHaplyHttpRequest('getSessionProfile', {
+  path: { session_id: 7 },
+});
 // request={operation,method,path,mutates,deprecated,body?};no fetch call.
-const response=decodeHaplyHttpResponse('getSessionProfile',httpStatus,responseBytes);
+const response = decodeHaplyHttpResponse(
+  'getSessionProfile',
+  httpStatus,
+  responseBytes,
+);
 ```
 
 Requests use the documented route's default native format. Selectors remain explicit,integer session parameters remain integers,and setting-key paths preserve their hierarchy. The helper does not pick an endpoint,authenticate,retarget a session or execute mutations. Its `mutates` flag separates native GETs from writes/resets;it is metadata,not authorization. HTTP success is separate from a native `packet.ok:false`. Error bodies and original unknown details remain accessible.

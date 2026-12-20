@@ -1,36 +1,61 @@
 # Start here
 
-For per-profile imports, backend prerequisites, native LSL/BrainFlow and awaited
-callbacks, see [Device setup and customization](DEVICE-ACCESS.md) and its
-[generated access index](DEVICE-ACCESS-COVERAGE.md).
+Choose a [driver](DEVICE-ACCESS-COVERAGE.md), give it a name and start it.
+Once connected, choose how you want to receive data.
 
-Register a plain object of supported devices, start one, then read or stream its data. The handle vocabulary stays the same; setup arguments, native payloads and extra commands retain each source's types.
+| I want to… | Use |
+| --- | --- |
+| Get one reading | `await strap.getHeartRate()` |
+| Show each new reading | [`strap.subscribe('heartRate', showHeartRate)`](#a-local-browser-device) |
+| Keep recent samples in memory | [`board.record('eeg')`](RECORDING.md#read-without-opening-another-device-stream) |
+| Receive 100 samples at a time | [`board.record('eeg', { batchSize: 100, onBatch })`](RECORDING.md#collect-samples-in-batches) |
+| Compare two signals over the same five seconds | [`readHealthWindow`](RECORDING.md#compare-signals-with-different-sample-rates) |
 
 ## A local browser device
 
-```js
-import {createHealthApi} from 'health-codec/api';
-import {heartRateDevice} from 'health-codec/api/local';
+Call `startListening` from a Connect button in a browser with Web Bluetooth.
+Pass the current user's ID. The browser asks them to choose a strap.
 
-const health = createHealthApi({strap:heartRateDevice()});
-const strap = await health.start('strap', {
-  targetUserId: authorizedOwner, connectionId: crypto.randomUUID()
-}); // Runs this adapter's Bluetooth chooser/connection workflow.
-try { await consume(await strap.getHeartRate()); }
-finally { await health.close(); }
+```js
+import { createHealthApi } from 'health-codec/api';
+import { heartRateDevice } from 'health-codec/api/local/heart-rate';
+
+const health = createHealthApi({ strap: heartRateDevice() });
+
+function showHeartRate(measurement) {
+  console.log(measurement.hr, 'beats per minute');
+}
+
+async function startListening(targetUserId) {
+  const strap = await health.start('strap', {
+    targetUserId,
+    connectionId: crypto.randomUUID(),
+  });
+
+  return strap.subscribe('heartRate', showHeartRate);
+}
 ```
 
-Call chooser-based start from a user interaction. Serial choosers and native permissions keep their own platform requirements. `health.device('strap')` only returns a handle; it never opens a connection.
+Keep the subscription returned by `const live = await startListening(userId)`.
+When the user clicks Stop, call `await live.stop()`, then `await health.close()`.
+
+See [raw readings, errors and stop events](RECORDING.md#handle-errors-and-stops)
+or [device setup and customization](DEVICE-ACCESS.md) for more control.
 
 ## A remote device or cloud service
 
 ```js
-import {connectHealthServer} from 'health-codec/api/remote';
+import { connectHealthServer } from 'health-codec/api/remote';
 
-const health = await connectHealthServer(serverUrl, {token});
+const health = await connectHealthServer(serverUrl, { token });
+
 const device = await health.start('ring');
-try { await consume(await device.getSleep(query)); }
-finally { await health.close(); }
+
+try {
+  await consume(await device.getSleep(query));
+} finally {
+  await health.close();
+}
 ```
 
 An `http:`/`https:` URL selects HTTP; `ws:`/`wss:` selects sockets. This does not probe alternate transports or reconnect silently. Existing custom transports still work: `connectHealthServer(yourTransport)`.
@@ -41,12 +66,15 @@ Remote startup is **one request**. An already ready device is reused on the host
 
 ```js
 const device = await health.start('board');
+
 try {
   for await (const reading of device.stream('eeg', nativeSettings)) {
     await consume(reading);
     if (finished) break;
   }
-} finally { await health.close(); }
+} finally {
+  await health.close();
+}
 ```
 
 Each `next()` requests one batch; awaiting `consume` naturally slows demand. Stream settings cross the remote connection once when opening, rather than with every pull. Native acquisition rings may continue filling independently; their queue/overwrite diagnostics remain authoritative. Normal iterator return leaves the device ready until explicit disconnect or its native idle lease expires.
@@ -60,7 +88,10 @@ Local handles retain `.api`, with all the adapter's exact native methods and edi
 ```js
 const board = await health.start('board', boardSetup); // boardSetup is local only.
 const described = await board.command('describe');
-const marked = await board.command('insertMarker', {value:12, preset:0});
+const marked = await board.command('insertMarker', {
+  value: 12,
+  preset: 0,
+});
 ```
 
 The native BrainFlow adapter supplies `describe` and `insertMarker`; LSL supplies `describe` and `clockCorrection`. Marker insertion is an explicit software marker, not a hardware trigger. Clock correction returns evidence and never changes original sample timestamps. Command results are `{status:'ok', source, receivedTimeMs, data:nativeResult}` or a common failure; native fields such as `status` remain inside `data` unchanged.
@@ -71,9 +102,11 @@ Add your own operation with the same plain object pattern:
 const definition = defineHealthDevice({
   ...existingDevice,
   commands: {
-    inspect: (request: YourRequest, context: HealthOperationContext<YourSession>) =>
-      context.session.inspect(request)
-  }
+    inspect: (
+      request: YourRequest,
+      context: HealthOperationContext<YourSession>,
+    ) => context.session.inspect(request),
+  },
 });
 ```
 

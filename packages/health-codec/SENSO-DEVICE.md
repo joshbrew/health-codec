@@ -5,24 +5,35 @@
 **Stages1–4/4 are implemented.** `health-codec-node/senso/device` exports the canonical `sensoDevice` definition over the existing selected Node TCP/UDP owner. Generic profile/events/activity,getters/streams,native tools and application callbacks share that one connection. Older-driver finite vibration is explicitly opt-in;DK3 timing/stop contracts remain gated. The [pinned server/audience/resource review](SENSO-SERVER.md) supplies optional authenticated hosting and checked cross-session ownership.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {sensoDevice} from 'health-codec-node/senso/device';
-const api = createHealthApi({glove:sensoDevice({
-  protocol:'dk3',transport:'tcp',
-  remote:{address:'127.0.0.1',port:53451},
-  selection:{mac:'aa:bb:cc:dd:ee:ff',hand:'lh',version:'3.1'},
-  source:{targetUserId:'participant',connectionId:'session',deviceId:'left-glove'},
-  onObservation:async(observation,{signal})=>{
-    await yourPipeline(observation,{signal});
-  },
-})});
+import { createHealthApi } from 'health-codec/api';
+import { sensoDevice } from 'health-codec-node/senso/device';
+
+const api = createHealthApi({
+  glove: sensoDevice({
+    protocol: 'dk3',
+    transport: 'tcp',
+    remote: { address: '127.0.0.1', port: 53451 },
+    selection: { mac: 'aa:bb:cc:dd:ee:ff', hand: 'lh', version: '3.1' },
+    source: {
+      targetUserId: 'participant',
+      connectionId: 'session',
+      deviceId: 'left-glove',
+    },
+    onObservation: async (observation, { signal }) => {
+      await yourPipeline(observation, { signal });
+    },
+  }),
+});
+
 try {
   const glove = await api.start('glove');
   const profile = await glove.getProfile();
   const motion = await glove.getActivity();
   const raw = glove.api.currentNative('raw_data');
   // Or:for await(const value of glove.stream('events')) await consume(value.raw);
-} finally { await api.close(); }
+} finally {
+  await api.close();
+}
 ```
 
 Use the actual already configured vendor feed and selected identity. DK3 UDP uses the same options as [`connectSenso`](../health-codec-node/src/integrations/senso/README.md),including explicit local bind and optional ping. Driver TCP uses `protocol:'driver'`. No additional worker,SDK,backend download,background reader or vendor control starts at construction. Registration is inert;the shared coordinator starts the pinned source during setup. Setup accepts only an optional startup signal,not replacement peers,identity,source labels or metadata permissions.
@@ -54,16 +65,34 @@ The factory primes exactly one verified observation for setup/profile and retain
 ## Finite older-driver output
 
 ```js
-const api = createHealthApi({glove:sensoDevice({
-  protocol:'driver',transport:'tcp',remote,selection,source,
-  output:{maxDurationMs:500,maxStrength:3,maxSourceAgeMs:1000,stopTimeoutMs:500},
-})});
+const api = createHealthApi({
+  glove: sensoDevice({
+    protocol: 'driver',
+    transport: 'tcp',
+    remote,
+    selection,
+    source,
+    output: {
+      maxDurationMs: 500,
+      maxStrength: 3,
+      maxSourceAgeMs: 1000,
+      stopTimeoutMs: 500,
+    },
+  }),
+});
+
 try {
   const glove = await api.start('glove');
-  await glove.command('vibrate',{motor:'index',durationMs:150,strength:2});
+  await glove.command('vibrate', {
+    motor: 'index',
+    durationMs: 150,
+    strength: 2,
+  });
   // The worker stops it automatically;an earlier stop is explicit:
   await glove.command('stopVibration');
-} finally { await api.close(); }
+} finally {
+  await api.close();
+}
 ```
 
 The [older vendor driver protocol](https://github.com/sensodevices/sdk-docs/blob/master/docs/net_protocol.md) documents target MAC,five named fingers,integer duration0..65536ms,strength0..10 and strength-zero early stop. This managed interface requires positive duration1..host cap and strength1..host cap;it pins the target MAC and permits one active named finger. `thumb`,`index`,`middle`,`third`,`little` are the only managed motor names. No numeric alias,arbitrary native packet,HMD orientation,global configuration or target override is accepted. Read-only setup sends no control packet.

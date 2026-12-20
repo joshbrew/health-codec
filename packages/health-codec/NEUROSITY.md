@@ -11,18 +11,26 @@ import { Neurosity } from '@neurosity/sdk';
 import { createHealthApi } from 'health-codec/api';
 import { neurosityDevice } from 'health-codec/local/neurosity';
 
-const board = createHealthApi({ crown: neurosityDevice({
-  createClient: () => new Neurosity({ autoSelectDevice: false }),
-  dispose: releaseOwnedSdk, // your SDK/auth lifecycle cleanup, explained below
-}) }).device('crown');
+const board = createHealthApi({
+  crown: neurosityDevice({
+    createClient: () => new Neurosity({ autoSelectDevice: false }),
+    dispose: releaseOwnedSdk, // your SDK/auth lifecycle cleanup, explained below
+  }),
+}).device('crown');
 
-await board.start({ deviceId, authenticate: sdk => sdk.login({ apiKey }) });
+await board.start({
+  deviceId,
+  authenticate: (sdk) => sdk.login({ apiKey }),
+});
+
 try {
   for await (const item of board.stream('eeg')) {
     if (item.status !== 'ok') break;
     consume(item.data.eeg, item.raw); // epoch + native event/receipt/transport context
   }
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 `deviceId` must be the explicitly chosen claimed device, not an arbitrary participant ID. `authenticate` can implement API-key, email/password, custom-token or OAuth ID-token login; it can also verify an existing authenticated session in the freshly created SDK. Credentials are not captured in readings or diagnostics. The SDK owns its token refresh. `expectedUserId` optionally pins the authenticated UID; account/device changes always stop collection. Match the actual source to an authorized user in your host before any backend upload.

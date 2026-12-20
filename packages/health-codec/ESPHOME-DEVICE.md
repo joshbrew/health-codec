@@ -6,16 +6,25 @@
 import { createHealthApi } from 'health-codec/api';
 import { esphomeNativeDevice } from 'health-codec-node/esphome/device';
 
-const node = createHealthApi({node:esphomeNativeDevice({
-  heartRate:{domain:'sensor',objectId:'pulse'},
-  sleep:{domain:'text_sensor',name:'Sleep'},
-  activity:{domain:'binary_sensor',key:2},
-},{host:'192.168.1.50',encryption:{mode:'noise',psk},targetUserId,connectionId})})
-  .device('node');
+const node = createHealthApi({
+  node: esphomeNativeDevice(
+    {
+      heartRate: { domain: 'sensor', objectId: 'pulse' },
+      sleep: { domain: 'text_sensor', name: 'Sleep' },
+      activity: { domain: 'binary_sensor', key: 2 },
+    },
+    {
+      host: '192.168.1.50',
+      encryption: { mode: 'noise', psk },
+      targetUserId,
+      connectionId,
+    },
+  ),
+}).device('node');
 
 await node.start({});
 const r = await node.getHeartRate();
-if(r.status==='ok'){
+if (r.status === 'ok') {
   console.log(r.data.heartRate.state); // number|undefined,native wire presence.
   console.log(r.raw.entity.data.unit_of_measurement); // Metadata stays separate.
 }
@@ -43,10 +52,12 @@ Each selector has a `domain` and exactly one of:
 Native identities are `(domain,deviceId,key)`. Protobuf omitted numeric IDs use zero **only for lookup**;native payload fields are not filled in. The profile exposes original metadata,sub-device fields,keys and capability arrays so an agent can discover the correct descriptors first. Empty bindings are supported for discovery/profile-only setup,without automatic state subscription:
 
 ```ts
-const discovery=createHealthApi({node:esphomeNativeDevice({},options)}).device('node');
+const discovery = createHealthApi({
+  node: esphomeNativeDevice({}, options),
+}).device('node');
 await discovery.start({});
-const catalog=await discovery.getProfile(); // All initial native catalog descriptors.
-const devices=await discovery.getDevices(); // Original DeviceInfoResponse,including devices/areas.
+const catalog = await discovery.getProfile(); // All initial native catalog descriptors.
+const devices = await discovery.getDevices(); // Original DeviceInfoResponse,including devices/areas.
 await discovery.disconnect();
 ```
 
@@ -62,8 +73,10 @@ Native `.data` remains wire-present only. Zero,false,empty strings,NaN,missing_s
 
 ```ts
 import { consumeHealthStream } from 'health-codec/api';
-await consumeHealthStream(node.stream('heartRate',{}),async reading=>{
-  if(reading.status==='ok') await save(reading.data.heartRate,reading.raw);
+
+await consumeHealthStream(node.stream('heartRate', {}), async (reading) => {
+  if (reading.status === 'ok')
+    await save(reading.data.heartRate, reading.raw);
   // Return false to finish this common subscription;disconnect owns the source.
 });
 ```
@@ -75,14 +88,23 @@ A common stream replays relevant selected cache,then delivers matching live pack
 `.api.connection()` exposes the selected owner;`.api.connection().session` retains the complete [typed native session](ESPHOME-TRANSPORT.md),including every client-direction message,peer metadata and raw `.api.port`. The owner continuously holds `session.messages`,so use `subscribe()` or definition `onRecord` rather than competing for a second native cursor. No proxy/GATT/serial service is activated implicitly.
 
 ```ts
-const owner=node.api.connection();
-const unsubscribe=owner.subscribe(record=>{
-  if(record.event.kind==='message' && record.event.name==='BluetoothGATTReadResponse'){
-    saveNative(record.event.message.data,record);
-  }
-},{filter:record=>record.event.kind==='message' &&
-  record.event.name==='BluetoothGATTReadResponse'});
-await owner.session.send('BluetoothGATTReadRequest',{address,handle});
+const owner = node.api.connection();
+const unsubscribe = owner.subscribe(
+  (record) => {
+    if (
+      record.event.kind === 'message' &&
+      record.event.name === 'BluetoothGATTReadResponse'
+    ) {
+      saveNative(record.event.message.data, record);
+    }
+  },
+  {
+    filter: (record) =>
+      record.event.kind === 'message' &&
+      record.event.name === 'BluetoothGATTReadResponse',
+  },
+);
+await owner.session.send('BluetoothGATTReadRequest', { address, handle });
 // Keep the subscription while the host processes responses.
 // Later,when finished: unsubscribe();
 ```
@@ -95,11 +117,21 @@ An owner-only import avoids the common getter/bridge runtime:
 
 ```ts
 import { connectEsphomeDevice } from 'health-codec-node/esphome/session';
-const owner=await connectEsphomeDevice({
-  pulse:{domain:'sensor',name:'Pulse'},button:{domain:'button',name:'Button'},
-},options,{onRecord(record,session){ /* Full native setup/proxy hooks. */ }});
-const pulse=await owner.current('pulse');
-const selected=owner.snapshot(); // button metadata is present;no button current getter.
+
+const owner = await connectEsphomeDevice(
+  {
+    pulse: { domain: 'sensor', name: 'Pulse' },
+    button: { domain: 'button', name: 'Button' },
+  },
+  options,
+  {
+    onRecord(record, session) {
+      /* Full native setup/proxy hooks. */
+    },
+  },
+);
+const pulse = await owner.current('pulse');
+const selected = owner.snapshot(); // button metadata is present;no button current getter.
 await owner.close();
 ```
 

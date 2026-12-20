@@ -8,6 +8,8 @@
 
 Pinned typed schema/stream variants and bounded reader checked. Actual MRI producer, model and platform acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { mrdDevice } from "health-codec/clinical/mrd"
 import { mrdFileDevice } from "health-codec-node/mrd"
@@ -28,18 +30,21 @@ Public `health-codec/clinical/mrd` supplies browser-compatible types,raw/native 
 
 `health-codec/clinical/mrd` independently reads the newer [MR Raw Data format](https://github.com/ismrmrd/mrd/tree/5ca61525e776a2b374c0350ac4a5f2fd46ccb827). It covers both Yardl binary1 and NDJSON1,all83 reachable schema definitions,all22 mixed stream variants,and the separate `MrdNoiseCovariance` protocol. Core imports have no runtime dependencies. `health-codec-node/mrd` adds owned file/read-only TCP workers using Node built-ins.
 
-This is a distinct protocol from established [ISMRMRD fixed messages](../../../ISMRMRD.md),[HDF5 containers](../../../ISMRMRD-HDF5.md) and [XML metadata](../../../ISMRMRD-XML.md). The format cannot be inferred from a `.mrd` suffix. Callers explicitly select `format:'binary'|'ndjson'` and optionally `protocol:'Mrd'|'MrdNoiseCovariance'`. No legacy fallback,automatic schema migration or timestamp conversion occurs.
+This is a distinct protocol from established [ISMRMRD fixed messages](../../../ISMRMRD.md),[HDF5 containers](../../../ISMRMRD-HDF5.md) and [XML metadata](../../../ISMRMRD-XML.md). The format cannot be inferred from a `.mrd` suffix. Callers explicitly select `format:'binary'|'ndjson'` and optionally `protocol:'Mrd'|'MrdNoiseCovariance'`. No earlier fallback,automatic schema migration or timestamp conversion occurs.
 
 ## Few-line setup
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {mrdFileDevice} from 'health-codec-node/mrd';
+import { createHealthApi } from 'health-codec/api';
+import { mrdFileDevice } from 'health-codec-node/mrd';
 
-const api = createHealthApi({scan:mrdFileDevice()});
-const scan = await api.start('scan',{
-  path:'/absolute/authorized/recording.mrd', format:'binary',
+const api = createHealthApi({ scan: mrdFileDevice() });
+
+const scan = await api.start('scan', {
+  path: '/absolute/authorized/recording.mrd',
+  format: 'binary',
 });
+
 try {
   for await (const result of scan.stream('imaging')) {
     if (result.status !== 'ok') throw new Error(result.status);
@@ -50,7 +55,9 @@ try {
       const timestampNs = acquisition.head.acquisitionTimeStampNs; // bigint | null
     }
   }
-} finally { await api.close(); }
+} finally {
+  await api.close();
+}
 ```
 
 Use `mrdTcpDevice()` with `{host:'127.0.0.1',port:9002,format:'binary'}` for a host-authorized native stream. The TCP endpoint must be an explicit IPv4/IPv6 literal. Plain read-only TCP has no discovery,login,commands,TLS,reconnect,replay or reconstruction job submission. Configure access and any secure tunnel in the host application. Schema and record reads begin only on the first getter/stream demand; setup opens the source without prefetching it.
@@ -60,9 +67,12 @@ Use `mrdTcpDevice()` with `{host:'127.0.0.1',port:9002,format:'binary'}` for a h
 Browser/File and host-owned sources use the same core parser:
 
 ```js
-import {openMrd,mrdBlobSource} from 'health-codec/clinical/mrd';
-const recording = openMrd(mrdBlobSource(file),{format:'ndjson'});
-for await (const record of recording.messages) { /* typed MrdRecord */ }
+import { openMrd, mrdBlobSource } from 'health-codec/clinical/mrd';
+
+const recording = openMrd(mrdBlobSource(file), { format: 'ndjson' });
+for await (const record of recording.messages) {
+  /* typed MrdRecord */
+}
 ```
 
 `mrdDevice({open})` adapts a host's source/workflow into the same lifecycle. A source implements `read(maxBytes,signal)` returning1..maxBytes owned or safely snapshot-able bytes,or `null` at EOF,and `close()`. Core snapshots each packet;source implementations must honor cancellation/close and impose their own I/O deadlines. No filesystem path,WebSocket,native Bluetooth or SDK is accessed by a browser import. Use your existing application worker for large browser parses;the module does not launch a worker for every metadata/sample object.
@@ -117,10 +127,10 @@ Generated `MrdHeader`, `MrdAcquisition`, `MrdImageFloat`, `MrdWaveformUint32`, `
 ```ts
 if (record.kind === 'data' && record.data.kind === 'imageComplexDouble') {
   const image = record.data.value;
-  image.data.data;       // Float64Array
-  image.data.components;// 2
-  image.data.shape;      // readonly [bigint,bigint,bigint,bigint]
-  image.meta;            // ReadonlyMap<string,readonly MrdImageMetaValue[]>
+  image.data.data; // Float64Array
+  image.data.components; // 2
+  image.data.shape; // readonly [bigint,bigint,bigint,bigint]
+  image.meta; // ReadonlyMap<string,readonly MrdImageMetaValue[]>
 }
 ```
 
@@ -128,7 +138,7 @@ if (record.kind === 'data' && record.data.kind === 'imageComplexDouble') {
 
 `MrdObjectArray<T,Shape>` is `{kind:'objects',shape,data:readonly T[]}` in the same flat order. It covers native acquisition/image headers and metadata maps in reconstruction arrays. Binary decoding follows field serialization,not NumPy/C++ ABI memory offsets. `ImageMeta` values retain tagged `string`, `int64` or `float64` unions;maps avoid `__proto__` collisions and preserve entry order. Duplicate serialized map keys reject because projecting them into a Map would lose values;raw bytes remain authoritative for accepted records.
 
-All native64-bit integers and flags are bigint;32-bit integers remain range-checked numbers. Flag constants such as `mrdAcquisitionFlags.isNoiseMeasurement` are **bit masks**,unlike the legacy API's one-based positions. Unknown numeric enum values/flag bits remain numeric/bigint;unknown NDJSON symbolic names reject. `null` stays distinct from zero. Float32 rounding,non-finite values and signed zero are retained;binary raw/typed bulk floating data retain the original component bits,while NDJSON has no NaN payload-bit representation.
+All native64-bit integers and flags are bigint;32-bit integers remain range-checked numbers. Flag constants such as `mrdAcquisitionFlags.isNoiseMeasurement` are **bit masks**,unlike the earlier API's one-based positions. Unknown numeric enum values/flag bits remain numeric/bigint;unknown NDJSON symbolic names reject. `null` stays distinct from zero. Float32 rounding,non-finite values and signed zero are retained;binary raw/typed bulk floating data retain the original component bits,while NDJSON has no NaN payload-bit representation.
 
 Acquisition/image/waveform nanosecond fields remain the producer's clock domain. A field name ending in `Ns` does not establish Unix/UTC time or synchronization. `time` is exact wall-clock nanoseconds since midnight within one day;NDJSON accepts the reference writer's HH:MM:SS[.1..9digits] spelling without silently truncating extra precision. `date` returns `{daysSinceEpoch:bigint,lexical?:string}`;NDJSON also retains its original spelling. There is no JS Date/timezone conversion. Binary dates are retained as native signed day counts;NDJSON calendar values are checked before conversion. Identity,matching experiment/encoding references and cross-array shape relationships remain host decisions,not inferred clinical associations.
 

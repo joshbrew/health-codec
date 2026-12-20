@@ -578,7 +578,7 @@
   ],
   "capabilityPolicy": {
     "v1V2Identity": "Explicit incompatible families,no automatic fallback/firmware migration",
-    "v1Exceptions": "ORBBEC-LEGACY.md#same-handlesexplicit-binding-differences",
+    "v1Exceptions": "ORBBEC-V1.md#same-handlesexplicit-binding-differences",
     "imaging": "Exact offered Y16/Z16 depth,fixed Y8/Y16/Z16/RGB/BGR/RGBA/BGRA video;unknown stride/full SDK padding retained",
     "motion": "Exact native enum profile IDs,XYZ/temperature/sdk-native units/full SDK bytes;not raw ADC or universally SI-scaled",
     "nativeTools": "read,metadata,stats,lastFailure,closed,close,listProperties,getProperty,setProperty,getDeviceState;v2 recordingPause/Resume and playbackStatus/Pause/Resume/SetRate",

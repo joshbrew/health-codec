@@ -7,18 +7,27 @@
 For generic handles,register `sensoDevice(options)` from `health-codec-node/senso/device` in `createHealthApi`. The [common device guide](../../../../health-codec/SENSO-DEVICE.md) covers profile/events/activity,credit streams,typed native `.api`,awaited callbacks,bounded caches and reserved status. `device.mjs` owns that canonical definition;`src/senso-device.d.ts` owns its expected I/O hints. The raw `senso` entry remains independent of the common coordinator.
 
 ```js
-import {connectSenso} from 'health-codec-node/senso';
+import { connectSenso } from 'health-codec-node/senso';
+
 const glove = await connectSenso({
-  protocol:'dk3',transport:'tcp',
-  remote:{address:'127.0.0.1',port:53451}, // Actual configured processing feed.
-  selection:{mac:'aa:bb:cc:dd:ee:ff',hand:'lh',version:'3.1'},
-  source:{targetUserId:'participant',connectionId:'session',deviceId:'left-glove'},
+  protocol: 'dk3',
+  transport: 'tcp',
+  remote: { address: '127.0.0.1', port: 53451 }, // Actual configured processing feed.
+  selection: { mac: 'aa:bb:cc:dd:ee:ff', hand: 'lh', version: '3.1' },
+  source: {
+    targetUserId: 'participant',
+    connectionId: 'session',
+    deviceId: 'left-glove',
+  },
 });
+
 try {
-  for await(const observation of glove) {
+  for await (const observation of glove) {
     await onFrame(observation.frame); // Await your processing to keep one read credit.
   }
-} finally { await glove.close(); }
+} finally {
+  await glove.close();
+}
 ```
 
 Use the actual vendor configuration,not the example address/MAC/version. Start and calibrate the intended glove through the vendor connector/processing software first. This owner does not launch/install vendor programs,guess configuration files,reconnect,change hand/MAC/calibration,or start/stop the vendor's device connection. An external owner enables the feed. MAC/hand/version fields are claims from the selected middleware peer,not cryptographic identity or account authorization. Use a host-controlled endpoint/trusted network;the vendor protocol here is plain TCP/UDP.
@@ -29,12 +38,17 @@ The older `protocol:'driver'` has the reviewed TCP client route and pose/gesture
 
 ```js
 const glove = await connectSenso({
-  protocol:'dk3',transport:'udp',
-  remote:{address:'127.0.0.1',port:53451},
-  local:{address:'127.0.0.1',port:0},
-  keepalive:{intervalMs:400}, // Explicit:one initial ping,then non-overlapping ticks.
-  selection:{mac:'aa:bb:cc:dd:ee:ff',hand:'lh'},
-  source:{targetUserId:'participant',connectionId:'session',deviceId:'left-glove'},
+  protocol: 'dk3',
+  transport: 'udp',
+  remote: { address: '127.0.0.1', port: 53451 },
+  local: { address: '127.0.0.1', port: 0 },
+  keepalive: { intervalMs: 400 }, // Explicit:one initial ping,then non-overlapping ticks.
+  selection: { mac: 'aa:bb:cc:dd:ee:ff', hand: 'lh' },
+  source: {
+    targetUserId: 'participant',
+    connectionId: 'session',
+    deviceId: 'left-glove',
+  },
 });
 ```
 

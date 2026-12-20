@@ -5,20 +5,32 @@
 Six typed native model profiles use the optional Node BoardController route. Each offers only the signals declared by that model; a one-channel EEG model does not gain a fabricated ECG/heart-rate getter. Actual Windows SDK5.23 synthetic playback covers all six complete matrices. Physical devices, their firmware, the live vendor helper and other OSes are unvalidated.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {brainFlowProfileDevice, groupBrainFlowProfileBatch} from 'health-codec-node/profiles';
+import { createHealthApi } from 'health-codec/api';
+import {
+  brainFlowProfileDevice,
+  groupBrainFlowProfileBatch,
+} from 'health-codec-node/profiles';
 
 const board = createHealthApi({
-  board: brainFlowProfileDevice('synchroni-trio', {metrics: ['eeg', 'ecg']}),
+  board: brainFlowProfileDevice('synchroni-trio', {
+    metrics: ['eeg', 'ecg'],
+  }),
 }).device('board');
-await board.setup({libraryPath, source, params: {mac_address: selectedBluetoothId}});
+await board.setup({
+  libraryPath,
+  source,
+  params: { mac_address: selectedBluetoothId },
+});
+
 try {
   const result = await board.getEeg();
   if (result.status === 'ok') {
     // Both projections refer to this same native matrix; no second consuming read.
     consume(groupBrainFlowProfileBatch(result.raw, board.api.profile()));
   }
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 `libraryPath` is an absolute path to your installed SDK library. `source` supplies the authorized target/routing IDs and `transport: 'brainflow'`; host routing IDs are not hardware identity. Supply the exact Bluetooth identifier expected by the vendor API as `params.mac_address`. It is required even when discovery is enabled; ignored serial-number/address substitutes cannot satisfy setup. Upstream may scan to resolve this exact identifier, but the wrapper does not choose an arbitrary first device. Its channel-count check alone does not distinguish model variants sharing a channel count. The selected profile and host device validation must agree. All imports/factories are inert; setup initializes, connects and starts native acquisition.

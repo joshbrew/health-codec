@@ -15,7 +15,12 @@ const board = createHealthApi({
 }).device('board');
 await board.start({
   libraryPath: '/explicit/path/to/BoardController',
-  source: { targetUserId: 'owner', connectionId: 'session', deviceId: 'accepted-source', transport: 'brainflow' },
+  source: {
+    targetUserId: 'owner',
+    connectionId: 'session',
+    deviceId: 'accepted-source',
+    transport: 'brainflow',
+  },
   allowDiscovery: true,
   params: { ip_address: '192.168.1.10', ip_port: 12345, timeout: 3 },
 });

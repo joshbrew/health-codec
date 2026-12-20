@@ -59,6 +59,7 @@ for (const [section,ids] of Object.entries(sections)) {
       '**'+facts.path+'**',facts.limits];
     const handles=unique((m.commonHandles??[]).map(h=>'import { '+h.name+' } from '+JSON.stringify(h.import)));
     if(handles.length) {
+      info.push('[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)');
       const code='~~~js\n'+handles.join('\n')+'\n~~~';
       info.push(handles.length>5?'<details>\n<summary>Show all '+handles.length+' factory imports</summary>\n\n'+code+'\n\n</details>':code);
     } else if (imports.length) info.push('Entry points · '+imports.map(s=>'`'+s+'`').join(' · '));

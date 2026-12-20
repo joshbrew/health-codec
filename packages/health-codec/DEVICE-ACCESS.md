@@ -5,28 +5,33 @@ integration, exact route and guide, then import that factory. The index comes
 from every owned `integration.json`. It distinguishes common devices from
 codecs, protocol tools, import/job pipelines and access gates.
 
-## One workflow, concrete types
+## Connect a heart-rate strap and show each reading
+
+Call `connectStrap` when someone clicks Connect. The browser asks them to choose a
+strap. Each time it sends a measurement, your function receives the decoded values.
 
 ```ts
-import {createHealthApi,consumeHealthStream} from 'health-codec/api';
-import {heartRateDevice} from 'health-codec/api/local';
-const health=createHealthApi({strap:heartRateDevice()});
-const strap=await health.start('strap',{
-  targetUserId:authorizedOwner,connectionId:crypto.randomUUID(),
-});
-try {
-  await consumeHealthStream(strap.stream('heartRate'),async reading=>{
-    if(reading.status!=='ok'){await showFailure(reading);return false;}
-    await save(reading.data.heartRate,reading.raw);
-    return !finished;
+import { createHealthApi } from 'health-codec/api';
+import { heartRateDevice } from 'health-codec/api/local/heart-rate';
+
+const health = createHealthApi({ strap: heartRateDevice() });
+
+async function connectStrap(targetUserId: string) {
+  const strap = await health.start('strap', {
+    targetUserId,
+    connectionId: crypto.randomUUID(),
   });
-} finally {await health.close();}
+
+  return strap.subscribe('heartRate', (measurement) => {
+    console.log(measurement.hr, 'beats per minute');
+  });
+}
 ```
 
-Owner, save/error callbacks and stopping condition are application values.
-Invoke a browser chooser from the user's connect action. Importing or constructing
-a factory does not open hardware. A literal device key preserves its setup,
-request, native methods and payload types.
+Keep the subscription returned by `await connectStrap(userId)`. When someone
+clicks Stop, call `await subscription.stop()`, then `await health.close()`.
+You can also [handle errors and stops](RECORDING.md#handle-errors-and-stops)
+or [collect samples in batches](RECORDING.md#collect-samples-in-batches).
 
 The package archive contains adapter JavaScript and documentation. Selected
 subpath imports and tree shaking keep unused adapters out of application bundles;
@@ -38,6 +43,8 @@ This does not create a separate npm package for every hardware model.
 | `setup(input)` | Explicit ready/action-required/failure result; native session stays local |
 | `start(input)` / `health.start(key,input)` | Run/reuse setup and return the exact handle; challenges throw `HealthStartError` with an action |
 | `getEeg(request)` / `read('eeg',request)` | One source-defined reading |
+| `subscribe('eeg', onData)` | Call your function each time the device sends data |
+| `record('eeg', { batchSize: 100, onBatch })` | Keep a rolling history and call your function every 100 samples per channel |
 | `stream('eeg',request)` | Demand-driven iteration with native start/stop/EOF semantics |
 | `getData({eeg:request,...})` | Sequential getters; no simultaneous-batch promise |
 | `command(name,input)` | Declared source controls through common authorization/deadlines |
@@ -92,7 +99,7 @@ pack the Node package. These commands run from the repository root with the
 workspace development dependencies already installed.
 
 ```sh
-npm run build:health-codec
+npm run build
 npm pack ./packages/health-codec --offline --ignore-scripts
 npm pack ./packages/health-codec-node --offline --ignore-scripts
 ```
@@ -107,9 +114,15 @@ For a gateway, pass both tarball paths to the same install command.
 ```js
 import { createHealthApi, consumeHealthStream } from 'health-codec/api';
 import { gatewayDevice } from 'health-codec/api/bridges';
+
 const health = createHealthApi({ inlet: gatewayDevice(['eeg']) });
+
 try {
-  const inlet = await health.start('inlet', { url, token, streamId: 'selected' });
+  const inlet = await health.start('inlet', {
+    url,
+    token,
+    streamId: 'selected',
+  });
   await consumeHealthStream(inlet.stream('eeg', { signal }), onReading);
 } finally {
   await health.close();
@@ -122,18 +135,31 @@ semantic role the host has verified. The LSL recipe uses its exact UID.
 ## First-class LSL and BrainFlow
 
 ```ts
-import {createHealthApi,consumeHealthStream} from 'health-codec/api';
-import {lslDevice,resolveLslStreams} from 'health-codec-node/lsl';
-const streams=await resolveLslStreams({libraryPath:liblslPath,
-  selector:{property:'source_id',value:chosenPublisher}});
-if(streams.length!==1)throw new Error('Choose one exact LSL stream');
-const health=createHealthApi({inlet:lslDevice(['eeg'],{emptyPollMs:10})});
-const inlet=await health.start('inlet',{
-  libraryPath:liblslPath,source:authorizedSource,
-  selector:{property:'uid',value:streams[0].id},includeXml:true,batchSamples:128,
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { lslDevice, resolveLslStreams } from 'health-codec-node/lsl';
+
+const streams = await resolveLslStreams({
+  libraryPath: liblslPath,
+  selector: { property: 'source_id', value: chosenPublisher },
 });
-try {await consumeHealthStream(inlet.stream('eeg'),onReading);}
-finally {await health.close();}
+if (streams.length !== 1) throw new Error('Choose one exact LSL stream');
+const health = createHealthApi({
+  inlet: lslDevice(['eeg'], { emptyPollMs: 10 }),
+});
+
+const inlet = await health.start('inlet', {
+  libraryPath: liblslPath,
+  source: authorizedSource,
+  selector: { property: 'uid', value: streams[0].id },
+  includeXml: true,
+  batchSamples: 128,
+});
+
+try {
+  await consumeHealthStream(inlet.stream('eeg'), onReading);
+} finally {
+  await health.close();
+}
 ```
 
 Paths, publisher, source identity and callback are host values. EEG is an explicit
@@ -145,14 +171,22 @@ Outlets/resolver are native tools in the same selected import. Clock correction
 does not automatically modify sample timestamps.
 
 ```ts
-import {brainFlowDevice} from 'health-codec-node/brainflow';
-const health=createHealthApi({board:brainFlowDevice({
-  eeg:{preset:0,channels:knownEegRows},
-  accelerometer:{preset:1,channels:knownMotionRows},
-})});
-const board=await health.start('board',{
-  libraryPath:boardControllerPath,source:authorizedSource,
-  boardId:selectedBoardId,params:selectedBoardParams,presets:[0,1],
+import { createHealthApi } from 'health-codec/api';
+import { brainFlowDevice } from 'health-codec-node/brainflow';
+
+const health = createHealthApi({
+  board: brainFlowDevice({
+    eeg: { preset: 0, channels: knownEegRows },
+    accelerometer: { preset: 1, channels: knownMotionRows },
+  }),
+});
+
+const board = await health.start('board', {
+  libraryPath: boardControllerPath,
+  source: authorizedSource,
+  boardId: selectedBoardId,
+  params: selectedBoardParams,
+  presets: [0, 1],
 });
 ```
 

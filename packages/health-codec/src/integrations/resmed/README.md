@@ -8,6 +8,8 @@
 
 Source-backed containers/CRC/EOF/common/worker baseline checked. Unknown checksums, semantics, recovery and actual files remain limited.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { resmedEdfDevice } from "health-codec/files/resmed"
 import { resmedIdentificationDevice } from "health-codec/files/resmed"
@@ -38,23 +40,38 @@ Current coverage includes **individual standards-compliant BRP,TCV,PLD,SAD,SA2,E
 ## A few lines to read a file
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {resmedEdfDevice} from 'health-codec/files/resmed';
-const pap = createHealthApi({pap:resmedEdfDevice('BRP',[
-  {role:'flow',signalIndex:0,label:'Flow.40ms'},
-  {role:'maskPressure',signalIndex:1,label:'Press.40ms'},
-],{
-  source:{targetUserId:'owner',connectionId:'file-a',deviceId:'selected-pap',transport:'file'},
-  open:()=>({input:authorizedFile}), // File/Blob,Uint8Array,or bounded BinaryFileSource.
-})}).device('pap');
+import { createHealthApi } from 'health-codec/api';
+import { resmedEdfDevice } from 'health-codec/files/resmed';
+
+const pap = createHealthApi({
+  pap: resmedEdfDevice(
+    'BRP',
+    [
+      { role: 'flow', signalIndex: 0, label: 'Flow.40ms' },
+      { role: 'maskPressure', signalIndex: 1, label: 'Press.40ms' },
+    ],
+    {
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'file-a',
+        deviceId: 'selected-pap',
+        transport: 'file',
+      },
+      open: () => ({ input: authorizedFile }), // File/Blob,Uint8Array,or bounded BinaryFileSource.
+    },
+  ),
+}).device('pap');
 await pap.start({});
+
 try {
-  const reading=await pap.getRespiration();
-  if(reading.status==='ok') {
+  const reading = await pap.getRespiration();
+  if (reading.status === 'ok') {
     console.log(reading.data.respiration.channels); // Native digital/physical samples and header metadata.
     console.log(reading.raw); // Complete record,all channels and original header.
   }
-} finally {await pap.disconnect();}
+} finally {
+  await pap.disconnect();
+}
 ```
 
 Inspect the authorized file with `openEdf(file)` from `health-codec/files/edf` to see its header before choosing indices and exact labels. `resmedEdfProfiles` exposes the immutable supported role/label table. If labels differ,retain the file through generic EDF tooling or add a separately audited profile;there is no prefix/locale guessing.
@@ -72,19 +89,40 @@ Only the chosen families get typed common methods. A SAD selection containing on
 ## Index an authorized SD-card/export selection
 
 ```js
-import {createResmedCard} from 'health-codec/files/resmed';
-const card=createResmedCard([...selectedFiles].map(file=>({
-  path:file.webkitRelativePath,size:file.size,open:()=>({input:file}),
-})),{
-  rootPrefix:'SDCARD', // Explicit outer folder in this selection;omit if paths are already root-relative.
-  source:{targetUserId:'owner',connectionId:'card-a',deviceId:'selected-pap',transport:'file'},
-});
-console.log(card.inventory); // No open callback or sample read has occurred.
-const group=await card.inspectGroup(card.groups[0].id);
-console.log(group.files.map(f=>({path:f.file.path,comparison:f.filenameHeaderCalendar,close:f.close})));
+import { createResmedCard } from 'health-codec/files/resmed';
 
-const path=card.inventory.find(f=>f.kind==='BRP'&&f.availability==='present').path;
-const definition=card.device(path,'BRP',[{role:'flow',signalIndex:0,label:'Flow.40ms'}]);
+const card = createResmedCard(
+  [...selectedFiles].map((file) => ({
+    path: file.webkitRelativePath,
+    size: file.size,
+    open: () => ({ input: file }),
+  })),
+  {
+    rootPrefix: 'SDCARD', // Explicit outer folder in this selection;omit if paths are already root-relative.
+    source: {
+      targetUserId: 'owner',
+      connectionId: 'card-a',
+      deviceId: 'selected-pap',
+      transport: 'file',
+    },
+  },
+);
+console.log(card.inventory); // No open callback or sample read has occurred.
+const group = await card.inspectGroup(card.groups[0].id);
+console.log(
+  group.files.map((f) => ({
+    path: f.file.path,
+    comparison: f.filenameHeaderCalendar,
+    close: f.close,
+  })),
+);
+
+const path = card.inventory.find(
+  (f) => f.kind === 'BRP' && f.availability === 'present',
+).path;
+const definition = card.device(path, 'BRP', [
+  { role: 'flow', signalIndex: 0, label: 'Flow.40ms' },
+]);
 // Register definition with createHealthApi;use the same start/getRespiration/disconnect workflow.
 ```
 
@@ -113,33 +151,40 @@ Only one acquisition per indexed path may be active within a card instance. Conc
 ## Identification metadata: JSON and TGT
 
 ```ts
-import {readResmedIdentification,resmedIdentificationDevice} from 'health-codec/files/resmed';
+import {
+  readResmedIdentification,
+  resmedIdentificationDevice,
+} from 'health-codec/files/resmed';
 
-const metadata=readResmedIdentification('json',bytes); // Or explicit 'tgt'.
-const serial=metadata.reported.serialNumber;
-if(serial.state==='present') saveReportedSerial(serial.value);
+const metadata = readResmedIdentification('json', bytes); // Or explicit 'tgt'.
+const serial = metadata.reported.serialNumber;
+if (serial.state === 'present') saveReportedSerial(serial.value);
 
-const pap=createHealthApi({
-  pap:resmedIdentificationDevice('json',{
-    source,open:()=>({input:authorizedIdentificationFile}),
+const pap = createHealthApi({
+  pap: resmedIdentificationDevice('json', {
+    source,
+    open: () => ({ input: authorizedIdentificationFile }),
   }),
 }).device('pap');
 await pap.start(undefined); // One bounded load,then acknowledged close before readiness.
 try {
-  const result=await pap.getProfile();
-  if(result.status==='ok') saveProfile(result.data.profile,result.raw);
+  const result = await pap.getProfile();
+  if (result.status === 'ok') saveProfile(result.data.profile, result.raw);
   console.log(pap.api.connection().metadata()); // Full typed native Identification data.
-} finally {await pap.disconnect();}
+} finally {
+  await pap.disconnect();
+}
 ```
 
 On an indexed card the same operation is compact:
 
 ```ts
-const identification=await card.identification(); // JSON preferred when present.
-if(identification.complete) saveProfile(identification.data,identification.source);
-const definition=card.identificationDevice(); // Register with createHealthApi,getProfile().
+const identification = await card.identification(); // JSON preferred when present.
+if (identification.complete)
+  saveProfile(identification.data, identification.source);
+const definition = card.identificationDevice(); // Register with createHealthApi,getProfile().
 // Explicitly choose a different file only when intended:
-const tgt=await card.identification('Identification.tgt');
+const tgt = await card.identification('Identification.tgt');
 ```
 
 The default picks root JSON when present,otherwise TGT,as the pinned primary implementation does for cards that may contain an older Identification file. Empty,malformed,oversized or unrecognized JSON does **not** automatically fall back to TGT. Empty/malformed files reject;valid but unrecognized JSON is returned with `recognized:false`. Explicit paths must refer to exact recognized indexed paths. Case-insensitive classification does not change the original path spelling. No files are opened during indexing or definition creation.
@@ -164,23 +209,30 @@ Limits apply before loading native payloads where indexed size is known:default1
 ## STR summary and settings records
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {resmedStrDevice} from 'health-codec/files/resmed';
-const pap=createHealthApi({pap:resmedStrDevice({
-  source,open:()=>({input:authorizedStrFile}),
-})}).device('pap');
+import { createHealthApi } from 'health-codec/api';
+import { resmedStrDevice } from 'health-codec/files/resmed';
+
+const pap = createHealthApi({
+  pap: resmedStrDevice({
+    source,
+    open: () => ({ input: authorizedStrFile }),
+  }),
+}).device('pap');
 // For an indexed card,replace the definition with card.strDevice('STR.edf').
 // Backups require an explicit path,e.g. card.strDevice('STR_Backup/STR_20261001.edf').
 await pap.start(undefined);
+
 try {
-  for await(const reading of pap.stream('profile')) {
-    if(reading.status!=='ok'||!reading.data.profile) continue;
-    const record=reading.data.profile;
-    saveNativeRecord(record,reading.raw.raw); // Complete original EdfReading.
-    console.log(record.settings.mode?.map(field=>field.digital));
+  for await (const reading of pap.stream('profile')) {
+    if (reading.status !== 'ok' || !reading.data.profile) continue;
+    const record = reading.data.profile;
+    saveNativeRecord(record, reading.raw.raw); // Complete original EdfReading.
+    console.log(record.settings.mode?.map((field) => field.digital));
     console.log(record.summary.respiration.leakMedian); // Every matching native channel.
   }
-} finally {await pap.disconnect();}
+} finally {
+  await pap.disconnect();
+}
 ```
 
 This is a distinct aggregate-record API,not a waveform channel mapping. One immutable registry,`resmedStrProfiles`,exposes **117 roles / 157 exact selected labels**:4 mask,22 respiratory-summary,9 pressure-summary and82 setting roles. Missing roles remain absent. All matching occurrences,including different aliases present together and repeated `Min PS`/`Max PS`,stay in header order;there is no silent first/last occurrence or mode-dependent choice. Known fields remain arrays of native channels rather than guessed scalar values,so unusual samples-per-record are retained. Unknown labels and annotation channels remain in `unmapped` and the complete original record. `labelOccurrence` is zero-based among identical labels in the full header.
@@ -209,28 +261,44 @@ Only exact selected standard-EDF ASCII labels are projected,including source-lis
 ## Cross-file sessions with explicit evidence
 
 ```ts
-const options={
-  strPath:'STR.edf',                    // Or an exact STR_Backup path.
-  strStartDate:'2026-10-01',            // Host-confirmed full date of STR record0.
-  clock:'shared-device-local-civil',   // Host asserts these files share one civil clock.
+const options = {
+  strPath: 'STR.edf', // Or an exact STR_Backup path.
+  strStartDate: '2026-10-01', // Host-confirmed full date of STR record0.
+  clock: 'shared-device-local-civil', // Host asserts these files share one civil clock.
 } as const;
-const report=await card.sessions(options);
-for(const session of report.sessions) {
-  console.log(session.id,session.startSeconds,session.endSeconds,session.files);
+const report = await card.sessions(options);
+for (const session of report.sessions) {
+  console.log(
+    session.id,
+    session.startSeconds,
+    session.endSeconds,
+    session.files,
+  );
 }
-console.log(report.files.map(f=>({path:f.file.path,status:f.status,issue:f.issue})));
+console.log(
+  report.files.map((f) => ({
+    path: f.file.path,
+    status: f.status,
+    issue: f.issue,
+  })),
+);
 ```
 
 For the same finite report through the familiar API:
 
 ```ts
-const pap=createHealthApi({pap:card.sessionsDevice(options)}).device('pap');
+const pap = createHealthApi({ pap: card.sessionsDevice(options) }).device(
+  'pap',
+);
 await pap.start(undefined); // Bounded sequential collection and acknowledged cleanup.
 try {
-  const result=await pap.getProfile();
-  if(result.status==='ok') saveSessionEvidence(result.data.profile,result.raw);
+  const result = await pap.getProfile();
+  if (result.status === 'ok')
+    saveSessionEvidence(result.data.profile, result.raw);
   console.log(pap.api.connection().metadata()); // The same authoritative report shape.
-} finally {await pap.disconnect();}
+} finally {
+  await pap.disconnect();
+}
 ```
 
 `ResmedSessionReport` is evidence on a **host-declared shared local civil clock**,not authenticated device/patient ownership,measured sleep or a UTC timeline. Every start/end is a half-open offset in seconds from `clock.origin` (the supplied STR record0 date at12:00). The supplied full date must match STR's printed date,its header must start at12:00 with86400-second daily records,and it must not be discontinuous. A native record onset that disagrees with its daily ordinal also blocks links;annotation timing is not silently replaced. The date anchor is explicit;no century pivot,DST/timezone conversion or header repair occurs. Ordinal arithmetic works across leap days,centuries and year boundaries without allocating per-sample dates. `str.clockIssue` blocks session links when those clock declarations disagree. The host must select a coherent immutable card/export snapshot and separate clock changes;sequential reads are not an atomic live-SD snapshot.
@@ -251,7 +319,7 @@ The collector retains all selected native STR readings under `str.records`,inclu
 
 `files[].segments` retain all candidate IDs and `associated`, `ambiguous`, `overlap-only` or `unmatched` status. `files[].issue` explains blocked identity,clock,discontinuity,empty-file,missing-annotation or cleanup evidence. The file-level status can also be `partitioned`, `partial` or `blocked`. Native demanded event records remain in `files[].records`;numeric files retain full headers and can be opened through the existing `card.device()` for selected data. `sessions[].files` means the file has at least one associated segment;inspect its segment statuses before using other parts of that file. STR daily summary statistics/settings are not copied onto a session as if they were measured for that session.
 
-`complete:true` means collection finished with acknowledged cleanup,including explicitly blocked/unmatched evidence. It does not mean every file matched. `allFilesAssociated:true` additionally requires at least one selected detail file,all selected files associated/partitioned,and no same-family numeric overlap. Neither flag asserts physical or clinical acceptance. Common setup requires complete collection,consistent report source and clean close receipts;`getProfile()` and its `raw` use the same canonical `ResmedSessionReport` format. No alternate legacy representation is added.
+`complete:true` means collection finished with acknowledged cleanup,including explicitly blocked/unmatched evidence. It does not mean every file matched. `allFilesAssociated:true` additionally requires at least one selected detail file,all selected files associated/partitioned,and no same-family numeric overlap. Neither flag asserts physical or clinical acceptance. Common setup requires complete collection,consistent report source and clean close receipts;`getProfile()` and its `raw` use the same canonical `ResmedSessionReport` format. No alternate earlier representation is added.
 
 `paths` can select exact detail files;the default includes all indexed BRP/TCV/PLD/SAD/SA2/EVE/CSL entries,with empty entries retained as blocked evidence. Unknown/checksum files remain in the card inventory. Backups are never selected or merged automatically. Optional `toleranceSeconds` is an explicit integer0..60,default0,for minute-resolution boundary comparisons;it never changes native endpoints or turns a multi-window candidate into a unique link. Noon-crossing open boundaries,clock changes,discontinuous numeric-record reconstruction,unknown serial formats and unsupported headers remain unresolved instead of being silently repaired.
 
@@ -294,14 +362,24 @@ The host `open(input,signal)` callback pins file ownership and can return `{inpu
 Card entries expose filename-declared `compression:'none'|'gzip'`. Recognized `.edf.gz` files use the same individual,STR,inspection and session handles;no alternate data format or compressed-file alias is needed:
 
 ```ts
-const definition=card.device('DATALOG/20261001_120000_SA2.edf.gz','SA2',[
-  {role:'pulse',signalIndex:0,label:'Pulse.1s'},
-  {role:'oxygenSaturation',signalIndex:1,label:'SpO2.1s'},
-],{gzip:{maxCompressedBytes:8*1024**2,maxDecodedBytes:32*1024**2}});
+const definition = card.device(
+  'DATALOG/20261001_120000_SA2.edf.gz',
+  'SA2',
+  [
+    { role: 'pulse', signalIndex: 0, label: 'Pulse.1s' },
+    { role: 'oxygenSaturation', signalIndex: 1, label: 'SpO2.1s' },
+  ],
+  {
+    gzip: {
+      maxCompressedBytes: 8 * 1024 ** 2,
+      maxDecodedBytes: 32 * 1024 ** 2,
+    },
+  },
+);
 // Register definition with createHealthApi,then start/getHeartRate/getOxygenSaturation/disconnect.
-const header=await card.inspect('STR.edf.gz');
+const header = await card.inspect('STR.edf.gz');
 console.log(header.container.metadata); // Checked gzip trailer CRC32/size,source sizes and fixed raw header/trailer.
-console.log(header.container.raw);      // Complete original gzip bytes,once per source.
+console.log(header.container.raw); // Complete original gzip bytes,once per source.
 ```
 
 Direct `resmedEdfDevice`/`resmedStrDevice` hosts explicitly supply `gzip:{...limits}` when their opener returns compressed data. Generic `connectEdf`/`edfDevice` use the same option. `decodeGzip(input,options,signal)` is available from `health-codec/files/edf-device` for explicit host preparation,returning `{bytes,raw,metadata}`;no second decoder/parser is introduced. Plain files retain demand-driven range reads and `container:{kind:'plain'}` metadata with native `.container().raw===null`.
@@ -319,8 +397,9 @@ SA2 shares the single SAD profile because the pinned loader routes both through 
 Vendor checksum sidecars have one opaque representation:
 
 ```ts
-const evidence=await card.checksum('STR.crc'); // Or Identification.crc/exact detail .crc path.
-if(evidence.complete) saveChecksumEvidence(evidence.data.raw,evidence.companions);
+const evidence = await card.checksum('STR.crc'); // Or Identification.crc/exact detail .crc path.
+if (evidence.complete)
+  saveChecksumEvidence(evidence.data.raw, evidence.companions);
 console.log(evidence.data.verification); // 'unverified-vendor-format'
 ```
 

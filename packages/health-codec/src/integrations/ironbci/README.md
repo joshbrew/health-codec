@@ -8,6 +8,8 @@
 
 Actual SDK playback and descriptor bindings checked. Physical serial, firmware and calibration pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { brainFlowProfileDevice } from "health-codec-node/profiles"
 ~~~

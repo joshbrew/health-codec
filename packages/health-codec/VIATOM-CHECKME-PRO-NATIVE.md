@@ -6,26 +6,33 @@
 import { createHealthApi } from 'health-codec/api';
 import { viatomCheckmeProLogDevice } from 'health-codec/local/viatom';
 
-const glucose = createHealthApi({ glucose: viatomCheckmeProLogDevice(
-  { glucose: true, profile: true },
-  {
-    profile: 'checkme-pro-fixed-records-v1', checksum: 'preserve',
-    selection: { kind: 'glucose', deviceUserId: selectedDeviceUserId },
-    source,
-    native: {
-      profile: 'checkme-pro-classic-v1',
-      device: selectedDevice, expectedDeviceId: selectedDevice.id,
-      expectedInfo: selectedInfoPins,
-      responseCounter: 'preserve', sizeReplyBytes: 4,
+const glucose = createHealthApi({
+  glucose: viatomCheckmeProLogDevice(
+    { glucose: true, profile: true },
+    {
+      profile: 'checkme-pro-fixed-records-v1',
+      checksum: 'preserve',
+      selection: { kind: 'glucose', deviceUserId: selectedDeviceUserId },
+      source,
+      native: {
+        profile: 'checkme-pro-classic-v1',
+        device: selectedDevice,
+        expectedDeviceId: selectedDevice.id,
+        expectedInfo: selectedInfoPins,
+        responseCounter: 'preserve',
+        sizeReplyBytes: 4,
+      },
     },
-  },
-) }).device('glucose');
+  ),
+}).device('glucose');
 await glucose.start(); // INFO pins → selected03/04/05 file → END → owned link close
 try {
   const result = await glucose.getGlucose();
   if (result.status === 'ok') console.log(result.data.glucose.records);
   console.log(glucose.api.connection().acquisition());
-} finally { await glucose.disconnect(); }
+} finally {
+  await glucose.disconnect();
+}
 ```
 
 The host supplies `source`,its authorized selected device,user mapping and exact INFO pins. `selectedInfoPins` requires **SN,Model,SoftwareVer,FileVer,SPCPVer,BranchCode**,all nonempty printable strings with exact equality. There are no product/branch/firmware defaults. `deviceUserId` comes from an explicitly authorized mapping to the device's `usr.dat` IDs;it is not the signed-in app account or `source.targetUserId`. File selection remains `caller-selection-not-verified`,even after device identity is pinned. Unscoped lists do not prove person attribution.
@@ -36,13 +43,16 @@ For Node/native/Capacitor hosting,replace `device` with `openLink(signal,fail)` 
 
 ```ts
 import { createViatomCheckmePro } from 'health-codec/local/viatom';
+
 const pro = createViatomCheckmePro(nativeOptions); // also supplies source
 try {
   await pro.ready;
   const users = await pro.readLog({ kind: 'users' });
   const glucose = await pro.readLog({ kind: 'glucose', deviceUserId: 7 });
   const bytes = await pro.readFile(explicitRecordingName); // opaque original bytes
-} finally { await pro.close(); }
+} finally {
+  await pro.close();
+}
 ```
 
 Native options add `source` to the compact `native` configuration above. `getInfo()` rereads and repins INFO;`metadata()` gives copied cached INFO/source/profile/native response/counter policy/file state. `readLog(selection,options?)` transfers the exact checked [list filename](VIATOM-CHECKME-PRO.md),then validates its row/byte caps with the canonical list preflight. It returns the original download plus typed selection/list metadata. [Recording factories/readers](VIATOM-CHECKME-PRO-RECORDINGS.md) now decode explicitly selected ECG/sleep files through the same compact acquisition. The validation allocates no duplicate full-file buffer and no record objects.

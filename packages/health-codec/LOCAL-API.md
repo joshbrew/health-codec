@@ -76,20 +76,26 @@ native controls remain source-specific. See [the setup guide](DEVICE-ACCESS.md).
 ## Bluetooth heart rate and Bangle.js
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {heartRateDevice, bangleDevice} from 'health-codec/api/local';
+import { createHealthApi } from 'health-codec/api';
+import { heartRateDevice, bangleDevice } from 'health-codec/api/local';
 
-const health = createHealthApi({strap: heartRateDevice(), watch: bangleDevice()});
+const health = createHealthApi({
+  strap: heartRateDevice(),
+  watch: bangleDevice(),
+});
 const strap = health.device('strap');
 
 // Run setup from your connect-button handler; the native browser chooser needs
 // user activation, a secure context and a supported platform.
-const setup = await strap.setup({targetUserId: 'owner', connectionId: 'strap-session'});
+const setup = await strap.setup({
+  targetUserId: 'owner',
+  connectionId: 'strap-session',
+});
 if (setup.status === 'ready') {
   const result = await strap.getHeartRate();
   if (result.status === 'ok') {
-    result.data.heartRate.hr;             // sensor BPM
-    result.data.heartRate.rrIntervalsMs;  // Float64Array, empty when absent
+    result.data.heartRate.hr; // sensor BPM
+    result.data.heartRate.rrIntervalsMs; // Float64Array, empty when absent
     result.data.heartRate.sensorContact; // detected / not-detected / not-supported
     result.raw === result.data.heartRate; // true; no extra payload copy
   }
@@ -97,21 +103,26 @@ if (setup.status === 'ready') {
 await strap.disconnect();
 
 const watch = health.device('watch');
-const watchSetup = await watch.setup({targetUserId: 'owner', connectionId: 'watch-session'});
+const watchSetup = await watch.setup({
+  targetUserId: 'owner',
+  connectionId: 'watch-session',
+});
 if (watchSetup.status === 'ready') {
   try {
     for await (const result of watch.stream('ppg')) {
       if (result.status !== 'ok') break;
       const batch = result.data.ppg;
-      batch.stream;              // 'ppg'
-      batch.channels[0].key;     // 'raw' | 'filt' | 'bpm' | 'confidence'
-      batch.timestampsMs;        // callback-relative watch milliseconds
+      batch.stream; // 'ppg'
+      batch.channels[0].key; // 'raw' | 'filt' | 'bpm' | 'confidence'
+      batch.timestampsMs; // callback-relative watch milliseconds
       // Process this batch before asking for the next one.
       break; // Normal iterator return waits for native stop, retaining the link.
     }
     watch.api.lastStopResult?.discardedSamples;
     await watch.api.connection().ping(); // original typed Bangle method
-  } finally { await watch.disconnect(); }
+  } finally {
+    await watch.disconnect();
+  }
 }
 ```
 
@@ -144,30 +155,41 @@ device/transport if asynchronous host authorization would outlast user activatio
 ## Threaded serial and raw electrical/optical data
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {serialDevice} from 'health-codec/api/local';
+import { createHealthApi } from 'health-codec/api';
+import { serialDevice } from 'health-codec/api/local';
 
-const health = createHealthApi({optical: serialDevice(['ppg'])});
+const health = createHealthApi({ optical: serialDevice(['ppg']) });
 const optical = health.device('optical');
 const setup = await optical.setup({
-  targetUserId: 'owner', connectionId: 'optical-session', deviceId: 'my-port',
-  open: {baudRate: 115200}, profile: 'interleaved',
+  targetUserId: 'owner',
+  connectionId: 'optical-session',
+  deviceId: 'my-port',
+  open: { baudRate: 115200 },
+  profile: 'interleaved',
   settings: {
-    sampleRateHz: 100, format: 'int16', littleEndian: true,
-    channels: [{key: 'red', unit: 'count'}, {key: 'infrared', unit: 'count'}],
+    sampleRateHz: 100,
+    format: 'int16',
+    littleEndian: true,
+    channels: [
+      { key: 'red', unit: 'count' },
+      { key: 'infrared', unit: 'count' },
+    ],
   },
-  batchSamples: 64, maxInFlight: 1,
+  batchSamples: 64,
+  maxInFlight: 1,
 });
 if (setup.status === 'ready') {
   try {
     const result = await optical.getPpg();
     if (result.status === 'ok') {
-      result.data.ppg.channels;   // full ProcessedBlock, never guessed channel subsets
+      result.data.ppg.channels; // full ProcessedBlock, never guessed channel subsets
       result.data.ppg.processing; // invalid samples, transforms, unit/latency diagnostics
-      result.data.ppg.clockId;    // native worker clock label
+      result.data.ppg.clockId; // native worker clock label
       result.raw === result.data.ppg;
     }
-  } finally { await optical.disconnect(); }
+  } finally {
+    await optical.disconnect();
+  }
 }
 ```
 
@@ -304,11 +326,13 @@ Its native idle lease and actual watch permissions/arming remain authoritative.
 Node import, never part of a browser bundle. Example:
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {brainFlowDevice, lslDevice} from 'health-codec-node/api';
+import { createHealthApi } from 'health-codec/api';
+import { brainFlowDevice, lslDevice } from 'health-codec-node/api';
 
 const health = createHealthApi({
-  board: brainFlowDevice({eeg:{preset:0,channels:['row:1','row:2']}}),
+  board: brainFlowDevice({
+    eeg: { preset: 0, channels: ['row:1', 'row:2'] },
+  }),
   inlet: lslDevice(['events']),
 });
 // Real native options: explicit SDK path, host-authorized source identity,
@@ -317,9 +341,9 @@ await health.device('board').setup(boardOptions);
 const result = await health.device('board').getEeg();
 if (result.status === 'ok') {
   result.data.eeg.channels; // explicitly selected rows, sharing native arrays
-  result.raw.channels;     // every original row, including counters/marker/clock
-  result.raw.timestamps;   // original native seconds, unchanged
-  result.raw.native;       // occupancy/saturation; exact dropped count stays null
+  result.raw.channels; // every original row, including counters/marker/clock
+  result.raw.timestamps; // original native seconds, unchanged
+  result.raw.native; // occupancy/saturation; exact dropped count stays null
 }
 await health.close();
 ```

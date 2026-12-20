@@ -8,6 +8,8 @@
 
 Independent local formats and synthetic cloud/polling/export checks. Actual models, firmware, OAuth and scopes acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { polarAccessLinkDevice } from "health-codec/api/sources"
 import { polarDevice } from "health-codec/api/local-sources"
@@ -45,9 +47,14 @@ The implementation is tested with synthetic protocol fixtures and transport simu
 import { connectPolar } from 'health-codec/local/polar';
 import { createBrowserSignalProcessor } from 'health-codec/browser';
 
-const dsp = createBrowserSignalProcessor({ channels: {
-  ecg: [{ type: 'bandpass-range', lowHz: 0.5, highHz: 40, order: 4 }]
-} }, { maxInFlight: 1 });
+const dsp = createBrowserSignalProcessor(
+  {
+    channels: {
+      ecg: [{ type: 'bandpass-range', lowHz: 0.5, highHz: 40, order: 4 }],
+    },
+  },
+  { maxInFlight: 1 },
+);
 await dsp.ready;
 
 // Invoke connectPolar directly inside a user's click handler to open the chooser.
@@ -60,13 +67,17 @@ const sensor = await connectPolar({
     consumeLocally(processed);
   },
   onError: showError,
-  onDisconnect: showDisconnect
+  onDisconnect: showDisconnect,
 });
 // Connecting does not start a stream.
 console.log(sensor.features);
 const advertised = await sensor.settings('ecg');
 // Example only: the host must let the user select values from `advertised`.
-await sensor.start({ measurement: 'ecg', sampleRateHz: 130, resolutionBits: 14 });
+await sensor.start({
+  measurement: 'ecg',
+  sampleRateHz: 130,
+  resolutionBits: 14,
+});
 // Later:
 await sensor.stop('ecg');
 await sensor.close();
@@ -105,11 +116,13 @@ The [extended format inventory](../../../polar-local-coverage.json) pins officia
 
 ```js
 import { connectPolar } from 'health-codec/local/polar';
+
 const sensor = await connectPolar({
-  targetUserId, connectionId,
+  targetUserId,
+  connectionId,
   onBlock: consumeUniformSignals,
   onPpi: consumeNativeIntervals,
-  onPpgMetadata: recordNativeMetadata
+  onPpgMetadata: recordNativeMetadata,
 });
 if (sensor.features.ppiSupported) await sensor.startPpi();
 // Later: await sensor.stopPpi(); await sensor.close();

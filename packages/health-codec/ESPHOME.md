@@ -6,12 +6,21 @@
 import { createHealthApi } from 'health-codec/api';
 import { esphomeWebDevice } from 'health-codec/local/esphome/web';
 
-const node = createHealthApi({node:esphomeWebDevice({
-  heartRate:{domain:'sensor',name:'Pulse',device:'Bed 1'},
-  activity:{domain:'binary_sensor',name:'Movement'},
-  sleep:{domain:'text_sensor',name:'Sleep'},
-},{url:'http://bedroom.local',allowInsecureLocal:true,targetUserId,connectionId})})
-  .device('node');
+const node = createHealthApi({
+  node: esphomeWebDevice(
+    {
+      heartRate: { domain: 'sensor', name: 'Pulse', device: 'Bed 1' },
+      activity: { domain: 'binary_sensor', name: 'Movement' },
+      sleep: { domain: 'text_sensor', name: 'Sleep' },
+    },
+    {
+      url: 'http://bedroom.local',
+      allowInsecureLocal: true,
+      targetUserId,
+      connectionId,
+    },
+  ),
+}).device('node');
 
 await node.start({});
 const r = await node.getHeartRate();
@@ -54,12 +63,16 @@ Known optional metadata includes `domain`,`name`,`device`,`icon`,`entity_categor
 
 ```ts
 import { createEsphomeWebClient } from 'health-codec/local/esphome/web';
-const client = createEsphomeWebClient({
-  pulse:{domain:'sensor',name:'Pulse',device:'Bed 1'},
-  setpoint:{domain:'number',name:'Setpoint'},
-}, options);
+
+const client = createEsphomeWebClient(
+  {
+    pulse: { domain: 'sensor', name: 'Pulse', device: 'Bed 1' },
+    setpoint: { domain: 'number', name: 'Setpoint' },
+  },
+  options,
+);
 const pulse = await client.getEntity('pulse');
-const selected = await client.getAll({detail:'all'});
+const selected = await client.getAll({ detail: 'all' });
 await client.close();
 ```
 
@@ -75,7 +88,10 @@ An unauthenticated web server needs no credential parameter. For an explicitly c
 
 ```ts
 import { esphomeWebBasicAuthorization } from 'health-codec/local/esphome/web';
-await node.start({authorization:esphomeWebBasicAuthorization(username,password)});
+
+await node.start({
+  authorization: esphomeWebBasicAuthorization(username, password),
+});
 ```
 
 Keep credentials in the host's credential flow. A configured `authorization` cannot also be overridden at setup;server/entity selection cannot be changed through setup/read requests. The header helper preserves UTF8 and the native username/password separator;it is not auth discovery or a downgrade from Digest/Noise. It is sent only to the pinned endpoint,never in URLs,readings or errors. Read-only library methods do not make an unrestricted node account read-only on the device.
@@ -100,14 +116,20 @@ The optional existing authenticated Node server worker can register this same de
 import { createHealthApi, consumeHealthStream } from 'health-codec/api';
 import { esphomeEventDevice } from 'health-codec/local/esphome/events';
 
-const live = createHealthApi({node:esphomeEventDevice({
-  heartRate:{domain:'sensor',name:'Pulse',device:'Bed 1'},
-  sleep:{domain:'text_sensor',name:'Sleep'},
-},{url:'https://node.example',targetUserId,connectionId})}).device('node');
+const live = createHealthApi({
+  node: esphomeEventDevice(
+    {
+      heartRate: { domain: 'sensor', name: 'Pulse', device: 'Bed 1' },
+      sleep: { domain: 'text_sensor', name: 'Sleep' },
+    },
+    { url: 'https://node.example', targetUserId, connectionId },
+  ),
+}).device('node');
 await live.start({});
 const current = await live.getHeartRate(); // Latest observed state,or wait for first.
-await consumeHealthStream(live.stream('heartRate',{}), async reading => {
-  if (reading.status === 'ok') await save(reading.data.heartRate,reading.raw);
+await consumeHealthStream(live.stream('heartRate', {}), async (reading) => {
+  if (reading.status === 'ok')
+    await save(reading.data.heartRate, reading.raw);
   // Return false to finish this subscription;disconnect owns acquisition cleanup.
 });
 await live.disconnect();
@@ -121,14 +143,23 @@ For full native access:
 
 ```ts
 import { connectEsphomeEvents } from 'health-codec/local/esphome/events';
-const c = await connectEsphomeEvents({
-  pulse:{domain:'sensor',name:'Pulse'},
-  setpoint:{domain:'number',name:'Setpoint'},
-},{...options,includeLogs:true},{
-  filter:event => event.kind === 'state' || event.kind === 'log',
-  push:async event => { await save(event); },
-  fail:error => { report(error.code); },
-});
+
+const c = await connectEsphomeEvents(
+  {
+    pulse: { domain: 'sensor', name: 'Pulse' },
+    setpoint: { domain: 'number', name: 'Setpoint' },
+  },
+  { ...options, includeLogs: true },
+  {
+    filter: (event) => event.kind === 'state' || event.kind === 'log',
+    push: async (event) => {
+      await save(event);
+    },
+    fail: (error) => {
+      report(error.code);
+    },
+  },
+);
 const pulse = await c.current('pulse'); // number|null
 const setting = c.entity('setpoint'); // string value if observed
 const config = c.configuration();

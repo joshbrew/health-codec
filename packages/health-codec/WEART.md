@@ -7,11 +7,21 @@ Priority10, WEART stages1–4/4 software baseline implemented: independent typed
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { weartDevice } from 'health-codec-node/weart/device';
-const api = createHealthApi({ glove: weartDevice({
-  model: 'pro', macAddress: 'EXACT-NATIVE-MAC-TEXT', handSide: 'RIGHT',
-  endpointRawAccess: true,
-  source: { targetUserId: 'user-1', connectionId: 'session-1', deviceId: 'weart-endpoint' },
-}) });
+
+const api = createHealthApi({
+  glove: weartDevice({
+    model: 'pro',
+    macAddress: 'EXACT-NATIVE-MAC-TEXT',
+    handSide: 'RIGHT',
+    endpointRawAccess: true,
+    source: {
+      targetUserId: 'user-1',
+      connectionId: 'session-1',
+      deviceId: 'weart-endpoint',
+    },
+  }),
+});
+
 const glove = await api.start('glove', {});
 const motion = await glove.getAccelerometer();
 const nativeStatus = await glove.api.currentNative('WEART_TD_PRO_STATUS');
@@ -24,15 +34,24 @@ Construction is inert. setup({middlewareReady:false}) returns bridge instruction
 ## Finite owned controls
 
 ~~~js
-const api = createHealthApi({ glove: weartDevice({
-  model: 'g1', macAddress: 'EXACT-NATIVE-MAC-TEXT', handSide: 'LEFT',
-  endpointRawAccess: true,
-  source: { targetUserId: 'user-1', connectionId: 'session-1', deviceId: 'weart-endpoint' },
-  controls: {
-    exclusiveEndpoint: true,
-    output: { maxHoldMs: 1000, force: { maxAbs: [0.3, 0, 0] } },
-  },
-}) });
+const api = createHealthApi({
+  glove: weartDevice({
+    model: 'g1',
+    macAddress: 'EXACT-NATIVE-MAC-TEXT',
+    handSide: 'LEFT',
+    endpointRawAccess: true,
+    source: {
+      targetUserId: 'user-1',
+      connectionId: 'session-1',
+      deviceId: 'weart-endpoint',
+    },
+    controls: {
+      exclusiveEndpoint: true,
+      output: { maxHoldMs: 1000, force: { maxAbs: [0.3, 0, 0] } },
+    },
+  }),
+});
+
 const glove = await api.start('glove', {});
 const receipt = await glove.command('output', {
   holdMs: 100,
@@ -76,11 +95,16 @@ For explicit startup/feed/calibration workflows,set only the intended globalComm
 close/abort/watchdog makes bounded stop/paired-global cleanup attempts before destroying the socket. Cleanup has a reserved write path even after the parent sets its cancelled lifetime flag. If stop fails,connection loss/identity drift/stale or malformed source state makes ownership uncertain,or a worker exits without a final clean state,the endpoint is quarantined for controlled reopening. Identity drift remains uncertain even when local stop bytes were written,because hand-addressed commands cannot prove which physical MAC received the stop. Read-only inspection remains available. No automatic reconnect,reset,quarantine eviction or silent retry is performed.
 
 ~~~js
-import { weartEndpointState, recoverWeartEndpoint } from 'health-codec-node/weart/session';
+import {
+  weartEndpointState,
+  recoverWeartEndpoint,
+} from 'health-codec-node/weart/session';
+
 const state = weartEndpointState({ host: '127.0.0.1', port: 13031 });
 // After the owner has exited AND the host has externally verified reset/stop:
 recoverWeartEndpoint({
-  host: '127.0.0.1', port: 13031,
+  host: '127.0.0.1',
+  port: 13031,
   quarantineId: state.quarantine.id,
   externalResetConfirmed: true,
 });
@@ -116,10 +140,17 @@ Common streams receive every matching future reading through the existing held-c
 
 ~~~js
 import { connectWeartDevice } from 'health-codec-node/weart/session';
+
 const session = await connectWeartDevice({
-  model: 'g1', macAddress: 'EXACT-NATIVE-MAC-TEXT', handSide: 'LEFT',
+  model: 'g1',
+  macAddress: 'EXACT-NATIVE-MAC-TEXT',
+  handSide: 'LEFT',
   endpointRawAccess: true,
-  source: { targetUserId: 'user-1', connectionId: 'session-1', deviceId: 'weart-endpoint' },
+  source: {
+    targetUserId: 'user-1',
+    connectionId: 'session-1',
+    deviceId: 'weart-endpoint',
+  },
   onRecord: async (record, connection) => {
     await yourBoundedPipeline(record.frame, record.source);
   },
@@ -147,33 +178,56 @@ api.connection() exposes the typed selected native owner,snapshot,current cache 
 The existing shared server uses the same device factory. A trusted host pins endpoint,model,exact inventory,whole-endpoint raw access and optional control policy;the authenticated context supplies source attribution. Remote setup input cannot override them. Native `.api`,socket addresses and recovery remain host-only. Remote commands need an independent explicit allowlist;granting a host output channel does not expose that command over the network. Default registration exposes no commands. A read-only native owner still refuses output even if a host accidentally allowlists it:common commands return `status:'source-error',code:'unsupported'` without positive writes.
 
 ~~~js
-import { exposeHealthDevice, startHealthDemoWorker } from 'health-codec-node/server';
+import {
+  exposeHealthDevice,
+  startHealthDemoWorker,
+} from 'health-codec-node/server';
 import { weartDevice } from 'health-codec-node/weart/device';
 
 // In your trusted devices.mjs module,inside the acquisition worker:
 export function createDevices(context) {
   const { transport, ...source } = context.source('glove', 'native');
-  return { glove: exposeHealthDevice(weartDevice({
-    source,model:'g1',macAddress:'EXACT-REPORTED-MAC',handSide:'LEFT',
-    endpointRawAccess:true,
-  }), {}, { onReading: async (reading, identity) => {
-    // Your host-owned consent/storage/business logic;awaited,with exact typed raw data.
-  } }) };
+  return {
+    glove: exposeHealthDevice(
+      weartDevice({
+        source,
+        model: 'g1',
+        macAddress: 'EXACT-REPORTED-MAC',
+        handSide: 'LEFT',
+        endpointRawAccess: true,
+      }),
+      {},
+      {
+        onReading: async (reading, identity) => {
+          // Your host-owned consent/storage/business logic;awaited,with exact typed raw data.
+        },
+      },
+    ),
+  };
 }
 // In the host entry,not the factory module:
 const host = await startHealthDemoWorker({
-  moduleUrl:new URL('./devices.mjs',import.meta.url),ownerId:'owner',
-  deviceIds:['glove'],resourceKeys:{glove:'weart:127.0.0.1/13031'},
-  sockets:false,allowedOrigins:[],
+  moduleUrl: new URL('./devices.mjs', import.meta.url),
+  ownerId: 'owner',
+  deviceIds: ['glove'],
+  resourceKeys: { glove: 'weart:127.0.0.1/13031' },
+  sockets: false,
+  allowedOrigins: [],
 });
 ~~~
 
 ~~~js
-import { connectHealthServer, healthSocketTransport } from 'health-codec/api/remote';
-const remote = await connectHealthServer(host.url,{token:host.token});
-const glove = await remote.start('glove',{});
-const reading = await glove.getAccelerometer({timeoutMs:2000});
-await remote.close();await host.close();
+import {
+  connectHealthServer,
+  healthSocketTransport,
+} from 'health-codec/api/remote';
+
+const remote = await connectHealthServer(host.url, { token: host.token });
+
+const glove = await remote.start('glove', {});
+const reading = await glove.getAccelerometer({ timeoutMs: 2000 });
+await remote.close();
+await host.close();
 // Optional socket route instead of HTTP:
 // connectHealthServer(healthSocketTransport(wsUrl+'/socket',{token}));
 ~~~
@@ -183,7 +237,14 @@ TypeScript callers can supply `connectHealthServer<{glove:ReturnType<typeof wear
 For a runnable JSON-configured demo,use `node packages/health-codec-node/examples/weart-server.mjs host-config.json owner-id`. Minimal host config:
 
 ~~~json
-{"device":{"model":"g1","macAddress":"EXACT-REPORTED-MAC","handSide":"LEFT","endpointRawAccess":true}}
+{
+  "device": {
+    "model": "g1",
+    "macAddress": "EXACT-REPORTED-MAC",
+    "handSide": "LEFT",
+    "endpointRawAccess": true
+  }
+}
 ~~~
 
 The demo snapshots this trusted JSON into its private worker module URL,validates it before starting the host,and reserves the canonical entire endpoint. Editing the file cannot retarget an existing broker. To expose finite feedback,add `device.controls` from the earlier policy example and a separate top-level `"commands":["output","stop"]`;`sendControl` is another explicit opt-in. The JSON demo cannot express functions;use a custom factory for `onRecord`/`onReading` or application logic. It binds loopback,prints an ephemeral local token,starts no acquisition until requested,and loads no optional backend. For browser access,set explicit allowed origins in your host;the CLI permits none by default. The optional socket backend requires explicitly installed `ws`;HTTP uses Node builtins only. Existing `createHealthService.request(auth,sessionId,command)` and `createHealthRequestHandler` adapt the same registry to your HTTP/socket framework without a second device coordinator.
@@ -196,14 +257,23 @@ The service broker keeps the endpoint quarantined across session-worker destruct
 
 ~~~js
 import { connectWeartTcp } from 'health-codec-node/weart';
+
 const connection = await connectWeartTcp({
-  source: { targetUserId: 'user-1', connectionId: 'session-1', deviceId: 'local-weart-endpoint' },
+  source: {
+    targetUserId: 'user-1',
+    connectionId: 'session-1',
+    deviceId: 'local-weart-endpoint',
+  },
   signal: appLifetime.signal,
 }); // native default127.0.0.1:13031;no startup commands or polling
 try {
-  await connection.sendQuery({ type: 'DEVICES_GET_STATUS', ts: Date.now() });
+  await connection.sendQuery({
+    type: 'DEVICES_GET_STATUS',
+    ts: Date.now(),
+  });
   for await (const batch of connection) {
-    for (const frame of batch.frames) await onNativeFrame(frame, batch.source);
+    for (const frame of batch.frames)
+      await onNativeFrame(frame, batch.source);
   }
 } finally {
   await connection.close();
@@ -244,11 +314,16 @@ stats() provides delivery counts,pending lane counts and worker identity without
 
 ~~~js
 import { WeartDecoder } from 'health-codec/local/weart';
+
 const decoder = new WeartDecoder();
 for await (const bytes of appOwnedByteStream) {
   for (const frame of decoder.push(bytes)) {
     const message = frame.message;
-    if (message.known && message.format === 'json' && message.type === 'RAW_DATA_TD_PRO') {
+    if (
+      message.known &&
+      message.format === 'json' &&
+      message.type === 'RAW_DATA_TD_PRO'
+    ) {
       await onSample(message.data, frame.rawBytes, frame.rawText);
     } else {
       await onNativeEvent(frame);
@@ -290,10 +365,15 @@ G1 and Pro raw types are distinct. Pro has no declared timeOfFlight or analog fo
 ## Encode commands without executing them
 
 ~~~js
-import { encodeWeartCommand, weartCommandScope, weartTextures } from 'health-codec/local/weart';
+import {
+  encodeWeartCommand,
+  weartCommandScope,
+  weartTextures,
+} from 'health-codec/local/weart';
+
 const command = { type: 'MW_GET_STATUS', ts: Date.now() };
 const bytes = encodeWeartCommand(command); // complete UTF-8 record ending with tilde
-const scope = weartCommandScope(command);  // query; classification is not authorization
+const scope = weartCommandScope(command); // query; classification is not authorization
 // An app-owned executor decides whether and when to write bytes.
 ~~~
 

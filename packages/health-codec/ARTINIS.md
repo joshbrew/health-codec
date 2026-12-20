@@ -9,16 +9,20 @@
 ```js
 import { artinisDevice } from 'health-codec-node/artinis';
 import { createHealthApi } from 'health-codec/api';
+
 const head = createHealthApi({
   head: artinisDevice(observedProfile, {
     native: { libraryPath, source: approvedSource, batchSamples: 128 },
   }),
 }).device('head');
 await head.start({});
+
 try {
   const r = await head.getNirs();
   if (r.status === 'ok') consume(r.data.nirs, r.raw);
-} finally { await head.disconnect(); }
+} finally {
+  await head.disconnect();
+}
 ```
 
 `observedProfile` is the same explicit Artinis config used by the core route below. The Node facade fixes exact UID and `includeXml:true`,and snapshots library/source/native limits at construction. Setup is empty;client setup cannot replace the library path,participant or selector. It creates one existing isolated liblsl child on start;imports/construction do not load a library or download it. OxySoft/Brite Connect must publish the authorized stream separately. Optional publisher pins are checked exactly as in the core route. `source` is the host-approved SourceIdentity,not inferred from XML or software name.
@@ -29,6 +33,7 @@ Native options are `libraryPath`, `source`, `batchSamples` (default128,1..2048),
 
 ```js
 import { artinisGatewayDevice } from 'health-codec/local/artinis';
+
 const head = createHealthApi({
   head: artinisGatewayDevice(observedProfile, {
     gateway: { url: approvedGatewayUrl, token, streamId: approvedStreamId },
@@ -44,18 +49,28 @@ Host configuration pins gateway URL/token/stream choice before start;empty setup
 
 ```js
 import { artinisSnirfDevice } from 'health-codec-node/artinis/snirf';
+
 const recording = createHealthApi({
   recording: artinisSnirfDevice({
-    path: approvedAbsolutePath, subject: '/nirs1', series: '/nirs1/data1',
-    expected: { subjectId: approvedNativeSubjectId, metaDataTags: observedTags },
+    path: approvedAbsolutePath,
+    subject: '/nirs1',
+    series: '/nirs1/data1',
+    expected: {
+      subjectId: approvedNativeSubjectId,
+      metaDataTags: observedTags,
+    },
     batchRows: 1024,
   }),
 }).device('recording');
 await recording.start({});
+
 try {
-  for await (const r of recording.stream('nirs')) consume(r.data.nirs, r.raw);
+  for await (const r of recording.stream('nirs'))
+    consume(r.data.nirs, r.raw);
   // Native selected-subject access:recording.api.connection().readAux/readStim/readDataset.
-} finally { await recording.disconnect(); }
+} finally {
+  await recording.disconnect();
+}
 ```
 
 This is canonical standard SNIRF1.0/1.1 reading for an explicitly host-attested export,not a proprietary `.oxy3/.oxy4` parser or a claim that every historical Artinis export conforms. OxySoft4/Brite Connect list SNIRF export separately from live LSL. `expected.subjectId` pins the exact native `SubjectID`;optional observed string tags provide additional host checks. Metadata is not authorization. Map the authenticated user to that native ID/file in the host. Multi-subject files require an exact subject path;ambiguous or mismatching identity fails and disposes the recording before waveform access. No guessed manufacturer tag or first-subject fallback is added.
@@ -76,13 +91,23 @@ import { createHealthApi } from 'health-codec/api';
 
 // Host selects an authorized source and captures its actual native descriptor.
 const head = createHealthApi({
-  head: artinisDevice({
-    uid: observed.metadata.uid,
-    channels: [{ key: actualKey, unit: actualUnit, quantity: 'oxyHemoglobin' }],
-    publisher: { software: 'OxySoft', version: installedVersion, descriptor: observed },
-  }, { connect: (setup, signal) => openOwnedLslConnection(setup, signal) }),
+  head: artinisDevice(
+    {
+      uid: observed.metadata.uid,
+      channels: [
+        { key: actualKey, unit: actualUnit, quantity: 'oxyHemoglobin' },
+      ],
+      publisher: {
+        software: 'OxySoft',
+        version: installedVersion,
+        descriptor: observed,
+      },
+    },
+    { connect: (setup, signal) => openOwnedLslConnection(setup, signal) },
+  ),
 }).device('head');
 await head.start(approvedSetup);
+
 try {
   const r = await head.getNirs();
   if (r.status === 'ok') consume(r.data.nirs, r.raw);

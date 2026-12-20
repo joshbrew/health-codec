@@ -8,6 +8,8 @@
 
 Synthetic NumPy, framing and worker proof. Actual ARRUS runtime, GPU and scanner acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { arrusDevice } from "health-codec/clinical/arrus"
 import { arrusDevice } from "health-codec-node/arrus"
@@ -37,8 +39,9 @@ import { arrusDevice } from 'health-codec-node/arrus';
 import { ultrasoundSamples } from 'health-codec/clinical/arrus';
 
 const api = createHealthApi({ ultrasound: arrusDevice() });
+
 const device = await api.start('ultrasound', {
-  endpoint: { security: 'plain', host: '127.0.0.1', port: 9101 }
+  endpoint: { security: 'plain', host: '127.0.0.1', port: 9101 },
 });
 const result = await device.getImaging();
 if (result.status === 'ok' && result.data.imaging) {
@@ -61,6 +64,7 @@ Locate the bundled sender without importing any backend:
 
 ```js
 import { arrusExporterPath } from 'health-codec-node/arrus';
+
 // Give this path to the existing Python app, or explicitly add its directory to PYTHONPATH.
 ```
 
@@ -127,12 +131,15 @@ Trusted local module:
 
 ```js
 import { arrusDevice } from 'health-codec-node/arrus';
+
 export function createDevices() {
   return {
     ultrasound: {
       device: arrusDevice(),
-      setup: { endpoint: { security: 'plain', host: '127.0.0.1', port: 9101 } }
-    }
+      setup: {
+        endpoint: { security: 'plain', host: '127.0.0.1', port: 9101 },
+      },
+    },
   };
 }
 ```

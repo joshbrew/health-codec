@@ -8,6 +8,8 @@
 
 IDL/source/queue and synthetic process/HTTP checks. Actual DDS/vendor/clinical-site acceptance and runtime selection required.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { openIceDevice } from "health-codec/clinical/openice"
 import { openIceDevice } from "health-codec-node/openice"
@@ -28,15 +30,19 @@ Core: `health-codec/clinical/openice`. Optional process backend: `health-codec-n
 ## Minimal device workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {openIceDevice} from 'health-codec-node/openice';
+import { createHealthApi } from 'health-codec/api';
+import { openIceDevice } from 'health-codec-node/openice';
 
-const monitor = createHealthApi({monitor: openIceDevice({readers: {
-  heartRate: {topic: 'Numeric', metricIds: ['MDC_ECG_HEART_RATE']},
-  ecg: {topic: 'SampleArray', metricIds: ['MDC_ECG_LEAD_II']},
-  devices: {topic: 'DeviceIdentity'},
-  events: {topic: 'TechnicalAlert'},
-}})}).device('monitor');
+const monitor = createHealthApi({
+  monitor: openIceDevice({
+    readers: {
+      heartRate: { topic: 'Numeric', metricIds: ['MDC_ECG_HEART_RATE'] },
+      ecg: { topic: 'SampleArray', metricIds: ['MDC_ECG_LEAD_II'] },
+      devices: { topic: 'DeviceIdentity' },
+      events: { topic: 'TechnicalAlert' },
+    },
+  }),
+}).device('monitor');
 
 await monitor.setup({
   pythonPath: '/absolute/path/to/your/python',
@@ -44,10 +50,11 @@ await monitor.setup({
   partitions: ['your-explicit-partition'],
   uniqueDeviceIdentifier: 'your-selected-device-udi',
 });
-const result = await monitor.getEcg({waitMs: 1000});
+const result = await monitor.getEcg({ waitMs: 1000 });
 if (result.status === 'ok') {
   for (const sample of result.data.ecg.samples) {
-    if (sample.data) console.log(sample.data.frequency, sample.data.values.length);
+    if (sample.data)
+      console.log(sample.data.frequency, sample.data.values.length);
     else console.log(sample.info.instance_state); // lifecycle event;no stale waveform
   }
 }
@@ -63,17 +70,23 @@ Every declared metric owns an independent DDS reader/cache/content filter. A hea
 ## Direct native gateway methods
 
 ```js
-import {connectOpenIce, openIceRequirements} from 'health-codec-node/openice';
+import {
+  connectOpenIce,
+  openIceRequirements,
+} from 'health-codec-node/openice';
+
 const connection = await connectOpenIce({
-  pythonPath, domainId: 15, partitions: ['selected-partition'],
+  pythonPath,
+  domainId: 15,
+  partitions: ['selected-partition'],
   uniqueDeviceIdentifier: selectedUdi,
   readers: {
-    numerics: {topic: 'Numeric'},
-    waveforms: {topic: 'SampleArray'},
-    alerts: {topic: 'PatientAlert'},
+    numerics: { topic: 'Numeric' },
+    waveforms: { topic: 'SampleArray' },
+    alerts: { topic: 'PatientAlert' },
   },
 });
-const batch = await connection.take('waveforms', {waitMs: 1000});
+const batch = await connection.take('waveforms', { waitMs: 1000 });
 const writers = await connection.matchedPublications('waveforms');
 console.log(connection.backend.version, writers.length);
 await connection.close();
@@ -107,7 +120,7 @@ All **39 definitions** in the pinned IDL have generated types and native field h
 
 Patient readers additionally require `patientMrn`. No UDI→MRN relationship is inferred. TimeSync readers select records where the explicit UDI is source or recipient. Text/icon contents are never rendered or executed. Declared target names are informational, not commands to connect serial ports. Control/objective/program types are inspectable in the complete IDL model but no such reader or writer can be created through this gateway. Infusion-status support does not imply pump control, medical calibration or clinical validation.
 
-`openIceTypeModel` exposes the frozen definition tree, bounds, field order and key annotations without loading a backend. `openIceTopics` lists the allowed read topics. The original source's `@key` annotations are authoritative here: for example, SampleArray includes `vendor_metric_id`, even though its old `#pragma keylist` omits it; several other legacy pragmas contain inconsistent field names. The independent upstream type-XML comparison checks fields, keys, enums, alias widths and bounds.
+`openIceTypeModel` exposes the frozen definition tree, bounds, field order and key annotations without loading a backend. `openIceTopics` lists the allowed read topics. The original source's `@key` annotations are authoritative here: for example, SampleArray includes `vendor_metric_id`, even though its old `#pragma keylist` omits it; several other earlier pragmas contain inconsistent field names. The independent upstream type-XML comparison checks fields, keys, enums, alias widths and bounds.
 
 ## Raw snapshots, clocks and lifecycle
 

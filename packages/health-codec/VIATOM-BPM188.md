@@ -7,20 +7,40 @@ BPM-188 uses its own Bluetooth service,framing/checksum and two-user history tra
 ## Common live workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomBpm188Device} from 'health-codec/local/viatom/bpm188';
+import { createHealthApi } from 'health-codec/api';
+import { viatomBpm188Device } from 'health-codec/local/viatom/bpm188';
 
-const options={profile:'bpm188-sdk139',device:authorizedDevice,
-  expectedDeviceId:authorizedDevice.id,expectedVersion:knownNativeFirmwareBytes,
-  source:{targetUserId:'owner',connectionId:'visit',
-    deviceId:authorizedDevice.id,transport:'bluetooth'},deviceUserId:1};
-const cuff=createHealthApi({cuff:viatomBpm188Device(
-  {pressure:true,bloodPressure:true,heartRate:true,events:true,profile:true},options,
-)}).device('cuff');
+const options = {
+  profile: 'bpm188-sdk139',
+  device: authorizedDevice,
+  expectedDeviceId: authorizedDevice.id,
+  expectedVersion: knownNativeFirmwareBytes,
+  source: {
+    targetUserId: 'owner',
+    connectionId: 'visit',
+    deviceId: authorizedDevice.id,
+    transport: 'bluetooth',
+  },
+  deviceUserId: 1,
+};
+const cuff = createHealthApi({
+  cuff: viatomBpm188Device(
+    {
+      pressure: true,
+      bloodPressure: true,
+      heartRate: true,
+      events: true,
+      profile: true,
+    },
+    options,
+  ),
+}).device('cuff');
 await cuff.start({}); // Subscribe,request INFO and check firmware;no clock/measurement write.
 try {
-  for await(const r of cuff.stream('events'))await consume(r.raw);
-} finally {await cuff.disconnect();}
+  for await (const r of cuff.stream('events')) await consume(r.raw);
+} finally {
+  await cuff.disconnect();
+}
 ```
 
 Provide exactly one already granted browser/Capacitor-compatible `device` or owned host `openLink(signal,fail)`. There is no chooser,scan,SDK installation,account login or automatic polling. Definitions capture source,firmware bytes and selected user bank before connecting. Native INFO checks the two **unsigned** firmware bytes;separate SDK signed-byte views remain available. Metadata matching is not hardware attestation. The application owns patient/device authorization and the active participant association.
@@ -59,18 +79,30 @@ The inspected SDK has insufficient dispatch length guards and a helper that incl
 ## Complete,selected-user history
 
 ```js
-import {viatomBpm188HistoryDevice} from 'health-codec/local/viatom/bpm188';
-const history=createHealthApi({bp:viatomBpm188HistoryDevice(
-  {bloodPressure:true,heartRate:true,profile:true},
-  {...options,batchRecords:64,
-    history:{maxRecords:4096,maxBytes:4*1024*1024,timeoutMs:30000}},
-)}).device('bp');
+import { viatomBpm188HistoryDevice } from 'health-codec/local/viatom/bpm188';
+
+const history = createHealthApi({
+  bp: viatomBpm188HistoryDevice(
+    { bloodPressure: true, heartRate: true, profile: true },
+    {
+      ...options,
+      batchRecords: 64,
+      history: {
+        maxRecords: 4096,
+        maxBytes: 4 * 1024 * 1024,
+        timeoutMs: 30000,
+      },
+    },
+  ),
+}).device('bp');
 await history.start({}); // INFO,both native banks,then acknowledged clean link close.
 try {
-  for await(const r of history.stream('bloodPressure')) {
-    await consume(r.data.bloodPressure.records,r.raw);
+  for await (const r of history.stream('bloodPressure')) {
+    await consume(r.data.bloodPressure.records, r.raw);
   }
-} finally {await history.disconnect();}
+} finally {
+  await history.disconnect();
+}
 ```
 
 One history request owns the native transaction until **both** complete record-shaped B3 markers identify banks0 and1. Either bank may finish first;interleaved live messages retain their separate bounded FIFO. No idle timeout,first terminal,missing bank or local record count is accepted as success. Data arriving after a bank's terminal,unknown terminal bank,unsolicited history,malformed body/checksum or capacity/deadline/cancellation failure closes the session and rejects the transfer. There is no partial-success history result. Start a new session after a transfer fault.

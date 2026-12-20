@@ -6,7 +6,9 @@
 
 **ThinkGear serial packets and Connector JSON service**
 
-Independent packets, explicit controls and native/common tools. Physical model/radio and legacy service/OS acceptance pending.
+Independent packets, explicit controls and native/common tools. Physical model/radio and earlier service/OS acceptance pending.
+
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
 
 ~~~js
 import { neuroskyDevice } from "health-codec/local/neurosky"
@@ -17,7 +19,7 @@ import { neuroskyDevice } from "health-codec/local/neurosky"
 Integration ID: `neurosky`. [Full guide](../../../NEUROSKY.md). [Machine-readable routes](integration.json).
 
 - serial: independent native packet/row decoder,firmware-specific controls and common handles implemented; physical models and serial/radio validation pending. Sources: [models.ts](models.ts), [codec.ts](codec.ts), [commands.ts](commands.ts), [serial.ts](serial.ts), [device.ts](device.ts), [signals.ts](signals.ts), [port-session.ts](port-session.ts), [shared Web Serial byte port](../../transports/serial/byte-port.ts). Imports: `health-codec/local/neurosky`.
-- native: typed JSON ThinkGear Connector authorization,telemetry and explicit recording/history/user commands implemented; actual legacy service/OS compatibility pending. Sources: [connector-contracts.ts](connector-contracts.ts), [connector.ts](connector.ts), [json.ts](json.ts), [../../../../health-codec-node/src/integrations/neurosky/connector.mjs](../../../../health-codec-node/src/integrations/neurosky/connector.mjs). Imports: `health-codec/local/neurosky`, `health-codec-node/neurosky`.
+- native: typed JSON ThinkGear Connector authorization,telemetry and explicit recording/history/user commands implemented; actual earlier service/OS compatibility pending. Sources: [connector-contracts.ts](connector-contracts.ts), [connector.ts](connector.ts), [json.ts](json.ts), [../../../../health-codec-node/src/integrations/neurosky/connector.mjs](../../../../health-codec-node/src/integrations/neurosky/connector.mjs). Imports: `health-codec/local/neurosky`, `health-codec-node/neurosky`.
 
 Common typed handle: [neuroskyDevice](device.ts) from `health-codec/local/neurosky`; full native tools use only `.api`.
 
@@ -29,7 +31,7 @@ Imports are inert. See the guide for scope, clocks, permissions and validation l
 
 `health-codec/local/neurosky` implements the documented ThinkGear serial packet protocol and JSON ThinkGear Socket Protocol (TGSP). `neuroskyDevice` supplies common mapped getters with protocol-specific types; `.api.connection()` keeps the native serial controls or connector recording/history tools. The implementation is independent and imports no NeuroSky, device-decoder or other vendor runtime.
 
-These are **legacy published protocols**, not proof that a current headset, connector installation or OS exposes them. Sources reviewed on 2026-10-22: [serial protocol](https://developer.neurosky.com/docs/doku.php?id=thinkgear_communications_protocol), [socket protocol](https://developer.neurosky.com/docs/doku.php?id=thinkgear_socket_protocol), [Connector development guide](https://developer.neurosky.com/docs/lib/exe/fetch.php?media=thinkgear_connector_development_guide.pdf), [SDK reference](https://developer.neurosky.com/docs/doku.php?id=thinkgear.net_sdk_dev_guide_and_api_reference), [ThinkGear product overview](https://developer.neurosky.com/docs/doku.php?id=what_is_thinkgear). Reviewed source hashes and exact implemented/gated coverage are in [neurosky-coverage.json](../../../neurosky-coverage.json).
+These are **published protocols from earlier devices**, not proof that a current headset, connector installation or OS exposes them. Sources reviewed on 2026-10-22: [serial protocol](https://developer.neurosky.com/docs/doku.php?id=thinkgear_communications_protocol), [socket protocol](https://developer.neurosky.com/docs/doku.php?id=thinkgear_socket_protocol), [Connector development guide](https://developer.neurosky.com/docs/lib/exe/fetch.php?media=thinkgear_connector_development_guide.pdf), [SDK reference](https://developer.neurosky.com/docs/doku.php?id=thinkgear.net_sdk_dev_guide_and_api_reference), [ThinkGear product overview](https://developer.neurosky.com/docs/doku.php?id=what_is_thinkgear). Reviewed source hashes and exact implemented/gated coverage are in [neurosky-coverage.json](../../../neurosky-coverage.json).
 
 ## A few-line local workflow
 
@@ -40,19 +42,35 @@ import { createHealthApi } from 'health-codec/api';
 import { neuroskyDevice } from 'health-codec/local/neurosky';
 import { openSerialBytePort } from 'health-codec/local/serial-port';
 
-const headset = createHealthApi({ headset: neuroskyDevice('serial', {
-  eeg: 'raw', events: 'telemetry',
-}, {
-  source: { targetUserId, connectionId, deviceId, transport: 'web-serial' },
-  openPort: signal => openSerialBytePort(selectedPort, { baudRate: 57600, signal }),
-  sampleRateHz: 512, // explicitly verified nominal rate for this hardware/configuration
-}) }).device('headset');
+const headset = createHealthApi({
+  headset: neuroskyDevice(
+    'serial',
+    {
+      eeg: 'raw',
+      events: 'telemetry',
+    },
+    {
+      source: {
+        targetUserId,
+        connectionId,
+        deviceId,
+        transport: 'web-serial',
+      },
+      openPort: (signal) =>
+        openSerialBytePort(selectedPort, { baudRate: 57600, signal }),
+      sampleRateHz: 512, // explicitly verified nominal rate for this hardware/configuration
+    },
+  ),
+}).device('headset');
 
 await headset.start({});
+
 try {
   const result = await headset.getEeg();
   if (result.status === 'ok') consume(result.data.eeg.raw16, result.raw);
-} finally { await headset.disconnect(); }
+} finally {
+  await headset.disconnect();
+}
 ```
 
 Run a browser's `navigator.serial.requestPort()` from a user gesture before this example, or explicitly rediscover the authorized port in a supported worker. `57600` and `512` are **example configuration choices**, not auto-detected or universal product constants. `start()` opens the selected port; the first getter reads its already-streaming data. No command changes the hardware mode automatically.
@@ -68,31 +86,40 @@ import { createHealthApi } from 'health-codec/api';
 import { neuroskyDevice } from 'health-codec/local/neurosky';
 import { openThinkGearConnector } from 'health-codec-node/neurosky';
 
-const headset = createHealthApi({ headset: neuroskyDevice('connector', {
-  eeg: 'raw', events: 'telemetry', power: 'power',
-}, {
-  source,
-  authorization: { appName: applicationName, appKey: applicationIdentifier40Hex },
-  enableRawOutput: true,
-  sampleRateHz: verifiedNominalRate,
-  openPort: signal => openThinkGearConnector({ signal }),
-}) }).device('headset');
+const headset = createHealthApi({
+  headset: neuroskyDevice(
+    'connector',
+    {
+      eeg: 'raw',
+      events: 'telemetry',
+      power: 'power',
+    },
+    {
+      source,
+      authorization: {
+        appName: applicationName,
+        appKey: applicationIdentifier40Hex,
+      },
+      enableRawOutput: true,
+      sampleRateHz: verifiedNominalRate,
+      openPort: (signal) => openThinkGearConnector({ signal }),
+    },
+  ),
+}).device('headset');
 await headset.start({});
-try { /* await headset.getEeg(), or consume headset.stream('eeg') */ }
-finally { await headset.disconnect(); }
+
+try {
+  /* await headset.getEeg(), or consume headset.stream('eeg') */
+} finally {
+  await headset.disconnect();
+}
 ```
 
 The optional Node helper opens **loopback TCP**, default `127.0.0.1:13854`, with optional `::1` or an explicit local port. It reuses the existing bounded raw TCP transport and adds no dependency. The official Connector guide supplies that default endpoint. This is TCP, not WebSocket: a browser needs an authorized [HTTP/socket host](../../../SERVER.md), rather than pointing `WebSocket` at that port. The host pins the port factory, participant/device routing and permitted native commands. A browser caller cannot supply another host's native factory.
 
 `appKey` is a stable 40-hex **application identifier**, not a cloud API key, OAuth token or cryptographic proof of wearer identity. Default setup sends authorization once, waits for `isAuthorized:true`, then explicitly requests `Json` or `EventListener` mode. A denial closes the link and gives common `setup()` an `action-required` native-permission result. `start()` throws `HealthStartError` with that action; approve the app and explicitly retry. There is no hidden retry/reconnect or fallback to unauthenticated acquisition.
 
-The 2012 Connector development guide says that release ignored authorization requests entirely. For an operator-verified installation with that behavior, explicitly select:
-
-```js
-authorization: { appName: applicationName, mode: 'legacy-no-auth' }
-```
-
-This skips authorization, retains `authorizationMode:'legacy-no-auth'` on every connector batch and does not claim native authorization. It is never inferred after an error or timeout. The default remains required authorization. Neither mode proves which physical headset or person the global connector is using: **host-selected device/participant binding is required**, and routing metadata is not a native identity claim. `setUser` only affects the vendor's recording-user workflow; it is not wearer verification or login.
+The 2012 Connector development guide says that release ignored authorization requests entirely. Only select the no-authorization option in `authorization.mode` if the operator has verified this behavior. Each batch reports the selected mode in `authorizationMode`. It is never inferred after an error or timeout. The default remains required authorization. Neither mode proves which physical headset or person the global connector is using: **host-selected device/participant binding is required**, and routing metadata is not a native identity claim. `setUser` only affects the vendor's recording-user workflow; it is not wearer verification or login.
 
 ## Common getters and exact native data
 
@@ -106,7 +133,7 @@ Successful results keep `{ data:{eeg:batch}, raw:batch }` for the EEG example. A
 
 | Code | Typed native row | Representation |
 | --- | --- | --- |
-| `0x01` | `battery` | Legacy battery byte shown in the official example; not converted to percent/volts |
+| `0x01` | `battery` | Earlier battery byte shown in the official example; not converted to percent/volts |
 | `0x02` | `poorSignal` | Unsigned byte, including native off-head value 200 |
 | `0x03` | `heartRate` | Native heart-rate byte, documented for EGO; not inferred for EEG-only headsets |
 | `0x04`, `0x05` | `attention`, `meditation` | Native eSense estimates; zero remains the vendor unavailable value |
@@ -170,7 +197,9 @@ Application-scoped fields are injected from setup. Conflicting/extra request fie
 const native = headset.api.connection();
 const users = await native.call('getUsers', {});
 await native.call('configure', { format: 'EventListener' });
-const history = await native.call('getSession', { sessionId: explicitlySelectedSessionId });
+const history = await native.call('getSession', {
+  sessionId: explicitlySelectedSessionId,
+});
 consume(history.reply.native.data, history.interleaved);
 ```
 
@@ -194,6 +223,6 @@ Keep serial/socket reads, decoding and filtering together in a worker where the 
 
 ## Evidence and remaining routes
 
-26 focused core/common/codec/worker tests and five optional Node factory/actual TCP/worker tests pass. Checks cover all 65,536 signed16 words, all 1,792 recognized single-byte code/value combinations, exact power/unsigned RR words, every maximum-frame split, checksum faults, opaque extended/unknown rows, UTF-8 splits, sparse metadata, native commands/history, explicit legacy authorization, snapshots, ownership, whole deadlines, byte bounds and cleanup. Sixteen existing BITalino regressions also pass after the shared serial extraction. Strict main and optional Node public consumers pass. The full suite was not rerun.
+26 focused core/common/codec/worker tests and five optional Node factory/actual TCP/worker tests pass. Checks cover all 65,536 signed16 words, all 1,792 recognized single-byte code/value combinations, exact power/unsigned RR words, every maximum-frame split, checksum faults, opaque extended/unknown rows, UTF-8 splits, sparse metadata, native commands/history, explicit earlier authorization, snapshots, ownership, whole deadlines, byte bounds and cleanup. Sixteen existing BITalino regressions also pass after the shared serial extraction. Strict main and optional Node public consumers pass. The full suite was not rerun.
 
 No physical NeuroSky headset/module, Bluetooth/USB radio, actual TGC installation, native TGCD/.NET/mobile SDK, recording file, calibrated waveform or sustained device throughput was validated. Native TGCD/.NET/mobile SDK wrappers and historical binary TGSP remain separate unimplemented routes; no binary/library or installer is shipped. These limits do not reduce raw/unknown data access on the implemented documented transports.

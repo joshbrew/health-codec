@@ -19,25 +19,39 @@ First discover/inspect explicitly to obtain the observed device ID,recorder
 serial and native channel IDs. The host supplies paths and the trusted hash.
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { tmsiApexDevice } from "health-codec-node/tmsi/apex";
+import { createHealthApi } from 'health-codec/api';
+import { tmsiApexDevice } from 'health-codec-node/tmsi/apex';
 
 const board = createHealthApi({
-  board: tmsiApexDevice({ eeg: [8] }, {
-    pythonExecutable: host.python3,
-    libraryPath: host.apexLibrary,
-    librarySha256: host.apexSha256,
-    deviceId: observed.TMSiDeviceID,
-    expectedSerial: observed.SerialNumberDataRecorder,
-    source: { targetUserId: userId,connectionId: "apex",deviceId: "board",transport: "native" },
-    sampling: { disableLiveImpedance: true,disableAverageReference: true },
-  }),
-}).device("board");
+  board: tmsiApexDevice(
+    { eeg: [8] },
+    {
+      pythonExecutable: host.python3,
+      libraryPath: host.apexLibrary,
+      librarySha256: host.apexSha256,
+      deviceId: observed.TMSiDeviceID,
+      expectedSerial: observed.SerialNumberDataRecorder,
+      source: {
+        targetUserId: userId,
+        connectionId: 'apex',
+        deviceId: 'board',
+        transport: 'native',
+      },
+      sampling: {
+        disableLiveImpedance: true,
+        disableAverageReference: true,
+      },
+    },
+  ),
+}).device('board');
 await board.start({});
+
 try {
   const result = await board.getEeg();
   const power = await board.api.connection().getPowerStatus();
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 `8` is an illustrative **native `ChanIdx`**,not a guaranteed APEX channel and
@@ -107,13 +121,21 @@ coefficients remain separate. Choose explicit interpretation downstream.
 ## Complex impedance
 
 ```ts
-import { createTmsiApex } from "health-codec-node/tmsi/apex";
-const session = createTmsiApex({ ...hostAndIdentity,source,mode: "impedance" });
+import { createTmsiApex } from 'health-codec-node/tmsi/apex';
+
+const session = createTmsiApex({
+  ...hostAndIdentity,
+  source,
+  mode: 'impedance',
+});
+
 try {
   await session.ready;
   const reading = await session.getImpedance();
   // reading.records.channelIndices:uint16[],real:int16[],imaginary:int16[]
-} finally { await session.close(); }
+} finally {
+  await session.close();
+}
 ```
 
 Do not supply signal-only `sampling` flags in impedance mode. The C structure

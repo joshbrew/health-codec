@@ -5,20 +5,36 @@ Samsung's selected public software scope is audited3/3. The [phone-store source]
 ## A small device-specific entry
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {createWearClient,samsungRunningDevice} from 'health-codec/local/samsung/running';
+import { createHealthApi } from 'health-codec/api';
+import {
+  createWearClient,
+  samsungRunningDevice,
+} from 'health-codec/local/samsung/running';
+
 // bridge is the optional phone companion or another explicitly supplied WearBridge.
-const watch=createHealthApi({watch:samsungRunningDevice(createWearClient(bridge))}).device('watch');
-await watch.start({nodeId,source,samsungUserProfile:{heightCm:172.5,weightKg:65.25,age:30,gender:0}});
+const watch = createHealthApi({
+  watch: samsungRunningDevice(createWearClient(bridge)),
+}).device('watch');
+await watch.start({
+  nodeId,
+  source,
+  samsungUserProfile: {
+    heightCm: 172.5,
+    weightKg: 65.25,
+    age: 30,
+    gender: 0,
+  },
+});
+
 try {
   await startChosenRunningSource(); // application-owned Health Services/other cadence source
   await watch.command('beginRunning');
   for await (const chunk of watchEpochCadence) {
-    await watch.command('feedCadence',chunk);
+    await watch.command('feedCadence', chunk);
   }
   await watch.command('finishRunning');
   await stopChosenRunningSource();
-  await save(await watch.getActivity({signal}));
+  await save(await watch.getActivity({ signal }));
 } finally {
   await stopChosenRunningSource(); // host cleanup should be idempotent
   await watch.disconnect();

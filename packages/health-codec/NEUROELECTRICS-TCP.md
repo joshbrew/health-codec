@@ -15,17 +15,23 @@ import { neuroelectricsTcpDevice } from 'health-codec-node/neuroelectrics/tcp';
 import { neuroelectricsTcpEvents } from 'health-codec/local/neuroelectrics/tcp';
 
 const board = createHealthApi({
-  board: neuroelectricsTcpDevice({
-    eeg: actualOrderedElectrodeLabels.map(label => ({ label })),
-    markers: true, // Must match the trailing marker-word setting in NIC.
-    sampleRateHz: 500, // Explicit host-declared nominal rate.
-  }, {
-    host: '127.0.0.1', port: 1234, source: hostSourceIdentity,
-    markerWrites: true, // Omit for a read-only handle.
-  }),
+  board: neuroelectricsTcpDevice(
+    {
+      eeg: actualOrderedElectrodeLabels.map((label) => ({ label })),
+      markers: true, // Must match the trailing marker-word setting in NIC.
+      sampleRateHz: 500, // Explicit host-declared nominal rate.
+    },
+    {
+      host: '127.0.0.1',
+      port: 1234,
+      source: hostSourceIdentity,
+      markerWrites: true, // Omit for a read-only handle.
+    },
+  ),
 }).device('board');
 
 await board.start({});
+
 try {
   const result = await board.getEeg();
   if (result.status === 'ok') {

@@ -10,25 +10,31 @@ Gradle/AAR/APK,Android runtime and physical phone/watch acceptance remain
 priority1,last.
 
 ~~~js
-import {waitForAndroidActuatorHost}
-  from 'health-codec/local/android-actuator-transport';
-import {createAndroidVibratorBridge,androidVibratorDevice}
-  from 'health-codec/local/android-vibrator';
-import {createHealthApi} from 'health-codec/api';
+import { waitForAndroidActuatorHost } from 'health-codec/local/android-actuator-transport';
+import {
+  createAndroidVibratorBridge,
+  androidVibratorDevice,
+} from 'health-codec/local/android-vibrator';
+import { createHealthApi } from 'health-codec/api';
 
 // Install before the native page-finished/offer hook.
-const host = await waitForAndroidActuatorHost(window,{protocol:'vibrator'});
+const host = await waitForAndroidActuatorHost(window, {
+  protocol: 'vibrator',
+});
 const motor = createHealthApi({
-  motor:androidVibratorDevice({bridge:createAndroidVibratorBridge(host)})
+  motor: androidVibratorDevice({
+    bridge: createAndroidVibratorBridge(host),
+  }),
 }).device('motor');
+
 try {
   await motor.start({}); // discover/own;does not vibrate
-  await motor.command('play',{
-    effect:{kind:'one-shot',durationMs:20,amplitude:-1}
+  await motor.command('play', {
+    effect: { kind: 'one-shot', durationMs: 20, amplitude: -1 },
   });
 } finally {
   await motor.disconnect(); // await native cancel/release acknowledgement
-  host.close();             // release the transport separately
+  host.close(); // release the transport separately
 }
 ~~~
 

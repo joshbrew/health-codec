@@ -8,6 +8,8 @@
 
 Typed per-entry finite/common/worker and path checks. Actual exporter/model/calibration and throughput pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { unisensDevice } from "health-codec/files/unisens"
 import { unisensDirectoryDevice } from "health-codec-node/unisens"
@@ -30,24 +32,43 @@ The [published format documentation](https://docs.movisens.com/Unisens/UnisensFi
 Map verified manifest IDs to familiar getters. Data-type pins generate precise array hints and are checked before readiness. Names such as `ecg` do not guess a filename, source model, channel or unit.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {unisensDevice,unisensFiles} from 'health-codec/files/unisens';
+import { createHealthApi } from 'health-codec/api';
+import { unisensDevice, unisensFiles } from 'health-codec/files/unisens';
 
-const board = createHealthApi({recording:unisensDevice({
-  ecg:{id:'ecg.bin',dataType:'int16'},
-  accelerometer:{id:'acc.bin',dataType:'int16'},
-  events:{id:'markers.csv'}
-}, {
-  source:{targetUserId:'authorized-owner',connectionId:'capture-1',deviceId:'recording-1',transport:'file'},
-  open:()=>unisensFiles(headerBlob,{'ecg.bin':ecgBlob,'acc.bin':accBlob,'markers.csv':markersBlob}),
-  parser:{rowsPerBlock:1024}
-})}).device('recording');
+const board = createHealthApi({
+  recording: unisensDevice(
+    {
+      ecg: { id: 'ecg.bin', dataType: 'int16' },
+      accelerometer: { id: 'acc.bin', dataType: 'int16' },
+      events: { id: 'markers.csv' },
+    },
+    {
+      source: {
+        targetUserId: 'authorized-owner',
+        connectionId: 'capture-1',
+        deviceId: 'recording-1',
+        transport: 'file',
+      },
+      open: () =>
+        unisensFiles(headerBlob, {
+          'ecg.bin': ecgBlob,
+          'acc.bin': accBlob,
+          'markers.csv': markersBlob,
+        }),
+      parser: { rowsPerBlock: 1024 },
+    },
+  ),
+}).device('recording');
 await board.start({});
+
 try {
   for await (const reading of board.stream('ecg')) {
-    if (reading.status === 'ok') await consume(reading.data.ecg,reading.raw);
+    if (reading.status === 'ok')
+      await consume(reading.data.ecg, reading.raw);
   }
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 Each selected entry has its own reader key and cursor. ECG and acceleration at different rates remain independent; no implicit resampling, cross-file row alignment or merged master clock is created. A common definition maps each file ID once. Different modalities can be read concurrently within the native read budget. `channels:[{index:0,name:'x'}]` optionally pins/selects original channel positions and labels. Omit it to retain every channel. `fromRow`/exclusive `toRow` select a finite range of rows for that entry.
@@ -57,15 +78,22 @@ Numeric mappings support EEG, ECG, EOG, EMG, PPG, EDA, temperature, pressure, bl
 ## Native API and sources
 
 ```js
-import {openUnisens,unisensFiles} from 'health-codec/files/unisens';
-const recording = await openUnisens(unisensFiles(headerBlob,filesById));
+import { openUnisens, unisensFiles } from 'health-codec/files/unisens';
+
+const recording = await openUnisens(unisensFiles(headerBlob, filesById));
+
 try {
   const header = recording.metadata();
-  for await (const block of recording.blocks('ecg.bin',{fromRow:0,toRow:10000})) {
+  for await (const block of recording.blocks('ecg.bin', {
+    fromRow: 0,
+    toRow: 10000,
+  })) {
     await consume(block);
   }
-  const originalBytes = await recording.readRaw('extra.log',0,1024);
-} finally { await recording.close(); }
+  const originalBytes = await recording.readRaw('extra.log', 0, 1024);
+} finally {
+  await recording.close();
+}
 ```
 
 `createUnisens(sourceOrFactory,options)` returns an immediate owned recording with a `ready` promise. A factory receives the session `AbortSignal`; late acquisition and cleanup remain inside the same deadline/ownership mechanism. `openUnisens(source,options)` awaits a supplied source and closes on setup failure. The common handle exposes this recording through `.api.connection()`, plus its typed `read(id)` cursor. `.api.stats()` and `.api.lastCloseResult` retain coordinator diagnostics. There is no compatibility alias or second wire format.
@@ -152,11 +180,16 @@ Same-entry consumers and overlapping `next()` calls reject busy. Excess read con
 ## Native directory and server
 
 ```js
-import {unisensDirectoryDevice} from 'health-codec-node/unisens';
-const definition = unisensDirectoryDevice({ecg:{id:'ecg.bin',dataType:'int16'}}, {
-  path:trustedAbsoluteDirectory,
-  source,parser:{rowsPerBlock:1024}
-});
+import { unisensDirectoryDevice } from 'health-codec-node/unisens';
+
+const definition = unisensDirectoryDevice(
+  { ecg: { id: 'ecg.bin', dataType: 'int16' } },
+  {
+    path: trustedAbsoluteDirectory,
+    source,
+    parser: { rowsPerBlock: 1024 },
+  },
+);
 ```
 
 `openUnisensDirectory({path,...parserOptions})` is the native convenience reader. The directory helper lazily opens read-only regular files, checks basename/real-path containment and pins file identity, size and mtime before/after each range read. Declared symlinks and changing files are rejected. `maxOpenFiles` includes the manifest handle, defaults to 64 and accepts 2–1024; exceeding it fails visibly. This is not an atomic filesystem snapshot or an operating-system capability sandbox against a malicious concurrent filesystem.

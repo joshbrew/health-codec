@@ -6,21 +6,29 @@
 import { createHealthApi } from 'health-codec/api';
 import { viatomCheckmeProLiveDevice } from 'health-codec/local/viatom';
 
-const pro = createHealthApi({ pro: viatomCheckmeProLiveDevice(
-  { ecg: true, ppg: true, heartRate: true, profile: true },
-  {
-    profile: 'checkme-pro-live-a55a43-v1', headerByte3: 'preserve',
-    startup: 'passive', source,
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-  },
-) }).device('pro');
+const pro = createHealthApi({
+  pro: viatomCheckmeProLiveDevice(
+    { ecg: true, ppg: true, heartRate: true, profile: true },
+    {
+      profile: 'checkme-pro-live-a55a43-v1',
+      headerByte3: 'preserve',
+      startup: 'passive',
+      source,
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+    },
+  ),
+}).device('pro');
 await pro.start();
+
 try {
   for await (const reading of pro.stream('ecg')) {
     console.log(reading.data.ecg.values); // Int16Array,125Hz documented ECG
     console.log(reading.raw.data.parameters.pulseRate); // same native frame
   }
-} finally { await pro.disconnect(); }
+} finally {
+  await pro.disconnect();
+}
 ```
 
 The host supplies `source` and an authorized already selected device. Exactly one `device` or `openLink(signal,fail)` is required. The latter returns the existing `CommandGattLink` for a host/native/Capacitor bridge;permissions/platform plumbing remain provider-owned. No scan,SDK,backend,implicit download,poll request or automatic measurement command is performed.

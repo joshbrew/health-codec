@@ -5,25 +5,38 @@ Public entry: `health-codec/local/viatom/oxy-models`;aggregate `health-codec/loc
 Each model is an explicit caller policy,not proof every advertised/current firmware has this edition. Independently establish the selected plaintext E8FB contract and full native INFO before connecting. No discovery,classic/FE60 fallback,automatic feed enable,private authentication,clock/measurement/config/factory writes or hidden polling occurs.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomOxyA5Device} from 'health-codec/local/viatom/oxy-models';
+import { createHealthApi } from 'health-codec/api';
+import { viatomOxyA5Device } from 'health-codec/local/viatom/oxy-models';
 
-const ring=createHealthApi({
-  ring:viatomOxyA5Device({heartRate:true,ppg:'raw-optical',profile:true},{
-    profile:'oxy-a5-demand-sdk139-plaintext',model:'O2NCI',
-    device:authorizedDevice,expectedDeviceId:authorizedDevice.id,
-    expectedInfoPayload:independentlyKnownInfo,
-    source:{targetUserId:'owner',connectionId:'session',deviceId:authorizedDevice.id,transport:'web-bluetooth'},
-  }),
+const ring = createHealthApi({
+  ring: viatomOxyA5Device(
+    { heartRate: true, ppg: 'raw-optical', profile: true },
+    {
+      profile: 'oxy-a5-demand-sdk139-plaintext',
+      model: 'O2NCI',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfoPayload: independentlyKnownInfo,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'session',
+        deviceId: authorizedDevice.id,
+        transport: 'web-bluetooth',
+      },
+    },
+  ),
 }).device('ring');
 await ring.start({});
+
 try {
-  const raw=await ring.getPpg();
-  const native=ring.api.connection();
-  const config=await native.getConfig();
-  const parameters=await native.getParameters(); // optional native sleep summary is parameters.data.sleep
-  consume(raw,config,parameters);
-} finally {await ring.disconnect();}
+  const raw = await ring.getPpg();
+  const native = ring.api.connection();
+  const config = await native.getConfig();
+  const parameters = await native.getParameters(); // optional native sleep summary is parameters.data.sleep
+  consume(raw, config, parameters);
+} finally {
+  await ring.disconnect();
+}
 ```
 
 Only selected common getters exist. `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events` and `profile` use the familiar getters/streams. `ppg:true` means display waveform from04;`ppg:'raw-optical'` means05/0701 unsigned IR/red/motion. The separate native02 query exposes optional vendor sleep fields;no common sleep getter or invented sleep session/timing normalization is added to this demand profile.

@@ -12,13 +12,20 @@ import { createHealthApi } from 'health-codec/api';
 import { neuroelectricsLslDevice } from 'health-codec-node/neuroelectrics/lsl';
 
 const eeg = createHealthApi({
-  eeg: neuroelectricsLslDevice({
-    kind: 'eeg', uid: observed.uid, sourceId: observed.sourceId,
-    channels: observed.channels, unit: 'microvolts',
-  }, { libraryPath: host.liblslPath, source: host.sourceIdentity }),
+  eeg: neuroelectricsLslDevice(
+    {
+      kind: 'eeg',
+      uid: observed.uid,
+      sourceId: observed.sourceId,
+      channels: observed.channels,
+      unit: 'microvolts',
+    },
+    { libraryPath: host.liblslPath, source: host.sourceIdentity },
+  ),
 }).device('eeg');
 
 await eeg.start({});
+
 try {
   const result = await eeg.getEeg();
   if (result.status === 'ok') consume(result.data.eeg, result.raw);

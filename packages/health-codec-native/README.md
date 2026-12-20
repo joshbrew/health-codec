@@ -14,14 +14,19 @@ Build `packages/health-codec` first, then install/build this package. In an exis
 
 ```js
 import { Capacitor } from '@capacitor/core';
-import { createHealthKit, createHealthConnect } from 'health-codec/local/health';
+import {
+  createHealthKit,
+  createHealthConnect,
+} from 'health-codec/local/health';
 import { createCapacitorHealthBridge } from 'health-codec-native';
 
-const store = (Capacitor.getPlatform() === 'ios' ? createHealthKit : createHealthConnect)({
+const store = (
+  Capacitor.getPlatform() === 'ios' ? createHealthKit : createHealthConnect
+)({
   bridge: createCapacitorHealthBridge(),
   targetUserId: authorizedLocalParticipantId,
   deviceId: stableLogicalStoreId,
-  connectionId: crypto.randomUUID()
+  connectionId: crypto.randomUUID(),
 });
 const availability = await store.availability();
 // Run only from your user's explicit access flow:

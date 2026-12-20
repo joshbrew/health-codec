@@ -7,26 +7,45 @@ AirBP shares service UUIDs with some cuffs but uses a different frame envelope a
 ## Compact common workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomAirBpDevice} from 'health-codec/local/viatom/airbp';
+import { createHealthApi } from 'health-codec/api';
+import { viatomAirBpDevice } from 'health-codec/local/viatom/airbp';
 
-const cuff = createHealthApi({cuff:viatomAirBpDevice(
-  {pressure:true,bloodPressure:true,heartRate:true,events:true,profile:true},
-  {
-    profile:'airbp-sdk139', device:authorizedDevice,
-    expectedDeviceId:authorizedDevice.id,
-    source:{targetUserId:'owner',connectionId:'visit',
-      deviceId:authorizedDevice.id,transport:'bluetooth'},
-    expectedInfo:{serial:knownSerial,branch:knownEightByteBranch,
-      firmware:knownFourByteFirmware,deviceType:knownDeviceType},
-  },
-)}).device('cuff');
+const cuff = createHealthApi({
+  cuff: viatomAirBpDevice(
+    {
+      pressure: true,
+      bloodPressure: true,
+      heartRate: true,
+      events: true,
+      profile: true,
+    },
+    {
+      profile: 'airbp-sdk139',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'visit',
+        deviceId: authorizedDevice.id,
+        transport: 'bluetooth',
+      },
+      expectedInfo: {
+        serial: knownSerial,
+        branch: knownEightByteBranch,
+        firmware: knownFourByteFirmware,
+        deviceType: knownDeviceType,
+      },
+    },
+  ),
+}).device('cuff');
 
 await cuff.start({}); // Subscribe and verify E1 INFO;no measurement/clock writes.
 try {
   // Observe all native measurement messages,including pressure and device state.
-  for await(const r of cuff.stream('events')) await consume(r.raw);
-} finally {await cuff.disconnect();}
+  for await (const r of cuff.stream('events')) await consume(r.raw);
+} finally {
+  await cuff.disconnect();
+}
 ```
 
 Choose exactly one already granted browser/Capacitor-compatible `device` or owned host `openLink(signal,fail)`. No chooser, scan, native install, account login or cloud backend is required by the adapter. The host establishes patient/device ownership; serial, branch, firmware and device-type comparisons verify selected metadata, not hardware attestation or clinical association. Definitions snapshot source and pins before connecting; startup cannot silently retarget another user/device.

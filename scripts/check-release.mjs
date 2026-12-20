@@ -30,11 +30,32 @@ import 'health-codec/processing';
 const source = createSource({targetUserId:'sample',connectionId:'test',deviceId:'test',transport:'bluetooth'});
 if (typeof createOuraProvider !== 'function' || source.deviceId !== 'test') throw Error('Missing provider or source');
 const health = createHealthApi({strap:heartRateDevice()});
+const strap = health.device('strap');
+function checkTypes() {
+  strap.subscribe('heartRate', {
+    onData(measurement, reading) {
+      const bpm: number = measurement.hr;
+      const intervals: Float64Array = reading.raw.rrIntervalsMs;
+    }
+  });
+  const recording = strap.record('heartRate', {
+    batchSize: 10,
+    select: data => ({value:data.hr, timeMs:data.timestamp, clockId:'unix:host'}),
+    onBatch(batch) { const times: Float64Array = batch.timestampsMs; }
+  });
+  const sample: number = recording.latest(1).channels[0].values[0];
+  // @ts-expect-error The Bluetooth heart-rate strap cannot stream EEG.
+  strap.record('eeg');
+}
 await health.close();`;
   writeFileSync(join(cwd,'example.ts'),code);
   run(join(root,'packages/health-codec/node_modules/typescript/bin/tsc'),'--strict','--target','es2022','--module','nodenext','example.ts');
   run('example.js');
   install('health-codec','health-codec-node','health-codec-zepp');
+  const contracts = readFileSync(join(root, 'packages/health-codec-node/tests/generated/device-contracts.ts'));
+  writeFileSync(join(cwd, 'contracts.ts'), contracts);
+  run(join(root, 'packages/health-codec/node_modules/typescript/bin/tsc'),
+    '--strict', '--target', 'es2022', '--module', 'nodenext', '--noEmit', 'contracts.ts');
   run('--input-type=module','-e',`import { lslDevice } from 'health-codec-node/lsl';
     import { brainFlowDevice } from 'health-codec-node/brainflow';
     import { sensorMetrics } from 'health-codec-zepp/data';

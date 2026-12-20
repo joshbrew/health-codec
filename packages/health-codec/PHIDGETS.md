@@ -9,24 +9,49 @@ import { createHealthApi } from 'health-codec/api';
 import { phidgetDevice } from 'health-codec/local/phidgets';
 
 const loadCell = createHealthApi({
-  loadCell: phidgetDevice('VoltageRatioInput', {
-    force: { from: 'voltageRatio', unit: 'N', calibration: { zero: 0.001, scale: 1000 } },
-    profile: true,
-  }, {
-    profile: 'phidget22-js-3.26.1',
-    sdk: () => import('phidget22-net'), // host installs this only when needed
-    connection: { kind: 'network', uri: 'phid://127.0.0.1:5661' },
-    source: { targetUserId: 'owner', connectionId: 'load-session', deviceId: 'selected-input', transport: 'phidgets-network' },
-    address: { deviceSerialNumber: 123456, hubPort: 0, channel: 0, isHubPortDevice: false },
-    configuration: { dataIntervalMs: 8, bridge: { enabled: true, gain: 128 }, changeTrigger: 0 },
-  }),
+  loadCell: phidgetDevice(
+    'VoltageRatioInput',
+    {
+      force: {
+        from: 'voltageRatio',
+        unit: 'N',
+        calibration: { zero: 0.001, scale: 1000 },
+      },
+      profile: true,
+    },
+    {
+      profile: 'phidget22-js-3.26.1',
+      sdk: () => import('phidget22-net'), // host installs this only when needed
+      connection: { kind: 'network', uri: 'phid://127.0.0.1:5661' },
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'load-session',
+        deviceId: 'selected-input',
+        transport: 'phidgets-network',
+      },
+      address: {
+        deviceSerialNumber: 123456,
+        hubPort: 0,
+        channel: 0,
+        isHubPortDevice: false,
+      },
+      configuration: {
+        dataIntervalMs: 8,
+        bridge: { enabled: true, gain: 128 },
+        changeTrigger: 0,
+      },
+    },
+  ),
 }).device('loadCell');
 await loadCell.start({});
+
 try {
   for await (const r of loadCell.streams.force()) {
     if (r.status === 'ok') consume(r.data.force, r.raw);
   }
-} finally { await loadCell.disconnect(); }
+} finally {
+  await loadCell.disconnect();
+}
 ```
 
 Replace the address and calibration with your verified equipment/reference measurements. The numbers above are synthetic examples. `consume` is your callback. Configuration remains subject to device capabilities;unsupported bridge features fail explicitly. Physical gain128 is translated to SDK `BridgeGain.GAIN_128X` enum8. `dataIntervalMs` is checked against device limits and read back exactly;unsupported rounding fails setup.

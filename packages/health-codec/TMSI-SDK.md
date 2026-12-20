@@ -21,8 +21,8 @@ for already-converted Python SampleData providers.
 ## Minimal common workflow
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { tmsiSdkSourceDevice } from "health-codec/local/tmsi/sdk";
+import { createHealthApi } from 'health-codec/api';
+import { tmsiSdkSourceDevice } from 'health-codec/local/tmsi/sdk';
 
 const board = createHealthApi({
   board: tmsiSdkSourceDevice(
@@ -32,14 +32,19 @@ const board = createHealthApi({
       connect: (signal) => openOwnedSdkSource(selectedDevice, signal),
     },
   ),
-}).device("board");
+}).device('board');
 
 await board.start({});
+
 try {
   const profile = await board.getProfile(); // consumes no signal block
   const result = await board.getEeg();
-  if (result.status === "ok") {
-    consume(result.data.eeg.channels, result.raw.sampleData, result.raw.rows);
+  if (result.status === 'ok') {
+    consume(
+      result.data.eeg.channels,
+      result.raw.sampleData,
+      result.raw.rows,
+    );
   }
   await board.api.connection().getConfiguration(); // if supplied by your source
 } finally {
@@ -71,16 +76,16 @@ metadata wrapper;extra runtime information belongs on separately typed native
 methods. A raw chunk has:
 
 ```ts
-{
+const example = {
   source: { targetUserId, connectionId, deviceId, transport },
-  sequence: 0,                       // increasing host delivery sequence
-  receivedTimeNs: 123456789n,         // host monotonic receipt,not UTC
+  sequence: 0, // increasing host delivery sequence
+  receivedTimeNs: 123456789n, // host monotonic receipt,not UTC
   sampleData: {
     num_sample_sets: 2,
     num_samples_per_sample_set: 3,
     samples: Float64Array.of(a0, b0, c0, a1, b1, c1),
   },
-}
+};
 ```
 
 The three SampleData field names mirror the published Python object. `samples`
@@ -150,7 +155,8 @@ array,immutable `metadata`,source/sequence/receipt,and typed `impedance|null`.
 For a host-owned impedance source:
 
 ```ts
-import { snapshotTmsiSdkSampleData } from "health-codec/local/tmsi/sdk";
+import { snapshotTmsiSdkSampleData } from 'health-codec/local/tmsi/sdk';
+
 const { metadata } = await source.ready;
 const chunk = await source.read();
 if (chunk) {

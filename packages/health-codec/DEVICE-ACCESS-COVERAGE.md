@@ -1,12 +1,10 @@
 # Device access coverage
 
-Generated from every owned integration.json. This is an access-structure inventory,not physical validation or a second implementation queue.
+This directory covers 200 integrations. 180 register device factories with 335 distinct imports. The type check covers every factory and the local and remote callback methods for its declared streams. See [hardware and access limits](SUPPORT.md) for testing status.
 
-200 integration folders; 180 with registered common factories; 335 distinct public factory bindings. The strict generated consumer checks each typed factory's signature against HealthDeviceDefinition and requires a native .api surface. Concrete setup/payload hints remain covered by the source-specific consumers; generic signature conformance alone cannot prove each runtime path or concrete output.
+[Start a device](DEVICE-ACCESS.md), then check the stream list with (await device.capabilities()).stream. [Receive individual readings or batches](RECORDING.md) on any listed route. Use select for custom numeric formats. Each driver keeps its own setup options, data and native methods.
 
-All common handles use createHealthApi: start/setup → getters/read/stream/command → disconnect. Native payloads and setup arguments stay specific. See [the setup and customization guide](DEVICE-ACCESS.md) before choosing a route.
-
-Non-device entries are classified explicitly: 6 access-gated, 5 decoder, 6 protocol, 2 pipeline, 1 shared-family. A codec,job/import pipeline,protocol toolbox or access gate is not a working device handle. Shared-family/standards entries point to their concrete adapters.
+Other entries include 6 access-gated, 5 decoder, 6 protocol, 2 pipeline, 1 shared-family. A codec,job/import pipeline,protocol toolbox or access gate is not a working device handle. Shared-family/standards entries point to their concrete adapters.
 
 | Integration | Access kind | Common factory or required workflow | Guide |
 | --- | --- | --- | --- |
@@ -124,7 +122,7 @@ Non-device entries are classified explicitly: 6 access-gated, 5 decoder, 6 proto
 | [Moxy Rev A converter codec and owned serial/common route](src/integrations/moxy/README.md) | device | `moxyDevice` from `health-codec/local/moxy` | [setup](MOXY-AUDIT.md) |
 | [mpu6050](src/integrations/mpu6050/README.md) | decoder | Sample decoder only; host firmware must supply actual register setup and transport. | [setup](DEVICE-PROFILES.md) |
 | [MRD2.2.1 Yardl MRI streams](src/integrations/mrd/README.md) | device | `mrdDevice` from `health-codec/clinical/mrd`<br>`mrdFileDevice` from `health-codec-node/mrd`<br>`mrdTcpDevice` from `health-codec-node/mrd` | [setup](MRD.md) |
-| [Muse legacy Bluetooth and Athena native](src/integrations/muse/README.md) | device | `profileBleDevice` from `health-codec/api/local/profile-ble`<br>`brainFlowProfileDevice` from `health-codec-node/profiles` | [setup](DEVICE-PROFILES.md) |
+| [Muse Bluetooth and Athena native](src/integrations/muse/README.md) | device | `profileBleDevice` from `health-codec/api/local/profile-ble`<br>`brainFlowProfileDevice` from `health-codec-node/profiles` | [setup](DEVICE-PROFILES.md) |
 | [myfitnesspal](src/integrations/myfitnesspal/README.md) | device | `myFitnessPalDevice` from `health-codec/api/sources` | [setup](MYFITNESSPAL.md) |
 | [Pupil Labs Neon](src/integrations/neon/README.md) | device | `neonDevice` from `health-codec/local/neon` | [setup](NEON.md) |
 | [Neuroelectrics Enobio / Starstim EASY,NEDF,NIC TCP and LSL](src/integrations/neuroelectrics/README.md) | device | `neuroelectricsDevice` from `health-codec/local/neuroelectrics`<br>`neuroelectricsTcpSourceDevice` from `health-codec/local/neuroelectrics/tcp`<br>`neuroelectricsTcpDevice` from `health-codec-node/neuroelectrics/tcp`<br>`neuroelectricsLslSourceDevice` from `health-codec/local/neuroelectrics/lsl`<br>`neuroelectricsLslDevice` from `health-codec-node/neuroelectrics/lsl`<br>`neuroelectricsNedfDevice` from `health-codec/files/neuroelectrics-nedf`<br>`neuroelectricsNedfFileDevice` from `health-codec-node/neuroelectrics/nedf` | [setup](NEUROELECTRICS-AUDIT.md) |

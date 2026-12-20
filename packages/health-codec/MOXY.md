@@ -13,15 +13,22 @@ import { openSerialBytePort } from 'health-codec/local/serial-port';
 
 const port = await navigator.serial.requestPort(); // explicit user gesture
 const muscle = createHealthApi({
-  muscle: moxyDevice(1, { // host-declared muscle-oxygen profile on converter channel1
+  muscle: moxyDevice(1, {
+    // host-declared muscle-oxygen profile on converter channel1
     source: { targetUserId, connectionId, deviceId, transport: 'serial' },
-    openPort: signal => openSerialBytePort(port, {
-      baudRate: 115200, dataBits: 8, stopBits: 1,
-      parity: 'none', flowControl: 'none', signal,
-    }),
+    openPort: (signal) =>
+      openSerialBytePort(port, {
+        baudRate: 115200,
+        dataBits: 8,
+        stopBits: 1,
+        parity: 'none',
+        flowControl: 'none',
+        signal,
+      }),
   }),
 }).device('muscle');
 await muscle.start({});
+
 try {
   const reading = await muscle.getNirs();
   if (reading.status === 'ok') consume(reading.data.nirs, reading.raw);
@@ -53,11 +60,12 @@ For Node/native serial, inject your chosen owned byte port; no serial driver is 
 
 ```js
 import { createMoxyConverterDecoder } from 'health-codec/local/moxy';
+
 const decoder = createMoxyConverterDecoder({
   channels: [{ channel: 1, profile: 1 }], // actual converter configuration
 });
 // In your existing serial reader or module worker:
-decoder.feed(chunk, frame => {
+decoder.feed(chunk, (frame) => {
   console.log(frame.muscleOxygen, frame.page); // scaled fields alongside raw data
 });
 // At a real end of input, never after each chunk:
@@ -90,7 +98,7 @@ Explicit `corruption: 'resync'` seeks a new `!`, discards damaged prefixes and r
 
 Primary protocol: [manufacturer's Rev A manual](https://my.moxymonitor.com/hubfs/documents/ANT%20Analog%20Manual.pdf), framing printed page 3, bit extraction/example page 6; source bytes pinned in the audit. The manual's MATLAB code was not reused or executed. Its unbounded arrays, flush/reset and invented plot cadence are not part of this implementation. PDF/source tools are development-only and absent from the package.
 
-[Device](https://www.moxymonitor.com/device/), [Settings App](https://www.moxymonitor.com/settings-app/) and [converter](https://www.moxymonitor.com/product/ant-to-serial-converter/) routes were reviewed separately. Direct BLE services/control replies, generation/firmware differences, live and stored sensor protocols, legacy/native CSV exports, converter command completion and any licensed ANT+ contracts require their own checked specification. No guessed community BLE offsets are treated as a source contract. Nothing here claims all Moxy generations or physical acceptance; real hardware verification stays priority 1, last.
+[Device](https://www.moxymonitor.com/device/), [Settings App](https://www.moxymonitor.com/settings-app/) and [converter](https://www.moxymonitor.com/product/ant-to-serial-converter/) routes were reviewed separately. Direct BLE services/control replies, generation/firmware differences, live and stored sensor protocols, earlier/native CSV exports, converter command completion and any licensed ANT+ contracts require their own checked specification. No guessed community BLE offsets are treated as a source contract. Nothing here claims all Moxy generations or physical acceptance; real hardware verification stays priority 1, last.
 
 The pinned [GoldenCheetah original USB implementation](https://github.com/GoldenCheetah/GoldenCheetah/blob/f9744e2334122ce0342eb2c78586d55520618d96/src/FileIO/MoxyDevice.cpp) was inspected as a separate historical route, not reused or executed. It enters engineering mode, downloads text and writes a version/header/rows CSV. Its rows carry month/day and civil time without an established year/timezone contract; its implementation inserts the current year, sorts a circular buffer and drops some short segments. None of those assumptions/data-loss policies are adopted here. The old USB command path is not the converter stream and does not establish a current BLE/native-CSV schema. No USB download, erase, engineering mode, CSV parser or direct BLE decoder is implemented in this increment; exact model/firmware/time/sentinel/column contracts remain explicit research items for the final audit.
 

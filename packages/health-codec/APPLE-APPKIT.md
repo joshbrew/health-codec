@@ -5,11 +5,19 @@
 Priority 10, Apple haptics **selected source baseline complete;native acceptance pending**. This independently selected route provides all native `NSHapticFeedbackPerformer` patterns and timing choices,plus native-only alignment-filter access. JavaScript contracts and Swift source are implemented;actual macOS SDK compilation and physical trackpad output remain unverified. Native build/device acceptance is priority1,last.
 
 ```ts
-import { connectAppKitFeedback, createWebKitAppKitFeedbackBridge } from 'health-codec/local/apple-appkit';
+import {
+  connectAppKitFeedback,
+  createWebKitAppKitFeedbackBridge,
+} from 'health-codec/local/apple-appkit';
 
-const feedback = await connectAppKitFeedback({ bridge: createWebKitAppKitFeedbackBridge(window) });
+const feedback = await connectAppKitFeedback({
+  bridge: createWebKitAppKitFeedbackBridge(window),
+});
 // Submit from the app's authorized user-action flow.
-const receipt = await feedback.play({ pattern: 'alignment', performanceTime: 'drawCompleted' });
+const receipt = await feedback.play({
+  pattern: 'alignment',
+  performanceTime: 'drawCompleted',
+});
 const state = await feedback.snapshot();
 await feedback.close();
 ```
@@ -39,13 +47,21 @@ AppKit supplies no physical stop or completion callback for this route. There is
 
 ```ts
 import { createHealthApi } from 'health-codec/api';
-import { appKitFeedbackDevice, createWebKitAppKitFeedbackBridge } from 'health-codec/local/apple-appkit';
+import {
+  appKitFeedbackDevice,
+  createWebKitAppKitFeedbackBridge,
+} from 'health-codec/local/apple-appkit';
 
 const device = createHealthApi({
-  mac: appKitFeedbackDevice({ bridge: createWebKitAppKitFeedbackBridge(window) }),
+  mac: appKitFeedbackDevice({
+    bridge: createWebKitAppKitFeedbackBridge(window),
+  }),
 }).device('mac');
 await device.start({}); // no output or consumed host authorization
-await device.command('play', { pattern: 'generic', performanceTime: 'default' });
+await device.command('play', {
+  pattern: 'generic',
+  performanceTime: 'default',
+});
 const profile = await device.getProfile();
 await device.disconnect();
 ```

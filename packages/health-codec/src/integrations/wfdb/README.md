@@ -8,6 +8,8 @@
 
 Independent encodings/annotation/source/reference and worker checks. Select FLAC explicitly. Actual dataset/producer acceptance remains.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { wfdbDevice } from "health-codec/files/wfdb"
 import { wfdbDevice } from "health-codec-node/wfdb"
@@ -40,13 +42,14 @@ Normal annotation reads use one authoritative `HealthEventBatch` with `data.even
 ```js
 import { openWfdbAnnotations } from 'health-codec/files/wfdb';
 import { encodeHealthWire, decodeHealthWire } from 'health-codec/rpc/wire';
+
 const reader = openWfdbAnnotations(selectedAnnotationFile, {
-  format:'wfdb', // source encoding only
-  clockId:'selected-record/annotator'
+  format: 'wfdb', // source encoding only
+  clockId: 'selected-record/annotator',
 });
-const batch = await reader.read({limit:128});
+const batch = await reader.read({ limit: 128 });
 console.log(batch.data.events); // common clock/code/channel shape
-console.log(batch.raw);         // full source fields and exact record bytes
+console.log(batch.raw); // full source fields and exact record bytes
 const saved = encodeHealthWire(batch);
 const restored = decodeHealthWire(saved);
 await reader.close();
@@ -63,10 +66,11 @@ import { createHealthApi } from 'health-codec/api';
 import { wfdbDevice } from 'health-codec-node/wfdb';
 
 const api = createHealthApi({ recording: wfdbDevice() });
+
 const file = await api.start('recording', {
   headerPath: 'C:/approved/record.hea',
   signalFiles: { 'record.dat': 'C:/approved/record.dat' },
-  annotations: { atr: 'C:/approved/record.atr' }
+  annotations: { atr: 'C:/approved/record.atr' },
 });
 const result = await file.getEvents({ startFrame: 0n, frameCount: 1000 });
 if (result.status === 'ok') {
@@ -74,7 +78,9 @@ if (result.status === 'ok') {
     if (part.kind === 'signals') console.log(part.channels);
   }
 }
-const notes = await file.api.connection().readAnnotations({ annotator: 'atr', limit: 128 });
+const notes = await file.api
+  .connection()
+  .readAnnotations({ annotator: 'atr', limit: 128 });
 await api.close();
 ```
 
@@ -89,13 +95,16 @@ import { openWfdb, wfdbPhysical } from 'health-codec/files/wfdb';
 
 const recording = await openWfdb({
   header: selectedHeaderFile,
-  files: { 'record.dat': selectedSignalFile }
+  files: { 'record.dat': selectedSignalFile },
 });
-const block = await recording.readSignals({ startFrame:0n, frameCount:500 });
-const part = block.parts.find(p => p.kind === 'signals');
+const block = await recording.readSignals({
+  startFrame: 0n,
+  frameCount: 500,
+});
+const part = block.parts.find((p) => p.kind === 'signals');
 if (part) {
   const channel = part.channels[0];
-  const counts = channel.digital;  // Int32Array, all source counts preserved
+  const counts = channel.digital; // Int32Array, all source counts preserved
   const physical = wfdbPhysical(channel); // explicit owned Float64 projection
 }
 await recording.close();
@@ -144,10 +153,10 @@ Format8 has one rolling per-group state for efficient successive ranges. A nonse
 const recording = await openWfdb({
   header: rootHeader,
   segments: {
-    segment_a: { header:headerA, files:{'a.dat':dataA} },
-    segment_b: { header:headerB, files:{'b.dat':dataB} },
-    layout: { header:layoutHeader } // only when the root declares it
-  }
+    segment_a: { header: headerA, files: { 'a.dat': dataA } },
+    segment_b: { header: headerB, files: { 'b.dat': dataB } },
+    layout: { header: layoutHeader }, // only when the root declares it
+  },
 });
 ```
 
@@ -159,12 +168,16 @@ Cross-segment reads return separate native parts and explicit gaps. There is **n
 
 ```js
 import { openWfdbFiles } from 'health-codec-node/wfdb';
+
 const recording = await openWfdbFiles({
   headerPath: 'C:/approved/record.hea',
   signalFiles: { 'record.dat': 'C:/approved/record.dat' },
-  flac: { pythonPath: 'C:/your-environment/python.exe' }
+  flac: { pythonPath: 'C:/your-environment/python.exe' },
 });
-const block = await recording.readSignals({ startFrame:0n, frameCount:500 });
+const block = await recording.readSignals({
+  startFrame: 0n,
+  frameCount: 500,
+});
 await recording.close();
 ```
 
@@ -182,9 +195,16 @@ Browser/worker hosts can pass `WfdbInput.flac:WfdbFlacDecoder` to `openWfdb()`. 
 
 ```js
 import { readWfdbAnnotations } from 'health-codec/files/wfdb';
+
 for await (const event of readWfdbAnnotations(selectedAnnotationFile)) {
   if (event.kind === 'annotation') {
-    console.log(event.sample, event.code, event.subtype, event.channel, event.num);
+    console.log(
+      event.sample,
+      event.code,
+      event.subtype,
+      event.channel,
+      event.num,
+    );
     // event.auxiliary contains exact bytes and deterministic Latin-1 value text.
   } else {
     // Only this complete end event establishes logical annotation-file completion.
@@ -202,10 +222,12 @@ Truncation, malformed pseudo-fields, annotation byte/count limits and nonzero tr
 
 ```js
 import { readWfdbAhaAnnotations } from 'health-codec/files/wfdb';
+
 for await (const event of readWfdbAhaAnnotations(selectedAhaFile, {
-  format: 'aha-distribution' // or 'aha-wfdb',selected from source provenance
+  format: 'aha-distribution', // or 'aha-wfdb',selected from source provenance
 })) {
-  if (event.kind === 'aha-annotation') console.log(event.time,event.timeUnit,event.raw);
+  if (event.kind === 'aha-annotation')
+    console.log(event.time, event.timeUnit, event.raw);
 }
 ```
 
@@ -224,9 +246,13 @@ import { writeWfdbAnnotationsFile } from 'health-codec-node/wfdb';
 const saved = await writeWfdbAnnotationsFile({
   path: 'C:/approved/new-notes.atr',
   chunks: encodeWfdbAnnotations([
-    { sample:0n, code:1 },
-    { sample:5000n, code:22, auxiliary:[{ bytes:new TextEncoder().encode('Session started') }] }
-  ])
+    { sample: 0n, code: 1 },
+    {
+      sample: 5000n,
+      code: 22,
+      auxiliary: [{ bytes: new TextEncoder().encode('Session started') }],
+    },
+  ]),
 });
 console.log(saved.bytesWritten); // bigint, after successful publication
 ```
@@ -237,9 +263,10 @@ Parsed compact events can be edited directly after filtering out the explicit en
 
 ```js
 import { readWfdbAnnotations } from 'health-codec/files/wfdb';
+
 async function* edited(source) {
   for await (const event of readWfdbAnnotations(source)) {
-    if (event.kind === 'annotation') yield { ...event, channel:2 };
+    if (event.kind === 'annotation') yield { ...event, channel: 2 };
   }
 }
 const chunks = encodeWfdbAnnotations(edited(selectedAnnotationFile));

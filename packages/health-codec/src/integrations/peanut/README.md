@@ -8,6 +8,8 @@
 
 Independent decoder/profile workflow implemented. Physical firmware, timing and optical calibration pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { profileSerialDevice } from "health-codec/api/local/profile-serial"
 ~~~

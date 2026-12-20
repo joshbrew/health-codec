@@ -5,7 +5,10 @@ Priority10,HaptX's selected public research ROS software baseline is complete,st
 ## Use the codec
 
 ```ts
-import { decodeHaptxRosRecord, haptxRosTopic } from 'health-codec/local/haptx';
+import {
+  decodeHaptxRosRecord,
+  haptxRosTopic,
+} from 'health-codec/local/haptx';
 
 // message comes from your explicitly configured ROS2 subscriber or saved DTO.
 const frame = decodeHaptxRosRecord('HaptxState', message);
@@ -70,13 +73,24 @@ import { createHealthApi, consumeHealthStream } from 'health-codec/api';
 import { createHaptxRosHost } from 'health-codec-node/haptx'; // Optional Node route;browser hosts stay injectable.
 const host = createHaptxRosHost();
 
-const api = createHealthApi({ glove: haptxRosDevice({
-  host, sourceId: 'operator-bridge',
-  bindings: [{ id: 'right-pose', type: 'HaptxState', topic: '/your/pose_topic',
-    publisherId: 'gid:<actual-48-lowercase-hex-digits>', frames: 'preserve' }],
-}) });
+const api = createHealthApi({
+  glove: haptxRosDevice({
+    host,
+    sourceId: 'operator-bridge',
+    bindings: [
+      {
+        id: 'right-pose',
+        type: 'HaptxState',
+        topic: '/your/pose_topic',
+        publisherId: 'gid:<actual-48-lowercase-hex-digits>',
+        frames: 'preserve',
+      },
+    ],
+  }),
+});
+
 const glove = await api.start('glove');
-await consumeHealthStream(glove.stream('activity'), async reading => {
+await consumeHealthStream(glove.stream('activity'), async (reading) => {
   if (reading.status === 'ok') await save(reading.data.activity);
   return false; // One reading for this example;omit to keep consuming.
 });
@@ -111,13 +125,17 @@ Open returns a typed native connection with `descriptor`,a `closed` state and id
 Every `callbacks.push(record)` supplies an already decoded `HaptxRosObservation`:
 
 ```ts
-{
-  sourceId, subscriptionId, bindingId, topic, publisherId,
+const example = {
+  sourceId,
+  subscriptionId,
+  bindingId,
+  topic,
+  publisherId,
   messageType: 'haptx_interfaces/msg/HaptxState',
-  sequence,                 // Strictly increasing safe integer across all selected topics.
-  receivedMonotonicNs,       // Nondecreasing host bigint receipt clock,0..uint64max.
-  message,                  // Original decoded ROS2 message;unknown fields stay intact.
-}
+  sequence, // Strictly increasing safe integer across all selected topics.
+  receivedMonotonicNs, // Nondecreasing host bigint receipt clock,0..uint64max.
+  message, // Original decoded ROS2 message;unknown fields stay intact.
+};
 ```
 
 The host receipt clock is separate from each native ROS header. Negative/jumping ROS time remains valid. There is no timestamp join,zero-padding,coordinate conversion or hidden getter polling. Source/subscription/binding/topic/publisher/type/frame drift and source sequence/receipt-clock regression reject before delivery and initiate unsubscribe. One bounded snapshot owns the whole envelope;payload validation reuses it without a second copy.
@@ -147,9 +165,13 @@ The backend contract is reviewed against [rclnodejs2.2.0,commit f83bb1fd](https:
 Inspect configured topics before choosing a publisher:
 
 ```ts
-const host = createHaptxRosHost({ domainId: 4, qos: { reliability: 'reliable', depth: 16 } });
+const host = createHaptxRosHost({
+  domainId: 4,
+  qos: { reliability: 'reliable', depth: 16 },
+});
 const inspection = await host.api.inspectTopics(['/your/pose_topic']);
-if (inspection.cleanup.forced) throw Error('ROS inspection cleanup unconfirmed');
+if (inspection.cleanup.forced)
+  throw Error('ROS inspection cleanup unconfirmed');
 // Show inspection.topics to the operator/configurator;do not automatically choose the first publisher.
 // Persist the chosen .topic,.messageType and .publisherId in trusted application configuration.
 ```
@@ -191,7 +213,10 @@ import { startHealthDemoWorker } from 'health-codec-node/server';
 // config is trusted host configuration:{host:{domainId:4,...},sourceId,bindings,device?:{...bounds}}.
 const selected = haptxRosServerModule(config);
 const server = await startHealthDemoWorker({
-  ...selected, ownerId: 'configured-owner', deviceIds: ['glove'], sockets: false,
+  ...selected,
+  ownerId: 'configured-owner',
+  deviceIds: ['glove'],
+  sockets: false,
 });
 // Deliver server.url/token privately to the authorized app;do not log/publish the token.
 ```
@@ -202,9 +227,14 @@ The server factory snapshots and validates all binding/source/GID/backend settin
 import { connectHealthServer } from 'health-codec/api/remote';
 import type { HaptxRosServerDefinitions } from 'health-codec-node/haptx/server';
 
-const client = await connectHealthServer<HaptxRosServerDefinitions>(server.url, {
-  token: server.token, timeoutMs: selected.timeoutMs + 1000,
-});
+const client = await connectHealthServer<HaptxRosServerDefinitions>(
+  server.url,
+  {
+    token: server.token,
+    timeoutMs: selected.timeoutMs + 1000,
+  },
+);
+
 const glove = await client.start('glove');
 const reading = await glove.getActivity(); // Native pose + typed raw.ros metadata.
 await client.close();

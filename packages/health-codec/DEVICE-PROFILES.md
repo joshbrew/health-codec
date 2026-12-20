@@ -36,9 +36,13 @@ const session = await connectDeviceBle({
   connectionId: crypto.randomUUID(),
   onReading(reading) {
     // reading.source, stream, sequence, receivedTimeMs and packet are separate.
-    console.log(reading.packet.samples, reading.packet.metadata, reading.packet.raw);
+    console.log(
+      reading.packet.samples,
+      reading.packet.metadata,
+      reading.packet.raw,
+    );
   },
-  onError: console.error
+  onError: console.error,
 });
 await session.close();
 ```
@@ -65,7 +69,7 @@ synchronization. Separate sensors/banks are separate streams even on one board.
 | Registry ID | Acquisition / stream keys | Fields and important contract |
 | --- | --- | --- |
 | `nrf5x` | BLE: `eeg`, `eeg2`, `ppg`, `imu`, `environment`; serial 115200 | Modular route ID/counter, two ADS banks, PPG, motion and environmental firmware packets |
-| `nrf5x-singleended` | Same | Explicit legacy offset-binary mode on both ADS banks; no ambiguous mode detection |
+| `nrf5x-singleended` | Same | Explicit earlier offset-binary mode on both ADS banks; no ambiguous mode detection |
 | `ads131m08` | Pure packet codec | Eight signed 24-bit BE channels × nine frames; counter per frame; trailing status/LED bytes |
 | `arduino-ads` | Serial 115200, line frames | Exactly eight finite numeric channels, pipe/comma/tab delimiters; other lines remain logs |
 | `freeeeg16` | BLE `data`; serial 115200 | 16 signed 24-bit channels, counter and six signed 16-bit IMU fields |
@@ -124,7 +128,7 @@ const session = await connectDeviceSerial({
   targetUserId: authorizedParticipant.id,
   connectionId: crypto.randomUUID(),
   onReading: consumePacket,
-  onError: console.error
+  onError: console.error,
 });
 await session.start(); // explicit 'b'; connection alone does not start the board
 // On exit, optionally await session.stop() ('s'), then:
@@ -150,14 +154,18 @@ To move BLE decoding off the UI thread:
 ```js
 import { createDeviceDecodeWorker } from 'health-codec/local/devices/worker';
 import { connectDeviceBle } from 'health-codec/local/devices';
+
 const decoder = await createDeviceDecodeWorker({
-  profile: 'muse', streams: ['eeg0', 'eeg1', 'eeg2', 'eeg3', 'control']
+  profile: 'muse',
+  streams: ['eeg0', 'eeg1', 'eeg2', 'eeg3', 'control'],
 });
 const session = await connectDeviceBle({
-  profile: 'muse', streams: ['eeg0', 'eeg1', 'eeg2', 'eeg3', 'control'],
-  targetUserId: authorizedParticipant.id, connectionId: crypto.randomUUID(),
+  profile: 'muse',
+  streams: ['eeg0', 'eeg1', 'eeg2', 'eeg3', 'control'],
+  targetUserId: authorizedParticipant.id,
+  connectionId: crypto.randomUUID(),
   decode: (stream, bytes) => decoder.decode(stream, bytes),
-  onReading: consumePacket
+  onReading: consumePacket,
 });
 // A declared Muse preset is explicit: pause, select, initialize, resume.
 await session.write(encodeMuseCommand('h'));
@@ -180,11 +188,15 @@ For Node/custom serial/native hosts:
 
 ```js
 import { createDeviceStream } from 'health-codec/local/devices';
-const stream = createDeviceStream({ profile: 'freeeeg32', stream: 'serial' });
+
+const stream = createDeviceStream({
+  profile: 'freeeeg32',
+  stream: 'serial',
+});
 for await (const bytes of hostOwnedSerialReadable) {
-  stream.push(bytes, packet => consumePacket(packet));
+  stream.push(bytes, (packet) => consumePacket(packet));
 }
-stream.finish(packet => consumePacket(packet));
+stream.finish((packet) => consumePacket(packet));
 ```
 
 The host supplies serial access/authorization; the pure module adds no Node serial
@@ -213,7 +225,7 @@ keys are EEG9–16, with no channel/key overlap. Nominal ADS rate is 250 Hz.
 
 MAX payload is counter + 32 × two uint24 storage values + signed die-temperature
 integer/fraction. Default layout is `red-ir`, retaining all 24 storage bits.
-Set `max3010xLayout: 'legacy-alternating-pairs'` for that specific older firmware
+Select the alternating-pairs option in `max3010xLayout` for that firmware
 and `adcBits: 18` or `19` only when its resolution is known. This fixes the earlier
 19-versus-18-bit mask ambiguity. Invalid temperature fractions remain raw and
 produce `dieTemperatureC: null`. Nominal rate is 96 Hz; channel timing/configuration
@@ -234,7 +246,7 @@ calibration constants or pressure units are guessed before that declaration.
 ### FreeEEG and Cyton/Daisy
 
 FreeEEG payload lengths are 61, 109 and 397 bytes: counter, N signed int24BE EEG
-channels, six int16BE motion fields. The legacy streaming contract is delimiter
+channels, six int16BE motion fields. The earlier streaming contract is delimiter
 `C0 A0` followed by exactly one payload. Binary lengths govern parsing: an embedded
 `C0 A0` in channel data never splits a frame. Every complete frame is delivered,
 including multiple frames per notification, with per-session bounded state.
@@ -266,10 +278,10 @@ frames fail on `finish()` instead of becoming fabricated samples.
 ### HEG, Blueberry, Cognixion and Espruino
 
 HEGduino supports full 4–6 fields (`time|red|IR|HEG|ambient?|temperature?`) and the
-legacy Android three-field form (`red|IR|HEG`). Statechanger requires all ten fields,
+earlier Android three-field form (`red|IR|HEG`). Statechanger requires all ten fields,
 preserving left/center/right independently. No derived cross-location mean is
 mislabelled as raw data. Serial always assembles LF/CRLF lines; BLE defaults to
-one complete record per notification, matching the legacy contract. For firmware
+one complete record per notification, matching the earlier contract. For firmware
 that fragments newline-delimited text, select `settings: { textFraming: 'line' }`
 on **both** connection and decode worker. Non-data lines remain logs. Empty/bad
 numeric fields do not turn into zeros. V1's temperature field is firmware-dependent
@@ -308,7 +320,7 @@ sensor operations.
 
 ### Peanut protocol 3
 
-The legacy source establishes `AA AA` synchronization plus fixed-width code/value
+The earlier source establishes `AA AA` synchronization plus fixed-width code/value
 records, not a documented ThinkGear length/checksum envelope. This implementation
 does not invent a checksum or skip bytes looking for plausible field IDs. It
 recognizes sync only at field boundaries; marker bytes inside known payloads are
@@ -336,8 +348,8 @@ and bounded assembled JSON objects (4096 characters, nesting ≤32), including u
 fields and malformed complete JSON. Command writes are printable ASCII, length-prefixed
 and limited to a 20-byte atomic packet.
 
-Ganglion **requires** `ganglionMode: 'legacy-delta'` or `'msb-absolute'`. The archived
-SDK and current firmware encode incompatible data. The legacy mode needs ID0
+Ganglion **requires** `ganglionMode`. Choose the delta option for the archived SDK or `'msb-absolute'` for current firmware. The archived
+SDK and current firmware encode incompatible data. The earlier mode needs ID0
 four-channel signed24 reference, then IDs1–100/101–200 hold two four-channel
 18/19-bit deltas with the sign at bit0. Deltas subtract from the preceding sample.
 Any missing packet/changed compression clears the reference and emits explicit
@@ -370,7 +382,7 @@ const block = deviceReadingToSignalBlock(reading, {
   sampleRateHz: configuredActualRate,
   startTimeMs: synchronizedStart,
   clockId: verifiedClockDomain,
-  channels: [{ key: 'eeg1', unit: 'uV', scale: knownMicrovoltsPerCount }]
+  channels: [{ key: 'eeg1', unit: 'uV', scale: knownMicrovoltsPerCount }],
 });
 // Send block to the existing SignalProcessor/browser or Node processing worker.
 ```

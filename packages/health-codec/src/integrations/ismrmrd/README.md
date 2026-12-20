@@ -8,6 +8,8 @@
 
 Typed raw/finite worker routes and optional Python/HDF5 path checked. Actual scanner/producer and platform acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { ismrmrdDevice } from "health-codec/clinical/ismrmrd"
 import { ismrmrdFileDevice } from "health-codec-node/ismrmrd"
@@ -34,11 +36,12 @@ The established [ISMRMRD format](https://ismrmrd.readthedocs.io/en/stable/overvi
 ## Few-line use
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {ismrmrdFileDevice} from 'health-codec-node/ismrmrd';
+import { createHealthApi } from 'health-codec/api';
+import { ismrmrdFileDevice } from 'health-codec-node/ismrmrd';
 
-const scan = createHealthApi({scan: ismrmrdFileDevice()}).device('scan');
-await scan.setup({path: '/host/authorized/capture.bin', sizeTBytes: 8});
+const scan = createHealthApi({ scan: ismrmrdFileDevice() }).device('scan');
+await scan.setup({ path: '/host/authorized/capture.bin', sizeTBytes: 8 });
+
 try {
   for await (const result of scan.stream('imaging')) {
     if (result.status === 'ok') {
@@ -47,7 +50,9 @@ try {
       else await consumeOtherMessage(message);
     }
   }
-} finally { await scan.disconnect(); }
+} finally {
+  await scan.disconnect();
+}
 ```
 
 `getImaging()` reads the next message once; `stream('imaging')` continues from the current cursor. All message kinds are delivered in native order, including XML/config/text and CLOSE. No waveforms, noise/calibration readouts or auxiliary arrays are silently filtered out. Use the discriminant `kind` to route data; `.api.connection()` exposes the typed native iterator, close and stats methods. A CLOSE is delivered once, then the iterator ends. A later getter at EOF returns the common source-error envelope with code `closed`. Do not run two simultaneous readers on one session.
@@ -57,17 +62,25 @@ For a source already configured to send this protocol, register `ismrmrdTcpDevic
 The native connection and custom-source escape hatch remain available:
 
 ```js
-import {openIsmrmrd, ismrmrdBlobSource, ismrmrdValues, ismrmrdTrajectory} from 'health-codec/clinical/ismrmrd';
+import {
+  openIsmrmrd,
+  ismrmrdBlobSource,
+  ismrmrdValues,
+  ismrmrdTrajectory,
+} from 'health-codec/clinical/ismrmrd';
+
 const recording = openIsmrmrd(ismrmrdBlobSource(selectedBinaryFile)); // Browser File/Blob.
 try {
   for await (const message of recording.messages) {
     if (message.kind === 'acquisition') {
       const complex = ismrmrdValues(message); // Float32Array,real/imag interleaved.
       const trajectory = ismrmrdTrajectory(message); // Explicit Float32Array copy.
-      await consume({header: message.header, complex, trajectory});
+      await consume({ header: message.header, complex, trajectory });
     }
   }
-} finally { await recording.close(); }
+} finally {
+  await recording.close();
+}
 ```
 
 `IsmrmrdByteSource = {read(maxBytes,signal), close()}` returns 1..maxBytes bytes or `null` at EOF. `openIsmrmrd` owns a valid source once constructed, reads only when `next()` is called, and closes on framing/source failure, return, cancellation or protocol CLOSE. A custom source must honor close/cancellation and impose its own I/O deadline; the core fences late responses but cannot interrupt arbitrary host code. `ismrmrdBlobSource` reads bounded slices; an already-running `Blob.arrayBuffer()` is fenced on return rather than interrupted. For browser CPU isolation, use your own Web Worker; none starts implicitly.
@@ -177,7 +190,7 @@ Independent stdlib-only Python `struct` packets cover both byte orders,all8 data
 | Established ISMRMRD fixed binary messages | Implemented at the documented codec/file/TCP worker boundary; actual scanner/exporter acceptance pending |
 | Established HDF5 `.mrd` containers | [Separate implemented typed container route](../../../ISMRMRD-HDF5.md),with bounded native VLEN callbacks and explicit Python/HDF5 process;real producer/platform acceptance remains |
 | Experiment XML / image MetaAttributes | [Implemented separate typed profile](../../../ISMRMRD-XML.md): all36 pinned experiment types,native ordered image attributes,explicit encoding selection and raw XML preservation;not arbitrary XSD validation or inferred scan identity |
-| Newer MRD Yardl binary / NDJSON | [Implemented separately for the pinned2.2.1 schemas](../../../MRD.md),including nanosecond clocks,all22 intermediates/Pulseq stream variants and optional workers;no legacy header/clock assumptions are applied |
+| Newer MRD Yardl binary / NDJSON | [Implemented separately for the pinned2.2.1 schemas](../../../MRD.md),including nanosecond clocks,all22 intermediates/Pulseq stream variants and optional workers;no earlier header/clock assumptions are applied |
 | Gadgetron reconstruction | External selected backend only; no job submission,installation,launch or reconstructed results promised by merely opening TCP |
 | Vendor raw files,RF/IQ and scanner control | Exact model/software/approved SDK contracts required; separate from this protocol |
 | Clinical/physical acceptance | No real scanner,patient dataset or hospital network used; source identity,timing,geometry,calibration,retention and permissions remain explicit host responsibilities |

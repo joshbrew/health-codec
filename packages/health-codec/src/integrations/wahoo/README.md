@@ -8,6 +8,8 @@
 
 Typed reads, callback/export and storage fixtures checked. Approved app/plan entitlements and physical/live data pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { wahooDevice } from "health-codec/api/sources"
 ~~~
@@ -51,9 +53,9 @@ not reuse the database encryption key. Explicit `oauthMode: 'confidential'` inst
 requires `clientSecret`; PKCE and client-secret modes never silently fall back.
 
 ```js
-import {createWahooProvider} from 'health-codec/cloud/wahoo';
-import {createCloudEngine} from 'health-codec/cloud';
-import {createNodeCloudStore} from 'health-codec/cloud/node';
+import { createWahooProvider } from 'health-codec/cloud/wahoo';
+import { createCloudEngine } from 'health-codec/cloud';
+import { createNodeCloudStore } from 'health-codec/cloud/node';
 
 const provider = createWahooProvider({
   clientId: hostSecrets.wahooClientId,
@@ -68,19 +70,32 @@ const store = await createNodeCloudStore({
   encryptionKey: hostSecrets.databaseKey32Bytes,
 });
 const engine = createCloudEngine({
-  providers: [provider], store,
+  providers: [provider],
+  store,
   authorize: hostAuthorizationPolicy, // authenticate caller, owner/participant,
-                                    // approved use/retention and action grants
+  // approved use/retention and action grants
 });
-const target = {id: 'own-wahoo-account', providerId: 'wahoo',
-  ownerId: signedInOwnerId, targetUserId: participantId, environment: 'sandbox'};
-const flow = await engine.beginAuthorization({principalId: signedInOwnerId, target});
+const target = {
+  id: 'own-wahoo-account',
+  providerId: 'wahoo',
+  ownerId: signedInOwnerId,
+  targetUserId: participantId,
+  environment: 'sandbox',
+};
+const flow = await engine.beginAuthorization({
+  principalId: signedInOwnerId,
+  target,
+});
 // Redirect this same authenticated host user to flow.authorizationUrl.
 // In that user's callback, pass state/code to engine.completeAuthorization.
 // Do not accept ownerId/participantId/provider subject from an untrusted request.
 // Once linked, and only while host policy permits retaining the data:
-await engine.schedule({principalId: signedInOwnerId, accountId: target.id,
-  metric: 'workouts', everyMs: 3600000});
+await engine.schedule({
+  principalId: signedInOwnerId,
+  accountId: target.id,
+  metric: 'workouts',
+  everyMs: 3600000,
+});
 // engine.start() explicitly starts scheduling; stop it and close the store on exit.
 ```
 

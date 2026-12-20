@@ -1,4 +1,4 @@
-# Orbbec legacy SDK-v1 / OpenNI compatibility route
+# Orbbec SDK-v1 / OpenNI compatibility route
 
 ![Orbbec SDK protocol](assets/integrations/orbbec.svg)
 
@@ -8,23 +8,50 @@ SDK1.10.16. It uses the same `health-codec-node/orbbec` entry and common getters
 [SDK-v2](ORBBEC.md). There is no automatic family selection or firmware migration.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {orbbecDevice,findOrbbecDevices,inspectOrbbec} from 'health-codec-node/orbbec';
-const runtime={sdk:'v1',pythonExecutable:'/absolute/host/python',binding:{
-  path:'/absolute/host/pyorbbecsdk.cpython-311-x86_64-linux-gnu.so',
-  sha256:'YOUR_64_LOWERCASE_HEX_BINARY_SHA256',
-}};
-const found=await findOrbbecDevices(runtime); // no device opened
-const page=await inspectOrbbec({...runtime,serial:'SELECTED_SERIAL',sensorIndex:0});
+import { createHealthApi } from 'health-codec/api';
+import {
+  orbbecDevice,
+  findOrbbecDevices,
+  inspectOrbbec,
+} from 'health-codec-node/orbbec';
+
+const runtime = {
+  sdk: 'v1',
+  pythonExecutable: '/absolute/host/python',
+  binding: {
+    path: '/absolute/host/pyorbbecsdk.cpython-311-x86_64-linux-gnu.so',
+    sha256: 'YOUR_64_LOWERCASE_HEX_BINARY_SHA256',
+  },
+};
+const found = await findOrbbecDevices(runtime); // no device opened
+const page = await inspectOrbbec({
+  ...runtime,
+  serial: 'SELECTED_SERIAL',
+  sensorIndex: 0,
+});
 // Select an actual supported page.profiles[n].selection,not a guessed resolution.
-const camera=createHealthApi({camera:orbbecDevice({...runtime,
-  serial:'SELECTED_SERIAL',source:{targetUserId:'owner',deviceId:'camera',
-    connectionId:'session',transport:'native'},
-  streams:[page.profiles.find(p=>p.selection?.stream==='depth').selection],
-})}).device('camera');
+const camera = createHealthApi({
+  camera: orbbecDevice({
+    ...runtime,
+    serial: 'SELECTED_SERIAL',
+    source: {
+      targetUserId: 'owner',
+      deviceId: 'camera',
+      connectionId: 'session',
+      transport: 'native',
+    },
+    streams: [
+      page.profiles.find((p) => p.selection?.stream === 'depth').selection,
+    ],
+  }),
+}).device('camera');
 await camera.start({});
-try {const depth=await camera.getImaging();}
-finally {await camera.disconnect();}
+
+try {
+  const depth = await camera.getImaging();
+} finally {
+  await camera.disconnect();
+}
 ```
 
 The example assumes inspection offered a supported depth selection;check that it
@@ -52,10 +79,14 @@ Native driver/SDK/source-build acceptance remains priority1,last.
 Compute the hash locally once after provisioning,for example in Node:
 
 ```js
-import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
-const path='/absolute/host/pyorbbecsdk.pyd';
-const binding={path,sha256:createHash('sha256').update(readFileSync(path)).digest('hex')};
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const path = '/absolute/host/pyorbbecsdk.pyd';
+const binding = {
+  path,
+  sha256: createHash('sha256').update(readFileSync(path)).digest('hex'),
+};
 ```
 
 Only explicit startup launches Python. It checks the interpreter gate,hashes the
@@ -68,7 +99,7 @@ libraries. Hosts own dependent-library provisioning and integrity. No SDK,driver
 Python,NumPy,compiler,viewer or native library is downloaded,installed,bundled or
 loaded on JavaScript import or inert device registration.
 
-## Selected legacy model routes
+## Selected earlier model routes
 
 | Model | Selected route | Source qualification |
 | --- | --- | --- |
@@ -164,7 +195,7 @@ Additional downloaded documentation is only an audit input;no vendor source body
 or executable SDK is redistributed. Coverage facts live in
 [orbbec-coverage.json](orbbec-coverage.json).
 
-Eight legacy process tests plus the v1 authenticated worker HTTP route verify the
+Eight earlier process tests plus the v1 authenticated worker HTTP route verify the
 missing-method contracts,raw/calibration/clock preservation,property permissions,
 failed-start/stop/removal/bounds,shared lease and pre-import binary-hash rejection.
 V2 regressions,core expected-shape checks and strict consumer hints also pass.

@@ -8,6 +8,8 @@
 
 Source-backed CRC/EOF/common/worker baseline checked. DreamStation2 decryption, ambiguous semantics and physical/current files remain gated.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 <details>
 <summary>Show all 6 factory imports</summary>
 
@@ -60,21 +62,37 @@ Original chunks,header/body/CRC bytes,all fields/candidates/unknowns and host ow
 ## A few lines to inspect an authorized file
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {philipsPrs1Device} from 'health-codec/files/philips-pap';
-const pap=createHealthApi({pap:philipsPrs1Device({
-  source:{targetUserId:'owner',connectionId:'selected-file-a',deviceId:'selected-pap',transport:'file'},
-  expected:{fileVersion:3,headerType:0,family:0,familyVersion:6,extension:1},
-  open:()=>({input:authorizedFile}), // Uint8Array,File/Blob,or bounded BinaryFileSource.
-})}).device('pap');
+import { createHealthApi } from 'health-codec/api';
+import { philipsPrs1Device } from 'health-codec/files/philips-pap';
+
+const pap = createHealthApi({
+  pap: philipsPrs1Device({
+    source: {
+      targetUserId: 'owner',
+      connectionId: 'selected-file-a',
+      deviceId: 'selected-pap',
+      transport: 'file',
+    },
+    expected: {
+      fileVersion: 3,
+      headerType: 0,
+      family: 0,
+      familyVersion: 6,
+      extension: 1,
+    },
+    open: () => ({ input: authorizedFile }), // Uint8Array,File/Blob,or bounded BinaryFileSource.
+  }),
+}).device('pap');
 await pap.start(undefined); // First header only,including additive checksum and exact pins.
 try {
-  for await(const reading of pap.stream('profile')) {
-    if(reading.status!=='ok'||!reading.data.profile) continue;
-    const chunk=reading.data.profile; // Payload CRC checked before this is emitted.
-    saveNativeChunk(chunk,reading.raw.source);
+  for await (const reading of pap.stream('profile')) {
+    if (reading.status !== 'ok' || !reading.data.profile) continue;
+    const chunk = reading.data.profile; // Payload CRC checked before this is emitted.
+    saveNativeChunk(chunk, reading.raw.source);
   }
-} finally {await pap.disconnect();}
+} finally {
+  await pap.disconnect();
+}
 ```
 
 `expected` is optional for raw research imports;when supplied,it pins exact `fileVersion`, `headerType`, `family`, `familyVersion`, `extension` and/or `sessionId` on **every** header. Only versions2/3 and header types0/1 are supported. Byte fields are unsigned0..255 and sessionId is unsigned32-bit. Unknown selector keys/undefined values reject before a selected handle opens,including hidden/symbol keys. Null/array selectors also reject rather than being erased by a spread. Literal pins narrow hints,including header layout and CRC algorithm. They do not authenticate a machine or assign a patient.
@@ -84,22 +102,37 @@ The `open(input,signal)` callback belongs to trusted host code. Native hosts ret
 ## Selected flow,pressure and oximetry
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {philipsSignalsDevice} from 'health-codec/files/philips-pap';
-const api=createHealthApi({
-  airflow:philipsSignalsDevice('waveform','f0v6',{source,open:()=>({input:selected005})}),
-  oxygen:philipsSignalsDevice('oximetry','f0v6',{source,open:()=>({input:selected006})}),
+import { createHealthApi } from 'health-codec/api';
+import { philipsSignalsDevice } from 'health-codec/files/philips-pap';
+
+const api = createHealthApi({
+  airflow: philipsSignalsDevice('waveform', 'f0v6', {
+    source,
+    open: () => ({ input: selected005 }),
+  }),
+  oxygen: philipsSignalsDevice('oximetry', 'f0v6', {
+    source,
+    open: () => ({ input: selected006 }),
+  }),
 });
-const pap=api.device('airflow');
+const pap = api.device('airflow');
 await pap.start(undefined);
+
 try {
-  for await(const reading of pap.stream('profile')) {
-    if(reading.status==='ok'&&reading.data.profile) {
-      const {flow,maskPressure}=reading.data.profile.channels;
-      saveSignals(flow,maskPressure,reading.raw.chunk,reading.raw.source);
+  for await (const reading of pap.stream('profile')) {
+    if (reading.status === 'ok' && reading.data.profile) {
+      const { flow, maskPressure } = reading.data.profile.channels;
+      saveSignals(
+        flow,
+        maskPressure,
+        reading.raw.chunk,
+        reading.raw.source,
+      );
     }
   }
-} finally {await pap.disconnect();}
+} finally {
+  await pap.disconnect();
+}
 ```
 
 The host supplies the same explicit file `source`/owned `open` as above. `philipsSignalsDevice(kind,profile,options)` registers one selected plaintext signal file. `kind` is `waveform` (.005) or `oximetry` (.006). For card-selected input,use `card.signalsDevice(exactPath,kind,profile,options?)`;it shares the card's exact file pins and exclusive cleanup lease. No properties files or neighboring recordings are automatically opened.
@@ -155,22 +188,30 @@ CRC,deinterleaving and calibration run inside the **same canonical owned operati
 ## F0V6 summary,settings and compliance
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {philipsReportsDevice} from 'health-codec/files/philips-pap';
-const pap=createHealthApi({pap:philipsReportsDevice('summary','f0v6',{
-  source,open:()=>({input:selected001}),
-})}).device('pap');
+import { createHealthApi } from 'health-codec/api';
+import { philipsReportsDevice } from 'health-codec/files/philips-pap';
+
+const pap = createHealthApi({
+  pap: philipsReportsDevice('summary', 'f0v6', {
+    source,
+    open: () => ({ input: selected001 }),
+  }),
+}).device('pap');
 await pap.start(undefined);
+
 try {
-  for await(const reading of pap.stream('profile')) {
-    if(reading.status==='ok'&&reading.data.profile) {
-      for(const record of reading.data.profile.records) {
-        if(record.kind==='settings') saveReportedSettings(record.settings,reading.raw.source);
+  for await (const reading of pap.stream('profile')) {
+    if (reading.status === 'ok' && reading.data.profile) {
+      for (const record of reading.data.profile.records) {
+        if (record.kind === 'settings')
+          saveReportedSettings(record.settings, reading.raw.source);
       }
       saveOriginalChunk(reading.raw.chunk);
     }
   }
-} finally {await pap.disconnect();}
+} finally {
+  await pap.disconnect();
+}
 ```
 
 Use `compliance` for .000 or `summary` for .001. `card.reportsDevice(exactPath,kind,'f0v6',options?)` adds the same adapter to host-selected card handles without reading properties/siblings. `connectPhilipsReports(kind,'f0v6',input,options,signal)` exposes native `.ready`, `.metadata()`, `.read()` and `.close()`. A reading is `{source,chunk,report,done}`;common `getProfile()`/profile streams return `report` and retain the full reading as `raw`. Settings are **reported configuration**,not measured mask pressure,sleep,clinical events or prescribed adjustments. Only profile is registered by this adapter;native tools stay on `.api`.
@@ -248,21 +289,28 @@ The existing PRS1 connection coordinator keeps CRC,outer framing,nested parsing 
 The **same report API** now accepts actual native profiles `f0v2`, `f0v3`, `f0v4` and `f0v5`:
 
 ```ts
-const api=createHealthApi({
-  systemOne:philipsReportsDevice('summary','f0v2',{source,open:()=>({input:selected001})}),
-  sixtySeries:card.reportsDevice('P0/00000010.001','summary','f0v4'),
-  dorma:card.reportsDevice('P0/00000010.000','compliance','f0v5'),
+const api = createHealthApi({
+  systemOne: philipsReportsDevice('summary', 'f0v2', {
+    source,
+    open: () => ({ input: selected001 }),
+  }),
+  sixtySeries: card.reportsDevice('P0/00000010.001', 'summary', 'f0v4'),
+  dorma: card.reportsDevice('P0/00000010.000', 'compliance', 'f0v5'),
 });
-const pap=api.device('systemOne');
+const pap = api.device('systemOne');
 await pap.start(undefined);
+
 try {
-  const reading=await pap.getProfile();
-  if(reading.status==='ok'&&reading.data.profile) {
-    for(const record of reading.data.profile.records) {
-      if(record.kind==='equipment-on') saveSettings(record.settings,reading.raw.source);
+  const reading = await pap.getProfile();
+  if (reading.status === 'ok' && reading.data.profile) {
+    for (const record of reading.data.profile.records) {
+      if (record.kind === 'equipment-on')
+        saveSettings(record.settings, reading.raw.source);
     }
   }
-} finally {await pap.disconnect();}
+} finally {
+  await pap.disconnect();
+}
 ```
 
 | Actual profile | Header requirements | Selected kinds |
@@ -332,18 +380,29 @@ The existing maxRecords/owned deadlines/close/lease limits apply. `maxSettings` 
 Use the same report factory and generic `getProfile()` handle. The selected profile pins **actual header family5**,not a model or properties alias. `compliance` is not a selected ASV format and rejects before opening. Reported settings never add measured-pressure,ventilation or sleep getters.
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {philipsReportsDevice} from 'health-codec/files/philips-pap';
-const pap=createHealthApi({pap:philipsReportsDevice('summary','f5v2',{
-  source,open:()=>({input:authorizedFile}),
-})}).device('pap');
+import { createHealthApi } from 'health-codec/api';
+import { philipsReportsDevice } from 'health-codec/files/philips-pap';
+
+const pap = createHealthApi({
+  pap: philipsReportsDevice('summary', 'f5v2', {
+    source,
+    open: () => ({ input: authorizedFile }),
+  }),
+}).device('pap');
 await pap.start(undefined);
+
 try {
-  for await(const reading of pap.stream('profile')) {
-    if(reading.status==='ok'&&reading.data.profile)
-      saveReport(reading.data.profile,reading.raw.chunk,reading.raw.source);
+  for await (const reading of pap.stream('profile')) {
+    if (reading.status === 'ok' && reading.data.profile)
+      saveReport(
+        reading.data.profile,
+        reading.raw.chunk,
+        reading.raw.source,
+      );
   }
-} finally {await pap.disconnect();}
+} finally {
+  await pap.disconnect();
+}
 ```
 
 Native `connectPhilipsReports('summary',profile,input,options,signal)` retains `ready/metadata/read/close`;card `reportsDevice(exact001Path,'summary',profile)` retains the same explicit file/size/owner/lease behavior. Each native reading is `{source,chunk,report,done}`. `report.records` is ordered with code/index/body/raw/extension/headerPairIndex;full original chunk/CRC/source stay in `raw`. Fixed `headerPairIndex` is null;F5V3 has its actual mapped pair index. Each demand consumes one checked chunk with no prefetch or background backend. Start checks the header;body CRC and semantics are checked only on demand.
@@ -422,19 +481,31 @@ Equipment-off2,mask-on3,mask-off4 and humidity-change8 have documented LE16delta
 ## Selected F0 event files
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {philipsEventsDevice} from 'health-codec/files/philips-pap';
-const pap=createHealthApi({pap:philipsEventsDevice('f0v6',{
-  source,open:()=>({input:selected002}),
-})}).device('pap');
+import { createHealthApi } from 'health-codec/api';
+import { philipsEventsDevice } from 'health-codec/files/philips-pap';
+
+const pap = createHealthApi({
+  pap: philipsEventsDevice('f0v6', {
+    source,
+    open: () => ({ input: selected002 }),
+  }),
+}).device('pap');
 await pap.start(undefined);
+
 try {
-  for await(const reading of pap.stream('events')) {
-    if(reading.status!=='ok') continue;
-    const batch=reading.data.events; // Existing authoritative HealthEventBatch.
-    saveEvents(batch.data.events,batch.raw,reading.raw.source,reading.raw.chunk);
+  for await (const reading of pap.stream('events')) {
+    if (reading.status !== 'ok') continue;
+    const batch = reading.data.events; // Existing authoritative HealthEventBatch.
+    saveEvents(
+      batch.data.events,
+      batch.raw,
+      reading.raw.source,
+      reading.raw.chunk,
+    );
   }
-} finally {await pap.disconnect();}
+} finally {
+  await pap.disconnect();
+}
 ```
 
 `philipsEventsDevice(profile,options)` exposes `getEvents()`, `getProfile()` and matching finite streams. `card.eventsDevice(exact002Path,profile,options?)` pins the same selected file/source/lease. Native `connectPhilipsEvents(profile,input,options,signal)` has `.ready`, `.metadata()`, `.read()` and `.close()`. Every native reading is `{source,chunk,eventBatch,done}`. The complete original checked chunk,all records/unknown extensions and host owner/device IDs remain together. Both common getters/native reads share **one advancing cursor**,with no replay,prefetch or separate event loop.
@@ -474,7 +545,7 @@ Each record's `timing` includes nullable `deltaSeconds`, `knownDeltaSumSeconds`,
 
 ### One canonical event projection and clock
 
-`philipsEvents(nativeReading)` produces the **existing** `HealthEventBatch<PhilipsEventRecord>` shape: `{data:{events},raw:records,done}`. `getEvents().data.events` is this same batch,consistent with existing file event adapters;the outer result's `raw` remains the full original native reading. `getProfile()` returns the native eventBatch. No second simplified/legacy event format is introduced.
+`philipsEvents(nativeReading)` produces the **existing** `HealthEventBatch<PhilipsEventRecord>` shape: `{data:{events},raw:records,done}`. `getEvents().data.events` is this same batch,consistent with existing file event adapters;the outer result's `raw` remains the full original native reading. `getProfile()` returns the native eventBatch. No second simplified/earlier event format is introduced.
 
 Projected events use only `HealthEvent` fields:device `clock`,numeric native `code` and native-record-index `channel`. Code systems are `Philips-PRS1-f0v2-record`, `Philips-PRS1-f0v4-record` or `Philips-PRS1-f0v6-record`;different native codes are not renamed into an invented clinical code system. Durations,lag,calibration,counters and complete bytes stay in raw records. Projection includes timed nonclinical vendor records as well as vendor flags;the numeric code is authoritative.
 
@@ -489,18 +560,29 @@ Unknown mapped F0V6 records and F0V2 adjustment candidates add a timing barrier.
 The existing `philipsEventsDevice(profile,options)`,native `connectPhilipsEvents(profile,input,options,signal)` and `card.eventsDevice(exact002Path,profile)` now accept actual `f5v0`,`f5v1`,`f5v2`,`f5v3` event profiles. They retain familiar `getEvents()`,`getProfile()`,matching finite streams,and one canonical `.api.connection()` cursor. There is no ASV-specific setup factory,backend or duplicate common event format.
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {philipsEventsDevice} from 'health-codec/files/philips-pap';
-const pap=createHealthApi({pap:philipsEventsDevice('f5v3',{
-  source,open:()=>({input:authorized002File}),
-})}).device('pap');
+import { createHealthApi } from 'health-codec/api';
+import { philipsEventsDevice } from 'health-codec/files/philips-pap';
+
+const pap = createHealthApi({
+  pap: philipsEventsDevice('f5v3', {
+    source,
+    open: () => ({ input: authorized002File }),
+  }),
+}).device('pap');
 await pap.start(undefined);
+
 try {
-  for await(const reading of pap.stream('events')) {
-    if(reading.status==='ok')
-      saveEvents(reading.data.events,reading.raw.chunk,reading.raw.source);
+  for await (const reading of pap.stream('events')) {
+    if (reading.status === 'ok')
+      saveEvents(
+        reading.data.events,
+        reading.raw.chunk,
+        reading.raw.source,
+      );
   }
-} finally {await pap.disconnect();}
+} finally {
+  await pap.disconnect();
+}
 ```
 
 `getEvents()` carries the same authoritative `HealthEventBatch` as F0:`{data:{events},raw:records,done}`. `getProfile()` carries `PhilipsEventBatch<profile>` with native records,canonical events,unprojected indices and timeline. The unchanged outer `raw` reading is `{source,chunk,eventBatch,done}`. `PhilipsEventRecord<profile>`/`PhilipsAsvEventValue<profile>`/`PhilipsAsvStatistics<profile>` and both common/native/card paths retain the actual family5/version/fileVersion pins,literal pressure gain,record layout and nullable/absent fields. Fixed headerPairIndex is null;F5V3 is the actual number. F5V0 has no pressure-pulse value branch;F5V2 has no large-leak branch. Statistics do not add measured pressure,respiration or sleep getters.
@@ -511,7 +593,7 @@ F5V0/V1/V2 pin normal fileVersion2/headerType0/family5 with the actual familyVer
 
 | Meaning | F5V0 | F5V1 | F5V2 | F5V3 minimum |
 | --- | --- | --- | --- | --- |
-| Legacy humidifier | 00:3 | Unsupported | Unsupported | Unsupported |
+| Earlier humidifier | 00:3 | Unsupported | Unsupported | Unsupported |
 | EPAP adjustment | 02:3 | 02:3 | 02:3 | 01:3 |
 | Pressure pulse,uncertain duration byte | Unsupported | 03:3 | 03:3 | 04:3 |
 | Timed breath | 04:3 | 04:3 | 04:3 | 02:3 |
@@ -565,16 +647,26 @@ The existing `maxRecords` (default16384/hard65535),native chunk limits,CRC check
 The same `philipsReportsDevice('summary',profile,options)`,native `connectPhilipsReports` and `card.reportsDevice(exact001Path,'summary',profile)` now accept `f3v0`,`f3v3`,`f3v6`. Each profile pins **actual family3/version**,normal headerType0 and extension1. F3compliance is not a selected format and rejects at registration. All raw/source/CRC/limit/owned-file behavior remains shared;there is no new server/backend or second canonical report format.
 
 ```ts
-const pap=createHealthApi({pap:philipsReportsDevice('summary','f3v3',{
-  source,open:()=>({input:authorized001File}),
-})}).device('pap');
+const pap = createHealthApi({
+  pap: philipsReportsDevice('summary', 'f3v3', {
+    source,
+    open: () => ({ input: authorized001File }),
+  }),
+}).device('pap');
 await pap.start(undefined);
+
 try {
-  for await(const reading of pap.stream('profile')) {
-    if(reading.status==='ok'&&reading.data.profile)
-      saveReport(reading.data.profile,reading.raw.chunk,reading.raw.source);
+  for await (const reading of pap.stream('profile')) {
+    if (reading.status === 'ok' && reading.data.profile)
+      saveReport(
+        reading.data.profile,
+        reading.raw.chunk,
+        reading.raw.source,
+      );
   }
-} finally {await pap.disconnect();}
+} finally {
+  await pap.disconnect();
+}
 ```
 
 `PhilipsReportSettings<profile>`,native/common/card record types and `PhilipsVentilatorPressure<profile>` retain literal gains,settings/humidity encodings and clock differences. There are no acquired-pressure,sleep or inferred alarm-event getters from reported configuration. All pressure slots remain native even when incompatible with a reported mode;mode declarations do not erase data.
@@ -662,16 +754,26 @@ Existing `maxSettings` counts23decoded fixed fields forF3V0,25forF3V3 or all act
 The **same** `philipsEventsDevice(profile,options)`,native `connectPhilipsEvents(profile,input,options,signal)` and `card.eventsDevice(exact002Path,profile)` now select all3ventilator event formats. Common handles remain `getProfile()`,`getEvents()` and matching finite streams,with canonical `.api.connection().metadata/read/close`. The literal profile narrows interval versus timestamped headers,record/value types,gains,missing data and clocks. No `getIntervals`alias,second device workflow or backend is required.
 
 ```ts
-const pap=createHealthApi({pap:philipsEventsDevice('f3v3',{
-  source,open:()=>({input:authorized002File}),
-})}).device('pap');
+const pap = createHealthApi({
+  pap: philipsEventsDevice('f3v3', {
+    source,
+    open: () => ({ input: authorized002File }),
+  }),
+}).device('pap');
 await pap.start(undefined);
+
 try {
-  for await(const reading of pap.stream('profile')) {
-    if(reading.status==='ok'&&reading.data.profile)
-      saveNativeBatch(reading.data.profile,reading.raw.chunk,reading.raw.source);
+  for await (const reading of pap.stream('profile')) {
+    if (reading.status === 'ok' && reading.data.profile)
+      saveNativeBatch(
+        reading.data.profile,
+        reading.raw.chunk,
+        reading.raw.source,
+      );
   }
-} finally {await pap.disconnect();}
+} finally {
+  await pap.disconnect();
+}
 ```
 
 For F3V0/V3,`getProfile()` is convenient for complete interval aggregates. `getEvents()` uses the existing authoritative `{data:{events},raw:records,done}` shape:its point-event array is **empty**,while `raw` retains all interval statistics/counts/alarms. For F3V6,the same event array carries supported records with resolved native onsets. The outer raw reading always retains original `{source,chunk,eventBatch,done}`. Counts/statistics do not automatically add acquired pressure,respiration or sleep getters.
@@ -777,23 +879,34 @@ A future encrypted adapter needs an explicit authorized host-supplied payload ke
 ## Selected card and reported identity
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {createPhilipsCard} from 'health-codec/files/philips-pap';
-const card=createPhilipsCard(hostSelectedFiles,{
-  source:{targetUserId:'owner',connectionId:'selected-card',deviceId:'selected-pap',transport:'file'},
-  rootPrefix:'SDCARD', // Explicit selected outer folder,if present in every path.
+import { createHealthApi } from 'health-codec/api';
+import { createPhilipsCard } from 'health-codec/files/philips-pap';
+
+const card = createPhilipsCard(hostSelectedFiles, {
+  source: {
+    targetUserId: 'owner',
+    connectionId: 'selected-card',
+    deviceId: 'selected-pap',
+    transport: 'file',
+  },
+  rootPrefix: 'SDCARD', // Explicit selected outer folder,if present in every path.
 });
-const reported=await card.properties('P-SERIES/machine/PROP.TXT');
-const api=createHealthApi({
-  identity:card.propertiesDevice('P-SERIES/machine/PROP.TXT'),
-  pap:card.device('P-SERIES/machine/P0/00000010.001',{
-    expected:{fileVersion:3,family:0,familyVersion:6},
+const reported = await card.properties('P-SERIES/machine/PROP.TXT');
+const api = createHealthApi({
+  identity: card.propertiesDevice('P-SERIES/machine/PROP.TXT'),
+  pap: card.device('P-SERIES/machine/P0/00000010.001', {
+    expected: { fileVersion: 3, family: 0, familyVersion: 6 },
   }),
 });
-const pap=api.device('pap');
+const pap = api.device('pap');
 await pap.start(undefined);
-try {const reading=await pap.getProfile();saveReading(reading);}
-finally {await pap.disconnect();}
+
+try {
+  const reading = await pap.getProfile();
+  saveReading(reading);
+} finally {
+  await pap.disconnect();
+}
 ```
 
 `hostSelectedFiles` is an array of `{path,size,open(signal)}`. An opener returns `{input,close?}` using the same Uint8Array/Blob/range source as the standalone reader. The card index does not open anything at construction. It snapshots exact paths,sizes,source and callbacks;sorts a frozen `inventory`;and groups `machines` by selected directory only. It does not scan disks,choose a machine,assign an owner or merge sessions. An explicit `rootPrefix` is stripped once. Exact selected paths must be used by subsequent methods;case-fold collisions,traversal,absolute/Windows paths,backslashes,empty/dot segments and oversized metadata reject.
@@ -816,7 +929,7 @@ Each selected path has an independent exclusive lease until native cleanup ackno
 
 ## Plaintext properties contract
 
-`readPhilipsProperties(Uint8Array|string,options?)` returns one `PhilipsProperties`. `loadPhilipsProperties(input,{source,open,...},signal)` adds the canonical one-shot owned lifecycle. `philipsPropertiesDevice(options)` is the corresponding standalone common handle. Use these only for selected plaintext properties;strict UTF8 with an optional initial BOM is supported. No legacy text encoding or DreamStation2 decryption is guessed.
+`readPhilipsProperties(Uint8Array|string,options?)` returns one `PhilipsProperties`. `loadPhilipsProperties(input,{source,open,...},signal)` adds the canonical one-shot owned lifecycle. `philipsPropertiesDevice(options)` is the corresponding standalone common handle. Use these only for selected plaintext properties;strict UTF8 with an optional initial BOM is supported. No earlier text encoding or DreamStation2 decryption is guessed.
 
 The native result includes exact `raw`/`sourceText`,ordered `lines` with physical line numbers/endings,accepted `entries` with original `key`, `canonicalKey` and untrimmed `value`,a null-prototype last-declaration-wins `fields` dictionary,`duplicateKeys`,`stoppedAtLine`,`syntaxComplete`,`recognized` and `reported`. The first line's parsing view omits an initial BOM;raw/sourceText retain it. CR/LF/CRLF and a missing final newline remain explicit. A line must contain exactly one `=`;matching the source loader,the first malformed/blank line stops accepted declarations. All remaining physical lines remain `unparsed` and still count against bounds. No later serial/model is promoted past that failure.
 
@@ -881,10 +994,13 @@ const pap = createHealthApi({
   }),
 }).device('pap');
 await pap.start(undefined);
+
 try {
   const reading = await pap.getProfile();
   if (reading.status === 'ok') saveSessionEvidence(reading.data.profile);
-} finally { await pap.disconnect(); }
+} finally {
+  await pap.disconnect();
+}
 ```
 
 `card.sessions(options)` returns the same `Promise<PhilipsSessionReport>` directly and accepts an optional `signal`. `card.sessionsDevice(options)` snapshots paths/parser/limits at registration and exposes finite `getProfile()`/`stream('profile')` plus `.api.connection().metadata()/read()/close()`. As with the other finite devices, those reads share one cursor. A trusted custom provider can use `philipsSessionsDevice({source,load(signal)})`;the preferred card factory supplies the canonical selected-file owner,source validation and path leases. Remote setup remains `undefined`;it cannot select paths,assign owners or replace clock policy. Register the definition in the existing server's `createDevices()` and use the same client `start('pap')`/`getProfile()` calls. No extra backend is needed.
@@ -963,8 +1079,10 @@ Variable-header lengths are checked against file/chunk/header budgets before rea
 The existing server module contract is unchanged:
 
 ```ts
-export function createDevices(){
-  return {pap:{device:philipsPrs1Device(hostPinnedOptions),setup:undefined}};
+export function createDevices() {
+  return {
+    pap: { device: philipsPrs1Device(hostPinnedOptions), setup: undefined },
+  };
 }
 ```
 

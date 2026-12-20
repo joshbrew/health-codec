@@ -6,16 +6,20 @@ Explicit `checkme-pro-fixed-records-v1` reads nine native list-file layouts thro
 import { createHealthApi } from 'health-codec/api';
 import { viatomCheckmeProLogDevice } from 'health-codec/local/viatom';
 
-const glucose = createHealthApi({ glucose: viatomCheckmeProLogDevice(
-  { glucose: true, profile: true },
-  {
-    profile: 'checkme-pro-fixed-records-v1', checksum: 'preserve',
-    selection: { kind: 'glucose', deviceUserId: 7 },
-    source, // your ordinary HealthCodec SourceIdentity
-    open: signal => loadSelectedListBytes(signal), // already acquired native list file
-  },
-) }).device('glucose');
+const glucose = createHealthApi({
+  glucose: viatomCheckmeProLogDevice(
+    { glucose: true, profile: true },
+    {
+      profile: 'checkme-pro-fixed-records-v1',
+      checksum: 'preserve',
+      selection: { kind: 'glucose', deviceUserId: 7 },
+      source, // your ordinary HealthCodec SourceIdentity
+      open: (signal) => loadSelectedListBytes(signal), // already acquired native list file
+    },
+  ),
+}).device('glucose');
 await glucose.start();
+
 try {
   const result = await glucose.getGlucose();
   if (result.status === 'ok') {
@@ -23,7 +27,9 @@ try {
     console.log(result.data.glucose.records[0].glucoseMgDl);
     console.log(result.raw.block.raw); // original bytes for this batch
   }
-} finally { await glucose.disconnect(); }
+} finally {
+  await glucose.disconnect();
+}
 ```
 
 `source` and `loadSelectedListBytes` are host-supplied values. The loader may use a user-selected browser File,an existing server or another authorized acquisition path. It is called once per setup,receives the session abort signal and must bound its own I/O/allocation. The host-loader route validates and snapshots returned bytes;it does not install an SDK,read a filesystem path,scan a device,perform network requests,choose an account or start a measurement. The mutually exclusive native route performs the explicitly configured file acquisition before opening the same finite reader.
@@ -87,13 +93,16 @@ import { openViatomCheckmeProLog } from 'health-codec/local/viatom';
 
 const reader = openViatomCheckmeProLog(bytes, {
   profile: 'checkme-pro-fixed-records-v1',
-  selection: { kind: 'users' }, checksum: 'preserve',
+  selection: { kind: 'users' },
+  checksum: 'preserve',
 });
 const users = reader.readBlock(64).records; // ViatomCheckmeProUser[] hints
 reader.close();
 // While a common handle is started:
 const native = glucose.api.connection();
-native.metadata(); native.bytes(); native.readBlock(64);
+native.metadata();
+native.bytes();
+native.readBlock(64);
 ```
 
 The native reader's `readBlock` shares the common cursor. `acquisition()` returns null for a host-loaded file or checked identity/download/END/close evidence for compact native acquisition,without duplicate file bytes. `bytes()` returns a copy. Blocks own their snapshot;row raw views share that block's storage but cannot mutate reader storage. Close releases the private file and is idempotent;all further metadata/byte/read calls reject. Common disconnect or session abort closes the reader;an aborted late loader result cannot open it.

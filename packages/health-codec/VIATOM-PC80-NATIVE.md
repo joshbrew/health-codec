@@ -7,30 +7,34 @@ This profile covers INFO verification,device-led continuous transfer acceptance,
 ## Same common factory,explicit native workflow
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { viatomPc80Device } from "health-codec/local/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc80Device } from 'health-codec/local/viatom';
 
-const api = createHealthApi({ ecg: viatomPc80Device(
-  { ecg: true, heartRate: true, events: true, profile: true },
-  {
-    profile: "pc80b-150hz-v1", session: "native",
-    source: selectedSource,
-    expectedDeviceId: grantedDevice.id,
-    device: grantedDevice,
-    expectedInfoBytes: reviewedVersionPayload, // exact6 or8 bytes
-    expectedSerialBytes: reviewedSerialBytes, // exact12 bytes from native55
-    expectedDeviceType: reviewedDeviceType,
-    expectedFilterMode: reviewedFilterMode, // optional0/1
-    // heartbeatMs: 1000, // opt-in only;disabled by default
-  },
-)});
-const ecg = api.device("ecg");
+const api = createHealthApi({
+  ecg: viatomPc80Device(
+    { ecg: true, heartRate: true, events: true, profile: true },
+    {
+      profile: 'pc80b-150hz-v1',
+      session: 'native',
+      source: selectedSource,
+      expectedDeviceId: grantedDevice.id,
+      device: grantedDevice,
+      expectedInfoBytes: reviewedVersionPayload, // exact6 or8 bytes
+      expectedSerialBytes: reviewedSerialBytes, // exact12 bytes from native55
+      expectedDeviceType: reviewedDeviceType,
+      expectedFilterMode: reviewedFilterMode, // optional0/1
+      // heartbeatMs: 1000, // opt-in only;disabled by default
+    },
+  ),
+});
+const ecg = api.device('ecg');
 await ecg.start({});
+
 try {
   const p = await ecg.getProfile();
   // p.data.profile.nativeAckOwner === "health-codec"
   // p.data.profile.nativeSession.infoVerified / serialVerified
-  for await (const result of ecg.stream("ecg")) {
+  for await (const result of ecg.stream('ecg')) {
     const nativeCounts = result.data.ecg.values;
     const originalWords = result.data.ecg.rawWords;
   }
@@ -82,8 +86,13 @@ Clock33 is a write with a different layout from the BCD result calendar:
 
 ```ts
 const receipt = await native.syncTime({
-  year: 2026, month: 10, day: 28,
-  hour: 12, minute: 34, second: 56, weekday: 4,
+  year: 2026,
+  month: 10,
+  day: 28,
+  hour: 12,
+  minute: 34,
+  second: 56,
+  weekday: 4,
 });
 // receipt.acknowledgement === "transport-write-only"
 ```

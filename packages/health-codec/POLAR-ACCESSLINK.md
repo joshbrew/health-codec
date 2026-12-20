@@ -34,32 +34,37 @@ const provider = createPolarAccessLinkProvider({
   historyStartDate: '2026-10-01',
   // Optional, explicit permission to create a missing application registration.
   // Account IDs must be stable, opaque, and unique within this Polar application.
-  registerMemberId: target => target.id,
+  registerMemberId: (target) => target.id,
   // Optional after explicit webhook creation; the secret is returned only once.
-  webhookSigningSecret: serverSecrets.polarWebhookSigningKey
+  webhookSigningSecret: serverSecrets.polarWebhookSigningKey,
 });
 const store = await createNodeCloudStore({
   path: './private/polar.sqlite',
-  encryptionKey: serverSecrets.healthDataEncryptionKey // 32 bytes, retained securely
+  encryptionKey: serverSecrets.healthDataEncryptionKey, // 32 bytes, retained securely
 });
 const engine = createCloudEngine({
-  providers: [provider], store,
-  authorize: access => hostPolicy.authorizeHealthAccess(access),
-  onEvent: event => hostDiagnostics.record(event)
+  providers: [provider],
+  store,
+  authorize: (access) => hostPolicy.authorizeHealthAccess(access),
+  onEvent: (event) => hostDiagnostics.record(event),
 });
 const started = await engine.beginAuthorization({
   principalId: authenticatedOwner.id,
   target: {
-    id: stableAccountId, providerId: 'polar-accesslink',
-    ownerId: authenticatedOwner.id, targetUserId: authorizedParticipant.id,
-    environment: 'production'
-  }
+    id: stableAccountId,
+    providerId: 'polar-accesslink',
+    ownerId: authenticatedOwner.id,
+    targetUserId: authorizedParticipant.id,
+    environment: 'production',
+  },
 });
 // Redirect the user to started.authorizationUrl.
 // In the validated callback, use the original state/code exactly once:
 await engine.completeAuthorization({
-  principalId: authenticatedOwner.id, providerId: 'polar-accesslink',
-  state: callback.state, code: callback.code
+  principalId: authenticatedOwner.id,
+  providerId: 'polar-accesslink',
+  state: callback.state,
+  code: callback.code,
 });
 ```
 
@@ -112,8 +117,10 @@ After linking an account, enqueue one read or configure only the schedules neede
 await engine.enqueue({ principalId: ownerId, accountId, metric: 'sleep' });
 await engine.runDue();
 await engine.schedule({
-  principalId: ownerId, accountId, metric: 'continuous-heart-rate',
-  everyMs: 60 * 60 * 1000
+  principalId: ownerId,
+  accountId,
+  metric: 'continuous-heart-rate',
+  everyMs: 60 * 60 * 1000,
 });
 engine.start(); // explicit server scheduler, using current host policy
 // On shutdown:
@@ -203,7 +210,7 @@ no pagination. The base engine's default response budget is 1 MiB, configurable 
 4 MiB, and 1000 records per page. Original raw data is never retained in an
 unbounded in-memory history.
 
-## Explicit client, exports and legacy transactions
+## Explicit client, exports and earlier transactions
 
 `createPolarAccessLinkClient({ request, accessToken, userId, requestBytes? })` returns
 plain methods for every user route. `request` is a trusted host boundary equivalent
@@ -223,7 +230,7 @@ Date/range/boolean flags are validated locally; missing range bounds, invalid da
 oversize windows and path traversal are rejected before a request.
 
 `exportExercise(id, 'fit'|'tcx'|'gpx')` implements all three modern file routes.
-`legacy.export(tx, id, format, includePauseTimes?)` implements their transaction
+`export(tx, id, format, includePauseTimes?)` implements their transaction
 variants, including the GPX pause flag. Binary/XML files are returned as owned bytes
 and contentType through explicit `requestBytes`, with an 8-MiB default / 32-MiB
 maximum declared export budget. No parser flattens FIT or XML data into guessed
@@ -236,11 +243,11 @@ real exported files/downloads remain unverified. Exported bytes are never persis
 or shared by construction.
 
 The reference still documents deprecated transactions; they remain explicitly
-available under `client.legacy`: `create(kind)`, `list(kind, tx)`, `read(kind, tx,id)`,
+available on the transaction client: `create(kind)`, `list(kind, tx)`, `read(kind, tx,id)`,
 `commit(kind,tx)`, `activitySteps`, `activityZones`, `heartRateZones`,
 `availableSamples`, `sample`, `export`. Kind is `exercise`, `activity` or `physical`.
 Original URLs, data strings, recording rates, sample types and zone values remain
-raw JSON; no arbitrary returned URLs are fetched. These methods cover all legacy
+raw JSON; no arbitrary returned URLs are fetched. These methods cover all earlier
 data surfaces without depending on the old SDK.
 
 **Commit acknowledges consumption and deletes transaction data upstream.** It is

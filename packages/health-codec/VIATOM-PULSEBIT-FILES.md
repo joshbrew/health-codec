@@ -9,17 +9,26 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomPulsebitRecordingDevice } from 'health-codec/local/viatom/pulsebit';
 
 const board = createHealthApi({
-  board: viatomPulsebitRecordingDevice({ ecg: true, heartRate: true, profile: true }, {
-    profile: 'pulsebit-sdk139-ecg44', model: 'Pulsebit', checksum: 'preserve',
-    bytes: recordingBytes,
-    source: { transport: 'file', targetUserId: userId,
-      connectionId: recordingId, deviceId: selectedDeviceId },
-  }),
+  board: viatomPulsebitRecordingDevice(
+    { ecg: true, heartRate: true, profile: true },
+    {
+      profile: 'pulsebit-sdk139-ecg44',
+      model: 'Pulsebit',
+      checksum: 'preserve',
+      bytes: recordingBytes,
+      source: {
+        transport: 'file',
+        targetUserId: userId,
+        connectionId: recordingId,
+        deviceId: selectedDeviceId,
+      },
+    },
+  ),
 }).device('board');
 await board.start({});
 const ecg = await board.getEcg();
 const heartRate = await board.getHeartRate(); // independent HR cursor
-const profile = await board.getProfile();    // no cursor advance
+const profile = await board.getProfile(); // no cursor advance
 await board.disconnect();
 ```
 

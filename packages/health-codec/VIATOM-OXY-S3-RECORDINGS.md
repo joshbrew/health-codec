@@ -3,21 +3,36 @@
 Public import:`health-codec/local/viatom/oxy-s3` (also the aggregate `health-codec/local/viatom`). `openViatomS3Recording` and `viatomS3RecordingDevice` implement the selected SDK1.3.9 `OxyBBSMS3File`/`doae.dofc` body contract. One reader accepts an **explicit `header80` or `trailer88` layout**,with mandatory version/type pins. It does not select a format from a filename,radio or product advertisement. Native transfer and body layout are separate choices.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomS3RecordingDevice} from 'health-codec/local/viatom/oxy-s3';
+import { createHealthApi } from 'health-codec/api';
+import { viatomS3RecordingDevice } from 'health-codec/local/viatom/oxy-s3';
 
-const sleep=createHealthApi({
-  sleep:viatomS3RecordingDevice({sleep:true,heartRate:true,profile:true},{
-    profile:'oxy-s3-stored-sdk139',layout:'header80',
-    expectedVersion:knownVersion,expectedType:knownOperationMode,
-    source:{targetUserId:'owner',connectionId:'night',deviceId:'selected',transport:'file'},
-    bytes:authorizedNativeFile,batchSamples:256,
-  }),
+const sleep = createHealthApi({
+  sleep: viatomS3RecordingDevice(
+    { sleep: true, heartRate: true, profile: true },
+    {
+      profile: 'oxy-s3-stored-sdk139',
+      layout: 'header80',
+      expectedVersion: knownVersion,
+      expectedType: knownOperationMode,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'night',
+        deviceId: 'selected',
+        transport: 'file',
+      },
+      bytes: authorizedNativeFile,
+      batchSamples: 256,
+    },
+  ),
 }).device('sleep');
 await sleep.start({});
+
 try {
-  for await(const reading of sleep.stream('sleep')) consume(reading.data.sleep,reading.raw);
-} finally {await sleep.disconnect();}
+  for await (const reading of sleep.stream('sleep'))
+    consume(reading.data.sleep, reading.raw);
+} finally {
+  await sleep.disconnect();
+}
 ```
 
 Available selected common metrics are sleep,SpO2,heart rate,activity and profile. `getSleep()` returns `{summary,samples,interpretation:'vendor-summary-and-codes'}`. The full unedited recording and native cursor stay in `.api.connection().bytes()/metadata()/readBlock()`. Supplied bytes are snapshotted at definition. No raw optical waveform getter is invented for these four-byte stored rows.
@@ -69,18 +84,30 @@ Default limits:4MiB file,1M rows,256 rows per pull. Hard caps:64MiB,8M rows,4096
 Instead of `bytes`,supply a `native` object to the same finite factory:
 
 ```js
-const definition=viatomS3RecordingDevice({sleep:true,profile:true},{
-  profile:'oxy-s3-stored-sdk139',layout:'trailer88',
-  expectedVersion:knownVersion,expectedType:knownFileType,
-  expectedDeviceModel:knownModelWord,expectedChannelType:knownChannelType,
-  expectedChannelBytes:knownChannelWord,checksum:'preserve',source,
-  native:{
-    profile:'oxy-s3-files-sdk139-plaintext',model:'BBSM S3',wireFamily:'oxy2',
-    expectedDeviceId:granted.id,device:granted,expectedInfoPayload:knownInfo,
-    fileAccess:{mode:'host-prepared-plaintext',maxChunkBytes:512},
-    fileName:exactNativeName,
+const definition = viatomS3RecordingDevice(
+  { sleep: true, profile: true },
+  {
+    profile: 'oxy-s3-stored-sdk139',
+    layout: 'trailer88',
+    expectedVersion: knownVersion,
+    expectedType: knownFileType,
+    expectedDeviceModel: knownModelWord,
+    expectedChannelType: knownChannelType,
+    expectedChannelBytes: knownChannelWord,
+    checksum: 'preserve',
+    source,
+    native: {
+      profile: 'oxy-s3-files-sdk139-plaintext',
+      model: 'BBSM S3',
+      wireFamily: 'oxy2',
+      expectedDeviceId: granted.id,
+      device: granted,
+      expectedInfoPayload: knownInfo,
+      fileAccess: { mode: 'host-prepared-plaintext', maxChunkBytes: 512 },
+      fileName: exactNativeName,
+    },
   },
-});
+);
 ```
 
 The native path is optional and mutually exclusive with `bytes`. `prepareViatomFileAcquisition` snapshots policy/pins/name/download options,opens exactly one selected session,awaits complete declared bytes plus END,then requires acknowledged clean link/file closure before parsing. Aborts,failed END,forced cleanup,bounds and malformed bodies withhold finite output. `.api.connection().acquisition()` returns checked native metadata,download START/END/chunk counts and close receipt,or null for supplied bytes. App permissions,target-user routing and recording-to-person association remain host responsibilities;no UID/serial is invented in the file body.

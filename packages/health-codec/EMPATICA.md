@@ -9,15 +9,18 @@ EmbracePlus is a separate, approved study product. Authorized study objects can 
 ## Few-line common workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {empaticaE4Device} from 'health-codec/files/empatica';
+import { createHealthApi } from 'health-codec/api';
+import { empaticaE4Device } from 'health-codec/files/empatica';
 
 // File objects selected by the user after extracting an existing E4 ZIP.
-const health = createHealthApi({wrist: empaticaE4Device({
-  BVP: () => selectedBvpFile,
-  ACC: () => selectedAccFile,
-  IBI: () => selectedIbiFile,
-})});
+const health = createHealthApi({
+  wrist: empaticaE4Device({
+    BVP: () => selectedBvpFile,
+    ACC: () => selectedAccFile,
+    IBI: () => selectedIbiFile,
+  }),
+});
+
 const wrist = await health.start('wrist', {});
 const first = await wrist.getPpg();
 for await (const batch of wrist.stream('ppg')) await stage(batch);
@@ -33,9 +36,13 @@ Source callbacks receive the operation `AbortSignal` and may return a string, ow
 ## E4 format and native values
 
 ```js
-import {readEmpaticaE4, empaticaE4AccelerationG} from 'health-codec/files/empatica';
+import {
+  readEmpaticaE4,
+  empaticaE4AccelerationG,
+} from 'health-codec/files/empatica';
+
 for await (const batch of readEmpaticaE4(selectedAccFile, 'ACC')) {
-  consumeNative(batch.values);             // Int32Array, interleaved x/y/z
+  consumeNative(batch.values); // Int32Array, interleaved x/y/z
   consumeExplicitG(empaticaE4AccelerationG(batch)); // new Float64Array
 }
 ```
@@ -56,14 +63,22 @@ Every batch retains original header/data cells, sample/detection offset and nati
 ## EmbracePlus raw Avro
 
 ```js
-import {readEmbracePlus, embracePlusSensors, empaticaRawDevice} from 'health-codec/files/empatica';
+import {
+  readEmbracePlus,
+  embracePlusSensors,
+  empaticaRawDevice,
+} from 'health-codec/files/empatica';
+
 for await (const block of readEmbracePlus(selectedAvroFile)) {
   const bvp = embracePlusSensors(block, 'bvp');
   const peaks = embracePlusSensors(block, 'systolicPeaks');
-  await stageNative({bvp, peaks, native: block});
+  await stageNative({ bvp, peaks, native: block });
 }
 // Optional familiar handles, with only the metrics the host explicitly advertises:
-const device = empaticaRawDevice(['ppg', 'eda', 'events'], () => selectedAvroFile);
+const device = empaticaRawDevice(
+  ['ppg', 'eda', 'events'],
+  () => selectedAvroFile,
+);
 ```
 
 Raw getters return a complete validated `EmbracePlusBlock`, preserving independently clocked sensor families in `records[].rawData`. They do not concatenate channels or discard unrelated sensors. Missing/null sensors remain missing/null; empty arrays remain empty. `embracePlusSensors()` selects existing native subobjects without copying their arrays. Device selection advertises a host configuration, not proof that a study enables a sensor.
@@ -86,15 +101,23 @@ Native envelopes are compatible with the existing health wire codec, including b
 ## Biomarkers, reports and logs
 
 ```js
-import {empaticaBiomarkerDevice, readEmpaticaBiomarker, readEmpaticaReport} from 'health-codec/files/empatica';
+import {
+  empaticaBiomarkerDevice,
+  readEmpaticaBiomarker,
+  readEmpaticaReport,
+} from 'health-codec/files/empatica';
+
 const derived = empaticaBiomarkerDevice({
-  sleep: {kind: 'sleep-detection', open: () => sleepFile},
-  heartRate: {kind: 'pulse-rate', open: () => pulseFile},
+  sleep: { kind: 'sleep-detection', open: () => sleepFile },
+  heartRate: { kind: 'pulse-rate', open: () => pulseFile },
 });
 for await (const row of readEmpaticaBiomarker(pulseFile, 'pulse-rate')) {
   consume(row.values.pulse_rate_bpm, row.missingValueReason, row.rawCells);
 }
-for await (const row of readEmpaticaReport(sleepReportFile, 'sleep-report')) {
+for await (const row of readEmpaticaReport(
+  sleepReportFile,
+  'sleep-report',
+)) {
   consume(row.fields.total_sleep_time_min, row.rawCells);
 }
 ```
@@ -110,19 +133,27 @@ The source lists `mets` but shows `met` in an example filename: explicitly selec
 ## Authorized study retrieval and polling
 
 ```js
-import {createEmpaticaDataAccess} from 'health-codec/cloud/empatica';
-import {readEmbracePlus, readEmpaticaTable} from 'health-codec/files/empatica';
+import { createEmpaticaDataAccess } from 'health-codec/cloud/empatica';
+import {
+  readEmbracePlus,
+  readEmpaticaTable,
+} from 'health-codec/files/empatica';
+
 const data = createEmpaticaDataAccess({
-  binding: {bucket, prefix: approvedPrefix, ownerId, targetUserId},
+  binding: { bucket, prefix: approvedPrefix, ownerId, targetUserId },
   driver: authenticatedObjectDriver,
-  authorize: binding => checkCurrentAccess(binding),
+  authorize: (binding) => checkCurrentAccess(binding),
 });
-const pass = await data.poll({checkpoint: previousCheckpoint, signal,
+const pass = await data.poll({
+  checkpoint: previousCheckpoint,
+  signal,
   onObject: async (object, source) => {
     if (object.key.endsWith('.avro')) {
-      for await (const block of readEmbracePlus(source, {signal})) await stage(block);
+      for await (const block of readEmbracePlus(source, { signal }))
+        await stage(block);
     } else {
-      for await (const row of readEmpaticaTable(source, {signal})) await stage(row);
+      for await (const row of readEmpaticaTable(source, { signal }))
+        await stage(row);
     }
     await commitObjectIdempotently(object.key, object.etag);
   },
@@ -139,10 +170,13 @@ The [optional AWS SDK v3 host example](examples/empatica-s3-driver.mjs) accepts 
 ## Workers, memory and validation
 
 ```js
-import {readRecordingInWorker} from 'health-codec/files/recording-worker';
+import { readRecordingInWorker } from 'health-codec/files/recording-worker';
+
 await readRecordingInWorker(selectedAvroFile, {
-  format: 'embraceplus', batchSize: 1, signal,
-  onBatch: async blocks => await stageForSelectedOwner(blocks),
+  format: 'embraceplus',
+  batchSize: 1,
+  signal,
+  onBatch: async (blocks) => await stageForSelectedOwner(blocks),
 });
 // Also: avro, empatica-e4 with options.kind, empatica-biomarker with
 // options.kind, empatica-report with options.kind.

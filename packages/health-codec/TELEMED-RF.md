@@ -3,10 +3,10 @@
 **Priority 9 / ultrasound / TELEMED: step 2/3 complete.** Independent browser JavaScript reads native `RF0001`, `RF0002`, `RF0003`, `RF0004` and explicitly selected untagged RF recordings. [Channel recordings and product boundaries](TELEMED.md) · [owned files](src/integrations/telemed/README.md) · [RF source pins](src/integrations/telemed/rf-source.json) · [step 2 audit](telemed-rf-audit.json).
 
 ```js
-import {openTelemedRf} from 'health-codec/files/telemed';
+import { openTelemedRf } from 'health-codec/files/telemed';
 
 const recording = await openTelemedRf(selectedFile);
-const {frame} = await recording.read();
+const { frame } = await recording.read();
 if (frame) {
   console.log(frame.header.native, frame.shape, frame.samples);
   if (frame.kind === 'iq') console.log(frame.i, frame.q);
@@ -19,13 +19,15 @@ Input is a selected File/Blob, Uint8Array or structural `BinaryFileSource` with 
 ## Familiar access and complete native tools
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {telemedRfDevice} from 'health-codec/files/telemed';
+import { createHealthApi } from 'health-codec/api';
+import { telemedRfDevice } from 'health-codec/files/telemed';
 
-const api = createHealthApi({scan: telemedRfDevice({
-  open: ({file}, signal) => ({input: file}),
-})});
-const scan = await api.device('scan').start({file: selectedFile});
+const api = createHealthApi({
+  scan: telemedRfDevice({
+    open: ({ file }, signal) => ({ input: file }),
+  }),
+});
+const scan = await api.device('scan').start({ file: selectedFile });
 const profile = await scan.getProfile(); // File descriptor and first frame header only.
 for await (const reading of scan.stream('imaging')) {
   const frame = reading.data.imaging;

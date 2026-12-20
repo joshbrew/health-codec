@@ -7,25 +7,28 @@ This guide covers pure codecs and the **authorized host-feed workflow**. The sam
 ## Compact common setup
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { viatomPc80Device } from "health-codec/local/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc80Device } from 'health-codec/local/viatom';
 
-const api = createHealthApi({ ecg: viatomPc80Device(
-  { ecg: true, heartRate: true, events: true, profile: true },
-  {
-    profile: "pc80b-150hz-v1",
-    source: selectedSource,
-    expectedDeviceId: selectedDeviceId,
-    open: signal => authorizedPc80Host.open(signal),
-    // Optional explicit calibration;native counts are the default.
-    calibration: "documented-centered-1/330",
-  },
-)});
-const ecg = api.device("ecg");
+const api = createHealthApi({
+  ecg: viatomPc80Device(
+    { ecg: true, heartRate: true, events: true, profile: true },
+    {
+      profile: 'pc80b-150hz-v1',
+      source: selectedSource,
+      expectedDeviceId: selectedDeviceId,
+      open: (signal) => authorizedPc80Host.open(signal),
+      // Optional explicit calibration;native counts are the default.
+      calibration: 'documented-centered-1/330',
+    },
+  ),
+});
+const ecg = api.device('ecg');
 await ecg.start({});
+
 try {
   const metadata = await ecg.getProfile(); // cached source/packet metadata;no read request
-  for await (const result of ecg.stream("ecg")) {
+  for await (const result of ecg.stream('ecg')) {
     const counts = result.data.ecg.values; // Uint16Array low12-bit counts
     const originalWords = result.data.ecg.rawWords; // complete unsigned16 words
     // result.raw.packet: typed native status/wave/result variant.
@@ -62,12 +65,14 @@ PC80 frames are `A5`,one-byte command,one-byte payload length,payload,and a fina
 ```ts
 const decoder = createViatomPc80Decoder();
 for (const frame of decoder.push(notificationBytes)) {
-  const packet = decodeViatomPc80Packet(frame, { transferMode: reviewedMode });
+  const packet = decodeViatomPc80Packet(frame, {
+    transferMode: reviewedMode,
+  });
 }
 decoder.finish(); // explicit end;rejects an incomplete frame
 
 // Pure construction only. Your authorized host owns when/why this is written.
-const ack = encodeViatomPc80Request(0xAA, Uint8Array.of(nativeSequence, 0));
+const ack = encodeViatomPc80Request(0xaa, Uint8Array.of(nativeSequence, 0));
 ```
 
 The decoder accepts fragmented/coalesced frames,keeps at most259 pending bytes and returns exact original frames. Defaults/hard limits are16384 input bytes and64 emitted frames per `push`. A bad marker,CRC,limit or incomplete `finish` fails closed;there is no heuristic resynchronization,noise discard,padding repair or retry. `reset()` explicitly starts a new decoder lifetime;`stats()` exposes frames,pending bytes,failure/end state. Returned arrays own snapshots;later input mutation cannot change decoding.

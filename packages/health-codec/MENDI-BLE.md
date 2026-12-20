@@ -7,8 +7,9 @@ The [selected Mendi baseline is3/3 complete](MENDI-AUDIT.md), overall partial/ac
 ## Compact browser workflow
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { requestMendiDevice, mendiDevice } from "health-codec/local/mendi";
+import { createHealthApi } from 'health-codec/api';
+import { requestMendiDevice, mendiDevice } from 'health-codec/local/mendi';
+
 const device = await requestMendiDevice(); // from a user chooser action
 const board = createHealthApi({
   head: mendiDevice({
@@ -19,14 +20,15 @@ const board = createHealthApi({
       hardware: observedHardware,
     },
     source: { targetUserId: authorizedOwner, connectionId: sessionId },
-    notifications: ["frame", "adc", "sensor", "imu", "calibration"],
-    controls: ["optical"],
+    notifications: ['frame', 'adc', 'sensor', 'imu', 'calibration'],
+    controls: ['optical'],
     enableOpticalOnStart: true,
   }),
-}).device("head");
+}).device('head');
 await board.start({});
+
 try {
-  for await (const r of board.stream("nirs")) consume(r.data.nirs, r.raw);
+  for await (const r of board.stream('nirs')) consume(r.data.nirs, r.raw);
 } finally {
   await board.disconnect();
 }
@@ -55,8 +57,8 @@ Every result retains the original `MendiReading`: source, receipt sequence/time/
 
 ```js
 const native = board.api.connection();
-const status = await native.readMessage("diagnostics");
-const imu = await native.readMessage("imu"); // packet.value.data: Uint8Array
+const status = await native.readMessage('diagnostics');
+const imu = await native.readMessage('imu'); // packet.value.data: Uint8Array
 const identity = native.identity; // exact strings and original revision bytes
 ```
 
@@ -75,7 +77,8 @@ Writes use GATT write-with-response under `maxWriteBytes` (default20), with no s
 ## Capacitor and trusted host composition
 
 ```js
-import { createCapacitorBluetooth } from "health-codec/local/capacitor";
+import { createCapacitorBluetooth } from 'health-codec/local/capacitor';
+
 const bluetooth = createCapacitorBluetooth(BleClient); // host-installed plugin
 await bluetooth.initialize();
 const device = await requestMendiDevice(bluetooth);
@@ -93,10 +96,10 @@ export function createDevices(context) {
   return {
     head: {
       setup: {},
-      commands: ["readMessage"], // no remote hardware writes
+      commands: ['readMessage'], // no remote hardware writes
       device: mendiDevice({
         ...trustedHostDeviceSettings,
-        source: context.source(selectedDeviceId, "bluetooth"),
+        source: context.source(selectedDeviceId, 'bluetooth'),
       }),
     },
   };

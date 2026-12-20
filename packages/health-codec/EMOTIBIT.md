@@ -7,23 +7,23 @@ The optional Node route independently pairs with a selected EmotiBit, owns its a
 ## Direct device setup
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { emotiBitWifiDevice } from "health-codec-node/emotibit";
+import { createHealthApi } from 'health-codec/api';
+import { emotiBitWifiDevice } from 'health-codec-node/emotibit';
 
-const definition = emotiBitWifiDevice(["ppg", "eda", "events"], {
-  source: { targetUserId, connectionId, deviceId, transport: "wifi" },
+const definition = emotiBitWifiDevice(['ppg', 'eda', 'events'], {
+  source: { targetUserId, connectionId, deviceId, transport: 'wifi' },
   wifi: {
     localAddress: selectedLocalIp,
     device: { address: selectedDeviceIp, deviceId: nativeDeviceId },
   },
 });
-const sensor = createHealthApi({ sensor: definition }).device("sensor");
+const sensor = createHealthApi({ sensor: definition }).device('sensor');
 await sensor.start({}); // HE/HH → EC → incoming TCP + matching PO → MN
 try {
   const result = await sensor.getPpg();
-  if (result.status === "ok") consume(result.data.ppg, result.raw);
+  if (result.status === 'ok') consume(result.data.ppg, result.raw);
   // Explicit local control;receipt confirms the host write only.
-  const receipt = await definition.api.wifi().setPower("low");
+  const receipt = await definition.api.wifi().setPower('low');
   archive(receipt.raw);
 } finally {
   await sensor.disconnect();
@@ -57,23 +57,24 @@ The active data queue defaults to256 datagrams/1MiB, maximum65507 bytes per data
 ## OSC relay setup
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { emotiBitOscUdpDevice } from "health-codec-node/emotibit";
+import { createHealthApi } from 'health-codec/api';
+import { emotiBitOscUdpDevice } from 'health-codec-node/emotibit';
 
 const sensor = createHealthApi({
-  sensor: emotiBitOscUdpDevice(["ppg", "eda", "accelerometer"], {
-    source: { targetUserId, connectionId, deviceId, transport: "osc" },
+  sensor: emotiBitOscUdpDevice(['ppg', 'eda', 'accelerometer'], {
+    source: { targetUserId, connectionId, deviceId, transport: 'osc' },
     udp: {
-      localAddress: "127.0.0.1",
+      localAddress: '127.0.0.1',
       localPort: 12345,
       remote: { address: selectedOscilloscopeIp },
     },
   }),
-}).device("sensor");
+}).device('sensor');
 await sensor.start({});
+
 try {
   const result = await sensor.getPpg();
-  if (result.status === "ok") consume(result.data.ppg, result.raw);
+  if (result.status === 'ok') consume(result.data.ppg, result.raw);
 } finally {
   await sensor.disconnect();
 }
@@ -99,10 +100,10 @@ Default bounds: maximum65507 datagram bytes,256 total packet elements (messages 
 import {
   decodeEmotiBitInfoJson,
   emotiBitChannelInfo,
-} from "health-codec/local/emotibit";
+} from 'health-codec/local/emotibit';
 
 const info = decodeEmotiBitInfoJson(selectedInfoFileBytes);
-const ppg = emotiBitChannelInfo(info, "PI");
+const ppg = emotiBitChannelInfo(info, 'PI');
 console.log(ppg?.units, ppg?.nominal_srate, ppg?.setup);
 // Supply info alongside source/wifi/udp in any native or OSC device definition.
 // The host must select the sidecar for the intended recording/device.
@@ -119,13 +120,13 @@ The reader accepts at most256KiB,128 records,16384 JSON values/keys and16 levels
 ## Passive native feed setup
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { emotiBitDevice } from "health-codec/local/emotibit";
-import { openEmotiBitUdpReceiver } from "health-codec-node/emotibit";
+import { createHealthApi } from 'health-codec/api';
+import { emotiBitDevice } from 'health-codec/local/emotibit';
+import { openEmotiBitUdpReceiver } from 'health-codec-node/emotibit';
 
 const sensor = createHealthApi({
-  sensor: emotiBitDevice(["ppg", "eda", "events"], {
-    source: { targetUserId, connectionId, deviceId, transport: "udp" },
+  sensor: emotiBitDevice(['ppg', 'eda', 'events'], {
+    source: { targetUserId, connectionId, deviceId, transport: 'udp' },
     openDatagrams: (signal) =>
       openEmotiBitUdpReceiver({
         localAddress: selectedLocalIp,
@@ -135,11 +136,12 @@ const sensor = createHealthApi({
         readTimeoutMs: null,
       }),
   }),
-}).device("sensor");
+}).device('sensor');
 await sensor.start({});
+
 try {
   const result = await sensor.getPpg();
-  if (result.status === "ok") {
+  if (result.status === 'ok') {
     for (const packet of result.data.ppg) {
       consume(packet.tag, packet.samples, packet.finite, packet.header);
     }
@@ -188,7 +190,7 @@ The format is not RFC4180 CSV. Text/composite/user-note/control payloads are pre
 
 ## One event/data model
 
-Common getters use the existing `{data,raw}` envelope; transport and storage use the existing health wire codec. `getEvents()` returns `HealthEvent` rows in `data.events`. `emotiBitEvents(batch)` provides the existing `HealthEventBatch` convenience shape with native packets under `raw` and `done:false` for a live feed. Event codes use system `emotibit:packet-type`; the clock is the native header counter with explicit `native-header-tick` units and source clock ID. Host receipt is not substituted for native acquisition time. Exact marker text, device logs, clipping/overflow/status and control payloads stay raw. No internal legacy schema, alias, invented event interpretation or packet-to-clinical code translation is introduced.
+Common getters use the existing `{data,raw}` envelope; transport and storage use the existing health wire codec. `getEvents()` returns `HealthEvent` rows in `data.events`. `emotiBitEvents(batch)` provides the existing `HealthEventBatch` convenience shape with native packets under `raw` and `done:false` for a live feed. Event codes use system `emotibit:packet-type`; the clock is the native header counter with explicit `native-header-tick` units and source clock ID. Host receipt is not substituted for native acquisition time. Exact marker text, device logs, clipping/overflow/status and control payloads stay raw. No internal earlier schema, alias, invented event interpretation or packet-to-clinical code translation is introduced.
 
 ## Optional UDP backend and workers
 

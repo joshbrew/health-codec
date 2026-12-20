@@ -12,7 +12,10 @@ Selected source support for the published DK1, Nova and Nova 2 SDK classes. Core
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
-import { createSenseGloveHost, senseGloveDevice } from 'health-codec/local/senseglove';
+import {
+  createSenseGloveHost,
+  senseGloveDevice,
+} from 'health-codec/local/senseglove';
 import { nativeRpc } from './my-authorized-native-transport.js'; // app implements the typed dispatcher
 
 const host = createSenseGloveHost(nativeRpc);
@@ -21,11 +24,15 @@ const api = createHealthApi({
   right: senseGloveDevice({ host, model: 'nova2' }),
   // Register another chosen glove or other device definitions here; only selected backends are needed.
 });
-const right = await api.device('right').start({ deviceId: chosenDeviceId, hand: 'right' });
+const right = await api
+  .device('right')
+  .start({ deviceId: chosenDeviceId, hand: 'right' });
 try {
   const reading = await right.getActivity(); // data.activity + original native bridge DTO in raw
   await right.command('output', {
-    holdMs: 200, forceLevels: [0, .2, .2, 0, 0], squeezeLevel: .1
+    holdMs: 200,
+    forceLevels: [0, 0.2, 0.2, 0, 0],
+    squeezeLevel: 0.1,
   });
   await right.command('stop');
 } finally {
@@ -64,7 +71,8 @@ The bridge snapshots replies and retains additional plain DTO fields. It rejects
 
 ~~~js
 for await (const result of right.stream('activity', { intervalMs: 20 })) {
-  if (result.status === 'ok') await onFrame(result.data.activity, result.raw);
+  if (result.status === 'ok')
+    await onFrame(result.data.activity, result.raw);
   // Break to stop this stream; disconnect/close when the session is no longer needed.
 }
 ~~~
@@ -73,7 +81,7 @@ The interval is explicitly selected, 1..60,000ms; SDK latency and consumer work 
 
 Default maximum in-flight operations per selected glove is4, configurable1..16 through maxPendingRequests. This allows feedback alongside tracking; the native worker serializes SDK calls. The canonical haptics owner retains its default of one for other protocols. There is no unbounded JS queue. Different exact gloves can share one canonical host/dispatcher and native worker. Reuse createSenseGloveHost with the same RPC object; creating facades does not establish independent physical ownership.
 
-Direct use is connectSenseGlove(options,{deviceId,hand},signal), then read/output/stop/devices/calibration/sensorMode/close. The common definition's api.connection() returns it. connection.api.host retains the concrete host and, with createSenseGloveHost, its full typed rpc extensions. A custom native feature can use Service.withNative on the same owner thread; examples are in the native README. Native SDK functions remain available to the embedding application, without a second legacy alias.
+Direct use is connectSenseGlove(options,{deviceId,hand},signal), then read/output/stop/devices/calibration/sensorMode/close. The common definition's api.connection() returns it. connection.api.host retains the concrete host and, with createSenseGloveHost, its full typed rpc extensions. A custom native feature can use Service.withNative on the same owner thread; examples are in the native README. Native SDK functions remain available to the embedding application, without a second alias.
 
 ## Output, duration, stop and ownership contracts
 

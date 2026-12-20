@@ -8,6 +8,8 @@
 
 Actual liblsl and synthetic native acquisition/control/worker proofs. Vendor runtime and physical/current models pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { brainAccessLslDevice } from "health-codec/local/brainaccess"
 import { brainAccessDevice } from "health-codec-node/brainaccess"
@@ -53,20 +55,25 @@ import { createHealthApi } from 'health-codec/api';
 import { brainAccessDevice } from 'health-codec-node/brainaccess';
 
 const board = createHealthApi({
-  board: brainAccessDevice({
-    uid: observedUid,
-    sourceId: observedSourceId,
-    eeg: ['C3', 'C4'], // all active EEG rows, in actual native order
-    accelerometer: true,
-    gyroscope: true, // select only when this outlet actually has it
-  }, {
-    libraryPath: explicitLiblslPath,
-    source: {
-      targetUserId: authorizedUserId, connectionId: 'session-1',
-      deviceId: 'selected-headset', transport: 'lsl',
+  board: brainAccessDevice(
+    {
+      uid: observedUid,
+      sourceId: observedSourceId,
+      eeg: ['C3', 'C4'], // all active EEG rows, in actual native order
+      accelerometer: true,
+      gyroscope: true, // select only when this outlet actually has it
     },
-    batchSamples: 128,
-  }),
+    {
+      libraryPath: explicitLiblslPath,
+      source: {
+        targetUserId: authorizedUserId,
+        connectionId: 'session-1',
+        deviceId: 'selected-headset',
+        transport: 'lsl',
+      },
+      batchSamples: 128,
+    },
+  ),
 }).device('board');
 await board.start({});
 const r = await board.getEeg();
@@ -80,9 +87,15 @@ For a host-owned inlet/gateway, including an existing browser module worker:
 
 ```ts
 import { brainAccessLslDevice } from 'health-codec/local/brainaccess';
-const definition = brainAccessLslDevice({
-  uid: observedUid, sourceId: observedSourceId, eeg: ['Fp1', 'Fp2'],
-}, { connect: (input, signal) => openSelectedHostInlet(input, signal) });
+
+const definition = brainAccessLslDevice(
+  {
+    uid: observedUid,
+    sourceId: observedSourceId,
+    eeg: ['Fp1', 'Fp2'],
+  },
+  { connect: (input, signal) => openSelectedHostInlet(input, signal) },
+);
 ```
 
 Only explicitly enabled motion branches appear in the concrete handle's getters/types. `.api.connection()` retains the exact native/host connection type and its clock-correction/diagnostic methods. Native tools have one canonical `.api` location.

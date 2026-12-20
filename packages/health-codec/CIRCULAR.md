@@ -3,19 +3,32 @@
 `health-codec/local/circular` supplies a compact,typed Health Connect/HealthKit source profile over the canonical [native-store workflow](HEALTH-HISTORY.md). The exact observed publisher IDs are required. It does not log into a Circular account,open the ring's radio or install a business SDK.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {circularDevice} from 'health-codec/local/circular';
+import { createHealthApi } from 'health-codec/api';
+import { circularDevice } from 'health-codec/local/circular';
 
-const ring = createHealthApi({ring:circularDevice({
-  provider:'health-connect',bridge,targetUserId,connectionId,
-  deviceId:'phone-store',originAppIds:[origin.appId],
-})}).device('ring');
-await ring.start({metrics:['sleep','hrvRmssd','exercise'],requestPermissions:true});
+const ring = createHealthApi({
+  ring: circularDevice({
+    provider: 'health-connect',
+    bridge,
+    targetUserId,
+    connectionId,
+    deviceId: 'phone-store',
+    originAppIds: [origin.appId],
+  }),
+}).device('ring');
+await ring.start({
+  metrics: ['sleep', 'hrvRmssd', 'exercise'],
+  requestPermissions: true,
+});
+
 try {
-  const sleep = await ring.getSleep({fromTimeMs,toTimeMs});
-  const hrv = await ring.getHrv({fromTimeMs,toTimeMs});
-  await savePage(sleep);await savePage(hrv);
-} finally {await ring.disconnect();}
+  const sleep = await ring.getSleep({ fromTimeMs, toTimeMs });
+  const hrv = await ring.getHrv({ fromTimeMs, toTimeMs });
+  await savePage(sleep);
+  await savePage(hrv);
+} finally {
+  await ring.disconnect();
+}
 ```
 
 `bridge`,authorized identity,publisher selection,time window and persistence belong to the host. Defaults select only sleep and heart rate. Permission prompts are explicit;construction,setup and the static profile do not read records. Unsupported native record availability/source-filter capabilities produce a setup action before a permission request. An empty metric list rejects.
@@ -61,8 +74,10 @@ The release notes say temperature without fixing its native type. First inspect 
 
 ```js
 const definition = circularDevice({
-  ...nativeOptions,provider:'health-connect',
-  originAppIds:[origin.appId],temperatureRecord:'skinTemperature',
+  ...nativeOptions,
+  provider: 'health-connect',
+  originAppIds: [origin.appId],
+  temperatureRecord: 'skinTemperature',
 });
 // start with metrics:['skinTemperature'];getTemperature() now has typed delta hints.
 ```

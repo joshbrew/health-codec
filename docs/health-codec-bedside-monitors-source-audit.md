@@ -81,6 +81,6 @@ server,wire and transport owners. Other clinical groups remain queued until
 the actionable bedside coverage is reviewed. Physical/clinical acceptance
 remains priority1,last.
 
-GE step2 is complete for the [selected legacy physiology/common feed](../packages/health-codec/DATEX-COMMON.md):four independent278-byte native class records use their class footer,not descriptor position or the reference in-memory aggregate.65focused checks,independent scalar/raw fields,strict hints,browser-worker/HTTP and isolated packages pass. Model startup/final resource audit is next;network/auxiliary/newer layouts remain explicit gaps.
+GE step2 is complete for the [selected earlier physiology/common feed](../packages/health-codec/DATEX-COMMON.md):four independent278-byte native class records use their class footer,not descriptor position or the reference in-memory aggregate.65focused checks,independent scalar/raw fields,strict hints,browser-worker/HTTP and isolated packages pass. Model startup/final resource audit is next;network/auxiliary/newer layouts remain explicit gaps.
 
 GE step3 [request-wire portion](../packages/health-codec/DATEX-CONTROL.md) is complete(1/3parts):pure49/72-byte requests/inspection,canonical escaped record+checksum encoding and documented UART settings.79focused checks,independent65536physiology+6912waveform encodings,browser and core-only install pass. The selected baseline remains2/3;active coordination/final resource audit remain pending.

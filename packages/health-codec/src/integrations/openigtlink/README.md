@@ -25,25 +25,35 @@ The matching [optional Node folder](../../../../health-codec-node/src/integratio
 ## Minimal image workflow
 
 ```js
-import {connectOpenIgtLink} from 'health-codec-node/openigtlink';
-import {openIgtPixelValues} from 'health-codec/clinical/openigtlink';
+import { connectOpenIgtLink } from 'health-codec-node/openigtlink';
+import { openIgtPixelValues } from 'health-codec/clinical/openigtlink';
 
-const imaging = await connectOpenIgtLink({host: approvedGatewayIp, port: configuredPort});
+const imaging = await connectOpenIgtLink({
+  host: approvedGatewayIp,
+  port: configuredPort,
+});
+
 try {
-  for await (const {message, readTimeMs} of imaging.messages) {
+  for await (const { message, readTimeMs } of imaging.messages) {
     if (message.kind === 'image') {
       await consumeImage(message.pixelBytes, {
-        size: message.size, subvolume: message.subvolume,
-        components: message.components, scalar: message.scalarName,
-        endian: message.endian, coordinates: message.coordinateSystem,
-        matrix: message.matrixColumnTriplets, clock: message.header.timestamp,
-        readTimeMs
+        size: message.size,
+        subvolume: message.subvolume,
+        components: message.components,
+        scalar: message.scalarName,
+        endian: message.endian,
+        coordinates: message.coordinateSystem,
+        matrix: message.matrixColumnTriplets,
+        clock: message.header.timestamp,
+        readTimeMs,
       });
       // Optional allocation only when numeric processing needs it:
       // const values = openIgtPixelValues(message);
     }
   }
-} finally { await imaging.close(); }
+} finally {
+  await imaging.close();
+}
 ```
 
 The gateway address, port, authorization and consumer are host configuration. The protocol does not establish a patient, clinical owner, scanner model or modality from `deviceName`. IMAGE can carry ultrasound-like frames, MR-like volumes or other imaging data; no `MR`/`US` label is inferred. Configure the actual sender's authorized push stream. The reader sends no GET/STT/STP/control messages and does not start a scan.

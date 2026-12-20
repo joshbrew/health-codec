@@ -27,18 +27,33 @@ No STOW write, DIMSE connection, rendered/thumbnail substitute, pixel codec, wav
 ## Minimal native workflow
 
 ```js
-import { createDicomWebClient, dicomAttribute, dicomTags } from 'health-codec/clinical/dicomweb';
+import {
+  createDicomWebClient,
+  dicomAttribute,
+  dicomTags,
+} from 'health-codec/clinical/dicomweb';
 
-const pacs = createDicomWebClient({ baseUrl: approvedDicomWebBase, getAccessToken });
+const pacs = createDicomWebClient({
+  baseUrl: approvedDicomWebBase,
+  getAccessToken,
+});
 const studies = await pacs.search.studies({
   match: { PatientID: selectedNativePatientId },
   include: ['StudyInstanceUID', 'StudyDescription'],
 });
 const path = { studyUid, seriesUid, instanceUid }; // explicitly selected native UIDs
 const metadata = await pacs.metadata.instance(path);
-const spacing = dicomAttribute(metadata.data[0], dicomTags.PixelSpacing, 'DS');
+const spacing = dicomAttribute(
+  metadata.data[0],
+  dicomTags.PixelSpacing,
+  'DS',
+);
 for await (const part of pacs.retrieve.frames(path, [1, 3], { signal })) {
-  await consumeEncodedFrames(part.body, part.contentType, part.transferSyntax);
+  await consumeEncodedFrames(
+    part.body,
+    part.contentType,
+    part.transferSyntax,
+  );
 }
 pacs.close();
 ```
@@ -82,7 +97,7 @@ Study, series and instance selectors use native UID strings, with numeric dot co
 
 Match values are strings preserving native wildcard, range, time-zone and UID-list syntax. Characters such as `&`, commas and non-ASCII names are encoded by the client. Do not pre-encode values. Include fields can be repeated natively or set to `all`; `all` does not guarantee that every attribute is returned by a server. Routing/limit/matching controls cannot be smuggled through the attribute filter object.
 
-Search is **one page**, with default limit 100 and explicit offset. No entire-archive traversal, hidden next-page request or stable-order guarantee is added. Native Warning headers and partial statuses survive, including references to search status reports; those URLs are not followed. Current success responses use 200 and an array (possibly empty); the client also exposes legacy 204 empty queries and 206 partial responses. An empty 204 metadata response is rejected. A 200 result or an apparently full page is not proof of exhaustive archive coverage. Host paging/import logic must follow the site's conformance and consistency rules.
+Search is **one page**, with default limit 100 and explicit offset. No entire-archive traversal, hidden next-page request or stable-order guarantee is added. Native Warning headers and partial statuses survive, including references to search status reports; those URLs are not followed. Current success responses use 200 and an array (possibly empty); the client also exposes earlier 204 empty queries and 206 partial responses. An empty 204 metadata response is rejected. A 200 result or an apparently full page is not proof of exhaustive archive coverage. Host paging/import logic must follow the site's conformance and consistency rules.
 
 ## Native JSON output and hints
 

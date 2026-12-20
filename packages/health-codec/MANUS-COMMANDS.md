@@ -3,17 +3,24 @@
 Priority10,MANUS source stages1–4 are implemented. The common JavaScript data and finite command bridges are implemented;the [optional stock native gateway](MANUS-GATEWAY.md) is implemented. Use the stock process host or an application-specific host. No SDK/addon/server is installed by core imports. Real SDK/model/firmware/platform acceptance remains priority1,last.
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {manusDevice} from 'health-codec/local/manus';
-import type {ManusHost} from 'health-codec/local/manus';
-declare const host:ManusHost; // your explicit bridge to the optional native Service
-const api=createHealthApi({hands:manusDevice({host,expectedSdkVersion:'3.2.1'})});
-const hands=await api.device('hands').start({gloves:[{id:42,familyType:9,side:1}]});
-const cue=await hands.command('output',{
-  gloveId:42,holdMs:120,powers:[.1,.2,0,0,0], // thumb,index,middle,ring,pinky
+import { createHealthApi } from 'health-codec/api';
+import { manusDevice } from 'health-codec/local/manus';
+import type { ManusHost } from 'health-codec/local/manus';
+
+declare const host: ManusHost; // your explicit bridge to the optional native Service
+const api = createHealthApi({
+  hands: manusDevice({ host, expectedSdkVersion: '3.2.1' }),
 });
-const status=await hands.command('outputStatus');
-const stopped=await hands.command('stop',{gloveId:42});
+const hands = await api
+  .device('hands')
+  .start({ gloves: [{ id: 42, familyType: 9, side: 1 }] });
+const cue = await hands.command('output', {
+  gloveId: 42,
+  holdMs: 120,
+  powers: [0.1, 0.2, 0, 0, 0], // thumb,index,middle,ring,pinky
+});
+const status = await hands.command('outputStatus');
+const stopped = await hands.command('stop', { gloveId: 42 });
 // Inspect result.status,then native data.accepted/outcome/quarantined.
 await api.close();
 ```
@@ -25,11 +32,12 @@ Those IDs are examples;use the exact selected glove identity from your authorize
 An output-enabled `ManusHost` supplies `haptics:{output,stop,status}`. `open()` must report the matching `haptics` configuration:
 
 ```ts
-{
-  sessionId:17, // must equal open().connection.sessionId
-  maxHoldMs:1000,maxPower:0.5,
-  gloves:[{id:42,familyType:9,side:1,dongleID:7,netDeviceID:5}],
-}
+const example = {
+  sessionId: 17, // must equal open().connection.sessionId
+  maxHoldMs: 1000,
+  maxPower: 0.5,
+  gloves: [{ id: 42, familyType: 9, side: 1, dongleID: 7, netDeviceID: 5 }],
+};
 ```
 
 This is the host's immutable native `HapticsPolicy`,not an inferred capability or consent result. Limits and allowlist must match the native owner. The bridge verifies policy/session/selected-glove association during startup. A policy can cover additional endpoint gloves;commands only target the selected authorized intersection. `outputStatus` returns the full configured policy's native status,including unselected policy gloves,without attributing them to the selected data stream.

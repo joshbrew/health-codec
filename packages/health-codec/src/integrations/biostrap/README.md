@@ -8,6 +8,8 @@
 
 Synthetic/SQLite and actual HTTP/2 loopback evidence. Current account entitlements and newer raw-device exports pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { biostrapDevice } from "health-codec/api/sources"
 ~~~
@@ -28,17 +30,21 @@ Imports remain inert. Real account access, hardware support and validation limit
 
 ## Biostrap / Sensor Bio
 
-Independent current Sensor Bio cloud acquisition, including older Biostrap/EVO data where the current API permits it. No Biostrap SDK, MCP server, legacy decoder, HTTP client dependency or background collection is imported. The browser-compatible data client uses a host transport; organization credentials and confidential OAuth remain on the server.
+Independent current Sensor Bio cloud acquisition, including older Biostrap/EVO data where the current API permits it. No Biostrap SDK, MCP server, earlier decoder, HTTP client dependency or background collection is imported. The browser-compatible data client uses a host transport; organization credentials and confidential OAuth remain on the server.
 
 ```js
 import {
-  createBiostrapProvider, createBiostrapDataClient,
-  assembleBiostrapWindows, biostrapReads, biostrapReadCapability
+  createBiostrapProvider,
+  createBiostrapDataClient,
+  assembleBiostrapWindows,
+  biostrapReads,
+  biostrapReadCapability,
 } from 'health-codec/cloud/biostrap';
 import {
-  createBiostrapExportClient, createBiostrapSdkTokenClient
+  createBiostrapExportClient,
+  createBiostrapSdkTokenClient,
 } from 'health-codec/cloud/biostrap-admin';
-import {createBiostrapHttp2Transport} from 'health-codec/cloud/biostrap-node';
+import { createBiostrapHttp2Transport } from 'health-codec/cloud/biostrap-node';
 ```
 
 ## Current access and migration
@@ -56,19 +62,21 @@ The current API explicitly requires **HTTP/2** and documents HTTP 464 for HTTP/1
 ```js
 const transport = createBiostrapHttp2Transport();
 const provider = createBiostrapProvider({
-  authentication: {kind: 'organization-key'},
-  authorizeMember: async userId => {
+  authentication: { kind: 'organization-key' },
+  authorizeMember: async (userId) => {
     await permissions.requireParticipantConsent(userId);
   },
   // Can also be userId => your saved IANA timezone for that participant.
   calendarTimeZone: 'America/Los_Angeles',
-  metrics: ['profile', 'devices', 'biometrics', 'sleep', 'scores']
+  metrics: ['profile', 'devices', 'biometrics', 'sleep', 'scores'],
 });
 const engine = createCloudEngine({
-  providers: [provider], store,
+  providers: [provider],
+  store,
   authorize: yourHostOwnershipPolicy,
-  fetch: transport.fetch
+  fetch: transport.fetch,
 });
+
 try {
   // Link, explicitly enqueue/schedule, then explicitly start the scheduler as needed.
 } finally {
@@ -90,15 +98,18 @@ The coordinator owns durable quotas, Retry-After, backoff and job leases. Transp
 await engine.link({
   principalId: currentPrincipal.id,
   target: {
-    id: 'sensorbio-selected-account', providerId: 'biostrap',
+    id: 'sensorbio-selected-account',
+    providerId: 'biostrap',
     environment: 'production',
-    ownerId: participantOwner.id, targetUserId: participant.id,
-    providerUserId: selectedSensorBioUserId
+    ownerId: participantOwner.id,
+    targetUserId: participant.id,
+    providerUserId: selectedSensorBioUserId,
   },
   credential: {
-    kind: 'organization-key', accessToken: serverSecrets.sensorBioKey,
-    scopes: [biostrapReadCapability]
-  }
+    kind: 'organization-key',
+    accessToken: serverSecrets.sensorBioKey,
+    scopes: [biostrapReadCapability],
+  },
 });
 ```
 
@@ -127,14 +138,18 @@ Refresh supports rotating or omitted refresh tokens. The core persists a replace
 | Monitoring | `monitoring()`: explicit monitored-user relationships; separate host policy required, including for OAuth |
 | Organization | `organization.users(page,size,q)`, `.userIds()`: explicit directory reads with native `pagination.availabe_pages` spelling preserved |
 | Subscriptions | `.subscriptions(page,limit,status)`, `.subscription(lookup)`: metadata by ID, selected user, client ID or purchaser email; activation credentials redacted |
-| Existing exports | `.jobStatus(jobId)`: explicit selected-job diagnostics, status and native timestamp; legacy EVO export flow only |
+| Existing exports | `.jobStatus(jobId)`: explicit selected-job diagnostics, status and native timestamp; earlier EVO export flow only |
 | Retired series | `timeseries.biometrics(from,to,metric)` and `.activity(from,to,offset)`: explicit opt-in only; no automatic polling |
 
 ```js
 const api = createBiostrapDataClient({
   request: boundedQuotaAccountedHostRequest,
-  authentication: {kind:'organization-key', apiKey:serverKey, userId:selectedId},
-  authorizeMember: id => permissions.requireParticipantConsent(id)
+  authentication: {
+    kind: 'organization-key',
+    apiKey: serverKey,
+    userId: selectedId,
+  },
+  authorizeMember: (id) => permissions.requireParticipantConsent(id),
 });
 const native = await api.sleep.sessions('2026-10-21');
 const devices = await api.devices();
@@ -168,16 +183,19 @@ Stored pages have completed-window manifests. Use `assembleBiostrapWindows(recor
 
 Raw window/snapshot payloads are bounded to 512 KiB, cursors to 8 KiB, and responses to the aligned host/core byte budgets. Dense unpageable data or excessive history fails visibly. Profile/devices/monitoring are current snapshots; sleep/insights/score/details are dated native snapshots. Host charts should use the manifest-selected windows, native units and upload freshness rather than merge every historical page blindly.
 
-## Legacy EVO raw export and job diagnostics
+## Earlier EVO raw export and job diagnostics
 
 The published asynchronous raw-download route is **deprecated and EVO-only**. It does not support Sensor Bio v1/v2 or newer devices; the current reference says support is planned and directs developers to the vendor for newer-device raw data. Do not treat this helper as new-device waveform coverage.
 
 ```js
+// Pass the EVO access setting only after the organization approves it.
 const exports = createBiostrapExportClient({
-  request: boundedHostRequest, apiKey: serverKey, legacyEvoAccess: true,
-  authorize: async operation => {
+  ...approvedEvoOptions,
+  request: boundedHostRequest,
+  apiKey: serverKey,
+  authorize: async (operation) => {
     await permissions.requireExplicitExportApproval(operation);
-  }
+  },
 });
 // Explicit application action only: requestRaw(...) causes a vendor email.
 // exports.requestRaw({userIds, targetEmail, from, to, sensors, formats});
@@ -195,9 +213,10 @@ Current public [iOS/Android SDK documentation](https://developers.sensorbio.com/
 ```js
 const sdkTokens = createBiostrapSdkTokenClient({
   request: boundedHostRequest,
-  authentication: {kind:'sdk-key', key:serverSecrets.sdkKey},
+  authentication: { kind: 'sdk-key', key: serverSecrets.sdkKey },
   organizationId: configuredOrganizationId,
-  authorize: principalId => permissions.requireAuthenticatedAppUser(principalId)
+  authorize: (principalId) =>
+    permissions.requireAuthenticatedAppUser(principalId),
 });
 // Explicit sign-in action: const credential = await sdkTokens.mint({principalId});
 ```
@@ -217,4 +236,4 @@ npm run check:package
 
 **44 focused checks pass:** 35 API/auth/polling/real encrypted-SQLite checks and nine real TLS HTTP/2 checks, including an end-to-end coordinator/store/transport loopback. TLS tests generate and remove a synthetic loopback certificate using OpenSSL (Git for Windows supplies it here). No real account key is used. Both current public API/auth hosts also negotiated verified TLS/ALPN `h2` in a handshake-only check, with zero account HTTP requests.
 
-Approved organization/OAuth/SDK credentials, current app enablement, real grants/rotation, physical data/firmware, timezone and paging behavior, legacy EVO export wire acceptance/delivery and newer-device raw access still need vendor validation. The full older test suite was not rerun. Core ownership, local disconnect/purge, backups, exports and previously shared copies remain host responsibilities; no sharing permission follows automatically from vendor access.
+Approved organization/OAuth/SDK credentials, current app enablement, real grants/rotation, physical data/firmware, timezone and paging behavior, earlier EVO export wire acceptance/delivery and newer-device raw access still need vendor validation. The full older test suite was not rerun. Core ownership, local disconnect/purge, backups, exports and previously shared copies remain host responsibilities; no sharing permission follows automatically from vendor access.

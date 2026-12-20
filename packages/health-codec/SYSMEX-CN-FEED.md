@@ -7,27 +7,39 @@ Selected CN9.03 software **3/3 complete**; the step2 implementation adds familia
 ## Common workflow
 
 ```js
-import {createHealthApi, consumeHealthStream} from 'health-codec/api';
-import {sysmexCnDevice, sysmexCnResultViews} from 'health-codec/clinical/sysmex-cn';
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import {
+  sysmexCnDevice,
+  sysmexCnResultViews,
+} from 'health-codec/clinical/sysmex-cn';
 
-const lab = createHealthApi({lab: sysmexCnDevice({
-  model: 'CN-6500',
-  source: {targetUserId: owner, connectionId: 'cn-feed',
-    deviceId: 'configured-cn6500', transport: 'serial'},
-  mode: 'passive-tap', // Authorized sender mirror; another receiver owns ACKs.
-  openPort: signal => openSelectedPort(signal),
-})}).device('lab');
+const lab = createHealthApi({
+  lab: sysmexCnDevice({
+    model: 'CN-6500',
+    source: {
+      targetUserId: owner,
+      connectionId: 'cn-feed',
+      deviceId: 'configured-cn6500',
+      transport: 'serial',
+    },
+    mode: 'passive-tap', // Authorized sender mirror; another receiver owns ACKs.
+    openPort: (signal) => openSelectedPort(signal),
+  }),
+}).device('lab');
 
 await lab.start({});
+
 try {
-  await consumeHealthStream(lab.stream('events'), async reading => {
+  await consumeHealthStream(lab.stream('events'), async (reading) => {
     if (reading.status !== 'ok') return false;
     await saveReport(reading.raw); // Host-supplied storage/business callback.
     for (const view of sysmexCnResultViews(reading.data.events)) {
       console.log(view.kind, view.result.native.value.raw);
     }
   });
-} finally { await lab.disconnect(); }
+} finally {
+  await lab.disconnect();
+}
 ```
 
 `owner`, `openSelectedPort` and `saveReport` are supplied by the host. `getEvents()` and `stream('events')` consume the same complete-report cursor. `reading.data.events` is the typed `SysmexCnMessage`; `reading.raw` is `SysmexCnBatch`, with the same message, original checked application bytes, contributing native frames, source attribution, host receipt time/event index and diagnostics. One source frame can retain bytes belonging to neighboring reports; raw frames are not a patient-filtered export.
@@ -43,7 +55,8 @@ Without the coordinator, use `connectSysmexCn(options)`, `await connection.read(
 For an already selected Web Serial port:
 
 ```js
-import {openSerialBytePort} from 'health-codec/local/serial-port';
+import { openSerialBytePort } from 'health-codec/local/serial-port';
+
 // In the factory above:
 // openPort: signal => openSerialBytePort(selectedPort, {
 //   baudRate: 9600, dataBits: 8, stopBits: 1,
@@ -62,18 +75,28 @@ Native unexpected octets and fields remain available. In particular, the source 
 The **IPU is the client; LIS host is the server** (PDF17/157). Use optional `health-codec-node/ports`, with a caller-owned paused plain TCP listener and an explicit peer address:
 
 ```js
-import {acceptTcpPort} from 'health-codec-node/ports';
+import { acceptTcpPort } from 'health-codec-node/ports';
 // Host creates/listens on `listener` before starting the device.
 const options = {
   model: 'CN-6500',
-  source: {targetUserId: owner, connectionId: 'cn-feed',
-    deviceId: 'configured-cn6500', transport: 'tcp'},
+  source: {
+    targetUserId: owner,
+    connectionId: 'cn-feed',
+    deviceId: 'configured-cn6500',
+    transport: 'tcp',
+  },
   mode: 'receiver',
-  openPort: signal => acceptTcpPort(listener, {
-    peerAddress: configuredIpuIp, signal, readTimeoutMs: null,
-  }),
+  openPort: (signal) =>
+    acceptTcpPort(listener, {
+      peerAddress: configuredIpuIp,
+      signal,
+      readTimeoutMs: null,
+    }),
   acceptFrame: async (frame, context) => {
-    await journal.append(frame.raw, {source: context.source, signal: context.signal});
+    await journal.append(frame.raw, {
+      source: context.source,
+      signal: context.signal,
+    });
     return true;
   },
 };

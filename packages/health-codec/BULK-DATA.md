@@ -13,6 +13,7 @@ const bulk = createFhirBulkClient({
   profile: 'epic-group',
   allowedStatusBases: [approvedBulkRequestBase],
 });
+
 const job = await bulk.start({
   target: { kind: 'group', id: approvedGroupFhirId },
   types: ['Patient', 'Observation'],
@@ -59,7 +60,7 @@ for (const file of ready.files.output) {
   if (file.type === 'Observation') {
     for await (const row of job.read(file)) {
       row.data.valueQuantity?.value; // Observation fields and schema JSDoc
-      row.rawText;                   // exact original numeric lexemes
+      row.rawText; // exact original numeric lexemes
     }
   }
 }

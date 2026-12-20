@@ -11,8 +11,9 @@ The sandbox supplies selectable synthetic users rather than requiring their pass
 Use a confidential host. Dexcom requires tokens on servers, including for mobile integrations. The single `offline_access` consent covers the available data; choosing fewer local metrics does not reduce the upstream grant. Authorization codes expire after one minute. Tokens are exchanged with form-encoded client credentials; refresh tokens rotate after each single use. The coordinator saves replacement credentials before verifying their subject. Missing/reused refresh tokens fail, refresh HTTP400 requires new authorization, and data HTTP401 permits one refresh. No PKCE support is asserted by the public contract. See [Authentication](https://developer.dexcom.com/docs/dexcom/authentication).
 
 ```js
-import {createDexcomProvider} from 'health-codec/cloud/dexcom';
-import {createDexcomTlsTransport} from 'health-codec/cloud/dexcom-node';
+import { createDexcomProvider } from 'health-codec/cloud/dexcom';
+import { createDexcomTlsTransport } from 'health-codec/cloud/dexcom-node';
+
 // Server secrets supplied by your host. These are not browser/mobile configuration.
 const provider = createDexcomProvider({
   clientId: process.env.DEXCOM_CLIENT_ID,
@@ -20,7 +21,14 @@ const provider = createDexcomProvider({
   redirectUri: 'https://your-host.example/connect/dexcom/callback',
   environment: 'sandbox', // explicitly 'production' when approved
   // region: 'eu',       // production only: 'us' (default), 'eu', 'jp'
-  metrics: ['egvs', 'events', 'calibrations', 'alerts', 'devices', 'data-range'],
+  metrics: [
+    'egvs',
+    'events',
+    'calibrations',
+    'alerts',
+    'devices',
+    'data-range',
+  ],
 });
 const transport = createDexcomTlsTransport();
 // Supply provider, transport.fetch, your encrypted store and authorize policy

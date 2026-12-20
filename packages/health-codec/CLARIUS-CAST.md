@@ -3,11 +3,13 @@
 **Priority 9 / ultrasound / Clarius: selected receive/playback baseline 3/3 complete.** This route adapts a **caller-supplied native Cast 13.1 host** to familiar event, imaging and IMU getters/streams. The [optional direct SDK host](CLARIUS-NATIVE.md) is a separate Node entry with bounded native acquisition and process cleanup. No probe, SDK, Qt runtime, FFI backend, Python wrapper or network connection is opened by import or construction. [Recording reader](CLARIUS.md) · [metadata/IMU/TGC files](CLARIUS-SIDECARS.md) · [receive increment audit](clarius-cast-receive-audit.json) · [final audit](clarius-final-audit.json).
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {clariusCastDevice} from 'health-codec/local/clarius';
+import { createHealthApi } from 'health-codec/api';
+import { clariusCastDevice } from 'health-codec/local/clarius';
 
 // Your explicitly selected native host implements openCast13Host below.
-const api = createHealthApi({probe: clariusCastDevice({connect: openCast13Host})});
+const api = createHealthApi({
+  probe: clariusCastDevice({ connect: openCast13Host }),
+});
 const probe = await api.device('probe').start(selectedHostSetup);
 const reading = await probe.getImaging();
 if (reading.status === 'ok') {

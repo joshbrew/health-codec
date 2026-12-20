@@ -30,14 +30,19 @@ There is no `evieDevice`,login helper,polling job or raw-signal getter. No crede
 If an application already has authorized native records and can identify their actual publisher and native type,the existing [source observation/predicate workflow](HEALTH-ORIGINS.md) can inspect/select those records. It remains a generic store workflow until the relevant source behavior is established:
 
 ```js
-import {createHealthKit} from 'health-codec/local/health';
-import {nativeHealthDevice} from 'health-codec/api/sources';
-import {createHealthApi} from 'health-codec/api';
+import { createHealthKit } from 'health-codec/local/health';
+import { nativeHealthDevice } from 'health-codec/api/sources';
+import { createHealthApi } from 'health-codec/api';
 
 // chosen.origin.appId and observedMetric come from actual authorized records.
-const store = createHealthKit({...nativeOptions,originAppIds:[chosen.origin.appId]});
-const observed = createHealthApi({source:nativeHealthDevice(store)}).device('source');
-await observed.start({metrics:[observedMetric]});
+const store = createHealthKit({
+  ...nativeOptions,
+  originAppIds: [chosen.origin.appId],
+});
+const observed = createHealthApi({
+  source: nativeHealthDevice(store),
+}).device('source');
+await observed.start({ metrics: [observedMetric] });
 ```
 
 Use `createHealthConnect` only for an actual Android store source. Keep the host-authorized participant,logical phone store,connection and publisher distinct from physical-ring identity. Do not manufacture an app ID from a brand name. An empty page does not establish denied access or absent device/account history. The canonical store APIs retain typed pages,native kinds/units,source metadata,ordered changes/deletions and scoped cursors;they do not expose an undocumented vendor account or every native SDK field. HealthKit compilation/physical ingestion remain separate acceptance work.

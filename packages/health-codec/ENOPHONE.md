@@ -5,17 +5,24 @@
 The `enophone` native model profile supplies a typed `getEeg()` workflow through the optional Node BrainFlow adapter. It uses **paired Bluetooth Classic**, not browser GATT/Web Bluetooth. Physical headphones, radio behavior, Linux/macOS and mobile platforms have not been accepted here. Actual Windows SDK5.23 synthetic playback validates the model, data types, all native rows and cleanup.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {brainFlowProfileDevice} from 'health-codec-node/profiles';
+import { createHealthApi } from 'health-codec/api';
+import { brainFlowProfileDevice } from 'health-codec-node/profiles';
 
 const headphones = createHealthApi({
   headphones: brainFlowProfileDevice('enophone'),
 }).device('headphones');
-await headphones.setup({libraryPath, source, params: {mac_address: pairedAddress}});
+await headphones.setup({
+  libraryPath,
+  source,
+  params: { mac_address: pairedAddress },
+});
+
 try {
   const result = await headphones.getEeg();
   if (result.status === 'ok') consume(result.data.eeg, result.raw);
-} finally { await headphones.disconnect(); }
+} finally {
+  await headphones.disconnect();
+}
 ```
 
 `libraryPath` is the absolute installed BoardController path. `source` contains your authorized routing IDs and `transport: 'brainflow'`; its `deviceId` does not select or authenticate the headphones. Pair them in the OS first. Provide the OS Bluetooth identifier expected by the native library as `params.mac_address`. This profile requires it even when `allowDiscovery: true` is supplied: upstream paired-device discovery varies by platform, so it cannot silently select another headset. A `serial_number` is not a substitute. `ip_port` is the native RFCOMM/Bluetooth port (default1), **not an IP server**. Host settings remain passed through under `params` and validated by the native adapter. No acquisition happens at import/factory time; setup opens and starts the session.

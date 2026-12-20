@@ -44,7 +44,7 @@ and hashed: the N-series guide, both CMS guides, and the A-Series communication
 guide. Only the relevant indexed/operator-interface sections were reviewed here;
 the complete PDFs are not described as fully read or redistributed.
 
-A third-party copy of the legacy Patient Data Share guide identifies revision
+A third-party copy of the earlier Patient Data Share guide identifies revision
 10.0, July 2013. It is retained as a historical protocol candidate, not an approved
 contract for a current bedside model. PDS numerical/query messages, waveform
 extensions, current direct HL7 output, CMS XML and anesthesia export must not be
@@ -65,8 +65,15 @@ is no automatic detection, retry or fallback to another character set.
 
 ```js
 import { parseHl7V2, hl7Field } from 'health-codec/clinical/hl7-v2';
-const native = parseHl7V2(authorizedMessageBytes, { encoding: 'iso-8859-1' });
-const exactValue = hl7Field(native, { segment: 'OBX', occurrence: 0, field: 5 });
+
+const native = parseHl7V2(authorizedMessageBytes, {
+  encoding: 'iso-8859-1',
+});
+const exactValue = hl7Field(native, {
+  segment: 'OBX',
+  occurrence: 0,
+  field: 5,
+});
 ```
 
 The decoder follows the Unicode Consortium's
@@ -82,8 +89,10 @@ option. An already authorized compatible TLS/MLLP socket can be adopted:
 
 ```js
 import { adoptHl7V2Socket } from 'health-codec-node/hl7-v2';
+
 const feed = adoptHl7V2Socket(authorizedConnectedSocket, {
-  security: 'tls', parse: { encoding: 'iso-8859-1' },
+  security: 'tls',
+  parse: { encoding: 'iso-8859-1' },
 });
 for await (const { message } of feed.messages) await consumeNative(message);
 ```
@@ -97,7 +106,7 @@ PCD mappings remain available for an actually matching profile.
 Supported general ACK generation retains the initiating encoding, including
 single-byte routing identifiers and ERR text. Characters outside the selected
 encoding reject rather than being truncated or replaced. ACK version support
-remains **2.5.1/2.6**; this change does not add a legacy PDS 2.3.1 ACK implementation.
+remains **2.5.1/2.6**; this change does not add a earlier PDS 2.3.1 ACK implementation.
 Replies still require the host's explicit acceptance decision and explicit send.
 Parsing and local socket writes do not establish application/durable acceptance.
 

@@ -8,6 +8,8 @@
 
 Selected software review complete with broker, worker and HTTP proofs. Local-history, contract and physical/account limits remain.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { airthingsDevice } from "health-codec/local/airthings"
 import { airthingsAtomDevice } from "health-codec/local/airthings/atom"
@@ -31,13 +33,16 @@ Priority10 / Airthings selected software review **3/3 complete**,overall partial
 ## Atom:Wave Enhance and Corentium Home2
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {airthingsAtomDevice} from 'health-codec/local/airthings/atom';
+import { createHealthApi } from 'health-codec/api';
+import { airthingsAtomDevice } from 'health-codec/local/airthings/atom';
 
-const room = createHealthApi({room:airthingsAtomDevice('wave-enhance-eu',{
-  targetUserId,connectionId,
-  service:observedAtomServiceUuid,
-})}).device('room');
+const room = createHealthApi({
+  room: airthingsAtomDevice('wave-enhance-eu', {
+    targetUserId,
+    connectionId,
+    service: observedAtomServiceUuid,
+  }),
+}).device('room');
 await room.start({});
 const temperature = await room.getTemperature();
 const full = await room.api.connection().current();
@@ -67,10 +72,12 @@ Default cadence,exclusive ownership,abort/deadline/late-completion fences and cl
 ## Optional Wave diagnostics and passive metadata
 
 ```ts
-const definition = airthingsDevice('wave-plus',{
-  targetUserId,connectionId,diagnostics:true,
+const definition = airthingsDevice('wave-plus', {
+  targetUserId,
+  connectionId,
+  diagnostics: true,
 });
-const device = createHealthApi({room:definition}).device('room');
+const device = createHealthApi({ room: definition }).device('room');
 await device.start({});
 const check = await device.api.connection().diagnostics();
 const sub = await device.api.connection().subChipVersion(); // Plus/Radon only
@@ -90,14 +97,16 @@ For HTTP/socket applications,register only the selected factory with the optiona
 ## Minimal selected Wave setup
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {airthingsDevice} from 'health-codec/local/airthings';
+import { createHealthApi } from 'health-codec/api';
+import { airthingsDevice } from 'health-codec/local/airthings';
 
-const room = createHealthApi({room:airthingsDevice('wave-plus',{
-  targetUserId:authorizedParticipantId,
-  connectionId:crypto.randomUUID(),
-  // expectedSerial:'2930123456', // example only;use your actual native serial if pinning
-})}).device('room');
+const room = createHealthApi({
+  room: airthingsDevice('wave-plus', {
+    targetUserId: authorizedParticipantId,
+    connectionId: crypto.randomUUID(),
+    // expectedSerial:'2930123456', // example only;use your actual native serial if pinning
+  }),
+}).device('room');
 
 // Confirm device is advertising,in BLE mode and available to this host.
 await room.start({}); // browser chooser needs a user gesture
@@ -127,9 +136,9 @@ Construction creates no radio/account/backend. Setup opens one owned GATT link a
 ```ts
 const native = room.api.connection();
 const full = await native.current();
-full.current.co2.value;        // number|null,ppm for Wave Plus
-full.current.radonShortTerm;   // manufacturer1-day average,Bq/m3,not instantaneous radon
-full.current.raw;              // original20-byte Uint8Array for packed models
+full.current.co2.value; // number|null,ppm for Wave Plus
+full.current.radonShortTerm; // manufacturer1-day average,Bq/m3,not instantaneous radon
+full.current.raw; // original20-byte Uint8Array for packed models
 await native.information('firmware'); // explicit original text/bytes
 ```
 
@@ -160,13 +169,14 @@ Native `receivedTimeMs` is the injected host receipt clock (default `Date.now`),
 The manufacturer's older reader selects characteristics globally;the current library enumerates discovered services. Neither supplies a universal fixed service placement for every Gen1 characteristic. This integration therefore requires observed service UUIDs,while keeping the characteristic IDs fixed:
 
 ```ts
-const gen1 = airthingsDevice('wave-gen1',{
-  targetUserId,connectionId,
-  gen1Services:{
-    temperature:observedTemperatureServiceUuid,
-    humidity:observedHumidityServiceUuid,
-    radonShortTerm:observedShortRadonServiceUuid,
-    radonLongTerm:observedLongRadonServiceUuid,
+const gen1 = airthingsDevice('wave-gen1', {
+  targetUserId,
+  connectionId,
+  gen1Services: {
+    temperature: observedTemperatureServiceUuid,
+    humidity: observedHumidityServiceUuid,
+    radonShortTerm: observedShortRadonServiceUuid,
+    radonLongTerm: observedLongRadonServiceUuid,
     // calendar:observedClockServiceUuid,
     // lightMotion:observedLightMotionServiceUuid,
   },
@@ -182,10 +192,14 @@ Service bindings are host-owned observations,not hidden helpers or assumed defau
 There is no sensor read,write,notification subscription,poll loop,reconnect or SDK download at construction/setup. Optional diagnostics:true discovers its command characteristic but sends no command. The model/optional serial checks are explicit setup identity reads. Each getter or stream demand performs one complete selected current read;no read ahead occurs during an awaited callback. Default `minReadIntervalMs:1000` limits repeated native demand,and0 explicitly opts into unthrottled calls. Choose your own slower polling cadence for battery life and actual sensor updates;repeated reads are not new acquisitions. Gen1 temperature/humidity and later Wave generations' update timing differ,and radon updates are much slower than radio reads.
 
 ```ts
-import {consumeHealthStream} from 'health-codec/api';
-await consumeHealthStream(room.stream('temperature',{signal}),async result => {
-  if (result.status === 'ok') await storeNativeReading(result.raw);
-});
+import { consumeHealthStream } from 'health-codec/api';
+
+await consumeHealthStream(
+  room.stream('temperature', { signal }),
+  async (result) => {
+    if (result.status === 'ok') await storeNativeReading(result.raw);
+  },
+);
 await room.disconnect();
 ```
 
@@ -194,7 +208,8 @@ One native transaction lease excludes competing direct/common reads. Close/abort
 Secure browser Web Bluetooth is the default host and needs platform support/user gesture. Node supplies no built-in BLE radio. For mobile,select the independent adapter:
 
 ```ts
-import {createCapacitorBluetooth} from 'health-codec/local/capacitor';
+import { createCapacitorBluetooth } from 'health-codec/local/capacitor';
+
 const bluetooth = createCapacitorBluetooth(BleClient); // explicitly installed native client
 await bluetooth.initialize();
 // Pass bluetooth into the factory/setup. Disconnect all devices before:

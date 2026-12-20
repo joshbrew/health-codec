@@ -5,13 +5,17 @@
 ## Use an existing gateway in a few lines
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {intersonOpenIgtLinkDevice} from 'health-codec-node/interson';
+import { createHealthApi } from 'health-codec/api';
+import { intersonOpenIgtLinkDevice } from 'health-codec-node/interson';
 
-const scan = createHealthApi({scan: intersonOpenIgtLinkDevice({
-  host: '127.0.0.1', port: 18944,
-  deviceName: 'IntersonRF', format: 'simpli-array-sdk2-rf',
-})}).device('scan');
+const scan = createHealthApi({
+  scan: intersonOpenIgtLinkDevice({
+    host: '127.0.0.1',
+    port: 18944,
+    deviceName: 'IntersonRF',
+    format: 'simpli-array-sdk2-rf',
+  }),
+}).device('scan');
 await scan.start({});
 const profile = await scan.getProfile();
 const image = await scan.getImaging();
@@ -32,16 +36,19 @@ The packaged Node example is `node node_modules/health-codec-node/examples/inter
 ## Plug in a native host or another application's pipeline
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {intersonRfDevice} from 'health-codec/local/interson';
+import { createHealthApi } from 'health-codec/api';
+import { intersonRfDevice } from 'health-codec/local/interson';
 
-const scan = createHealthApi({scan: intersonRfDevice({
-  format: 'simpli-array-sdk2-rf',
-  open: ({owner}, signal) => openYourAuthorizedSource(owner, signal),
-})}).device('scan');
-await scan.start({owner: selectedOwner});
+const scan = createHealthApi({
+  scan: intersonRfDevice({
+    format: 'simpli-array-sdk2-rf',
+    open: ({ owner }, signal) => openYourAuthorizedSource(owner, signal),
+  }),
+}).device('scan');
+await scan.start({ owner: selectedOwner });
 for await (const reading of scan.stream('imaging')) {
-  if (reading.status === 'ok') consume(reading.data.imaging, reading.raw.native);
+  if (reading.status === 'ok')
+    consume(reading.data.imaging, reading.raw.native);
 }
 await scan.disconnect();
 ```
@@ -51,10 +58,12 @@ await scan.disconnect();
 ```ts
 interface Source<Native> {
   readonly format: 'simpli-array-sdk2-rf';
-  read(signal: AbortSignal): Promise<
-    | {kind:'rf'; data:Uint8Array; native?:Native; done?:boolean}
-    | {kind:'event'; native:Native}
-    | {kind:'end'}
+  read(
+    signal: AbortSignal,
+  ): Promise<
+    | { kind: 'rf'; data: Uint8Array; native?: Native; done?: boolean }
+    | { kind: 'event'; native: Native }
+    | { kind: 'end' }
     | null
   >;
   close(): unknown | Promise<unknown>;

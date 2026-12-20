@@ -3,19 +3,25 @@
 The optional `health-codec-node/ultraleap-haptics` entry implements stage 2 of 4 for the pinned SDK 4.1.1 Windows x64 HDK-REC192 profile. Importing it is inert. Creating an owner starts an isolated standard-library Python process and loads only the explicitly supplied SDK DLL. No SDK, Python package, driver or firmware is installed, downloaded, compiled or bundled. The SDK and adjacent dependencies must be supplied under the vendor's license; DLL loading searches its own directory and Windows system directories.
 
 ```js
-import {createUltraleapHaptics} from 'health-codec-node/ultraleap-haptics';
-const bytes = s => new TextEncoder().encode(s); // only for known ASCII identities
+import { createUltraleapHaptics } from 'health-codec-node/ultraleap-haptics';
+
+const bytes = (s) => new TextEncoder().encode(s); // only for known ASCII identities
 const device = createUltraleapHaptics({
   pythonExecutable: 'C:/Python311/python.exe',
   libraryPath: 'C:/approved-sdk/ulhaptics.dll', // use the actual SDK library path
   profile: 'ultraleap-haptics-4.1.1-windows-x64-hdk-rec192',
   selection: {
-    kind: 'device', candidateIndex: 0,
+    kind: 'device',
+    candidateIndex: 0,
     identifier: bytes('YOUR EXACT SDK IDENTIFIER'),
-    modelName: bytes('HDK-REC192'), serialNumber: bytes('YOUR SERIAL'),
+    modelName: bytes('HDK-REC192'),
+    serialNumber: bytes('YOUR SERIAL'),
   },
-  mode: 'nonemitting-monitor', historyMode: 'peek', historyCapacity: 256,
+  mode: 'nonemitting-monitor',
+  historyMode: 'peek',
+  historyCapacity: 256,
 });
+
 try {
   const metadata = await device.ready;
   const history = await device.read();

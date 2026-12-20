@@ -8,6 +8,8 @@
 
 Selected reader and bounded worker baseline checked. Other formats and physical/vendor acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { amtiBsfDevice } from "health-codec/files/amti"
 import { amtiBsfDevice } from "health-codec-node/amti"
@@ -45,18 +47,21 @@ record the completed selected baseline and remaining contracts. Physical/vendor-
 ## Compact usage
 
 ```js
-import {openAmtiBsf} from 'health-codec/files/amti';
+import { openAmtiBsf } from 'health-codec/files/amti';
 
 const recording = await openAmtiBsf(blob, {
-  profile:'bsf105-968-948-le',
-  source:authorizedSource,
+  profile: 'bsf105-968-948-le',
+  source: authorizedSource,
 });
+
 try {
   const header = recording.metadata();
-  for(let batch; (batch = await recording.read()) !== null;) {
-    consume(batch.values,batch.raw,batch.header);
+  for (let batch; (batch = await recording.read()) !== null;) {
+    consume(batch.values, batch.raw, batch.header);
   }
-} finally { await recording.close(); }
+} finally {
+  await recording.close();
+}
 ```
 
 `blob` can be a browser `Blob`,`Uint8Array`,or an explicitly supplied

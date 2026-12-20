@@ -17,8 +17,10 @@ It prints a loopback address and an ephemeral token. The included synthetic `dem
 For the task-manager connection panel, set `HEALTH_CODEC_DEMO_OWNER` to the active profile's `user_pid` and `HEALTH_CODEC_DEMO_ORIGIN` to the exact app origin (default `http://127.0.0.1:4174`). The printed port is allocated dynamically; paste its complete address. The default owner `demo-owner` intentionally does not match a task-manager profile. Tokens remain in memory and are not URL parameters or package assets.
 
 ```js
-import {connectHealthServer} from 'health-codec/api/remote';
-const health = await connectHealthServer(url, {token});
+import { connectHealthServer } from 'health-codec/api/remote';
+
+const health = await connectHealthServer(url, { token });
+
 const device = await health.start('demo');
 const reading = await device.getHeartRate();
 await health.close();
@@ -28,12 +30,15 @@ The demo defaults to HTTP only, with no socket dependency. To enable persistent 
 
 ```js
 const device = await health.start('board');
+
 try {
   for await (const reading of device.stream('eeg')) {
     await consume(reading); // The next batch is requested only after this finishes.
     if (finished) break;
   }
-} finally { await health.close(); }
+} finally {
+  await health.close();
+}
 ```
 
 `start()` uses one host request and reuses an already ready device. Both local and remote startup challenges throw `HealthStartError`, carrying `result` and `action` with `code:'workflow'`; `device.setup()` instead returns `{status:'action-required', action}`. `beginLogin`, `completeLogin` and `refreshToken` use the same handle when the host explicitly maps those controls. Setup readiness never includes the native session, client object or credentials. Source failures retain the common explicit failure statuses. Transport/policy failures throw a sanitized `HealthRpcError` code.
@@ -43,21 +48,21 @@ try {
 Create a trusted local ESM module exporting `createDevices(context)`:
 
 ```js
-import {brainFlowDevice, lslDevice} from 'health-codec-node/api';
-import {exposeHealthDevice} from 'health-codec-node/server';
+import { brainFlowDevice, lslDevice } from 'health-codec-node/api';
+import { exposeHealthDevice } from 'health-codec-node/server';
 
 export function createDevices(context) {
   return {
-    board: exposeHealthDevice(brainFlowDevice({eeg:{preset:0}}), {
+    board: exposeHealthDevice(brainFlowDevice({ eeg: { preset: 0 } }), {
       libraryPath: process.env.BOARD_CONTROLLER_PATH,
       boardId: -1, // Official synthetic board. Select a real board explicitly.
-      source: context.source('selected-board', 'brainflow')
+      source: context.source('selected-board', 'brainflow'),
     }),
     markers: exposeHealthDevice(lslDevice(['events']), {
       libraryPath: process.env.LIBLSL_PATH,
-      selector: {property:'uid', value:process.env.SELECTED_LSL_UID},
-      source: context.source('selected-inlet', 'lsl')
-    })
+      selector: { property: 'uid', value: process.env.SELECTED_LSL_UID },
+      source: context.source('selected-inlet', 'lsl'),
+    }),
   };
 }
 ```
@@ -67,12 +72,17 @@ The object key selects the public handle; `context.subject` is the authenticated
 Start an isolated HTTP host (add `sockets: true` after installing `ws` for the socket route):
 
 ```js
-import {startHealthDemoWorker} from 'health-codec-node/server';
+import { startHealthDemoWorker } from 'health-codec-node/server';
+
 const server = await startHealthDemoWorker({
   moduleUrl: new URL('./devices.mjs', import.meta.url),
-  deviceIds: ['board','markers'], ownerId: authorizedOwner,
+  deviceIds: ['board', 'markers'],
+  ownerId: authorizedOwner,
   allowedOrigins: ['https://your-app.example'],
-  resourceKeys: {board:'physical-board-1', markers:'selected-lsl-inlet'}
+  resourceKeys: {
+    board: 'physical-board-1',
+    markers: 'selected-lsl-inlet',
+  },
 });
 // Give server.url/server.token to this consenting local client securely.
 const result = await server.close(); // {forced:false} confirms cooperative host shutdown.
@@ -97,8 +107,8 @@ return {
     onReading: async (reading, context) => {
       // Explicit optional sink: apply consent, retention and idempotency here.
       await yourPipeline(context.targetUserId, reading);
-    }
-  })
+    },
+  }),
 };
 ```
 
@@ -111,30 +121,35 @@ Existing cloud clients, account polling/storage workers, file readers and local 
 ## Mount in an existing HTTP or socket server
 
 ```js
-import {createHealthService, createHealthRequestHandler,
-        attachHealthSockets} from 'health-codec-node/server';
+import {
+  createHealthService,
+  createHealthRequestHandler,
+  attachHealthSockets,
+} from 'health-codec-node/server';
 
 const service = createHealthService({
   moduleUrl: new URL('./devices.mjs', import.meta.url),
-  authorize: async ({token, transport}) => {
+  authorize: async ({ token, transport }) => {
     const principal = await yourAuthentication(token, transport);
-    return principal && {
-      subject: principal.id,
-      targetUserId: principal.authorizedOwner,
-      deviceIds: principal.allowedDeviceIds
-    };
+    return (
+      principal && {
+        subject: principal.id,
+        targetUserId: principal.authorizedOwner,
+        deviceIds: principal.allowedDeviceIds,
+      }
+    );
   },
-  resourceKeys: {board:'physical-board-1'}
+  resourceKeys: { board: 'physical-board-1' },
 });
 const handle = createHealthRequestHandler(service, {
-  allowedOrigins:['https://your-app.example']
+  allowedOrigins: ['https://your-app.example'],
 });
 httpServer.on('request', async (req, res) => {
-  if (!await handle(req, res)) yourOtherRoutes(req, res);
+  if (!(await handle(req, res))) yourOtherRoutes(req, res);
 });
 const sockets = attachHealthSockets(httpServer, service, {
-  allowedOrigins:['https://your-app.example'],
-  allowedHosts:['your-api.example']
+  allowedOrigins: ['https://your-app.example'],
+  allowedHosts: ['your-api.example'],
 });
 // During host shutdown:
 await sockets.close();
@@ -147,9 +162,10 @@ For another framework/protocol, call:
 
 ```js
 const response = await service.request(
-  {token, transport:'your-router'}, sessionId,
-  {operation:'read', deviceId:'board', metric:'eeg', request:query},
-  {signal:requestAbortSignal}
+  { token, transport: 'your-router' },
+  sessionId,
+  { operation: 'read', deviceId: 'board', metric: 'eeg', request: query },
+  { signal: requestAbortSignal },
 );
 send(response.bytes); // health-codec/rpc/wire encoded reply; not ordinary sensor JSON.
 ```

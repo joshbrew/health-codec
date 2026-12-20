@@ -7,25 +7,37 @@ This is one explicitly reviewed model/protocol policy,not physical/current-firmw
 ## Compact common workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomOxySmartDevice} from 'health-codec/local/viatom/oxysmart';
+import { createHealthApi } from 'health-codec/api';
+import { viatomOxySmartDevice } from 'health-codec/local/viatom/oxysmart';
 
-const ox=createHealthApi({
-  ox:viatomOxySmartDevice({oxygenSaturation:true,heartRate:true,ppg:true,events:true},{
-    profile:'oxysmart-sdk139',model:'OxySmart',device:authorizedDevice,
-    expectedDeviceId:authorizedDevice.id,
-    expectedSerialPayload:knownFullNativeSerialReply,
-    expectedInfoPayload:knownFullNativeInfoReply,
-    source:{targetUserId:'owner',connectionId:'session',
-      deviceId:authorizedDevice.id,transport:'bluetooth'},
-    streams:{parameters:true,wave:true},
-    // heartbeatIntervalMs:5000, // Explicit optional host timer.
-  }),
+const ox = createHealthApi({
+  ox: viatomOxySmartDevice(
+    { oxygenSaturation: true, heartRate: true, ppg: true, events: true },
+    {
+      profile: 'oxysmart-sdk139',
+      model: 'OxySmart',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedSerialPayload: knownFullNativeSerialReply,
+      expectedInfoPayload: knownFullNativeInfoReply,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'session',
+        deviceId: authorizedDevice.id,
+        transport: 'bluetooth',
+      },
+      streams: { parameters: true, wave: true },
+      // heartbeatIntervalMs:5000, // Explicit optional host timer.
+    },
+  ),
 }).device('ox');
 await ox.start({});
+
 try {
-  for await(const packet of ox.stream('events'))await consume(packet.raw);
-} finally {await ox.disconnect();}
+  for await (const packet of ox.stream('events')) await consume(packet.raw);
+} finally {
+  await ox.disconnect();
+}
 ```
 
 Provide exactly one already granted browser/Capacitor-compatible `device` or injected `openLink(signal,fail)` from the host's chosen BLE provider. Imports start no scan,chooser,login,backend download or timer. Platform permissions and patient/device authorization stay with the host. `targetUserId` is an explicit application association;the sensor does not authenticate that account.

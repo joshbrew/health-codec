@@ -16,24 +16,37 @@ separate work. No vendor SDK/schema,Python package or native backend is required
 ## Compact common setup
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {moticonEndpointDevice,openMoticonEndpoint} from 'health-codec/local/moticon-endpoint';
+import { createHealthApi } from 'health-codec/api';
+import {
+  moticonEndpointDevice,
+  openMoticonEndpoint,
+} from 'health-codec/local/moticon-endpoint';
 
-const endpoint=createHealthApi({
-  endpoint:moticonEndpointDevice({profile:true,activity:true},{
-    connect:(_input,signal)=>openMoticonEndpoint({
-      profile:'opengo-guide-3.4-u16be',source:authorizedSource,
-      openPort:openAuthorizedByteSource,signal,
-    }),
-  }),
+const endpoint = createHealthApi({
+  endpoint: moticonEndpointDevice(
+    { profile: true, activity: true },
+    {
+      connect: (_input, signal) =>
+        openMoticonEndpoint({
+          profile: 'opengo-guide-3.4-u16be',
+          source: authorizedSource,
+          openPort: openAuthorizedByteSource,
+          signal,
+        }),
+    },
+  ),
 }).device('endpoint');
 await endpoint.start({});
+
 try {
-  const metadata=await endpoint.getProfile(); // no transport read
-  for await(const reading of endpoint.stream('activity')) {
-    if(reading.status==='ok') await consume(reading.raw.frame.payload,reading.raw);
+  const metadata = await endpoint.getProfile(); // no transport read
+  for await (const reading of endpoint.stream('activity')) {
+    if (reading.status === 'ok')
+      await consume(reading.raw.frame.payload, reading.raw);
   }
-} finally { await endpoint.disconnect(); }
+} finally {
+  await endpoint.disconnect();
+}
 ```
 
 Source identity,port opening and consumption are host/application functions.

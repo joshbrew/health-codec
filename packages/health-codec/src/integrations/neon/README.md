@@ -8,6 +8,8 @@
 
 Independent packet/parser/gateway and worker workflow. Physical firmware, camera/media timing and throughput acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { neonDevice } from "health-codec/local/neon"
 ~~~
@@ -43,24 +45,36 @@ import { neonDevice } from 'health-codec/local/neon';
 import { createNeonNodeStreamFactory } from 'health-codec-node/neon';
 
 const health = createHealthApi({
-  eyes: neonDevice({ gaze: 'gaze', pupil: 'gaze', events: 'eye_events' }, {
-    origin: 'http://neon.local:8080', // explicitly selected Companion origin
-    expectedDeviceId: selectedPhoneId,
-    source: { targetUserId: authorizedUserId, deviceId: selectedPhoneId,
-      connectionId: crypto.randomUUID(), transport: 'neon-network' },
-    openStream: createNeonNodeStreamFactory({ host: 'neon.local' }),
-    authorize: () => checkCurrentAccess(authorizedUserId, selectedPhoneId),
-    batchPackets: 8
-  })
+  eyes: neonDevice(
+    { gaze: 'gaze', pupil: 'gaze', events: 'eye_events' },
+    {
+      origin: 'http://neon.local:8080', // explicitly selected Companion origin
+      expectedDeviceId: selectedPhoneId,
+      source: {
+        targetUserId: authorizedUserId,
+        deviceId: selectedPhoneId,
+        connectionId: crypto.randomUUID(),
+        transport: 'neon-network',
+      },
+      openStream: createNeonNodeStreamFactory({ host: 'neon.local' }),
+      authorize: () =>
+        checkCurrentAccess(authorizedUserId, selectedPhoneId),
+      batchPackets: 8,
+    },
+  ),
 });
+
 const eyes = await health.start('eyes', {});
+
 try {
   const result = await eyes.getGaze();
   if (result.status === 'ok') {
     await save(result.data.gaze); // native typed batch; result.raw retains it too
   }
   await eyes.command('sendEvent', { name: 'stimulus' });
-} finally { await eyes.disconnect(); }
+} finally {
+  await eyes.disconnect();
+}
 ```
 
 `selectedPhoneId`, `authorizedUserId`, `checkCurrentAccess` and `save` belong to the host application. Obtain the phone identity from a trusted local setup step; supplying an expected ID is identity binding, **not cryptographic device authentication**. Use an authorized local network or secured host gateway. Do not expose unauthenticated Companion controls publicly.
@@ -106,16 +120,28 @@ Every native operation checks current host authorization and verifies the pinned
 
 ```js
 import { createNeonClient } from 'health-codec/local/neon';
-import { openNeonStatusSocket, measureNeonTimeOffset } from 'health-codec-node/neon';
+import {
+  openNeonStatusSocket,
+  measureNeonTimeOffset,
+} from 'health-codec-node/neon';
+
 const client = createNeonClient({ origin, expectedDeviceId, authorize });
+
 try {
   const native = await client.getStatus();
-  for await (const update of client.watchStatus({ socketFactory: openNeonStatusSocket })) {
+  for await (const update of client.watchStatus({
+    socketFactory: openNeonStatusSocket,
+  })) {
     await consume(update); // break/return releases the socket
   }
-} finally { client.close(); }
+} finally {
+  client.close();
+}
 // Optional explicit measurement: select time_echo_port from the pinned Phone status.
-const clock = await measureNeonTimeOffset({ host: selectedPhoneIp, port: selectedEchoPort });
+const clock = await measureNeonTimeOffset({
+  host: selectedPhoneIp,
+  port: selectedEchoPort,
+});
 ```
 
 In browsers, omit `socketFactory` to use the browser WebSocket. HTTP may require CORS and local-network permission, and an HTTPS app may block an HTTP/ws Companion. Use the existing [hosted HTTP/socket API](../../../SERVER.md) when needed. Origin/DNS identity checks do not replace TLS or network authorization. No mDNS discovery/scanning is implemented: `neon.local` uses ordinary host DNS resolution. The documented discovery service is `_http._tcp.local.` with `PI monitor:` names; it is not needed by this explicit selection API.
@@ -155,24 +181,45 @@ These checks do not validate real Neon firmware, camera bandwidth, source time a
 `createNeonWebSocketStreamFactory` provides independent browser-native RTSP1/RTP/RTCP acquisition from the pinned public monitor contract. It fits the existing `neonDevice`/`connectNeon` handles;select `connectionType:'WEBSOCKET'` explicitly. Browser workers and Node22's native WebSocket need no third-party source backend. No media decoder,Axis/Pupil SDK,network connection or worker is loaded at factory construction.
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {neonDevice,createNeonWebSocketStreamFactory} from 'health-codec/local/neon';
+import { createHealthApi } from 'health-codec/api';
+import {
+  neonDevice,
+  createNeonWebSocketStreamFactory,
+} from 'health-codec/local/neon';
 
-const health=createHealthApi({eyes:neonDevice({gaze:'gaze'},{
-  origin:selectedCompanionOrigin,expectedDeviceId:selectedPhoneId,
-  source:{targetUserId:authorizedUserId,deviceId:selectedPhoneId,
-    connectionId:crypto.randomUUID(),transport:'websocket-rtsp'},
-  connectionType:'WEBSOCKET',
-  openStream:createNeonWebSocketStreamFactory({host:selectedSensorHost}),
-  authorize:()=>checkCurrentAccess(authorizedUserId,selectedPhoneId),
-  batchPackets:1,
-})});
-const eyes=await health.start('eyes',{});
-try{
-  for await(const result of eyes.stream('gaze')){
-    if(result.status==='ok')await consumeGaze(result.data.gaze,result.raw);
+const health = createHealthApi({
+  eyes: neonDevice(
+    { gaze: 'gaze' },
+    {
+      origin: selectedCompanionOrigin,
+      expectedDeviceId: selectedPhoneId,
+      source: {
+        targetUserId: authorizedUserId,
+        deviceId: selectedPhoneId,
+        connectionId: crypto.randomUUID(),
+        transport: 'websocket-rtsp',
+      },
+      connectionType: 'WEBSOCKET',
+      openStream: createNeonWebSocketStreamFactory({
+        host: selectedSensorHost,
+      }),
+      authorize: () =>
+        checkCurrentAccess(authorizedUserId, selectedPhoneId),
+      batchPackets: 1,
+    },
+  ),
+});
+
+const eyes = await health.start('eyes', {});
+
+try {
+  for await (const result of eyes.stream('gaze')) {
+    if (result.status === 'ok')
+      await consumeGaze(result.data.gaze, result.raw);
   }
-}finally{await eyes.disconnect();}
+} finally {
+  await eyes.disconnect();
+}
 ```
 
 Use streaming for sustained acquisition:an individual getter opens and stops its owned source. The same factory supports explicitly mapped `video:'world'`,`audio:'audio'`,`accelerometer:'imu'`,pupil/gaze and events through negotiated SDP. One common handle still owns one active sensor;use separate handles for simultaneous sensors. `.api.connection().client` remains the native HTTP/status tools. Startup verifies the selected phone/status and host authorization;authorization is checked again before each emitted batch. The standalone transport factory does not authenticate a phone or grant access.
@@ -212,24 +259,37 @@ Protocol facts follow [RTSP1 interleaving](https://www.rfc-editor.org/rfc/rfc232
 ## Explicit H264 NAL pipeline
 
 ```js
-import {createNeonH264Depacketizer,neonH264AnnexB} from 'health-codec/local/neon';
+import {
+  createNeonH264Depacketizer,
+  neonH264AnnexB,
+} from 'health-codec/local/neon';
 
 // eyes is an existing neonDevice handle mapped with video:'world' or 'eyes'.
 // Keep one stream open: individual getVideo() calls stop their owned RTP source.
 let media;
-try{
-  for await(const result of eyes.stream('video')){
-    if(result.status!=='ok')continue;
-    for(const reading of result.data.video.readings){
-      media??=createNeonH264Depacketizer({source:reading.source,descriptor:reading.descriptor});
-      for(const event of media.push(reading)){
-        if(event.data.kind==='nal-units')await consumeNals(neonH264AnnexB(event.data.units),event.raw);
-        else await recordDiscard(event.data,event.raw);
+
+try {
+  for await (const result of eyes.stream('video')) {
+    if (result.status !== 'ok') continue;
+    for (const reading of result.data.video.readings) {
+      media ??= createNeonH264Depacketizer({
+        source: reading.source,
+        descriptor: reading.descriptor,
+      });
+      for (const event of media.push(reading)) {
+        if (event.data.kind === 'nal-units')
+          await consumeNals(neonH264AnnexB(event.data.units), event.raw);
+        else await recordDiscard(event.data, event.raw);
       }
     }
   }
-  if(media)for(const event of media.finish())await recordDiscard(event.data,event.raw);
-}finally{media?.close();await eyes.disconnect();}
+  if (media)
+    for (const event of media.finish())
+      await recordDiscard(event.data, event.raw);
+} finally {
+  media?.close();
+  await eyes.disconnect();
+}
 ```
 
 This is a typed pure codec on the existing native readings, with the same `data/raw` payload and wire v1. It does not create sockets, stop/start a camera, change the getter's native shape or install a backend. Apply it in an existing acquisition/server worker to keep parsing off the UI; a browser receiving the same authenticated native readings can use it too. `.api.connection().client` remains the native controls tree.
@@ -265,22 +325,31 @@ Protocol facts were audited against [RFC6184](https://www.rfc-editor.org/rfc/rfc
 ## Explicit H264 picture assembly
 
 ```js
-import {createNeonH264AccessUnitAssembler} from 'health-codec/local/neon';
+import { createNeonH264AccessUnitAssembler } from 'health-codec/local/neon';
 
 let pictures;
-try{
-  for await(const result of eyes.stream('video')){
-    if(result.status!=='ok')continue;
-    for(const reading of result.data.video.readings){
-      pictures??=createNeonH264AccessUnitAssembler({source:reading.source,descriptor:reading.descriptor});
-      for(const event of pictures.push(reading)){
-        if(event.data.kind==='access-unit')await consumeEncodedPicture(event.data,event.raw);
-        else await recordDiscard(event.data,event.raw);
+
+try {
+  for await (const result of eyes.stream('video')) {
+    if (result.status !== 'ok') continue;
+    for (const reading of result.data.video.readings) {
+      pictures ??= createNeonH264AccessUnitAssembler({
+        source: reading.source,
+        descriptor: reading.descriptor,
+      });
+      for (const event of pictures.push(reading)) {
+        if (event.data.kind === 'access-unit')
+          await consumeEncodedPicture(event.data, event.raw);
+        else await recordDiscard(event.data, event.raw);
       }
     }
   }
-  if(pictures)for(const event of pictures.finish())await consumeFinalEvent(event);
-}finally{pictures?.close();await eyes.disconnect();}
+  if (pictures)
+    for (const event of pictures.finish()) await consumeFinalEvent(event);
+} finally {
+  pictures?.close();
+  await eyes.disconnect();
+}
 ```
 
 This helper **includes** the NAL depacketizer;pass the original video readings directly. The native getter,`.api` tools and authoritative `data/raw`/wire v1 remain unchanged. It is synchronous,opens no sockets,loads no SDK/decoder,and works inside an existing browser/Node acquisition worker or after the authenticated gateway. No additional import path or backend dependency is needed.
@@ -314,25 +383,30 @@ The original Python stdlib header fixture covers four profiles,scaling lists,POC
 ## Opt-in streaming video decode
 
 ```js
-import {createNeonVideoDecoder} from 'health-codec/local/neon';
+import { createNeonVideoDecoder } from 'health-codec/local/neon';
 
 let video;
-try{
-  for await(const result of eyes.stream('video')){
-    if(result.status!=='ok')continue;
-    for(const reading of result.data.video.readings){
-      video??=createNeonVideoDecoder({
-        source:reading.source,descriptor:reading.descriptor,
-        onResult:async (frame,signal)=>{
-          if(frame.data.kind==='rgba')await consumeRgba(frame,signal);
-          else await recordDiscard(frame,signal);
-        }
+
+try {
+  for await (const result of eyes.stream('video')) {
+    if (result.status !== 'ok') continue;
+    for (const reading of result.data.video.readings) {
+      video ??= createNeonVideoDecoder({
+        source: reading.source,
+        descriptor: reading.descriptor,
+        onResult: async (frame, signal) => {
+          if (frame.data.kind === 'rgba') await consumeRgba(frame, signal);
+          else await recordDiscard(frame, signal);
+        },
       });
       await video.push(reading);
     }
   }
   await video?.finish();
-}finally{video?.close();await eyes.disconnect();}
+} finally {
+  video?.close();
+  await eyes.disconnect();
+}
 ```
 
 This **includes** the NAL and progressive AVC access-unit layers;feed original native readings directly. The existing video getter stays encoded and `.api` remains the native control tree. Construction/import does not create a codec or load a backend. On the first eligible delimited picture,the helper explicitly uses the host's standard `VideoDecoder`/`EncodedVideoChunk`. Browser support is optional;Node/other hosts can inject compatible constructors through those two named options. Missing/unsupported codecs fail with a sanitized `NeonError('unsupported')`. No FFmpeg,PyAV,native binary,package install,network request or automatic upload occurs. Run this helper in an existing acquisition/module worker for high-rate video;it does not create a second worker or connection automatically.
@@ -365,22 +439,32 @@ The implementation was checked against [WebCodecs4.5/4.6](https://www.w3.org/TR/
 ## AAC audio access units
 
 ```js
-import {createNeonAacDepacketizer} from 'health-codec/local/neon';
+import { createNeonAacDepacketizer } from 'health-codec/local/neon';
 
 let audio;
-try{
-  for await(const result of eyes.stream('audio')){
-    if(result.status!=='ok')continue;
-    for(const reading of result.data.audio.readings){
-      audio??=createNeonAacDepacketizer({source:reading.source,descriptor:reading.descriptor});
-      for(const event of audio.push(reading)){
-        if(event.data.kind==='access-units')await consumeEncodedAudio(event.data,event.raw);
-        else await recordDiscard(event.data,event.raw);
+
+try {
+  for await (const result of eyes.stream('audio')) {
+    if (result.status !== 'ok') continue;
+    for (const reading of result.data.audio.readings) {
+      audio ??= createNeonAacDepacketizer({
+        source: reading.source,
+        descriptor: reading.descriptor,
+      });
+      for (const event of audio.push(reading)) {
+        if (event.data.kind === 'access-units')
+          await consumeEncodedAudio(event.data, event.raw);
+        else await recordDiscard(event.data, event.raw);
       }
     }
   }
-  if(audio)for(const event of audio.finish())await recordDiscard(event.data,event.raw);
-}finally{audio?.close();await eyes.disconnect();}
+  if (audio)
+    for (const event of audio.finish())
+      await recordDiscard(event.data, event.raw);
+} finally {
+  audio?.close();
+  await eyes.disconnect();
+}
 ```
 
 The microphone must be enabled in Companion and the advertised audio track selected. Keep one existing `neonDevice` audio stream open:individual `getAudio()` calls stop their owned source and cannot retain an AAC fragment across sessions. The getter stays native encoded RTP and `.api.connection().client` stays the native control tree. This explicit helper opens no sockets,changes no recording/microphone settings,installs no decoder and performs no playback,resampling or upload. Run it in an existing acquisition/server/module worker;the same native readings cross the authenticated HTTP/socket gateway using the existing `data/raw` and wire v1.
@@ -428,24 +512,31 @@ The actual RTSP/UDP/RTCP→worker→authenticated HTTP proof exercises those ori
 `createNeonAudioDecoder` composes the same AAC configuration/depacketizer with a lazy host WebCodecs `AudioDecoder`. It consumes the existing native readings and delivers owned planar Float32 PCM alongside exact encoded evidence. Native `getAudio()`/`stream('audio')` remain encoded;the helper opens no connection,changes no microphone/recording settings and installs no backend. Browser codec support is platform dependent. Node hosts may explicitly inject compatible `AudioDecoder`/`EncodedAudioChunk` constructors;there is no implicit fallback or download.
 
 ```js
-import {createNeonAudioDecoder} from 'health-codec/local/neon';
+import { createNeonAudioDecoder } from 'health-codec/local/neon';
+
 let audio;
-try{
-  for await(const result of eyes.stream('audio')){
-    if(result.status!=='ok')continue;
-    for(const reading of result.data.audio.readings){
-      audio??=createNeonAudioDecoder({
-        source:reading.source,descriptor:reading.descriptor,
-        onResult:async (result,signal)=>{
-          if(result.data.kind==='pcm')await processAudio(result.data.planes,result.raw,signal);
-          else await recordDiscard(result.data,result.raw);
+
+try {
+  for await (const result of eyes.stream('audio')) {
+    if (result.status !== 'ok') continue;
+    for (const reading of result.data.audio.readings) {
+      audio ??= createNeonAudioDecoder({
+        source: reading.source,
+        descriptor: reading.descriptor,
+        onResult: async (result, signal) => {
+          if (result.data.kind === 'pcm')
+            await processAudio(result.data.planes, result.raw, signal);
+          else await recordDiscard(result.data, result.raw);
         },
       });
       await audio.push(reading);
     }
   }
   await audio?.finish();
-}finally{audio?.close();await eyes.disconnect();}
+} finally {
+  audio?.close();
+  await eyes.disconnect();
+}
 ```
 
 Use a single acquisition stream in an existing module/acquisition worker. This keeps native decoding,Float32 copies and consumer work off the UI thread. Serialized `onResult(result,signal)` is consumer credit:resolve when ready for more. `push()` snapshots the input before waiting for admission and resolves when admitted,which can precede native output. One public operation runs at a time;concurrent operations reject `busy` without creating a caller queue. The usual authenticated server/wire v1 can carry the resulting `data/raw`,including Float32Array planes and bigint source clocks. The helper itself contains no HTTP/socket worker or vendor runtime.

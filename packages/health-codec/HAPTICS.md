@@ -17,7 +17,10 @@ The selected browser/mobile/platform source baseline covers eight routes. Each p
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
-import { openXrPcmDevice, createOpenXrPcmHost } from 'health-codec/local/openxr-pcm';
+import {
+  openXrPcmDevice,
+  createOpenXrPcmHost,
+} from 'health-codec/local/openxr-pcm';
 
 const feedback = createHealthApi({
   controller: openXrPcmDevice({ host: createOpenXrPcmHost(nativeRpc) }),
@@ -25,7 +28,9 @@ const feedback = createHealthApi({
 await feedback.start({});
 const profile = await feedback.getProfile();
 const receipt = await feedback.command('play', {
-  samples: new Float32Array([-.25, 0, .25]), sampleRate: 2000, append: false,
+  samples: new Float32Array([-0.25, 0, 0.25]),
+  sampleRate: 2000,
+  append: false,
 });
 await onFeedback(receipt); // application callback; await it to apply backpressure
 await feedback.disconnect();
@@ -47,6 +52,7 @@ An opaque native open rejection may have lost its acknowledgement after acquisit
 
 ~~~js
 import { hapticsOwnership } from 'health-codec/local/haptics-lifecycle';
+
 const { unreleasedLeases } = hapticsOwnership();
 ~~~
 
@@ -67,9 +73,13 @@ import { connectAppBridge } from './your-app-bridge.js';
 export async function createDevices(context) {
   const host = await connectAppBridge(context); // your authenticated native-owner transport
   return {
-    feedback: exposeHealthDevice(openXrPcmDevice({ host }), {}, {
-      commands: ['play', 'getDeviceSampleRate', 'stop'],
-    }),
+    feedback: exposeHealthDevice(
+      openXrPcmDevice({ host }),
+      {},
+      {
+        commands: ['play', 'getDeviceSampleRate', 'stop'],
+      },
+    ),
   };
 }
 ~~~

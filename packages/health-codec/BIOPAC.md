@@ -9,25 +9,31 @@ NDT has separate control and binary-data connections. The core entry implements 
 Configure NDT in AcqKnowledge, select its control port, enable latest-value tracking for the desired channels, then start acquisition there. The reference uses port 15010 and path `/RPC2`; the port is configurable. Tracking/data delivery are disabled by default in the reference. Setup here creates an owned client; it does not probe the source, verify its license, enable tracking, start acquisition or select a graph. The first explicit native read/getter performs the first request.
 
 ```js
-import { createHealthApi } from "health-codec/api";
+import { createHealthApi } from 'health-codec/api';
 import {
   biopacSnapshotDevice,
   createBiopacClient,
-} from "health-codec/local/biopac";
+} from 'health-codec/local/biopac';
 
 const board = createHealthApi({
   board: biopacSnapshotDevice(
     {
-      ppg: [{ type: "analog", index: 0, label: "Finger PPG" }],
+      ppg: [{ type: 'analog', index: 0, label: 'Finger PPG' }],
       heartRate: [
-        { type: "calc", index: 2, label: "Configured heart rate", unit: "bpm" },
+        {
+          type: 'calc',
+          index: 2,
+          label: 'Configured heart rate',
+          unit: 'bpm',
+        },
       ],
     },
     {
-      connect: () => createBiopacClient({ url: "http://127.0.0.1:15010/RPC2" }),
+      connect: () =>
+        createBiopacClient({ url: 'http://127.0.0.1:15010/RPC2' }),
     },
   ),
-}).device("board");
+}).device('board');
 
 await board.start({});
 const ppg = await board.getPpg();
@@ -42,19 +48,36 @@ Each common getter makes one `getMostRecentSampleValueArray()` call and selects 
 An OK PPG result contains:
 
 ```js
-{
-  status:'ok',
+const example = {
+  status: 'ok',
   // Common source/receipt metadata also present; receipt time is not acquisition time.
-  data:{ppg:{
-    kind:'latest-values', metric:'ppg',
-    clock:'not-provided', graphIdentity:'not-provided',
-    channels:[{channel:{type:'analog', index:0}, value:-0.125, label:'Finger PPG'}]
-  }},
-  raw:{
-    data:[/* all native tracked channel/value records, including unknown fields */],
-    raw:{method:'acq.getMostRecentSampleValueArray', kind:'success', xml:'...', value:{type:'array',value:[/* typed source values */]}}
-  }
-}
+  data: {
+    ppg: {
+      kind: 'latest-values',
+      metric: 'ppg',
+      clock: 'not-provided',
+      graphIdentity: 'not-provided',
+      channels: [
+        {
+          channel: { type: 'analog', index: 0 },
+          value: -0.125,
+          label: 'Finger PPG',
+        },
+      ],
+    },
+  },
+  raw: {
+    data: [
+      /* all native tracked channel/value records, including unknown fields */
+    ],
+    raw: {
+      method: 'acq.getMostRecentSampleValueArray',
+      kind: 'success',
+      xml: '...',
+      value: { type: 'array', value: [/* typed source values */] },
+    },
+  },
+};
 ```
 
 These are most-recent values, with no source timestamp, sample index, age or atomic cross-channel capture guarantee. Repeated values may be different samples, repeated reads or stale source values. Snapshot streams do not establish a waveform sampling rate, even if `getSamplingRate()` reports the acquisition base rate. Use the binary receiver below for waveform processing. HRV calculation from raw PPG/ECG is an application/processing decision.
@@ -108,12 +131,12 @@ const control = createBiopacClient({
   allowMutations: true,
 });
 const tracking = await control.getMostRecentSampleValueDeliveryEnabled({
-  type: "analog",
+  type: 'analog',
   index: 0,
 });
 // Explicit host decision only, when needed:
 const ack = await control.changeMostRecentSampleValueDeliveryEnabled(
-  { type: "analog", index: 0 },
+  { type: 'analog', index: 0 },
   true,
 );
 // Check ack.data and reconcile the source yourself; no acquisition starts automatically.
@@ -149,11 +172,12 @@ HTTP(S) URL must explicitly end at `/RPC2`, with no URL credentials, query, frag
 Run the same client/device inside the existing explicit acquisition worker; HTTP callbacks, XML decoding and projection then stay off the application/UI thread. No BIOPAC-specific Node package or native process is required. [SERVER.md](SERVER.md) documents the authenticated demo worker and request/response integration. [Trusted registration example](../health-codec-node/examples/biopac-devices.mjs) reads `BIOPAC_NDT_URL` from host configuration and fixes the channel mapping and read-only policy in code.
 
 ```js
-import { startHealthDemoWorker } from "health-codec-node/server";
+import { startHealthDemoWorker } from 'health-codec-node/server';
+
 const host = await startHealthDemoWorker({
-  moduleUrl: new URL("./biopac-devices.mjs", import.meta.url),
-  ownerId: "selected-owner",
-  deviceIds: ["board"],
+  moduleUrl: new URL('./biopac-devices.mjs', import.meta.url),
+  ownerId: 'selected-owner',
+  deviceIds: ['board'],
   allowedOrigins: [],
   sockets: false,
 });
@@ -169,36 +193,36 @@ Remote common getters use the existing canonical wire representation. They do no
 The optional Node entry uses only Node built-ins plus core `health-codec`. Importing it starts no socket or worker. `openBiopacReceiver(options)` explicitly starts one owned worker; `biopacDevice(mapping,options)` plugs that receiver into the familiar common API. The same core `biopacStreamDevice(mapping,{connect})` accepts a host-owned `BiopacBinaryConnection`, including a browser gateway.
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { biopacDevice } from "health-codec-node/biopac";
+import { createHealthApi } from 'health-codec/api';
+import { biopacDevice } from 'health-codec-node/biopac';
 
 const board = createHealthApi({
   board: biopacDevice(
     {
-      ppg: [{ type: "analog", index: 0 }],
+      ppg: [{ type: 'analog', index: 0 }],
     },
     {
-      transport: "tcp",
-      localAddress: "127.0.0.1",
-      remoteAddress: "127.0.0.1",
+      transport: 'tcp',
+      localAddress: '127.0.0.1',
+      remoteAddress: '127.0.0.1',
       source: {
-        targetUserId: "owner",
-        connectionId: "acquisition",
-        deviceId: "host-selected-source",
-        transport: "biopac-ndt",
+        targetUserId: 'owner',
+        connectionId: 'acquisition',
+        deviceId: 'host-selected-source',
+        transport: 'biopac-ndt',
       },
       streams: [
         {
-          id: "single",
+          id: 'single',
           port: 15020,
           startIndex: 0,
           layout: {
             sampleRateHz: 1000,
-            indexBasis: "base-frames",
+            indexBasis: 'base-frames',
             channels: [
               {
-                channel: { type: "analog", index: 0 },
-                format: { type: "short", endian: "little" },
+                channel: { type: 'analog', index: 0 },
+                format: { type: 'short', endian: 'little' },
                 divider: 1,
               },
             ],
@@ -207,7 +231,7 @@ const board = createHealthApi({
       ],
     },
   ),
-}).device("board");
+}).device('board');
 
 await board.start({}); // Listener bound; acquisition remains under source/host control.
 const addresses = board.api.connection().addresses;

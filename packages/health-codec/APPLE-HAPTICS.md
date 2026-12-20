@@ -37,7 +37,7 @@ Supported inspection fields include all four documented event kinds; all ten eve
 
 Core Haptics availability does not establish a built-in actuator on every Mac, iPad or other supported OS. Query hardware capabilities at runtime. The future bridge must preserve advanced player controls and original native errors/callbacks; it must not substitute fire-and-forget playback for stoppable ownership. See [Core Haptics](https://developer.apple.com/documentation/corehaptics) and [advanced players](https://developer.apple.com/documentation/corehaptics/chhapticadvancedpatternplayer).
 
-For controllers, use `GCDeviceHaptics.supportedLocalities`: an engine's device-level `supportsHaptics` is not a controller capability test. Keep locality engines independently addressable. See [controller haptics](https://developer.apple.com/documentation/gamecontroller/gcdevicehaptics). UIKit's [canvas generator](https://developer.apple.com/documentation/uikit/uicanvasfeedbackgenerator) and newer view/location-aware feedback methods must retain their actual OS requirements rather than being silently flattened to a legacy impact style.
+For controllers, use `GCDeviceHaptics.supportedLocalities`: an engine's device-level `supportsHaptics` is not a controller capability test. Keep locality engines independently addressable. See [controller haptics](https://developer.apple.com/documentation/gamecontroller/gcdevicehaptics). UIKit's [canvas generator](https://developer.apple.com/documentation/uikit/uicanvasfeedbackgenerator) and newer view/location-aware feedback methods must retain their actual OS requirements rather than being silently flattened to a earlier impact style.
 
 WatchKit has important acquisition constraints: background cues generally require an active workout session, rapid replacement imposes a native delay, and haptics temporarily pause HealthKit heart-rate gathering. The adapter must expose this interaction rather than silently interrupt a biofeedback pipeline. See [WatchKit playback](https://developer.apple.com/documentation/watchkit/wkinterfacedevice/play(_:)). AppKit feedback is intended to accompany user actions; retain its native timing/preferences through the [feedback performer](https://developer.apple.com/documentation/appkit/nshapticfeedbackperformer).
 
@@ -46,10 +46,15 @@ WatchKit has important acquisition constraints: background cues generally requir
 The independently selected `health-codec/local/apple-haptics` now provides `connectAppleHaptics`, `appleHapticsDevice` and `createWebKitCoreHapticsBridge`. The [optional Swift host](../health-codec-apple-haptics/README.md) owns a reusable engine, advanced players, allowlisted audio and passive native completion/stopped/reset callbacks on a serial queue. Setup constructs no physical output. Typed controls preserve native seconds, player generations, configuration, dynamic parameters, curves, snapshots, attributes and NSError diagnostics. Close/abort/deadlines retain ownership through late native work; resets invalidate old handles without automatic replay.
 
 ```ts
-import { connectAppleHaptics, createWebKitCoreHapticsBridge } from 'health-codec/local/apple-haptics';
+import {
+  connectAppleHaptics,
+  createWebKitCoreHapticsBridge,
+} from 'health-codec/local/apple-haptics';
 
 // The Apple app installs the optional Swift host first; this import installs no backend.
-const haptics = await connectAppleHaptics({ bridge: createWebKitCoreHapticsBridge(window) });
+const haptics = await connectAppleHaptics({
+  bridge: createWebKitCoreHapticsBridge(window),
+});
 const player = await haptics.prepare({ ahap: pattern.raw });
 await haptics.play(player);
 await haptics.stop(player);

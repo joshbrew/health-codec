@@ -5,16 +5,29 @@
 ## Recorded files
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {moticonTextDevice} from 'health-codec/local/moticon';
+import { createHealthApi } from 'health-codec/api';
+import { moticonTextDevice } from 'health-codec/local/moticon';
 
 const insoles = createHealthApi({
   insoles: moticonTextDevice(
-    {pressure: true, force: true, accelerometer: true,
-     gyroscope: true, activity: true, events: true, profile: true},
-    {source: {targetUserId: 'owner', connectionId: 'recording',
-              deviceId: 'insoles', transport: 'moticon-text'},
-     open: () => selectedFile}, // granted File/Blob, Uint8Array, or BinaryFileSource
+    {
+      pressure: true,
+      force: true,
+      accelerometer: true,
+      gyroscope: true,
+      activity: true,
+      events: true,
+      profile: true,
+    },
+    {
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'recording',
+        deviceId: 'insoles',
+        transport: 'moticon-text',
+      },
+      open: () => selectedFile,
+    }, // granted File/Blob, Uint8Array, or BinaryFileSource
   ),
 }).device('insoles');
 
@@ -55,29 +68,57 @@ The parser accepts UTF-8 tab-separated OpenGo exports with English `time` and th
 Moticon's public software manual documents whitespace-separated numeric UDP output during Live Capture. Packets contain a timestamp followed by the configured channel selection; **labels, units, channel identities and a schema version are absent**. Copy the exact ordered preview from the installed sender. Check timestamp meaning/units there; if unavailable, declare `native-unspecified`. The following is an illustrative host configuration, not a claim that all installations use this layout:
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {moticonUdpDeviceNode} from 'health-codec-node/moticon';
+import { createHealthApi } from 'health-codec/api';
+import { moticonUdpDeviceNode } from 'health-codec-node/moticon';
 
-const device = createHealthApi({insoles: moticonUdpDeviceNode(
-  {force: true, accelerometer: true, activity: true, profile: true},
-  {source: {targetUserId: 'owner', connectionId: 'live',
-            deviceId: 'selected-insoles', transport: 'moticon-udp'},
-   layout: {
-     profile: 'opengo-desktop-udp-text',
-     clock: {unit: 'native-unspecified', clockId: 'selected-desktop-timestamp'},
-     columns: [
-       {label: 'timestamp', kind: 'time', unit: 'native-unspecified'},
-       {label: 'left total_force', kind: 'force', unit: 'N', side: 'left'},
-       {label: 'left acc_x', kind: 'accelerometer', unit: 'g', side: 'left'},
-     ],
-   },
-   udp: {localAddress: '127.0.0.1', localPort: 8888,
-         remote: {address: '127.0.0.1'}},
-  },
-)}).device('insoles');
+const device = createHealthApi({
+  insoles: moticonUdpDeviceNode(
+    { force: true, accelerometer: true, activity: true, profile: true },
+    {
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'live',
+        deviceId: 'selected-insoles',
+        transport: 'moticon-udp',
+      },
+      layout: {
+        profile: 'opengo-desktop-udp-text',
+        clock: {
+          unit: 'native-unspecified',
+          clockId: 'selected-desktop-timestamp',
+        },
+        columns: [
+          { label: 'timestamp', kind: 'time', unit: 'native-unspecified' },
+          {
+            label: 'left total_force',
+            kind: 'force',
+            unit: 'N',
+            side: 'left',
+          },
+          {
+            label: 'left acc_x',
+            kind: 'accelerometer',
+            unit: 'g',
+            side: 'left',
+          },
+        ],
+      },
+      udp: {
+        localAddress: '127.0.0.1',
+        localPort: 8888,
+        remote: { address: '127.0.0.1' },
+      },
+    },
+  ),
+}).device('insoles');
 await device.start({});
-try { const reading = await device.getForce(); consume(reading); }
-finally { await device.disconnect(); }
+
+try {
+  const reading = await device.getForce();
+  consume(reading);
+} finally {
+  await device.disconnect();
+}
 ```
 
 In OpenGo, turn UDP Output off, choose destination address/port and channel filter, inspect the full preview order and then enable Output with Live Capture. Downloading recordings/replaying Analyze measurements does not produce live UDP output according to the manual. Licensing/features depend on the installed vendor software.

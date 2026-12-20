@@ -19,7 +19,7 @@ import {
   createAstmWireDecoder,
   createAstmReceiver,
   createAstmMessageDecoder,
-} from "health-codec/clinical/astm";
+} from 'health-codec/clinical/astm';
 
 const wire = createAstmWireDecoder({ maxFrameTextBytes: 240 });
 const link = createAstmReceiver();
@@ -50,13 +50,14 @@ The codec preserves every byte. `astmByteText` maps byte values directly to equa
 The header declares the field/repeat/component/escape delimiters, normally `|`, `\`, `^`, `&`. Explicit alternative sets are supported. Field and component splitting respects escape boundaries; splitting always precedes optional escape expansion. Every `AstmRecord` retains `raw` including CR, one-byte `text`, all `fields` and its `delimiters`. `fields[0]` is field 1, the original record type; trailing empty fields are retained. Null records within a message are retained as records with an empty type.
 
 ```js
-import { astmField, decodeAstmEscapes } from "health-codec/clinical/astm";
+import { astmField, decodeAstmEscapes } from 'health-codec/clinical/astm';
+
 const value = astmField(record, 4); // Specification field numbers are one-based.
 console.log(value.raw, value.state, value.repetitions);
 // state: absent | empty | delete | value
 const text = decodeAstmEscapes(value.repetitions[0][0], record.delimiters, {
-  oddHex: "last-nibble",
-  unknown: "preserve",
+  oddHex: 'last-nibble',
+  unknown: 'preserve',
 });
 ```
 
@@ -67,11 +68,12 @@ Escape decoding is opt-in. F/S/R/E expand to the declared delimiters; X expands 
 ## Owned source, passive or receiver
 
 ```js
-import { connectAstmStream } from "health-codec/clinical/astm";
+import { connectAstmStream } from 'health-codec/clinical/astm';
+
 const stream = await connectAstmStream({
   source,
   openPort,
-  mode: "receiver",
+  mode: 'receiver',
   acceptFrame: async (frame, context) => {
     await journal.append({
       source: context.source,
@@ -81,6 +83,7 @@ const stream = await connectAstmStream({
     return true;
   },
 });
+
 try {
   const batch = await stream.readFrame();
   // Checked newly accepted frame; exact retransmissions do not produce payload again.

@@ -50,13 +50,13 @@ import { createNodeCloudStore } from 'health-codec/cloud/node';
 
 const store = await createNodeCloudStore({
   path: absoluteDedicatedDatabasePath,
-  encryptionKey: keyFromHostSecretManager // exactly 32 bytes; stable across restarts
+  encryptionKey: keyFromHostSecretManager, // exactly 32 bytes; stable across restarts
 });
 const cloud = createCloudEngine({
   providers: [providerAdapter],
   store,
   authorize: hostAccessPolicy,
-  onEvent: event => hostDiagnosticSink(event)
+  onEvent: (event) => hostDiagnosticSink(event),
 });
 // Host explicitly links accounts and schedules metrics before starting polling.
 cloud.start();
@@ -533,7 +533,7 @@ Separate imports provide eight explicit project-admin calls and built-in Web Cry
 
 [Suunto](SUUNTO.md) adds20 read operations,37 workout extension selectors,five default/eight optional-selection polling branches and explicit FIT/GPX/ZIP exports. Current workouts use modification anchors and durable exact-key reads;24/7 samples use bounded adaptive parts/completion manifests,retaining duplicates/null/source groups and a fixed history floor. Use `assembleSuuntoSampleWindows` to select active parts.
 
-Confidential Basic OAuth/state uses the documented coarse workout grant and sealed token-response identity; no undocumented PKCE enforcement or profile endpoint is claimed. Default public Developer quota is10/minute and200/week; no Production quota is guessed. Separate HMAC verification supplies authenticated hints for five current event types and signed legacy forms; host authorization/durable range re-query remains required. All32 public operations/110 schema entries audited,including older FAQ conflicts and two detail-service HTTP400 resources.34 focused checks and the offline actual-SQLite example pass; real partner app/keys/tokens,data/extensions/files/callback/device validation pending.
+Confidential Basic OAuth/state uses the documented coarse workout grant and sealed token-response identity; no undocumented PKCE enforcement or profile endpoint is claimed. Default public Developer quota is10/minute and200/week; no Production quota is guessed. Separate HMAC verification supplies authenticated hints for five current event types and signed earlier forms; host authorization/durable range re-query remains required. All32 public operations/110 schema entries audited,including older FAQ conflicts and two detail-service HTTP400 resources.34 focused checks and the offline actual-SQLite example pass; real partner app/keys/tokens,data/extensions/files/callback/device validation pending.
 
 ## TrainingPeaks
 

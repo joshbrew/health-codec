@@ -6,17 +6,22 @@ Import **only** `health-codec/local/android-vibrator` for a direct Android `Vibr
 
 ```ts
 import { createHealthApi } from 'health-codec/api';
-import { androidVibratorDevice, createAndroidVibratorBridge } from 'health-codec/local/android-vibrator';
+import {
+  androidVibratorDevice,
+  createAndroidVibratorBridge,
+} from 'health-codec/local/android-vibrator';
 
 // Your app supplies an authenticated transport to AndroidVibratorSession.request.
 const bridge = createAndroidVibratorBridge(nativeHost);
-const motor = createHealthApi({ motor: androidVibratorDevice({ bridge }) }).device('motor');
-await motor.start({});                       // reserve, query profile; no vibration
+const motor = createHealthApi({
+  motor: androidVibratorDevice({ bridge }),
+}).device('motor');
+await motor.start({}); // reserve, query profile; no vibration
 await motor.command('play', {
-  effect: { kind: 'one-shot', durationMs: 20, amplitude: -1 }
+  effect: { kind: 'one-shot', durationMs: 20, amplitude: -1 },
 });
-await motor.command('stop');                 // SDK cancel(), session retained
-await motor.disconnect();                    // cancel acknowledged before release
+await motor.command('stop'); // SDK cancel(), session retained
+await motor.disconnect(); // cancel acknowledged before release
 ```
 
 `getProfile()` follows the common health reading format. Commands are `play`, `stop`, `snapshot`, `effectSupport`, `primitiveSupport`, and `primitiveDurations`; the last three take `{ids:[...]}`. `motor.api.connection()` gives the concrete connection and direct `getEffectSupport`, `getPrimitiveSupport`, `getPrimitiveDurations` methods. `.api.bridge` retains caller extensions; `.api.bridge.host` retains the concrete envelope host. No sensor readings are fabricated for an actuator.
@@ -40,8 +45,14 @@ const c = motor.api.connection();
 const support = await c.getEffectSupport([0, 1, 2, 5]);
 const primitives = await c.getPrimitiveSupport([1, 7, 8]);
 await c.play({
-  effect: { kind: 'composition', primitives: [{id:1,scale:0.5}, {id:7,delayMs:20}] },
-  attributes: { kind:'vibration', usage:18 } // native USAGE_TOUCH, SDK33+
+  effect: {
+    kind: 'composition',
+    primitives: [
+      { id: 1, scale: 0.5 },
+      { id: 7, delayMs: 20 },
+    ],
+  },
+  attributes: { kind: 'vibration', usage: 18 }, // native USAGE_TOUCH, SDK33+
 });
 ```
 

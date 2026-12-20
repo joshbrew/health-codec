@@ -16,7 +16,8 @@ const header = await parseIsmrmrdExperimentXml(
 );
 const acquisition = await recording.readAcquisition(0);
 const encoding = ismrmrdExperimentEncoding(
-  header, acquisition.header.encoding_space_ref,
+  header,
+  acquisition.header.encoding_space_ref,
 );
 const image = await recording.readImage('/dataset/image_1', 0);
 const meta = await parseIsmrmrdImageMeta(image.attributes);
@@ -70,6 +71,7 @@ The official [MetaContainer description](https://ismrmrd.readthedocs.io/en/stabl
 
 ```js
 import { ismrmrdMetaValues } from 'health-codec/clinical/ismrmrd/xml';
+
 const nativeValues = ismrmrdMetaValues(meta, 'vendor-specific-name');
 const row = ismrmrdMetaAttribute(meta, 'ImageRowDir'); // readonly [number,number,number] | undefined
 const center = ismrmrdMetaAttribute(meta, 'WindowCenter'); // bigint | undefined

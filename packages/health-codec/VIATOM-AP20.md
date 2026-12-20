@@ -11,15 +11,29 @@ import { viatomAp20Device } from 'health-codec/local/viatom/ap20';
 // selectedDevice is your authorized Web Bluetooth/Capacitor device handle.
 // These pins are complete previously known native response bodies,not Bluetooth names.
 const board = createHealthApi({
-  ap: viatomAp20Device({ respiration: true, ppg: true, oxygenSaturation: true }, {
-    profile: 'ap20-sdk139', model: 'AP-20',
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-    expectedInfoPayload: knownInfoBody, expectedSerialPayload: knownSerialBody,
-    source: { transport: 'ble', targetUserId: userId,
-      connectionId: sessionId, deviceId: selectedDevice.id },
-    streams: { oxygenParameters: true, oxygenWave: true,
-      breathParameters: true, breathWave: true },
-  }),
+  ap: viatomAp20Device(
+    { respiration: true, ppg: true, oxygenSaturation: true },
+    {
+      profile: 'ap20-sdk139',
+      model: 'AP-20',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      expectedInfoPayload: knownInfoBody,
+      expectedSerialPayload: knownSerialBody,
+      source: {
+        transport: 'ble',
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+      },
+      streams: {
+        oxygenParameters: true,
+        oxygenWave: true,
+        breathParameters: true,
+        breathWave: true,
+      },
+    },
+  ),
 }).device('ap');
 await board.start({});
 const next = await board.getRespiration();

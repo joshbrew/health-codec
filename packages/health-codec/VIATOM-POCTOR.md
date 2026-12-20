@@ -9,23 +9,39 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomPoctorDevice } from 'health-codec/local/viatom/poctor';
 
 const meter = createHealthApi({
-  meter: viatomPoctorDevice({ glucose: true, events: true, profile: true }, {
-    profile: 'poctor-m3102-sdk139',
-    device: selectedDevice, expectedDeviceId: selectedDevice.id,
-    source: { targetUserId: userId, connectionId: sessionId,
-      deviceId: selectedDevice.id, transport: 'ble' },
-  }),
+  meter: viatomPoctorDevice(
+    { glucose: true, events: true, profile: true },
+    {
+      profile: 'poctor-m3102-sdk139',
+      device: selectedDevice,
+      expectedDeviceId: selectedDevice.id,
+      source: {
+        targetUserId: userId,
+        connectionId: sessionId,
+        deviceId: selectedDevice.id,
+        transport: 'ble',
+      },
+    },
+  ),
 }).device('meter');
 await meter.start({}); // Subscribe only;zero native command writes.
 const next = await meter.getGlucose();
 if (next.status === 'ok') {
   const glucose = next.data.glucose;
-  save({ value: glucose.value, unit: glucose.unit, limit: glucose.limit,
-    deviceMinute: glucose.clock, raw: next.raw });
+  save({
+    value: glucose.value,
+    unit: glucose.unit,
+    limit: glucose.limit,
+    deviceMinute: glucose.clock,
+    raw: next.raw,
+  });
 }
 // All analytes,including ketone/uric acid and opaque records:
 const native = await meter.api.connection().read();
-if (native?.data.kind === 'measurement' && native.data.analyte === 'ketone') {
+if (
+  native?.data.kind === 'measurement' &&
+  native.data.analyte === 'ketone'
+) {
   saveKetone(native.data.value, native.data.unit, native.frame.raw);
 }
 await meter.disconnect();

@@ -34,24 +34,41 @@ console.log(report.original.raw); // Complete,checked H...L bytes.
 ## Common/native feed
 
 ```js
-import {createHealthApi,consumeHealthStream} from 'health-codec/api';
-import {sysmexCs2500Device,sysmexCs2500Results} from 'health-codec/clinical/sysmex-cs2500';
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import {
+  sysmexCs2500Device,
+  sysmexCs2500Results,
+} from 'health-codec/clinical/sysmex-cs2500';
 
-const lab=createHealthApi({lab:sysmexCs2500Device({
-  source:{targetUserId:owner,connectionId:'lis-feed',deviceId:'configured-cs2500',transport:'serial'},
-  mode:'passive-tap', // An already-authorized sender-side mirror;another receiver owns ACKs.
-  openPort:signal=>openSelectedPort(signal),
-})}).device('lab');
+const lab = createHealthApi({
+  lab: sysmexCs2500Device({
+    source: {
+      targetUserId: owner,
+      connectionId: 'lis-feed',
+      deviceId: 'configured-cs2500',
+      transport: 'serial',
+    },
+    mode: 'passive-tap', // An already-authorized sender-side mirror;another receiver owns ACKs.
+    openPort: (signal) => openSelectedPort(signal),
+  }),
+}).device('lab');
 await lab.start({});
+
 try {
-  await consumeHealthStream(lab.stream('events'),async reading=>{
-    if(reading.status!=='ok') return false;
+  await consumeHealthStream(lab.stream('events'), async (reading) => {
+    if (reading.status !== 'ok') return false;
     await saveReport(reading.raw); // Caller-supplied business/storage callback;awaited,not bundled.
-    for(const result of sysmexCs2500Results(reading.data.events)) {
-      console.log(result.test.code,result.native.value.raw,result.native.units.raw);
+    for (const result of sysmexCs2500Results(reading.data.events)) {
+      console.log(
+        result.test.code,
+        result.native.value.raw,
+        result.native.units.raw,
+      );
     }
   });
-} finally {await lab.disconnect();}
+} finally {
+  await lab.disconnect();
+}
 ```
 
 `openSelectedPort` is a host-supplied authorized `AstmPort`,not a chooser or URL supplied by a remote client. `getEvents()` and `stream('events')` share one complete H...L cursor. Each successful payload has `data.events` as the typed message and `raw` as `SysmexCs2500Batch`:the same message,exact `rawMessage`,all contributing checked native frames,source attribution,host receipt time,index and diagnostics. There is no per-assay polling or second cursor. Callback completion requests the next report;returning false stops the consumer and leaves native ownership until `disconnect()`.
@@ -67,28 +84,44 @@ For a selected Web Serial port,`openPort:signal=>openSerialBytePort(selected,{ba
 The optional `health-codec-node/ports` module supplies `adoptTcpPort(socket,options)` for an already-connected paused binary **plain TCP** socket and `acceptTcpPort(listener,{peerAddress,signal,...limits})` for one connection on a caller-owned,already-listening `node:net.Server`. The IP literal filter matches exact `socket.remoteAddress`,including any IPv4-mapped IPv6 spelling. It is routing evidence,not device authentication. No DNS,scan,TLS claim,reconnection or patient mapping is added.
 
 ```js
-import {createServer} from 'node:net';
-import {once} from 'node:events';
-import {acceptTcpPort} from 'health-codec-node/ports';
+import { createServer } from 'node:net';
+import { once } from 'node:events';
+import { acceptTcpPort } from 'health-codec-node/ports';
 
-const listener=createServer({pauseOnConnect:true});
-listener.listen(5000,hostBindIp);
-await once(listener,'listening');
-const lab=createHealthApi({lab:sysmexCs2500Device({
-  source:{targetUserId:owner,connectionId:'lis-feed',deviceId:'configured-cs2500',transport:'tcp'},
-  mode:'receiver',
-  openPort:signal=>acceptTcpPort(listener,{peerAddress:configuredIpuIp,signal,readTimeoutMs:null}),
-  acceptFrame:async(frame,context)=>{
-    await journal.append(frame.raw,{source:context.source,signal:context.signal});
-    return true;
-  },
-})}).device('lab');
+const listener = createServer({ pauseOnConnect: true });
+listener.listen(5000, hostBindIp);
+await once(listener, 'listening');
+const lab = createHealthApi({
+  lab: sysmexCs2500Device({
+    source: {
+      targetUserId: owner,
+      connectionId: 'lis-feed',
+      deviceId: 'configured-cs2500',
+      transport: 'tcp',
+    },
+    mode: 'receiver',
+    openPort: (signal) =>
+      acceptTcpPort(listener, {
+        peerAddress: configuredIpuIp,
+        signal,
+        readTimeoutMs: null,
+      }),
+    acceptFrame: async (frame, context) => {
+      await journal.append(frame.raw, {
+        source: context.source,
+        signal: context.signal,
+      });
+      return true;
+    },
+  }),
+}).device('lab');
+
 try {
   await lab.start({}); // Waits for the selected IPU client;configure its host address/port first.
   listener.close(); // Stops new connections;does not close the adopted active socket.
-  const report=await lab.getEvents();
+  const report = await lab.getEvents();
 } finally {
-  if(listener.listening) listener.close();
+  if (listener.listening) listener.close();
   await lab.disconnect();
 }
 ```

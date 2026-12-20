@@ -8,6 +8,8 @@
 
 Independent frame/common/browser/Node worker baseline checked. Broader ANT/BLE/runtime and physical acceptance remain.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { moxyDevice } from "health-codec/local/moxy"
 ~~~

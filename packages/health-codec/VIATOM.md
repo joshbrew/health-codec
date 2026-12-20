@@ -14,13 +14,13 @@ No runtime dependencies,SDKs,background polls or implicit downloads. Choose one 
 ## Compact live use
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { viatomDevice, viatomGatt } from "health-codec/local/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomDevice, viatomGatt } from 'health-codec/local/viatom';
 
 // Run the chooser from a browser user gesture. Match the actual device's name.
-const family = "oxy2";
+const family = 'oxy2';
 const device = await navigator.bluetooth.requestDevice({
-  filters: [{ namePrefix: "O2" }],
+  filters: [{ namePrefix: 'O2' }],
   optionalServices: [viatomGatt[family].service],
 });
 const ring = createHealthApi({
@@ -32,18 +32,19 @@ const ring = createHealthApi({
       expectedDeviceId: device.id,
       // expectedSerial: 'your independently known native serial',
       source: {
-        targetUserId: "user-123",
-        connectionId: "ring-1",
-        transport: "web-bluetooth",
+        targetUserId: 'user-123',
+        connectionId: 'ring-1',
+        transport: 'web-bluetooth',
       },
     },
   ),
-}).device("ring");
+}).device('ring');
 
 await ring.start({});
+
 try {
   const oxygen = await ring.getOxygenSaturation();
-  if (oxygen.status === "ok") {
+  if (oxygen.status === 'ok') {
     console.log(oxygen.data.oxygenSaturation); // {values:Uint8Array,invalid:Uint8Array,unit:'%',clockBasis}
     console.log(oxygen.raw); // complete native replies,fields and host receipt clocks
   }
@@ -157,26 +158,27 @@ const ring = createHealthApi({
   ring: viatomDevice(
     { heartRate: true, oxygenSaturation: true, profile: true },
     {
-      family: "oxy2",
+      family: 'oxy2',
       source,
       expectedDeviceId,
       expectedSerial,
       openLink: openOwnedTransport,
       fileAccess: {
-        mode: "t8520-no-reply",
-        expectedBranch: "2D010002",
+        mode: 't8520-no-reply',
+        expectedBranch: '2D010002',
         transport: {
           deviceId: expectedDeviceId,
           attMtu: 517,
-          notificationMode: "notification",
+          notificationMode: 'notification',
         },
         autoRtSwitch: 0,
         clearFileReadState: true,
       },
     },
   ),
-}).device("ring");
+}).device('ring');
 await ring.start({});
+
 try {
   const receipt = ring.api.connection().metadata().preparation;
   const list = await ring.api.connection().listFiles();
@@ -201,7 +203,7 @@ The imports are `createHealthApi` from `health-codec/api` and `viatomDevice` fro
 transport: async ({ deviceId, signal }) => ({
   deviceId,
   attMtu: await nativeBluetooth.getMtu(deviceId),
-  notificationMode: "notification",
+  notificationMode: 'notification',
 });
 ```
 
@@ -217,12 +219,12 @@ For other already-prepared plaintext host providers,the alternate transport cont
 
 ```js
 const connection = createViatom({
-  family: "oxy2",
+  family: 'oxy2',
   source,
   expectedDeviceId,
   expectedSerial,
   openLink: openOwnedPreparedPlaintextLink,
-  fileAccess: { mode: "host-prepared-plaintext", maxChunkBytes: 512 },
+  fileAccess: { mode: 'host-prepared-plaintext', maxChunkBytes: 512 },
 });
 await connection.ready;
 ```
@@ -257,27 +259,35 @@ Keep the provider and selected name pinned on the server when exposing this pipe
 ## Finalized recording imports
 
 ```js
-import { createHealthApi } from "health-codec/api";
-import { viatomRecordingDevice } from "health-codec/local/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomRecordingDevice } from 'health-codec/local/viatom';
+
 const recording = createHealthApi({
   recording: viatomRecordingDevice(
-    { oxygenSaturation: true, heartRate: true, events: true, profile: true },
     {
-      family: "oxy2",
+      oxygenSaturation: true,
+      heartRate: true,
+      events: true,
+      profile: true,
+    },
+    {
+      family: 'oxy2',
       batchSamples: 256,
       source: {
-        targetUserId: "user-123",
-        connectionId: "import-1",
-        transport: "file",
+        targetUserId: 'user-123',
+        connectionId: 'import-1',
+        transport: 'file',
       },
-      open: async (signal) => new Uint8Array(await selectedFile.arrayBuffer()),
+      open: async (signal) =>
+        new Uint8Array(await selectedFile.arrayBuffer()),
     },
   ),
-}).device("recording");
+}).device('recording');
 await recording.start({});
+
 try {
-  for await (const r of recording.stream("oxygenSaturation")) {
-    if (r.status === "ok")
+  for await (const r of recording.stream('oxygenSaturation')) {
+    if (r.status === 'ok')
       console.log(r.data.oxygenSaturation, r.raw.block, r.raw.metadata);
   } // exact EOF;no fabricated empty sample or background read
 } finally {

@@ -8,6 +8,8 @@
 
 Native/emulator and timestamp/queue checks. Actual watch/sensor/permissions and platform acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { wearDevice } from "health-codec/local/wear/device"
 ~~~
@@ -50,26 +52,36 @@ Permissions follow both OS and target SDK versions. Samsung accelerometer access
 ## JavaScript
 
 ```js
-import { createWearClient, wearBatchToSignalBlock } from 'health-codec/local/wear';
+import {
+  createWearClient,
+  wearBatchToSignalBlock,
+} from 'health-codec/local/wear';
 import { createCapacitorWearBridge } from 'health-codec-wear';
 
 const wear = createWearClient(createCapacitorWearBridge());
 const devices = await wear.devices(); // nearby connected nodes; select one explicitly in your UI
 const nodeId = await selectWatch(devices); // your explicit device-selection UI
-if (!nodeId) throw new Error('Connect a watch and open the Health codec companion');
+if (!nodeId)
+  throw new Error('Connect a watch and open the Health codec companion');
 const capabilities = await wear.capabilities(nodeId);
 // Display capabilities, require an explicit selection, and arm the foreground watch app.
 const session = await wear.start({
   nodeId,
-  source: { targetUserId: authorizedParticipantId, connectionId: crypto.randomUUID(),
-    deviceId: nodeId, transport: 'wear-data-layer' },
-  streams: ['android.accelerometer'], androidPeriodUs: 20000
+  source: {
+    targetUserId: authorizedParticipantId,
+    connectionId: crypto.randomUUID(),
+    deviceId: nodeId,
+    transport: 'wear-data-layer',
+  },
+  streams: ['android.accelerometer'],
+  androidPeriodUs: 20000,
 });
+
 try {
   while (!abortSignal.aborted) {
     const batch = await session.read();
     if (batch) await consume(batch); // next read waits for the consumer: one in-flight response
-    await new Promise(resolve => setTimeout(resolve, 100)); // avoid busy-polling empty sensors
+    await new Promise((resolve) => setTimeout(resolve, 100)); // avoid busy-polling empty sensors
   }
 } finally {
   const report = await session.stop();

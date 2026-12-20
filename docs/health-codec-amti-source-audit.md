@@ -35,7 +35,7 @@ metadata and source documents are never packaged or printed.
 The FAQ also distinguishes Optima's amplifier-applied calibration from a simple
 6×6 matrix;`.bcf` setup and fully conditioned analog scale factors are separate
 contracts. The adapter must not treat a calibration file as a measurement stream,
-assume raw voltages are force,or apply a generic legacy matrix to Optima values.
+assume raw voltages are force,or apply a generic earlier matrix to Optima values.
 Historical dates/version notes on the FAQ are context,not a current SDK version pin.
 
 ## Selected increments

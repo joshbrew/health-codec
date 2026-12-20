@@ -7,18 +7,29 @@ Use `health-codec/cloud/airthings-push`. It imports no MQTT package,broker,REST 
 ## Publisher setup and familiar handles
 
 ```ts
-import {connectAsync} from 'mqtt'; // explicitly selected app dependency
-import {createHealthApi,consumeHealthStream} from 'health-codec/api';
-import {airthingsPublisherDevice} from 'health-codec/cloud/airthings-push';
+import { connectAsync } from 'mqtt'; // explicitly selected app dependency
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { airthingsPublisherDevice } from 'health-codec/cloud/airthings-push';
 
-const client = await connectAsync(brokerUrl,hostTlsAndAuthOptions);
-const room = createHealthApi({room:airthingsPublisherDevice({
-  kind:'sample',client,accountId,locationId,serialNumber,targetUserId,connectionId,
-})}).device('room');
+const client = await connectAsync(brokerUrl, hostTlsAndAuthOptions);
+const room = createHealthApi({
+  room: airthingsPublisherDevice({
+    kind: 'sample',
+    client,
+    accountId,
+    locationId,
+    serialNumber,
+    targetUserId,
+    connectionId,
+  }),
+}).device('room');
 await room.start({});
-await consumeHealthStream(room.stream('temperature',{signal}),async result => {
-  if(result.status==='ok') await saveNativeReading(result.raw);
-});
+await consumeHealthStream(
+  room.stream('temperature', { signal }),
+  async (result) => {
+    if (result.status === 'ok') await saveNativeReading(result.raw);
+  },
+);
 await room.disconnect(); // releases this subscription,leaves shared client connected
 await client.endAsync(); // only the application that owns the client ends it
 ```
@@ -35,7 +46,7 @@ For Hub status,use its own serial with `kind:'metadata'`. Native `lastSeenDevice
 
 Sample payloads retain `temp`,`humidity`,`co2`,`tvoc`,`pressure`,`pressureDifference`,`radonShortTermAvg`,`pm1/pm25/pm10`,`light`,`lux`,`soundLevelA`,`rssi`,`batteryPercentage`,`sensorUnits`,`ratings`,names and unknown extensions. Not every device publishes every field. Missing fields remain absent,null remains null,and zero remains zero. Native unit dictionaries are not rewritten;for example the `voc` unit key can accompany a `tvoc` value. Common temperature/pressure descriptors report the native unit or undefined,without conversion or guessed units.
 
-`AirthingsPublisherReading<K>` retains the complete typed `message`,original owned `raw` bytes,topic,QoS/retain/dup flags,source labels,sequence and host `receivedTimeMs` including0. Buffer payloads are copied into independent Uint8Arrays before the host can reuse them. Unknown JSON fields remain in the native message. Standard JSON duplicate-key behavior applies;no alternate legacy envelope is created.
+`AirthingsPublisherReading<K>` retains the complete typed `message`,original owned `raw` bytes,topic,QoS/retain/dup flags,source labels,sequence and host `receivedTimeMs` including0. Buffer payloads are copied into independent Uint8Arrays before the host can reuse them. Unknown JSON fields remain in the native message. Standard JSON duplicate-key behavior applies;no alternate earlier envelope is created.
 
 Sender `recorded` text is preserved,including an absent offset. Metadata `lastSeen` is typed number/string/null because the vendor example and field table differ. Neither becomes UTC automatically. Host receipt time is separate from source acquisition/status time. Relative light percent,lux,A-weighted sound and pressure difference keep their distinct native meanings;there is no inferred audio waveform or clinical metric.
 
@@ -50,17 +61,29 @@ Subscribe acknowledgement defaults to10s and close to2s. `operationTimeoutMs` an
 `decodeAirthingsWebhook(bytes)` returns a discriminated native envelope for sample,Hub metadata,mold,virus-risk,hourly-radon,occupancy and ventilation feeds. `specVersion:'0.2'`,native event type,source,id,labels,time,all rows,unit/rating dictionaries and original bytes are retained. Occupancy and ventilation remain complete arrays;they are not flattened or silently reduced to the latest point. The deprecated Airly event and unknown versions are not inferred as supported current formats.
 
 ```ts
-import {createAirthingsWebhookVerifier,airthingsWebhookTypes} from 'health-codec/cloud/airthings-push';
+import {
+  createAirthingsWebhookVerifier,
+  airthingsWebhookTypes,
+} from 'health-codec/cloud/airthings-push';
 
 const webhook = createAirthingsWebhookVerifier({
-  accountId,source:observedDashboardWebhookSource,serialNumbers,
-  headerName:'x-airthings-hook',secret:hostRandomSecret,
-  metricsByEventType:{[airthingsWebhookTypes.sample]:['room']},
+  accountId,
+  source: observedDashboardWebhookSource,
+  serialNumbers,
+  headerName: 'x-airthings-hook',
+  secret: hostRandomSecret,
+  metricsByEventType: { [airthingsWebhookTypes.sample]: ['room'] },
 });
-const provider = {...businessProvider,verifyWebhook:webhook.verifyForReconciliation};
+const provider = {
+  ...businessProvider,
+  verifyWebhook: webhook.verifyForReconciliation,
+};
 // Register provider with the canonical CloudEngine.
 // Your bounded HTTP handler supplies exact body bytes:
-await engine.ingestWebhook('airthings-business',{headers,body:rawBody});
+await engine.ingestWebhook('airthings-business', {
+  headers,
+  body: rawBody,
+});
 // Acknowledge promptly after the durable enqueue;run REST jobs asynchronously.
 ```
 

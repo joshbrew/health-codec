@@ -15,13 +15,22 @@ import { createHealthApi } from 'health-codec/api';
 import { brainFlowProfileDevice } from 'health-codec-node/profiles';
 
 const sensor = createHealthApi({
-  sensor: brainFlowProfileDevice('emotibit', { metrics: ['ppg', 'eda', 'temperature'] }),
+  sensor: brainFlowProfileDevice('emotibit', {
+    metrics: ['ppg', 'eda', 'temperature'],
+  }),
 }).device('sensor');
-await sensor.start({ libraryPath, source, params: { serial_number: selectedSerial } });
+await sensor.start({
+  libraryPath,
+  source,
+  params: { serial_number: selectedSerial },
+});
+
 try {
   const result = await sensor.getPpg();
   if (result.status === 'ok') consume(result.data.ppg, result.raw);
-} finally { await sensor.disconnect(); }
+} finally {
+  await sensor.disconnect();
+}
 ```
 
 `libraryPath` is the absolute installed BoardController library. `source` contains your authorized `targetUserId`, `connectionId`, `deviceId` and `transport`; it is host routing context, not a native serial-number attestation. The model owns the board ID and selected presets; setup cannot override them. `metrics` controls which descriptors/buffers are exposed and which native rings are read. A native board driver may still acquire other hardware streams internally.
@@ -90,9 +99,13 @@ Getters consume a native preset's ring. Two successive getters for metrics shari
 
 ```js
 import { groupBrainFlowProfileBatch } from 'health-codec-node/profiles';
+
 const result = await sensor.getEda();
 if (result.status === 'ok') {
-  const { data, raw } = groupBrainFlowProfileBatch(result.raw, sensor.api.profile());
+  const { data, raw } = groupBrainFlowProfileBatch(
+    result.raw,
+    sensor.api.profile(),
+  );
   consumeSlowChannels(data.eda, data.temperature, raw);
 }
 ```

@@ -3,48 +3,64 @@
 The selected software route now includes [pure HD/HL contracts](OPENHAPTICS.md),the [optional native monitor](../health-codec-node/OPENHAPTICS.md),the [typed common workflow](OPENHAPTICS-DEVICE.md),and authenticated HTTP/socket hosting. It executes the49 selected HD getter formats through a stopped-scheduler monitor. The122 HD/HL ABI descriptors per reviewed profile are references,not a full native executor. Vendor SDK/driver/device/Linux-runtime acceptance and wider HDU/QuickHaptics/HL rendering/managed output remain separate work.
 
 ```js
-import {openHapticsServerModule} from 'health-codec-node/openhaptics/server';
-import {startHealthDemoWorker} from 'health-codec-node/server';
+import { openHapticsServerModule } from 'health-codec-node/openhaptics/server';
+import { startHealthDemoWorker } from 'health-codec-node/server';
 
-const config={
-  device:{
-    pythonExecutable:'/absolute/path/to/python3',
-    bridgeLibraryPath:'/absolute/path/to/health-codec-monitor.so',
-    libraryPath:'/absolute/path/to/libHD.so',
-    profile:'linux-3.4-0-amd64',
-    selection:{configName:'my-configured-device',serialNumber:new Uint8Array([/* exact serial bytes */])},
-    mode:'stopped-scheduler-monitor',
-    reads:[
-      {parameter:'HD_CURRENT_POSITION',accessor:'hdGetDoublev',count:3},
-      {parameter:'HD_CURRENT_ENCODER_VALUES',accessor:'hdGetLongv',count:6},
-      {parameter:'HD_CURRENT_FORCE',accessor:'hdGetDoublev',count:3},
+const config = {
+  device: {
+    pythonExecutable: '/absolute/path/to/python3',
+    bridgeLibraryPath: '/absolute/path/to/health-codec-monitor.so',
+    libraryPath: '/absolute/path/to/libHD.so',
+    profile: 'linux-3.4-0-amd64',
+    selection: {
+      configName: 'my-configured-device',
+      serialNumber: new Uint8Array([/* exact serial bytes */]),
+    },
+    mode: 'stopped-scheduler-monitor',
+    reads: [
+      {
+        parameter: 'HD_CURRENT_POSITION',
+        accessor: 'hdGetDoublev',
+        count: 3,
+      },
+      {
+        parameter: 'HD_CURRENT_ENCODER_VALUES',
+        accessor: 'hdGetLongv',
+        count: 6,
+      },
+      { parameter: 'HD_CURRENT_FORCE', accessor: 'hdGetDoublev', count: 3 },
     ],
   },
-  audience:[{subject:'owner',targetUserId:'owner'}],
+  audience: [{ subject: 'owner', targetUserId: 'owner' }],
 };
-const registry=openHapticsServerModule(config);
-const host=await startHealthDemoWorker({
-  ...registry,ownerId:'owner',deviceIds:['device'],sockets:false,
+const registry = openHapticsServerModule(config);
+const host = await startHealthDemoWorker({
+  ...registry,
+  ownerId: 'owner',
+  deviceIds: ['device'],
+  sockets: false,
 });
 // Deliver host.url / host.token through your application's own authorized channel.
 // Keep the host alive for this session,then await host.close().
 ```
 
 ```js
-import {connectHealthServer} from 'health-codec/api/remote';
-const client=await connectHealthServer(hostUrl,{token:hostToken});
+import { connectHealthServer } from 'health-codec/api/remote';
+
+const client = await connectHealthServer(hostUrl, { token: hostToken });
+
 try {
-  const arm=await client.start('device');
-  const activity=await arm.getActivity();
-  if(activity.status==='ok'){
-    const encoders=activity.data.activity.HD_CURRENT_ENCODER_VALUES;
-    if(encoders.kind==='success')console.log(encoders.values); // bigint counts
+  const arm = await client.start('device');
+  const activity = await arm.getActivity();
+  if (activity.status === 'ok') {
+    const encoders = activity.data.activity.HD_CURRENT_ENCODER_VALUES;
+    if (encoders.kind === 'success') console.log(encoders.values); // bigint counts
   }
-  for await(const reading of arm.stream('activity')){
+  for await (const reading of arm.stream('activity')) {
     await saveToYourApp(reading);
     break; // Return this consumer;the session remains until disconnect/close.
   }
-  const status=await arm.command('status');
+  const status = await arm.command('status');
 } finally {
   await client.close();
 }
@@ -89,9 +105,13 @@ The scheduler never starts and no actuator setter/calibration/HL renderer is dis
 Keep serial bytes as `Uint8Array` in the programmatic configuration. For the CLI,save that same object using the existing canonical wire codec:
 
 ```js
-import {writeFile} from 'node:fs/promises';
-import {encodeHealthWire} from 'health-codec/rpc/wire';
-await writeFile('/absolute/config.health-wire.json',encodeHealthWire(config));
+import { writeFile } from 'node:fs/promises';
+import { encodeHealthWire } from 'health-codec/rpc/wire';
+
+await writeFile(
+  '/absolute/config.health-wire.json',
+  encodeHealthWire(config),
+);
 ```
 
 ```sh

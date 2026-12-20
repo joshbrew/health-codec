@@ -8,6 +8,8 @@
 
 Pinned CRC/response layouts, typed finite/common/worker baseline checked. Physical hardware, encrypted variants and actuation remain outside accepted scope.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { openLifuDevice } from "health-codec/local/openlifu"
 import { openLifuExportDevice } from "health-codec/files/openlifu"

@@ -3,30 +3,43 @@
 The optional native HDAPI monitor supports the [common device handle](../health-codec/OPENHAPTICS-DEVICE.md) and [authenticated server/resource handling](../health-codec/OPENHAPTICS-SERVER.md) in the selected4/4 software baseline. The [pure HD/HL contracts](../health-codec/OPENHAPTICS.md) remain browser compatible and independent. No physical device or vendor DLL/SO has been executed by these software checks.
 
 ```js
-import {createOpenHaptics} from 'health-codec-node/openhaptics';
+import { createOpenHaptics } from 'health-codec-node/openhaptics';
 
-const board=createOpenHaptics({
-  pythonExecutable:'/absolute/path/to/python3',
-  bridgeLibraryPath:'/absolute/path/to/health-codec-monitor.so',
-  libraryPath:'/absolute/path/to/libHD.so',
-  profile:'linux-3.4-0-amd64',
-  selection:{configName:'my-configured-device',serialNumber:new Uint8Array([/* exact serial bytes */])},
-  mode:'stopped-scheduler-monitor',
-  reads:[
-    {parameter:'HD_CURRENT_POSITION',accessor:'hdGetDoublev',count:3},
-    {parameter:'HD_CURRENT_ENCODER_VALUES',accessor:'hdGetLongv',count:6},
+const board = createOpenHaptics({
+  pythonExecutable: '/absolute/path/to/python3',
+  bridgeLibraryPath: '/absolute/path/to/health-codec-monitor.so',
+  libraryPath: '/absolute/path/to/libHD.so',
+  profile: 'linux-3.4-0-amd64',
+  selection: {
+    configName: 'my-configured-device',
+    serialNumber: new Uint8Array([/* exact serial bytes */]),
+  },
+  mode: 'stopped-scheduler-monitor',
+  reads: [
+    {
+      parameter: 'HD_CURRENT_POSITION',
+      accessor: 'hdGetDoublev',
+      count: 3,
+    },
+    {
+      parameter: 'HD_CURRENT_ENCODER_VALUES',
+      accessor: 'hdGetLongv',
+      count: 6,
+    },
   ],
 });
+
 try {
-  const identity=await board.ready;
-  const position=await board.api.hdGetDoublev('HD_CURRENT_POSITION');
-  const [encoders,otherPosition]=await board.readBatch([
-    'HD_CURRENT_ENCODER_VALUES','HD_CURRENT_POSITION',
+  const identity = await board.ready;
+  const position = await board.api.hdGetDoublev('HD_CURRENT_POSITION');
+  const [encoders, otherPosition] = await board.readBatch([
+    'HD_CURRENT_ENCODER_VALUES',
+    'HD_CURRENT_POSITION',
   ]);
   // Narrow kind before using typed values. Native command force is not a load sensor.
-  if(encoders.kind==='success')console.log(encoders.values); // six bigint counts
+  if (encoders.kind === 'success') console.log(encoders.values); // six bigint counts
 } finally {
-  const receipt=await board.close();
+  const receipt = await board.close();
   // forced means native cleanup is uncertain even though processExited is true.
 }
 ```

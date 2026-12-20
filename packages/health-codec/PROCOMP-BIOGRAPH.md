@@ -14,7 +14,12 @@ import { bioGraphDevice } from 'health-codec/files/biograph';
 
 const channel = createHealthApi({
   channel: bioGraphDevice({
-    source: { targetUserId: 'alice', connectionId: 'session', deviceId: 'bvp', transport: 'file' },
+    source: {
+      targetUserId: 'alice',
+      connectionId: 'session',
+      deviceId: 'bvp',
+      transport: 'file',
+    },
     metric: 'ppg',
     unit: null, // explicit unknown; or a unit established for this actual exported channel
     parser: { mode: 'channel' },
@@ -23,6 +28,7 @@ const channel = createHealthApi({
 }).device('channel');
 
 await channel.start(selectedFile);
+
 try {
   const result = await channel.getPpg();
   if (result.status === 'ok') {
@@ -88,12 +94,19 @@ import { bioGraphFileDevice } from 'health-codec-node/procomp/biograph';
 const channel = createHealthApi({
   channel: bioGraphFileDevice({
     path: absoluteExportPath,
-    source: { targetUserId: 'alice', connectionId: 'session', deviceId: 'bvp', transport: 'file' },
-    metric: 'ppg', unit: null,
+    source: {
+      targetUserId: 'alice',
+      connectionId: 'session',
+      deviceId: 'bvp',
+      transport: 'file',
+    },
+    metric: 'ppg',
+    unit: null,
     parser: { mode: 'channel' },
   }),
 }).device('channel');
 await channel.start({});
+
 try {
   for await (const reading of channel.stream('ppg')) {
     if (reading.status === 'ok') await yourStore.append('alice', reading);
@@ -111,6 +124,7 @@ To serve a configured file, export a small trusted registration module:
 
 ```js
 import { bioGraphFileDevice } from 'health-codec-node/procomp/biograph';
+
 export function createDevices(context) {
   return {
     channel: {
@@ -118,10 +132,13 @@ export function createDevices(context) {
       device: bioGraphFileDevice({
         path: absoluteExportPath, // trusted host configuration
         source: context.source('channel', 'file'),
-        metric: 'ppg', unit: null, parser: { mode: 'channel' },
+        metric: 'ppg',
+        unit: null,
+        parser: { mode: 'channel' },
       }),
       onReading: async (reading, context) => {
-        if (reading.status === 'ok') await yourStore.append(context.targetUserId, reading);
+        if (reading.status === 'ok')
+          await yourStore.append(context.targetUserId, reading);
       },
     },
   };

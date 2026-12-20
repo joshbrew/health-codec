@@ -16,7 +16,7 @@ The selected profile's source/model/framing limits are detailed in DATEX.md.
 Public indexed sections2.2.2/3.2/3.3 of manufacturer specification8005313
 (Scribd document862231797) clarify the278-byte physiological envelope,class
 footer bits and serial/network scope. The complete original manual was not
-obtained or redistributed. Reference270-byte group declarations remain legacy;
+obtained or redistributed. Reference270-byte group declarations remain earlier;
 newer assigned regions are not inferred from partial excerpts.
 
 Request/UART audit adds publicly indexed manufacturer guideDOC1024106 Rev3,

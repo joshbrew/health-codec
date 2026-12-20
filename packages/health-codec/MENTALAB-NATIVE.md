@@ -17,11 +17,11 @@ Obtain the Bluetooth permission in your application's user-gesture handler. The
 request helper returns a fresh object; it does not open a chooser itself.
 
 ```js
-import { createHealthApi } from "health-codec/api";
+import { createHealthApi } from 'health-codec/api';
 import {
   mentalabBluetoothRequest,
   mentalabNativeDevice,
-} from "health-codec/local/mentalab/wire";
+} from 'health-codec/local/mentalab/wire';
 
 const device = await navigator.bluetooth.requestDevice(
   mentalabBluetoothRequest(),
@@ -30,27 +30,27 @@ const board = createHealthApi({
   board: mentalabNativeDevice(
     { exgPacketId: 151, eeg: [0, 1], motion: true },
     {
-      profile: "explorepy-e0263d7",
+      profile: 'explorepy-e0263d7',
       timestampBytes: 8,
       source: {
-        targetUserId: "signed-in-owner",
-        connectionId: "this-session",
+        targetUserId: 'signed-in-owner',
+        connectionId: 'this-session',
         deviceId: device.id,
-        transport: "web-bluetooth",
+        transport: 'web-bluetooth',
       },
-      transport: { kind: "bluetooth", device, expectedDeviceId: device.id },
-      controls: ["samplingRate"], // optional;omit for a read-only handle
+      transport: { kind: 'bluetooth', device, expectedDeviceId: device.id },
+      controls: ['samplingRate'], // optional;omit for a read-only handle
     },
   ),
-}).device("board");
+}).device('board');
 
 await board.start({}); // one selected connection, notifications, first checked INFO
 try {
   const profile = await board.getProfile(); // metadata snapshot, no packet consumed
   const receipt = await board.api.connection().setSamplingRate(500);
   inspect(receipt.ack, receipt.status); // raw replies;applied remains not-established
-  for await (const reading of board.stream("eeg")) {
-    if (reading.status !== "ok") break;
+  for await (const reading of board.stream('eeg')) {
+    if (reading.status !== 'ok') break;
     consume(reading.data.eeg.channels); // Float64Array uV, raw ADC/status alongside
     if (sessionFinished()) break;
   }
@@ -101,13 +101,14 @@ structural interface; Android plugin installation remains separate.
 import {
   mentalabUsbRequest,
   mentalabNativeDevice,
-} from "health-codec/local/mentalab/wire";
+} from 'health-codec/local/mentalab/wire';
+
 const port = await navigator.serial.requestPort(mentalabUsbRequest());
 const usb = mentalabNativeDevice(selection, {
-  profile: "explorepy-e0263d7",
+  profile: 'explorepy-e0263d7',
   timestampBytes: observedTimestampWidth,
   source,
-  transport: { kind: "usb", port },
+  transport: { kind: 'usb', port },
 });
 ```
 
@@ -167,16 +168,16 @@ requested. INFO96/97 cannot establish actual impedance state and report unknown.
 Each method returns `MentalabCommandReceipt`:
 
 ```ts
-{
-  command: MentalabCommand,
-  opcode: number,
-  bytes: Uint8Array, // original 14-byte outgoing frame
-  operationIndex: number, // local admission count, not a wire transaction ID
+const commandResult = {
+  command,
+  opcode,
+  bytes, // Original 14-byte outgoing frame
+  operationIndex, // Local admission count
   transportWriteCompleted: true,
-  ack: /* original192 packet snapshot */,
-  status: /* original193 packet snapshot, including status byte/reserved/extensions */,
-  applied: 'not-established'
-}
+  ack: acknowledgementPacket, // Packet 192
+  status: statusPacket, // Packet 193, including reserved fields
+  applied: 'not-established',
+};
 ```
 
 One serialized command waits for matching opcode ACK192 then status193 **and**
@@ -308,7 +309,7 @@ registration and allowlist for each remote command:
 ```js
 const device = mentalabNativeDevice(selection, {
   ...trustedHostOptions,
-  controls: ["samplingRate"],
+  controls: ['samplingRate'],
 });
 return {
   board: {
@@ -320,7 +321,7 @@ return {
       },
     },
     setup: {},
-    commands: ["setSamplingRate"], // server allowlist;separate from local native grant
+    commands: ['setSamplingRate'], // server allowlist;separate from local native grant
   },
 };
 ```

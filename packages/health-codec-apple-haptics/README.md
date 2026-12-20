@@ -18,9 +18,14 @@ webView.navigationDelegate = haptics // or forward the navigation/lifecycle meth
 Retain `haptics`. Register the app's URL scheme/content through its existing web host; this package does not serve pages or register a scheme. Call `haptics.setActive(false)` when the native app becomes inactive/suspends and `setActive(true)` on reactivation; call `detach()` on teardown. When retaining an existing navigation delegate, forward provisional navigation start, navigation finish and web-content termination to the matching delegate methods. Connect JavaScript after navigation finishes; the native gate rejects new work during navigation or inactivity. These native hooks matter even if the page is unresponsive. Only allowed main-frame origins may call the named message handler. A new document must open its own session. No native engine is allocated until JavaScript explicitly connects.
 
 ```ts
-import { connectAppleHaptics, createWebKitCoreHapticsBridge } from 'health-codec/local/apple-haptics';
+import {
+  connectAppleHaptics,
+  createWebKitCoreHapticsBridge,
+} from 'health-codec/local/apple-haptics';
 
-const haptics = await connectAppleHaptics({ bridge: createWebKitCoreHapticsBridge(window) });
+const haptics = await connectAppleHaptics({
+  bridge: createWebKitCoreHapticsBridge(window),
+});
 const player = await haptics.prepare({ ahap: selectedPattern }); // native AHAP string or typed document
 await haptics.play(player);
 await haptics.command('seek', { ...player, offset: 0.1 });
@@ -34,12 +39,15 @@ The native `completed`, `stopped`, `reset` and `closed` callbacks carry the sess
 
 ```ts
 import { createHealthApi } from 'health-codec/api';
-import { appleHapticsDevice, createWebKitCoreHapticsBridge } from 'health-codec/local/apple-haptics';
+import {
+  appleHapticsDevice,
+  createWebKitCoreHapticsBridge,
+} from 'health-codec/local/apple-haptics';
 
 const device = createHealthApi({
   feedback: appleHapticsDevice({
     bridge: createWebKitCoreHapticsBridge(window),
-    onEvent: event => console.log(event.kind, event.sequence),
+    onEvent: (event) => console.log(event.kind, event.sequence),
   }),
 }).device('feedback');
 await device.start({});

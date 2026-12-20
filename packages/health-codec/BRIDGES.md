@@ -33,13 +33,23 @@ The main package has zero runtime dependencies. The optional Node package declar
 
 ```js
 import { createHealthCodec } from 'health-codec';
-import { resolveLslStreams, createLslSession, createLslOutlet,
-  createBrainFlowSession } from 'health-codec-node';
+import {
+  resolveLslStreams,
+  createLslSession,
+  createLslOutlet,
+  createBrainFlowSession,
+} from 'health-codec-node';
 
-const health = createHealthCodec({ bridges: {
-  lsl: { resolve: resolveLslStreams, connect: createLslSession, outlet: createLslOutlet },
-  brainflow: { connect: createBrainFlowSession }
-} });
+const health = createHealthCodec({
+  bridges: {
+    lsl: {
+      resolve: resolveLslStreams,
+      connect: createLslSession,
+      outlet: createLslOutlet,
+    },
+    brainflow: { connect: createBrainFlowSession },
+  },
+});
 ```
 
 There is no global registry, function serialization, eval, automatic discovery, automatic reconnection, file recording or cloud upload. Each session belongs to its explicit participant/connection/device identity. SDK startup only happens when the caller creates a native session or opens a configured gateway stream.
@@ -49,24 +59,34 @@ There is no global registry, function serialization, eval, automatic discovery, 
 ```js
 const candidates = await health.bridges.lsl.resolve({
   libraryPath: liblslPath,
-  selector: { property: 'type', value: 'EEG' }, resolveTimeoutMs: 1000
+  selector: { property: 'type', value: 'EEG' },
+  resolveTimeoutMs: 1000,
 });
 const selected = await chooseExplicitStream(candidates);
 const inlet = health.bridges.lsl.connect({
   libraryPath: liblslPath,
   selector: { property: 'uid', value: selected.id },
-  source: { targetUserId: authorizedParticipantId, connectionId: crypto.randomUUID(),
-    deviceId: selected.id, transport: 'liblsl' },
-  batchSamples: 128, capacitySamples: 4096, includeXml: true
+  source: {
+    targetUserId: authorizedParticipantId,
+    connectionId: crypto.randomUUID(),
+    deviceId: selected.id,
+    transport: 'liblsl',
+  },
+  batchSamples: 128,
+  capacitySamples: 4096,
+  includeXml: true,
 });
+
 try {
   const { descriptors } = await inlet.ready;
   while (!abortSignal.aborted) {
     const batch = await inlet.read();
     if (batch) await consume(batch);
-    else await new Promise(resolve => setTimeout(resolve, 10));
+    else await new Promise((resolve) => setTimeout(resolve, 10));
   }
-} finally { await inlet.close(); }
+} finally {
+  await inlet.close();
+}
 ```
 
 Selectors match the literal value of `uid`, `source_id`, `name` or `type`, including values with quotes. Discovery returns at most 32 entries by default (64 maximum). For a name, type or source ID, discovery waits through the configured window so it can see multiple matching outlets. Opening requires exactly one observed match. Pin the selected UID for setup and fast resolution. Inlet recovery is disabled, so a restarted outlet requires explicit discovery and selection.
@@ -87,10 +107,17 @@ For outlets, use `createLslOutlet({ ...nativeOptions, outlet: { name, type, sour
 const board = createBrainFlowSession({
   libraryPath: boardControllerPath,
   boardId: -1, // BrainFlow synthetic board; choose the actual SDK board ID for hardware
-  params: {}, presets: [0], batchSamples: 128, capacitySamples: 4096,
-  source: { targetUserId: authorizedParticipantId, connectionId: crypto.randomUUID(),
-    deviceId: explicitlySelectedDeviceId, transport: 'brainflow' },
-  channels: { 0: { 1: { label: 'Configured EEG channel', unit: 'uV' } } }
+  params: {},
+  presets: [0],
+  batchSamples: 128,
+  capacitySamples: 4096,
+  source: {
+    targetUserId: authorizedParticipantId,
+    connectionId: crypto.randomUUID(),
+    deviceId: explicitlySelectedDeviceId,
+    transport: 'brainflow',
+  },
+  channels: { 0: { 1: { label: 'Configured EEG channel', unit: 'uV' } } },
 });
 await board.ready;
 const batch = await board.read(0);
@@ -117,19 +144,27 @@ For BrainFlow, use `brainFlowDevice({ eeg: { preset: 0, channels: ['row:1'] } },
 ```js
 // Node host: operator configures exactly the source and participant routing it permits.
 import { startNativeGateway } from 'health-codec-node/gateway';
+
 const gateway = await startNativeGateway({
   allowedOrigins: ['http://127.0.0.1:4174'],
-  streams: { eeg: {
-    name: 'Selected EEG inlet', operations: ['read', 'clockCorrection'],
-    create: () => createLslSession(approvedLslOptions)
-  } }
+  streams: {
+    eeg: {
+      name: 'Selected EEG inlet',
+      operations: ['read', 'clockCorrection'],
+      create: () => createLslSession(approvedLslOptions),
+    },
+  },
 });
 // Deliver gateway.url and gateway.token to your own local UI through an explicit session flow.
 
 // Browser:
 import { createBrowserGatewaySession } from 'health-codec/bridges/browser';
-const session = createBrowserGatewaySession({ url: gatewayUrl, token: sessionToken,
-  streamId: 'eeg' });
+
+const session = createBrowserGatewaySession({
+  url: gatewayUrl,
+  token: sessionToken,
+  streamId: 'eeg',
+});
 await session.ready;
 const batch = await session.read();
 session.close();

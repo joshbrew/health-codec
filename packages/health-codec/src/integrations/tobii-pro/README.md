@@ -8,6 +8,8 @@
 
 Synthetic acquisition/discovery/control/calibration/worker baseline checked. SDK/license/runtime and physical tracker acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { tobiiProSourceDevice } from "health-codec/local/tobii-pro"
 import { tobiiProDevice } from "health-codec-node/tobii-pro"
@@ -32,19 +34,31 @@ All three tracked Tobii increments are audited complete for the selected Python 
 ## Few-line workflow
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {tobiiProDevice} from 'health-codec-node/tobii-pro';
-const eyes=createHealthApi({eyes:tobiiProDevice({
-  pythonExecutable:'C:/Python310/python.exe',
-  address:'tet-tcp://selected-tracker',serial:'SELECTED-SERIAL',
-  source:{targetUserId:'owner',connectionId:'session',deviceId:'selected-tracker',transport:'native'},
-})}).device('eyes');
+import { createHealthApi } from 'health-codec/api';
+import { tobiiProDevice } from 'health-codec-node/tobii-pro';
+
+const eyes = createHealthApi({
+  eyes: tobiiProDevice({
+    pythonExecutable: 'C:/Python310/python.exe',
+    address: 'tet-tcp://selected-tracker',
+    serial: 'SELECTED-SERIAL',
+    source: {
+      targetUserId: 'owner',
+      connectionId: 'session',
+      deviceId: 'selected-tracker',
+      transport: 'native',
+    },
+  }),
+}).device('eyes');
 await eyes.start({});
+
 try {
   for await (const r of eyes.stream('gaze')) {
-    if (r.status==='ok') saveGaze(r.data.gaze,r.raw);
+    if (r.status === 'ok') saveGaze(r.data.gaze, r.raw);
   }
-} finally {await eyes.disconnect();}
+} finally {
+  await eyes.disconnect();
+}
 ```
 
 The host supplies an explicit existing Python executable with `tobii-research==2.1.0` installed separately. The audited public wheel is CPython3.10/Windows-x64;actual SDK/hardware and other-platform acceptance remain unverified. The helper uses the documented SDK dictionaries,not a reverse-engineered radio protocol. No vendor code,binary,driver,license key or SDK is shipped. The public SDK's own license and model/feature entitlements remain applicable. Startup never applies a license,calibration,frequency,mode,display geometry or device-name change.
@@ -83,27 +97,40 @@ The SDK timestamps are microseconds from arbitrary native device/system clock or
 `findTobiiPro({pythonExecutable,bridgePath?,maxDevices?,timeoutMs?,closeTimeoutMs?,signal?})` performs one SDK enumeration in an isolated helper. It returns `{devices,packageVersion,sdkVersion,pythonVersion,complete:true,close}` only after clean release and process exit. `devices` retain the SDK's order and duplicate entries,all identity/capability fields and no inferred owner. Default `maxDevices` is64,hard256;aggregate descriptor graph is capped at1MiB. Discovery does not subscribe,apply settings,calibrate,claim a serial lease or select the first device.
 
 ```ts
-import {findTobiiPro,createTobiiPro} from 'health-codec-node/tobii-pro';
-const {devices}=await findTobiiPro({pythonExecutable});
-const matches=devices.filter(d=>d.serial_number===requestedSerial && d.address===requestedAddress);
-if (matches.length!==1) throw new Error('Choose one unambiguous reported tracker');
-const selected=matches[0];
-const c=createTobiiPro({
-  pythonExecutable,address:selected.address,serial:selected.serial_number,source,
-  controls:['configuration','calibration'], // Trusted host grants;default[] is read-only.
+import { findTobiiPro, createTobiiPro } from 'health-codec-node/tobii-pro';
+
+const { devices } = await findTobiiPro({ pythonExecutable });
+const matches = devices.filter(
+  (d) =>
+    d.serial_number === requestedSerial && d.address === requestedAddress,
+);
+if (matches.length !== 1)
+  throw new Error('Choose one unambiguous reported tracker');
+const selected = matches[0];
+const c = createTobiiPro({
+  pythonExecutable,
+  address: selected.address,
+  serial: selected.serial_number,
+  source,
+  controls: ['configuration', 'calibration'], // Trusted host grants;default[] is read-only.
 });
 await c.ready;
+
 try {
-  const supported=await c.getAllGazeOutputFrequencies();
+  const supported = await c.getAllGazeOutputFrequencies();
   await c.setGazeOutputFrequency(chosenFrequency);
   await c.calibration.enter('screen');
   try {
     // The application presents this target and waits for the user to focus.
-    const status=await c.calibration.collect({x:0.5,y:0.5});
-    const result=await c.calibration.computeAndApply();
-    saveCalibrationResult(status,result); // Native failure/partial-eye statuses remain results.
-  } finally {await c.calibration.leave();}
-} finally {await c.close();}
+    const status = await c.calibration.collect({ x: 0.5, y: 0.5 });
+    const result = await c.calibration.computeAndApply();
+    saveCalibrationResult(status, result); // Native failure/partial-eye statuses remain results.
+  } finally {
+    await c.calibration.leave();
+  }
+} finally {
+  await c.close();
+}
 ```
 
 The same methods live on `eyes.api.connection()` when using the common device. `controls` grants are separate `configuration`,`calibration`,`licenses` values,snapshotted in trusted registration and visible in `metadata().controlPolicy`. They do not imply device capability or SDK entitlement. No write,discovery,calibration or license operation runs automatically at startup. Read-only methods need no write grant. Every native control rechecks exact serial/address before and after the call;identity changes fail the session rather than moving it to a different tracker.
@@ -142,7 +169,9 @@ The standard remote server keeps setup host-pinned:unmapped client setup fields 
 
 ```ts
 // Inside an existing authorized handler for this owner and selected device:
-const status=await eyes.api.connection().calibration.collect(requestedTarget);
+const status = await eyes.api
+  .connection()
+  .calibration.collect(requestedTarget);
 return status; // Or encodeHealthWire(status) when using the canonical wire directly.
 ```
 

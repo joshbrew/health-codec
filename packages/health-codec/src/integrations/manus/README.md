@@ -8,6 +8,8 @@
 
 Typed callbacks, finite controls and synthetic SDK/worker proof. Vendor runtime, gloves, licensing and hardware pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { manusDevice } from "health-codec/local/manus"
 ~~~
@@ -31,16 +33,23 @@ Priority10,MANUS source stages1–4/4 implemented. `health-codec/local/manus` pr
 ## Use the data tools
 
 ~~~ts
-import {decodeManusStruct,manusEnums,manusFingerPowers} from 'health-codec/local/manus';
-import type {ManusSdk} from 'health-codec/local/manus';
+import {
+  decodeManusStruct,
+  manusEnums,
+  manusFingerPowers,
+} from 'health-codec/local/manus';
+import type { ManusSdk } from 'health-codec/local/manus';
 
 // Supply a named-field copy produced by your authorized native host/recording.
-const frame = decodeManusStruct('RawDeviceData',nativeDto);
-const pose:ManusSdk.ManusTransform|undefined = frame.data.sensorData[0];
-const clock = decodeManusStruct('ManusTimestamp','{"time":18446744073709551615}');
+const frame = decodeManusStruct('RawDeviceData', nativeDto);
+const pose: ManusSdk.ManusTransform | undefined = frame.data.sensorData[0];
+const clock = decodeManusStruct(
+  'ManusTimestamp',
+  '{"time":18446744073709551615}',
+);
 // clock.data.time is 18446744073709551615n,not a lossy number or a Date.
 const left = manusEnums.Side.Side_Left;
-const powers = manusFingerPowers([0,0.2,0.5,0,1]);
+const powers = manusFingerPowers([0, 0.2, 0.5, 0, 1]);
 // Validation only;this does not send powers,create a cue or provide a native duration.
 ~~~
 

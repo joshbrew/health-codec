@@ -14,18 +14,27 @@ These are recorded-file routes. Native Bluetooth/Wi-Fi, Studio/plidar binary fil
 ## pedar in a few lines
 
 ```ts
-import {createHealthApi} from 'health-codec/api';
-import {novelAsciiDevice} from 'health-codec/local/novel';
+import { createHealthApi } from 'health-codec/api';
+import { novelAsciiDevice } from 'health-codec/local/novel';
 
 const board = createHealthApi({
-  insoles: novelAsciiDevice('pedar-asc-99',
-    {pressure: true, activity: true, profile: true},
-    {source: {targetUserId: 'owner', connectionId: 'recording',
-              deviceId: 'selected-export', transport: 'novel-file'},
-     open: () => selectedFile}), // granted File/Blob, Uint8Array or BinaryFileSource
+  insoles: novelAsciiDevice(
+    'pedar-asc-99',
+    { pressure: true, activity: true, profile: true },
+    {
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'recording',
+        deviceId: 'selected-export',
+        transport: 'novel-file',
+      },
+      open: () => selectedFile,
+    },
+  ), // granted File/Blob, Uint8Array or BinaryFileSource
 }).device('insoles');
 
 await board.start({});
+
 try {
   const metadata = await board.getProfile(); // no cursor advancement
   for await (const result of board.stream('pressure')) {
@@ -34,7 +43,9 @@ try {
       saveNative(result.raw.batch); // original header, rows and all numeric columns
     }
   }
-} finally { await board.disconnect(); }
+} finally {
+  await board.disconnect();
+}
 ```
 
 The checked pedar header contains file/date text, sensor description, native duration/frame interval/rate text, a kPa declaration, mask definition, all left IDs1..99, all right IDs1..99 and a `time[secs]` column followed by those198 IDs. Side and sensor ID are preserved in each `NovelColumn`; repeated numeric IDs across feet are not collapsed. Whitespace and trailing export delimiters remain in raw rows. Sensor pressure values are not removed when zero, negative, NaN or infinite; `finite` marks usable finite values without deciding physiological validity.
@@ -49,27 +60,60 @@ The public iOS1.4.72 documentation describes a filename line, comment line, devi
 
 ```ts
 const loadsol = createHealthApi({
-  force: novelAsciiDevice('loadsol-ios-ascii',
-    {force: true, accelerometer: true, activity: true, profile: true},
-    {source: {targetUserId: 'owner', connectionId: 'loadsol-recording',
-              deviceId: 'selected-export', transport: 'novel-file'},
-     open: () => selectedLoadsolFile,
-     columns: [ // illustrative single-force+phone export; match the real file
-       {label: 'force time', kind: 'time', unit: 's'},
-       {label: 'selected force', kind: 'force', unit: 'N', clockColumn: 0},
-       {label: 'phone time', kind: 'time', unit: 's'},
-       {label: 'phone x', kind: 'accelerometer', unit: 'native-unspecified',
-        clockColumn: 2, axis: 'x'},
-       {label: 'phone y', kind: 'accelerometer', unit: 'native-unspecified',
-        clockColumn: 2, axis: 'y'},
-       {label: 'phone z', kind: 'accelerometer', unit: 'native-unspecified',
-        clockColumn: 2, axis: 'z'},
-     ],
-    }),
+  force: novelAsciiDevice(
+    'loadsol-ios-ascii',
+    { force: true, accelerometer: true, activity: true, profile: true },
+    {
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'loadsol-recording',
+        deviceId: 'selected-export',
+        transport: 'novel-file',
+      },
+      open: () => selectedLoadsolFile,
+      columns: [
+        // illustrative single-force+phone export; match the real file
+        { label: 'force time', kind: 'time', unit: 's' },
+        {
+          label: 'selected force',
+          kind: 'force',
+          unit: 'N',
+          clockColumn: 0,
+        },
+        { label: 'phone time', kind: 'time', unit: 's' },
+        {
+          label: 'phone x',
+          kind: 'accelerometer',
+          unit: 'native-unspecified',
+          clockColumn: 2,
+          axis: 'x',
+        },
+        {
+          label: 'phone y',
+          kind: 'accelerometer',
+          unit: 'native-unspecified',
+          clockColumn: 2,
+          axis: 'y',
+        },
+        {
+          label: 'phone z',
+          kind: 'accelerometer',
+          unit: 'native-unspecified',
+          clockColumn: 2,
+          axis: 'z',
+        },
+      ],
+    },
+  ),
 }).device('force');
 await loadsol.start({});
-try { const reading = await loadsol.getForce(); consume(reading); }
-finally { await loadsol.disconnect(); }
+
+try {
+  const reading = await loadsol.getForce();
+  consume(reading);
+} finally {
+  await loadsol.disconnect();
+}
 ```
 
 Force columns require declared Newtons; time columns require seconds. Motion units are host-declared from the actual export; `native-unspecified` avoids inventing a unit when the header/manual does not establish it. Optional `side` and `axis` describe the selected channel. Every non-time column must reference a valid time column using `clockColumn`. Additional numeric columns use `kind:'other'` and remain in activity/raw. Labels must be unique host labels; original vendor headers stay unchanged in `header.rawLines` and `header.native`. Profile explicitly reports `layoutProvenance:'host-declared'`.

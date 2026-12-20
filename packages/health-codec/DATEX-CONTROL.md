@@ -1,25 +1,35 @@
 # Datex native requests and serial byte encoding
 
 Priority9 → bedside monitors → GE/Datex: step3 is in progress. Its request-wire
-portion is complete. The selected legacy software baseline is3/3 with its
+portion is complete. The selected earlier software baseline is3/3 with its
 [active request/stop session](DATEX-ACTIVE.md) and [final audit](DATEX-AUDIT.md).
 These pure functions
 open no port and add no automatic writes to `datexDevice` / `openDatexFeed`.
 
 ```js
 import {
-  encodeDatexPhysiologyRequest,encodeDatexWaveformRequest,
-  decodeDatexRequest,datexSerialSettings,
+  encodeDatexPhysiologyRequest,
+  encodeDatexWaveformRequest,
+  decodeDatexRequest,
+  datexSerialSettings,
 } from 'health-codec/clinical/datex';
-const physiology=encodeDatexPhysiologyRequest({
-  profile:'datex-dri-40byte',driLevel:9,
-  recordType:1,intervalSeconds:5,classMask:14,
+
+const physiology = encodeDatexPhysiologyRequest({
+  profile: 'datex-dri-40byte',
+  driLevel: 9,
+  recordType: 1,
+  intervalSeconds: 5,
+  classMask: 14,
 });
-const waveform=encodeDatexWaveformRequest({
-  profile:'datex-dri-40byte',driLevel:9,
-  requestType:0,waveformIds:[1,8],
+const waveform = encodeDatexWaveformRequest({
+  profile: 'datex-dri-40byte',
+  driLevel: 9,
+  requestType: 0,
+  waveformIds: [1, 8],
 });
-const native=decodeDatexRequest(physiology.record,{profile:'datex-dri-40byte'});
+const native = decodeDatexRequest(physiology.record, {
+  profile: 'datex-dri-40byte',
+});
 // physiology.record / physiology.serial / physiology.checksum are caller-owned.
 // datexSerialSettings is an inert,immutable host-port configuration object.
 ```
@@ -50,7 +60,7 @@ The full original guide was not obtained;only its publicly indexed content
 was reviewed. No manufacturer manual is bundled.
 
 The old big-endian GE Solar/Dash bed-message candidate remains distinct.
-The Datex legacy record profile does not imply support for every B-series,
+The Datex earlier record profile does not imply support for every B-series,
 CARESCAPE or Canvas firmware or every serial connector on those products.
 
 ## One native representation

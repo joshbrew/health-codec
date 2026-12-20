@@ -22,14 +22,16 @@ Quantities,units,rates,source permissions and identity mappings stay explicit. N
 The manufacturer's [EYE PC2.6 manual](https://obelab.com/upload_file/down/%5BOBELAB%5DNIRSIT_Eye_PC_Tool_Manual_v2.6_Eng.pdf),chapter2.6,documents external numeric Byte markers at the task receiver,port60000. Select Byte mode in the vendor tool and use an explicitly authorized receiver IP. That port is not established as the physical headset's raw-sensor endpoint. String-mode encoding/framing is not specified sufficiently here and remains unimplemented.
 
 ```js
-import { openTcpPort } from "health-codec-node/ports";
-import { encodeNirsitByteMarker } from "health-codec/local/obelab";
+import { openTcpPort } from 'health-codec-node/ports';
+import { encodeNirsitByteMarker } from 'health-codec/local/obelab';
+
 const port = openTcpPort({
   host: approvedReceiverIp,
   port: 60000,
   timeoutMs: 5000,
   maxPacketBytes: 1,
 });
+
 try {
   await port.ready;
   await port.write(encodeNirsitByteMarker(9));

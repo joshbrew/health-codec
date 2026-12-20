@@ -8,6 +8,8 @@
 
 Typed raw XML/activity/HR/cadence/power and EOF checks. Actual vendor export acceptance remains per producer.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { tcxDevice } from "health-codec/files/tcx"
 ~~~
@@ -28,13 +30,18 @@ import { tcxDevice } from "health-codec/files/tcx"
 import { createHealthApi } from 'health-codec/api';
 import { tcxDevice } from 'health-codec/files/tcx';
 
-const route = createHealthApi({ route: tcxDevice({ maxBytes: 64 * 1024 * 1024 }) }).device('route');
+const route = createHealthApi({
+  route: tcxDevice({ maxBytes: 64 * 1024 * 1024 }),
+}).device('route');
 await route.start(file); // Blob, owned bytes, XML text, or your BinaryFileSource.
 try {
   for await (const result of route.stream('activity', { signal })) {
-    if (result.status === 'ok') await onRecord(result.data.activity, result.raw);
+    if (result.status === 'ok')
+      await onRecord(result.data.activity, result.raw);
   }
-} finally { await route.disconnect(); }
+} finally {
+  await route.disconnect();
+}
 ```
 
 The host owns `file`, `signal`, callbacks and storage. A string is XML text, not a path/URL. `BinaryFileSource` provides `size` and `read(offset,length,signal)`; each request is at most32KiB and its returned bytes must be exact. Blob ranges stay on demand; byte/string parsing uses the canonical reader's snapshot/encoding behavior. Keep replay sources stable. The library does not close a caller-owned file backend or fetch an archive/schema.

@@ -8,6 +8,8 @@
 
 Typed read/subscription/TLS and synthetic worker checks. Actual device/profile acceptance pending. Upstream clinical-use limitation applies.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { sdcDevice } from "health-codec/clinical/sdc"
 import { sdcDevice } from "health-codec-node/sdc"
@@ -32,17 +34,29 @@ This implements a read-only SDC tooling route. It does **not** establish IHE SDP
 ## Few-line device setup
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {sdcDevice} from 'health-codec-node/sdc';
+import { createHealthApi } from 'health-codec/api';
+import { sdcDevice } from 'health-codec-node/sdc';
 
-const health = createHealthApi({monitor: sdcDevice({metrics: {
-  heartRate: {handles: ['numeric.hr'], type: 'pm:NumericMetricState'},
-  ecg: {handles: ['wave.ecg'], type: 'pm:RealTimeSampleArrayMetricState'},
-}})});
+const health = createHealthApi({
+  monitor: sdcDevice({
+    metrics: {
+      heartRate: { handles: ['numeric.hr'], type: 'pm:NumericMetricState' },
+      ecg: {
+        handles: ['wave.ecg'],
+        type: 'pm:RealTimeSampleArrayMetricState',
+      },
+    },
+  }),
+});
+
 const monitor = await health.start('monitor', {
   pythonPath: '/absolute/path/to/your/venv/bin/python',
   providerUrl: 'https://provider.example/device',
-  tls: {keyFile: '/absolute/client-key.pem', certFile: '/absolute/client-cert.pem', caFile: '/absolute/ca.pem'},
+  tls: {
+    keyFile: '/absolute/client-key.pem',
+    certFile: '/absolute/client-cert.pem',
+    caFile: '/absolute/ca.pem',
+  },
 });
 const result = await monitor.getHeartRate();
 if (result.status === 'ok') {
@@ -60,22 +74,29 @@ Use actual descriptor handles from `monitor.getDevices()` / the provider's MDIB.
 ## Native tools and streaming
 
 ```js
-import {connectSdc} from 'health-codec-node/sdc';
+import { connectSdc } from 'health-codec-node/sdc';
+
 const connection = await connectSdc({
   pythonPath: '/absolute/path/to/python',
   providerUrl: 'http://127.0.0.1:5000/synthetic-device',
   allowInsecureDemo: true, // explicit HTTP demo opt-in; HTTPS never downgrades
-  reports: ['EpisodicMetricReport', 'WaveformStream', 'DescriptionModificationReport'],
+  reports: [
+    'EpisodicMetricReport',
+    'WaveformStream',
+    'DescriptionModificationReport',
+  ],
 });
+
 try {
   const initial = connection.initial; // GetMdib after subscriptions start
   const states = await connection.getMdState(['numeric.hr']);
   const description = await connection.getMdDescription(['numeric.hr']);
   const contexts = await connection.getContextStates(['patient-context']); // explicit; may identify a person
-  const batch = await connection.take({waitMs:1000, maxReports:16});
-  for (const {decoded, continuity} of batch) {
+  const batch = await connection.take({ waitMs: 1000, maxReports: 16 });
+  for (const { decoded, continuity } of batch) {
     if (decoded.name === 'WaveformStream') {
-      const values = decoded.message.elements.State[0]?.elements.MetricValue;
+      const values =
+        decoded.message.elements.State[0]?.elements.MetricValue;
       // values.attributes.Samples:readonly exact decimal strings[]
       // values.elements.MetricQuality:quality/mode,not inferred clinical validity
     }
@@ -83,7 +104,9 @@ try {
       // Archive/handle the boundary explicitly;then request a new snapshot when appropriate.
     }
   }
-} finally { await connection.close(); }
+} finally {
+  await connection.close();
+}
 ```
 
 `monitor.api.connection()` retains the concrete Node connection's hints (`backend`, `initial`, `snapshot`, `getMdState`, `getMdDescription`, `getContextStates`, `take`, `close`). The core `sdcDevice({metrics,connect})` accepts a custom connection, so another approved SDC backend can use the same handles without Python.
@@ -102,9 +125,18 @@ The [bundled model](../../../src/integrations/sdc/model.ts) contains **255 gener
 - Unknown ordinary fields, incompatible/unknown `xsi:type`, invalid enums/numeric lexical forms, wrong order/cardinality, entities, external DTDs and malformed UTF-8/XML reject. Schema-location hints never trigger fetching. This bounded parser is not a general XSD engine or a clinical rules validator;all BICEPS SHALL constraints and vendor profiles are not executed. XML names use the shared parser's ASCII-name subset.
 
 ```js
-import {decodeSdcMessage, decodeSdcElement} from 'health-codec/clinical/sdc';
-const response = await decodeSdcMessage(soapBytes, {expected:'GetMdibResponse'});
-const state = await decodeSdcElement(detachedElementBytes, 'pm:NumericMetricState');
+import {
+  decodeSdcMessage,
+  decodeSdcElement,
+} from 'health-codec/clinical/sdc';
+
+const response = await decodeSdcMessage(soapBytes, {
+  expected: 'GetMdibResponse',
+});
+const state = await decodeSdcElement(
+  detachedElementBytes,
+  'pm:NumericMetricState',
+);
 ```
 
 `decodeSdcElement` applies the explicitly chosen type;it does not invent a global participant element declaration. Complete SOAP/message decoding checks the actual BICEPS message root. Core parsing and version tracking require no gateway/backend and can run in your existing worker.

@@ -8,6 +8,8 @@
 
 Typed read client implemented. Live OAuth, account entitlements and device data acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { corosDevice } from "health-codec/api/sources"
 ~~~
@@ -29,13 +31,16 @@ Imports are inert. See the guide for scope, clocks, permissions and validation l
 Independent typed read integration for COROS's official OAuth/MCP service. This is distinct from the Partner REST API. The self-service route requires each user to authorize their own account; it does not grant arbitrary-user access, webhook subscription, or partner activity sync. No COROS SDK/MCP SDK/old package is required at runtime.
 
 ```ts
-import {createCorosHttpClient} from 'health-codec/cloud/coros';
-import {corosDevice} from 'health-codec/api/sources';
+import { createCorosHttpClient } from 'health-codec/cloud/coros';
+import { corosDevice } from 'health-codec/api/sources';
+
 const watch = await createHealthApi({
-  watch: corosDevice(createCorosHttpClient({region: 'us', accessToken: hostTokenGetter})),
+  watch: corosDevice(
+    createCorosHttpClient({ region: 'us', accessToken: hostTokenGetter }),
+  ),
 }).start('watch');
-const sleep = await watch.getSleep({days: 7});
-const hrv = await watch.getHrv({days: 7});
+const sleep = await watch.getSleep({ days: 7 });
+const hrv = await watch.getHrv({ days: 7 });
 await watch.api.tools.queryRecoveryStatus();
 await watch.disconnect();
 ```

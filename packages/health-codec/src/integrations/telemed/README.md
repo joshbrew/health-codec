@@ -8,6 +8,8 @@
 
 Independent file/common/Node inspection baseline checked. Live DLL/COM/Android acquisition requires a separate approved implementation and physical acceptance.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { telemedChannelDevice } from "health-codec/files/telemed"
 import { telemedRfDevice } from "health-codec/files/telemed"
@@ -30,14 +32,14 @@ import { telemedRfDevice } from "health-codec/files/telemed"
 **Priority 9 / ultrasound / TELEMED: selected recording/inspection baseline 3/3 complete; overall partial.** The channel route in `health-codec/files/telemed` reads native `CH0001` channel-RF recordings with their complete header, geometry/channel/pulse tables and signed16 sample payloads. It is independent browser JavaScript with no SDK, DLL, COM, MATLAB, Python or GPU runtime. [Owned folder](../../../src/integrations/telemed/README.md) · [source/version pins](../../../src/integrations/telemed/source.json) · [step1 audit](../../../telemed-channel-audit.json) · [candidate queue](../../../ULTRASOUND.md).
 
 ```js
-import {openTelemedChannel} from 'health-codec/files/telemed';
+import { openTelemedChannel } from 'health-codec/files/telemed';
 
 const recording = await openTelemedChannel(selectedFile);
 const r = await recording.read();
 if (r.frame) {
   console.log(r.header.native, r.frame.shape);
   console.log(r.frame.samples); // Int16Array,native counts,beam/channel/sample-fast.
-  console.log(r.frame.raw);     // Complete independently owned frame bytes.
+  console.log(r.frame.raw); // Complete independently owned frame bytes.
 }
 await recording.close();
 ```
@@ -51,17 +53,22 @@ await recording.close();
 ## Familiar handles and concrete native hints
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {telemedChannelDevice} from 'health-codec/files/telemed';
+import { createHealthApi } from 'health-codec/api';
+import { telemedChannelDevice } from 'health-codec/files/telemed';
 
-const api = createHealthApi({scan: telemedChannelDevice({
-  open: ({file}, signal) => ({input: file}),
-})});
-const scan = await api.device('scan').start({file: selectedFile});
+const api = createHealthApi({
+  scan: telemedChannelDevice({
+    open: ({ file }, signal) => ({ input: file }),
+  }),
+});
+const scan = await api.device('scan').start({ file: selectedFile });
 const profile = await scan.getProfile(); // Header only;does not consume a frame.
-const image = await scan.getImaging();   // One next channel-RF frame.
+const image = await scan.getImaging(); // One next channel-RF frame.
 if (image.status === 'ok' && image.data.imaging) {
-  console.log(image.data.imaging.samples, image.raw.header.native.pulseIndices);
+  console.log(
+    image.data.imaging.samples,
+    image.raw.header.native.pulseIndices,
+  );
 }
 await scan.disconnect();
 ```

@@ -7,7 +7,7 @@ import { ultraleapHapticsServerModule } from 'health-codec-node/ultraleap-haptic
 import { startHealthDemoWorker } from 'health-codec-node/server';
 import { connectHealthServer } from 'health-codec/api/remote';
 
-const ascii = value => new TextEncoder().encode(value);
+const ascii = (value) => new TextEncoder().encode(value);
 const registry = ultraleapHapticsServerModule({
   resourceId: 'lab-hdk-1',
   audience: [{ subject: 'owner', targetUserId: 'owner' }],
@@ -16,27 +16,39 @@ const registry = ultraleapHapticsServerModule({
     libraryPath: 'C:/approved-sdk/ulhaptics.dll',
     profile: 'ultraleap-haptics-4.1.1-windows-x64-hdk-rec192',
     selection: {
-      kind: 'device', candidateIndex: 0,
+      kind: 'device',
+      candidateIndex: 0,
       identifier: ascii('EXACT SDK IDENTIFIER'),
-      modelName: ascii('HDK-REC192'), serialNumber: ascii('YOUR SERIAL'),
+      modelName: ascii('HDK-REC192'),
+      serialNumber: ascii('YOUR SERIAL'),
     },
-    mode: 'nonemitting-monitor', historyMode: 'peek',
+    mode: 'nonemitting-monitor',
+    historyMode: 'peek',
   },
 });
 const host = await startHealthDemoWorker({
-  ...registry, ownerId: 'owner', deviceIds: ['device'], sockets: false,
+  ...registry,
+  ownerId: 'owner',
+  deviceIds: ['device'],
+  sockets: false,
 });
 let client;
+
 try {
   client = await connectHealthServer(host.url, { token: host.token });
   const board = await client.start('device');
   const reading = await board.getActivity();
-  if (reading.status === 'ok') console.log(reading.data.activity.points, reading.raw.reading.raw);
+  if (reading.status === 'ok')
+    console.log(reading.data.activity.points, reading.raw.reading.raw);
   console.log(await board.getProfile());
   console.log(await board.command('status'));
   await board.disconnect();
 } finally {
-  try { await client?.close(); } finally { await host.close(); }
+  try {
+    await client?.close();
+  } finally {
+    await host.close();
+  }
 }
 ```
 

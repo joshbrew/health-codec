@@ -26,6 +26,7 @@ switch (process.argv[2]) {
     break;
   case 'check':
     npm(core, ['run','check:integrations']);
+    execFileSync(process.execPath, ['scripts/update-device-access.mjs','--check'], {cwd:dir(core), stdio:'inherit'});
     execFileSync(process.execPath, ['scripts/navigation.mjs','--check'], {cwd:root, stdio:'inherit'});
     break;
   case 'pack': {

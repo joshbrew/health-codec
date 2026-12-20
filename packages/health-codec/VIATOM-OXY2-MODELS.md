@@ -25,23 +25,43 @@ SDK manager code requests ATT MTU247 and high connection priority. This facade u
 ## Compact common workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomOxy2ModelDevice} from 'health-codec/local/viatom/oxy2-models';
+import { createHealthApi } from 'health-codec/api';
+import { viatomOxy2ModelDevice } from 'health-codec/local/viatom/oxy2-models';
 
-const ring=createHealthApi({
-  ring:viatomOxy2ModelDevice({ppg:'raw-optical',heartRate:true,profile:true},{
-    profile:'oxy2-models-sdk139',model:'O2MP',
-    device:authorizedDevice,expectedDeviceId:authorizedDevice.id,
-    expectedInfoPayload:knownNativeInfoBytes,
-    source:{targetUserId:'owner',connectionId:'raw-optical',transport:'web-bluetooth'},
-  }),
+const ring = createHealthApi({
+  ring: viatomOxy2ModelDevice(
+    { ppg: 'raw-optical', heartRate: true, profile: true },
+    {
+      profile: 'oxy2-models-sdk139',
+      model: 'O2MP',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfoPayload: knownNativeInfoBytes,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'raw-optical',
+        transport: 'web-bluetooth',
+      },
+    },
+  ),
 }).device('ring');
 await ring.start({});
+
 try {
-  const result=await ring.getPpg();
-  if(result.status==='ok')await consume(result.data.ppg.infrared,result.data.ppg.red,result.raw);
-  await inspect(await ring.getHeartRate(),ring.api.connection().metadata());
-} finally {await ring.disconnect();}
+  const result = await ring.getPpg();
+  if (result.status === 'ok')
+    await consume(
+      result.data.ppg.infrared,
+      result.data.ppg.red,
+      result.raw,
+    );
+  await inspect(
+    await ring.getHeartRate(),
+    ring.api.connection().metadata(),
+  );
+} finally {
+  await ring.disconnect();
+}
 ```
 
 The definition is inert. `start({})` opens exactly one granted browser/Capacitor-compatible structural `device` or injected host `openLink(signal,fail)`, validates stable native INFO and runs only the application's explicitly selected preparation. Direct `createViatomOxy2Model(options)` starts immediately; await `.ready` and always close in `finally`. No chooser, scanning, account login, backend/plugin installation, timer or automatic feed enable runs on import/start. Native tools use one canonical `.api.connection()` property.

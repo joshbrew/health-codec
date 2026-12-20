@@ -1,4 +1,6 @@
 import { healthGetters } from './types.js';
+export type * from './recording.js';
+export * from './sample-buffer.js';
 import type { HealthApiOptions, HealthDeviceDefinition, HealthDeviceHandle, HealthFailure, HealthMetric, HealthOperation, HealthPayload } from './types.js';
 export * from './types.js';
 export { consumeHealthStream } from './stream.js';

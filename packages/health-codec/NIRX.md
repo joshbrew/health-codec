@@ -11,20 +11,32 @@ On a trusted Node host, capture the actual authorized publisher descriptor first
 ```js
 import { nirxDevice } from 'health-codec-node/nirx';
 import { createHealthApi } from 'health-codec/api';
+
 const config = {
   uid: observed.metadata.uid,
-  channels: [{ key: actualOpticalKey, unit: actualUnit, quantity: 'intensity' }],
-  publisher: { software: 'Aurora', version: installedVersion, descriptor: observed },
+  channels: [
+    { key: actualOpticalKey, unit: actualUnit, quantity: 'intensity' },
+  ],
+  publisher: {
+    software: 'Aurora',
+    version: installedVersion,
+    descriptor: observed,
+  },
 };
 const head = createHealthApi({
-  head: nirxDevice(config, { native: { libraryPath, source: authorizedSource } }),
+  head: nirxDevice(config, {
+    native: { libraryPath, source: authorizedSource },
+  }),
 }).device('head');
 await head.start({});
+
 try {
   const r = await head.getNirs();
   if (r.status === 'ok') consume(r.data.nirs, r.raw);
   recordClockEvidence(await head.api.connection().clockCorrection());
-} finally { await head.disconnect(); }
+} finally {
+  await head.disconnect();
+}
 ```
 
 The trusted host fixes the absolute library path, all four source identity fields, exact UID and bounds before startup. Empty `start({})` cannot replace them. One existing isolated native inlet starts lazily; import/construction loads no library or child process. Full `readFrame`, `clockCorrection`, `read` and `close` hints remain on `.api.connection()`. Clock correction remains evidence; source timestamps stay unchanged. Defaults:128 samples/batch,4096 samples/capacity,10000ms request timeout and10000ms renewable native lease. Batch size is bounded to1..2048, capacity to128..65536, timeout to100..120000ms, lease to1000..60000ms and optional resolve timeout to1..30000ms. [Bridge ownership/cleanup](BRIDGES.md) explains native leases; `lastCloseResult` distinguishes acknowledged and forced cleanup.
@@ -34,12 +46,17 @@ For a browser, register an authorized stream on the optional Node [gateway](../h
 ```js
 import { nirxGatewayDevice } from 'health-codec/local/nirx';
 import { createHealthApi } from 'health-codec/api';
+
 const head = createHealthApi({
   head: nirxGatewayDevice(config, { gateway: approvedGateway }),
 }).device('head');
 await head.start({});
-try { consume(await head.getNirs()); }
-finally { await head.disconnect(); }
+
+try {
+  consume(await head.getNirs());
+} finally {
+  await head.disconnect();
+}
 ```
 
 Gateway pins are copied as data properties, with accessors/unknown fields rejected before any worker starts. Endpoint/token text is bounded to8192 code units, stream ID to1024, worker URL to8192 and request timeout to1..120000ms. Use `wss:` for a deployed secure endpoint. The client adds one existing module worker, no implicit DSP or native backend. Disconnect terminates that owned worker and fences late readiness. The server separately owns native cleanup and lease expiry; closing the client worker alone does not assert acknowledged server cleanup. Grant only `read`/`clockCorrection` for an inlet, bind allowed origins and enforce participant/device authorization at registration. Type hints advertise inlet methods; server operation grants remain authoritative.
@@ -53,18 +70,31 @@ For another trusted bridge, the generic factory keeps the concrete opener's nati
 ```js
 import { nirxDevice } from 'health-codec/local/nirx';
 import { createHealthApi } from 'health-codec/api';
+
 const head = createHealthApi({
-  head: nirxDevice({
-    uid: observed.metadata.uid,
-    channels: [{ key: actualOpticalKey, unit: actualUnit, quantity: 'intensity' }],
-    publisher: { software: 'Aurora', version: installedVersion, descriptor: observed },
-  }, { connect: (setup, signal) => openOwnedLslConnection(setup, signal) }),
+  head: nirxDevice(
+    {
+      uid: observed.metadata.uid,
+      channels: [
+        { key: actualOpticalKey, unit: actualUnit, quantity: 'intensity' },
+      ],
+      publisher: {
+        software: 'Aurora',
+        version: installedVersion,
+        descriptor: observed,
+      },
+    },
+    { connect: (setup, signal) => openOwnedLslConnection(setup, signal) },
+  ),
 }).device('head');
 await head.start(approvedSetup);
+
 try {
   const r = await head.getNirs();
   if (r.status === 'ok') consume(r.data.nirs, r.raw);
-} finally { await head.disconnect(); }
+} finally {
+  await head.disconnect();
+}
 ```
 
 `openOwnedLslConnection` is your trusted host's existing native/gateway/bridge opener, not an exported function. [NIRS](NIRS.md) and [bridges](BRIDGES.md) document the lower-level tools. Custom openers remain responsible for authorization, cancellation and resource lifetime.
@@ -74,21 +104,32 @@ try {
 ```js
 import { nirxSnirfDevice } from 'health-codec-node/nirx/snirf';
 import { createHealthApi } from 'health-codec/api';
+
 const recording = createHealthApi({
   head: nirxSnirfDevice({
     path: approvedAbsolutePath,
     subject: '/nirs1',
     series: '/nirs1/data1',
-    expected: { subjectId: nativeSubjectID, metaDataTags: observedRequiredTags },
+    expected: {
+      subjectId: nativeSubjectID,
+      metaDataTags: observedRequiredTags,
+    },
     batchRows: 256,
   }),
 }).device('head');
 await recording.start({});
+
 try {
   const r = await recording.getNirs({ start: 0, count: 64 });
   if (r.status === 'ok') consume(r.raw.samples, r.raw.time, r.raw.probe);
-  consume(await recording.api.connection().readAux('/nirs1', '/nirs1/aux1', { count: 64 }));
-} finally { await recording.disconnect(); }
+  consume(
+    await recording.api
+      .connection()
+      .readAux('/nirs1', '/nirs1/aux1', { count: 64 }),
+  );
+} finally {
+  await recording.disconnect();
+}
 ```
 
 The trusted host supplies the absolute path and exact native SubjectID plus optional required tags. Subject ID is checked against file metadata, not inferred from the filename or treated as an authenticated application user ID. The host authorizes that relationship separately. Startup cannot replace path, subject, identity or bounds. A mismatch closes the opened reader before exposing it. Native access exposes only the selected subject; paths into other subjects, traversal and lookalike prefixes reject before dataset I/O. Missing auxiliary/event blocks remain missing.

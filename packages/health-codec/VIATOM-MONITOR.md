@@ -7,24 +7,33 @@
 ## Minimal common handle
 
 ```ts
-import { createHealthApi } from "health-codec/api";
-import { viatomEcgDevice } from "health-codec/local/viatom";
+import { createHealthApi } from 'health-codec/api';
+import { viatomEcgDevice } from 'health-codec/local/viatom';
 
-const api = createHealthApi({ monitor: viatomEcgDevice(
-  { ecg: true, heartRate: true, oxygenSaturation: true,
-    temperature: true, respiration: true, profile: true },
-  {
-    family: "lepod",
-    device: grantedDevice,
-    expectedDeviceId: grantedDevice.id,
-    expectedBranch: reviewedBranch,
-    expectedFirmware: reviewedFirmwareTuple, // readonly [major, minor, patch, build]
-    source: { transport: "web-bluetooth", targetUserId: selectedUserId },
-    // Omit decode to preserve compressed waveform bytes without interpreting them.
-  },
-)});
-const monitor = api.device("monitor");
+const api = createHealthApi({
+  monitor: viatomEcgDevice(
+    {
+      ecg: true,
+      heartRate: true,
+      oxygenSaturation: true,
+      temperature: true,
+      respiration: true,
+      profile: true,
+    },
+    {
+      family: 'lepod',
+      device: grantedDevice,
+      expectedDeviceId: grantedDevice.id,
+      expectedBranch: reviewedBranch,
+      expectedFirmware: reviewedFirmwareTuple, // readonly [major, minor, patch, build]
+      source: { transport: 'web-bluetooth', targetUserId: selectedUserId },
+      // Omit decode to preserve compressed waveform bytes without interpreting them.
+    },
+  ),
+});
+const monitor = api.device('monitor');
 await monitor.start({});
+
 try {
   const result = await monitor.getEcg();
   // result.data.ecg: ViatomMonitorWave, including compressed/raw bytes.
@@ -45,12 +54,14 @@ The native readings retain pulse rate, perfusion index, battery fields, lead-off
 The safe default is `decode: { wave: "preserve" }`: status and compressed bytes remain available even with unknown leads/compression. For a reviewed firmware contract, pass this option when defining the device or native connection:
 
 ```ts
-decode: { wave: {
-  codec: "delta8-mask16-v1",
-  expectedCompressionType: reviewedCompressionNibble, // required only for Lepod, 0..15
-  calibration: "native-counts",
-  maxFrames: 4096,
-} }
+const decode = {
+  wave: {
+    codec: 'delta8-mask16-v1',
+    expectedCompressionType: reviewedCompressionNibble, // required only for Lepod, 0..15
+    calibration: 'native-counts',
+    maxFrames: 4096,
+  },
+};
 ```
 
 For ER3, omit `expectedCompressionType`; ER3 rejects that field. Lepod rejects a missing or mismatched nibble rather than guessing the codec. A declaration selects the reviewed contract; it is not automatic discovery of firmware compatibility. Unknown lead types reject explicit decoding but survive preservation. The policy and firmware tuple are copied at device definition/connection creation, before I/O; mutating the caller's original object cannot change a later session.

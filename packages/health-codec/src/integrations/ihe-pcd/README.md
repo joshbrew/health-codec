@@ -8,6 +8,8 @@
 
 Typed hierarchy/timing/ACK and synthetic worker proof. Site device profile and clinical conformance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { pcdDevice } from "health-codec/clinical/ihe-pcd"
 import { pcdDevice } from "health-codec-node/ihe-pcd"
@@ -32,27 +34,42 @@ Source boundary:[DEV Technical Framework10.0](https://profiles.ihe.net/DEV/index
 ## Read once,select all needed metrics
 
 ```js
-import {connectPcd} from 'health-codec-node/ihe-pcd';
-import {selectPcdMetrics} from 'health-codec/clinical/ihe-pcd';
+import { connectPcd } from 'health-codec-node/ihe-pcd';
+import { selectPcdMetrics } from 'health-codec/clinical/ihe-pcd';
 
 const feed = await connectPcd({
-  endpoint: {security:'tls', host:'gateway.example', port:5000,
-    servername:'gateway.example', ca:approvedCaPem,
-    cert:approvedClientCertPem, key:approvedClientKeyPem},
+  endpoint: {
+    security: 'tls',
+    host: 'gateway.example',
+    port: 5000,
+    servername: 'gateway.example',
+    ca: approvedCaPem,
+    cert: approvedClientCertPem,
+    key: approvedClientKeyPem,
+  },
 });
+
 try {
   for (;;) {
     const report = await feed.read();
     if (report === null) break;
     const metrics = selectPcdMetrics(report, {
-      heartRate: {type:'NM', code:{identifier:'147842', codingSystem:'MDC'}},
-      ecg: {type:'NA', code:{identifier:'131329', codingSystem:'MDC'}},
+      heartRate: {
+        type: 'NM',
+        code: { identifier: '147842', codingSystem: 'MDC' },
+      },
+      ecg: {
+        type: 'NA',
+        code: { identifier: '131329', codingSystem: 'MDC' },
+      },
     });
     // metrics.heartRate[i].value.value.decimal:exact string after presence check
     // metrics.ecg[i].value.value.samples:readonly lexical count strings[]
     // Application validates identity,units,quality,status and persistence here.
   }
-} finally { await feed.close(); }
+} finally {
+  await feed.close();
+}
 ```
 
 Choose actual codes from your approved interface/terminology mapping;the example is not an automatic physiological mapping. Selection supports primary/alternate exact code/system pairs,datatype,numeric path prefix,patient-result index,order index,native units and optional result-status filters. Unknown codes remain in the report. Identical metric codes from two pump/monitor channels remain separate observations. A path or code does not prove device ownership,patient association or calibrated units.
@@ -62,11 +79,12 @@ This is a pushed report stream with one ordered cursor. Reading separately for h
 ## Common handle and server registration
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {pcdDevice} from 'health-codec-node/ihe-pcd';
+import { createHealthApi } from 'health-codec/api';
+import { pcdDevice } from 'health-codec-node/ihe-pcd';
 
-const health = createHealthApi({feed:pcdDevice()});
-const feed = await health.start('feed', {endpoint:approvedEndpoint});
+const health = createHealthApi({ feed: pcdDevice() });
+
+const feed = await health.start('feed', { endpoint: approvedEndpoint });
 const result = await feed.getEvents();
 if (result.status === 'ok' && result.data.events) {
   const report = result.data.events;
@@ -105,11 +123,11 @@ Incoming observations stay in wire order;the parser does not rewrite identifiers
 
 OBR-4 code69121/MDC selects continuous waveform content;69122/MDC selects noncontinuous content. Only NA at the METRIC level becomes a WCM waveform. Its signed/unsigned integer count lexemes remain unchanged,including signs and values wider than64 bits. An absent/null value remains a native observation rather than an invented empty waveform.
 
-The parser recognizes14 audited attribute kinds:sample period/rate,count,preferred and legacy measurement resolution,encoding,data range,filter label,sweep speed,grid,color,scale range,size and physiological range. Exact functional IDs/refIDs/types are in `pcdWaveformAttributes`. Global attributes apply within their OBR/channel scope and must precede waveform data. Local facets override the corresponding global kind. Period/rate are one conceptual override group;preferred/legacy resolution are another. Thus a local period replaces a global rate without accidentally combining both. Duplicate effective kinds reject as ambiguous.
+The parser recognizes14 audited attribute kinds:sample period/rate,count,preferred and earlier measurement resolution,encoding,data range,filter label,sweep speed,grid,color,scale range,size and physiological range. Exact functional IDs/refIDs/types are in `pcdWaveformAttributes`. Global attributes apply within their OBR/channel scope and must precede waveform data. Local facets override the corresponding global kind. Period/rate are one conceptual override group;preferred/earlier resolution are another. Thus a local period replaces a global rate without accidentally combining both. Duplicate effective kinds reject as ambiguous.
 
 WCM0 is signed/unsigned decimal integer encoding. Omitted encoding is an explicit profile default0;an unsupported supplied encoding rejects. `{waveforms:'preserve'}` is an explicit archival path that retains every native observation without assembling/interpreting waveforms. It retains future WCM encoding metadata within ordinary typed HL7 value/array syntax. Nonstandard payloads (such as hexadecimal characters inside NA) still require the base raw HL7 route or a separately approved decoder;preserve mode does not relax ER7 or numeric lexical validation.
 
-Resolution retains its source:preferred SA facet,legacy NU facet,or native waveform units. A facet overrides waveform units;the units may contain a rational UCUM amplitude expression such as `10.mV/4096`. No arbitrary UCUM parser,physical scaling,calibration,filter execution,RGB rendering or physiological interpretation is guessed. Filter strings are device-provided metadata,not instructions to apply our DSP pipeline.
+Resolution retains its source:preferred SA facet,earlier NU facet,or native waveform units. A facet overrides waveform units;the units may contain a rational UCUM amplitude expression such as `10.mV/4096`. No arbitrary UCUM parser,physical scaling,calibration,filter execution,RGB rendering or physiological interpretation is guessed. Filter strings are device-provided metadata,not instructions to apply our DSP pipeline.
 
 Technical-condition mappings retain their native MDC event code and count value under the effective data-range facet. Unrelated local numeric metadata is not treated as a sentinel. Counts are never silently replaced. `pcdWaveformSamples(wave)` explicitly creates a safe Float64Array and rejects integer precision loss. `{format:'bigint'}` returns exact bigint counts. `{maskTechnical:true}` explicitly replaces mapped technical counts with NaN in the Float64 projection;raw counts and condition mappings remain available. This convenience projection does not implement the supplement's entire clinical display policy or out-of-range rendering exception.
 
@@ -134,12 +152,14 @@ The last sample occurs before OBR-8;even a one-sample block spans one sampling i
 The existing canonical `buildHl7Ack` now also accepts literal version2.6 general ACK envelopes,source-audited against DEV TF10 Appendices B.1–B.3/G.1. It retains the earlier2.5.1 route and explicit original/enhanced policy,reciprocal routing,new host control ID/time,native MSA/ERR and exact correlation. No second PCD-specific ACK alias exists.
 
 ```js
-import {hl7AckRequired,buildHl7Ack} from 'health-codec/clinical/hl7-v2';
+import { hl7AckRequired, buildHl7Ack } from 'health-codec/clinical/hl7-v2';
+
 // Only after the receiving application actually accepted this specific report:
-if (hl7AckRequired(report.message,'AA')) {
+if (hl7AckRequired(report.message, 'AA')) {
   const ack = buildHl7Ack(report.message, {
-    decision:{code:'AA',responsibility:'application-accepted'},
-    controlId:freshHostControlId, timestamp:currentHostHl7Timestamp,
+    decision: { code: 'AA', responsibility: 'application-accepted' },
+    controlId: freshHostControlId,
+    timestamp: currentHostHl7Timestamp,
   });
   await feed.api.transport.send(ack.raw); // local write only,not peer acceptance
 }
@@ -165,7 +185,7 @@ Defaults:1MiB message,4096 segments,65536 fields,1024 fields/segment,256 patient
 
 Parsing/selection/clock helpers are synchronous bounded work. For sustained feeds,use the existing worker host or your worker;the main UI need not parse socket chunks. Already-decoded transport messages are reused. There is no backend installer or silent SDK/library download. Read errors use fixed,value-free `PcdError` codes or the native `Hl7LinkError`;raw report values may contain identifying information and remain under your host's retention/access policy.
 
-Focused synthetic tests cover all timing choices,exact scalar/count formats,scoped hierarchy/identifiers,global/local overrides,legacy resolution,sentinels,annotations,custom delimiters/UTF-8,unknown logs,allocation caps,status/null handling,strict local/remote type hints,and actual fragmented/coalesced TCP,mutual TLS,accepted sockets,explicit2.6 ACK exchange,abort/busy/deadline/framing failure and worker HTTP. No physical monitor,pump,hospital interface engine,Connectathon/NIST conformance suite,ATNA deployment,clinical acceptance,patient association service or vendor profile has been validated. WCM is a trial supplement;the codec is not a licensed terminology database,full UCUM engine,complete HL7 datatypes implementation,ACM alarm manager or device-control route.
+Focused synthetic tests cover all timing choices,exact scalar/count formats,scoped hierarchy/identifiers,global/local overrides,earlier resolution,sentinels,annotations,custom delimiters/UTF-8,unknown logs,allocation caps,status/null handling,strict local/remote type hints,and actual fragmented/coalesced TCP,mutual TLS,accepted sockets,explicit2.6 ACK exchange,abort/busy/deadline/framing failure and worker HTTP. No physical monitor,pump,hospital interface engine,Connectathon/NIST conformance suite,ATNA deployment,clinical acceptance,patient association service or vendor profile has been validated. WCM is a trial supplement;the codec is not a licensed terminology database,full UCUM engine,complete HL7 datatypes implementation,ACM alarm manager or device-control route.
 
 [The evidence inventory](../../../ihe-pcd-coverage.json),[integration manifest](../../../src/integrations/ihe-pcd/integration.json) and [optional-backend map](../../../BACKENDS.md) distinguish implemented boundaries from remaining acceptance.
 

@@ -72,13 +72,13 @@ selected host stack;this recipe does not import the full USB SDK.
 For direct embedding,the same example accepts a second,host-only argument:
 
 ```js
-const {createDevices}=await import('./loadsol-embd-devices.mjs');
-const devices=createDevices(context,{
-  address:authorizedAdcAddress,
-  connection:{kind:'network',uri:authorizedPhidgetUri},
-  dataIntervalMs:confirmedAdcInterval,
-  calibration:confirmedVoltageCalibration, // {zero:volts,scale:newtonsPerVolt}
-  sdk:()=>import('phidget22-net'),
+const { createDevices } = await import('./loadsol-embd-devices.mjs');
+const devices = createDevices(context, {
+  address: authorizedAdcAddress,
+  connection: { kind: 'network', uri: authorizedPhidgetUri },
+  dataIntervalMs: confirmedAdcInterval,
+  calibration: confirmedVoltageCalibration, // {zero:volts,scale:newtonsPerVolt}
+  sdk: () => import('phidget22-net'),
 });
 ```
 
@@ -89,13 +89,18 @@ The SDK's real metadata remains visible,including the ADC manufacturer/model.
 Client code uses the existing server interface:
 
 ```js
-const client=await connectHealthServer(serverUrl,{token});
-const embd=await client.start('embd',{});
+const client = await connectHealthServer(serverUrl, { token });
+
+const embd = await client.start('embd', {});
+
 try {
-  for await(const r of embd.stream('force')) {
-    if(r.status==='ok') await consume(r.data.force,r.raw);
+  for await (const r of embd.stream('force')) {
+    if (r.status === 'ok') await consume(r.data.force, r.raw);
   }
-} finally { await embd.disconnect();await client.close(); }
+} finally {
+  await embd.disconnect();
+  await client.close();
+}
 ```
 
 Server code remains the normal [server API](../health-codec-node/README.md).

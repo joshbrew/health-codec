@@ -7,9 +7,13 @@ import { createHealthApi } from 'health-codec/api';
 import { viatomBp2Device } from 'health-codec/local/viatom';
 
 const bp2 = createHealthApi({
-  bp2: viatomBp2Device({ ecg: true, heartRate: true, bloodPressure: true, profile: true }, {
-    ...reviewedSetup, device: selectedDevice,
-  }),
+  bp2: viatomBp2Device(
+    { ecg: true, heartRate: true, bloodPressure: true, profile: true },
+    {
+      ...reviewedSetup,
+      device: selectedDevice,
+    },
+  ),
 }).device('bp2');
 await bp2.start();
 const { data, raw } = await bp2.getEcg();
@@ -22,10 +26,15 @@ await bp2.disconnect();
 ```js
 const reviewedSetup = {
   profile: 'bp2-sdk139-rt',
-  source: { targetUserId, connectionId, deviceId: selectedDevice.id, transport: 'ble' },
+  source: {
+    targetUserId,
+    connectionId,
+    deviceId: selectedDevice.id,
+    transport: 'ble',
+  },
   expectedDeviceId: selectedDevice.id,
   expectedInfo: { serial, branch, firmware, deviceType },
-  responseStatus,                 // exact reviewed successful u8 reply status
+  responseStatus, // exact reviewed successful u8 reply status
   responseCounter: 'echo-request', // or explicit 'preserve' for a device-owned counter
 };
 ```

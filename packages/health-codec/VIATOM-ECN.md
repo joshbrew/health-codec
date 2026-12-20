@@ -10,7 +10,10 @@ Use an already granted, disconnected Web Bluetooth or Capacitor-compatible devic
 
 ```js
 import { createHealthApi } from 'health-codec/api';
-import { viatomEcnDevice, viatomEcnGatt } from 'health-codec/local/viatom/ecn';
+import {
+  viatomEcnDevice,
+  viatomEcnGatt,
+} from 'health-codec/local/viatom/ecn';
 
 const granted = await navigator.bluetooth.requestDevice({
   filters: [{ name: 'ECN' }],
@@ -20,16 +23,22 @@ const options = {
   profile: 'ecn-sdk139-demand',
   responseCounter: 'echo-request', // reviewed behavior of this selected radio
   source: {
-    targetUserId: 'authorized-user', connectionId: 'ecn-session',
-    deviceId: granted.id, transport: 'ble',
+    targetUserId: 'authorized-user',
+    connectionId: 'ecn-session',
+    deviceId: granted.id,
+    transport: 'ble',
   },
   expectedDeviceId: granted.id,
   device: granted,
 };
 const board = createHealthApi({
-  board: viatomEcnDevice({ ecg: true, activity: true, events: true, profile: true }, options),
+  board: viatomEcnDevice(
+    { ecg: true, activity: true, events: true, profile: true },
+    options,
+  ),
 }).device('board');
 await board.start({});
+
 try {
   const result = await board.getEcg();
   if (result.status === 'ok') {
@@ -56,16 +65,21 @@ Use `createViatomEcnStream` or `viatomEcnStreamDevice` with `profile: "ecn-sdk13
 ```js
 import { createHealthApi } from 'health-codec/api';
 import { viatomEcnStreamDevice } from 'health-codec/local/viatom/ecn';
+
 const board = createHealthApi({
-  board: viatomEcnStreamDevice({ ecg: true, activity: true, profile: true }, {
-    ...options, // source and exactly one granted disconnected device or host link
-    profile: 'ecn-sdk139-stream',
-    startup: { realtime: true }, // explicit01 command, after status03
-    maxQueuedPackets: 32,
-    maxQueuedBytes: 1024 * 1024,
-  }),
+  board: viatomEcnStreamDevice(
+    { ecg: true, activity: true, profile: true },
+    {
+      ...options, // source and exactly one granted disconnected device or host link
+      profile: 'ecn-sdk139-stream',
+      startup: { realtime: true }, // explicit01 command, after status03
+      maxQueuedPackets: 32,
+      maxQueuedBytes: 1024 * 1024,
+    },
+  ),
 }).device('board');
 await board.start({});
+
 try {
   const ecg = await board.getEcg(); // consumes pushed06/08, never sends a data poll
   const api = board.api.connection();
@@ -126,6 +140,7 @@ File names are exact UTF-8, at most16 encoded bytes; full16-byte names are accep
 
 ```js
 import { createViatomEcn } from 'health-codec/local/viatom/ecn';
+
 const native = createViatomEcn(options); // use after the common handle disconnects
 try {
   await native.ready;

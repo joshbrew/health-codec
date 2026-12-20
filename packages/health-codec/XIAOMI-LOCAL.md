@@ -12,11 +12,14 @@ const band = createHealthApi({
   band: xiaomiHeartRateDevice('smart-band-10'),
 }).device('band');
 await band.start({ targetUserId, connectionId, broadcastEnabled: true });
+
 try {
   for await (const result of band.stream('heartRate', { signal })) {
     if (result.status === 'ok') await onHeartRate(result.data.heartRate);
   }
-} finally { await band.disconnect(); }
+} finally {
+  await band.disconnect();
+}
 ```
 
 The host owns `targetUserId`, `connectionId`, `signal` and `onHeartRate`. Start explicitly opens the standard-service chooser when no selected `device` or injected Bluetooth transport is provided. Browsers may require a user gesture; put the start call on the user's Connect action. A missing/false `broadcastEnabled` first returns model-specific Bluetooth guidance without chooser/radio I/O. The flag asserts that the user enabled broadcasting; it does not detect a watch setting or authenticate a model. The selector still probes the actual Heart Rate service/measurement. No guessed device-name filter or private pairing write is used.
@@ -53,18 +56,34 @@ const wear = createWearClient(createCapacitorWearBridge());
 const node = await chooseWatch(await wear.devices()); // Explicit nearby selection, not a guessed name.
 const capability = await wear.capabilities(node.id);
 const streamId = 'android.accelerometer';
-const found = capability.streams.find(s => s.id === streamId);
+const found = capability.streams.find((s) => s.id === streamId);
 if (!capability.armed || !found || found.permission !== 'granted') {
-  throw new Error('Open/arm the watch companion and grant the selected sensor permission');
+  throw new Error(
+    'Open/arm the watch companion and grant the selected sensor permission',
+  );
 }
-const watch = createHealthApi({ watch: wearDevice(wear, { accelerometer: [streamId] }) }).device('watch');
-await watch.start({ nodeId: node.id, streams: [streamId], androidPeriodUs: 20000,
-  source: { targetUserId, connectionId, deviceId: node.id, transport: 'wear-data-layer' } });
+const watch = createHealthApi({
+  watch: wearDevice(wear, { accelerometer: [streamId] }),
+}).device('watch');
+await watch.start({
+  nodeId: node.id,
+  streams: [streamId],
+  androidPeriodUs: 20000,
+  source: {
+    targetUserId,
+    connectionId,
+    deviceId: node.id,
+    transport: 'wear-data-layer',
+  },
+});
+
 try {
   for await (const result of watch.stream('accelerometer', { signal })) {
     if (result.status === 'ok') await onMotion(result.data.accelerometer);
   }
-} finally { await watch.disconnect(); }
+} finally {
+  await watch.disconnect();
+}
 ```
 
 This snippet continues the imports/host variables above; `chooseWatch` and callbacks belong to the application. The Android companion can discover accelerometer (including gravity), separate linear acceleration, gyroscope, magnetometer, pressure and heart-rate estimates when actually available. A watch marketing SpO₂, sleep, BIA or optical monitoring does not expose those as generic SensorManager streams. Existing SensorManager acquisition is distinct from [Health Services](https://developer.android.com/health-and-fitness/health-services); this increment adds no Health Services or proprietary Xiaomi SDK.

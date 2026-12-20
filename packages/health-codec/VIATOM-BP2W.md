@@ -5,22 +5,42 @@
 ## Common live workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomBp2wDevice} from 'health-codec/local/viatom/bp2w';
-const bp=createHealthApi({bp:viatomBp2wDevice({ecg:true,heartRate:true,bloodPressure:true,profile:true},{
-  profile:'bp2w-sdk139-rt',device:authorizedDevice,
-  source:{targetUserId:'owner',connectionId:'visit',deviceId:authorizedDevice.id,transport:'bluetooth'},
-  expectedDeviceId:authorizedDevice.id,
-  expectedInfo:{serial:knownSerial,branch:knownEightByteBranch,firmware:knownFourByteFirmware,deviceType:knownDeviceType},
-  responseStatus:1,responseCounter:'echo-request', // Use values established for your selected branch.
-})}).device('bp');
+import { createHealthApi } from 'health-codec/api';
+import { viatomBp2wDevice } from 'health-codec/local/viatom/bp2w';
+
+const bp = createHealthApi({
+  bp: viatomBp2wDevice(
+    { ecg: true, heartRate: true, bloodPressure: true, profile: true },
+    {
+      profile: 'bp2w-sdk139-rt',
+      device: authorizedDevice,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'visit',
+        deviceId: authorizedDevice.id,
+        transport: 'bluetooth',
+      },
+      expectedDeviceId: authorizedDevice.id,
+      expectedInfo: {
+        serial: knownSerial,
+        branch: knownEightByteBranch,
+        firmware: knownFourByteFirmware,
+        deviceType: knownDeviceType,
+      },
+      responseStatus: 1,
+      responseCounter: 'echo-request', // Use values established for your selected branch.
+    },
+  ),
+}).device('bp');
 await bp.start({}); // Subscribe and verify INFO only;no time/config/measurement write.
 try {
-  const r=await bp.getEcg();
-  if(r.status==='ok')console.log(r.data.ecg.values,r.raw);
-  const config=await bp.api.connection().getConfig();
-  console.log(config.data.averageMode,config.data.raw);
-} finally {await bp.disconnect();}
+  const r = await bp.getEcg();
+  if (r.status === 'ok') console.log(r.data.ecg.values, r.raw);
+  const config = await bp.api.connection().getConfig();
+  console.log(config.data.averageMode, config.data.raw);
+} finally {
+  await bp.disconnect();
+}
 ```
 
 Use a selected granted browser/Capacitor-compatible device or `openLink(signal,fail)` for an owned host link,exactly one. The host binds patient/device ownership;INFO comparison checks metadata,not hardware attestation. Serial/branch/firmware/device-type pins are explicit and snapshotted before connecting. SDK model labels,product names and shared service UUIDs do not select an arbitrary compatible decoder. This is the familiar workflow already used by [BP2](VIATOM-BP2-NATIVE.md).
@@ -51,14 +71,28 @@ Configuration exposes `{raw,soundFlagsRaw,soundOn,averageModeRaw,averageMode,ave
 ## Stored recordings and compact native acquisition
 
 ```js
-import {viatomBp2wRecordingDevice} from 'health-codec/local/viatom/bp2w';
-const stored=createHealthApi({stored:viatomBp2wRecordingDevice({ecg:true,heartRate:true,profile:true},{
-  profile:'bp2w-sdk139-stored',kind:'ecg',expectedVersion:reviewedFileVersion,checksum:'preserve',
-  source,batchSamples:256,
-  native:{...nativeOptions,fileName:explicitNativeName},
-})}).device('stored');
+import { viatomBp2wRecordingDevice } from 'health-codec/local/viatom/bp2w';
+
+const stored = createHealthApi({
+  stored: viatomBp2wRecordingDevice(
+    { ecg: true, heartRate: true, profile: true },
+    {
+      profile: 'bp2w-sdk139-stored',
+      kind: 'ecg',
+      expectedVersion: reviewedFileVersion,
+      checksum: 'preserve',
+      source,
+      batchSamples: 256,
+      native: { ...nativeOptions, fileName: explicitNativeName },
+    },
+  ),
+}).device('stored');
 await stored.start({}); // INFO,download,END and acknowledged link close before exposing data.
-try {for await(const r of stored.stream('ecg'))await consume(r);}finally{await stored.disconnect();}
+try {
+  for await (const r of stored.stream('ecg')) await consume(r);
+} finally {
+  await stored.disconnect();
+}
 ```
 
 `nativeOptions` contains the selected live profile,device/link,identity pins and reply policy;source/signal are owned by this workflow. Optional `native.download` retains transfer budgets/awaited progress observers. Alternatively provide `bytes:authorizedRecordingBytes` with no `native` property. No file loader/backend is forced. Source parameters are pinned at definition time;common setup cannot retarget the user,device or filename. A byte-backed recording is snapshotted by the parser at startup.

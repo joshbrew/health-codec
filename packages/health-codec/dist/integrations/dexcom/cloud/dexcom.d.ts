@@ -63,10 +63,10 @@ export interface DexcomProviderOptions extends DexcomConnection {
 export declare function createDexcomProvider(options: DexcomProviderOptions): CloudProvider;
 /** Supply a complete local read (all pages). Native duplicate rows and deleted event logs are intentionally retained. */
 export declare function assembleDexcomWindows(records: readonly CloudProviderRecord[]): ({
+    metric?: undefined;
     windowId: Json;
     status: 'updating';
     parts: Json[];
-    metric?: undefined;
     from?: undefined;
     to?: undefined;
 } | {

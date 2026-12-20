@@ -1,9 +1,9 @@
 # Google Health / Fitbit cloud acquisition
 
-Independent Google Health REST **v4** acquisition, with an explicitly enabled **v4beta** skin-temperature stream. There are no Google SDK, legacy Fitbit package or other third-party runtime dependencies. Imports perform no networking, credential lookup, polling, webhook registration or remote writes. This module does not change the task manager's collection/sharing policy.
+Independent Google Health REST **v4** acquisition, with an explicitly enabled **v4beta** skin-temperature stream. There are no Google SDK, earlier Fitbit package or other third-party runtime dependencies. Imports perform no networking, credential lookup, polling, webhook registration or remote writes. This module does not change the task manager's collection/sharing policy.
 
 ```js
-import {createGoogleHealthProvider} from 'health-codec/cloud/google-health';
+import { createGoogleHealthProvider } from 'health-codec/cloud/google-health';
 
 const provider = createGoogleHealthProvider({
   clientId: hostSecrets.googleClientId,
@@ -13,21 +13,36 @@ const provider = createGoogleHealthProvider({
     'https://www.googleapis.com/auth/googlehealth.profile.readonly',
     'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly',
     'https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly',
-    'https://www.googleapis.com/auth/googlehealth.sleep.readonly'
+    'https://www.googleapis.com/auth/googlehealth.sleep.readonly',
   ],
-  dataTypes: ['steps','heart-rate','heart-rate-variability','sleep'],
-  historyStart: '2026-10-01'
+  dataTypes: ['steps', 'heart-rate', 'heart-rate-variability', 'sleep'],
+  historyStart: '2026-10-01',
 });
 // Supply to createCloudEngine with encrypted storage and an owner/participant authorization policy.
-const flow = await engine.beginAuthorization({principalId: owner.id, target: {
-  id: 'google-health-account', providerId: provider.id,
-  ownerId: owner.id, targetUserId: consentingParticipant.id, environment: 'production'
-}});
+const flow = await engine.beginAuthorization({
+  principalId: owner.id,
+  target: {
+    id: 'google-health-account',
+    providerId: provider.id,
+    ownerId: owner.id,
+    targetUserId: consentingParticipant.id,
+    environment: 'production',
+  },
+});
 // Redirect the user to flow.authorizationUrl in their system browser.
 // The callback supplies Google's code and the original one-use state:
-await engine.completeAuthorization({principalId: owner.id, providerId: provider.id, state, code});
-await engine.schedule({principalId: owner.id, accountId: 'google-health-account',
-  metric: 'steps', everyMs: 3600000});
+await engine.completeAuthorization({
+  principalId: owner.id,
+  providerId: provider.id,
+  state,
+  code,
+});
+await engine.schedule({
+  principalId: owner.id,
+  accountId: 'google-health-account',
+  metric: 'steps',
+  everyMs: 3600000,
+});
 engine.start(); // explicit host scheduler start
 ```
 
@@ -45,7 +60,7 @@ Use a Google Cloud project with **Google Health API** enabled, a Web application
 
 The user must first link their Google Account to a Google Health profile in Google's app. OAuth alone does not prove an active Health profile. The adapter calls `users/me/identity` before linking; an unlinked account can return HTTP 400. The shared coordinator surfaces sanitized status/codes, not arbitrary provider error bodies; it cannot currently distinguish `ACCOUNT_NOT_LINKED` from every other HTTP 400 in its public status. Host UI should provide the official account-linking/re-consent path without displaying raw errors or tokens.
 
-Google's current Google Health guide lists **November 2, 2026** as the legacy Fitbit API turn-off. Some older Fitbit reference pages list October 30. Google Health uses its own OAuth grant. `Identity.healthUserId` supplies the current subject. `legacyUserId` remains available for an explicitly authorized migration. Owner, target, subject, and generation remain bound by the coordinator. The optional [Sheets publisher](../health-codec-zepp/GOOGLE.md#google-health-and-fitbit) uses the completed cloud windows for the Task Manager Wearable data view. [Google Health migration timeline](https://developers.google.com/health/about)
+Google's current Google Health guide lists **November 2, 2026** as the earlier Fitbit API turn-off. Some older Fitbit reference pages list October 30. Google Health uses its own OAuth grant. `Identity.healthUserId` supplies the current subject. The previous Fitbit user ID remains available for an explicitly authorized migration. Owner, target, subject, and generation remain bound by the coordinator. The optional [Sheets publisher](../health-codec-zepp/GOOGLE.md#google-health-and-fitbit) uses the completed cloud windows for the Task Manager Wearable data view. [Google Health migration timeline](https://developers.google.com/health/about)
 
 OAuth uses confidential form-encoded code exchange, state/S256, `access_type=offline`, a pinned redirect URI and `include_granted_scopes=false`. `promptConsent:true` explicitly requests consent when obtaining a refresh grant/changing scopes; it is off by default. Partial returned read grants narrow the active account. Zero consent, a missing refresh grant, malformed token/expiry or mismatched Health identity cannot activate an account. Consent requests never include write scopes. Discovery's identity operation does not list nutrition/location-only read grants, so the provider requires at least one additional identity-compatible read scope; profile is one option. A direct data client can still use an already authenticated token with a narrower permitted data scope.
 
@@ -93,24 +108,51 @@ Filter rules are type-api: physical interval start, physical/civil sample observ
 ## Explicit raw API
 
 ```js
-import {createGoogleHealthDataClient,createGoogleHealthFileClient}
-  from 'health-codec/cloud/google-health';
+import {
+  createGoogleHealthDataClient,
+  createGoogleHealthFileClient,
+} from 'health-codec/cloud/google-health';
+
 const api = createGoogleHealthDataClient({
-  request: boundedHostRequest, accessToken: hostAccessToken,
-  scopes: actualGrantedScopes, providerUserId: linkedHealthUserId
+  request: boundedHostRequest,
+  accessToken: hostAccessToken,
+  scopes: actualGrantedScopes,
+  providerUserId: linkedHealthUserId,
 });
 const page = await api.list('heart-rate', {
-  range:{clock:'physical',start:'2026-10-21T00:00:00Z',end:'2026-10-22T00:00:00Z'},
-  pageSize:1000, sourceFamily:'google-wearables'
+  range: {
+    clock: 'physical',
+    start: '2026-10-21T00:00:00Z',
+    end: '2026-10-22T00:00:00Z',
+  },
+  pageSize: 1000,
+  sourceFamily: 'google-wearables',
 });
-await api.reconcile('sleep', {range:{clock:'physical',
-  start:'2026-10-21T00:00:00Z',end:'2026-10-22T00:00:00Z'}});
-await api.get('weight','users/me/dataTypes/weight/dataPoints/123');
-await api.identity(); await api.profile(); await api.settings(); await api.irnProfile();
-await api.devices.list(); await api.devices.get('123');
-await api.rollUp('steps',{range:{clock:'physical',
-  start:'2026-10-21T00:00:00Z',end:'2026-10-22T00:00:00Z'},windowSize:'3600s'});
-await api.dailyRollUp('steps',{range:{clock:'civil',start:'2026-10-21',end:'2026-10-22'}});
+await api.reconcile('sleep', {
+  range: {
+    clock: 'physical',
+    start: '2026-10-21T00:00:00Z',
+    end: '2026-10-22T00:00:00Z',
+  },
+});
+await api.get('weight', 'users/me/dataTypes/weight/dataPoints/123');
+await api.identity();
+await api.profile();
+await api.settings();
+await api.irnProfile();
+await api.devices.list();
+await api.devices.get('123');
+await api.rollUp('steps', {
+  range: {
+    clock: 'physical',
+    start: '2026-10-21T00:00:00Z',
+    end: '2026-10-22T00:00:00Z',
+  },
+  windowSize: '3600s',
+});
+await api.dailyRollUp('steps', {
+  range: { clock: 'civil', start: '2026-10-21', end: '2026-10-22' },
+});
 ```
 
 All methods enforce declared local read grants. Source families are `all-sources`, `google-wearables`, `google-sources`, `self-sources`. These distinguish raw/wearable/manual/health-store/application sources; they are not interchangeable provenance labels. Source-family filtering is rejected for list sleep/food/unit routes where the current schema explicitly disallows it. Sleep's reconcile route supports the documented family option. The provider prefers raw list wherever documented, reconcile for floors, and rollup for the two rollup-only types.
@@ -128,11 +170,18 @@ The host budget defaults to 120 requests/minute per provider and 150/account, be
 Each successful API response is stored as a `window-page` carrying exact range, API version, view, cycle, page index and raw envelope. The final page adds a `window-manifest` containing its cycle and page count. These containers supply stable window/page IDs **without pretending an unnamed sample has a stable ID**. Empty complete windows reflect removals. If a previously two-page window shrinks to one, its old second page remains in raw storage but is inactive under the new manifest. The helper below excludes it and preserves duplicate points:
 
 ```js
-import {assembleGoogleHealthWindows} from 'health-codec/cloud/google-health';
-const {records} = await engine.read({principalId: owner.id,accountId,metric:'steps',limit:1000});
+import { assembleGoogleHealthWindows } from 'health-codec/cloud/google-health';
+
+const { records } = await engine.read({
+  principalId: owner.id,
+  accountId,
+  metric: 'steps',
+  limit: 1000,
+});
 // Read all relevant pages of the store, not just its first result page, before assembling.
 for (const window of assembleGoogleHealthWindows(allRelevantRecords)) {
-  if (window.status === 'complete') consumeRawPoints(window.points, window.range);
+  if (window.status === 'complete')
+    consumeRawPoints(window.points, window.range);
   else showUpdating(window.windowId);
 }
 ```
@@ -144,17 +193,23 @@ Backfill/reconciliation can correct or remove points **inside re-read windows**.
 ## Signed webhooks and range jobs
 
 ```js
-import {createGoogleHealthWebhookVerifier,googleHealthWebhookKeysetUrl}
-  from 'health-codec/cloud/google-health-webhooks';
+import {
+  createGoogleHealthWebhookVerifier,
+  googleHealthWebhookKeysetUrl,
+} from 'health-codec/cloud/google-health-webhooks';
 
 // Host fetches only this fixed HTTPS URL, with bounded bytes/no redirects,
 // caches the public keyset, and explicitly reloads it before the verifier expires.
 const verifier = await createGoogleHealthWebhookVerifier({
-  keyset: trustedFetchedPublicKeyset, keysetExpiresAtMs: Date.now()+6*3600000,
+  keyset: trustedFetchedPublicKeyset,
+  keysetExpiresAtMs: Date.now() + 6 * 3600000,
   authorizationSecrets: [hostWebhookAuthorizationHeader],
-  subscriptionNames: hostAllowedSubscriptionNames
+  subscriptionNames: hostAllowedSubscriptionNames,
 });
-const result = await verifier.verify({headers: requestHeaders,body: untouchedRawBodyBytes});
+const result = await verifier.verify({
+  headers: requestHeaders,
+  body: untouchedRawBodyBytes,
+});
 if (result.kind === 'verification') return httpResponse(200);
 for (const hint of result.hints) {
   // Resolve the already-linked Health ID under current host owner/participant/generation policy.
@@ -179,17 +234,26 @@ Default verifier limits: 256 KiB body (maximum 1 MiB), 100 notifications/body, 1
 `health-codec/cloud/google-health-admin` accepts a separately obtained `cloud-platform` project-administrator bearer and a **numeric project number**. It implements subscriber list/create/update/delete and subscription list/create/update/delete, including user filtering, manual Health-ID routing and optional explicit force deletion. It never uses a person's Health grant to impersonate a project administrator. Subscriber endpoints require an owner-approved HTTPS URI and the synchronous authorized/unauthorized handshake. Automatic/manual type policies are explicit configuration. Returned endpoint authorization secrets are removed. Remote mutations run only when the host explicitly calls a method; no registration happens during linking or polling.
 
 ```js
-import {createGoogleHealthAdminClient} from 'health-codec/cloud/google-health-admin';
-const admin = createGoogleHealthAdminClient({request: boundedProjectRequest,
-  accessToken: projectAdminToken, projectNumber: '123456789012'});
+import { createGoogleHealthAdminClient } from 'health-codec/cloud/google-health-admin';
+
+const admin = createGoogleHealthAdminClient({
+  request: boundedProjectRequest,
+  accessToken: projectAdminToken,
+  projectNumber: '123456789012',
+});
 await admin.subscribers.list();
 // Explicit provisioning example; requires a working verified endpoint:
-await admin.subscribers.create('health-updates',{
-  endpointUri:'https://your-host.example/health/webhook',
-  authorizationSecret:hostWebhookAuthorizationHeader,
-  configs:[{dataTypes:['steps','sleep'],policy:'MANUAL'}]
+await admin.subscribers.create('health-updates', {
+  endpointUri: 'https://your-host.example/health/webhook',
+  authorizationSecret: hostWebhookAuthorizationHeader,
+  configs: [{ dataTypes: ['steps', 'sleep'], policy: 'MANUAL' }],
 });
-await admin.subscriptions.create('health-updates',linkedHealthUserId,['steps','sleep'],'person-link');
+await admin.subscriptions.create(
+  'health-updates',
+  linkedHealthUserId,
+  ['steps', 'sleep'],
+  'person-link',
+);
 ```
 
 Subscriber mutations can return an Operation envelope; preserve its status/errors and do not assume it is complete just because a request succeeded. No undocumented operation-polling endpoint is invented. Manual subscription names/automatic generated names must be entered into the verifier's allowlist using the actual values delivered by Google's configuration contract. Endpoint changes and secret rotation require the documented handshake and explicit host action.

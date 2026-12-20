@@ -22,17 +22,33 @@ const engine = createCloudEngine({ providers: [honor], store, authorize });
 // store and authorize are your existing encrypted store and ownership policy.
 const { authorizationUrl } = await engine.beginAuthorization({
   principalId: signedInUser.id,
-  target: { id: accountId, providerId: 'honor', ownerId, targetUserId,
-    environment: 'production' },
+  target: {
+    id: accountId,
+    providerId: 'honor',
+    ownerId,
+    targetUserId,
+    environment: 'production',
+  },
 });
 // Send the user to authorizationUrl. In the signed-in callback:
-await engine.completeAuthorization({ principalId: signedInUser.id,
-  providerId: 'honor', state: callback.state, code: callback.code });
-await engine.schedule({ principalId: signedInUser.id, accountId,
-  metric: 'heartRate', everyMs: 15 * 60_000 });
+await engine.completeAuthorization({
+  principalId: signedInUser.id,
+  providerId: 'honor',
+  state: callback.state,
+  code: callback.code,
+});
+await engine.schedule({
+  principalId: signedInUser.id,
+  accountId,
+  metric: 'heartRate',
+  everyMs: 15 * 60_000,
+});
 engine.start(); // Explicitly starts the existing scheduler, once for all accounts.
-const page = await engine.read({ principalId: signedInUser.id, accountId,
-  metric: 'heartRate' });
+const page = await engine.read({
+  principalId: signedInUser.id,
+  accountId,
+  metric: 'heartRate',
+});
 // page.records[].data is HONOR's original successful JSON envelope.
 // On shutdown: await engine.stop(); await store.close();
 ```

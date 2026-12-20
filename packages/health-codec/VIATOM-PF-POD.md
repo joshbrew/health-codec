@@ -43,24 +43,36 @@ Those five now have their own implemented [A5 live/query/file/recording entry](V
 ## Compact common workflow
 
 ```js
-import {createHealthApi} from 'health-codec/api';
-import {viatomPfPodDevice} from 'health-codec/local/viatom/pf-pod';
+import { createHealthApi } from 'health-codec/api';
+import { viatomPfPodDevice } from 'health-codec/local/viatom/pf-pod';
 
-const finger=createHealthApi({
-  finger:viatomPfPodDevice({oxygenSaturation:true,heartRate:true,ppg:true,events:true},{
-    profile:'pf-pod-sdk139',model:'PF-10AW1',device:authorizedDevice,
-    expectedDeviceId:authorizedDevice.id,
-    expectedSerialPayload:knownNativeSerialReplyBytes,
-    expectedInfoPayload:knownNativeInfoBytes,
-    source:{targetUserId:'owner',connectionId:'session',
-      deviceId:authorizedDevice.id,transport:'bluetooth'},
-    streams:{parameters:true,wave:true},
-  }),
+const finger = createHealthApi({
+  finger: viatomPfPodDevice(
+    { oxygenSaturation: true, heartRate: true, ppg: true, events: true },
+    {
+      profile: 'pf-pod-sdk139',
+      model: 'PF-10AW1',
+      device: authorizedDevice,
+      expectedDeviceId: authorizedDevice.id,
+      expectedSerialPayload: knownNativeSerialReplyBytes,
+      expectedInfoPayload: knownNativeInfoBytes,
+      source: {
+        targetUserId: 'owner',
+        connectionId: 'session',
+        deviceId: authorizedDevice.id,
+        transport: 'bluetooth',
+      },
+      streams: { parameters: true, wave: true },
+    },
+  ),
 }).device('finger');
 await finger.start({});
+
 try {
-  for await(const r of finger.stream('events'))await consume(r.raw);
-} finally {await finger.disconnect();}
+  for await (const r of finger.stream('events')) await consume(r.raw);
+} finally {
+  await finger.disconnect();
+}
 ```
 
 Supply one already authorized browser/Capacitor-compatible `device` or `openLink(signal,fail)` from the host's chosen BLE provider. Imports start no chooser,scan,login,backend download or idle timer. `targetUserId` associates the sensor with an application account;the sensor does not authenticate that account. Platform permissions and device/patient authorization belong to the host.
@@ -70,17 +82,21 @@ Setup subscribes,reads F0/02 serial,then F0/01 INFO. Both **complete reply bodie
 ## Typed native tools and expected payloads
 
 ```js
-import {createViatomPfPod} from 'health-codec/local/viatom/pf-pod';
-const native=createViatomPfPod(options);
+import { createViatomPfPod } from 'health-codec/local/viatom/pf-pod';
+
+const native = createViatomPfPod(options);
 await native.ready;
+
 try {
-  const info=await native.getInfo();
-  const serial=await native.getSerial();
-  const branch=await native.getBranch();
-  await native.setStreaming('wave',true);
+  const info = await native.getInfo();
+  const serial = await native.getSerial();
+  const branch = await native.getBranch();
+  await native.setStreaming('wave', true);
   await native.heartbeat(); // One explicit request;no timer.
-  const reading=await native.read(); // One queued packet,or null immediately.
-} finally {await native.close();}
+  const reading = await native.read(); // One queued packet,or null immediately.
+} finally {
+  await native.close();
+}
 ```
 
 The common handle exposes the same typed tools on `.api.connection()`. Query/control responses are `{data,frame}` with original wire/body bytes. INFO/serial re-reads enforce the original pins. `metadata()` and common `getProfile()` do not send a request. Public profile is `pf-pod-sdk139`,model is the 17-label union,frame family is `pf-pod`,reading kind is `pf-pod-data`. There is one native `.api` property.

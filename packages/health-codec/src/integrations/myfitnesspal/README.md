@@ -8,6 +8,8 @@
 
 Typed native reads, polling and imports checked. New partner access closed/gated and live account/export acceptance pending.
 
+[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+
 ~~~js
 import { myFitnessPalDevice } from "health-codec/api/sources"
 ~~~
@@ -36,7 +38,8 @@ Independent existing-partner client/provider in `health-codec/cloud/myfitnesspal
 The [official developer portal](https://myfitnesspalapi.com/) says new API-access requests are not being accepted. The [published v2 reference](https://myfitnesspalapi.com/docs/) remains available for existing approved clients. This implementation does not obtain approval or assume a self-service sandbox. Client ID, secret and configured redirect are host-only. No account login/password/session scraping, live account requests or credentials were used in validation.
 
 ```js
-import {createMyFitnessPalProvider} from 'health-codec/cloud/myfitnesspal';
+import { createMyFitnessPalProvider } from 'health-codec/cloud/myfitnesspal';
+
 const provider = createMyFitnessPalProvider({
   clientId: process.env.MFP_CLIENT_ID,
   clientSecret: process.env.MFP_CLIENT_SECRET,
@@ -60,7 +63,7 @@ Refresh requests include `user_id`, client ID/secret and refresh token. A new re
 The public client re-exports `MyFitnessPalUser`, `MyFitnessPalUserProfile`, `MyFitnessPalAccount`, privacy/goal/location/diary preference types, `MyFitnessPalMeasuredValue`, `MyFitnessPalNutritionalContents`, `MyFitnessPalExercise`, `MyFitnessPalMeasurement`, `MyFitnessPalDiary` and `MyFitnessPalSubscription`. All 13 documented structures and their 80 fields are represented, plus dedicated water, token/error, notification and `item`/`items` envelope types. Methods return these types directly; no generic user-supplied cast is needed to inspect documented fields.
 
 ```ts
-const page = await api.diary({date: '2026-10-21'});
+const page = await api.diary({ date: '2026-10-21' });
 const entry = page.raw.items[0];
 entry.nutritional_contents?.protein; // number | exact integer string | null | undefined
 entry.nutritional_contents?.energy?.unit;

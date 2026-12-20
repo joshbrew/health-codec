@@ -7,7 +7,7 @@
   "routes": [
     {
       "kind": "native",
-      "status": "Implemented capability-driven borrowed XR session/input output:explicit legacy pulse slot or reported Gamepad effects,typed native boolean/enum receipts,raw objects and bounded shared actuator ownership. Pinned Chromium XR actuator is null;no universal headset/browser support or SDK fallback claimed. Physical acceptance priority1,last.",
+      "status": "Implemented capability-driven borrowed XR session/input output:explicit earlier pulse slot or reported Gamepad effects,typed native boolean/enum receipts,raw objects and bounded shared actuator ownership. Pinned Chromium XR actuator is null;no universal headset/browser support or SDK fallback claimed. Physical acceptance priority1,last.",
       "sources": [
         "types.ts",
         "client.ts",
