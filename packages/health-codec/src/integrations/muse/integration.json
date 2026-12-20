@@ -4,6 +4,7 @@
   "name": "Muse Bluetooth and Athena native",
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
+  "quickStart": {"task":"Read a headset electrode and collect EEG in batches","needs":"Use the direct Bluetooth example for classic Muse models. Muse S Athena uses the BrainFlow option."},
   "routes": [
     {
       "kind": "bluetooth",

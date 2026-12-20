@@ -2,76 +2,115 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/PHILIPS-PAP.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/home-health/PHILIPS-PAP.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected plaintext PAP report/event/signal files**
+**Review events and signals from a saved breathing therapy session.** Supply supported unencrypted report, event or signal files and choose the matching format.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected plaintext PAP report/event/signal files
 
 Source-backed CRC/EOF/common/worker baseline checked. DreamStation2 decryption, ambiguous semantics and physical/current files remain gated.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Profile or device status](#setup) | Recording or file · Core | Read, subscribe, save messages |
+| [Profile or device status](#option-1) | Recording or file · Core | Read, subscribe, save messages |
+| [Profile or device status](#option-2) | Recording or file · Core | Read, subscribe, save messages |
+| [Profile or device status](#option-3) | Recording or file · Core | Read, subscribe, save messages |
+| [Profile or device status](#option-4) | Recording or file · Core | Read, subscribe, save messages |
+| [Profile or device status](#option-5) | Recording or file · Core | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read profile or device status once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Recording or file. Expand the other options below for their setup and examples.
-
-### Recording or file · `philipsPrs1Device`
+### Profile or device status · Recording or file · `philipsPrs1Device`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `inputOptions` when creating the driver. See the [driver guide](../../../docs/home-health/PHILIPS-PAP.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/PHILIPS-PAP.md) as `setup`.
+[Find the connection settings and examples](../../../docs/home-health/PHILIPS-PAP.md).
 
-`inputOptions` uses `PhilipsPrs1DeviceOptions { source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `inputOptions` | The recording source and the settings for opening its files. Include `source`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ inputOptions, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { philipsPrs1Device } from 'health-codec/files/philips-pap';
 
-const sensor = philipsPrs1Device(inputOptions);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ inputOptions, setup }) {
+  const sensor = philipsPrs1Device(inputOptions);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `header`, `kind`, `index`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `philipsPrs1Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `header`, `kind`, `index`, `offset`, `endOffset` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Stream names | `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `profile` | `header`, `kind`, `index`, `offset`, `endOffset` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -143,65 +182,86 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `philipsPrs1Device`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>philipsPropertiesDevice · Recording or file · health-codec/files/philips-pap</summary>
+<a name="option-1"></a>
 
-### Recording or file · `philipsPropertiesDevice`
+<details>
+<summary>Profile or device status · Recording or file · Core · philipsPropertiesDevice</summary>
+
+### Profile or device status · Recording or file · `philipsPropertiesDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `inputOptions` when creating the driver. See the [driver guide](../../../docs/home-health/PHILIPS-PAP.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/PHILIPS-PAP.md) as `setup`.
+[Find the connection settings and examples](../../../docs/home-health/PHILIPS-PAP.md).
 
-`inputOptions` uses `PhilipsPropertiesDeviceOptions { source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `inputOptions` | The recording source and the settings for opening its files. Include `source`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ inputOptions, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { philipsPropertiesDevice } from 'health-codec/files/philips-pap';
 
-const sensor = philipsPropertiesDevice(inputOptions);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ inputOptions, setup }) {
+  const sensor = philipsPropertiesDevice(inputOptions);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `kind`, `format`, `identity`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `philipsPropertiesDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `kind`, `format`, `identity`, `sourceText`, `lines` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Stream names | `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `profile` | `kind`, `format`, `identity`, `sourceText`, `lines` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -273,61 +333,86 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `philipsPropertiesDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>philipsSignalsDevice · Recording or file · health-codec/files/philips-pap</summary>
+<a name="option-2"></a>
 
-### Recording or file · `philipsSignalsDevice`
+<details>
+<summary>Profile or device status · Recording or file · Core · philipsSignalsDevice</summary>
+
+### Profile or device status · Recording or file · `philipsSignalsDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `kind`, `profile`, `inputOptions` when creating the driver. See the [driver guide](../../../docs/home-health/PHILIPS-PAP.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/PHILIPS-PAP.md) as `setup`.
+[Find the connection settings and examples](../../../docs/home-health/PHILIPS-PAP.md).
 
-`kind` uses `PhilipsSignalKind`. `inputOptions` uses `PhilipsSignalDeviceOptions { source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `kind` | Choose the format or device type the driver should use. `PhilipsSignalKind`. |
+| `profile` | The model or data format that matches the source. |
+| `inputOptions` | The recording source and the settings for opening its files. Include `source`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ kind, profile, inputOptions, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { philipsSignalsDevice } from 'health-codec/files/philips-pap';
 
-const sensor = philipsSignalsDevice(kind, profile, inputOptions);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ kind, profile, inputOptions, setup }) {
+  const sensor = philipsSignalsDevice(kind, profile, inputOptions);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `channels`, `kind`, `profile`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `philipsSignalsDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `channels`, `kind`, `profile`, `coverage`, `format` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Stream names | `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `profile` | `channels`, `kind`, `profile`, `coverage`, `format` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -399,61 +484,86 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `philipsSignalsDevice`](#api-3)
+
 </details>
 
-<details>
-<summary>philipsReportsDevice · Recording or file · health-codec/files/philips-pap</summary>
+<a name="option-3"></a>
 
-### Recording or file · `philipsReportsDevice`
+<details>
+<summary>Profile or device status · Recording or file · Core · philipsReportsDevice</summary>
+
+### Profile or device status · Recording or file · `philipsReportsDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `kind`, `profile`, `inputOptions` when creating the driver. See the [driver guide](../../../docs/home-health/PHILIPS-PAP.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/PHILIPS-PAP.md) as `setup`.
+[Find the connection settings and examples](../../../docs/home-health/PHILIPS-PAP.md).
 
-`kind` uses `PhilipsReportKind`. `inputOptions` uses `PhilipsReportDeviceOptions { source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `kind` | Choose the format or device type the driver should use. `PhilipsReportKind`. |
+| `profile` | The model or data format that matches the source. |
+| `inputOptions` | The recording source and the settings for opening its files. Include `source`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ kind, profile, inputOptions, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { philipsReportsDevice } from 'health-codec/files/philips-pap';
 
-const sensor = philipsReportsDevice(kind, profile, inputOptions);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ kind, profile, inputOptions, setup }) {
+  const sensor = philipsReportsDevice(kind, profile, inputOptions);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `records`, `kind`, `format`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `philipsReportsDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `records`, `kind`, `format`, `profile`, `settingsEntries` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Stream names | `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `profile` | `records`, `kind`, `format`, `profile`, `settingsEntries` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -525,62 +635,88 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `philipsReportsDevice`](#api-4)
+
 </details>
 
-<details>
-<summary>philipsEventsDevice · Recording or file · health-codec/files/philips-pap</summary>
+<a name="option-4"></a>
 
-### Recording or file · `philipsEventsDevice`
+<details>
+<summary>Profile or device status · Recording or file · Core · philipsEventsDevice</summary>
+
+### Profile or device status · Recording or file · `philipsEventsDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `profile`, `inputOptions` when creating the driver. See the [driver guide](../../../docs/home-health/PHILIPS-PAP.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/PHILIPS-PAP.md) as `setup`.
+[Find the connection settings and examples](../../../docs/home-health/PHILIPS-PAP.md).
 
-`inputOptions` uses `PhilipsEventDeviceOptions { source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `profile` | The model or data format that matches the source. |
+| `inputOptions` | The recording source and the settings for opening its files. Include `source`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ profile, inputOptions, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { philipsEventsDevice } from 'health-codec/files/philips-pap';
 
-const sensor = philipsEventsDevice(profile, inputOptions);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ profile, inputOptions, setup }) {
+  const sensor = philipsEventsDevice(profile, inputOptions);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `records`, `events`, `kind`. The connection closes after the read.
+
+To try events, change `device.getProfile()` to `device.getEvents()` in the task. Look under `result.data.events`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `philipsEventsDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `records`, `events`, `kind`, `profile`, `unprojectedRecordIndices` |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `data`, `done`, `standard` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()`, `getEvents()` |
-| Stream names | `profile`, `events` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `profile` | `records`, `events`, `kind`, `profile`, `unprojectedRecordIndices` |
-| `events` | `data`, `done`, `standard` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -654,61 +790,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `philipsEventsDevice`](#api-5)
+
 </details>
 
-<details>
-<summary>philipsSessionsDevice · Recording or file · health-codec/files/philips-pap</summary>
+<a name="option-5"></a>
 
-### Recording or file · `philipsSessionsDevice`
+<details>
+<summary>Profile or device status · Recording or file · Core · philipsSessionsDevice</summary>
+
+### Profile or device status · Recording or file · `philipsSessionsDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/home-health/PHILIPS-PAP.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/home-health/PHILIPS-PAP.md).
 
-`options` uses `PhilipsSessionsDeviceOptions { source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { philipsSessionsDevice } from 'health-codec/files/philips-pap';
 
-const sensor = philipsSessionsDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = philipsSessionsDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor');
 
-~~~js
-try {
-  const device = await health.start('sensor');
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `kind`, `clock`, `scope`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `philipsSessionsDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `kind`, `clock`, `scope`, `files`, `anchors` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Stream names | `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `profile` | `kind`, `clock`, `scope`, `files`, `anchors` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -779,6 +937,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
+[API reference and types for `philipsSessionsDevice`](#api-6)
 
 </details>
 
@@ -1849,3 +2009,330 @@ Register that trusted module with the existing [worker/server](../../../docs/api
 Format facts were audited in the pinned public [OSCAR PRS1 parser](https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser.cpp) and [loader](https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_loader.cpp). Channel units are checked against the same commit's [schema](https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/schema.cpp). Report/tag/width facts are audited in the same commit's [F0 parser](https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser_xpap.cpp). Only structural/polynomial/scale/unit facts inform this independent implementation;no source/tables,Qt,vendor SDK,model whitelist or patient file is redistributed. The parser code,despite a nearby broader comment,computes payload CRC over the body after reading the header;the scope is independently tested here by changing and re-summing a header without changing the body CRC.
 
 Latest increment:21new session tests+205focused PRS1/card/F0/F5/F3/report/event/signal regressions+12actual worker HTTP checks (238total),strict public session/raw/source/clock hints and25independent Python session vectors. All9primary hashes rechecked. Build,package/import/pointer and authority/mirror/checklist checks pass;no runtime/backend dependencies added. Philips selected plaintext6/6baseline complete with gates;priority4 Tobii Pro screen tracking next. DS2decryption and physical/firmware/clinical acceptance remain unimplemented or unverified,as listed above.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Profile or device status · Recording or file · Core · philipsPrs1Device
+
+`health-codec/files/philips-pap` · [Type declarations](../../../dist/files/philips-pap.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `philipsPrs1Device(inputOptions)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `device.subscribe('profile', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('profile')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof philipsPrs1Device>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  inputOptions: Parameters<typeof philipsPrs1Device>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ inputOptions, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof philipsPrs1Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Profile or device status · Recording or file · Core · philipsPropertiesDevice</summary>
+
+`health-codec/files/philips-pap` · [Type declarations](../../../dist/files/philips-pap.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `philipsPropertiesDevice(inputOptions)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `device.subscribe('profile', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('profile')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof philipsPropertiesDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  inputOptions: Parameters<typeof philipsPropertiesDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ inputOptions, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof philipsPropertiesDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>Profile or device status · Recording or file · Core · philipsSignalsDevice</summary>
+
+`health-codec/files/philips-pap` · [Type declarations](../../../dist/files/philips-pap.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `philipsSignalsDevice(kind, profile, inputOptions)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `device.subscribe('profile', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('profile')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof philipsSignalsDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  kind: Parameters<typeof philipsSignalsDevice>[0];
+  profile: Parameters<typeof philipsSignalsDevice>[1];
+  inputOptions: Parameters<typeof philipsSignalsDevice>[2];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ kind, profile, inputOptions, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof philipsSignalsDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-4"></a>
+
+<details>
+<summary>Profile or device status · Recording or file · Core · philipsReportsDevice</summary>
+
+`health-codec/files/philips-pap` · [Type declarations](../../../dist/files/philips-pap.d.ts) · [Setup example](#option-3)
+
+| Call | What you get |
+| --- | --- |
+| `philipsReportsDevice(kind, profile, inputOptions)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `device.subscribe('profile', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('profile')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof philipsReportsDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  kind: Parameters<typeof philipsReportsDevice>[0];
+  profile: Parameters<typeof philipsReportsDevice>[1];
+  inputOptions: Parameters<typeof philipsReportsDevice>[2];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ kind, profile, inputOptions, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof philipsReportsDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-5"></a>
+
+<details>
+<summary>Profile or device status · Recording or file · Core · philipsEventsDevice</summary>
+
+`health-codec/files/philips-pap` · [Type declarations](../../../dist/files/philips-pap.d.ts) · [Setup example](#option-4)
+
+| Call | What you get |
+| --- | --- |
+| `philipsEventsDevice(profile, inputOptions)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getEvents()` | `result.data.events` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('profile', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('profile')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof philipsEventsDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  profile: Parameters<typeof philipsEventsDevice>[0];
+  inputOptions: Parameters<typeof philipsEventsDevice>[1];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ profile, inputOptions, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof philipsEventsDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'profile'
+  | 'events'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-6"></a>
+
+<details>
+<summary>Profile or device status · Recording or file · Core · philipsSessionsDevice</summary>
+
+`health-codec/files/philips-pap` · [Type declarations](../../../dist/files/philips-pap.d.ts) · [Setup example](#option-5)
+
+| Call | What you get |
+| --- | --- |
+| `philipsSessionsDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor')` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `device.subscribe('profile', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('profile')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof philipsSessionsDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof philipsSessionsDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

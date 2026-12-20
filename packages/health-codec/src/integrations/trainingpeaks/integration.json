@@ -4,6 +4,7 @@
   "name": "trainingpeaks",
   "kind": "integration",
   "guide": "../../../docs/health-services/TRAININGPEAKS.md",
+  "quickStart": {"task":"Review workouts and nutrition for an authorized athlete","needs":"Use an approved partner app and identify the athlete the account may access."},
   "routes": [
     {
       "kind": "cloud",

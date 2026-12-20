@@ -2,15 +2,30 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/NIFTI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/imaging/NIFTI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**NIfTI1/2 files and optional positioned/gzip Node worker**
+**Inspect image dimensions and read part of an MRI volume.** Open a NIfTI file and choose how many image values to load. A Node reader can handle compressed files.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+NIfTI1/2 files and optional positioned/gzip Node worker
 
 All 16 native voxel types, metadata and finite reads. Actual producer/platform and clinical imaging acceptance pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read imaging once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,59 +36,73 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Recording or file · `niftiDevice`
+### Imaging · Recording or file · `niftiDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/imaging/NIFTI.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/NIFTI.md) as `setup`.
+[Find the connection settings and examples](../../../docs/imaging/NIFTI.md).
 
-`options` uses `NiftiDeviceOptions`. Use `NiftiRead { count }` for `request`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. `NiftiDeviceOptions`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. Include `count`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options, setup, request })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { niftiDevice } from 'health-codec/files/nifti';
 
-const sensor = niftiDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options, setup, request }) {
+  const sensor = niftiDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getImaging(request);
 
-  const result = await device.getImaging(request);
-
-  if (result.status === 'ok') {
-    console.log(result.data.imaging);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `imaging`. Look for `count`, `format`, `start`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `niftiDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Imaging | `device.getImaging(request)` | `'imaging'` | `result.data.imaging` | `count`, `format`, `start`, `datatype`, `littleEndian` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getImaging(request)` |
-| Stream names | `imaging` |
 | `device.api` | `connection` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `imaging` | `count`, `format`, `start`, `datatype`, `littleEndian` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -143,9 +172,9 @@ if (end.reason === 'error') throw end.error;
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `niftiDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -266,3 +295,60 @@ From the workspace root, run `node packages/health-codec-node/examples/nifti-nib
 The implementation follows the [official NIfTI reference headers](https://github.com/NIFTI-Imaging/nifti_clib), pinned in [the inventory](../../../evidence/coverage/nifti-coverage.json). Independent Python `struct` fixtures cover all 64 version/endian/datatype combinations. Focused tests cover native pairs/offsets, exact big integers, metadata, transforms, scaling, malformed/truncated headers/extensions/images, cancellation/busy/timeout/cleanup, real file workers, explicit gzip and a 256 MiB sparse-volume tail read. Strict public consumers verify setup, raw output, native tools, stream and typed-array narrowing.
 
 No real patient/scanner file or physical platform has been accepted. [BIDS sidecar inheritance/provenance and nearest simple .bval/.bvec selection](../../../docs/files/BIDS.md) are separately implemented. Full BIDS dataset validation, diffusion gradient interpretation and ASL semantics, CIFTI semantic parsing, image rendering/resampling/registration, compressed pixel backends, writing and MRD k-space/reconstruction remain separate work. Files with e.g. CIFTI extension payloads can retain those bytes, but this does not establish CIFTI support. [Imaging roadmap](../../../docs/imaging/IMAGING.md) distinguishes reconstructed files, raw acquisitions and ultrasound RF/IQ research routes. Run the optional add-on's `examples/nifti-read.mjs` against a host-authorized file for a finite worker example.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Imaging · Recording or file · Core · niftiDevice
+
+`health-codec/files/nifti` · [Type declarations](../../../dist/files/nifti.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `niftiDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getImaging(request)` | `result.data.imaging` |
+| `device.subscribe('imaging', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('imaging')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof niftiDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+type Driver = ReturnType<typeof niftiDevice>;
+
+type SensorInputs = {
+  options: Parameters<typeof niftiDevice>[0];
+  setup: Settings;
+  request: Parameters<Driver['getImaging']>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options, setup, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof niftiDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getImaging']>;
+type Reply = Awaited<ReturnType<Device['getImaging']>>;
+type ImagingData = typeof result.data.imaging;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Listener = ReturnType<Device['subscribe']>;
+~~~

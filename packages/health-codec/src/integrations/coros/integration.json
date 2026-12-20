@@ -4,6 +4,7 @@
   "name": "COROS",
   "kind": "integration",
   "guide": "../../../docs/wearables/COROS.md",
+  "quickStart": {"task":"Compare a workout with sleep and recovery records","needs":"Connect an authorized COROS account through its MCP service."},
   "routes": [
     {
       "kind": "cloud",

@@ -77,7 +77,20 @@ For a single reading, use `await strap.getHeartRate()` in place of the subscript
 
 ### Collect samples in batches
 
-On a connected EEG board, set `batchSize` to send 100 samples per channel to your function at a time.
+On a connected EEG board, wait for 100 samples per channel. Each call picks up where the previous one stopped.
+
+```js
+const recording = board.record('eeg');
+
+try {
+  const batch = await recording.getBatch(100);
+  if (batch) console.log(batch.timestampsMs, batch.channels);
+} finally {
+  await recording.stop();
+}
+```
+
+To [collect batches from multiple devices](packages/health-codec/docs/api/RECORDING.md#wait-for-a-batch), start one recording per signal. For automatic updates, use a callback instead.
 
 ```js
 const recording = board.record('eeg', {

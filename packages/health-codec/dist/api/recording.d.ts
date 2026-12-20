@@ -30,7 +30,7 @@ export interface RecordOptions<Data, Reading> extends BufferOptions, StreamEvent
      * Keep this synchronous. By default we recognize numeric bridge batches,
      * SignalBlock, SamplePoint, same-rate EDF/BDF and standard Bluetooth heart rate. */
     select?: (data: Data, reading: Reading) => SamplePoint | SampleBlock | undefined;
-    /** Number of samples per channel to send to onBatch. Defaults to 128 or capacity if smaller. */
+    /** Samples per channel for getBatch() and onBatch. Defaults to 128 or capacity if smaller. */
     batchSize?: number;
     /** Send a partial batch this many milliseconds after the first available sample. */
     maxWaitMs?: number;
@@ -47,6 +47,12 @@ export interface BatchOptions {
     signal?: AbortSignal;
 }
 export interface Recording extends Subscription, Omit<ReturnType<typeof createSampleBuffer>, 'push'> {
+    /** Wait for the next unread samples per channel. Uses batchSize and maxWaitMs from record()
+     * unless overridden. The wait timer starts with the first available sample.
+     * Await one call at a time. Each successful read advances only this reader.
+     * A final batch can be short. Once drained, resolves undefined on stop or completion
+     * and rejects on a stream error. Aborting the wait rejects without stopping recording. */
+    getBatch(size?: number, options?: Omit<BatchOptions, 'cursor'>): Promise<SampleBatch | undefined>;
     /** Each reader has its own position. Finishes with the remaining samples when recording ends. */
     batches(size: number, options?: BatchOptions): AsyncGenerator<SampleBatch>;
 }
@@ -60,6 +66,7 @@ export declare function streamControls(open: Open): {
     subscribe(metric: HealthMetric, callbacks: SubscribeOptions<unknown, Reading> | OnData<unknown, Reading>, request?: unknown): {
         done: Promise<StreamEnd>;
         stop: () => Promise<StreamEnd>;
+        getBatch: (count?: number, options?: Omit<BatchOptions, 'cursor'>) => Promise<SampleBatch | undefined>;
         batches: (count: number, config?: BatchOptions) => AsyncGenerator<SampleBatch, void, unknown>;
         read: (query?: import("./sample-buffer.js").ReadOptions, reuse?: SampleBatch) => SampleBatch;
         latest: (count: number) => SampleBatch;
@@ -74,6 +81,7 @@ export declare function streamControls(open: Open): {
             streamId: string | undefined;
         };
     } | {
+        getBatch?: undefined;
         batches?: undefined;
         read?: undefined;
         latest?: undefined;
@@ -84,6 +92,7 @@ export declare function streamControls(open: Open): {
     record(metric: HealthMetric, options?: RecordOptions<unknown, Reading>, request?: unknown): {
         done: Promise<StreamEnd>;
         stop: () => Promise<StreamEnd>;
+        getBatch: (count?: number, options?: Omit<BatchOptions, 'cursor'>) => Promise<SampleBatch | undefined>;
         batches: (count: number, config?: BatchOptions) => AsyncGenerator<SampleBatch, void, unknown>;
         read: (query?: import("./sample-buffer.js").ReadOptions, reuse?: SampleBatch) => SampleBatch;
         latest: (count: number) => SampleBatch;
@@ -98,6 +107,7 @@ export declare function streamControls(open: Open): {
             streamId: string | undefined;
         };
     } | {
+        getBatch?: undefined;
         batches?: undefined;
         read?: undefined;
         latest?: undefined;

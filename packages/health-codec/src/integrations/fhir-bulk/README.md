@@ -2,19 +2,31 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/BULK-DATA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/clinical/BULK-DATA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**STU2/Epic Group export jobs and streamed NDJSON**
+**Download records for an approved group.** Get the server address, group ID and permission to run a bulk export. Your app checks the job until the files are ready.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+STU2/Epic Group export jobs and streamed NDJSON
 
 Bounded job/download parser implemented. Actual site/group/scopes and export acceptance pending.
 
+</details>
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
+
+**Export a group of records**
+1. Use an approved test group, the site’s FHIR and status addresses, and its token provider. Set the polling interval to the value the site allows. The example starts an export job.
+2. Open the [code example](../../../docs/clinical/BULK-DATA.md#few-line-workflow) and supply those inputs.
+3. Check the result. A list of files when the job finishes. Check each result category before saving.
 
 ## Setup
 
@@ -174,3 +186,27 @@ Reviewed 2026-10-23: [HL7 Bulk Data STU2 export](https://hl7.org/fhir/uv/bulkdat
 ## Cleanup
 
 Finish or cancel pending reads. Release any session, listener or transport your app opened. A standalone message parser has no connection to close.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+`health-codec/clinical/bulk` · [Type declarations](../../../dist/clinical/bulk.d.ts)
+
+| Function | Pass in | What you get |
+| --- | --- | --- |
+| `createFhirBulkClient` | Server URL, token callback and site profile | Call start for an export job. Use wait for the file list and read to iterate through a file. |
+
+Paste this block into a TypeScript file. Hover over a name ending in `Args` to see the arguments in order. The next line names the result.
+
+~~~ts
+import type {
+  createFhirBulkClient,
+} from 'health-codec/clinical/bulk';
+
+type ClientArgs = Parameters<typeof createFhirBulkClient>;
+type Client = Awaited<ReturnType<typeof createFhirBulkClient>>;
+
+type Job = Awaited<ReturnType<Client['start']>>;
+type FileList = Awaited<ReturnType<Job['wait']>>;
+~~~

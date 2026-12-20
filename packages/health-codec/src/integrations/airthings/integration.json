@@ -4,6 +4,7 @@
   "name": "Airthings environmental sensors",
   "kind": "integration",
   "guide": "../../../docs/environment/AIRTHINGS.md",
+  "quickStart": {"task":"Check room conditions locally or follow account updates","needs":"Choose a compatible Bluetooth sensor, a consumer or business account, or an existing message feed."},
   "routes": [
     {
       "kind": "bluetooth",

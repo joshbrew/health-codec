@@ -4,6 +4,7 @@
   "name": "Interson RF snapshots,owned common source and optional OpenIGTLink receive",
   "kind": "integration",
   "guide": "../../../docs/imaging/INTERSON.md",
+  "quickStart": {"task":"Collect ultrasound signal samples","needs":"Supply data from the Interson SDK or select the supported 16-bit OpenIGTLink feed."},
   "routes": [
     {
       "kind": "codec",

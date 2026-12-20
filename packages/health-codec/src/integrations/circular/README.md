@@ -2,75 +2,116 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/CIRCULAR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/CIRCULAR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Observed publisher-scoped Health Connect/HealthKit records**
+**See the sleep and oxygen readings the ring app copied to the phone.** Sync the ring first. Select the source app in Health Connect or Apple Health.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Observed publisher-scoped Health Connect/HealthKit records
 
 Common history and changes implemented. Direct ring/raw signals and approved business cloud/export contracts remain gated.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read sleep once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Save changes](#save-a-page-of-changes)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Phone health history · `circularDevice`
+### Sleep · Phone health history · `circularDevice`
 
 #### Setup
 
-Supply `input` when creating the driver. See the [driver guide](../../../docs/wearables/CIRCULAR.md) for the accepted values. Pass the [connection or input settings](../../../docs/wearables/CIRCULAR.md) as `setup`.
+Sync the device to the phone’s health store first. Use the source app IDs from that store. Call from a permission button to request the last 24 hours of sleep. [Set up the phone bridge](../../../docs/wearables/CIRCULAR.md).
 
-`input` uses `CircularOptions { targetUserId, connectionId, bridge, deviceId, provider, originAppIds }`. Use `{ fromTimeMs, toTimeMs }` for `request`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `targetUserId`, `connectionId`, `bridge`, `deviceId`, `provider`, `originAppIds`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { circularDevice } from 'health-codec/local/circular';
 
-const toTimeMs = Date.now();
-const request = { fromTimeMs: toTimeMs - 86_400_000, toTimeMs };
+export async function runSensor({ input }) {
+  const toTimeMs = Date.now();
+  const request = { fromTimeMs: toTimeMs - 86_400_000, toTimeMs };
+  const sensor = circularDevice(input);
+  const health = createHealthApi({ sensor });
 
-const sensor = circularDevice(input);
-const health = createHealthApi({ sensor });
-~~~
+  try {
+    const device = await health.start('sensor', {
+      metrics: ['sleep'],
+      requestPermissions: true,
+    });
 
-#### Connect and read once
+    // Start task
+    const result = await device.getSleep(request);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
-
-  const result = await device.getSleep(request);
-
-  if (result.status === 'ok') {
-    console.log(result.data.sleep);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `sleep`. Look for `changes`, `hasMore`, `nextCursor`. The connection closes after the read.
+
+To try heart rate, change `device.getSleep(request)` to `device.getHeartRate(request)` in the task. Also request permission for `heartRate` in `metrics`. Check the request options for this reading. Look under `result.data.heartRate`.
+
+**No data?** Check the selected date range, the source app and the phone’s read permissions. An empty page can be valid.
+
 #### Readings and data fields
 
-| While connected | `circularDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Sleep | `device.getSleep(request)` | `result.data.sleep` | `changes`, `hasMore`, `nextCursor` |
+| Heart rate | `device.getHeartRate(request)` | `result.data.heartRate` | `changes`, `hasMore`, `nextCursor` |
+| Steps | `device.getSteps(request)` | `result.data.steps` | `changes`, `hasMore`, `nextCursor` |
+| Oxygen saturation | `device.getOxygenSaturation(request)` | `result.data.oxygenSaturation` | `changes`, `hasMore`, `nextCursor` |
+| Respiration | `device.getRespiration(request)` | `result.data.respiration` | `changes`, `hasMore`, `nextCursor` |
+| Activity | `device.getActivity(request)` | `result.data.activity` | `changes`, `hasMore`, `nextCursor` |
+| Beat intervals or variability (HRV) | `device.getHrv(request)` | `result.data.hrv` | `changes`, `hasMore`, `nextCursor` |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `kind`, `brand`, `provider`, `originAppIds` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+When switching readings, request access to the new record type at startup. The sleep example uses the past 24 hours.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getSleep(request)`, `getHeartRate(request)`, `getSteps(request)`, `getOxygenSaturation(request)`, `getRespiration(request)`, `getActivity(request)`, `getHrv(request)`, `getProfile()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `close`, `availability`, `readAccess`, `requestReadAccess`, `historyPage`, `changesPage`, `history`, `changes` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `sleep`, `heartRate`, `steps`, `oxygenSaturation`, `respiration`, `activity`, `hrv` | `changes`, `hasMore`, `nextCursor` |
-| `profile` | `kind`, `brand`, `provider`, `originAppIds` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Save a page of changes
 
@@ -93,9 +134,9 @@ if (sleep.hasMore) {
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Save the cursor only after storing its page. Closing the handle leaves the phone’s permission settings unchanged.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `circularDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -210,3 +251,71 @@ Only the selected source profile,shared coordinator,canonical store and common A
 Twelve focused Circular checks plus64 affected JavaScript checks cover the shared RingConn/source/store workflows. Strict positive/negative consumers retain exact HRV,sleep,exercise and selected temperature shapes,and reject wrong-provider methods,guessed temperature and invented ECG access. Browser module-worker,authenticated worker-HTTP and isolated offline core-only package proofs are recorded in [the audit](../../../evidence/audits/circular-audit.json). Existing native SDK/Capacitor evidence remains separately scoped;this change adds no native serializer or platform claim.
 
 Direct API/SDK access still needs approved authentication,subject consent,schemas,paging/refresh/rate limits and test entitlement. A production CSV reader needs versioned columns/units/time zones or an authorized representative export. No sample-dashboard display is treated as the production export specification. Direct BLE/control and ECG/PPG contracts remain unimplemented. Real ring/model/region/app-version acceptance and Apple compilation stay priority1,last.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Sleep · Phone health history · Core · circularDevice
+
+`health-codec/local/circular` · [Type declarations](../../../dist/local/circular.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `circularDevice(input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', { metrics: ['sleep'], requestPermissions: true })` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getSleep(request)` | `result.data.sleep` |
+| `await device.getHeartRate(request)` | `result.data.heartRate` |
+| `await device.getSteps(request)` | `result.data.steps` |
+| `await device.getOxygenSaturation(request)` | `result.data.oxygenSaturation` |
+| `await device.getRespiration(request)` | `result.data.respiration` |
+| `await device.getActivity(request)` | `result.data.activity` |
+| `await device.getHrv(request)` | `result.data.hrv` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.api` | Driver members · `close`, `availability`, `readAccess`, `requestReadAccess`, `historyPage`, `changesPage`, `history`, `changes` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof circularDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof circularDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getSleep']>;
+type Reply = Awaited<ReturnType<Device['getSleep']>>;
+type SleepData = typeof result.data.sleep;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'sleep'
+  | 'heartRate'
+  | 'steps'
+  | 'oxygenSaturation'
+  | 'respiration'
+  | 'activity'
+  | 'hrv'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+~~~

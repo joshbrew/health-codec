@@ -4,6 +4,7 @@
   "name": "BrainAlive BA_FLEX raw notifications",
   "kind": "integration",
   "guide": "../../../docs/eeg/BRAINALIVE.md",
+  "quickStart": {"task":"Decode brain and movement data from BA_FLEX packets","needs":"Your app starts the headset and supplies the incoming notifications."},
   "routes": [
     {
       "kind": "codec",

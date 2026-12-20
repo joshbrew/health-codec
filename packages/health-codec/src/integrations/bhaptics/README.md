@@ -2,74 +2,104 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/BHAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/haptics/BHAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**App-owned initialized bHaptics Player JS/WASM**
+**List connected devices and play a supported effect.** Start bHaptics Player and pass the initialized client from your app.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+App-owned initialized bHaptics Player JS/WASM
 
 Typed inventory and selected finite output implemented. Host supplies SDK. Runtime/model/output acceptance pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Check the device before sending feedback](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Try a command](#device-commands)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Device status and controls · `bhapticsDevice`
+### Profile or device status · Device status and controls · `bhapticsDevice`
 
 #### Setup
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/BHAPTICS.md) for the accepted values. Include `appId`, `apiKey` in `setup` (`BhapticsLogin`).
+[Find the connection settings and examples](../../../docs/haptics/BHAPTICS.md).
 
-`options` uses `BhapticsOptions { sdk, targets }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `sdk`, `targets`. |
+| `setup` | The value passed to the connection function when the driver starts. Include `appId`, `apiKey`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { bhapticsDevice } from 'health-codec/local/bhaptics';
 
-const sensor = bhapticsDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options, setup }) {
+  const sensor = bhapticsDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `protocol`, `initialized`, `targets`. The connection closes after the read.
+
+To try devices, change `device.getProfile()` to `device.getDevices()` in the task. Look under `result.data.devices`.
+
+**No data?** Check the selected source and permissions. Print `device.capabilities()` inside the task to see which requests are available.
+
 #### Readings and data fields
 
-| While connected | `bhapticsDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `protocol`, `initialized`, `targets`, `eventKeys` |
+| Devices | `device.getDevices()` | `result.data.devices` | `length` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()`, `getDevices()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | Commands | `device.command('play', input)`, `device.command('stop')`, `device.command('status')`, `device.command('mappings')` |
 | `device.api` | `connection` |
 | `device.api.connection()` | `close`, `play`, `stop`, `devices`, `mappings`, `status` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `profile` | `protocol`, `initialized`, `targets`, `eventKeys` |
-| `devices` | `length` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
 
 #### Read two metrics together
 
@@ -99,9 +129,9 @@ console.log(response);
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop active output using the control supported by this device before closing the app.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `bhapticsDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -191,3 +221,69 @@ Setup and per-operation AbortSignals use the same finite owner as other local ha
 Development checks: build, `node --test tests/bhaptics.test.mjs`, `node scripts/check-bhaptics.mjs --bundles`, and the browser/installed scripts named `check-bhaptics-browser.mjs` / `check-bhaptics-installed.mjs`. The latter use the existing explicit host Playwright/TypeScript paths. Set `HEALTH_CODEC_BHAPTICS_DECLARATIONS_PATH` to the pinned SDK's raw `bhaptics_web.d.ts`, then run `node scripts/check-bhaptics-sdk.mjs` for strict bidirectional signature compatibility. It reads declarations only, installs nothing and executes no vendor code. Browser/installed workflow proofs use an original simulated namespace. `node scripts/check-bhaptics.mjs` checks recorded evidence, source hashes and queue consistency, rather than rerunning SDK or hardware tests.
 
 Reviewed 2026-11-03: [official JS reference](https://docs.bhaptics.com/sdk/js/references/), [JS setup guide](https://docs.bhaptics.com/sdk/js/guide/) and [tact-js source](https://github.com/bhaptics/tact-js/tree/d68c687cade7a5072cc4be703f7555982fcb9f29), SDK package 2.1.0. Pinned paths: `sdk/src/bhaptics_web.d.ts`, `sdk/src/bhaptics_web.js`, `sdk/src/index.ts`, `sdk/src/internal/position.ts`, `sdk/package.json`, `LICENSE`. Source manifest [source.json](source.json) records hashes and exact limits. This is original interop code based on published signatures and behavior; it is not a reimplementation of the closed WASM/Player protocol. No vendor source, WASM, SDK, runtime, icon or credentials are redistributed. The vendor SDK is subject to its own **bHaptics SDK License Agreement**, not this package's license; obtain and review it through the official SDK distribution. The private development declaration compatibility check does not run the SDK or grant redistribution rights.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Profile or device status · Device status and controls · Core · bhapticsDevice
+
+`health-codec/local/bhaptics` · [Type declarations](../../../dist/local/bhaptics.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `bhapticsDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Settings use `BhapticsLogin`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getDevices()` | `result.data.devices` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `await device.command('play', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('stop')` | Check `status` before using the command’s `data`. |
+| `await device.command('status')` | Check `status` before using the command’s `data`. |
+| `await device.command('mappings')` | Check `status` before using the command’s `data`. |
+| `device.api` | Driver members · `connection` |
+| `device.api.connection()` | Connection members · `close`, `play`, `stop`, `devices`, `mappings`, `status` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof bhapticsDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  options: Parameters<typeof bhapticsDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof bhapticsDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'profile'
+  | 'devices'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+~~~

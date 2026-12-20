@@ -4,6 +4,7 @@
   "name": "BrainFlow",
   "kind": "integration",
   "guide": "../../../docs/api/BRIDGES.md",
+  "quickStart": {"task":"Collect samples from a supported board or try generated EEG","needs":"Install BoardController on the computer. Start with the synthetic board, then select your own model and channels."},
   "routes": [
     {
       "kind": "native",

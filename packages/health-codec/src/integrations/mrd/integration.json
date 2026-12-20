@@ -4,6 +4,7 @@
   "name": "MRD2.2.1 Yardl MRI streams",
   "kind": "integration",
   "guide": "../../../docs/imaging/MRD.md",
+  "quickStart": {"task":"Read MRI records from a file or network feed","needs":"Select the supported MRD 2 format and the matching binary or line-by-line JSON reader."},
   "routes": [
     {
       "kind": "codec",

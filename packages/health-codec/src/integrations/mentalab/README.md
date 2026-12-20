@@ -2,15 +2,41 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/MENTALAB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/eeg/MENTALAB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Explore direct BLE/USB, raw files, LSL and BrainFlow**
+**Stream Explore signals or replay a saved recording.** Choose the direct Bluetooth or USB connection, a recording, an LSL feed or a BrainFlow profile.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Explore direct BLE/USB, raw files, LSL and BrainFlow
 
 Independent 29-ID packet/control baseline, native liblsl and worker proofs. Actual model/current firmware/radio acceptance pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [mentalab-explore-4](#setup) | BrainFlow board session · Node | Read, subscribe, collect samples |
+| [Your selected channels](#option-1) | LSL feed · Core | Read, subscribe, save messages |
+| [Your selected channels](#option-2) | LSL feed · Node | Read, subscribe, save messages |
+| [Heart electrical signal (ECG)](#option-3) | Live or replayed packets · Core | Read, subscribe, save messages |
+| [Heart electrical signal (ECG)](#option-4) | Recording or file · Core | Read, subscribe, save messages |
+| [Heart electrical signal (ECG)](#option-5) | Live Bluetooth or serial · Core | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read brain activity (EEG) once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Wait for one batch](#wait-for-a-batch) · [Collect repeated batches](#record-numeric-samples-in-batches) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops) · [Try a command](#device-commands)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -23,61 +49,91 @@ Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those 
 
 For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · BrainFlow board session · LSL feed · Live or replayed packets · Recording or file · Live Bluetooth or serial. Expand the other options below for their setup and examples.
-
-### BrainFlow board session · `brainFlowProfileDevice`
+### Brain activity (EEG) · BrainFlow board session · `brainFlowProfileDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node` requires koffi@3.3.3 and the BrainFlow BoardController library for your platform.
 
-Match the exact board model below. Supply the BoardController path, source identity and the connection settings for that model. Include `source`, `libraryPath` in `setup` (`BrainFlowProfileSetup`).
+Use this setup for 'mentalab-explore-4'. Check the [board settings](../../../docs/reference/SUPPORT.md#brainflow-model-profiles) before starting.
+
+| Pass in | Where it comes from |
+| --- | --- |
+| `libraryPath` | Full path to the native library on the computer that runs Node. |
+| `targetUserId` | The ID your app uses for the person who owns these readings. |
+| `deviceId` | The ID of the device or store you selected. |
+| `params` | The connection settings for this board, such as its serial port or IP address. |
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ libraryPath, targetUserId, deviceId, params })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { brainFlowProfileDevice } from 'health-codec-node/profiles';
 
-const sensor = brainFlowProfileDevice('mentalab-explore-4');
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ libraryPath, targetUserId, deviceId, params }) {
+  const setup = {
+    libraryPath,
+    params,
+    source: {
+      targetUserId,
+      deviceId: deviceId,
+      connectionId: crypto.randomUUID(),
+      transport: 'brainflow',
+    },
+  };
+  const sensor = brainFlowProfileDevice('mentalab-explore-4');
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getEeg();
 
-  const result = await device.getEeg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.eeg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `eeg`. Look for `channels`, `timestamps`, `sampleRateHz`. The connection closes after the read.
+
+To try motion, change `device.getEeg()` to `device.getAccelerometer()` in the task. Look under `result.data.accelerometer`.
+
+**No data?** Check the BoardController path and the model settings. Close any other app using the board.
+
 #### Readings and data fields
 
-| While connected | `brainFlowProfileDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+| Motion | `device.getAccelerometer()` | `'accelerometer'` | `result.data.accelerometer` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+| Rotation | `device.getGyroscope()` | `'gyroscope'` | `result.data.gyroscope` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+| Temperature | `device.getTemperature()` | `'temperature'` | `result.data.temperature` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()`, `getAccelerometer()`, `getGyroscope()`, `getTemperature()` |
-| Stream names | `eeg`, `accelerometer`, `gyroscope`, `temperature` |
 | Commands | `device.command('describe')`, `device.command('insertMarker', input)` |
 | `device.api` | `connection`, `stats`, `profile` |
 | `device.api.connection()` | `insertMarker`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg`, `accelerometer`, `gyroscope`, `temperature` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -96,11 +152,35 @@ if (end.reason === 'error') throw end.error;
 
 To switch signals, choose another enabled stream name from the table and use its fields. Stop the first reader before switching on a shared connection.
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Brain activity (EEG)** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+
+~~~js
+const recording = device.record('eeg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**eeg** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('eeg', {
@@ -189,65 +269,96 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Stop the recorder before closing the board session. A reader finishing can leave acquisition active until disconnect.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `brainFlowProfileDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>mentalabLslDevice · LSL feed · health-codec/local/mentalab</summary>
+<a name="option-1"></a>
 
-### LSL feed · `mentalabLslDevice`
+<details>
+<summary>Your selected channels · LSL feed · Core · mentalabLslDevice</summary>
+
+### Choose a reading · LSL feed · `mentalabLslDevice`
 
 #### Setup
 
-Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/MENTALAB.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/MENTALAB.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/eeg/MENTALAB.md).
 
-`input` uses `MentalabConfig { kind, uid, deviceName }`. `options` uses `MentalabDeviceOptions`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `kind`, `uid`, `deviceName`. |
+| `options` | Settings for this driver. `MentalabDeviceOptions`. |
+| `setup` | The input for your inlet opener. Pass an empty object if your opener already knows which publisher to use. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input, options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { mentalabLslDevice } from 'health-codec/local/mentalab';
 
-const sensor = mentalabLslDevice(input, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input, options, setup, metric, request }) {
+  const sensor = mentalabLslDevice(input, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ input, options, setup, metric, request })`.
+
+**No data?** Check that the publisher is sending data and that its ID still matches. Restarting a publisher can change its ID.
+
 #### Readings and data fields
 
-| While connected | `mentalabLslDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Match the Explore outlet type and UID. EEG, motion and marker outlets carry different channels and clocks. Use a separate inlet for each.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `close` |
 
-Match the Explore outlet type and UID. EEG, motion and marker outlets carry different channels and clocks. Use a separate inlet for each. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -347,63 +458,97 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
 
+[API reference and types for `mentalabLslDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>mentalabDevice · LSL feed · health-codec-node/mentalab</summary>
+<a name="option-2"></a>
 
-### LSL feed · `mentalabDevice`
+<details>
+<summary>Your selected channels · LSL feed · Node · mentalabDevice</summary>
+
+### Choose a reading · LSL feed · `mentalabDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
 
-Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/MENTALAB.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/eeg/MENTALAB.md).
 
-`config` uses `MentalabConfig { kind, uid, deviceName }`. `options` uses `MentalabNativeOptions { source, libraryPath }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `config` | Choose the signals and settings supported by your model. Include `kind`, `uid`, `deviceName`. |
+| `options` | Settings for this driver. Include `source`, `libraryPath`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ config, options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { mentalabDevice } from 'health-codec-node/mentalab';
 
-const sensor = mentalabDevice(config, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ config, options, metric, request }) {
+  const sensor = mentalabDevice(config, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ config, options, metric, request })`.
+
+**No data?** Check that the publisher is sending data and that its ID still matches. Restarting a publisher can change its ID.
+
 #### Readings and data fields
 
-| While connected | `mentalabDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Match the Explore outlet type and UID. EEG, motion and marker outlets carry different channels and clocks. Use a separate inlet for each.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
 
-Match the Explore outlet type and UID. EEG, motion and marker outlets carry different channels and clocks. Use a separate inlet for each. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -503,60 +648,88 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
 
+[API reference and types for `mentalabDevice`](#api-3)
+
 </details>
 
-<details>
-<summary>mentalabWireDevice · Live or replayed packets · health-codec/local/mentalab/wire</summary>
+<a name="option-3"></a>
 
-### Live or replayed packets · `mentalabWireDevice`
+<details>
+<summary>Heart electrical signal (ECG) · Live or replayed packets · Core · mentalabWireDevice</summary>
+
+### Heart electrical signal (ECG) · Live or replayed packets · `mentalabWireDevice`
 
 #### Setup
 
-Supply `selection`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/MENTALAB.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/eeg/MENTALAB.md).
 
-`selection` uses `MentalabWireSelection`. `options` uses `{ profile, source, timestampBytes }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `selection` | Choose the channels or sensors to use. `MentalabWireSelection`. |
+| `options` | Settings for this driver. Include `profile`, `source`, `timestampBytes`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ selection, options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { mentalabWireDevice } from 'health-codec/local/mentalab/wire';
 
-const sensor = mentalabWireDevice(selection, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ selection, options }) {
+  const sensor = mentalabWireDevice(selection, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `channels`, `unit`, `sampleCount`. The connection closes after the read.
+
+To try brain activity (eeg), change `device.getEcg()` to `device.getEeg()` in the task. Look under `result.data.eeg`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `mentalabWireDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
+| Muscle activity (EMG) | `device.getEmg()` | `'emg'` | `result.data.emg` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
+| Eye movement (EOG) | `device.getEog()` | `'eog'` | `result.data.eog` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `profile`, `timestampBytes`, `acquisition`, `latestInfo` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
-| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `stats`, `metadata`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg`, `emg`, `ecg`, `eog` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
-| `profile` | `profile`, `timestampBytes`, `acquisition`, `latestInfo` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -629,60 +802,88 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `mentalabWireDevice`](#api-4)
+
 </details>
 
-<details>
-<summary>mentalabRecordingDevice · Recording or file · health-codec/local/mentalab/wire</summary>
+<a name="option-4"></a>
 
-### Recording or file · `mentalabRecordingDevice`
+<details>
+<summary>Heart electrical signal (ECG) · Recording or file · Core · mentalabRecordingDevice</summary>
+
+### Heart electrical signal (ECG) · Recording or file · `mentalabRecordingDevice`
 
 #### Setup
 
-Supply `selection`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/MENTALAB.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/eeg/MENTALAB.md).
 
-`selection` uses `MentalabWireSelection`. `options` uses `{ profile, source, timestampBytes, bytes }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `selection` | Choose the channels or sensors to use. `MentalabWireSelection`. |
+| `options` | Settings for this driver. Include `profile`, `source`, `timestampBytes`, `bytes`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ selection, options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { mentalabRecordingDevice } from 'health-codec/local/mentalab/wire';
 
-const sensor = mentalabRecordingDevice(selection, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ selection, options }) {
+  const sensor = mentalabRecordingDevice(selection, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `channels`, `unit`, `sampleCount`. The connection closes after the read.
+
+To try brain activity (eeg), change `device.getEcg()` to `device.getEeg()` in the task. Look under `result.data.eeg`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `mentalabRecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
+| Muscle activity (EMG) | `device.getEmg()` | `'emg'` | `result.data.emg` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
+| Eye movement (EOG) | `device.getEog()` | `'eog'` | `result.data.eog` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `profile`, `timestampBytes`, `acquisition`, `latestInfo` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
-| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `stats`, `metadata`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg`, `emg`, `ecg`, `eog` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
-| `profile` | `profile`, `timestampBytes`, `acquisition`, `latestInfo` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -756,60 +957,88 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `mentalabRecordingDevice`](#api-5)
+
 </details>
 
-<details>
-<summary>mentalabNativeDevice · Live Bluetooth or serial · health-codec/local/mentalab/wire</summary>
+<a name="option-5"></a>
 
-### Live Bluetooth or serial · `mentalabNativeDevice`
+<details>
+<summary>Heart electrical signal (ECG) · Live Bluetooth or serial · Core · mentalabNativeDevice</summary>
+
+### Heart electrical signal (ECG) · Live Bluetooth or serial · `mentalabNativeDevice`
 
 #### Setup
 
-Supply `selection`, `input` when creating the driver. See the [driver guide](../../../docs/eeg/MENTALAB.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/eeg/MENTALAB.md).
 
-`selection` uses `MentalabWireSelection`. `input` uses `{ profile, transport, source, timestampBytes }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `selection` | Choose the channels or sensors to use. `MentalabWireSelection`. |
+| `input` | The data or connection your app gives the driver. Include `profile`, `transport`, `source`, `timestampBytes`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ selection, input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { mentalabNativeDevice } from 'health-codec/local/mentalab/wire';
 
-const sensor = mentalabNativeDevice(selection, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ selection, input }) {
+  const sensor = mentalabNativeDevice(selection, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `channels`, `unit`, `sampleCount`. The connection closes after the read.
+
+To try brain activity (eeg), change `device.getEcg()` to `device.getEeg()` in the task. Look under `result.data.eeg`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `mentalabNativeDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
+| Muscle activity (EMG) | `device.getEmg()` | `'emg'` | `result.data.emg` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
+| Eye movement (EOG) | `device.getEog()` | `'eog'` | `result.data.eog` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `profile`, `timestampBytes`, `acquisition`, `latestInfo`, `native` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
-| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `stats`, `metadata`, `close`, `setSamplingRate`, `setImpedanceMode`, `setTestSignal`, `formatMemory`, `resetSettings` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg`, `emg`, `ecg`, `eog` | `channels`, `unit`, `sampleCount`, `counts`, `channelIndices` |
-| `profile` | `profile`, `timestampBytes`, `acquisition`, `latestInfo`, `native` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -881,6 +1110,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
+[API reference and types for `mentalabNativeDevice`](#api-6)
 
 </details>
 
@@ -1036,3 +1267,379 @@ Default pull limits:4096 samples,262144 values and8MiB retained/owned storage; c
 19 new core tests,2 Node tests and4 actual liblsl outlet/inlet tests pass.45 existing DSI/TMSi/BrainAccess core tests plus the actual BrainAccess native test pass after the shared metadata/batch changes. Strict public compiler consumers verify exact getters, native tools, string markers and quaternion presence. Actual browser module workers exercise all four layouts; authenticated worker HTTP preserves all three outlet kinds without optional backends. A development-only probe executes the pinned vendor LslServer definitions against synthetic settings/pylsl sinks:36 configurations confirm masked/custom channel names,9/13-row motion and omitted push timestamps. It imports no vendor SDK and performs no hardware acquisition. Installed-archive evidence is tracked in [mentalab-coverage.json](../../../evidence/coverage/mentalab-coverage.json).
 
 Physical headsets, current application/firmware variations, sustained throughput, Bluetooth/USB/platform behavior and device-level timing remain unverified. Independent raw packet decoding, finite binary recordings and passive host feeds are now implemented in [MENTALAB-WIRE.md](../../../docs/eeg/MENTALAB-WIRE.md). Selected [owned BLE/USB acquisition and explicit controls](../../../docs/eeg/MENTALAB-NATIVE.md) are now implemented. Full physical pairing/firmware/platform acceptance, computed impedance, remaining device storage/SDK/clock/marker contracts and publisher launch/stop remain separate work. No blanket Explore/Explore+/ExplorePro model support or medical validation is asserted. [SMARTING's separate access audit](../../../docs/eeg/SMARTING.md) records why it has no guessed vendor profile.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### mentalab-explore-4 · BrainFlow board session · Node · brainFlowProfileDevice
+
+`health-codec-node/profiles` · [Type declarations](../../../../health-codec-node/src/profiles.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `brainFlowProfileDevice('mentalab-explore-4')` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Settings use `BrainFlowProfileSetup`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `await device.getAccelerometer()` | `result.data.accelerometer` |
+| `await device.getGyroscope()` | `result.data.gyroscope` |
+| `await device.getTemperature()` | `result.data.temperature` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('eeg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('eeg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('eeg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `await device.command('describe')` | Check `status` before using the command’s `data`. |
+| `await device.command('insertMarker', input)` | Check `status` before using the command’s `data`. |
+| `device.api` | Driver members · `connection`, `stats`, `profile` |
+| `device.api.connection()` | Connection members · `insertMarker`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof brainFlowProfileDevice<'mentalab-explore-4'>>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  libraryPath: string;
+  targetUserId: string;
+  deviceId: string;
+  params: NonNullable<Exclude<Settings, { playback: true }>['params']>;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ libraryPath, targetUserId, deviceId, params }: SensorInputs) {`.
+
+Change `const setup =` to `const setup: Settings =`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof brainFlowProfileDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEeg']>;
+type Reply = Awaited<ReturnType<Device['getEeg']>>;
+type EegData = typeof result.data.eeg;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'eeg'
+  | 'accelerometer'
+  | 'gyroscope'
+  | 'temperature'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Your selected channels · LSL feed · Core · mentalabLslDevice</summary>
+
+`health-codec/local/mentalab` · [Type declarations](../../../dist/local/mentalab.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `mentalabLslDevice(input, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof mentalabLslDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  input: Parameters<typeof mentalabLslDevice>[0];
+  options: Parameters<typeof mentalabLslDevice>[1];
+  setup: Settings;
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input, options, setup, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof mentalabLslDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>Your selected channels · LSL feed · Node · mentalabDevice</summary>
+
+`health-codec-node/mentalab` · [Type declarations](../../../../health-codec-node/src/mentalab.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `mentalabDevice(config, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  config: Parameters<typeof mentalabDevice>[0];
+  options: Parameters<typeof mentalabDevice>[1];
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ config, options, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof mentalabDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-4"></a>
+
+<details>
+<summary>Heart electrical signal (ECG) · Live or replayed packets · Core · mentalabWireDevice</summary>
+
+`health-codec/local/mentalab/wire` · [Type declarations](../../../dist/local/mentalab-wire.d.ts) · [Setup example](#option-3)
+
+| Call | What you get |
+| --- | --- |
+| `mentalabWireDevice(selection, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `await device.getEmg()` | `result.data.emg` |
+| `await device.getEcg()` | `result.data.ecg` |
+| `await device.getEog()` | `result.data.eog` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `stats`, `metadata`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  selection: Parameters<typeof mentalabWireDevice>[0];
+  options: Parameters<typeof mentalabWireDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ selection, options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof mentalabWireDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'eeg'
+  | 'emg'
+  | 'ecg'
+  | 'eog'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-5"></a>
+
+<details>
+<summary>Heart electrical signal (ECG) · Recording or file · Core · mentalabRecordingDevice</summary>
+
+`health-codec/local/mentalab/wire` · [Type declarations](../../../dist/local/mentalab-wire.d.ts) · [Setup example](#option-4)
+
+| Call | What you get |
+| --- | --- |
+| `mentalabRecordingDevice(selection, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `await device.getEmg()` | `result.data.emg` |
+| `await device.getEcg()` | `result.data.ecg` |
+| `await device.getEog()` | `result.data.eog` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `stats`, `metadata`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  selection: Parameters<typeof mentalabRecordingDevice>[0];
+  options: Parameters<typeof mentalabRecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ selection, options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof mentalabRecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'eeg'
+  | 'emg'
+  | 'ecg'
+  | 'eog'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-6"></a>
+
+<details>
+<summary>Heart electrical signal (ECG) · Live Bluetooth or serial · Core · mentalabNativeDevice</summary>
+
+`health-codec/local/mentalab/wire` · [Type declarations](../../../dist/local/mentalab-wire.d.ts) · [Setup example](#option-5)
+
+| Call | What you get |
+| --- | --- |
+| `mentalabNativeDevice(selection, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `await device.getEmg()` | `result.data.emg` |
+| `await device.getEcg()` | `result.data.ecg` |
+| `await device.getEog()` | `result.data.eog` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `stats`, `metadata`, `close`, `setSamplingRate`, `setImpedanceMode`, `setTestSignal`, `formatMemory`, `resetSettings` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  selection: Parameters<typeof mentalabNativeDevice>[0];
+  input: Parameters<typeof mentalabNativeDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ selection, input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof mentalabNativeDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'eeg'
+  | 'emg'
+  | 'ecg'
+  | 'eog'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

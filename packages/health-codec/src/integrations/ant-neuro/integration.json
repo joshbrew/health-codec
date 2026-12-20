@@ -4,6 +4,7 @@
   "name": "ANT Neuro EE-series",
   "kind": "integration",
   "guide": "../../../docs/eeg/ANT-NEURO.md",
+  "quickStart": {"task":"Record EEG from a supported EE-series amplifier","needs":"Select the exact amplifier in BrainFlow and install its driver on the computer."},
   "routes": [
     {
       "kind": "native",

@@ -4,6 +4,7 @@
   "name": "Artinis OxySoft / Brite Connect LSL",
   "kind": "integration",
   "guide": "../../../docs/optical/ARTINIS-AUDIT.md",
+  "quickStart": {"task":"Compare optical channels from an Artinis session","needs":"Use an OxySoft or Brite LSL stream or open a compatible SNIRF recording."},
   "routes": [
     {
       "kind": "native",

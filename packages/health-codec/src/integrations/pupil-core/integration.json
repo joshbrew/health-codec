@@ -4,6 +4,7 @@
   "name": "Pupil Labs Core",
   "kind": "integration",
   "guide": "../../../docs/motion/PUPIL-CORE.md",
+  "quickStart": {"task":"Receive gaze, pupil or camera messages by topic","needs":"Start Pupil Capture and enable its remote interface. Select just the topics you need."},
   "routes": [
     {
       "kind": "native",

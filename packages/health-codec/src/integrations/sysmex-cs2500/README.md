@@ -2,15 +2,30 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/SYSMEX-CS2500.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/clinical/SYSMEX-CS2500.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected US3.01/OUS3.02 reports via serial/TCP**
+**Import CS-2500 analyzer reports.** Select the regional report version and the serial or network interface configured by the lab.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected US3.01/OUS3.02 reports via serial/TCP
 
 Native fields/regions, ACK/cursor and worker/HTTP source checks. Actual cable, release and site acceptance pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read events once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,58 +36,73 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### App-supplied data · `sysmexCs2500Device`
+### Events · App-supplied data · `sysmexCs2500Device`
 
 #### Setup
 
-Supply `input` when creating the driver. See the [driver guide](../../../docs/clinical/SYSMEX-CS2500.md) for the accepted values. Pass the [connection or input settings](../../../docs/clinical/SYSMEX-CS2500.md) as `setup` (`SysmexCs2500Setup`).
+[Find the connection settings and examples](../../../docs/clinical/SYSMEX-CS2500.md).
 
-`input` uses `SysmexCs2500Options { source, mode }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `source`, `mode`. |
+| `setup` | The value passed to the connection function when the driver starts. `SysmexCs2500Setup`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { sysmexCs2500Device } from 'health-codec/clinical/sysmex-cs2500';
 
-const sensor = sysmexCs2500Device(input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input, setup }) {
+  const sensor = sysmexCs2500Device(input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `records`, `profile`, `original`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `sysmexCs2500Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `records`, `profile`, `original` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEvents()` |
-| Stream names | `events` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `close`, `stats` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `events` | `records`, `profile`, `original` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -143,9 +173,9 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `sysmexCs2500Device`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -359,3 +389,60 @@ Unavailable native `closed` state cannot leave cleanup unsettled or become posit
 | Resource proof | Bounded demand/native frames,awaited policies/callbacks,source/consumer ownership,cancellation,released scratch storage and conservative cleanup receipts. Arbitrary host native methods remain the host's responsibility. |
 
 Next within priority9:independently audit **CN-series9.03**. The explicit OUS3.02 selected software profile is complete. Additional analyzer contracts retain their own source/setup requirements. Physical/site/live-account acceptance remains priority1,last.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Events · App-supplied data · Core · sysmexCs2500Device
+
+`health-codec/clinical/sysmex-cs2500` · [Type declarations](../../../dist/clinical/sysmex-cs2500.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `sysmexCs2500Device(input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Settings use `SysmexCs2500Setup`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEvents()` | `result.data.events` |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `close`, `stats` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof sysmexCs2500Device>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  input: Parameters<typeof sysmexCs2500Device>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof sysmexCs2500Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~

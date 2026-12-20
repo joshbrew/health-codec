@@ -1,3 +1,4 @@
+import { driverReference, referenceMarker } from './driver-reference.mjs';
 import { driverGuide } from './driver-guides.mjs';
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, relative, dirname, sep } from 'node:path';
@@ -33,15 +34,16 @@ const byId = new Map(records.map(m=>[m.id,m]));
 const slug = title => title.toLowerCase().replaceAll(' ','-');
 const unique = values => [...new Set(values)];
 const nav = ['# Driver directory',
+  'Search for a device or a measurement with Ctrl+F or Cmd+F. Check **What you need** before you install anything. Open a name to see the code, including how to stop reading. Each implemented driver ends with an API reference and TypeScript examples.',
+  'A **live** connection follows a device as it sends data. A **synced** record appears after another app uploads it. A **file** can replay recorded samples and stops at the end. A **decoder** needs your app or firmware to send it bytes.',
   '[Application examples](../../examples/README.md) · [Shared API and driver settings](../../examples/README.md#what-changes-when-you-switch-devices) · [All guides](../../docs/README.md)',
   'Choose a family below or use the [support table](../../docs/reference/SUPPORT.md) to compare validation and access limits. [Recipes](../../docs/start/RECIPES.md) · [Installation](../../docs/start/BACKENDS.md) · [Typed methods](../../docs/reference/DEVICE-ACCESS-COVERAGE.md)',
   Object.keys(sections).map(s=>'['+s+'](#'+slug(s)+')').join(' · ')];
 const begin = '<!-- generated overview -->', end = '<!-- end overview -->';
 const guideMarker = '<!-- generated driver guide -->';
-const labels = {bluetooth:'Bluetooth',serial:'Serial',native:'Native',cloud:'Cloud',file:'Files',codec:'Codec','native-history':'Health store'};
 const recipes = {brainflow:'native-brainflow-board',lsl:'native-lsl-inlet',zepp:'zepp-watch-to-google-drive-and-sheets','apple-health':'healthkit-or-health-connect-history','health-connect':'healthkit-or-health-connect-history','wear-os':'wear-os-and-optional-samsung-sensors',fhir:'clinic-or-hospital-fhir-records','bluetooth-standard':'browser-bluetooth-heart-rate-strap'};
 for (const [section,ids] of Object.entries(sections)) {
-  const rows = ['| Driver | Data source | Pathways | Packages |','| --- | --- | --- | --- |'];
+  const rows = ['| Device or service | What you can do | What you need | Packages |','| --- | --- | --- | --- |'];
   for(const id of [...ids].sort()) {
     const m=byId.get(id), facts=summary.get(id);
     assert(facts,'Missing docs/reference/SUPPORT.md entry for '+id);
@@ -52,16 +54,27 @@ for (const [section,ids] of Object.entries(sections)) {
       const [pkg,...path]=entry.split('/');
       assert(packages.get(pkg)?.exports[path.length?'./'+path.join('/'):'.'],id+' unknown import '+entry);
     }
-    const kinds=unique(m.routes.filter(r=>r.entrypoints.length).map(r=>labels[r.kind]));
-    const delivery=unique((m.commonHandles??[]).map(h=>h.usage.delivery)).join(', ')||facts.path;
-    rows.push('| ['+name+']('+id+'/README.md) | '+delivery+' | '+(kinds.join(', ')||'Access notes only')+' | '+(owners.map(n=>n.replace('health-codec-node','Node').replace('health-codec-zepp','Zepp').replace('health-codec','Core')).join(', ')||'—')+' |');
+    const {task, needs} = m.quickStart ?? {};
+    assert(task && needs && !/[|\n]/.test(task+needs), id+' needs a short task and setup instructions');
+    const packagesNeeded = owners.map(n=>n.replace('health-codec-node','Node').replace('health-codec-zepp','Zepp').replace('health-codec','Core'));
+    if (owners.length && !packagesNeeded.includes('Core')) packagesNeeded.unshift('Core');
+    rows.push('| ['+name+']('+id+'/README.md) | '+task+' | '+needs+' | '+(packagesNeeded.join(', ')||'Access only')+' |');
     const file=resolve(drivers,id,'README.md');
-    const current=read(file).split(guideMarker)[0];
+    const current=read(file).split(referenceMarker)[0].split(guideMarker)[0];
     const notes=(current.includes(end)?current.split(end)[1]:current.slice(current.indexOf('\n')+1)).trim();
     const rebase = (text, chapter) => text.replace(/(\]\(|src=")(?![a-z]+:|#|\/)([^)"\s#?]+)/gi,
       (_, open, path) => open + relative(dirname(file), resolve(dirname(chapter),path)).split(sep).join('/'));
-    const info=['# '+name,begin,'[Driver directory](../README.md#'+slug(section)+') · [Guide]('+m.guide+') · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)'+(recipes[id]?' · [Example](../../../docs/start/RECIPES.md#'+recipes[id]+')':''),
-      '**'+facts.path+'**',facts.limits];
+    const reference = driverReference(m, (entry, label='Type declarations')=>{
+      const [pkg,...path]=entry.split('/');
+      const types=packages.get(pkg)?.exports[path.length?'./'+path.join('/'):'.']?.types;
+      assert(types,id+' missing types for '+entry);
+      const target=resolve(root,'packages',pkg,types);
+      assert(existsSync(target),target);
+      return '['+label+']('+relative(dirname(file),target).split(sep).join('/')+')';
+    });
+    const info=['# '+name,begin,'[Driver directory](../README.md#'+slug(section)+')'+(reference?' · [API reference and types](#api-reference-and-types)':'')+' · [Guide]('+m.guide+') · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)'+(recipes[id]?' · [Example](../../../docs/start/RECIPES.md#'+recipes[id]+')':''),
+      '**'+task+'.** '+needs,
+      '<details>\n<summary>Supported formats and testing limits</summary>\n\n'+facts.path+'\n\n'+facts.limits+'\n\n</details>'];
     info.push(driverGuide(m));
     if (!m.commonHandles?.length && imports.length) info.push('Entry points · '+imports.map(s=>'`'+s+'`').join(' · '));
     const ble=m.profile?.bluetooth, serial=m.profile?.serial;
@@ -85,6 +98,7 @@ for (const [section,ids] of Object.entries(sections)) {
         ? 'Finish pending writes before saving the sync position. Stop any scheduled jobs you started and close the store or file reader you opened.'
         : 'Finish or cancel pending reads. Release any session, listener or transport your app opened. A standalone message parser has no connection to close.');
     }
+    if(reference) info.push(reference);
     render(file,info.join('\n\n'));
   }
   nav.push('## '+section,rows.join('\n'));

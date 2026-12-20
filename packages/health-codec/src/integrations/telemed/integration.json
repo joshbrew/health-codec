@@ -4,6 +4,7 @@
   "name": "TELEMED native channel/RF/IQ playback and optional DLL file inspection",
   "kind": "integration",
   "guide": "../../../docs/imaging/TELEMED.md",
+  "quickStart": {"task":"Review recorded ultrasound channels and signal samples","needs":"Provide a supported CH0001, RF or I/Q recording and its channel settings."},
   "routes": [
     {
       "kind": "file",

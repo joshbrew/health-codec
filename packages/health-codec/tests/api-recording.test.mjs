@@ -119,9 +119,104 @@ test('batchSize counts sample frames across packet boundaries, preserves channel
   );
   assert.deepEqual([...batches[1].timestampsMs], [375, 500, 625]);
   assert.deepEqual([...batches[1].channels[1].values], [-3, -4, -5]);
+  assert.deepEqual(await recording.getBatch(), batches[0]);
+  assert.deepEqual([...(await recording.getBatch(2)).channels[0].values], [3, 4]);
+  assert.deepEqual([...(await recording.getBatch()).channels[0].values], [5, 6]);
+  assert.equal(await recording.getBatch(), undefined);
   const replay = [];
   for await (const batch of recording.batches(4)) replay.push(...batch.channels[0].values);
   assert.deepEqual(replay, [0, 1, 2, 3, 4, 5, 6]);
+  await api.close();
+});
+
+test('getBatch waits for independent signals and spans packets without opening extra streams', async (t) => {
+  const gate = Promise.withResolvers();
+  let opens = 0;
+  const api = createHealthApi({
+    watch: {
+      id: 'watch',
+      transport: 'file',
+      setup: () => healthReady({}),
+      streams: {
+        async *ppg() {
+          opens++;
+          yield healthReading(block(0, 100, [1, 2]));
+          await gate.promise;
+          yield healthReading(block(20, 100, [3, 4]));
+        },
+      },
+    },
+    strap: {
+      id: 'strap',
+      transport: 'file',
+      setup: () => healthReady({}),
+      streams: {
+        async *heartRate() {
+          opens++;
+          yield healthReading({ hr: 70, timestamp: 37, source: { service: 'heart_rate' } });
+        },
+      },
+    },
+  });
+  t.after(() => {
+    gate.resolve();
+    return api.close();
+  });
+  const ppg = (await api.start('watch')).record('ppg', { batchSize: 3 });
+  const hr = (await api.start('strap')).record('heartRate');
+  const first = ppg.getBatch();
+  const second = hr.getBatch(1);
+  assert.deepEqual([...(await second).channels[0].values], [70]);
+  await assert.rejects(ppg.getBatch(), /previous getBatch/);
+  gate.resolve();
+  const [optical, pulse] = await Promise.all([first, second]);
+  assert.deepEqual([...optical.timestampsMs], [0, 10, 20]);
+  assert.deepEqual([...pulse.timestampsMs], [37]);
+  assert.equal(optical.clockId, 'watch');
+  assert.equal(pulse.clockId, 'unix:host');
+  assert.deepEqual([...(await ppg.getBatch()).channels[0].values], [4]);
+  assert.equal(await hr.getBatch(), undefined);
+  assert.equal(opens, 2);
+});
+
+test('getBatch cancels one wait, keeps unread samples and flushes a timed partial', async (t) => {
+  const paused = Promise.withResolvers();
+  const api = source(async function* (_, context) {
+    yield healthReading(point(15, 9));
+    paused.resolve();
+    await new Promise((resolve) => context.signal.addEventListener('abort', resolve, { once: true }));
+  });
+  const rec = (await api.start('sensor')).record('ppg', { capacity: 4, maxWaitMs: 5 });
+  t.after(async () => {
+    await rec.stop();
+    await api.close();
+  });
+  const cancel = new AbortController();
+  const read = rec.getBatch(2, { signal: cancel.signal, maxWaitMs: 30000 });
+  await paused.promise;
+  cancel.abort();
+  await assert.rejects(read, { name: 'AbortError' });
+  await assert.rejects(rec.getBatch(1, { signal: cancel.signal }), { name: 'AbortError' });
+  await assert.rejects(rec.getBatch(5), RangeError);
+  await assert.rejects(rec.getBatch(1, { maxWaitMs: 0 }), RangeError);
+  assert.deepEqual([...(await rec.getBatch()).channels[0].values], [9]);
+  const waiting = rec.getBatch();
+  await rec.stop();
+  assert.equal(await waiting, undefined);
+});
+
+test('getBatch reports rollover once and resumes from the oldest retained sample', async () => {
+  const api = source(async function* () {
+    yield healthReading(block(0, 100, [1, 2, 3, 4, 5]));
+  });
+  const rec = (await api.start('sensor')).record('ppg', { capacity: 3 });
+  await rec.done;
+  const first = await rec.getBatch(2);
+  assert.equal(first.missed, 2);
+  assert.deepEqual([...first.channels[0].values], [3, 4]);
+  const last = await rec.getBatch();
+  assert.equal(last.missed, 0);
+  assert.deepEqual([...last.channels[0].values], [5]);
   await api.close();
 });
 
@@ -240,6 +335,8 @@ test('recording reports errors, cleans up and ends readers without inventing sam
   assert.match(calls[0], /select/);
   assert.equal(calls[1], 'error');
   assert.equal(r.read().count, 1);
+  assert.deepEqual([...(await r.getBatch()).channels[0].values], [4]);
+  await assert.rejects(r.getBatch(), /select/);
   const other = d.record('eeg', {});
   assert.equal((await other.done).error.status, 'unsupported');
   await api.close();
@@ -343,7 +440,11 @@ test('remote record keeps callbacks local and aborts a pending request, then rel
     { preset: 1 },
   );
   await waiting.promise;
+  assert.deepEqual([...(await recording.getBatch()).timestampsMs], [1000, 1500]);
+  const tail = recording.getBatch();
   assert.equal((await recording.stop()).reason, 'stopped');
+  assert.deepEqual([...(await tail).timestampsMs], [2000]);
+  assert.equal(await recording.getBatch(), undefined);
   assert.deepEqual(received, [[1000, 1500], [2000]]);
   assert.deepEqual(calls[1].request, { preset: 1 });
   assert.equal(calls.at(-1).operation, 'stream.return');

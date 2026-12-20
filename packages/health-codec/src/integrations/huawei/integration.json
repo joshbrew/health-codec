@@ -4,6 +4,7 @@
   "name": "Huawei Health Service Kit",
   "kind": "integration",
   "guide": "../../../docs/wearables/HUAWEI.md",
+  "quickStart": {"task":"Review synced sleep, steps and other Health Kit records","needs":"Authorize your app for the wearer’s region and the data types you want to read."},
   "routes": [
     {
       "kind": "cloud",

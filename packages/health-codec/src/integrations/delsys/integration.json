@@ -4,6 +4,7 @@
   "name": "Delsys Trigno",
   "kind": "integration",
   "guide": "../../../docs/biofeedback/TRIGNO.md",
+  "quickStart": {"task":"Read muscle activity alongside movement","needs":"Start the Trigno service. Connect to its main and auxiliary data ports for the two signal types."},
   "routes": [
     {
       "kind": "native",

@@ -4,6 +4,7 @@
   "name": "PiEEG",
   "kind": "integration",
   "guide": "../../../docs/eeg/PIEEG.md",
+  "quickStart": {"task":"Read EEG from a PiEEG board","needs":"Use the matching BrainFlow library on the Pi and select the board interface."},
   "routes": [
     {
       "kind": "native",

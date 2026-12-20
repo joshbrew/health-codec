@@ -4,6 +4,7 @@
   "name": "IEEE11073 SDC / read-only BICEPS gateway",
   "kind": "integration",
   "guide": "../../../docs/clinical/SDC.md",
+  "quickStart": {"task":"Read device descriptions and follow changes to reported measurements","needs":"Provide a compatible SDC service or recorded messages. The optional Python host handles the network connection."},
   "routes": [
     {
       "kind": "codec",

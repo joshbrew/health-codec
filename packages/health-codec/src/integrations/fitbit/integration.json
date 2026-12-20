@@ -4,6 +4,7 @@
   "name": "fitbit",
   "kind": "integration",
   "guide": "../../../docs/health-services/GOOGLE-HEALTH.md",
+  "quickStart": {"task":"Read sleep, steps and heart rate after Fitbit syncs","needs":"Connect the wearer’s Google Health account and request permission for each record type."},
   "routes": [
     {
       "kind": "cloud",

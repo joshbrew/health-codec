@@ -1,5 +1,6 @@
 {
  "schemaVersion":1,"id":"nexus","name":"Mind Media NeXus / BioTrace+ EDF exports","kind":"integration","guide":"../../../docs/biofeedback/NEXUS.md",
+  "quickStart": {"task":"Replay channels exported by BioTrace+","needs":"Export EDF or EDF+ and map the channel labels to the measurements you want."},
  "routes":[
   {"kind":"file","status":"Host-pinned EDF/EDF+ standard export wrapper;typed common waveforms/canonical TAL events,finite record cursor,raw calibration and clocks;browser fixtures verified;actual BioTrace/hardware acceptance pending","sources":["device.ts","../../files/edf-device.ts","../../files/edf.ts"],"entrypoints":["health-codec/local/nexus","health-codec/files/edf-device"]},
   {"kind":"native","status":"Optional built-in Node filesystem range source,absolute host path and file identity/size/mtime checks;existing worker/authenticated HTTP;no vendor backend or live device access","sources":["../../../../health-codec-node/src/integrations/nexus/file.mjs","../../../../health-codec-node/src/nexus.d.ts"],"entrypoints":["health-codec-node/nexus"]}

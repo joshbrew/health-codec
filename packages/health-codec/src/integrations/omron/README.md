@@ -2,75 +2,107 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/OMRON.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/home-health/OMRON.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**US Partner cloud measurement API**
+**Look up uploaded blood pressure, weight or activity records.** Use the approved US partner app and the account that shared the readings.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+US Partner cloud measurement API
 
 OAuth/native/common and notification-triggered reads implemented. Partner/live-account acceptance and direct SDK access pending/gated.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read blood pressure once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Save a response](#save-a-response)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Cloud request · `omronUsDevice`
+### Blood pressure · Cloud request · `omronUsDevice`
 
 #### Setup
 
-**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+Run on your server. Use an authorized account. `clientOptions.request` is your HTTP function. It takes a request object and returns `{ data, headers }`. Keep account tokens on the server. [Account setup](../../../docs/home-health/OMRON.md).
 
-Use the authorized account and check the [provider guide](../../../docs/home-health/OMRON.md) for grants and query limits. Supply the query for `getBloodPressure` as `request`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `clientOptions` | The connection and authorization settings for this account. Include `environment`, `request`, `accessToken`, `providerUserId`, `authorizeRead`. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
 
-Pass `environment`, `request`, `accessToken`, `providerUserId`, `authorizeRead` in `clientOptions`. Supply the HTTP request function from your host.
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ clientOptions, request })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { omronUsDevice } from 'health-codec/api/sources/omron';
 import { createOmronUsDataClient } from 'health-codec/cloud/omron';
 
-const client = createOmronUsDataClient(clientOptions);
-const sensor = omronUsDevice(client);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ clientOptions, request }) {
+  const client = createOmronUsDataClient(clientOptions);
+  const sensor = omronUsDevice(client);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor');
 
-~~~js
-try {
-  const device = await health.start('sensor');
+    // Start task
+    const result = await device.getBloodPressure(request);
 
-  const result = await device.getBloodPressure(request);
-
-  if (result.status === 'ok') {
-    console.log(result.data.bloodPressure);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `bloodPressure`. Look for `length`. The connection closes after the read.
+
+To try activity, change `device.getBloodPressure(request)` to `device.getActivity()` in the task. Look under `result.data.activity`.
+
+**No data?** Check the signed-in account, the permissions it granted and the requested dates.
+
 #### Readings and data fields
 
-| While connected | `omronUsDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Blood pressure | `device.getBloodPressure()` | `result.data.bloodPressure` | `length` |
+| Activity | `device.getActivity()` | `result.data.activity` | `length` |
+| Weight | `device.getWeight()` | `result.data.weight` | `length` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getBloodPressure()`, `getActivity()`, `getWeight()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `measurements`, `pages` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `bloodPressure`, `activity`, `weight` | `length` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Save a response
 
@@ -101,9 +133,9 @@ console.log(batch.results.activity);
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop any poller you started and close your own store or HTTP client. Closing the handle leaves the account grant in place.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `omronUsDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -200,3 +232,66 @@ The selected cloud implementation is complete at this boundary. Unavailable dire
 Reviewed 2026-10-28: [Omron registration requirements](https://omron-connect-create.readme.io/docs/omron-partner-api), [public US Partner API contract](https://omronhealthcare-ohi.atlassian.net/wiki/spaces/API/pages/2480308225/Omron%2BPartner%2BAPI%2Bfor%2BUS), [integration products/SDK](https://www.digitalhealth.omronconnect.com/omron-connect-create). Example credentials/tokens from source documentation are not included in this package.
 
 Focused checks: `node --test packages/health-codec/tests/omron.test.mjs`; public hints compile through `tests/tsconfig.cloud.json`. Checks exercise notification gates, fixed subjects/endpoints, native preservation, page bounds/repetition, OAuth token rotation/revocation and common/native handles. They do not contact Omron or validate an account.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Blood pressure · Cloud request · Core · omronUsDevice
+
+`health-codec/api/sources/omron` · [Type declarations](../../../dist/integrations/omron/device.d.ts) · [Client types](../../../dist/cloud/omron.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `createOmronUsDataClient(clientOptions)` | The client to pass to `omronUsDevice`. |
+| `omronUsDevice(client)` | The driver to register as `sensor`. |
+| `await health.start('sensor')` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getBloodPressure(request)` or `await device.getBloodPressure()` | `result.data.bloodPressure` |
+| `await device.getActivity()` | `result.data.activity` |
+| `await device.getWeight()` | `result.data.weight` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.api` | Driver members · `measurements`, `pages` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Driver = ReturnType<typeof omronUsDevice>;
+
+type SensorInputs = {
+  clientOptions: Parameters<typeof createOmronUsDataClient>[0];
+  request: Parameters<Driver['getBloodPressure']>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ clientOptions, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof omronUsDevice>;
+type ClientOptions = Parameters<typeof createOmronUsDataClient>[0];
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getBloodPressure']>;
+type Reply = Awaited<ReturnType<Device['getBloodPressure']>>;
+type BloodPressureData = typeof result.data.bloodPressure;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'bloodPressure'
+  | 'activity'
+  | 'weight'
+>['data'];
+
+type Native = Device['api'];
+~~~

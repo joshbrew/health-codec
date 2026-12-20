@@ -2,73 +2,107 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/AAVAA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/eeg/AAVAA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Host-supplied V3 notification bytes → decoder/common handle**
+**Decode AAVAA electrical signals and event messages.** Your app connects to the hardware and forwards V3 notification bytes.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Host-supplied V3 notification bytes → decoder/common handle
 
 Selected decoder and source contract. Direct radio, setup and hardware acceptance pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read events once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### App-supplied data · `aavaaV3Device`
+### Events · App-supplied data · `aavaaV3Device`
 
 #### Setup
 
-Supply `metric`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/AAVAA.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/AAVAA.md) as `setup`.
+[Find the connection settings and examples](../../../docs/eeg/AAVAA.md).
 
-`metric` uses `AavaaV3Metric`. `options` uses `{ floatByteOrder, tickByteOrder }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `metric` | Pass the measurement name used to set up this device. `AavaaV3Metric`. |
+| `options` | Settings for this driver. Include `floatByteOrder`, `tickByteOrder`. |
+| `setup` | The input needed by your data source. Pass an empty object if the app has already configured the source. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ metric, options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { aavaaV3Device } from 'health-codec/local/aavaa';
 
-const sensor = aavaaV3Device(metric, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ metric, options, setup }) {
+  const sensor = aavaaV3Device(metric, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `kind`, `prefixBytes`, `batch`. The connection closes after the read.
+
+To try brain activity (eeg), change `device.getEvents()` to `device.getEeg()` in the task. Look under `result.data.eeg`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `aavaaV3Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `values`, `channels`, `unit`, `sampleCount`, `layout` |
+| Muscle activity (EMG) | `device.getEmg()` | `'emg'` | `result.data.emg` | `values`, `channels`, `unit`, `sampleCount`, `layout` |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `channels`, `unit`, `sampleCount`, `layout` |
+| Eye movement (EOG) | `device.getEog()` | `'eog'` | `result.data.eog` | `values`, `channels`, `unit`, `sampleCount`, `layout` |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `kind`, `prefixBytes`, `batch`, `pendingBytes` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getEvents()` |
-| Stream names | `eeg`, `emg`, `ecg`, `eog`, `events` |
 | `device.api` | `connection`, `bufferStats` |
 | `device.api.connection()` | `start`, `stop`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg`, `emg`, `ecg`, `eog` | `values`, `channels`, `unit`, `sampleCount`, `layout` |
-| `events` | `kind`, `prefixBytes`, `batch`, `pendingBytes` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -141,9 +175,9 @@ Inspect the reader with `device.api.bufferStats()` before closing the connection
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `aavaaV3Device`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -236,3 +270,76 @@ All input views—including Node Buffer subarrays—are copied by visible range 
 Pure decoder imports work in workers, verified in an actual worker with transferred typed buffers. Applications choose the host transport/DSP execution location; automatic threaded GATT/Capacitor acquisition is not claimed. No physical V3, radio capture, firmware/OS variant, device identity, timing calibration or clinical suitability has been validated. See the [source/fixture audit](../../../evidence/coverage/safe-eeg-coverage.json), [independent Python vectors](../../../tests/fixtures/generate-safe-eeg.py), [parser/flow/worker tests](../../../tests/safe-eeg.test.mjs), and [strict public declaration checks](../../../tests/consumer-safe-eeg.ts).
 
 The pinned source reference is BrainFlow5.23 commit `7994b54b4ee23898456d96446dc7e51ebfa18840`: [V3 driver](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/aavaa/aavaa_v3.cpp), [constants](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/aavaa/inc/aavaa_v3.h), and [integer helper](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/utils/inc/custom_cast.h). This implementation uses explicit DataView byte order and bounded buffers without vendoring those native implementations. Direct device setup, physical capture validation and unexposed SDK controls/logs remain tracked work.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Events · App-supplied data · Core · aavaaV3Device
+
+`health-codec/local/aavaa` · [Type declarations](../../../dist/local/aavaa.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `aavaaV3Device(metric, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `await device.getEmg()` | `result.data.emg` |
+| `await device.getEcg()` | `result.data.ecg` |
+| `await device.getEog()` | `result.data.eog` |
+| `await device.getEvents()` | `result.data.events` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `bufferStats` |
+| `device.api.connection()` | Connection members · `start`, `stop`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof aavaaV3Device>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  metric: Parameters<typeof aavaaV3Device>[0];
+  options: Parameters<typeof aavaaV3Device>[1];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ metric, options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof aavaaV3Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'eeg'
+  | 'emg'
+  | 'ecg'
+  | 'eog'
+  | 'events'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~

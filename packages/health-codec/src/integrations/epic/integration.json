@@ -4,6 +4,7 @@
   "name": "Epic standards-facing FHIR R4 route",
   "kind": "integration",
   "guide": "../../../docs/clinical/EPIC.md",
+  "quickStart": {"task":"Retrieve a report from an Epic site or request an approved group export","needs":"Use the site’s FHIR address, an authorized app and a test record or group ID."},
   "routes": [
     {
       "kind": "cloud",

@@ -2,15 +2,30 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected Ganglion BLE compression/packet profile**
+**Stream EEG from an OpenBCI Ganglion.** Pair over Bluetooth and check the packet compression used by the firmware.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected Ganglion BLE compression/packet profile
 
 Independent native decoder and GATT workflow. Physical firmware/radio acceptance pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read brain activity (EEG) once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -18,66 +33,88 @@ npm install ./release/health-codec-0.1.0.tgz
 
 For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Live Bluetooth · `profileBleDevice`
+### Brain activity (EEG) · Live Bluetooth · `profileBleDevice`
 
 #### Setup
 
-**Bluetooth** · Use Web Bluetooth on HTTPS or localhost from a button, or inject a compatible adapter.
+Choose the device from a user action. The stream names in the mapping must match the notifications selected at startup. Supply the firmware settings from the profile.
 
-Choose the device from a user action. The stream names in the mapping must match the notifications selected at startup. Supply the firmware settings from the profile. Use the signed-in wearer’s ID for `targetUserId`. This sends the profile’s start command when you connect. Omit the third argument if your device is already sending samples.
+Connecting sends the start command. Remove `{ startOnSetup: true }` if the device is already sending data.
+
+| Pass in | Where it comes from |
+| --- | --- |
+| `targetUserId` | The ID your app uses for the person who owns these readings. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { profileBleDevice } from 'health-codec/api/local/profile-ble';
 
-const sensor = profileBleDevice(
-  'ganglion',
-  { eeg: ['data'] },
-  { startOnSetup: true },
-);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ targetUserId }) {
+  const sensor = profileBleDevice(
+    'ganglion',
+    { eeg: ['data'] },
+    { startOnSetup: true },
+  );
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {
+      targetUserId,
+      connectionId: crypto.randomUUID(),
+      streams: ['data'],
+    });
 
-~~~js
-try {
-  const device = await health.start('sensor', {
-    targetUserId,
-    connectionId: crypto.randomUUID(),
-    streams: ['data'],
-  });
+    // Start task
+    const result = await device.getEeg();
 
-  const result = await device.getEeg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.eeg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `eeg`. Look for `packet`, `sequence`, `receivedTimeMs`. The connection closes after the read.
+
+Add `<button id="connect">Connect</button>` to your page. Put this below the function in the same module. Use your own user ID in place of `demo`, click Connect and choose the device. Open the browser console to see the result.
+
+~~~javascript
+document.querySelector('#connect').addEventListener('click', async () => {
+  await runSensor({ targetUserId: 'demo' });
+});
+~~~
+
+**No data?** Wake the device, check that another app is not using it, then pair from a button on HTTPS or localhost.
+
 #### Readings and data fields
 
-| While connected | `profileBleDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `packet`, `sequence`, `receivedTimeMs`, `profileId`, `stream` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()` |
-| Stream names | `eeg` |
 | `device.api` | `connection`, `bufferStats` |
 | `device.api.connection()` | `write`, `read`, `start`, `stop`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg` | `packet`, `sequence`, `receivedTimeMs`, `profileId`, `stream` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -148,9 +185,9 @@ Inspect the reader with `device.api.bufferStats()` before closing the connection
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `profileBleDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 Bluetooth streams · `data`
 
@@ -166,3 +203,56 @@ Integration ID: `ganglion`. [Full guide](../../../docs/sensors/DEVICE-PROFILES.m
 Common handles: [profileBleDevice](../../api/local-profile-ble.ts) (`health-codec/api/local/profile-ble`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Brain activity (EEG) · Live Bluetooth · Core · profileBleDevice
+
+`health-codec/api/local/profile-ble` · [Type declarations](../../../dist/api/local-profile-ble.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `profileBleDevice('ganglion', { eeg: ['data'] }, { startOnSetup: true })` | The driver to register as `sensor`. |
+| `await health.start('sensor', { targetUserId, connectionId: crypto.randomUUID(), streams: ['data'] })` | The connected `device`. Settings use `ProfileBleSetup`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `device.subscribe('eeg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('eeg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `bufferStats` |
+| `device.api.connection()` | Connection members · `write`, `read`, `start`, `stop`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  targetUserId: string;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ targetUserId }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof profileBleDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEeg']>;
+type Reply = Awaited<ReturnType<Device['getEeg']>>;
+type EegData = typeof result.data.eeg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~

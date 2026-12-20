@@ -4,6 +4,7 @@
   "name": "HaptX research ROS2 codec,common device and optional remote host",
   "kind": "integration",
   "guide": "../../../docs/haptics/HAPTX.md",
+  "quickStart": {"task":"Read glove motion and events from a research setup","needs":"Supply the supported ROS 2 messages or use a host configured with the required message definitions."},
   "routes": [
     {
       "kind": "codec",

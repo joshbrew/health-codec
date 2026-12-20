@@ -2,15 +2,37 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/NONIN.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/home-health/NONIN.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**OEM III formats 1/2/7,7500-family serial and explicit TCP bridge**
+**Read oxygen, pulse and signal quality messages.** Match the model and serial output format before choosing the reader.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+OEM III formats 1/2/7,7500-family serial and explicit TCP bridge
 
 Independent readonly packets/quality and worker/reference checks. Exact hardware, firmware and UART acceptance pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Heart rate](#setup) | Serial feed · Core | Read, subscribe, save messages |
+| [Heart rate](#option-1) | Serial feed · Core | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read heart rate once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,60 +43,74 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Serial feed. Expand the other options below for their setup and examples.
-
-### Serial feed · `noninDevice`
+### Heart rate · Serial feed · `noninDevice`
 
 #### Setup
 
-Supply `format` when creating the driver. See the [driver guide](../../../docs/home-health/NONIN.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/NONIN.md) as `setup`.
+[Find the connection settings and examples](../../../docs/home-health/NONIN.md).
 
-`format` uses `NoninFormat`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `format` | Match the output format configured on your device. `NoninFormat`. |
+| `setup` | Provide the source identity and the function that opens the selected port. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ format, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { noninDevice } from 'health-codec/local/nonin';
 
-const sensor = noninDevice(format);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ format, setup }) {
+  const sensor = noninDevice(format);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `standard4`. The connection closes after the read.
+
+To try oxygen saturation, change `device.getHeartRate()` to `device.getOxygenSaturation()` in the task. Look under `result.data.oxygenSaturation`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `noninDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `standard4` |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `standard4` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getHeartRate()`, `getOxygenSaturation()` |
-| Stream names | `heartRate`, `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate`, `oxygenSaturation` | `standard4` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -147,64 +183,88 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `noninDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>nonin7500Device · Serial feed · health-codec/local/nonin</summary>
+<a name="option-1"></a>
 
-### Serial feed · `nonin7500Device`
+<details>
+<summary>Heart rate · Serial feed · Core · nonin7500Device</summary>
+
+### Heart rate · Serial feed · `nonin7500Device`
 
 #### Setup
 
-Supply `selectedModel`, `input` when creating the driver. See the [driver guide](../../../docs/home-health/NONIN.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/home-health/NONIN.md).
 
-`selectedModel` uses `Nonin7500Model`. `input` uses `{ source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `selectedModel` | The exact model printed on the device. `Nonin7500Model`. |
+| `input` | The data or connection your app gives the driver. Include `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ selectedModel, input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { nonin7500Device } from 'health-codec/local/nonin';
 
-const sensor = nonin7500Device(selectedModel, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ selectedModel, input }) {
+  const sensor = nonin7500Device(selectedModel, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `validity`, `unit`, `token`. The connection closes after the read.
+
+To try oxygen saturation, change `device.getHeartRate()` to `device.getOxygenSaturation()` in the task. Look under `result.data.oxygenSaturation`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `nonin7500Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `validity`, `unit`, `token`, `value`, `interpretation` |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `validity`, `unit`, `token`, `value`, `interpretation` |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `length` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getHeartRate()`, `getOxygenSaturation()`, `getEvents()` |
-| Stream names | `heartRate`, `oxygenSaturation`, `events` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate`, `oxygenSaturation` | `validity`, `unit`, `token`, `value`, `interpretation` |
-| `events` | `length` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -276,6 +336,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
+[API reference and types for `nonin7500Device`](#api-2)
 
 </details>
 
@@ -497,3 +559,129 @@ The current focused run passes **78 checks**: 34 OEM protocol/lifecycle checks, 
 **Physical OEM III/7500/7500FO, actual UART/cable adapters and firmware acceptance remain pending.** Onyx II 9560, WristOx2 3150,9650, newer OEM III/HRPO, proprietary Nonin BLE GATT/cloud and additional analyzer profiles still require their own audited specifications and acceptance. The [manufacturer’s 3150 BLE feature matrix](https://www.nonin.com/wp-content/uploads/2018/10/M-18-032-01-WristOx2-3150-with-BLE-Key-FABs-Matrix.pdf) distinguishes standard PLX Continuous Measurement from proprietary pleth/PIT characteristics; this serial implementation does not turn either into an unverified BLE device profile. This increment supplies no control/alarm/medical decision system and makes no blanket Nonin model claim.
 
 Fresh offline archives pass 145 public imports and 14 HTTP hosts, including both new model workers and the existing OEM route, with zero optional backends installed. All six archives exclude vendor PDFs/binaries/runtimes/caches; credential and 80 icon hashes pass. The exact evidence path is recorded in [machine coverage](../../../evidence/coverage/nonin-coverage.json).
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Heart rate · Serial feed · Core · noninDevice
+
+`health-codec/local/nonin` · [Type declarations](../../../dist/local/nonin.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `noninDevice(format)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof noninDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  format: Parameters<typeof noninDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ format, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof noninDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'heartRate'
+  | 'oxygenSaturation'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Heart rate · Serial feed · Core · nonin7500Device</summary>
+
+`health-codec/local/nonin` · [Type declarations](../../../dist/local/nonin.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `nonin7500Device(selectedModel, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `await device.getEvents()` | `result.data.events` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  selectedModel: Parameters<typeof nonin7500Device>[0];
+  input: Parameters<typeof nonin7500Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ selectedModel, input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof nonin7500Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'heartRate'
+  | 'oxygenSaturation'
+  | 'events'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

@@ -4,6 +4,7 @@
   "name": "Bangle.js",
   "kind": "integration",
   "guide": "../../../docs/wearables/BANGLE.md",
+  "quickStart": {"task":"Plot a live pulse signal and compare it with wrist motion","needs":"Open the companion app on the watch and connect over Bluetooth."},
   "routes": [
     {
       "kind": "bluetooth",

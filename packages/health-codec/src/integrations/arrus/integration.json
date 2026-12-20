@@ -4,6 +4,7 @@
   "name": "ARRUS ultrasound RF/IQ host-output bridge",
   "kind": "integration",
   "guide": "../../../docs/imaging/ARRUS.md",
+  "quickStart": {"task":"Read ultrasound samples from a research system","needs":"Supply radio-frequency or paired I/Q data from your ARRUS application or the optional Python exporter."},
   "routes": [
     {
       "kind": "codec",

@@ -4,6 +4,7 @@
   "name": "biostrap",
   "kind": "integration",
   "guide": "../../../docs/wearables/BIOSTRAP.md",
+  "quickStart": {"task":"Review sleep, activity and heart rate from synced sessions","needs":"Use a permitted Biostrap account or a supported export. Access to raw signals depends on your plan."},
   "routes": [
     {
       "kind": "cloud",

@@ -2,15 +2,30 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/HAPTX.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/haptics/HAPTX.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected public research ROS2 messages and optional process/server**
+**Read glove motion and events from a research setup.** Supply the supported ROS 2 messages or use a host configured with the required message definitions.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected public research ROS2 messages and optional process/server
 
 Synthetic ROS clients and worker/server checks. Real ROS/driver/glove pending. Proprietary SDK/pneumatic output gated.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read events once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -23,58 +38,74 @@ Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those 
 
 For the Node ROS 2 host install rclnodejs@2.2.0, source ROS 2 and generate the matching haptx_interfaces.
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### App-supplied data · `haptxRosDevice`
+### Events · App-supplied data · `haptxRosDevice`
 
 #### Setup
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/HAPTX.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/haptics/HAPTX.md).
 
-`options` uses `HaptxRosDeviceOptions { host, sourceId, bindings }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `host`, `sourceId`, `bindings`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { haptxRosDevice } from 'health-codec/local/haptx';
 
-const sensor = haptxRosDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = haptxRosDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor');
 
-~~~js
-try {
-  const device = await health.start('sensor');
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `subscriptionId`, `bindingId`, `topic`. The connection closes after the read.
+
+To try activity, change `device.getEvents()` to `device.getActivity()` in the task. Look under `result.data.activity`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `haptxRosDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `subscriptionId`, `bindingId`, `topic`, `publisherId`, `messageType` |
+| Activity | `device.getActivity()` | `'activity'` | `result.data.activity` | `subscriptionId`, `bindingId`, `topic`, `publisherId`, `messageType` |
+| Profile or device status | `device.getProfile()` | — | `result.data.profile` | See format below |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEvents()`, `getActivity()`, `getProfile()` |
-| Stream names | `events`, `activity` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `events`, `activity` | `subscriptionId`, `bindingId`, `topic`, `publisherId`, `messageType` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -147,9 +178,9 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `haptxRosDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -427,3 +458,67 @@ The host JSON uses the configuration shown above and actual discovered bindings.
 All14 pinned records/38 fields,six message families,source/frame/clock policy,callback ownership,native process lifecycle,remote type hints,optional dependencies and package paths were reviewed. The final39 backend/boundary/server checks include real child/session/HTTP workers,parent loss,authorization revocation,retargeting denial and cleanup quarantine. Actual Edge module-worker HTTP and fresh offline two-package installation checks pass with a synthetic rclnodejs API. No real ROS/RMW/generated-message implementation,vendor driver,SDK or glove was executed. The existing47 core codec/device checks and core-only browser/worker evidence remain scoped to the pure/passive common contract.
 
 Remaining HaptX work is access/runtime-dependent:authorized proprietary SDK/version/license/ABI/model/output/stop contracts;actual generated research-interface compatibility and RMW behavior;and matching hardware/firmware/OS acceptance. The public schema does not establish a G1/DK2 driver mapping or physical pneumatic stop. These gates stay explicit while the queue advances to Actronika Skinetic.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Events · App-supplied data · Core · haptxRosDevice
+
+`health-codec/local/haptx` · [Type declarations](../../../dist/local/haptx.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `haptxRosDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor')` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEvents()` | `result.data.events` |
+| `await device.getActivity()` | `result.data.activity` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof haptxRosDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof haptxRosDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'events'
+  | 'activity'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~

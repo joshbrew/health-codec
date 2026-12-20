@@ -4,9 +4,18 @@
 
 [Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/ALIVECOR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Kardia cloud, SDK and recording access inventory**
+**Check access options for Kardia ECG recordings.** The direct account and SDK readers need approved access and a documented recording format.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Kardia cloud, SDK and recording access inventory
 
 Approval and exact data/auth/SDK contracts required. Adapter deferred.
+
+</details>
+
+This page covers access requirements. There is no device connection to run yet.
 
 ## Access requirements
 

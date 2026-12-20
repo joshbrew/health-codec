@@ -4,6 +4,7 @@
   "name": "WebXR input haptics",
   "kind": "integration",
   "guide": "../../../docs/haptics/WEBXR.md",
+  "quickStart": {"task":"Check which feedback effects an XR controller offers","needs":"Start an XR session in the browser and pass the selected input source and its actuator."},
   "routes": [
     {
       "kind": "native",

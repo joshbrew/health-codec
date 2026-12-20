@@ -2,15 +2,113 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/viatom/VIATOM.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/home-health/viatom/VIATOM.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected Wellue BLE, host links, plaintext sessions and saved recordings**
+**Read a Wellue ring live or open a supported monitor recording.** Choose your exact model and connection. The first example uses an O2Ring with the oxy2 protocol.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected Wellue BLE, host links, plaintext sessions and saved recordings
 
 126 human source labels plus38 extra SDK selections mapped. Extensive source/fixture/worker checks. Physical/firmware and encrypted-session gates remain.
 
+</details>
+
+## Quick start
+
+<details>
+<summary>Choose from 73 examples by model or task</summary>
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [O2Ring](#setup) | Device session · Core | Read, subscribe, collect samples |
+| [Recording](#option-1) | Recording or file · Core | Read, subscribe, collect samples |
+| [Ecg](#option-2) | Device session · Core | Read, subscribe, save messages |
+| [Ecg Recording](#option-3) | Recording or file · Core | Read, subscribe, collect samples |
+| [Ecg Log](#option-4) | Stored device records · Core | Read, subscribe, save messages |
+| [Pc80](#option-5) | Device session · Core | Read, subscribe, save messages |
+| [Pc80Recording](#option-6) | Recording or file · Core | Read, subscribe, save messages |
+| [Checkme Le Log](#option-7) | Stored device records · Core | Read, subscribe, save messages |
+| [Checkme Le Recording](#option-8) | Recording or file · Core | Read, subscribe, collect samples |
+| [Checkme Pod](#option-9) | Device session · Core | Read, subscribe, save messages |
+| [Checkme Pod Log](#option-10) | Stored device records · Core | Read, subscribe, save messages |
+| [Checkme Monitor](#option-11) | Device session · Core | Read, subscribe, collect samples |
+| [Checkme Pro Log](#option-12) | Stored device records · Core | Read, subscribe, save messages |
+| [Checkme Pro Live](#option-13) | Device session · Core | Read, subscribe, collect samples |
+| [Checkme Pro Recording](#option-14) | Recording or file · Core | Read, subscribe, save messages |
+| [Checkme Pro Sleep](#option-15) | Recording or file · Core | Read, subscribe, save messages |
+| [Bp2](#option-16) | Device session · Core | Read, subscribe, save messages |
+| [Bp2Recording](#option-17) | Recording or file · Core | Read, subscribe, save messages |
+| [Bp2w](#option-18) | Device session · Core | Read, subscribe, save messages |
+| [Bp2w Recording](#option-19) | Recording or file · Core | Read, subscribe, save messages |
+| [Lp Bp2w](#option-20) | Device session · Core | Read, subscribe, save messages |
+| [Lp Bp2w Index](#option-21) | Stored device records · Core | Read, subscribe, save messages |
+| [Lp Bp2w Recording](#option-22) | Recording or file · Core | Read, subscribe, collect samples |
+| [Air Bp](#option-23) | Device session · Core | Read, subscribe, save messages |
+| [Bp3](#option-24) | Device session · Core | Read, subscribe, save messages |
+| [Bp3Index](#option-25) | Stored device records · Core | Read, subscribe, save messages |
+| [Bp3Recording](#option-26) | Recording or file · Core | Read, subscribe, save messages |
+| [Bpm188](#option-27) | Device session · Core | Read, subscribe, save messages |
+| [Bpm188History](#option-28) | Recording or file · Core | Read, subscribe, save messages |
+| [Pc60](#option-29) | Device session · Core | Read, subscribe, save messages |
+| [Pc66](#option-30) | Device session · Core | Read, subscribe, save messages |
+| [Pc68](#option-31) | Device session · Core | Read, subscribe, save messages |
+| [Pc68Recording](#option-32) | Recording or file · Core | Read, subscribe, save messages |
+| [Pf Pod](#option-33) | Device session · Core | Read, subscribe, save messages |
+| [Pf10Aw1](#option-34) | Device session · Core | Read, subscribe, save messages |
+| [Pf10Aw1Recording](#option-35) | Recording or file · Core | Read, subscribe, save messages |
+| [Oxy Smart](#option-36) | Device session · Core | Read, subscribe, save messages |
+| [Sp20](#option-37) | Device session · Core | Read, subscribe, save messages |
+| [Oxy Model](#option-38) | Device session · Core | Read, subscribe, save messages |
+| [S3](#option-39) | Device session · Core | Read, subscribe, save messages |
+| [S2](#option-40) | Device session · Core | Read, subscribe, save messages |
+| [Si](#option-41) | Device session · Core | Read, subscribe, save messages |
+| [Fe60](#option-42) | Device session · Core | Read, subscribe, save messages |
+| [Oxy2Model](#option-43) | Device session · Core | Read, subscribe, save messages |
+| [Oxy2Automatic](#option-44) | Device session · Core | Read, subscribe, save messages |
+| [Oxy2Encrypted Automatic](#option-45) | Device session · Core | Read, subscribe, save messages |
+| [Oxy2Ppg Recording](#option-46) | Recording or file · Core | Read, subscribe, save messages |
+| [Oxy A5](#option-47) | Device session · Core | Read, subscribe, save messages |
+| [S3Recording](#option-48) | Recording or file · Core | Read, subscribe, save messages |
+| [S2Recording](#option-49) | Recording or file · Core | Read, subscribe, save messages |
+| [S2Sleep Recording](#option-50) | Recording or file · Core | Read, subscribe, save messages |
+| [Si Recording](#option-51) | Recording or file · Core | Read, subscribe, save messages |
+| [Ecg Model](#option-52) | Device session · Core | Read, subscribe, save messages |
+| [Pulsebit Recording](#option-53) | Recording or file · Core | Read, subscribe, save messages |
+| [Ecn](#option-54) | Device session · Core | Read, subscribe, save messages |
+| [Ecn Stream](#option-55) | Device session · Core | Read, subscribe, save messages |
+| [Aoj20a](#option-56) | Device session · Core | Read, subscribe, save messages |
+| [Ap20](#option-57) | Device session · Core | Read, subscribe, save messages |
+| [Bioland](#option-58) | Device session · Core | Read, subscribe, save messages |
+| [Pc100](#option-59) | Device session · Core | Read, subscribe, save messages |
+| [Pc300](#option-60) | Device session · Core | Read, subscribe, save messages |
+| [Poctor](#option-61) | Device session · Core | Read, subscribe, save messages |
+| [Ad5](#option-62) | Device session · Core | Read, subscribe, save messages |
+| [Md1000](#option-63) | Device session · Core | Read, subscribe, save messages |
+| [Fhr666](#option-64) | Device session · Core | Read, subscribe, save messages |
+| [Vcomin](#option-65) | Device session · Core | Read, subscribe, save messages |
+| [Vtm20f](#option-66) | Device session · Core | Read, subscribe, save messages |
+| [Lem](#option-67) | Device session · Core | Read, subscribe, save messages |
+| [Lpm311](#option-68) | Device session · Core | Read, subscribe, save messages |
+| [Ventilator](#option-69) | Device session · Core | Read, subscribe, save messages |
+| [Ventilator Statistics](#option-70) | Device session · Core | Read, subscribe, save messages |
+| [Bs1](#option-71) | Device session · Core | Read, subscribe, save messages |
+| [Bs1File](#option-72) | Recording or file · Core | Read, subscribe, save messages |
+
+</details>
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read oxygen saturation once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Wait for one batch](#wait-for-a-batch) · [Collect repeated batches](#record-numeric-samples-in-batches) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -23,61 +121,97 @@ Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those 
 
 For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Device session · Recording or file · Stored device records. Expand the other options below for their setup and examples.
-
-### Device session · `viatomDevice`
+### Oxygen saturation · Device session · `viatomDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+For an O2Ring using the oxy2 protocol, turn on the ring and select it from the Bluetooth picker. Match the name prefix to the ring. For a different model, check the [model list](../../../docs/home-health/viatom/VIATOM.md) before connecting.
 
-`input` uses `{ source, family, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `targetUserId` | The ID your app uses for the person who owns these readings. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomDevice } from 'health-codec/local/viatom';
+import { viatomGatt } from 'health-codec/local/viatom';
 
-const sensor = viatomDevice({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ targetUserId }) {
+  const family = 'oxy2';
+  const ring = await navigator.bluetooth.requestDevice({
+    filters: [{ namePrefix: 'O2' }],
+    optionalServices: [viatomGatt[family].service],
+  });
+  const input = {
+    family,
+    device: ring,
+    expectedDeviceId: ring.id,
+    source: {
+      targetUserId,
+      deviceId: ring.id,
+      connectionId: crypto.randomUUID(),
+      transport: 'web-bluetooth',
+    },
+  };
+  const sensor = viatomDevice({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `sampleIndices`, `invalid`. The connection closes after the read.
+
+Add `<button id="connect">Connect</button>` to your page. Put this below the function in the same module. Use your own user ID in place of `demo`, click Connect and choose the device. Open the browser console to see the result.
+
+~~~javascript
+document.querySelector('#connect').addEventListener('click', async () => {
+  await runSensor({ targetUserId: 'demo' });
+});
+~~~
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile`. Enable the ones you need in the first argument to `viatomDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -94,11 +228,46 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Oxygen saturation** · Each live packet has a host receipt time. Values from the same packet share it. Keep the invalid flags in the original reading for review.
+
+~~~js
+const recording = device.record('oxygenSaturation', {
+  capacity: 4096,
+  batchSize: 5,
+  maxWaitMs: 1000,
+
+  select(data, reading) {
+    const values = data.values.filter((_, i) => !data.invalid[i]);
+    if (!values.length) return;
+
+    return {
+      clockId: 'host-receipt',
+      timestampsMs: new Float64Array(values.length).fill(reading.receivedTimeMs),
+      channels: [{ key: 'oxygenSaturation', unit: data.unit, values }],
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 5 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**oxygenSaturation** · Each live packet has a host receipt time. Values from the same packet share it. Keep the invalid flags in the original reading for review.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('oxygenSaturation', {
@@ -188,64 +357,85 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. For the complete readings example, leave the loop with `break` and await the final write.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `viatomDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>viatomRecordingDevice · Recording or file · health-codec/local/viatom</summary>
+<a name="option-1"></a>
 
-### Recording or file · `viatomRecordingDevice`
+<details>
+<summary>Recording · Recording or file · Core · viatomRecordingDevice</summary>
+
+### Heart rate · Recording or file · `viatomRecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomRecordingOptions { source, family }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `source`, `family`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomRecordingDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomRecordingDevice({ heartRate: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomRecordingDevice({ heartRate: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `values`, `sampleIndices`, `invalid`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomRecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
+Your model may also support `heartRate`, `activity`, `oxygenSaturation`, `events`, `profile`. Enable the ones you need in the first argument to `viatomRecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `heartRate`, `activity`, `oxygenSaturation`, `events`, `profile` |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `bytes`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -262,11 +452,55 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Heart rate** · Use the stored sample indices and nominal interval from the file header. Keep the gaps when excluding invalid samples.
+
+~~~js
+const { timing } = device.api.connection().metadata();
+const step = timing.kind === 'device-wall-word'
+  ? timing.intervalSeconds
+  : timing.nominalInterval
+    ? timing.nominalInterval.numerator / timing.nominalInterval.denominator
+    : null;
+if (!step) throw new Error('Missing sample interval');
+
+const recording = device.record('heartRate', {
+  capacity: 4096,
+  batchSize: 10,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const indices = data.sampleIndices?.filter((_, i) => !data.invalid[i]);
+    if (!indices?.length) return;
+    const values = data.values.filter((_, i) => !data.invalid[i]);
+
+    return {
+      clockId: 'file-elapsed',
+      timestampsMs: Float64Array.from(indices, i => i * step * 1000),
+      channels: [{ key: 'heartRate', unit: data.unit, values }],
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 10 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**heartRate** · Use the stored sample indices and nominal interval from the file header. Keep the gaps when excluding invalid samples.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const { timing } = device.api.connection().metadata();
@@ -366,58 +600,85 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomRecordingDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>viatomEcgDevice · Device session · health-codec/local/viatom</summary>
+<a name="option-2"></a>
 
-### Device session · `viatomEcgDevice`
+<details>
+<summary>Ecg · Device session · Core · viatomEcgDevice</summary>
+
+### Heart electrical signal (ECG) · Device session · `viatomEcgDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ source, family, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `source`, `family`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomEcgDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomEcgDevice({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomEcgDevice({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomEcgDevice` |
-| --- | --- |
-| Metric choices by model | `ecg`, `heartRate`, `activity`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
-| `device.api` | `connection`, `stats` |
-| `device.api.connection()` | `metadata`, `read`, `getInfo`, `getConfig`, `readFile`, `stats`, `close` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | See format below |
 
 The ECG result can carry a monitor wave or an ECG wave. Check the packet variant before choosing samples or applying a scale. Keep the raw bytes.
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+Your model may also support `ecg`, `heartRate`, `activity`, `profile`. Enable the ones you need in the first argument to `viatomEcgDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
+| --- | --- |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `getInfo`, `getConfig`, `readFile`, `stats`, `close` |
+
+</details>
+
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -488,60 +749,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomEcgDevice`](#api-3)
+
 </details>
 
-<details>
-<summary>viatomEcgRecordingDevice · Recording or file · health-codec/local/viatom</summary>
+<a name="option-3"></a>
 
-### Recording or file · `viatomEcgRecordingDevice`
+<details>
+<summary>Ecg Recording · Recording or file · Core · viatomEcgRecordingDevice</summary>
+
+### Heart electrical signal (ECG) · Recording or file · `viatomEcgRecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomEcgRecordingOptions { source, family, profile, expectedVersion, expectedMagic, checksum }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `source`, `family`, `profile`, `expectedVersion`, `expectedMagic`, `checksum`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomEcgRecordingDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomEcgRecordingDevice({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomEcgRecordingDevice({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `sampleRateHz`, `invalid`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomEcgRecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `sampleRateHz`, `invalid`, `unit`, `millivolts` |
+
+Your model may also support `ecg`, `profile`. Enable the ones you need in the first argument to `viatomEcgRecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `metadata`, `bytes`, `readBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `sampleRateHz`, `invalid`, `unit`, `millivolts` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -558,11 +842,52 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Heart electrical signal (ECG)** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+
+~~~js
+let elapsedMs = 0;
+
+const recording = device.record('ecg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const { values, unit, sampleRateHz: rate } = data;
+    if (!values?.length || !rate) return;
+
+    const startTimeMs = elapsedMs;
+    elapsedMs += values.length * 1000 / rate;
+
+    return {
+      clockId: 'nominal-elapsed',
+      startTimeMs,
+      sampleRateHz: rate,
+      channels: [{ key: 'ecg', unit, values }],
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**ecg** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 let elapsedMs = 0;
@@ -659,60 +984,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomEcgRecordingDevice`](#api-4)
+
 </details>
 
-<details>
-<summary>viatomEcgLogDevice · Stored device records · health-codec/local/viatom</summary>
+<a name="option-4"></a>
 
-### Stored device records · `viatomEcgLogDevice`
+<details>
+<summary>Ecg Log · Stored device records · Core · viatomEcgLogDevice</summary>
+
+### Heart rate · Stored device records · `viatomEcgLogDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, family, expectedVersion, checksum, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `family`, `expectedVersion`, `checksum`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomEcgLogDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomEcgLogDevice({ heartRate: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomEcgLogDevice({ heartRate: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `values`, `validity`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomEcgLogDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `values`, `validity`, `unit`, `clockBasis`, `recordIndices` |
+
+Your model may also support `heartRate`, `events`, `profile`, `activity`. Enable the ones you need in the first argument to `viatomEcgLogDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `heartRate`, `events`, `profile`, `activity` |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `metadata`, `bytes`, `readBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `values`, `validity`, `unit`, `clockBasis`, `recordIndices` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -783,60 +1131,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomEcgLogDevice`](#api-5)
+
 </details>
 
-<details>
-<summary>viatomPc80Device · Device session · health-codec/local/viatom</summary>
+<a name="option-5"></a>
 
-### Device session · `viatomPc80Device`
+<details>
+<summary>Pc80 · Device session · Core · viatomPc80Device</summary>
+
+### Heart electrical signal (ECG) · Device session · `viatomPc80Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomPc80DeviceOptions { profile, source, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomPc80Device } from 'health-codec/local/viatom';
 
-const sensor = viatomPc80Device({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomPc80Device({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `unit`, `rawWords`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomPc80Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `unit`, `rawWords`, `documentedNominalRateHz`, `calibration` |
+
+Your model may also support `ecg`, `heartRate`, `events`, `profile`. Enable the ones you need in the first argument to `viatomPc80Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `heartRate`, `events`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `unit`, `rawWords`, `documentedNominalRateHz`, `calibration` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -907,60 +1278,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomPc80Device`](#api-6)
+
 </details>
 
-<details>
-<summary>viatomPc80RecordingDevice · Recording or file · health-codec/local/viatom</summary>
+<a name="option-6"></a>
 
-### Recording or file · `viatomPc80RecordingDevice`
+<details>
+<summary>Pc80Recording · Recording or file · Core · viatomPc80RecordingDevice</summary>
+
+### Heart electrical signal (ECG) · Recording or file · `viatomPc80RecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomPc80RecordingOptions { source, profile, waveCodec }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `source`, `profile`, `waveCodec`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomPc80RecordingDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomPc80RecordingDevice({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomPc80RecordingDevice({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `unit`, `clockBasis`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomPc80RecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `unit`, `clockBasis`, `rawWords`, `millivolts` |
+
+Your model may also support `ecg`, `profile`. Enable the ones you need in the first argument to `viatomPc80RecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `metadata`, `bytes`, `section`, `readBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `unit`, `clockBasis`, `rawWords`, `millivolts` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -1032,60 +1426,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomPc80RecordingDevice`](#api-7)
+
 </details>
 
-<details>
-<summary>viatomCheckmeLeLogDevice · Stored device records · health-codec/local/viatom</summary>
+<a name="option-7"></a>
 
-### Stored device records · `viatomCheckmeLeLogDevice`
+<details>
+<summary>Checkme Le Log · Stored device records · Core · viatomCheckmeLeLogDevice</summary>
+
+### Events · Stored device records · `viatomCheckmeLeLogDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomCheckmeLeLogDeviceOptions { profile, kind, checksum, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `kind`, `checksum`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomCheckmeLeLogDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomCheckmeLeLogDevice({ events: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomCheckmeLeLogDevice({ events: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `data`, `done`, `standard`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomCheckmeLeLogDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `data`, `done`, `standard` |
+
+Your model may also support `events`, `profile`. Enable the ones you need in the first argument to `viatomCheckmeLeLogDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `events`, `profile` |
-| Read once | `getEvents()` |
-| Stream names | `events` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `events` | `data`, `done`, `standard` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -1156,60 +1573,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomCheckmeLeLogDevice`](#api-8)
+
 </details>
 
-<details>
-<summary>viatomCheckmeLeRecordingDevice · Recording or file · health-codec/local/viatom</summary>
+<a name="option-8"></a>
 
-### Recording or file · `viatomCheckmeLeRecordingDevice`
+<details>
+<summary>Checkme Le Recording · Recording or file · Core · viatomCheckmeLeRecordingDevice</summary>
+
+### Heart electrical signal (ECG) · Recording or file · `viatomCheckmeLeRecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomCheckmeLeRecordingDeviceOptions { profile, checksum, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `checksum`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomCheckmeLeRecordingDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomCheckmeLeRecordingDevice({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomCheckmeLeRecordingDevice({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `sampleRateHz`, `unit`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomCheckmeLeRecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `sampleRateHz`, `unit`, `clockBasis`, `millivolts` |
+
+Your model may also support `ecg`, `heartRate`, `profile`. Enable the ones you need in the first argument to `viatomCheckmeLeRecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `heartRate`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `sampleRateHz`, `unit`, `clockBasis`, `millivolts` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -1226,11 +1666,52 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Heart electrical signal (ECG)** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+
+~~~js
+let elapsedMs = 0;
+
+const recording = device.record('ecg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const { values, unit, sampleRateHz: rate } = data;
+    if (!values?.length || !rate) return;
+
+    const startTimeMs = elapsedMs;
+    elapsedMs += values.length * 1000 / rate;
+
+    return {
+      clockId: 'nominal-elapsed',
+      startTimeMs,
+      sampleRateHz: rate,
+      channels: [{ key: 'ecg', unit, values }],
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**ecg** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 let elapsedMs = 0;
@@ -1327,60 +1808,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomCheckmeLeRecordingDevice`](#api-9)
+
 </details>
 
-<details>
-<summary>viatomCheckmePodDevice · Device session · health-codec/local/viatom</summary>
+<a name="option-9"></a>
 
-### Device session · `viatomCheckmePodDevice`
+<details>
+<summary>Checkme Pod · Device session · Core · viatomCheckmePodDevice</summary>
+
+### Heart rate · Device session · `viatomCheckmePodDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, expectedInfo, expectedDeviceId, responseCounter, sizeReplyBytes }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedInfo`, `expectedDeviceId`, `responseCounter`, `sizeReplyBytes`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomCheckmePodDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomCheckmePodDevice({ heartRate: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomCheckmePodDevice({ heartRate: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `values`, `invalid`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomCheckmePodDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `values`, `invalid`, `unit`, `clockBasis`, `probeState` |
+
+Your model may also support `heartRate`, `oxygenSaturation`, `temperature`, `ppg`, `events`, `profile`. Enable the ones you need in the first argument to `viatomCheckmePodDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `heartRate`, `oxygenSaturation`, `temperature`, `ppg`, `events`, `profile` |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `getInfo`, `metadata`, `read`, `readLog`, `close`, `stats`, `readFile`, `syncTime` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `values`, `invalid`, `unit`, `clockBasis`, `probeState` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -1451,60 +1955,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomCheckmePodDevice`](#api-10)
+
 </details>
 
-<details>
-<summary>viatomCheckmePodLogDevice · Stored device records · health-codec/local/viatom</summary>
+<a name="option-10"></a>
 
-### Stored device records · `viatomCheckmePodLogDevice`
+<details>
+<summary>Checkme Pod Log · Stored device records · Core · viatomCheckmePodLogDevice</summary>
+
+### Heart rate · Stored device records · `viatomCheckmePodLogDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomCheckmePodLogDeviceOptions { profile, checksum, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `checksum`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomCheckmePodLogDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomCheckmePodLogDevice({ heartRate: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomCheckmePodLogDevice({ heartRate: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `values`, `invalid`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomCheckmePodLogDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `values`, `invalid`, `unit`, `clockBasis`, `recordIndices` |
+
+Your model may also support `heartRate`, `temperature`, `oxygenSaturation`, `events`, `profile`. Enable the ones you need in the first argument to `viatomCheckmePodLogDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `heartRate`, `temperature`, `oxygenSaturation`, `events`, `profile` |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `values`, `invalid`, `unit`, `clockBasis`, `recordIndices` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -1575,60 +2102,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomCheckmePodLogDevice`](#api-11)
+
 </details>
 
-<details>
-<summary>viatomCheckmeMonitorDevice · Device session · health-codec/local/viatom</summary>
+<a name="option-11"></a>
 
-### Device session · `viatomCheckmeMonitorDevice`
+<details>
+<summary>Checkme Monitor · Device session · Core · viatomCheckmeMonitorDevice</summary>
+
+### Heart electrical signal (ECG) · Device session · `viatomCheckmeMonitorDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, expectedDeviceId, startup, headerByte3 }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`, `startup`, `headerByte3`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomCheckmeMonitorDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomCheckmeMonitorDevice({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomCheckmeMonitorDevice({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `sampleRateHz`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomCheckmeMonitorDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `sampleRateHz`, `unit`, `clockBasis`, `millivolts` |
+
+Your model may also support `ecg`, `ppg`, `heartRate`, `oxygenSaturation`, `events`, `profile`. Enable the ones you need in the first argument to `viatomCheckmeMonitorDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `ppg`, `heartRate`, `oxygenSaturation`, `events`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `requestStream`, `metadata`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `sampleRateHz`, `unit`, `clockBasis`, `millivolts` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -1645,11 +2195,52 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Heart electrical signal (ECG)** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+
+~~~js
+let elapsedMs = 0;
+
+const recording = device.record('ecg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const { values, unit, sampleRateHz: rate } = data;
+    if (!values?.length || !rate) return;
+
+    const startTimeMs = elapsedMs;
+    elapsedMs += values.length * 1000 / rate;
+
+    return {
+      clockId: 'nominal-elapsed',
+      startTimeMs,
+      sampleRateHz: rate,
+      channels: [{ key: 'ecg', unit, values }],
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**ecg** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 let elapsedMs = 0;
@@ -1745,60 +2336,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. For the complete readings example, leave the loop with `break` and await the final write.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomCheckmeMonitorDevice`](#api-12)
+
 </details>
 
-<details>
-<summary>viatomCheckmeProLogDevice · Stored device records · health-codec/local/viatom</summary>
+<a name="option-12"></a>
 
-### Stored device records · `viatomCheckmeProLogDevice`
+<details>
+<summary>Checkme Pro Log · Stored device records · Core · viatomCheckmeProLogDevice</summary>
+
+### Sleep · Stored device records · `viatomCheckmeProLogDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomCheckmeProLogDeviceOptions { profile, selection, checksum, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `selection`, `checksum`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomCheckmeProLogDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomCheckmeProLogDevice({ sleep: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomCheckmeProLogDevice({ sleep: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getSleep();
 
-  const result = await device.getSleep();
-
-  if (result.status === 'ok') {
-    console.log(result.data.sleep);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `sleep`. Look for `validity`, `clockBasis`, `records`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomCheckmeProLogDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Sleep | `device.getSleep()` | `'sleep'` | `result.data.sleep` | `validity`, `clockBasis`, `records`, `metric`, `recordIndices` |
+
+Your model may also support `sleep`, `heartRate`, `steps`, `activity`, `glucose`, `temperature`, `oxygenSaturation`, `bloodPressure`, `events`, `profile`. Enable the ones you need in the first argument to `viatomCheckmeProLogDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `sleep`, `heartRate`, `steps`, `activity`, `glucose`, `temperature`, `oxygenSaturation`, `bloodPressure`, `events`, `profile` |
-| Read once | `getSleep()` |
-| Stream names | `sleep` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `sleep` | `validity`, `clockBasis`, `records`, `metric`, `recordIndices` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -1869,60 +2483,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomCheckmeProLogDevice`](#api-13)
+
 </details>
 
-<details>
-<summary>viatomCheckmeProLiveDevice · Device session · health-codec/local/viatom</summary>
+<a name="option-13"></a>
 
-### Device session · `viatomCheckmeProLiveDevice`
+<details>
+<summary>Checkme Pro Live · Device session · Core · viatomCheckmeProLiveDevice</summary>
+
+### Heart electrical signal (ECG) · Device session · `viatomCheckmeProLiveDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, expectedDeviceId, startup, headerByte3 }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`, `startup`, `headerByte3`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomCheckmeProLiveDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomCheckmeProLiveDevice({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomCheckmeProLiveDevice({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `sampleRateHz`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomCheckmeProLiveDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `sampleRateHz`, `unit`, `clockBasis`, `millivolts` |
+
+Your model may also support `ecg`, `ppg`, `heartRate`, `oxygenSaturation`, `events`, `profile`. Enable the ones you need in the first argument to `viatomCheckmeProLiveDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `ppg`, `heartRate`, `oxygenSaturation`, `events`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `metadata`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `sampleRateHz`, `unit`, `clockBasis`, `millivolts` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -1939,11 +2576,52 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Heart electrical signal (ECG)** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+
+~~~js
+let elapsedMs = 0;
+
+const recording = device.record('ecg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const { values, unit, sampleRateHz: rate } = data;
+    if (!values?.length || !rate) return;
+
+    const startTimeMs = elapsedMs;
+    elapsedMs += values.length * 1000 / rate;
+
+    return {
+      clockId: 'nominal-elapsed',
+      startTimeMs,
+      sampleRateHz: rate,
+      channels: [{ key: 'ecg', unit, values }],
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**ecg** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 let elapsedMs = 0;
@@ -2039,61 +2717,95 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. For the complete readings example, leave the loop with `break` and await the final write.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomCheckmeProLiveDevice`](#api-14)
+
 </details>
 
-<details>
-<summary>viatomCheckmeProRecordingDevice · Recording or file · health-codec/local/viatom</summary>
+<a name="option-14"></a>
 
-### Recording or file · `viatomCheckmeProRecordingDevice`
+<details>
+<summary>Checkme Pro Recording · Recording or file · Core · viatomCheckmeProRecordingDevice</summary>
+
+### Choose a reading · Recording or file · `viatomCheckmeProRecordingDevice`
 
 #### Setup
 
-Supply `selected`, `input` when creating the driver. See the [driver guide](../../../docs/home-health/viatom/VIATOM.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomCheckmeProRecordingDeviceOptions { profile, checksum, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `selected` | Choose the signals to read from the selected Checkme recording. |
+| `input` | The data or connection your app gives the driver. Include `profile`, `checksum`, `source`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ selected, input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomCheckmeProRecordingDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomCheckmeProRecordingDevice(selected, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ selected, input, metric, request }) {
+  const sensor = viatomCheckmeProRecordingDevice(selected, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ selected, input, metric, request })`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomCheckmeProRecordingDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Choose the recording type first. Use the file metadata to distinguish measurement samples from summaries and sleep records.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
 
-Choose the recording type first. Use the file metadata to distinguish measurement samples from summaries and sleep records. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -2193,61 +2905,95 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomCheckmeProRecordingDevice`](#api-15)
+
 </details>
 
-<details>
-<summary>viatomCheckmeProSleepDevice · Recording or file · health-codec/local/viatom</summary>
+<a name="option-15"></a>
 
-### Recording or file · `viatomCheckmeProSleepDevice`
+<details>
+<summary>Checkme Pro Sleep · Recording or file · Core · viatomCheckmeProSleepDevice</summary>
+
+### Choose a reading · Recording or file · `viatomCheckmeProSleepDevice`
 
 #### Setup
 
-Supply `selected`, `input` when creating the driver. See the [driver guide](../../../docs/home-health/viatom/VIATOM.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomCheckmeProSleepDeviceOptions { profile, checksum, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `selected` | Choose the signals to read from the selected Checkme recording. |
+| `input` | The data or connection your app gives the driver. Include `profile`, `checksum`, `source`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ selected, input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomCheckmeProSleepDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomCheckmeProSleepDevice(selected, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ selected, input, metric, request }) {
+  const sensor = viatomCheckmeProSleepDevice(selected, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ selected, input, metric, request })`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomCheckmeProSleepDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Choose the recording type first. Use the file metadata to distinguish measurement samples from summaries and sleep records.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
 
-Choose the recording type first. Use the file metadata to distinguish measurement samples from summaries and sleep records. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -2347,60 +3093,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomCheckmeProSleepDevice`](#api-16)
+
 </details>
 
-<details>
-<summary>viatomBp2Device · Device session · health-codec/local/viatom</summary>
+<a name="option-16"></a>
 
-### Device session · `viatomBp2Device`
+<details>
+<summary>Bp2 · Device session · Core · viatomBp2Device</summary>
+
+### Heart electrical signal (ECG) · Device session · `viatomBp2Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, expectedInfo, expectedDeviceId, responseCounter, responseStatus }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedInfo`, `expectedDeviceId`, `responseCounter`, `responseStatus`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomBp2Device } from 'health-codec/local/viatom';
 
-const sensor = viatomBp2Device({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomBp2Device({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `unit`, `sampleCount`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomBp2Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `unit`, `sampleCount`, `sdkZeroMarker`, `documentedSampleRateHz` |
+
+Your model may also support `ecg`, `heartRate`, `bloodPressure`, `events`, `profile`. Enable the ones you need in the first argument to `viatomBp2Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `heartRate`, `bloodPressure`, `events`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getStatus`, `getInfo`, `getConfig`, `listFiles`, `readFile`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `unit`, `sampleCount`, `sdkZeroMarker`, `documentedSampleRateHz` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -2471,60 +3240,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomBp2Device`](#api-17)
+
 </details>
 
-<details>
-<summary>viatomBp2RecordingDevice · Recording or file · health-codec/local/viatom</summary>
+<a name="option-17"></a>
 
-### Recording or file · `viatomBp2RecordingDevice`
+<details>
+<summary>Bp2Recording · Recording or file · Core · viatomBp2RecordingDevice</summary>
+
+### Heart rate · Recording or file · `viatomBp2RecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomBp2RecordingDeviceOptions { profile, kind, expectedVersion, checksum, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `kind`, `expectedVersion`, `checksum`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomBp2RecordingDevice } from 'health-codec/local/viatom';
 
-const sensor = viatomBp2RecordingDevice({ heartRate: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomBp2RecordingDevice({ heartRate: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `values`, `sampleRateHz`, `validity`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomBp2RecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `values`, `sampleRateHz`, `validity`, `unit`, `clockBasis` |
+
+Your model may also support `heartRate`, `profile`. Enable the ones you need in the first argument to `viatomBp2RecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `heartRate`, `profile` |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `values`, `sampleRateHz`, `validity`, `unit`, `clockBasis` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -2596,60 +3388,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomBp2RecordingDevice`](#api-18)
+
 </details>
 
-<details>
-<summary>viatomBp2wDevice · Device session · health-codec/local/viatom/bp2w</summary>
+<a name="option-18"></a>
 
-### Device session · `viatomBp2wDevice`
+<details>
+<summary>Bp2w · Device session · Core · viatomBp2wDevice</summary>
+
+### Heart electrical signal (ECG) · Device session · `viatomBp2wDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, expectedInfo, expectedDeviceId, responseCounter, responseStatus }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedInfo`, `expectedDeviceId`, `responseCounter`, `responseStatus`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomBp2wDevice } from 'health-codec/local/viatom/bp2w';
 
-const sensor = viatomBp2wDevice({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomBp2wDevice({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `unit`, `sampleCount`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomBp2wDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `unit`, `sampleCount`, `sdkZeroMarker`, `documentedSampleRateHz` |
+
+Your model may also support `ecg`, `heartRate`, `bloodPressure`, `events`, `profile`. Enable the ones you need in the first argument to `viatomBp2wDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `heartRate`, `bloodPressure`, `events`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `read`, `getStatus`, `getConfig`, `readFile`, `close`, `stats`, `listFiles` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `unit`, `sampleCount`, `sdkZeroMarker`, `documentedSampleRateHz` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -2720,60 +3535,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomBp2wDevice`](#api-19)
+
 </details>
 
-<details>
-<summary>viatomBp2wRecordingDevice · Recording or file · health-codec/local/viatom/bp2w</summary>
+<a name="option-19"></a>
 
-### Recording or file · `viatomBp2wRecordingDevice`
+<details>
+<summary>Bp2w Recording · Recording or file · Core · viatomBp2wRecordingDevice</summary>
+
+### Heart rate · Recording or file · `viatomBp2wRecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomBp2wRecordingDeviceOptions { profile, kind, expectedVersion, checksum, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `kind`, `expectedVersion`, `checksum`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomBp2wRecordingDevice } from 'health-codec/local/viatom/bp2w';
 
-const sensor = viatomBp2wRecordingDevice({ heartRate: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomBp2wRecordingDevice({ heartRate: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `values`, `sampleRateHz`, `validity`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomBp2wRecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `values`, `sampleRateHz`, `validity`, `unit`, `clockBasis` |
+
+Your model may also support `heartRate`, `profile`. Enable the ones you need in the first argument to `viatomBp2wRecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `heartRate`, `profile` |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `metadata`, `close`, `bytes`, `readBlock`, `readHeartRateBlock` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `values`, `sampleRateHz`, `validity`, `unit`, `clockBasis` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -2845,60 +3683,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomBp2wRecordingDevice`](#api-20)
+
 </details>
 
-<details>
-<summary>viatomLpBp2wDevice · Device session · health-codec/local/viatom/lpbp2w</summary>
+<a name="option-20"></a>
 
-### Device session · `viatomLpBp2wDevice`
+<details>
+<summary>Lp Bp2w · Device session · Core · viatomLpBp2wDevice</summary>
+
+### Heart electrical signal (ECG) · Device session · `viatomLpBp2wDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, expectedInfo, expectedDeviceId, responseCounter, responseStatus }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedInfo`, `expectedDeviceId`, `responseCounter`, `responseStatus`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomLpBp2wDevice } from 'health-codec/local/viatom/lpbp2w';
 
-const sensor = viatomLpBp2wDevice({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomLpBp2wDevice({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `unit`, `sampleCount`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomLpBp2wDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `unit`, `sampleCount`, `sdkZeroMarker`, `documentedSampleRateHz` |
+
+Your model may also support `ecg`, `heartRate`, `bloodPressure`, `events`, `profile`. Enable the ones you need in the first argument to `viatomLpBp2wDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `heartRate`, `bloodPressure`, `events`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `read`, `getStatus`, `getConfig`, `readIndex`, `readFile`, `close`, `stats` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `unit`, `sampleCount`, `sdkZeroMarker`, `documentedSampleRateHz` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -2969,60 +3830,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomLpBp2wDevice`](#api-21)
+
 </details>
 
-<details>
-<summary>viatomLpBp2wIndexDevice · Stored device records · health-codec/local/viatom/lpbp2w</summary>
+<a name="option-21"></a>
 
-### Stored device records · `viatomLpBp2wIndexDevice`
+<details>
+<summary>Lp Bp2w Index · Stored device records · Core · viatomLpBp2wIndexDevice</summary>
+
+### Heart rate · Stored device records · `viatomLpBp2wIndexDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `Input { kind, profile, expectedVersion, expectedType, source, expectedUid }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `kind`, `profile`, `expectedVersion`, `expectedType`, `source`, `expectedUid`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomLpBp2wIndexDevice } from 'health-codec/local/viatom/lpbp2w';
 
-const sensor = viatomLpBp2wIndexDevice({ heartRate: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomLpBp2wIndexDevice({ heartRate: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `values`, `validity`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomLpBp2wIndexDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `values`, `validity`, `unit`, `clockBasis`, `origin` |
+
+Your model may also support `heartRate`, `profile`. Enable the ones you need in the first argument to `viatomLpBp2wIndexDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `heartRate`, `profile` |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `profile`, `readBlock`, `index`, `acquisition`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `values`, `validity`, `unit`, `clockBasis`, `origin` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -3093,18 +3977,30 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomLpBp2wIndexDevice`](#api-22)
+
 </details>
 
-<details>
-<summary>viatomLpBp2wRecordingDevice · Recording or file · health-codec/local/viatom/lpbp2w</summary>
+<a name="option-22"></a>
 
-### Recording or file · `viatomLpBp2wRecordingDevice`
+<details>
+<summary>Lp Bp2w Recording · Recording or file · Core · viatomLpBp2wRecordingDevice</summary>
+
+### Heart electrical signal (ECG) · Recording or file · `viatomLpBp2wRecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomLpBp2wRecordingDeviceOptions { expectedUid, profile, expectedVersion, expectedType, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `expectedUid`, `profile`, `expectedVersion`, `expectedType`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -3112,43 +4008,54 @@ import {
   viatomLpBp2wRecordingDevice,
 } from 'health-codec/local/viatom/lpbp2w';
 
-const sensor = viatomLpBp2wRecordingDevice({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomLpBp2wRecordingDevice({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `sampleRateHz`, `validity`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomLpBp2wRecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `sampleRateHz`, `validity`, `unit`, `clockBasis` |
+
+Your model may also support `ecg`, `heartRate`, `profile`. Enable the ones you need in the first argument to `viatomLpBp2wRecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `heartRate`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `sampleRateHz`, `validity`, `unit`, `clockBasis` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -3165,11 +4072,52 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Heart electrical signal (ECG)** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+
+~~~js
+let elapsedMs = 0;
+
+const recording = device.record('ecg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const { values, unit, sampleRateHz: rate } = data;
+    if (!values?.length || !rate) return;
+
+    const startTimeMs = elapsedMs;
+    elapsedMs += values.length * 1000 / rate;
+
+    return {
+      clockId: 'nominal-elapsed',
+      startTimeMs,
+      sampleRateHz: rate,
+      channels: [{ key: 'ecg', unit, values }],
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**ecg** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 let elapsedMs = 0;
@@ -3266,60 +4214,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomLpBp2wRecordingDevice`](#api-23)
+
 </details>
 
-<details>
-<summary>viatomAirBpDevice · Device session · health-codec/local/viatom/airbp</summary>
+<a name="option-23"></a>
 
-### Device session · `viatomAirBpDevice`
+<details>
+<summary>Air Bp · Device session · Core · viatomAirBpDevice</summary>
+
+### Pressure · Device session · `viatomAirBpDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, expectedInfo, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedInfo`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomAirBpDevice } from 'health-codec/local/viatom/airbp';
 
-const sensor = viatomAirBpDevice({ pressure: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomAirBpDevice({ pressure: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getPressure();
 
-  const result = await device.getPressure();
-
-  if (result.status === 'ok') {
-    console.log(result.data.pressure);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `pressure`. Look for `unit`, `kind`, `pressureRaw`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomAirBpDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Pressure | `device.getPressure()` | `'pressure'` | `result.data.pressure` | `unit`, `kind`, `pressureRaw`, `valueMmHg`, `sdkPressureMmHg` |
+
+Your model may also support `pressure`, `bloodPressure`, `heartRate`, `events`, `profile`. Enable the ones you need in the first argument to `viatomAirBpDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `pressure`, `bloodPressure`, `heartRate`, `events`, `profile` |
-| Read once | `getPressure()` |
-| Stream names | `pressure` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBattery`, `getConfig`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `pressure` | `unit`, `kind`, `pressureRaw`, `valueMmHg`, `sdkPressureMmHg` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -3390,60 +4361,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomAirBpDevice`](#api-24)
+
 </details>
 
-<details>
-<summary>viatomBp3Device · Device session · health-codec/local/viatom/bp3</summary>
+<a name="option-24"></a>
 
-### Device session · `viatomBp3Device`
+<details>
+<summary>Bp3 · Device session · Core · viatomBp3Device</summary>
+
+### Pressure · Device session · `viatomBp3Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, model, expectedInfo, expectedDeviceId, responseCounter, responseStatus }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedInfo`, `expectedDeviceId`, `responseCounter`, `responseStatus`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomBp3Device } from 'health-codec/local/viatom/bp3';
 
-const sensor = viatomBp3Device({ pressure: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomBp3Device({ pressure: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getPressure();
 
-  const result = await device.getPressure();
-
-  if (result.status === 'ok') {
-    console.log(result.data.pressure);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `pressure`. Look for `pressureRaw`, `sdkPressure`, `pressureUnit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomBp3Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Pressure | `device.getPressure()` | `'pressure'` | `result.data.pressure` | `pressureRaw`, `sdkPressure`, `pressureUnit`, `phase` |
+
+Your model may also support `pressure`, `ecg`, `heartRate`, `bloodPressure`, `events`, `profile`. Enable the ones you need in the first argument to `viatomBp3Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `pressure`, `ecg`, `heartRate`, `bloodPressure`, `events`, `profile` |
-| Read once | `getPressure()` |
-| Stream names | `pressure` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `read`, `getStatus`, `getConfig`, `getBattery`, `readIndex`, `readFile`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `pressure` | `pressureRaw`, `sdkPressure`, `pressureUnit`, `phase` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -3514,60 +4508,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomBp3Device`](#api-25)
+
 </details>
 
-<details>
-<summary>viatomBp3IndexDevice · Stored device records · health-codec/local/viatom/bp3</summary>
+<a name="option-25"></a>
 
-### Stored device records · `viatomBp3IndexDevice`
+<details>
+<summary>Bp3Index · Stored device records · Core · viatomBp3IndexDevice</summary>
+
+### Heart rate · Stored device records · `viatomBp3IndexDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `Input { kind, profile, expectedVersion, expectedType, source, expectedUid }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `kind`, `profile`, `expectedVersion`, `expectedType`, `source`, `expectedUid`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomBp3IndexDevice } from 'health-codec/local/viatom/bp3';
 
-const sensor = viatomBp3IndexDevice({ heartRate: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomBp3IndexDevice({ heartRate: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `values`, `validity`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomBp3IndexDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `values`, `validity`, `unit`, `clockBasis`, `origin` |
+
+Your model may also support `heartRate`, `profile`. Enable the ones you need in the first argument to `viatomBp3IndexDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `heartRate`, `profile` |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `profile`, `readBlock`, `index`, `acquisition`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `values`, `validity`, `unit`, `clockBasis`, `origin` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -3638,60 +4655,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomBp3IndexDevice`](#api-26)
+
 </details>
 
-<details>
-<summary>viatomBp3RecordingDevice · Recording or file · health-codec/local/viatom/bp3</summary>
+<a name="option-26"></a>
 
-### Recording or file · `viatomBp3RecordingDevice`
+<details>
+<summary>Bp3Recording · Recording or file · Core · viatomBp3RecordingDevice</summary>
+
+### Profile or device status · Recording or file · `viatomBp3RecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomBp3RecordingDeviceOptions { kind, context, profile, expectedVersion, expectedType, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `kind`, `context`, `profile`, `expectedVersion`, `expectedType`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomBp3RecordingDevice } from 'health-codec/local/viatom/bp3';
 
-const sensor = viatomBp3RecordingDevice({ profile: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomBp3RecordingDevice({ profile: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `sampleRateHz`, `clockBasis`, `samples`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomBp3RecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `sampleRateHz`, `clockBasis`, `samples`, `header`, `kind` |
+
+Your model may also support `profile`. Enable the ones you need in the first argument to `viatomBp3RecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `profile` |
-| Read once | `getProfile()` |
-| Stream names | `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `metadata`, `bytes`, `readBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `profile` | `sampleRateHz`, `clockBasis`, `samples`, `header`, `kind` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -3763,60 +4803,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomBp3RecordingDevice`](#api-27)
+
 </details>
 
-<details>
-<summary>viatomBpm188Device · Device session · health-codec/local/viatom/bpm188</summary>
+<a name="option-27"></a>
 
-### Device session · `viatomBpm188Device`
+<details>
+<summary>Bpm188 · Device session · Core · viatomBpm188Device</summary>
+
+### Pressure · Device session · `viatomBpm188Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, expectedDeviceId, expectedVersion, deviceUserId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`, `expectedVersion`, `deviceUserId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomBpm188Device } from 'health-codec/local/viatom/bpm188';
 
-const sensor = viatomBpm188Device({ pressure: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomBpm188Device({ pressure: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getPressure();
 
-  const result = await device.getPressure();
-
-  if (result.status === 'ok') {
-    console.log(result.data.pressure);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `pressure`. Look for `unit`, `kind`, `pressureRaw`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomBpm188Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Pressure | `device.getPressure()` | `'pressure'` | `result.data.pressure` | `unit`, `kind`, `pressureRaw` |
+
+Your model may also support `pressure`, `bloodPressure`, `heartRate`, `events`, `profile`. Enable the ones you need in the first argument to `viatomBpm188Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `pressure`, `bloodPressure`, `heartRate`, `events`, `profile` |
-| Read once | `getPressure()` |
-| Stream names | `pressure` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getState`, `readHistory`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `pressure` | `unit`, `kind`, `pressureRaw` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -3887,18 +4950,30 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomBpm188Device`](#api-28)
+
 </details>
 
-<details>
-<summary>viatomBpm188HistoryDevice · Recording or file · health-codec/local/viatom/bpm188</summary>
+<a name="option-28"></a>
 
-### Recording or file · `viatomBpm188HistoryDevice`
+<details>
+<summary>Bpm188History · Recording or file · Core · viatomBpm188HistoryDevice</summary>
+
+### Blood pressure · Recording or file · `viatomBpm188HistoryDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomBpm188HistoryDeviceOptions { profile, source, expectedDeviceId, expectedVersion, deviceUserId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`, `expectedVersion`, `deviceUserId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -3906,43 +4981,54 @@ import {
   viatomBpm188HistoryDevice,
 } from 'health-codec/local/viatom/bpm188';
 
-const sensor = viatomBpm188HistoryDevice({ bloodPressure: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomBpm188HistoryDevice({ bloodPressure: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getBloodPressure();
 
-  const result = await device.getBloodPressure();
-
-  if (result.status === 'ok') {
-    console.log(result.data.bloodPressure);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `bloodPressure`. Look for `records`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomBpm188HistoryDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Blood pressure | `device.getBloodPressure()` | `'bloodPressure'` | `result.data.bloodPressure` | `records` |
+
+Your model may also support `bloodPressure`, `heartRate`, `profile`. Enable the ones you need in the first argument to `viatomBpm188HistoryDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `bloodPressure`, `heartRate`, `profile` |
-| Read once | `getBloodPressure()` |
-| Stream names | `bloodPressure` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `profile`, `readBlock`, `history`, `acquisition`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `bloodPressure` | `records` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -4014,60 +5100,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomBpm188HistoryDevice`](#api-29)
+
 </details>
 
-<details>
-<summary>viatomPc60Device · Device session · health-codec/local/viatom/pc60</summary>
+<a name="option-29"></a>
 
-### Device session · `viatomPc60Device`
+<details>
+<summary>Pc60 · Device session · Core · viatomPc60Device</summary>
+
+### Oxygen saturation · Device session · `viatomPc60Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomPc60DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomPc60Device } from 'health-codec/local/viatom/pc60';
 
-const sensor = viatomPc60Device({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomPc60Device({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `invalid`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomPc60Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile`. Enable the ones you need in the first argument to `viatomPc60Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -4138,60 +5247,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomPc60Device`](#api-30)
+
 </details>
 
-<details>
-<summary>viatomPc66Device · Device session · health-codec/local/viatom/pc66</summary>
+<a name="option-30"></a>
 
-### Device session · `viatomPc66Device`
+<details>
+<summary>Pc66 · Device session · Core · viatomPc66Device</summary>
+
+### Oxygen saturation · Device session · `viatomPc66Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`, `expectedSerialPayload`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomPc66Device } from 'health-codec/local/viatom/pc66';
 
-const sensor = viatomPc66Device({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomPc66Device({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `invalid`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomPc66Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile`. Enable the ones you need in the first argument to `viatomPc66Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -4262,60 +5394,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomPc66Device`](#api-31)
+
 </details>
 
-<details>
-<summary>viatomPc68Device · Device session · health-codec/local/viatom/pc68</summary>
+<a name="option-31"></a>
 
-### Device session · `viatomPc68Device`
+<details>
+<summary>Pc68 · Device session · Core · viatomPc68Device</summary>
+
+### Oxygen saturation · Device session · `viatomPc68Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomPc68DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`, `expectedSerialPayload`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomPc68Device } from 'health-codec/local/viatom/pc68';
 
-const sensor = viatomPc68Device({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomPc68Device({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `invalid`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomPc68Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile`. Enable the ones you need in the first argument to `viatomPc68Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getSerial`, `getConfig`, `getTime`, `setStreaming`, `heartbeat`, `listFiles`, `readFile`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -4386,60 +5541,81 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomPc68Device`](#api-32)
+
 </details>
 
-<details>
-<summary>viatomPc68RecordingDevice · Recording or file · health-codec/local/viatom/pc68</summary>
+<a name="option-32"></a>
 
-### Recording or file · `viatomPc68RecordingDevice`
+<details>
+<summary>Pc68Recording · Recording or file · Core · viatomPc68RecordingDevice</summary>
+
+### Oxygen saturation · Recording or file · `viatomPc68RecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomPc68RecordingDeviceOptions`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. `ViatomPc68RecordingDeviceOptions`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomPc68RecordingDevice } from 'health-codec/local/viatom/pc68';
 
-const sensor = viatomPc68RecordingDevice({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomPc68RecordingDevice({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `validity`, `unit`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomPc68RecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `startIndex` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `profile`. Enable the ones you need in the first argument to `viatomPc68RecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `profile`, `readBlock`, `bytes`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `startIndex` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -4511,60 +5687,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomPc68RecordingDevice`](#api-33)
+
 </details>
 
-<details>
-<summary>viatomPfPodDevice · Device session · health-codec/local/viatom/pf-pod</summary>
+<a name="option-33"></a>
 
-### Device session · `viatomPfPodDevice`
+<details>
+<summary>Pf Pod · Device session · Core · viatomPfPodDevice</summary>
+
+### Oxygen saturation · Device session · `viatomPfPodDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`, `expectedSerialPayload`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomPfPodDevice } from 'health-codec/local/viatom/pf-pod';
 
-const sensor = viatomPfPodDevice({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomPfPodDevice({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `invalid`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomPfPodDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile`. Enable the ones you need in the first argument to `viatomPfPodDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -4635,60 +5834,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomPfPodDevice`](#api-34)
+
 </details>
 
-<details>
-<summary>viatomPf10Aw1Device · Device session · health-codec/local/viatom/pf10aw1</summary>
+<a name="option-34"></a>
 
-### Device session · `viatomPf10Aw1Device`
+<details>
+<summary>Pf10Aw1 · Device session · Core · viatomPf10Aw1Device</summary>
+
+### Oxygen saturation · Device session · `viatomPf10Aw1Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomPf10Aw1DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`, `responseCounter`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomPf10Aw1Device } from 'health-codec/local/viatom/pf10aw1';
 
-const sensor = viatomPf10Aw1Device({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomPf10Aw1Device({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `sampleRateHz`, `validity`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomPf10Aw1Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `sampleRateHz`, `validity`, `unit`, `clockBasis` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile`. Enable the ones you need in the first argument to `viatomPf10Aw1Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBattery`, `getConfig`, `listFiles`, `readFile`, `setStreaming`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `sampleRateHz`, `validity`, `unit`, `clockBasis` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -4759,18 +5981,30 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomPf10Aw1Device`](#api-35)
+
 </details>
 
-<details>
-<summary>viatomPf10Aw1RecordingDevice · Recording or file · health-codec/local/viatom/pf10aw1</summary>
+<a name="option-35"></a>
 
-### Recording or file · `viatomPf10Aw1RecordingDevice`
+<details>
+<summary>Pf10Aw1Recording · Recording or file · Core · viatomPf10Aw1RecordingDevice</summary>
+
+### Oxygen saturation · Recording or file · `viatomPf10Aw1RecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomPf10Aw1RecordingDeviceOptions { profile, expectedVersion, expectedFileType, expectedDeviceModel, expectedMagic, checksum, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `expectedVersion`, `expectedFileType`, `expectedDeviceModel`, `expectedMagic`, `checksum`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -4778,46 +6012,57 @@ import {
   viatomPf10Aw1RecordingDevice,
 } from 'health-codec/local/viatom/pf10aw1';
 
-const sensor = viatomPf10Aw1RecordingDevice(
-  { oxygenSaturation: true },
-  input,
-);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomPf10Aw1RecordingDevice(
+    { oxygenSaturation: true },
+    input,
+  );
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `validity`, `unit`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomPf10Aw1RecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `startIndex` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `profile`. Enable the ones you need in the first argument to `viatomPf10Aw1RecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `profile`, `readBlock`, `bytes`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `startIndex` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -4889,60 +6134,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomPf10Aw1RecordingDevice`](#api-36)
+
 </details>
 
-<details>
-<summary>viatomOxySmartDevice · Device session · health-codec/local/viatom/oxysmart</summary>
+<a name="option-36"></a>
 
-### Device session · `viatomOxySmartDevice`
+<details>
+<summary>Oxy Smart · Device session · Core · viatomOxySmartDevice</summary>
+
+### Oxygen saturation · Device session · `viatomOxySmartDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`, `expectedSerialPayload`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomOxySmartDevice } from 'health-codec/local/viatom/oxysmart';
 
-const sensor = viatomOxySmartDevice({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomOxySmartDevice({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `invalid`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomOxySmartDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile`. Enable the ones you need in the first argument to `viatomOxySmartDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -5013,60 +6281,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomOxySmartDevice`](#api-37)
+
 </details>
 
-<details>
-<summary>viatomSp20Device · Device session · health-codec/local/viatom/sp20</summary>
+<a name="option-37"></a>
 
-### Device session · `viatomSp20Device`
+<details>
+<summary>Sp20 · Device session · Core · viatomSp20Device</summary>
+
+### Oxygen saturation · Device session · `viatomSp20Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomSp20DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`, `expectedSerialPayload`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomSp20Device } from 'health-codec/local/viatom/sp20';
 
-const sensor = viatomSp20Device({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomSp20Device({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `invalid`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomSp20Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `temperature`, `events`, `profile`. Enable the ones you need in the first argument to `viatomSp20Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `temperature`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getSerial`, `getBattery`, `getConfig`, `setStreaming`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -5137,60 +6428,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomSp20Device`](#api-38)
+
 </details>
 
-<details>
-<summary>viatomOxyModelDevice · Device session · health-codec/local/viatom/oxy-models</summary>
+<a name="option-38"></a>
 
-### Device session · `viatomOxyModelDevice`
+<details>
+<summary>Oxy Model · Device session · Core · viatomOxyModelDevice</summary>
+
+### Oxygen saturation · Device session · `viatomOxyModelDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomOxyModelDeviceOptions { profile, source, model, expectedInfo, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedInfo`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomOxyModelDevice } from 'health-codec/local/viatom/oxy-models';
 
-const sensor = viatomOxyModelDevice({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomOxyModelDevice({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `sampleIndices`, `invalid`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomOxyModelDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile`. Enable the ones you need in the first argument to `viatomOxyModelDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -5261,60 +6575,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomOxyModelDevice`](#api-39)
+
 </details>
 
-<details>
-<summary>viatomS3Device · Device session · health-codec/local/viatom/oxy-s3</summary>
+<a name="option-39"></a>
 
-### Device session · `viatomS3Device`
+<details>
+<summary>S3 · Device session · Core · viatomS3Device</summary>
+
+### Oxygen saturation · Device session · `viatomS3Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`, `responseCounter`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomS3Device } from 'health-codec/local/viatom/oxy-s3';
 
-const sensor = viatomS3Device({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomS3Device({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `validity`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomS3Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile`. Enable the ones you need in the first argument to `viatomS3Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -5385,60 +6722,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomS3Device`](#api-40)
+
 </details>
 
-<details>
-<summary>viatomS2Device · Device session · health-codec/local/viatom/oxy-s2</summary>
+<a name="option-40"></a>
 
-### Device session · `viatomS2Device`
+<details>
+<summary>S2 · Device session · Core · viatomS2Device</summary>
+
+### Oxygen saturation · Device session · `viatomS2Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`, `responseCounter`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomS2Device } from 'health-codec/local/viatom/oxy-s2';
 
-const sensor = viatomS2Device({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomS2Device({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `validity`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomS2Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile`. Enable the ones you need in the first argument to `viatomS2Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -5509,60 +6869,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomS2Device`](#api-41)
+
 </details>
 
-<details>
-<summary>viatomSiDevice · Device session · health-codec/local/viatom/oxy-si</summary>
+<a name="option-41"></a>
 
-### Device session · `viatomSiDevice`
+<details>
+<summary>Si · Device session · Core · viatomSiDevice</summary>
+
+### Oxygen saturation · Device session · `viatomSiDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`, `responseCounter`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomSiDevice } from 'health-codec/local/viatom/oxy-si';
 
-const sensor = viatomSiDevice({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomSiDevice({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `validity`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomSiDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile`. Enable the ones you need in the first argument to `viatomSiDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -5633,60 +7016,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomSiDevice`](#api-42)
+
 </details>
 
-<details>
-<summary>viatomFe60Device · Device session · health-codec/local/viatom/oxy-fe60</summary>
+<a name="option-42"></a>
 
-### Device session · `viatomFe60Device`
+<details>
+<summary>Fe60 · Device session · Core · viatomFe60Device</summary>
+
+### Oxygen saturation · Device session · `viatomFe60Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomFe60DeviceOptions { profile, source, model, expectedInfo, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedInfo`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomFe60Device } from 'health-codec/local/viatom/oxy-fe60';
 
-const sensor = viatomFe60Device({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomFe60Device({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `sampleIndices`, `invalid`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomFe60Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile`. Enable the ones you need in the first argument to `viatomFe60Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -5757,18 +7163,30 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomFe60Device`](#api-43)
+
 </details>
 
-<details>
-<summary>viatomOxy2ModelDevice · Device session · health-codec/local/viatom/oxy2-models</summary>
+<a name="option-43"></a>
 
-### Device session · `viatomOxy2ModelDevice`
+<details>
+<summary>Oxy2Model · Device session · Core · viatomOxy2ModelDevice</summary>
+
+### Oxygen saturation · Device session · `viatomOxy2ModelDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomOxy2ModelDeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -5776,43 +7194,54 @@ import {
   viatomOxy2ModelDevice,
 } from 'health-codec/local/viatom/oxy2-models';
 
-const sensor = viatomOxy2ModelDevice({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomOxy2ModelDevice({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `sampleIndices`, `invalid`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomOxy2ModelDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile`. Enable the ones you need in the first argument to `viatomOxy2ModelDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg`, `getConfig` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -5883,18 +7312,30 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomOxy2ModelDevice`](#api-44)
+
 </details>
 
-<details>
-<summary>viatomOxy2AutomaticDevice · Device session · health-codec/local/viatom/oxy2-models</summary>
+<a name="option-44"></a>
 
-### Device session · `viatomOxy2AutomaticDevice`
+<details>
+<summary>Oxy2Automatic · Device session · Core · viatomOxy2AutomaticDevice</summary>
+
+### Oxygen saturation · Device session · `viatomOxy2AutomaticDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`, `responseCounter`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -5902,43 +7343,54 @@ import {
   viatomOxy2AutomaticDevice,
 } from 'health-codec/local/viatom/oxy2-models';
 
-const sensor = viatomOxy2AutomaticDevice({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomOxy2AutomaticDevice({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `validity`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomOxy2AutomaticDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile`. Enable the ones you need in the first argument to `viatomOxy2AutomaticDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -6009,18 +7461,30 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomOxy2AutomaticDevice`](#api-45)
+
 </details>
 
-<details>
-<summary>viatomOxy2EncryptedAutomaticDevice · Device session · health-codec/local/viatom/oxy2-models</summary>
+<a name="option-45"></a>
 
-### Device session · `viatomOxy2EncryptedAutomaticDevice`
+<details>
+<summary>Oxy2Encrypted Automatic · Device session · Core · viatomOxy2EncryptedAutomaticDevice</summary>
+
+### Oxygen saturation · Device session · `viatomOxy2EncryptedAutomaticDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter, authentication }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`, `responseCounter`, `authentication`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -6028,46 +7492,57 @@ import {
   viatomOxy2EncryptedAutomaticDevice,
 } from 'health-codec/local/viatom/oxy2-models';
 
-const sensor = viatomOxy2EncryptedAutomaticDevice(
-  { oxygenSaturation: true },
-  input,
-);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomOxy2EncryptedAutomaticDevice(
+    { oxygenSaturation: true },
+    input,
+  );
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `validity`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomOxy2EncryptedAutomaticDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile`. Enable the ones you need in the first argument to `viatomOxy2EncryptedAutomaticDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `stats`, `close`, `read`, `getInfo`, `setStreaming` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -6138,18 +7613,30 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomOxy2EncryptedAutomaticDevice`](#api-46)
+
 </details>
 
-<details>
-<summary>viatomOxy2PpgRecordingDevice · Recording or file · health-codec/local/viatom/oxy2-models</summary>
+<a name="option-46"></a>
 
-### Recording or file · `viatomOxy2PpgRecordingDevice`
+<details>
+<summary>Oxy2Ppg Recording · Recording or file · Core · viatomOxy2PpgRecordingDevice</summary>
+
+### Optical pulse (PPG) · Recording or file · `viatomOxy2PpgRecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomOxy2PpgRecordingDeviceOptions { source, profile, expectedVersion, expectedType }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `source`, `profile`, `expectedVersion`, `expectedType`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -6157,43 +7644,54 @@ import {
   viatomOxy2PpgRecordingDevice,
 } from 'health-codec/local/viatom/oxy2-models';
 
-const sensor = viatomOxy2PpgRecordingDevice({ ppg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomOxy2PpgRecordingDevice({ ppg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getPpg();
 
-  const result = await device.getPpg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ppg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ppg`. Look for `values`, `validity`, `unit`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomOxy2PpgRecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Optical pulse (PPG) | `device.getPpg()` | `'ppg'` | `result.data.ppg` | `values`, `validity`, `unit`, `clockBasis`, `sdkSignedValues` |
+
+Your model may also support `ppg`, `profile`. Enable the ones you need in the first argument to `viatomOxy2PpgRecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ppg`, `profile` |
-| Read once | `getPpg()` |
-| Stream names | `ppg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `bytes`, `readBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ppg` | `values`, `validity`, `unit`, `clockBasis`, `sdkSignedValues` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -6265,60 +7763,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomOxy2PpgRecordingDevice`](#api-47)
+
 </details>
 
-<details>
-<summary>viatomOxyA5Device · Device session · health-codec/local/viatom/oxy-models</summary>
+<a name="option-47"></a>
 
-### Device session · `viatomOxyA5Device`
+<details>
+<summary>Oxy A5 · Device session · Core · viatomOxyA5Device</summary>
+
+### Oxygen saturation · Device session · `viatomOxyA5Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomOxyA5Device } from 'health-codec/local/viatom/oxy-models';
 
-const sensor = viatomOxyA5Device({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomOxyA5Device({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `sampleIndices`, `invalid`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomOxyA5Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile`. Enable the ones you need in the first argument to `viatomOxyA5Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getConfig`, `getParameters`, `close`, `read`, `stats`, `getBattery`, `listFiles`, `getInfo`, `readFile`, `getRawPpg` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -6389,60 +7910,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomOxyA5Device`](#api-48)
+
 </details>
 
-<details>
-<summary>viatomS3RecordingDevice · Recording or file · health-codec/local/viatom/oxy-s3</summary>
+<a name="option-48"></a>
 
-### Recording or file · `viatomS3RecordingDevice`
+<details>
+<summary>S3Recording · Recording or file · Core · viatomS3RecordingDevice</summary>
+
+### Sleep · Recording or file · `viatomS3RecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomS3RecordingDeviceOptions { profile, expectedVersion, expectedType, layout, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `expectedVersion`, `expectedType`, `layout`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomS3RecordingDevice } from 'health-codec/local/viatom/oxy-s3';
 
-const sensor = viatomS3RecordingDevice({ sleep: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomS3RecordingDevice({ sleep: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getSleep();
 
-  const result = await device.getSleep();
-
-  if (result.status === 'ok') {
-    console.log(result.data.sleep);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `sleep`. Look for `samples`, `summary`, `interpretation`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomS3RecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Sleep | `device.getSleep()` | `'sleep'` | `result.data.sleep` | `samples`, `summary`, `interpretation` |
+
+Your model may also support `sleep`, `oxygenSaturation`, `heartRate`, `activity`, `profile`. Enable the ones you need in the first argument to `viatomS3RecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `sleep`, `oxygenSaturation`, `heartRate`, `activity`, `profile` |
-| Read once | `getSleep()` |
-| Stream names | `sleep` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `metadata`, `bytes`, `readBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `sleep` | `samples`, `summary`, `interpretation` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -6514,60 +8058,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomS3RecordingDevice`](#api-49)
+
 </details>
 
-<details>
-<summary>viatomS2RecordingDevice · Recording or file · health-codec/local/viatom/oxy-s2</summary>
+<a name="option-49"></a>
 
-### Recording or file · `viatomS2RecordingDevice`
+<details>
+<summary>S2Recording · Recording or file · Core · viatomS2RecordingDevice</summary>
+
+### Oxygen saturation · Recording or file · `viatomS2RecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomS2RecordingDeviceOptions { profile, expectedVersion, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `expectedVersion`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomS2RecordingDevice } from 'health-codec/local/viatom/oxy-s2';
 
-const sensor = viatomS2RecordingDevice({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomS2RecordingDevice({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `sampleIndices`, `invalid`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomS2RecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `activity`, `profile`. Enable the ones you need in the first argument to `viatomS2RecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `activity`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `bytes`, `readBlock`, `acquisition`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -6639,18 +8206,30 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomS2RecordingDevice`](#api-50)
+
 </details>
 
-<details>
-<summary>viatomS2SleepRecordingDevice · Recording or file · health-codec/local/viatom/oxy-s2</summary>
+<a name="option-50"></a>
 
-### Recording or file · `viatomS2SleepRecordingDevice`
+<details>
+<summary>S2Sleep Recording · Recording or file · Core · viatomS2SleepRecordingDevice</summary>
+
+### Sleep · Recording or file · `viatomS2SleepRecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomS2SleepRecordingDeviceOptions { profile, expectedVersion, expectedType, layout, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `expectedVersion`, `expectedType`, `layout`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -6658,43 +8237,54 @@ import {
   viatomS2SleepRecordingDevice,
 } from 'health-codec/local/viatom/oxy-s2';
 
-const sensor = viatomS2SleepRecordingDevice({ sleep: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomS2SleepRecordingDevice({ sleep: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getSleep();
 
-  const result = await device.getSleep();
-
-  if (result.status === 'ok') {
-    console.log(result.data.sleep);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `sleep`. Look for `samples`, `summary`, `interpretation`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomS2SleepRecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Sleep | `device.getSleep()` | `'sleep'` | `result.data.sleep` | `samples`, `summary`, `interpretation` |
+
+Your model may also support `sleep`, `oxygenSaturation`, `heartRate`, `activity`, `profile`. Enable the ones you need in the first argument to `viatomS2SleepRecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `sleep`, `oxygenSaturation`, `heartRate`, `activity`, `profile` |
-| Read once | `getSleep()` |
-| Stream names | `sleep` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `metadata`, `bytes`, `readBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `sleep` | `samples`, `summary`, `interpretation` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -6766,60 +8356,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomS2SleepRecordingDevice`](#api-51)
+
 </details>
 
-<details>
-<summary>viatomSiRecordingDevice · Recording or file · health-codec/local/viatom/oxy-si</summary>
+<a name="option-51"></a>
 
-### Recording or file · `viatomSiRecordingDevice`
+<details>
+<summary>Si Recording · Recording or file · Core · viatomSiRecordingDevice</summary>
+
+### Oxygen saturation · Recording or file · `viatomSiRecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomSiRecordingDeviceOptions { profile, expectedVersion, source, model }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `expectedVersion`, `source`, `model`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomSiRecordingDevice } from 'health-codec/local/viatom/oxy-si';
 
-const sensor = viatomSiRecordingDevice({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomSiRecordingDevice({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `sampleIndices`, `invalid`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomSiRecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `activity`, `profile`. Enable the ones you need in the first argument to `viatomSiRecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `activity`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `bytes`, `readBlock`, `acquisition`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -6891,58 +8504,85 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomSiRecordingDevice`](#api-52)
+
 </details>
 
-<details>
-<summary>viatomEcgModelDevice · Device session · health-codec/local/viatom/ecg-models</summary>
+<a name="option-52"></a>
 
-### Device session · `viatomEcgModelDevice`
+<details>
+<summary>Ecg Model · Device session · Core · viatomEcgModelDevice</summary>
+
+### Heart electrical signal (ECG) · Device session · `viatomEcgModelDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, model, expectedSerial, expectedDeviceId, expectedBranch, expectedFirmware }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedSerial`, `expectedDeviceId`, `expectedBranch`, `expectedFirmware`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomEcgModelDevice } from 'health-codec/local/viatom/ecg-models';
 
-const sensor = viatomEcgModelDevice({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomEcgModelDevice({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomEcgModelDevice` |
-| --- | --- |
-| Metric choices by model | `ecg`, `heartRate`, `activity`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
-| `device.api` | `connection`, `stats` |
-| `device.api.connection()` | `metadata`, `read`, `getInfo`, `getConfig`, `readFile`, `stats`, `close` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | See format below |
 
 The ECG result can carry a monitor wave or an ECG wave. Check the packet variant before choosing samples or applying a scale. Keep the raw bytes.
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+Your model may also support `ecg`, `heartRate`, `activity`, `profile`. Enable the ones you need in the first argument to `viatomEcgModelDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
+| --- | --- |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `getInfo`, `getConfig`, `readFile`, `stats`, `close` |
+
+</details>
+
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -7013,18 +8653,30 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomEcgModelDevice`](#api-53)
+
 </details>
 
-<details>
-<summary>viatomPulsebitRecordingDevice · Recording or file · health-codec/local/viatom/pulsebit</summary>
+<a name="option-53"></a>
 
-### Recording or file · `viatomPulsebitRecordingDevice`
+<details>
+<summary>Pulsebit Recording · Recording or file · Core · viatomPulsebitRecordingDevice</summary>
+
+### Heart electrical signal (ECG) · Recording or file · `viatomPulsebitRecordingDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomPulsebitRecordingDeviceOptions { profile, model, checksum, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `model`, `checksum`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -7032,43 +8684,54 @@ import {
   viatomPulsebitRecordingDevice,
 } from 'health-codec/local/viatom/pulsebit';
 
-const sensor = viatomPulsebitRecordingDevice({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomPulsebitRecordingDevice({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `validity`, `unit`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomPulsebitRecordingDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `validity`, `unit`, `clockBasis`, `millivolts` |
+
+Your model may also support `ecg`, `heartRate`, `profile`. Enable the ones you need in the first argument to `viatomPulsebitRecordingDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `heartRate`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `validity`, `unit`, `clockBasis`, `millivolts` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -7140,60 +8803,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `viatomPulsebitRecordingDevice`](#api-54)
+
 </details>
 
-<details>
-<summary>viatomEcnDevice · Device session · health-codec/local/viatom/ecn</summary>
+<a name="option-54"></a>
 
-### Device session · `viatomEcnDevice`
+<details>
+<summary>Ecn · Device session · Core · viatomEcnDevice</summary>
+
+### Heart electrical signal (ECG) · Device session · `viatomEcnDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, expectedDeviceId, responseCounter }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`, `responseCounter`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomEcnDevice } from 'health-codec/local/viatom/ecn';
 
-const sensor = viatomEcnDevice({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomEcnDevice({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `channels`, `sampleRateHz`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomEcnDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `channels`, `sampleRateHz`, `unit`, `pointsPerChannel` |
+
+Your model may also support `ecg`, `activity`, `events`, `profile`. Enable the ones you need in the first argument to `viatomEcnDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `activity`, `events`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getCollectData`, `getState`, `getDiagnosisResult`, `listFiles`, `readFile`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `channels`, `sampleRateHz`, `unit`, `pointsPerChannel` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -7264,60 +8950,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomEcnDevice`](#api-55)
+
 </details>
 
-<details>
-<summary>viatomEcnStreamDevice · Device session · health-codec/local/viatom/ecn</summary>
+<a name="option-55"></a>
 
-### Device session · `viatomEcnStreamDevice`
+<details>
+<summary>Ecn Stream · Device session · Core · viatomEcnStreamDevice</summary>
+
+### Heart electrical signal (ECG) · Device session · `viatomEcnStreamDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, expectedDeviceId, responseCounter }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`, `responseCounter`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomEcnStreamDevice } from 'health-codec/local/viatom/ecn';
 
-const sensor = viatomEcnStreamDevice({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomEcnStreamDevice({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `channels`, `sampleRateHz`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomEcnStreamDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `channels`, `sampleRateHz`, `unit`, `pointsPerChannel` |
+
+Your model may also support `ecg`, `activity`, `events`, `profile`. Enable the ones you need in the first argument to `viatomEcnStreamDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `activity`, `events`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `startRtData`, `stopRtData`, `startCollect`, `stopCollect`, `stats`, `close`, `listFiles`, `readFile`, `getState`, `getDiagnosisResult` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `channels`, `sampleRateHz`, `unit`, `pointsPerChannel` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -7388,60 +9097,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomEcnStreamDevice`](#api-56)
+
 </details>
 
-<details>
-<summary>viatomAoj20aDevice · Device session · health-codec/local/viatom/aoj20a</summary>
+<a name="option-56"></a>
 
-### Device session · `viatomAoj20aDevice`
+<details>
+<summary>Aoj20a · Device session · Core · viatomAoj20aDevice</summary>
+
+### Temperature · Device session · `viatomAoj20aDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `{ profile, source, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomAoj20aDevice } from 'health-codec/local/viatom/aoj20a';
 
-const sensor = viatomAoj20aDevice({ temperature: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomAoj20aDevice({ temperature: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getTemperature();
 
-  const result = await device.getTemperature();
-
-  if (result.status === 'ok') {
-    console.log(result.data.temperature);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `temperature`. Look for `kind`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomAoj20aDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Temperature | `device.getTemperature()` | `'temperature'` | `result.data.temperature` | `kind` |
+
+Your model may also support `temperature`, `events`, `profile`. Enable the ones you need in the first argument to `viatomAoj20aDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `temperature`, `events`, `profile` |
-| Read once | `getTemperature()` |
-| Stream names | `temperature` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `read`, `requestTemperature`, `readHistory`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `temperature` | `kind` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -7512,60 +9244,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomAoj20aDevice`](#api-57)
+
 </details>
 
-<details>
-<summary>viatomAp20Device · Device session · health-codec/local/viatom/ap20</summary>
+<a name="option-57"></a>
 
-### Device session · `viatomAp20Device`
+<details>
+<summary>Ap20 · Device session · Core · viatomAp20Device</summary>
+
+### Oxygen saturation · Device session · `viatomAp20Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomAp20DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`, `expectedSerialPayload`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomAp20Device } from 'health-codec/local/viatom/ap20';
 
-const sensor = viatomAp20Device({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomAp20Device({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `invalid`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomAp20Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `respiration`, `events`, `profile`. Enable the ones you need in the first argument to `viatomAp20Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `respiration`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getSerial`, `getBattery`, `getConfig`, `setStreaming`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -7636,60 +9391,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomAp20Device`](#api-58)
+
 </details>
 
-<details>
-<summary>viatomBiolandDevice · Device session · health-codec/local/viatom/bioland</summary>
+<a name="option-58"></a>
 
-### Device session · `viatomBiolandDevice`
+<details>
+<summary>Bioland · Device session · Core · viatomBiolandDevice</summary>
+
+### Glucose · Device session · `viatomBiolandDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomBiolandDeviceOptions { profile, source, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomBiolandDevice } from 'health-codec/local/viatom/bioland';
 
-const sensor = viatomBiolandDevice({ glucose: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomBiolandDevice({ glucose: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getGlucose();
 
-  const result = await device.getGlucose();
-
-  if (result.status === 'ok') {
-    console.log(result.data.glucose);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `glucose`. Look for `kind`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomBiolandDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Glucose | `device.getGlucose()` | `'glucose'` | `result.data.glucose` | `kind` |
+
+Your model may also support `glucose`, `events`, `profile`. Enable the ones you need in the first argument to `viatomBiolandDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `glucose`, `events`, `profile` |
-| Read once | `getGlucose()` |
-| Stream names | `glucose` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getGlucose`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `glucose` | `kind` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -7760,60 +9538,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomBiolandDevice`](#api-59)
+
 </details>
 
-<details>
-<summary>viatomPc100Device · Device session · health-codec/local/viatom/pc100</summary>
+<a name="option-59"></a>
 
-### Device session · `viatomPc100Device`
+<details>
+<summary>Pc100 · Device session · Core · viatomPc100Device</summary>
+
+### Blood pressure · Device session · `viatomPc100Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomPc100DeviceOptions { profile, source, expectedDeviceId, expectedInfoPayload, expectedIdentityPayload, expectedNativeIdPayload }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`, `expectedInfoPayload`, `expectedIdentityPayload`, `expectedNativeIdPayload`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomPc100Device } from 'health-codec/local/viatom/pc100';
 
-const sensor = viatomPc100Device({ bloodPressure: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomPc100Device({ bloodPressure: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getBloodPressure();
 
-  const result = await device.getBloodPressure();
-
-  if (result.status === 'ok') {
-    console.log(result.data.bloodPressure);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `bloodPressure`. Look for `kind`, `flagsRaw`, `extensions`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomPc100Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Blood pressure | `device.getBloodPressure()` | `'bloodPressure'` | `result.data.bloodPressure` | `kind`, `flagsRaw`, `extensions` |
+
+Your model may also support `bloodPressure`, `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile`. Enable the ones you need in the first argument to `viatomPc100Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `bloodPressure`, `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
-| Read once | `getBloodPressure()` |
-| Stream names | `bloodPressure` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBpUnit`, `startBloodPressure`, `stopBloodPressure`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `bloodPressure` | `kind`, `flagsRaw`, `extensions` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -7884,60 +9685,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomPc100Device`](#api-60)
+
 </details>
 
-<details>
-<summary>viatomPc300Device · Device session · health-codec/local/viatom/pc300</summary>
+<a name="option-60"></a>
 
-### Device session · `viatomPc300Device`
+<details>
+<summary>Pc300 · Device session · Core · viatomPc300Device</summary>
+
+### Heart electrical signal (ECG) · Device session · `viatomPc300Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomPc300DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, expectedIdentityPayload, expectedNativeIdPayload, infoEdition }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`, `expectedInfoPayload`, `expectedIdentityPayload`, `expectedNativeIdPayload`, `infoEdition`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomPc300Device } from 'health-codec/local/viatom/pc300';
 
-const sensor = viatomPc300Device({ ecg: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomPc300Device({ ecg: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `values`, `unit`, `clockBasis`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomPc300Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `values`, `unit`, `clockBasis`, `kind`, `startIndex` |
+
+Your model may also support `ecg`, `glucose`, `temperature`, `bloodPressure`, `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile`. Enable the ones you need in the first argument to `viatomPc300Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `ecg`, `glucose`, `temperature`, `bloodPressure`, `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
-| Read once | `getEcg()` |
-| Stream names | `ecg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBpMode`, `setBpMode`, `getTempMode`, `setTempMode`, `getGlucometerType`, `getEcgStatus`, `startEcg`, `stopEcg`, `startBloodPressure`, `stopBloodPressure`, `setEcgDigit`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg` | `values`, `unit`, `clockBasis`, `kind`, `startIndex` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -8008,60 +9832,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomPc300Device`](#api-61)
+
 </details>
 
-<details>
-<summary>viatomPoctorDevice · Device session · health-codec/local/viatom/poctor</summary>
+<a name="option-61"></a>
 
-### Device session · `viatomPoctorDevice`
+<details>
+<summary>Poctor · Device session · Core · viatomPoctorDevice</summary>
+
+### Glucose · Device session · `viatomPoctorDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomPoctorDeviceOptions { profile, source, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomPoctorDevice } from 'health-codec/local/viatom/poctor';
 
-const sensor = viatomPoctorDevice({ glucose: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomPoctorDevice({ glucose: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getGlucose();
 
-  const result = await device.getGlucose();
-
-  if (result.status === 'ok') {
-    console.log(result.data.glucose);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `glucose`. Look for `unit`, `kind`, `text`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomPoctorDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Glucose | `device.getGlucose()` | `'glucose'` | `result.data.glucose` | `unit`, `kind`, `text`, `fields`, `layout` |
+
+Your model may also support `glucose`, `events`, `profile`. Enable the ones you need in the first argument to `viatomPoctorDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `glucose`, `events`, `profile` |
-| Read once | `getGlucose()` |
-| Stream names | `glucose` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `glucose` | `unit`, `kind`, `text`, `fields`, `layout` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -8132,60 +9979,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomPoctorDevice`](#api-62)
+
 </details>
 
-<details>
-<summary>viatomAd5Device · Device session · health-codec/local/viatom/ad5</summary>
+<a name="option-62"></a>
 
-### Device session · `viatomAd5Device`
+<details>
+<summary>Ad5 · Device session · Core · viatomAd5Device</summary>
+
+### Heart rate · Device session · `viatomAd5Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomAd5DeviceOptions { profile, source, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomAd5Device } from 'health-codec/local/viatom/ad5';
 
-const sensor = viatomAd5Device({ heartRate: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomAd5Device({ heartRate: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `values`, `channels`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomAd5Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `values`, `channels`, `unit`, `clockBasis`, `parameters` |
+
+Your model may also support `heartRate`, `events`, `profile`. Enable the ones you need in the first argument to `viatomAd5Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `heartRate`, `events`, `profile` |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `startRealtime`, `stopRealtime`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `values`, `channels`, `unit`, `clockBasis`, `parameters` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -8256,60 +10126,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomAd5Device`](#api-63)
+
 </details>
 
-<details>
-<summary>viatomMd1000Device · Device session · health-codec/local/viatom/md1000</summary>
+<a name="option-63"></a>
 
-### Device session · `viatomMd1000Device`
+<details>
+<summary>Md1000 · Device session · Core · viatomMd1000Device</summary>
+
+### Heart rate · Device session · `viatomMd1000Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomMd1000DeviceOptions { profile, source, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomMd1000Device } from 'health-codec/local/viatom/md1000';
 
-const sensor = viatomMd1000Device({ heartRate: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomMd1000Device({ heartRate: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `values`, `channels`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomMd1000Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `values`, `channels`, `unit`, `clockBasis`, `parameters` |
+
+Your model may also support `heartRate`, `events`, `profile`. Enable the ones you need in the first argument to `viatomMd1000Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `heartRate`, `events`, `profile` |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `startRealtime`, `stopRealtime`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `values`, `channels`, `unit`, `clockBasis`, `parameters` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -8380,60 +10273,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomMd1000Device`](#api-64)
+
 </details>
 
-<details>
-<summary>viatomFhr666Device · Device session · health-codec/local/viatom/fhr666</summary>
+<a name="option-64"></a>
 
-### Device session · `viatomFhr666Device`
+<details>
+<summary>Fhr666 · Device session · Core · viatomFhr666Device</summary>
+
+### Heart rate · Device session · `viatomFhr666Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomFhr666DeviceOptions { profile, source, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomFhr666Device } from 'health-codec/local/viatom/fhr666';
 
-const sensor = viatomFhr666Device({ heartRate: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomFhr666Device({ heartRate: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `values`, `unit`, `clockBasis`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomFhr666Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `values`, `unit`, `clockBasis`, `parameters`, `documentedNominalRateHz` |
+
+Your model may also support `heartRate`, `audio`, `events`, `profile`. Enable the ones you need in the first argument to `viatomFhr666Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `heartRate`, `audio`, `events`, `profile` |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `values`, `unit`, `clockBasis`, `parameters`, `documentedNominalRateHz` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -8504,60 +10420,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomFhr666Device`](#api-65)
+
 </details>
 
-<details>
-<summary>viatomVcominDevice · Device session · health-codec/local/viatom/vcomin</summary>
+<a name="option-65"></a>
 
-### Device session · `viatomVcominDevice`
+<details>
+<summary>Vcomin · Device session · Core · viatomVcominDevice</summary>
+
+### Heart rate · Device session · `viatomVcominDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomVcominDeviceOptions { profile, source, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomVcominDevice } from 'health-codec/local/viatom/vcomin';
 
-const sensor = viatomVcominDevice({ heartRate: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomVcominDevice({ heartRate: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `values`, `unit`, `clockBasis`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomVcominDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `values`, `unit`, `clockBasis`, `sourceField`, `parameters` |
+
+Your model may also support `heartRate`, `events`, `profile`. Enable the ones you need in the first argument to `viatomVcominDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `heartRate`, `events`, `profile` |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `values`, `unit`, `clockBasis`, `sourceField`, `parameters` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -8628,60 +10567,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomVcominDevice`](#api-66)
+
 </details>
 
-<details>
-<summary>viatomVtm20fDevice · Device session · health-codec/local/viatom/vtm20f</summary>
+<a name="option-66"></a>
 
-### Device session · `viatomVtm20fDevice`
+<details>
+<summary>Vtm20f · Device session · Core · viatomVtm20fDevice</summary>
+
+### Oxygen saturation · Device session · `viatomVtm20fDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomVtm20fDeviceOptions { profile, source, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomVtm20fDevice } from 'health-codec/local/viatom/vtm20f';
 
-const sensor = viatomVtm20fDevice({ oxygenSaturation: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomVtm20fDevice({ oxygenSaturation: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getOxygenSaturation();
 
-  const result = await device.getOxygenSaturation();
-
-  if (result.status === 'ok') {
-    console.log(result.data.oxygenSaturation);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `oxygenSaturation`. Look for `values`, `invalid`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomVtm20fDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Oxygen saturation | `device.getOxygenSaturation()` | `'oxygenSaturation'` | `result.data.oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
+Your model may also support `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile`. Enable the ones you need in the first argument to `viatomVtm20fDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
-| Read once | `getOxygenSaturation()` |
-| Stream names | `oxygenSaturation` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `readBatch`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -8752,60 +10714,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomVtm20fDevice`](#api-67)
+
 </details>
 
-<details>
-<summary>viatomLemDevice · Device session · health-codec/local/viatom/lem</summary>
+<a name="option-67"></a>
 
-### Device session · `viatomLemDevice`
+<details>
+<summary>Lem · Device session · Core · viatomLemDevice</summary>
+
+### Events · Device session · `viatomLemDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomLemDeviceOptions { profile, source, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomLemDevice } from 'health-codec/local/viatom/lem';
 
-const sensor = viatomLemDevice({ events: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomLemDevice({ events: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `data`, `done`, `standard`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomLemDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `data`, `done`, `standard` |
+
+Your model may also support `events`, `profile`. Enable the ones you need in the first argument to `viatomLemDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `events`, `profile` |
-| Read once | `getEvents()` |
-| Stream names | `events` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `getInfo`, `getBattery`, `read`, `readBatch`, `metadata`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `events` | `data`, `done`, `standard` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -8876,60 +10861,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomLemDevice`](#api-68)
+
 </details>
 
-<details>
-<summary>viatomLpm311Device · Device session · health-codec/local/viatom/lpm311</summary>
+<a name="option-68"></a>
 
-### Device session · `viatomLpm311Device`
+<details>
+<summary>Lpm311 · Device session · Core · viatomLpm311Device</summary>
+
+### Lipids · Device session · `viatomLpm311Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomLpm311DeviceOptions { profile, source, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomLpm311Device } from 'health-codec/local/viatom/lpm311';
 
-const sensor = viatomLpm311Device({ lipids: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomLpm311Device({ lipids: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getLipids();
 
-  const result = await device.getLipids();
-
-  if (result.status === 'ok') {
-    console.log(result.data.lipids);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `lipids`. Look for `unit`, `kind`, `dateText`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomLpm311Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Lipids | `device.getLipids()` | `'lipids'` | `result.data.lipids` | `unit`, `kind`, `dateText`, `calendar`, `reservedRaw` |
+
+Your model may also support `lipids`, `events`, `profile`. Enable the ones you need in the first argument to `viatomLpm311Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `lipids`, `events`, `profile` |
-| Read once | `getLipids()` |
-| Stream names | `lipids` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `requestData`, `read`, `readBatch`, `metadata`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `lipids` | `unit`, `kind`, `dateText`, `calendar`, `reservedRaw` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -9000,18 +11008,30 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomLpm311Device`](#api-69)
+
 </details>
 
-<details>
-<summary>viatomVentilatorDevice · Device session · health-codec/local/viatom/ventilator</summary>
+<a name="option-69"></a>
 
-### Device session · `viatomVentilatorDevice`
+<details>
+<summary>Ventilator · Device session · Core · viatomVentilatorDevice</summary>
+
+### Respiration · Device session · `viatomVentilatorDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomVentilatorDeviceOptions { profile, source, model, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `model`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -9019,43 +11039,54 @@ import {
   viatomVentilatorDevice,
 } from 'health-codec/local/viatom/ventilator';
 
-const sensor = viatomVentilatorDevice({ respiration: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomVentilatorDevice({ respiration: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getRespiration();
 
-  const result = await device.getRespiration();
-
-  if (result.status === 'ok') {
-    console.log(result.data.respiration);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `respiration`. Look for `values`, `kind`, `words`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomVentilatorDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Respiration | `device.getRespiration()` | `'respiration'` | `result.data.respiration` | `values`, `kind`, `words`, `sdkValues`, `pressureUnit` |
+
+Your model may also support `respiration`, `heartRate`, `oxygenSaturation`, `events`, `profile`. Enable the ones you need in the first argument to `viatomVentilatorDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `respiration`, `heartRate`, `oxygenSaturation`, `events`, `profile` |
-| Read once | `getRespiration()` |
-| Stream names | `respiration` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `getFileList`, `readFile`, `readStatisticsFile`, `getInfo`, `getVersionInfo`, `getSystemSetting`, `getMeasureSetting`, `getVentilationSetting`, `getWarningSetting`, `getRtParam`, `getRtState`, `read`, `readBatch`, `metadata`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `respiration` | `values`, `kind`, `words`, `sdkValues`, `pressureUnit` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -9126,18 +11157,28 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomVentilatorDevice`](#api-70)
+
 </details>
 
-<details>
-<summary>viatomVentilatorStatisticsDevice · Device session · health-codec/local/viatom/ventilator</summary>
+<a name="option-70"></a>
 
-### Device session · `viatomVentilatorStatisticsDevice`
+<details>
+<summary>Ventilator Statistics · Device session · Core · viatomVentilatorStatisticsDevice</summary>
+
+### Respiration · Device session · `viatomVentilatorStatisticsDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomVentilatorStatisticsDeviceOptions`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. `ViatomVentilatorStatisticsDeviceOptions`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -9145,43 +11186,54 @@ import {
   viatomVentilatorStatisticsDevice,
 } from 'health-codec/local/viatom/ventilator';
 
-const sensor = viatomVentilatorStatisticsDevice({ respiration: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomVentilatorStatisticsDevice({ respiration: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getRespiration();
 
-  const result = await device.getRespiration();
-
-  if (result.status === 'ok') {
-    console.log(result.data.respiration);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `respiration`. Look for `kind`, `layout`, `fileVersionRaw`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomVentilatorStatisticsDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Respiration | `device.getRespiration()` | `'respiration'` | `result.data.respiration` | `kind`, `layout`, `fileVersionRaw`, `fileTypeRaw`, `summary` |
+
+Your model may also support `respiration`, `heartRate`, `oxygenSaturation`, `profile`. Enable the ones you need in the first argument to `viatomVentilatorStatisticsDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `respiration`, `heartRate`, `oxygenSaturation`, `profile` |
-| Read once | `getRespiration()` |
-| Stream names | `respiration` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `respiration` | `kind`, `layout`, `fileVersionRaw`, `fileTypeRaw`, `summary` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -9252,60 +11304,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomVentilatorStatisticsDevice`](#api-71)
+
 </details>
 
-<details>
-<summary>viatomBs1Device · Device session · health-codec/local/viatom/bbsm-bs1</summary>
+<a name="option-71"></a>
 
-### Device session · `viatomBs1Device`
+<details>
+<summary>Bs1 · Device session · Core · viatomBs1Device</summary>
+
+### Respiration · Device session · `viatomBs1Device`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomBs1DeviceOptions { profile, source, expectedDeviceId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `profile`, `source`, `expectedDeviceId`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomBs1Device } from 'health-codec/local/viatom/bbsm-bs1';
 
-const sensor = viatomBs1Device({ respiration: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomBs1Device({ respiration: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getRespiration();
 
-  const result = await device.getRespiration();
-
-  if (result.status === 'ok') {
-    console.log(result.data.respiration);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `respiration`. Look for `validity`, `kind`, `durationSecondsRaw`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `viatomBs1Device` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Respiration | `device.getRespiration()` | `'respiration'` | `result.data.respiration` | `validity`, `kind`, `durationSecondsRaw`, `sdkDuration`, `deviceStatusRaw` |
+
+Your model may also support `respiration`, `temperature`, `events`, `profile`. Enable the ones you need in the first argument to `viatomBs1Device`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `respiration`, `temperature`, `events`, `profile` |
-| Read once | `getRespiration()` |
-| Stream names | `respiration` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `getFileList`, `readFile`, `readFileContent`, `getInfo`, `getBattery`, `getConfig`, `getRtData`, `read`, `readBatch`, `metadata`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `respiration` | `validity`, `kind`, `durationSecondsRaw`, `sdkDuration`, `deviceStatusRaw` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -9376,60 +11451,81 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `viatomBs1Device`](#api-72)
+
 </details>
 
-<details>
-<summary>viatomBs1FileDevice · Recording or file · health-codec/local/viatom/bbsm-bs1</summary>
+<a name="option-72"></a>
 
-### Recording or file · `viatomBs1FileDevice`
+<details>
+<summary>Bs1File · Recording or file · Core · viatomBs1FileDevice</summary>
+
+### Events · Recording or file · `viatomBs1FileDevice`
 
 #### Setup
 
-This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+[Find the connection settings and examples](../../../docs/home-health/viatom/VIATOM.md).
 
-`input` uses `ViatomBs1FileDeviceOptions`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. `ViatomBs1FileDeviceOptions`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { viatomBs1FileDevice } from 'health-codec/local/viatom/bbsm-bs1';
 
-const sensor = viatomBs1FileDevice({ events: true }, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input }) {
+  const sensor = viatomBs1FileDevice({ events: true }, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `data`, `done`, `standard`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `viatomBs1FileDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `data`, `done`, `standard` |
+
+Your model may also support `events`, `profile`. Enable the ones you need in the first argument to `viatomBs1FileDevice`.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Metric choices by model | `events`, `profile` |
-| Read once | `getEvents()` |
-| Stream names | `events` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `events` | `data`, `done`, `standard` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -9500,6 +11596,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
+[API reference and types for `viatomBs1FileDevice`](#api-73)
 
 </details>
 
@@ -9653,6 +11751,7 @@ const ring = createHealthApi({
       // expectedSerial: 'your independently known native serial',
       source: {
         targetUserId: 'user-123',
+        deviceId: device.id,
         connectionId: 'ring-1',
         transport: 'web-bluetooth',
       },
@@ -9970,3 +12069,3558 @@ No whole priority or vendor target is marked complete for these oximetry increme
 [Support audit](../../../docs/home-health/viatom/VIATOM-SUPPORT.md) separates implemented selected routes from127 manufacturer SDK labels and records remaining mainstay/research families. [Pro recording names](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-NAMES.md) now connect ECG/daily-check/sleep lists to body downloads;shared civil validation performs no per-row Date/Intl work.
 
 [Selected newer OxyII model bindings](../../../docs/home-health/viatom/oximetry/VIATOM-OXY2-MODELS.md) now cover exact SDK219/220/221/226 policies over the same canonical client. Optional generic `expectedInfoPayload` pins stable binary hardware/version/branch/file/device/protocol/serial fields,excluding changing calendar,packet/reserved/extension fields. The model facade requires this independently known payload;setup,prepared readback,INFO and pinned file-list refresh share the check.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### O2Ring · Device session · Core · viatomDevice
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `viatomDevice({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('oxygenSaturation', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  targetUserId: string;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ targetUserId }: SensorInputs) {`.
+
+Include the Web Bluetooth types for your browser and end the `input` object with `} as const;`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Recording · Recording or file · Core · viatomRecordingDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `viatomRecordingDevice({ heartRate: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('heartRate', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `bytes`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomRecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomRecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>Ecg · Device session · Core · viatomEcgDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `viatomEcgDevice({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `getInfo`, `getConfig`, `readFile`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomEcgDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomEcgDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-4"></a>
+
+<details>
+<summary>Ecg Recording · Recording or file · Core · viatomEcgRecordingDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-3)
+
+| Call | What you get |
+| --- | --- |
+| `viatomEcgRecordingDevice({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('ecg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `metadata`, `bytes`, `readBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomEcgRecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomEcgRecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-5"></a>
+
+<details>
+<summary>Ecg Log · Stored device records · Core · viatomEcgLogDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-4)
+
+| Call | What you get |
+| --- | --- |
+| `viatomEcgLogDevice({ heartRate: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `metadata`, `bytes`, `readBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomEcgLogDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomEcgLogDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-6"></a>
+
+<details>
+<summary>Pc80 · Device session · Core · viatomPc80Device</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-5)
+
+| Call | What you get |
+| --- | --- |
+| `viatomPc80Device({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomPc80Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomPc80Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-7"></a>
+
+<details>
+<summary>Pc80Recording · Recording or file · Core · viatomPc80RecordingDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-6)
+
+| Call | What you get |
+| --- | --- |
+| `viatomPc80RecordingDevice({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `metadata`, `bytes`, `section`, `readBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomPc80RecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomPc80RecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-8"></a>
+
+<details>
+<summary>Checkme Le Log · Stored device records · Core · viatomCheckmeLeLogDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-7)
+
+| Call | What you get |
+| --- | --- |
+| `viatomCheckmeLeLogDevice({ events: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEvents()` | `result.data.events` |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomCheckmeLeLogDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomCheckmeLeLogDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-9"></a>
+
+<details>
+<summary>Checkme Le Recording · Recording or file · Core · viatomCheckmeLeRecordingDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-8)
+
+| Call | What you get |
+| --- | --- |
+| `viatomCheckmeLeRecordingDevice({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('ecg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomCheckmeLeRecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomCheckmeLeRecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-10"></a>
+
+<details>
+<summary>Checkme Pod · Device session · Core · viatomCheckmePodDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-9)
+
+| Call | What you get |
+| --- | --- |
+| `viatomCheckmePodDevice({ heartRate: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `getInfo`, `metadata`, `read`, `readLog`, `close`, `stats`, `readFile`, `syncTime` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomCheckmePodDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomCheckmePodDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-11"></a>
+
+<details>
+<summary>Checkme Pod Log · Stored device records · Core · viatomCheckmePodLogDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-10)
+
+| Call | What you get |
+| --- | --- |
+| `viatomCheckmePodLogDevice({ heartRate: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomCheckmePodLogDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomCheckmePodLogDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-12"></a>
+
+<details>
+<summary>Checkme Monitor · Device session · Core · viatomCheckmeMonitorDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-11)
+
+| Call | What you get |
+| --- | --- |
+| `viatomCheckmeMonitorDevice({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('ecg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `requestStream`, `metadata`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomCheckmeMonitorDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomCheckmeMonitorDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-13"></a>
+
+<details>
+<summary>Checkme Pro Log · Stored device records · Core · viatomCheckmeProLogDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-12)
+
+| Call | What you get |
+| --- | --- |
+| `viatomCheckmeProLogDevice({ sleep: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getSleep()` | `result.data.sleep` |
+| `device.subscribe('sleep', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('sleep')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomCheckmeProLogDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomCheckmeProLogDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getSleep']>;
+type Reply = Awaited<ReturnType<Device['getSleep']>>;
+type SleepData = typeof result.data.sleep;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-14"></a>
+
+<details>
+<summary>Checkme Pro Live · Device session · Core · viatomCheckmeProLiveDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-13)
+
+| Call | What you get |
+| --- | --- |
+| `viatomCheckmeProLiveDevice({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('ecg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `metadata`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomCheckmeProLiveDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomCheckmeProLiveDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-15"></a>
+
+<details>
+<summary>Checkme Pro Recording · Recording or file · Core · viatomCheckmeProRecordingDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-14)
+
+| Call | What you get |
+| --- | --- |
+| `viatomCheckmeProRecordingDevice(selected, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  selected: Parameters<typeof viatomCheckmeProRecordingDevice>[0];
+  input: Parameters<typeof viatomCheckmeProRecordingDevice>[1];
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ selected, input, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomCheckmeProRecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-16"></a>
+
+<details>
+<summary>Checkme Pro Sleep · Recording or file · Core · viatomCheckmeProSleepDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-15)
+
+| Call | What you get |
+| --- | --- |
+| `viatomCheckmeProSleepDevice(selected, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  selected: Parameters<typeof viatomCheckmeProSleepDevice>[0];
+  input: Parameters<typeof viatomCheckmeProSleepDevice>[1];
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ selected, input, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomCheckmeProSleepDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-17"></a>
+
+<details>
+<summary>Bp2 · Device session · Core · viatomBp2Device</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-16)
+
+| Call | What you get |
+| --- | --- |
+| `viatomBp2Device({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `getStatus`, `getInfo`, `getConfig`, `listFiles`, `readFile`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomBp2Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomBp2Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-18"></a>
+
+<details>
+<summary>Bp2Recording · Recording or file · Core · viatomBp2RecordingDevice</summary>
+
+`health-codec/local/viatom` · [Type declarations](../../../dist/local/viatom.d.ts) · [Setup example](#option-17)
+
+| Call | What you get |
+| --- | --- |
+| `viatomBp2RecordingDevice({ heartRate: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomBp2RecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomBp2RecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-19"></a>
+
+<details>
+<summary>Bp2w · Device session · Core · viatomBp2wDevice</summary>
+
+`health-codec/local/viatom/bp2w` · [Type declarations](../../../dist/local/viatom/bp2w.d.ts) · [Setup example](#option-18)
+
+| Call | What you get |
+| --- | --- |
+| `viatomBp2wDevice({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `read`, `getStatus`, `getConfig`, `readFile`, `close`, `stats`, `listFiles` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomBp2wDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomBp2wDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-20"></a>
+
+<details>
+<summary>Bp2w Recording · Recording or file · Core · viatomBp2wRecordingDevice</summary>
+
+`health-codec/local/viatom/bp2w` · [Type declarations](../../../dist/local/viatom/bp2w.d.ts) · [Setup example](#option-19)
+
+| Call | What you get |
+| --- | --- |
+| `viatomBp2wRecordingDevice({ heartRate: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `metadata`, `close`, `bytes`, `readBlock`, `readHeartRateBlock` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomBp2wRecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomBp2wRecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-21"></a>
+
+<details>
+<summary>Lp Bp2w · Device session · Core · viatomLpBp2wDevice</summary>
+
+`health-codec/local/viatom/lpbp2w` · [Type declarations](../../../dist/local/viatom/lpbp2w.d.ts) · [Setup example](#option-20)
+
+| Call | What you get |
+| --- | --- |
+| `viatomLpBp2wDevice({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `read`, `getStatus`, `getConfig`, `readIndex`, `readFile`, `close`, `stats` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomLpBp2wDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomLpBp2wDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-22"></a>
+
+<details>
+<summary>Lp Bp2w Index · Stored device records · Core · viatomLpBp2wIndexDevice</summary>
+
+`health-codec/local/viatom/lpbp2w` · [Type declarations](../../../dist/local/viatom/lpbp2w.d.ts) · [Setup example](#option-21)
+
+| Call | What you get |
+| --- | --- |
+| `viatomLpBp2wIndexDevice({ heartRate: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `profile`, `readBlock`, `index`, `acquisition`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomLpBp2wIndexDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomLpBp2wIndexDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-23"></a>
+
+<details>
+<summary>Lp Bp2w Recording · Recording or file · Core · viatomLpBp2wRecordingDevice</summary>
+
+`health-codec/local/viatom/lpbp2w` · [Type declarations](../../../dist/local/viatom/lpbp2w.d.ts) · [Setup example](#option-22)
+
+| Call | What you get |
+| --- | --- |
+| `viatomLpBp2wRecordingDevice({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('ecg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomLpBp2wRecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomLpBp2wRecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-24"></a>
+
+<details>
+<summary>Air Bp · Device session · Core · viatomAirBpDevice</summary>
+
+`health-codec/local/viatom/airbp` · [Type declarations](../../../dist/local/viatom/airbp.d.ts) · [Setup example](#option-23)
+
+| Call | What you get |
+| --- | --- |
+| `viatomAirBpDevice({ pressure: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getPressure()` | `result.data.pressure` |
+| `device.subscribe('pressure', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('pressure')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `getBattery`, `getConfig`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomAirBpDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomAirBpDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getPressure']>;
+type Reply = Awaited<ReturnType<Device['getPressure']>>;
+type PressureData = typeof result.data.pressure;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-25"></a>
+
+<details>
+<summary>Bp3 · Device session · Core · viatomBp3Device</summary>
+
+`health-codec/local/viatom/bp3` · [Type declarations](../../../dist/local/viatom/bp3.d.ts) · [Setup example](#option-24)
+
+| Call | What you get |
+| --- | --- |
+| `viatomBp3Device({ pressure: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getPressure()` | `result.data.pressure` |
+| `device.subscribe('pressure', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('pressure')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `read`, `getStatus`, `getConfig`, `getBattery`, `readIndex`, `readFile`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomBp3Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomBp3Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getPressure']>;
+type Reply = Awaited<ReturnType<Device['getPressure']>>;
+type PressureData = typeof result.data.pressure;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-26"></a>
+
+<details>
+<summary>Bp3Index · Stored device records · Core · viatomBp3IndexDevice</summary>
+
+`health-codec/local/viatom/bp3` · [Type declarations](../../../dist/local/viatom/bp3.d.ts) · [Setup example](#option-25)
+
+| Call | What you get |
+| --- | --- |
+| `viatomBp3IndexDevice({ heartRate: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `profile`, `readBlock`, `index`, `acquisition`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomBp3IndexDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomBp3IndexDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-27"></a>
+
+<details>
+<summary>Bp3Recording · Recording or file · Core · viatomBp3RecordingDevice</summary>
+
+`health-codec/local/viatom/bp3` · [Type declarations](../../../dist/local/viatom/bp3.d.ts) · [Setup example](#option-26)
+
+| Call | What you get |
+| --- | --- |
+| `viatomBp3RecordingDevice({ profile: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `device.subscribe('profile', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('profile')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `metadata`, `bytes`, `readBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomBp3RecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomBp3RecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-28"></a>
+
+<details>
+<summary>Bpm188 · Device session · Core · viatomBpm188Device</summary>
+
+`health-codec/local/viatom/bpm188` · [Type declarations](../../../dist/local/viatom/bpm188.d.ts) · [Setup example](#option-27)
+
+| Call | What you get |
+| --- | --- |
+| `viatomBpm188Device({ pressure: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getPressure()` | `result.data.pressure` |
+| `device.subscribe('pressure', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('pressure')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `getState`, `readHistory`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomBpm188Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomBpm188Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getPressure']>;
+type Reply = Awaited<ReturnType<Device['getPressure']>>;
+type PressureData = typeof result.data.pressure;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-29"></a>
+
+<details>
+<summary>Bpm188History · Recording or file · Core · viatomBpm188HistoryDevice</summary>
+
+`health-codec/local/viatom/bpm188` · [Type declarations](../../../dist/local/viatom/bpm188.d.ts) · [Setup example](#option-28)
+
+| Call | What you get |
+| --- | --- |
+| `viatomBpm188HistoryDevice({ bloodPressure: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getBloodPressure()` | `result.data.bloodPressure` |
+| `device.subscribe('bloodPressure', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('bloodPressure')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `profile`, `readBlock`, `history`, `acquisition`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomBpm188HistoryDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomBpm188HistoryDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getBloodPressure']>;
+type Reply = Awaited<ReturnType<Device['getBloodPressure']>>;
+type BloodPressureData = typeof result.data.bloodPressure;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-30"></a>
+
+<details>
+<summary>Pc60 · Device session · Core · viatomPc60Device</summary>
+
+`health-codec/local/viatom/pc60` · [Type declarations](../../../dist/local/viatom/pc60.d.ts) · [Setup example](#option-29)
+
+| Call | What you get |
+| --- | --- |
+| `viatomPc60Device({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomPc60Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomPc60Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-31"></a>
+
+<details>
+<summary>Pc66 · Device session · Core · viatomPc66Device</summary>
+
+`health-codec/local/viatom/pc66` · [Type declarations](../../../dist/local/viatom/pc66.d.ts) · [Setup example](#option-30)
+
+| Call | What you get |
+| --- | --- |
+| `viatomPc66Device({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomPc66Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomPc66Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-32"></a>
+
+<details>
+<summary>Pc68 · Device session · Core · viatomPc68Device</summary>
+
+`health-codec/local/viatom/pc68` · [Type declarations](../../../dist/local/viatom/pc68.d.ts) · [Setup example](#option-31)
+
+| Call | What you get |
+| --- | --- |
+| `viatomPc68Device({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `getSerial`, `getConfig`, `getTime`, `setStreaming`, `heartbeat`, `listFiles`, `readFile`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomPc68Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomPc68Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-33"></a>
+
+<details>
+<summary>Pc68Recording · Recording or file · Core · viatomPc68RecordingDevice</summary>
+
+`health-codec/local/viatom/pc68` · [Type declarations](../../../dist/local/viatom/pc68.d.ts) · [Setup example](#option-32)
+
+| Call | What you get |
+| --- | --- |
+| `viatomPc68RecordingDevice({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `profile`, `readBlock`, `bytes`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomPc68RecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomPc68RecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-34"></a>
+
+<details>
+<summary>Pf Pod · Device session · Core · viatomPfPodDevice</summary>
+
+`health-codec/local/viatom/pf-pod` · [Type declarations](../../../dist/local/viatom/pf-pod.d.ts) · [Setup example](#option-33)
+
+| Call | What you get |
+| --- | --- |
+| `viatomPfPodDevice({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomPfPodDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomPfPodDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-35"></a>
+
+<details>
+<summary>Pf10Aw1 · Device session · Core · viatomPf10Aw1Device</summary>
+
+`health-codec/local/viatom/pf10aw1` · [Type declarations](../../../dist/local/viatom/pf10aw1.d.ts) · [Setup example](#option-34)
+
+| Call | What you get |
+| --- | --- |
+| `viatomPf10Aw1Device({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `getBattery`, `getConfig`, `listFiles`, `readFile`, `setStreaming`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomPf10Aw1Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomPf10Aw1Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-36"></a>
+
+<details>
+<summary>Pf10Aw1Recording · Recording or file · Core · viatomPf10Aw1RecordingDevice</summary>
+
+`health-codec/local/viatom/pf10aw1` · [Type declarations](../../../dist/local/viatom/pf10aw1.d.ts) · [Setup example](#option-35)
+
+| Call | What you get |
+| --- | --- |
+| `viatomPf10Aw1RecordingDevice({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `profile`, `readBlock`, `bytes`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomPf10Aw1RecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomPf10Aw1RecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-37"></a>
+
+<details>
+<summary>Oxy Smart · Device session · Core · viatomOxySmartDevice</summary>
+
+`health-codec/local/viatom/oxysmart` · [Type declarations](../../../dist/local/viatom/oxysmart.d.ts) · [Setup example](#option-36)
+
+| Call | What you get |
+| --- | --- |
+| `viatomOxySmartDevice({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomOxySmartDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomOxySmartDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-38"></a>
+
+<details>
+<summary>Sp20 · Device session · Core · viatomSp20Device</summary>
+
+`health-codec/local/viatom/sp20` · [Type declarations](../../../dist/local/viatom/sp20.d.ts) · [Setup example](#option-37)
+
+| Call | What you get |
+| --- | --- |
+| `viatomSp20Device({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `getSerial`, `getBattery`, `getConfig`, `setStreaming`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomSp20Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomSp20Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-39"></a>
+
+<details>
+<summary>Oxy Model · Device session · Core · viatomOxyModelDevice</summary>
+
+`health-codec/local/viatom/oxy-models` · [Type declarations](../../../dist/local/viatom/oxy-models.d.ts) · [Setup example](#option-38)
+
+| Call | What you get |
+| --- | --- |
+| `viatomOxyModelDevice({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomOxyModelDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomOxyModelDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-40"></a>
+
+<details>
+<summary>S3 · Device session · Core · viatomS3Device</summary>
+
+`health-codec/local/viatom/oxy-s3` · [Type declarations](../../../dist/local/viatom/oxy-s3.d.ts) · [Setup example](#option-39)
+
+| Call | What you get |
+| --- | --- |
+| `viatomS3Device({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomS3Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomS3Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-41"></a>
+
+<details>
+<summary>S2 · Device session · Core · viatomS2Device</summary>
+
+`health-codec/local/viatom/oxy-s2` · [Type declarations](../../../dist/local/viatom/oxy-s2.d.ts) · [Setup example](#option-40)
+
+| Call | What you get |
+| --- | --- |
+| `viatomS2Device({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomS2Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomS2Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-42"></a>
+
+<details>
+<summary>Si · Device session · Core · viatomSiDevice</summary>
+
+`health-codec/local/viatom/oxy-si` · [Type declarations](../../../dist/local/viatom/oxy-si.d.ts) · [Setup example](#option-41)
+
+| Call | What you get |
+| --- | --- |
+| `viatomSiDevice({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomSiDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomSiDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-43"></a>
+
+<details>
+<summary>Fe60 · Device session · Core · viatomFe60Device</summary>
+
+`health-codec/local/viatom/oxy-fe60` · [Type declarations](../../../dist/local/viatom/oxy-fe60.d.ts) · [Setup example](#option-42)
+
+| Call | What you get |
+| --- | --- |
+| `viatomFe60Device({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomFe60Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomFe60Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-44"></a>
+
+<details>
+<summary>Oxy2Model · Device session · Core · viatomOxy2ModelDevice</summary>
+
+`health-codec/local/viatom/oxy2-models` · [Type declarations](../../../dist/local/viatom/oxy2-models.d.ts) · [Setup example](#option-43)
+
+| Call | What you get |
+| --- | --- |
+| `viatomOxy2ModelDevice({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg`, `getConfig` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomOxy2ModelDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomOxy2ModelDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-45"></a>
+
+<details>
+<summary>Oxy2Automatic · Device session · Core · viatomOxy2AutomaticDevice</summary>
+
+`health-codec/local/viatom/oxy2-models` · [Type declarations](../../../dist/local/viatom/oxy2-models.d.ts) · [Setup example](#option-44)
+
+| Call | What you get |
+| --- | --- |
+| `viatomOxy2AutomaticDevice({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomOxy2AutomaticDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomOxy2AutomaticDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-46"></a>
+
+<details>
+<summary>Oxy2Encrypted Automatic · Device session · Core · viatomOxy2EncryptedAutomaticDevice</summary>
+
+`health-codec/local/viatom/oxy2-models` · [Type declarations](../../../dist/local/viatom/oxy2-models.d.ts) · [Setup example](#option-45)
+
+| Call | What you get |
+| --- | --- |
+| `viatomOxy2EncryptedAutomaticDevice({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `stats`, `close`, `read`, `getInfo`, `setStreaming` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomOxy2EncryptedAutomaticDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomOxy2EncryptedAutomaticDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-47"></a>
+
+<details>
+<summary>Oxy2Ppg Recording · Recording or file · Core · viatomOxy2PpgRecordingDevice</summary>
+
+`health-codec/local/viatom/oxy2-models` · [Type declarations](../../../dist/local/viatom/oxy2-models.d.ts) · [Setup example](#option-46)
+
+| Call | What you get |
+| --- | --- |
+| `viatomOxy2PpgRecordingDevice({ ppg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getPpg()` | `result.data.ppg` |
+| `device.subscribe('ppg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ppg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `bytes`, `readBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomOxy2PpgRecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomOxy2PpgRecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getPpg']>;
+type Reply = Awaited<ReturnType<Device['getPpg']>>;
+type PpgData = typeof result.data.ppg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-48"></a>
+
+<details>
+<summary>Oxy A5 · Device session · Core · viatomOxyA5Device</summary>
+
+`health-codec/local/viatom/oxy-models` · [Type declarations](../../../dist/local/viatom/oxy-models.d.ts) · [Setup example](#option-47)
+
+| Call | What you get |
+| --- | --- |
+| `viatomOxyA5Device({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getConfig`, `getParameters`, `close`, `read`, `stats`, `getBattery`, `listFiles`, `getInfo`, `readFile`, `getRawPpg` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomOxyA5Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomOxyA5Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-49"></a>
+
+<details>
+<summary>S3Recording · Recording or file · Core · viatomS3RecordingDevice</summary>
+
+`health-codec/local/viatom/oxy-s3` · [Type declarations](../../../dist/local/viatom/oxy-s3.d.ts) · [Setup example](#option-48)
+
+| Call | What you get |
+| --- | --- |
+| `viatomS3RecordingDevice({ sleep: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getSleep()` | `result.data.sleep` |
+| `device.subscribe('sleep', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('sleep')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `metadata`, `bytes`, `readBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomS3RecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomS3RecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getSleep']>;
+type Reply = Awaited<ReturnType<Device['getSleep']>>;
+type SleepData = typeof result.data.sleep;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-50"></a>
+
+<details>
+<summary>S2Recording · Recording or file · Core · viatomS2RecordingDevice</summary>
+
+`health-codec/local/viatom/oxy-s2` · [Type declarations](../../../dist/local/viatom/oxy-s2.d.ts) · [Setup example](#option-49)
+
+| Call | What you get |
+| --- | --- |
+| `viatomS2RecordingDevice({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `bytes`, `readBlock`, `acquisition`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomS2RecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomS2RecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-51"></a>
+
+<details>
+<summary>S2Sleep Recording · Recording or file · Core · viatomS2SleepRecordingDevice</summary>
+
+`health-codec/local/viatom/oxy-s2` · [Type declarations](../../../dist/local/viatom/oxy-s2.d.ts) · [Setup example](#option-50)
+
+| Call | What you get |
+| --- | --- |
+| `viatomS2SleepRecordingDevice({ sleep: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getSleep()` | `result.data.sleep` |
+| `device.subscribe('sleep', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('sleep')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `metadata`, `bytes`, `readBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomS2SleepRecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomS2SleepRecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getSleep']>;
+type Reply = Awaited<ReturnType<Device['getSleep']>>;
+type SleepData = typeof result.data.sleep;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-52"></a>
+
+<details>
+<summary>Si Recording · Recording or file · Core · viatomSiRecordingDevice</summary>
+
+`health-codec/local/viatom/oxy-si` · [Type declarations](../../../dist/local/viatom/oxy-si.d.ts) · [Setup example](#option-51)
+
+| Call | What you get |
+| --- | --- |
+| `viatomSiRecordingDevice({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `bytes`, `readBlock`, `acquisition`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomSiRecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomSiRecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-53"></a>
+
+<details>
+<summary>Ecg Model · Device session · Core · viatomEcgModelDevice</summary>
+
+`health-codec/local/viatom/ecg-models` · [Type declarations](../../../dist/local/viatom/ecg-models.d.ts) · [Setup example](#option-52)
+
+| Call | What you get |
+| --- | --- |
+| `viatomEcgModelDevice({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `getInfo`, `getConfig`, `readFile`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomEcgModelDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomEcgModelDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-54"></a>
+
+<details>
+<summary>Pulsebit Recording · Recording or file · Core · viatomPulsebitRecordingDevice</summary>
+
+`health-codec/local/viatom/pulsebit` · [Type declarations](../../../dist/local/viatom/pulsebit.d.ts) · [Setup example](#option-53)
+
+| Call | What you get |
+| --- | --- |
+| `viatomPulsebitRecordingDevice({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomPulsebitRecordingDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomPulsebitRecordingDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-55"></a>
+
+<details>
+<summary>Ecn · Device session · Core · viatomEcnDevice</summary>
+
+`health-codec/local/viatom/ecn` · [Type declarations](../../../dist/local/viatom/ecn.d.ts) · [Setup example](#option-54)
+
+| Call | What you get |
+| --- | --- |
+| `viatomEcnDevice({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `getCollectData`, `getState`, `getDiagnosisResult`, `listFiles`, `readFile`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomEcnDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomEcnDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-56"></a>
+
+<details>
+<summary>Ecn Stream · Device session · Core · viatomEcnStreamDevice</summary>
+
+`health-codec/local/viatom/ecn` · [Type declarations](../../../dist/local/viatom/ecn.d.ts) · [Setup example](#option-55)
+
+| Call | What you get |
+| --- | --- |
+| `viatomEcnStreamDevice({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `startRtData`, `stopRtData`, `startCollect`, `stopCollect`, `stats`, `close`, `listFiles`, `readFile`, `getState`, `getDiagnosisResult` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomEcnStreamDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomEcnStreamDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-57"></a>
+
+<details>
+<summary>Aoj20a · Device session · Core · viatomAoj20aDevice</summary>
+
+`health-codec/local/viatom/aoj20a` · [Type declarations](../../../dist/local/viatom/aoj20a.d.ts) · [Setup example](#option-56)
+
+| Call | What you get |
+| --- | --- |
+| `viatomAoj20aDevice({ temperature: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getTemperature()` | `result.data.temperature` |
+| `device.subscribe('temperature', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('temperature')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `read`, `requestTemperature`, `readHistory`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomAoj20aDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomAoj20aDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getTemperature']>;
+type Reply = Awaited<ReturnType<Device['getTemperature']>>;
+type TemperatureData = typeof result.data.temperature;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-58"></a>
+
+<details>
+<summary>Ap20 · Device session · Core · viatomAp20Device</summary>
+
+`health-codec/local/viatom/ap20` · [Type declarations](../../../dist/local/viatom/ap20.d.ts) · [Setup example](#option-57)
+
+| Call | What you get |
+| --- | --- |
+| `viatomAp20Device({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `getSerial`, `getBattery`, `getConfig`, `setStreaming`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomAp20Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomAp20Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-59"></a>
+
+<details>
+<summary>Bioland · Device session · Core · viatomBiolandDevice</summary>
+
+`health-codec/local/viatom/bioland` · [Type declarations](../../../dist/local/viatom/bioland.d.ts) · [Setup example](#option-58)
+
+| Call | What you get |
+| --- | --- |
+| `viatomBiolandDevice({ glucose: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getGlucose()` | `result.data.glucose` |
+| `device.subscribe('glucose', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('glucose')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `getGlucose`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomBiolandDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomBiolandDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getGlucose']>;
+type Reply = Awaited<ReturnType<Device['getGlucose']>>;
+type GlucoseData = typeof result.data.glucose;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-60"></a>
+
+<details>
+<summary>Pc100 · Device session · Core · viatomPc100Device</summary>
+
+`health-codec/local/viatom/pc100` · [Type declarations](../../../dist/local/viatom/pc100.d.ts) · [Setup example](#option-59)
+
+| Call | What you get |
+| --- | --- |
+| `viatomPc100Device({ bloodPressure: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getBloodPressure()` | `result.data.bloodPressure` |
+| `device.subscribe('bloodPressure', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('bloodPressure')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `getBpUnit`, `startBloodPressure`, `stopBloodPressure`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomPc100Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomPc100Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getBloodPressure']>;
+type Reply = Awaited<ReturnType<Device['getBloodPressure']>>;
+type BloodPressureData = typeof result.data.bloodPressure;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-61"></a>
+
+<details>
+<summary>Pc300 · Device session · Core · viatomPc300Device</summary>
+
+`health-codec/local/viatom/pc300` · [Type declarations](../../../dist/local/viatom/pc300.d.ts) · [Setup example](#option-60)
+
+| Call | What you get |
+| --- | --- |
+| `viatomPc300Device({ ecg: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `getInfo`, `getBpMode`, `setBpMode`, `getTempMode`, `setTempMode`, `getGlucometerType`, `getEcgStatus`, `startEcg`, `stopEcg`, `startBloodPressure`, `stopBloodPressure`, `setEcgDigit`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomPc300Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomPc300Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-62"></a>
+
+<details>
+<summary>Poctor · Device session · Core · viatomPoctorDevice</summary>
+
+`health-codec/local/viatom/poctor` · [Type declarations](../../../dist/local/viatom/poctor.d.ts) · [Setup example](#option-61)
+
+| Call | What you get |
+| --- | --- |
+| `viatomPoctorDevice({ glucose: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getGlucose()` | `result.data.glucose` |
+| `device.subscribe('glucose', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('glucose')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomPoctorDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomPoctorDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getGlucose']>;
+type Reply = Awaited<ReturnType<Device['getGlucose']>>;
+type GlucoseData = typeof result.data.glucose;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-63"></a>
+
+<details>
+<summary>Ad5 · Device session · Core · viatomAd5Device</summary>
+
+`health-codec/local/viatom/ad5` · [Type declarations](../../../dist/local/viatom/ad5.d.ts) · [Setup example](#option-62)
+
+| Call | What you get |
+| --- | --- |
+| `viatomAd5Device({ heartRate: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `startRealtime`, `stopRealtime`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomAd5Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomAd5Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-64"></a>
+
+<details>
+<summary>Md1000 · Device session · Core · viatomMd1000Device</summary>
+
+`health-codec/local/viatom/md1000` · [Type declarations](../../../dist/local/viatom/md1000.d.ts) · [Setup example](#option-63)
+
+| Call | What you get |
+| --- | --- |
+| `viatomMd1000Device({ heartRate: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `startRealtime`, `stopRealtime`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomMd1000Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomMd1000Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-65"></a>
+
+<details>
+<summary>Fhr666 · Device session · Core · viatomFhr666Device</summary>
+
+`health-codec/local/viatom/fhr666` · [Type declarations](../../../dist/local/viatom/fhr666.d.ts) · [Setup example](#option-64)
+
+| Call | What you get |
+| --- | --- |
+| `viatomFhr666Device({ heartRate: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomFhr666Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomFhr666Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-66"></a>
+
+<details>
+<summary>Vcomin · Device session · Core · viatomVcominDevice</summary>
+
+`health-codec/local/viatom/vcomin` · [Type declarations](../../../dist/local/viatom/vcomin.d.ts) · [Setup example](#option-65)
+
+| Call | What you get |
+| --- | --- |
+| `viatomVcominDevice({ heartRate: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomVcominDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomVcominDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-67"></a>
+
+<details>
+<summary>Vtm20f · Device session · Core · viatomVtm20fDevice</summary>
+
+`health-codec/local/viatom/vtm20f` · [Type declarations](../../../dist/local/viatom/vtm20f.d.ts) · [Setup example](#option-66)
+
+| Call | What you get |
+| --- | --- |
+| `viatomVtm20fDevice({ oxygenSaturation: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `device.subscribe('oxygenSaturation', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('oxygenSaturation')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `readBatch`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomVtm20fDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomVtm20fDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getOxygenSaturation']>;
+type Reply = Awaited<ReturnType<Device['getOxygenSaturation']>>;
+type OxygenSaturationData = typeof result.data.oxygenSaturation;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-68"></a>
+
+<details>
+<summary>Lem · Device session · Core · viatomLemDevice</summary>
+
+`health-codec/local/viatom/lem` · [Type declarations](../../../dist/local/viatom/lem.d.ts) · [Setup example](#option-67)
+
+| Call | What you get |
+| --- | --- |
+| `viatomLemDevice({ events: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEvents()` | `result.data.events` |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `getInfo`, `getBattery`, `read`, `readBatch`, `metadata`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomLemDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomLemDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-69"></a>
+
+<details>
+<summary>Lpm311 · Device session · Core · viatomLpm311Device</summary>
+
+`health-codec/local/viatom/lpm311` · [Type declarations](../../../dist/local/viatom/lpm311.d.ts) · [Setup example](#option-68)
+
+| Call | What you get |
+| --- | --- |
+| `viatomLpm311Device({ lipids: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getLipids()` | `result.data.lipids` |
+| `device.subscribe('lipids', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('lipids')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `requestData`, `read`, `readBatch`, `metadata`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomLpm311Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomLpm311Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getLipids']>;
+type Reply = Awaited<ReturnType<Device['getLipids']>>;
+type LipidsData = typeof result.data.lipids;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-70"></a>
+
+<details>
+<summary>Ventilator · Device session · Core · viatomVentilatorDevice</summary>
+
+`health-codec/local/viatom/ventilator` · [Type declarations](../../../dist/local/viatom/ventilator.d.ts) · [Setup example](#option-69)
+
+| Call | What you get |
+| --- | --- |
+| `viatomVentilatorDevice({ respiration: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getRespiration()` | `result.data.respiration` |
+| `device.subscribe('respiration', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('respiration')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `getFileList`, `readFile`, `readStatisticsFile`, `getInfo`, `getVersionInfo`, `getSystemSetting`, `getMeasureSetting`, `getVentilationSetting`, `getWarningSetting`, `getRtParam`, `getRtState`, `read`, `readBatch`, `metadata`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomVentilatorDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomVentilatorDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getRespiration']>;
+type Reply = Awaited<ReturnType<Device['getRespiration']>>;
+type RespirationData = typeof result.data.respiration;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-71"></a>
+
+<details>
+<summary>Ventilator Statistics · Device session · Core · viatomVentilatorStatisticsDevice</summary>
+
+`health-codec/local/viatom/ventilator` · [Type declarations](../../../dist/local/viatom/ventilator.d.ts) · [Setup example](#option-70)
+
+| Call | What you get |
+| --- | --- |
+| `viatomVentilatorStatisticsDevice({ respiration: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getRespiration()` | `result.data.respiration` |
+| `device.subscribe('respiration', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('respiration')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomVentilatorStatisticsDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomVentilatorStatisticsDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getRespiration']>;
+type Reply = Awaited<ReturnType<Device['getRespiration']>>;
+type RespirationData = typeof result.data.respiration;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-72"></a>
+
+<details>
+<summary>Bs1 · Device session · Core · viatomBs1Device</summary>
+
+`health-codec/local/viatom/bbsm-bs1` · [Type declarations](../../../dist/local/viatom/bbsm-bs1.d.ts) · [Setup example](#option-71)
+
+| Call | What you get |
+| --- | --- |
+| `viatomBs1Device({ respiration: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getRespiration()` | `result.data.respiration` |
+| `device.subscribe('respiration', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('respiration')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `getFileList`, `readFile`, `readFileContent`, `getInfo`, `getBattery`, `getConfig`, `getRtData`, `read`, `readBatch`, `metadata`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomBs1Device>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomBs1Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getRespiration']>;
+type Reply = Awaited<ReturnType<Device['getRespiration']>>;
+type RespirationData = typeof result.data.respiration;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-73"></a>
+
+<details>
+<summary>Bs1File · Recording or file · Core · viatomBs1FileDevice</summary>
+
+`health-codec/local/viatom/bbsm-bs1` · [Type declarations](../../../dist/local/viatom/bbsm-bs1.d.ts) · [Setup example](#option-72)
+
+| Call | What you get |
+| --- | --- |
+| `viatomBs1FileDevice({ events: true }, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEvents()` | `result.data.events` |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof viatomBs1FileDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof viatomBs1FileDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

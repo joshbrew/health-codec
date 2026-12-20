@@ -4,6 +4,7 @@
   "name": "ISMRMRD raw MRI and physiology streams",
   "kind": "integration",
   "guide": "../../../docs/imaging/ISMRMRD.md",
+  "quickStart": {"task":"Read raw MRI acquisition data and experiment settings","needs":"Provide an ISMRMRD file or compatible stream. The HDF5 option uses a separate reader."},
   "routes": [
     {
       "kind": "codec",

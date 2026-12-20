@@ -2,15 +2,30 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/WINDOWS-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/haptics/WINDOWS-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected WinRT/WebView2 native host sources**
+**Check available Windows feedback devices and effects.** Run the native Windows host and connect your app through its WebView2 bridge.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected WinRT/WebView2 native host sources
 
 Published SDK source/demo compilation and synthetic frame/ownership checks. Actual WinRT/runtime/device output acceptance pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Check the device before sending feedback](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Try a command](#device-commands)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -18,17 +33,19 @@ npm install ./release/health-codec-0.1.0.tgz
 
 Build the Windows host with health-codec-windows-haptics or supply a compatible host.
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Device status and controls · `windowsInputHapticsDevice`
+### Profile or device status · Device status and controls · `windowsInputHapticsDevice`
 
 #### Setup
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/WINDOWS-HAPTICS.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/haptics/WINDOWS-HAPTICS.md).
 
-`options` uses `WindowsInputHapticsOptions { bridge }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `bridge`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -36,43 +53,53 @@ import {
   windowsInputHapticsDevice,
 } from 'health-codec/local/windows-input-haptics';
 
-const sensor = windowsInputHapticsDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = windowsInputHapticsDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `session`, `state`, `nativeTimeMs`. The connection closes after the read.
+
+**No data?** Check the selected source and permissions. Print `device.capabilities()` inside the task to see which requests are available.
+
 #### Readings and data fields
 
-| While connected | `windowsInputHapticsDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `session`, `state`, `nativeTimeMs` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | Commands | `device.command('play', input)`, `device.command('stop')`, `device.command('snapshot')` |
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `play`, `stop`, `snapshot`, `close` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `profile` | `session`, `state`, `nativeTimeMs` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
 
 #### Device commands
 
@@ -88,9 +115,9 @@ console.log(response);
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop active output using the control supported by this device before closing the app.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `windowsInputHapticsDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -243,3 +270,55 @@ SimpleHapticsController acquisition,GameInput/XInput/force-feedback controllers
 are separate APIs and are not inferred as implemented by this route.
 
 The [app/frame transport and final source review](../../../docs/haptics/WINDOWS-WEBVIEW.md) are complete. Next:Meta/OpenXR and parent haptics review.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Profile or device status · Device status and controls · Core · windowsInputHapticsDevice
+
+`health-codec/local/windows-input-haptics` · [Type declarations](../../../dist/local/windows-input-haptics.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `windowsInputHapticsDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.command('play', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('stop')` | Check `status` before using the command’s `data`. |
+| `await device.command('snapshot')` | Check `status` before using the command’s `data`. |
+| `device.api` | Driver members · `connection` |
+| `device.api.connection()` | Connection members · `profile`, `play`, `stop`, `snapshot`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof windowsInputHapticsDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof windowsInputHapticsDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+~~~

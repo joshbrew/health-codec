@@ -4,6 +4,7 @@
   "name": "Thought Technology ProComp / BioGraph selected text exports",
   "kind": "integration",
   "guide": "../../../docs/biofeedback/PROCOMP-BIOGRAPH.md",
+  "quickStart": {"task":"Review channels exported from BioGraph","needs":"Supply a supported text export and tell the reader which columns contain your signals."},
   "routes": [
     {
       "kind": "file",

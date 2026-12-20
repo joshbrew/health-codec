@@ -2,15 +2,30 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/BANGLE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/BANGLE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Bangle.js foreground app → BLE UART batches**
+**Plot a live pulse signal and compare it with wrist motion.** Open the companion app on the watch and connect over Bluetooth.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Bangle.js foreground app → BLE UART batches
 
 Companion, timestamps and credited transport implemented. Real watch/firmware acceptance pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read optical pulse (PPG) once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Wait for one batch](#wait-for-a-batch) · [Collect repeated batches](#record-numeric-samples-in-batches) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -18,61 +33,87 @@ npm install ./release/health-codec-0.1.0.tgz
 
 For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Live Bluetooth · `bangleDevice`
+### Optical pulse (PPG) · Live Bluetooth · `bangleDevice`
 
 #### Setup
 
-**Bluetooth** · Use Web Bluetooth on HTTPS or localhost from a button, or inject a compatible adapter.
+Install the [watch app](../../../docs/wearables/BANGLE.md) and open it on the watch before connecting. Disconnect the Web IDE first.
 
-Use the signed-in wearer’s ID for `targetUserId`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `targetUserId` | The ID your app uses for the person who owns these readings. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { bangleDevice } from 'health-codec/api/local/banglejs';
 
-const sensor = bangleDevice();
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ targetUserId }) {
+  const sensor = bangleDevice();
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {
+      targetUserId,
+      connectionId: crypto.randomUUID(),
+    });
 
-~~~js
-try {
-  const device = await health.start('sensor', {
-    targetUserId,
-    connectionId: crypto.randomUUID(),
-  });
+    // Start task
+    const result = await device.getPpg();
 
-  const result = await device.getPpg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ppg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ppg`. Look for `channels`, `timestampsMs`, `sequence`. The connection closes after the read.
+
+To try heart rate, change `device.getPpg()` to `device.getHeartRate()` in the task. Look under `result.data.heartRate`.
+
+Add `<button id="connect">Connect</button>` to your page. Put this below the function in the same module. Use your own user ID in place of `demo`, click Connect and choose the device. Open the browser console to see the result.
+
+~~~javascript
+document.querySelector('#connect').addEventListener('click', async () => {
+  await runSensor({ targetUserId: 'demo' });
+});
+~~~
+
+**No data?** Wake the device, check that another app is not using it, then pair from a button on HTTPS or localhost.
+
 #### Readings and data fields
 
-| While connected | `bangleDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Optical pulse (PPG) | `device.getPpg()` | `'ppg'` | `result.data.ppg` | `channels`, `timestampsMs`, `sequence`, `clockId`, `receivedTimeMs` |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `channels`, `timestampsMs`, `sequence`, `clockId`, `receivedTimeMs` |
+| Motion | `device.getAccelerometer()` | `'accelerometer'` | `result.data.accelerometer` | `channels`, `timestampsMs`, `sequence`, `clockId`, `receivedTimeMs` |
+| Magnetometer | `device.getMagnetometer()` | `'magnetometer'` | `result.data.magnetometer` | `channels`, `timestampsMs`, `sequence`, `clockId`, `receivedTimeMs` |
+| Pressure | `device.getPressure()` | `'pressure'` | `result.data.pressure` | `channels`, `timestampsMs`, `sequence`, `clockId`, `receivedTimeMs` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getPpg()`, `getHeartRate()`, `getAccelerometer()`, `getMagnetometer()`, `getPressure()` |
-| Stream names | `ppg`, `heartRate`, `accelerometer`, `magnetometer`, `pressure` |
 | `device.api` | `connection`, `bufferStats` |
 | `device.api.connection()` | `start`, `stop`, `ping`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ppg`, `heartRate`, `accelerometer`, `magnetometer`, `pressure` | `channels`, `timestampsMs`, `sequence`, `clockId`, `receivedTimeMs` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -91,11 +132,35 @@ if (end.reason === 'error') throw end.error;
 
 To switch signals, choose another enabled stream name from the table and use its fields. Stop the first reader before switching on a shared connection.
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Optical pulse (PPG)** · The watch supplies timestamps in milliseconds. Each channel keeps its own key, unit and values. Start a separate recording for a different sensor or clock.
+
+~~~js
+const recording = device.record('ppg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**ppg** · The watch supplies timestamps in milliseconds. Each channel keeps its own key, unit and values. Start a separate recording for a different sensor or clock.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('ppg', {
@@ -174,9 +239,9 @@ Inspect the reader with `device.api.bufferStats()` before closing the connection
 3. For the complete readings example, leave the loop with `break` and await the final write.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `bangleDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -296,3 +361,77 @@ Open `examples/bangle.html` through the local server. It supports manual watch s
 Reviewed the user-provided `bangle_server/frontend/scripts/bangle.js`, `banglejs_server_test/frontend/scripts/bangle.js`, and sensor routes in `bangle_server/frontend/scripts/streamclient.ts`. Both old Bangle files have SHA-256 `7a9be1cabe61789a26d43db374667ac9ee5efcd51d10f68b1b6433b7fe0810ae`. The new code is independent and intentionally uses a different, versioned protocol; old device-decoder packets are not accepted automatically.
 
 Primary platform references: [Bangle sensor APIs](https://www.espruino.com/ReferenceBANGLEJS), [Nordic UART](https://www.espruino.com/BLE%20UART), [notification behavior](https://www.espruino.com/BLE%20Notifications). Sensor availability and precise callback semantics should be checked against the target firmware. This private package has not been published or installed on a physical watch during this increment.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Optical pulse (PPG) · Live Bluetooth · Core · bangleDevice
+
+`health-codec/api/local/banglejs` · [Type declarations](../../../dist/integrations/banglejs/device.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `bangleDevice()` | The driver to register as `sensor`. |
+| `await health.start('sensor', { targetUserId, connectionId: crypto.randomUUID() })` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getPpg()` | `result.data.ppg` |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `await device.getAccelerometer()` | `result.data.accelerometer` |
+| `await device.getMagnetometer()` | `result.data.magnetometer` |
+| `await device.getPressure()` | `result.data.pressure` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('ppg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ppg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('ppg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `bufferStats` |
+| `device.api.connection()` | Connection members · `start`, `stop`, `ping`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  targetUserId: string;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ targetUserId }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof bangleDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getPpg']>;
+type Reply = Awaited<ReturnType<Device['getPpg']>>;
+type PpgData = typeof result.data.ppg;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'ppg'
+  | 'heartRate'
+  | 'accelerometer'
+  | 'magnetometer'
+  | 'pressure'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~

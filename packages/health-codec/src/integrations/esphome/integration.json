@@ -4,6 +4,7 @@
   "name": "ESPHome",
   "kind": "integration",
   "guide": "../../../docs/environment/ESPHOME.md",
+  "quickStart": {"task":"Check a home sensor or listen for changes","needs":"Select the device address and entities. Choose its web interface or the compatible native connection."},
   "routes": [
     {
       "kind": "native",

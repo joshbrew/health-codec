@@ -4,6 +4,7 @@
   "name": "Enophone EEG headphones",
   "kind": "integration",
   "guide": "../../../docs/eeg/ENOPHONE.md",
+  "quickStart": {"task":"Read EEG from paired Enophone headphones","needs":"Use BrainFlow on the computer that knows the headphones’ Bluetooth address."},
   "routes": [
     {
       "kind": "native",

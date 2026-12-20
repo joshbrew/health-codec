@@ -2,73 +2,112 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/EMPATICA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/biofeedback/EMPATICA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**E4 recording archives and authorized EmbracePlus study-storage imports**
+**Replay E4 heart rate, motion and beat intervals.** Unzip an E4 export or supply authorized EmbracePlus study files. The examples read saved data.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+E4 recording archives and authorized EmbracePlus study-storage imports
 
 Bounded native/common readers and study-object wiring checked. E4 live SDK/server/radio and vendor REST administration are unavailable in this adapter. Actual study/export acceptance pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [E4 files, such as HR.csv or ACC.csv](#setup) | Recording or file · Core | Read, subscribe, collect samples |
+| [EmbracePlus summary measurements](#option-1) | Recording or file · Core | Read, subscribe, save messages |
+| [EmbracePlus signal samples](#option-2) | Recording or file · Core | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read heart rate once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Try sample data](#try-it-without-a-device-or-account) · [Show each reading](#subscribe-to-readings) · [Wait for one batch](#wait-for-a-batch) · [Collect repeated batches](#record-numeric-samples-in-batches) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Recording or file. Expand the other options below for their setup and examples.
-
-### Recording or file · `empaticaE4Device`
+### Heart rate · Recording or file · `empaticaE4Device`
 
 #### Setup
 
-**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+Unzip an E4 export. Choose HR.csv in a file picker and use the selected File as `hrFile`. Pass `{ HR: () => hrFile }` as `files`. Add other files beside HR, such as `ACC: () => motionFile` and `IBI: () => beatFile`.
 
-Supply `files` when creating the driver. See the [driver guide](../../../docs/biofeedback/EMPATICA.md) for the accepted values.
+| Pass in | Where it comes from |
+| --- | --- |
+| `files` | Functions that open the files you have. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ files })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { empaticaE4Device } from 'health-codec/files/empatica';
 
-const sensor = empaticaE4Device(files);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ files }) {
+  const sensor = empaticaE4Device(files);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.dir(result.data, { depth: 4 });
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `values`, `channels`, `unit`. The connection closes after the read.
+
+To try motion, change `device.getHeartRate()` to `device.getAccelerometer()` in the task. Look under `result.data.accelerometer`.
+
+##### Try it without a device or account
+
+Save the block above as `sensor.mjs`. Add these lines at the bottom and run `node sensor.mjs`. Look for `70, 71, 72` in the output. Remove these test lines when you connect your own data.
+
+~~~javascript
+// Start time, sample rate and three heart rate readings.
+const csv = '1700000000\n1\n70\n71\n72\n';
+await runSensor({ files: { HR: () => csv } });
+~~~
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `empaticaE4Device` |
-| --- | --- |
-| Read once | `getHeartRate()`, `getAccelerometer()`, `getPpg()`, `getEda()`, `getTemperature()`, `getHrv()` |
-| Stream names | `heartRate`, `accelerometer`, `ppg`, `eda`, `temperature`, `hrv` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `values`, `channels`, `unit`, `header`, `kind` |
+| Motion | `device.getAccelerometer()` | `'accelerometer'` | `result.data.accelerometer` | `values`, `channels`, `unit`, `header`, `kind` |
+| Optical pulse (PPG) | `device.getPpg()` | `'ppg'` | `result.data.ppg` | `values`, `channels`, `unit`, `header`, `kind` |
+| Skin conductance (EDA) | `device.getEda()` | `'eda'` | `result.data.eda` | `values`, `channels`, `unit`, `header`, `kind` |
+| Temperature | `device.getTemperature()` | `'temperature'` | `result.data.temperature` | `values`, `channels`, `unit`, `header`, `kind` |
+| Beat intervals or variability (HRV) | `device.getHrv()` | `'hrv'` | `result.data.hrv` | `header`, `detections`, `kind`, `type`, `firstDetectionIndex` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate`, `accelerometer`, `ppg`, `eda`, `temperature` | `values`, `channels`, `unit`, `header`, `kind` |
-| `hrv` | `header`, `detections`, `kind`, `type`, `firstDetectionIndex` |
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -87,11 +126,124 @@ if (end.reason === 'error') throw end.error;
 
 To switch signals, choose another enabled stream name from the table and use its fields. Stop the first reader before switching on a shared connection.
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Heart rate** · Use the file start and first sample index. Keep the signal’s original unit.
+
+~~~js
+const recording = device.record('heartRate', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    if (!data.values.length) return;
+    const rate = data.header.sampleRateHz;
+    const start = data.header.timestampStartSeconds;
+
+    return {
+      clockId: 'unix',
+      startTimeMs: (start + data.firstSampleIndex / rate) * 1000,
+      sampleRateHz: rate,
+      channels: [{ key: 'heartRate', unit: data.unit, values: data.values }],
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+**Motion** · Use the file start and first sample index. Separate each XYZ triplet into three arrays.
+
+~~~js
+const recording = device.record('accelerometer', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    if (!data.values.length) return;
+    const rate = data.header.sampleRateHz;
+    const start = data.header.timestampStartSeconds;
+
+    return {
+      clockId: 'unix',
+      startTimeMs: (start + data.firstSampleIndex / rate) * 1000,
+      sampleRateHz: rate,
+      channels: data.channels.map((key, axis) => ({
+        key,
+        unit: data.unit,
+        values: data.values.filter((_, i) => i % 3 === axis),
+      })),
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+**Beat intervals or variability (HRV)** · Each beat has its own offset from the file start. Keep the interval values in seconds.
+
+~~~js
+const recording = device.record('hrv', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    if (!data.detections.length) return;
+    const start = data.header.timestampStartSeconds;
+
+    return {
+      clockId: 'unix',
+      timestampsMs: data.detections.map(
+        beat => (start + beat.offsetSeconds) * 1000,
+      ),
+      channels: [{
+        key: 'ibi',
+        unit: 's',
+        values: data.detections.map(beat => beat.intervalSeconds),
+      }],
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
-**heartRate** · Use the file start and first sample index. Keep the signal’s original unit.
+**Heart rate**
 
 ~~~js
 const recording = device.record('heartRate', {
@@ -128,7 +280,7 @@ try {
 }
 ~~~
 
-**accelerometer** · Use the file start and first sample index. Separate each XYZ triplet into three arrays.
+**Motion**
 
 ~~~js
 const recording = device.record('accelerometer', {
@@ -169,7 +321,7 @@ try {
 }
 ~~~
 
-**hrv** · Each beat has its own offset from the file start. Keep the interval values in seconds.
+**Beat intervals or variability (HRV)**
 
 ~~~js
 const recording = device.record('hrv', {
@@ -264,63 +416,84 @@ if (end.reason === 'error') throw end.error;
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `empaticaE4Device`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>empaticaBiomarkerDevice · Recording or file · health-codec/files/empatica</summary>
+<a name="option-1"></a>
 
-### Recording or file · `empaticaBiomarkerDevice`
+<details>
+<summary>EmbracePlus summary measurements · Recording or file · Core · empaticaBiomarkerDevice</summary>
+
+### Choose a reading · Recording or file · `empaticaBiomarkerDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/biofeedback/EMPATICA.md).
+
+| Pass in | Where it comes from |
+| --- | --- |
+| `mapping` | Match the channel names in your source to the readings you want. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ mapping })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { empaticaBiomarkerDevice } from 'health-codec/files/empatica';
 
-const sensor = empaticaBiomarkerDevice(mapping);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ mapping, metric, request }) {
+  const sensor = empaticaBiomarkerDevice(mapping);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ mapping, metric, request })`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `empaticaBiomarkerDevice` |
-| --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
 
-Use the study’s enabled measurements. Biomarker rows carry a timestamp and missing-value reason. Raw EmbracePlus blocks keep their header and records. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+Use the study’s enabled measurements. Biomarker rows carry a timestamp and missing-value reason. Raw EmbracePlus blocks keep their header and records.
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -418,61 +591,83 @@ if (end.reason === 'error') throw end.error;
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `empaticaBiomarkerDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>empaticaRawDevice · Recording or file · health-codec/files/empatica</summary>
+<a name="option-2"></a>
 
-### Recording or file · `empaticaRawDevice`
+<details>
+<summary>EmbracePlus signal samples · Recording or file · Core · empaticaRawDevice</summary>
+
+### Choose a reading · Recording or file · `empaticaRawDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `metrics`, `open` when creating the driver. See the [driver guide](../../../docs/biofeedback/EMPATICA.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/biofeedback/EMPATICA.md).
 
-`metrics` uses `readonly EmbracePlusMetric[]`. `open` uses `callback`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `metrics` | An array of the measurements you want to enable. `readonly EmbracePlusMetric[]`. |
+| `open` | A function that opens the data each time you read it. `callback`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ metrics, open })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { empaticaRawDevice } from 'health-codec/files/empatica';
 
-const sensor = empaticaRawDevice(metrics, open);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ metrics, open, metric, request }) {
+  const sensor = empaticaRawDevice(metrics, open);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ metrics, open, metric, request })`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `empaticaRawDevice` |
-| --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
 
-Use the study’s enabled measurements. Biomarker rows carry a timestamp and missing-value reason. Raw EmbracePlus blocks keep their header and records. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+Use the study’s enabled measurements. Biomarker rows carry a timestamp and missing-value reason. Raw EmbracePlus blocks keep their header and records.
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -569,6 +764,8 @@ if (end.reason === 'error') throw end.error;
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
+[API reference and types for `empaticaRawDevice`](#api-3)
 
 </details>
 
@@ -779,3 +976,167 @@ Avro defaults:1GiB file,1MiB header,16MiB encoded block,64MiB decoded block,1024
 Validation: independent Apache Avro Python1.12.0 writer/reader synthetic fixtures (both codecs, multiple blocks, named/recursive/union/primitive/extreme-int64 cases); malformed framing/schema/limits; all30 biomarker inventories; all11 report/metadata inventories; file/common lifecycle; actual Node workers; common wire roundtrip; synthetic conditional storage/polling and AWS command/body checks. Real participant recordings, browser/device behavior, current study credentials, SDK HTTP requests and physical Empatica devices remain unvalidated. No full-suite rerun or publication. [Fixture generation](../../../tests/fixtures/empatica/generate.py) is test-only; vendor documents/recordings and Python dependencies are not bundled.
 
 Avro format: [Apache specification](https://avro.apache.org/docs/1.12.0/specification/). This reader implements writer-schema decoding, not the complete Apache schema-validation/resolution toolchain.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### E4 files, such as HR.csv or ACC.csv · Recording or file · Core · empaticaE4Device
+
+`health-codec/files/empatica` · [Type declarations](../../../dist/files/empatica.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `empaticaE4Device(files)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `await device.getAccelerometer()` | `result.data.accelerometer` |
+| `await device.getPpg()` | `result.data.ppg` |
+| `await device.getEda()` | `result.data.eda` |
+| `await device.getTemperature()` | `result.data.temperature` |
+| `await device.getHrv()` | `result.data.hrv` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('heartRate', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof empaticaE4Device>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  files: Parameters<typeof empaticaE4Device>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ files }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof empaticaE4Device>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'heartRate'
+  | 'accelerometer'
+  | 'ppg'
+  | 'eda'
+  | 'temperature'
+  | 'hrv'
+>['data'];
+
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>EmbracePlus summary measurements · Recording or file · Core · empaticaBiomarkerDevice</summary>
+
+`health-codec/files/empatica` · [Type declarations](../../../dist/files/empatica.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `empaticaBiomarkerDevice(mapping)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  mapping: Parameters<typeof empaticaBiomarkerDevice>[0];
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ mapping, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof empaticaBiomarkerDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>EmbracePlus signal samples · Recording or file · Core · empaticaRawDevice</summary>
+
+`health-codec/files/empatica` · [Type declarations](../../../dist/files/empatica.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `empaticaRawDevice(metrics, open)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  metrics: Parameters<typeof empaticaRawDevice>[0];
+  open: Parameters<typeof empaticaRawDevice>[1];
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ metrics, open, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof empaticaRawDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

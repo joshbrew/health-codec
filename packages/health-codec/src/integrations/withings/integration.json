@@ -4,6 +4,7 @@
   "name": "withings",
   "kind": "integration",
   "guide": "../../../docs/health-services/WITHINGS.md",
+  "quickStart": {"task":"Sync scale, blood pressure and other account records","needs":"Register the server app, connect a Withings account and choose where to save sync progress."},
   "routes": [
     {
       "kind": "cloud",

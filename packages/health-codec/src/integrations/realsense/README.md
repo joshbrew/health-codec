@@ -2,15 +2,37 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/REALSENSE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/motion/REALSENSE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected SDK2.59.1 live callbacks, recording and paused playback**
+**Record depth, video and movement or replay a session.** Run the supported RealSense SDK on the camera host and choose a camera or file.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected SDK2.59.1 live callbacks, recording and paused playback
 
 Synthetic SDK, recording receipts, full-HD worker and offline package proof. Vendor runtime/model and physical acceptance pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Events](#setup) | App-supplied data · Core | Read, subscribe, save messages |
+| [Events](#option-1) | Host session · Node | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read events once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,61 +43,79 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · App-supplied data · Host session. Expand the other options below for their setup and examples.
-
-### App-supplied data · `realSenseSourceDevice`
+### Events · App-supplied data · `realSenseSourceDevice`
 
 #### Setup
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/motion/REALSENSE.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/motion/REALSENSE.md).
 
-`options` uses `{ source, serial, streams }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `source`, `serial`, `streams`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { realSenseSourceDevice } from 'health-codec/local/realsense';
 
-const sensor = realSenseSourceDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = realSenseSourceDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `records`. The connection closes after the read.
+
+To try imaging, change `device.getEvents()` to `device.getImaging()` in the task. Look under `result.data.imaging`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `realSenseSourceDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Imaging | `device.getImaging()` | `'imaging'` | `result.data.imaging` | `records` |
+| Video | `device.getVideo()` | `'video'` | `result.data.video` | `records` |
+| Motion | `device.getAccelerometer()` | `'accelerometer'` | `result.data.accelerometer` | `records` |
+| Rotation | `device.getGyroscope()` | `'gyroscope'` | `result.data.gyroscope` | `records` |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `records` |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `acquisition`, `serial`, `sdkVersion`, `hostByteOrder`, `deviceInfo` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getImaging()`, `getVideo()`, `getAccelerometer()`, `getGyroscope()`, `getEvents()`, `getProfile()` |
-| Stream names | `imaging`, `video`, `accelerometer`, `gyroscope`, `events`, `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `imaging`, `video`, `accelerometer`, `gyroscope`, `events` | `records` |
-| `profile` | `acquisition`, `serial`, `sdkVersion`, `hostByteOrder`, `deviceInfo` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -148,66 +188,92 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `realSenseSourceDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>realSenseDevice · Host session · health-codec-node/realsense</summary>
+<a name="option-1"></a>
 
-### Host session · `realSenseDevice`
+<details>
+<summary>Events · Host session · Node · realSenseDevice</summary>
+
+### Events · Host session · `realSenseDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node` requires Python with pyrealsense2.
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/motion/REALSENSE.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/motion/REALSENSE.md).
 
-`options` uses `{ serial, streams, source, pythonExecutable }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `serial`, `streams`, `source`, `pythonExecutable`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { realSenseDevice } from 'health-codec-node/realsense';
 
-const sensor = realSenseDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = realSenseDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `records`. The connection closes after the read.
+
+To try imaging, change `device.getEvents()` to `device.getImaging()` in the task. Look under `result.data.imaging`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `realSenseDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Imaging | `device.getImaging()` | `'imaging'` | `result.data.imaging` | `records` |
+| Video | `device.getVideo()` | `'video'` | `result.data.video` | `records` |
+| Motion | `device.getAccelerometer()` | `'accelerometer'` | `result.data.accelerometer` | `records` |
+| Rotation | `device.getGyroscope()` | `'gyroscope'` | `result.data.gyroscope` | `records` |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `records` |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `acquisition`, `serial`, `sdkVersion`, `hostByteOrder`, `deviceInfo` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getImaging()`, `getVideo()`, `getAccelerometer()`, `getGyroscope()`, `getEvents()`, `getProfile()` |
-| Stream names | `imaging`, `video`, `accelerometer`, `gyroscope`, `events`, `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `listOptions`, `getOption`, `setOption`, `playbackStatus`, `playbackPause`, `playbackResume`, `recordingPause`, `recordingResume`, `stats`, `close`, `metadata`, `read` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `imaging`, `video`, `accelerometer`, `gyroscope`, `events` | `records` |
-| `profile` | `acquisition`, `serial`, `sdkVersion`, `hostByteOrder`, `deviceInfo` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -279,6 +345,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
+[API reference and types for `realSenseDevice`](#api-2)
 
 </details>
 
@@ -810,3 +878,138 @@ firmware,clock/loss/recovery and sustained throughput acceptance remain priority
 The canonical recording-file publication helper is shared with Orbbec;each vendor
 keeps its own setup/container policy. Unpublished receipts retain the owned
 `stagingDirectory`,including any SDK-renamed error file,for explicit recovery.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Events · App-supplied data · Core · realSenseSourceDevice
+
+`health-codec/local/realsense` · [Type declarations](../../../dist/local/realsense.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `realSenseSourceDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getImaging()` | `result.data.imaging` |
+| `await device.getVideo()` | `result.data.video` |
+| `await device.getAccelerometer()` | `result.data.accelerometer` |
+| `await device.getGyroscope()` | `result.data.gyroscope` |
+| `await device.getEvents()` | `result.data.events` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof realSenseSourceDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof realSenseSourceDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'imaging'
+  | 'video'
+  | 'accelerometer'
+  | 'gyroscope'
+  | 'events'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Events · Host session · Node · realSenseDevice</summary>
+
+`health-codec-node/realsense` · [Type declarations](../../../../health-codec-node/src/realsense.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `realSenseDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getImaging()` | `result.data.imaging` |
+| `await device.getVideo()` | `result.data.video` |
+| `await device.getAccelerometer()` | `result.data.accelerometer` |
+| `await device.getGyroscope()` | `result.data.gyroscope` |
+| `await device.getEvents()` | `result.data.events` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `listOptions`, `getOption`, `setOption`, `playbackStatus`, `playbackPause`, `playbackResume`, `recordingPause`, `recordingResume`, `stats`, `close`, `metadata`, `read` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof realSenseDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof realSenseDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'imaging'
+  | 'video'
+  | 'accelerometer'
+  | 'gyroscope'
+  | 'events'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

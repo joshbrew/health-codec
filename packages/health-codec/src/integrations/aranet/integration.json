@@ -4,6 +4,7 @@
   "name": "Aranet environmental sensors",
   "kind": "integration",
   "guide": "../../../docs/environment/ARANET.md",
+  "quickStart": {"task":"Read current conditions or stored sensor history","needs":"Pair a supported model and check which measurements and settings it exposes."},
   "routes": [
     {
       "kind": "bluetooth",

@@ -4,6 +4,7 @@
   "name": "Novel recorded exports and embd analog application composition",
   "kind": "integration",
   "guide": "../../../docs/motion/NOVEL.md",
+  "quickStart": {"task":"Inspect insole load or pressure data","needs":"Open a supported pedar or loadsol export. For a hardware feed, supply the documented adapter."},
   "routes": [
     {
       "kind": "file",

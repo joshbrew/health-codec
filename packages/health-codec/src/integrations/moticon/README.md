@@ -2,15 +2,40 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/MOTICON.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/motion/MOTICON.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**OpenGo exports, selected desktop UDP and opaque Endpoint TCP**
+**Read pressure and movement from OpenGo insoles.** Start with a supported export or enable the desktop data feed. The endpoint reader can also retain raw messages.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+OpenGo exports, selected desktop UDP and opaque Endpoint TCP
 
 Vendor-reader parity plus synthetic native/browser/HTTP proofs. Direct BLE, opaque payload semantics and actual models remain limited.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Your selected channels](#setup) | Recording or file · Core | Read, subscribe, save messages |
+| [Your selected channels](#option-1) | Network feed · Core | Read, subscribe, save messages |
+| [Your selected channels](#option-2) | Network feed · Node | Read, subscribe, save messages |
+| [Your selected channels](#option-3) | App-supplied data · Core | Read, subscribe, save messages |
+| [Your selected channels](#option-4) | Host session · Node | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [See which readings you enabled](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,62 +46,86 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Recording or file · Network feed · App-supplied data · Host session. Expand the other options below for their setup and examples.
-
-### Recording or file · `moticonTextDevice`
+### Choose a reading · Recording or file · `moticonTextDevice`
 
 #### Setup
 
-Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/motion/MOTICON.md).
 
-`input` uses `MoticonTextDeviceOptions { source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `mapping` | Match the channel names in your source to the readings you want. |
+| `input` | The data or connection your app gives the driver. Include `source`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ mapping, input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { moticonTextDevice } from 'health-codec/local/moticon';
 
-const sensor = moticonTextDevice(mapping, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ mapping, input, metric, request }) {
+  const sensor = moticonTextDevice(mapping, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ mapping, input, metric, request })`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `moticonTextDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `close` |
 
-Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -176,65 +225,97 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `moticonTextDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>moticonUdpDevice · Network feed · health-codec/local/moticon</summary>
+<a name="option-1"></a>
 
-### Network feed · `moticonUdpDevice`
+<details>
+<summary>Your selected channels · Network feed · Core · moticonUdpDevice</summary>
+
+### Choose a reading · Network feed · `moticonUdpDevice`
 
 #### Setup
 
-Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/motion/MOTICON.md).
 
-`input` uses `{ source, layout }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `mapping` | Match the channel names in your source to the readings you want. |
+| `input` | The data or connection your app gives the driver. Include `source`, `layout`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ mapping, input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { moticonUdpDevice } from 'health-codec/local/moticon';
 
-const sensor = moticonUdpDevice(mapping, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ mapping, input, metric, request }) {
+  const sensor = moticonUdpDevice(mapping, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ mapping, input, metric, request })`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `moticonUdpDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `write`, `stats`, `close` |
 
-Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -333,63 +414,97 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `moticonUdpDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>moticonUdpDeviceNode · Network feed · health-codec-node/moticon</summary>
+<a name="option-2"></a>
 
-### Network feed · `moticonUdpDeviceNode`
+<details>
+<summary>Your selected channels · Network feed · Node · moticonUdpDeviceNode</summary>
+
+### Choose a reading · Network feed · `moticonUdpDeviceNode`
 
 #### Setup
 
 **Node host** · `health-codec-node`.
 
-Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/motion/MOTICON.md).
 
-`options` uses `MoticonNodeOptions { udp, source, layout }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `mapping` | Match the channel names in your source to the readings you want. |
+| `options` | Settings for this driver. Include `udp`, `source`, `layout`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ mapping, options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { moticonUdpDeviceNode } from 'health-codec-node/moticon';
 
-const sensor = moticonUdpDeviceNode(mapping, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ mapping, options, metric, request }) {
+  const sensor = moticonUdpDeviceNode(mapping, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ mapping, options, metric, request })`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `moticonUdpDeviceNode` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats`, `udp` |
 | `device.api.connection()` | `metadata`, `read`, `write`, `stats`, `close` |
 
-Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -488,61 +603,94 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `moticonUdpDeviceNode`](#api-3)
+
 </details>
 
-<details>
-<summary>moticonEndpointDevice · App-supplied data · health-codec/local/moticon-endpoint</summary>
+<a name="option-3"></a>
 
-### App-supplied data · `moticonEndpointDevice`
+<details>
+<summary>Your selected channels · App-supplied data · Core · moticonEndpointDevice</summary>
+
+### Choose a reading · App-supplied data · `moticonEndpointDevice`
 
 #### Setup
 
-Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/motion/MOTICON.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/motion/MOTICON.md).
 
-`mapping` uses `MoticonEndpointMapping`. `options` uses `MoticonEndpointDeviceOptions`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `mapping` | Match the channel names in your source to the readings you want. `MoticonEndpointMapping`. |
+| `options` | Settings for this driver. `MoticonEndpointDeviceOptions`. |
+| `setup` | The input needed by your data source. Pass an empty object if the app has already configured the source. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ mapping, options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { moticonEndpointDevice } from 'health-codec/local/moticon-endpoint';
 
-const sensor = moticonEndpointDevice(mapping, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ mapping, options, setup, metric, request }) {
+  const sensor = moticonEndpointDevice(mapping, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ mapping, options, setup, metric, request })`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `moticonEndpointDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
 
-Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -641,20 +789,35 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `moticonEndpointDevice`](#api-4)
+
 </details>
 
-<details>
-<summary>moticonEndpointDeviceNode · Host session · health-codec-node/moticon/endpoint</summary>
+<a name="option-4"></a>
 
-### Host session · `moticonEndpointDeviceNode`
+<details>
+<summary>Your selected channels · Host session · Node · moticonEndpointDeviceNode</summary>
+
+### Choose a reading · Host session · `moticonEndpointDeviceNode`
 
 #### Setup
 
 **Node host** · `health-codec-node`.
 
-Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/motion/MOTICON.md).
 
-`mapping` uses `MoticonEndpointMapping`. `options` uses `MoticonEndpointNodeOptions { profile, source, tcp }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `mapping` | Match the channel names in your source to the readings you want. `MoticonEndpointMapping`. |
+| `options` | Settings for this driver. Include `profile`, `source`, `tcp`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ mapping, options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -662,44 +825,63 @@ import {
   moticonEndpointDeviceNode,
 } from 'health-codec-node/moticon/endpoint';
 
-const sensor = moticonEndpointDeviceNode(mapping, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ mapping, options, metric, request }) {
+  const sensor = moticonEndpointDeviceNode(mapping, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ mapping, options, metric, request })`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `moticonEndpointDeviceNode` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `tcp`, `metadata`, `read`, `stats`, `close` |
 
-Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -797,6 +979,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
+[API reference and types for `moticonEndpointDeviceNode`](#api-5)
 
 </details>
 
@@ -960,3 +1144,257 @@ Primary references: [public Python reader](https://github.com/moticon-rego/motic
 The separate [Endpoint framing guide](../../../docs/motion/MOTICON-ENDPOINT.md) documents an independent bounded u16BE raw-envelope reader over an authorized byte source. It preserves all messages with typed activity/profile handles. Matching SDK protobuf sensor decoding,direct BLE and controls are still outside that reader.
 
 The optional [incoming Endpoint TCP route](../../../docs/motion/MOTICON-ENDPOINT-TCP.md) is now implemented for opaque envelopes and typed activity/profile handles,including canonical worker/server/browser access. Sensor decoding still requires matching authorized protobuf definitions.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Your selected channels · Recording or file · Core · moticonTextDevice
+
+`health-codec/local/moticon` · [Type declarations](../../../dist/local/moticon.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `moticonTextDevice(mapping, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  mapping: Parameters<typeof moticonTextDevice>[0];
+  input: Parameters<typeof moticonTextDevice>[1];
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ mapping, input, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof moticonTextDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Your selected channels · Network feed · Core · moticonUdpDevice</summary>
+
+`health-codec/local/moticon` · [Type declarations](../../../dist/local/moticon.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `moticonUdpDevice(mapping, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `write`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  mapping: Parameters<typeof moticonUdpDevice>[0];
+  input: Parameters<typeof moticonUdpDevice>[1];
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ mapping, input, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof moticonUdpDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>Your selected channels · Network feed · Node · moticonUdpDeviceNode</summary>
+
+`health-codec-node/moticon` · [Type declarations](../../../../health-codec-node/src/moticon.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `moticonUdpDeviceNode(mapping, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats`, `udp` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `write`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  mapping: Parameters<typeof moticonUdpDeviceNode>[0];
+  options: Parameters<typeof moticonUdpDeviceNode>[1];
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ mapping, options, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof moticonUdpDeviceNode>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-4"></a>
+
+<details>
+<summary>Your selected channels · App-supplied data · Core · moticonEndpointDevice</summary>
+
+`health-codec/local/moticon-endpoint` · [Type declarations](../../../dist/local/moticon-endpoint.d.ts) · [Setup example](#option-3)
+
+| Call | What you get |
+| --- | --- |
+| `moticonEndpointDevice(mapping, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof moticonEndpointDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  mapping: Parameters<typeof moticonEndpointDevice>[0];
+  options: Parameters<typeof moticonEndpointDevice>[1];
+  setup: Settings;
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ mapping, options, setup, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof moticonEndpointDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-5"></a>
+
+<details>
+<summary>Your selected channels · Host session · Node · moticonEndpointDeviceNode</summary>
+
+`health-codec-node/moticon/endpoint` · [Type declarations](../../../../health-codec-node/src/moticon-endpoint.d.ts) · [Setup example](#option-4)
+
+| Call | What you get |
+| --- | --- |
+| `moticonEndpointDeviceNode(mapping, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `tcp`, `metadata`, `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  mapping: Parameters<typeof moticonEndpointDeviceNode>[0];
+  options: Parameters<typeof moticonEndpointDeviceNode>[1];
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ mapping, options, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof moticonEndpointDeviceNode>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

@@ -4,6 +4,7 @@
   "name": "ganglion",
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
+  "quickStart": {"task":"Stream EEG from an OpenBCI Ganglion","needs":"Pair over Bluetooth and check the packet compression used by the firmware."},
   "routes": [
     {
       "kind": "bluetooth",

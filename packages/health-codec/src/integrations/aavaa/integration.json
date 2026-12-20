@@ -4,6 +4,7 @@
   "name": "AAVAA V3 raw notifications",
   "kind": "integration",
   "guide": "../../../docs/eeg/AAVAA.md",
+  "quickStart": {"task":"Decode AAVAA electrical signals and event messages","needs":"Your app connects to the hardware and forwards V3 notification bytes."},
   "routes": [
     {
       "kind": "codec",

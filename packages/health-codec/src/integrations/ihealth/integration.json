@@ -4,6 +4,7 @@
   "name": "iHealth cloud and selected native SDK",
   "kind": "integration",
   "guide": "../../../docs/home-health/IHEALTH.md",
+  "quickStart": {"task":"Read saved measurements or connect a supported monitor through your app","needs":"Use the iHealth cloud account for history or supply the mobile SDK for a supported model."},
   "routes": [
     {
       "kind": "cloud",

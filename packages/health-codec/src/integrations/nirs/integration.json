@@ -4,6 +4,7 @@
   "name": "Near-infrared / fNIRS LSL",
   "kind": "integration",
   "guide": "../../../docs/optical/NIRS.md",
+  "quickStart": {"task":"Read near-infrared measurements from a running experiment","needs":"Select the optical LSL stream. Match the channels, wavelengths and sensor positions to the experiment."},
   "routes": [
     {
       "kind": "native",

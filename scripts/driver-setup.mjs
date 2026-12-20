@@ -143,9 +143,9 @@ export function installation(m) {
   const hasZepp = m.id === 'zepp';
   const parts = [
     '## What to install',
-    'Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s ' +
-      tick('release/') +
-      ' folder.',
+    'Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy ' +
+      tick('release/') + ' into your app folder and run ' +
+      (hasNode && hasCore ? 'one of these commands there.' : 'this command there.'),
   ];
   const lines = [];
   if (hasCore && !hasZepp) lines.push('npm install ' + core);

@@ -4,6 +4,7 @@
   "name": "Moticon OpenGo exports,desktop UDP and opaque Endpoint framing",
   "kind": "integration",
   "guide": "../../../docs/motion/MOTICON.md",
+  "quickStart": {"task":"Read pressure and movement from OpenGo insoles","needs":"Start with a supported export or enable the desktop data feed. The endpoint reader can also retain raw messages."},
   "routes": [
     {
       "kind": "file",

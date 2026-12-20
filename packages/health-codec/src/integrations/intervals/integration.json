@@ -4,6 +4,7 @@
   "name": "intervals",
   "kind": "integration",
   "guide": "../../../docs/health-services/INTERVALS.md",
+  "quickStart": {"task":"Compare training sessions with daily wellness records","needs":"Authorize an athlete’s Intervals.icu account or use a supported export."},
   "routes": [
     {
       "kind": "cloud",

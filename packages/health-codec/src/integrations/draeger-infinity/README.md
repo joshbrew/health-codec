@@ -4,9 +4,18 @@
 
 [Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/DRAEGER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Infinity serial/network/Gateway/WinAccess/FileAccess/SDC inventory**
+**Check which Infinity interface your site would need.** Obtain the exact interface and release documentation from the site and vendor. Direct access is still pending.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Infinity serial/network/Gateway/WinAccess/FileAccess/SDC inventory
 
 Exact approved interface, release and site contracts required. Dräger adapter deferred.
+
+</details>
+
+This page covers access requirements. There is no device connection to run yet.
 
 ## Access requirements
 

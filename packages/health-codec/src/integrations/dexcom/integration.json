@@ -4,6 +4,7 @@
   "name": "dexcom",
   "kind": "integration",
   "guide": "../../../docs/home-health/DEXCOM.md",
+  "quickStart": {"task":"Read uploaded glucose values and logged events","needs":"Connect the wearer’s Dexcom account for the correct region. Available times depend on uploads."},
   "routes": [
     {
       "kind": "cloud",

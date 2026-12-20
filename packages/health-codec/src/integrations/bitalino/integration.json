@@ -4,6 +4,7 @@
   "name": "BITalino",
   "kind": "integration",
   "guide": "../../../docs/biofeedback/BITALINO.md",
+  "quickStart": {"task":"Compare heart and muscle signals from two inputs","needs":"Open the serial connection and match the sensor sockets to the channels in the example."},
   "routes": [
     {
       "kind": "serial",

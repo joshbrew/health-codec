@@ -4,6 +4,7 @@
   "name": "FHIR R4 / SMART clinical standards",
   "kind": "integration",
   "guide": "../../../docs/clinical/FHIR.md",
+  "quickStart": {"task":"Look up records or track a particular observation for one patient","needs":"Use an authorized FHIR R4 server. Choose the patient and the codes that identify each measurement."},
   "routes": [
     {
       "kind": "cloud",

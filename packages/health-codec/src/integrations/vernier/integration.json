@@ -1,5 +1,6 @@
 {
   "schemaVersion":1,"id":"vernier","name":"Vernier Go Direct","kind":"integration","guide":"../../../docs/sensors/VERNIER.md",
+  "quickStart": {"task":"Read numeric measurements from a Go Direct sensor","needs":"Choose a supported Bluetooth or USB HID connection and select the channels for the experiment."},
   "routes":[
     {"kind":"codec","status":"Ten native commands,six numeric layouts,full source metadata/channel31/uint64 periods and raw timing-loss notices;typed common handles and bounded event-driven session;physical/timing depth remains","sources":["types.ts","codec.ts","client.ts","device.ts"],"entrypoints":["health-codec/local/vernier"]},
     {"kind":"bluetooth","status":"Structural Web/Capacitor BLE;explicit selected device,20-byte writes and native notification framing;synthetic adapter validation only,physical radio/model acceptance pending","sources":["transport.ts"],"entrypoints":["health-codec/local/vernier"]},

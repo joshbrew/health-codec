@@ -4,9 +4,18 @@
 
 [Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/reference/GATED-INTEGRATIONS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Cloud access gate**
+**Check the requirements for Libre glucose data.** An approved Abbott data agreement and API documentation are needed before a direct reader can be built.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Cloud access gate
 
 Approved Abbott/Libre API contract required. Adapter deferred.
+
+</details>
+
+This page covers access requirements. There is no device connection to run yet.
 
 ## Access requirements
 

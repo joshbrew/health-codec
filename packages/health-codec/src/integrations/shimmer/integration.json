@@ -4,6 +4,7 @@
   "name": "Shimmer3/3R SDK interoperability and native Shimmer3",
   "kind": "integration",
   "guide": "../../../docs/biofeedback/SHIMMER.md",
+  "quickStart": {"task":"Collect heart, motion or skin conductance samples","needs":"Use BrainFlow for Shimmer3 or supply a compatible SDK connection for your model."},
   "routes": [
     {
       "kind": "native",

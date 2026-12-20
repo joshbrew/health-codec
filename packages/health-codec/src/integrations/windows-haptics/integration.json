@@ -4,6 +4,7 @@
   "name": "Windows Input Haptics",
   "kind": "integration",
   "guide": "../../../docs/haptics/WINDOWS-HAPTICS.md",
+  "quickStart": {"task":"Check available Windows feedback devices and effects","needs":"Run the native Windows host and connect your app through its WebView2 bridge."},
   "routes": [
     {
       "kind": "native",

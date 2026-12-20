@@ -4,6 +4,7 @@
   "name": "Abbott / FreeStyle Libre",
   "kind": "integration",
   "guide": "../../../docs/reference/GATED-INTEGRATIONS.md",
+  "quickStart": {"task":"Check the requirements for Libre glucose data","needs":"An approved Abbott data agreement and API documentation are needed before a direct reader can be built."},
   "routes": [
     {
       "kind": "cloud",

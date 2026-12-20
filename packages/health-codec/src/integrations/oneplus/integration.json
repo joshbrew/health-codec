@@ -4,6 +4,7 @@
   "name": "OnePlus / OHealth",
   "kind": "integration",
   "guide": "../../../docs/wearables/ONEPLUS.md",
+  "quickStart": {"task":"Read the sleep and activity records OHealth shared with the phone","needs":"Sync OHealth and select its records in Health Connect. Check the exact watch model for Wear OS support."},
   "routes": [
     { "kind": "native-history", "status": "Observed-publisher/type Health Connect profile implemented on the canonical store/session coordinator;only selected native types generate getters. No universal OHealth sync matrix or physical model acceptance inferred.", "sources": ["device.ts", "types.ts", "source.json"], "entrypoints": ["health-codec/local/oneplus"] },
     { "kind": "native", "status": "Selected documented Wear OS models use the existing isolated foreground companion/SensorManager route with actual nearby selection,capabilities and grants;no new brand wrapper/backend or proprietary sensor access.", "sources": ["source.json", "../wear-os/device.ts", "../../../docs/wearables/ONEPLUS.md"], "entrypoints": ["health-codec/local/wear", "health-codec/local/wear/device"] },

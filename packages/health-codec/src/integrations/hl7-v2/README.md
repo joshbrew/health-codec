@@ -2,15 +2,22 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/HL7-V2.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/clinical/HL7-V2.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**ER7/MLLP with selected encodings and explicit ACK over TCP/TLS**
+**Extract a value from a hospital or lab message.** Start with a test message. Use the network reader when the site sends a continuous stream of framed messages.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+ER7/MLLP with selected encodings and explicit ACK over TCP/TLS
 
 Independent bounded codecs and socket/worker proof. Vendor/site profiles and semantic conformance require acceptance.
 
+</details>
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -20,6 +27,11 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 ~~~
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+**Read a test message**
+1. Use a test MLLP capture. Replace `hostQueue` with `console.log` for synthetic data and pass each chunk of bytes to `receive` in order.
+2. Open the [code example](../../../docs/clinical/HL7-V2.md#minimal-receive-path) and supply those inputs.
+3. Check the result. One parsed message per complete frame and the value in field 5 of the OBX segment, if present.
 
 ## Setup
 
@@ -232,3 +244,48 @@ The [IHE PCD/WCM decoder](../../../docs/clinical/IHE-PCD.md) adds explicit devic
 ## Cleanup
 
 Finish or cancel pending reads. Release any session, listener or transport your app opened. A standalone message parser has no connection to close.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+`health-codec/clinical/hl7-v2` · [Type declarations](../../../dist/clinical/hl7-v2.d.ts)
+
+| Function | Pass in | What you get |
+| --- | --- | --- |
+| `createMllpDecoder` | Framing options | Call push with bytes to get frames. Check finish for a truncated frame. |
+| `parseHl7V2` | Message payload | A parsed message with its original fields. |
+| `hl7Field` | Message, segment and field position | The selected field. |
+
+`health-codec-node/hl7-v2` · [Type declarations](../../../../health-codec-node/src/hl7-v2.d.ts)
+
+| Function | Pass in | What you get |
+| --- | --- | --- |
+| `connectHl7V2` | Connection settings | Read messages and close the connection when finished. |
+
+Paste this block into a TypeScript file. Hover over a name ending in `Args` to see the arguments in order. The next line names the result.
+
+~~~ts
+import type {
+  createMllpDecoder,
+  parseHl7V2,
+  hl7Field,
+} from 'health-codec/clinical/hl7-v2';
+import type {
+  connectHl7V2,
+} from 'health-codec-node/hl7-v2';
+
+type DecoderArgs = Parameters<typeof createMllpDecoder>;
+type Decoder = Awaited<ReturnType<typeof createMllpDecoder>>;
+
+type MessageArgs = Parameters<typeof parseHl7V2>;
+type Message = Awaited<ReturnType<typeof parseHl7V2>>;
+
+type FieldArgs = Parameters<typeof hl7Field>;
+type Field = Awaited<ReturnType<typeof hl7Field>>;
+
+type LinkArgs = Parameters<typeof connectHl7V2>;
+type Link = Awaited<ReturnType<typeof connectHl7V2>>;
+
+type Batch = ReturnType<Decoder['push']>;
+~~~

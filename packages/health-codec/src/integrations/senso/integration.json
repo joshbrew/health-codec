@@ -4,6 +4,7 @@
   "name": "Senso DK3 and Data Provider source protocols",
   "kind": "integration",
   "guide": "../../../docs/haptics/SENSO.md",
+  "quickStart": {"task":"Collect glove motion and device events","needs":"Select the network protocol and port that match the installed Senso driver."},
   "routes": [
     {
       "kind": "codec",

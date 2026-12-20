@@ -4,6 +4,7 @@
   "name": "OBELAB NIRSIT optical sources,recordings and numeric task markers",
   "kind": "integration",
   "guide": "../../../docs/optical/OBELAB.md",
+  "quickStart": {"task":"Read NIRSIT optical channels","needs":"Select the matching NIRSIT model and LSL stream or supply a compatible SNIRF recording."},
   "routes": [
     {
       "kind": "native",

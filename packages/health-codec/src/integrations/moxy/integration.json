@@ -4,6 +4,7 @@
   "name": "Moxy Rev A converter codec and owned serial/common route",
   "kind": "integration",
   "guide": "../../../docs/optical/MOXY-AUDIT.md",
+  "quickStart": {"task":"Collect muscle oxygen readings from a Moxy feed","needs":"Use the supported Rev A converter and choose the sensor’s channel number and serial port."},
   "routes": [
     {
       "kind": "codec",

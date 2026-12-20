@@ -4,6 +4,7 @@
   "name": "max3010x",
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
+  "quickStart": {"task":"Separate red and infrared optical samples","needs":"Read the sensor buffer in firmware first. Supply the packed bytes and the matching bit depth."},
   "routes": [
     {
       "kind": "codec",

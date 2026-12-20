@@ -4,6 +4,7 @@
   "name": "BIOPAC AcqKnowledge NDT",
   "kind": "integration",
   "guide": "../../../docs/biofeedback/BIOPAC.md",
+  "quickStart": {"task":"Inspect an AcqKnowledge session or follow its live channels","needs":"Enable network access in AcqKnowledge. Choose a snapshot for one check or a data feed for ongoing samples."},
   "routes": [
     {
       "kind": "codec",

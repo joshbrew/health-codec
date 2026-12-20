@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1, "id": "tcx", "name": "TCXv2 finite file replay", "kind": "integration", "guide": "../../../docs/files/TCX.md",
+  "quickStart": {"task":"Replay a workout with its heart rate, speed or cadence","needs":"Open a TCX activity export. The available measurements depend on what the recorder saved."},
   "routes": [{ "kind": "file", "status": "Canonical native TCXv2 point/metadata parser with finite replay common activity/HR/cadence/speed/power handles;exact source text/raw XML,not full XSD or actual vendor capture acceptance.", "sources": ["device.ts", "source.json", "../../files/health-xml.ts", "../../files/xml.ts"], "entrypoints": ["health-codec/files/tcx", "health-codec/files/health-xml"] }],
   "shared": [{ "path": "../../files/health-xml.ts", "description": "One canonical TCX parser,also used by the existing recording-worker format." }, { "path": "../../files/xml.ts", "description": "Bounded namespace-aware streaming tokens/subtrees;no DOM or entity/schema network." }],
   "commonHandles": [

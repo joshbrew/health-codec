@@ -4,6 +4,7 @@
   "name": "arduino-ads",
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
+  "quickStart": {"task":"Read eight channels from a board connected by serial cable","needs":"Use firmware that sends the expected lines and select the matching serial port and speed."},
   "routes": [
     {
       "kind": "serial",

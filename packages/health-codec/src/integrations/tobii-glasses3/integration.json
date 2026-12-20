@@ -4,6 +4,7 @@
   "name": "Tobii Pro Glasses3 network API",
   "kind": "integration",
   "guide": "../../../docs/motion/TOBII-GLASSES3.md",
+  "quickStart": {"task":"Follow gaze, pupil and motion data from the glasses","needs":"Connect to the glasses over the network and choose the measurements you want to receive."},
   "routes": [
     {
       "kind": "native",

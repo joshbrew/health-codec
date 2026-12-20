@@ -4,6 +4,7 @@
   "name": "Empatica E4 / EmbracePlus",
   "kind": "integration",
   "guide": "../../../docs/biofeedback/EMPATICA.md",
+  "quickStart": {"task":"Replay E4 heart rate, motion and beat intervals","needs":"Unzip an E4 export or supply authorized EmbracePlus study files. The examples read saved data."},
   "routes": [
     {
       "kind": "file",

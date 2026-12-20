@@ -4,6 +4,7 @@
   "name": "WFDB waveform files / native annotations",
   "kind": "integration",
   "guide": "../../../docs/files/WFDB.md",
+  "quickStart": {"task":"Read waveform samples and the events marked in a recording","needs":"Keep the header, signal files and any annotations together. Pick the signal and number of frames to read."},
   "routes": [
     {
       "kind": "file",

@@ -2,15 +2,30 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/TRIGNO.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/biofeedback/TRIGNO.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Trigno multi-port TCP command/EMG/motion feed**
+**Read muscle activity alongside movement.** Start the Trigno service. Connect to its main and auxiliary data ports for the two signal types.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Trigno multi-port TCP command/EMG/motion feed
 
 Independent packet widths, endian/framing and worker proof. Actual server/model/license acceptance pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read muscle activity (EMG) once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Wait for one batch](#wait-for-a-batch) · [Collect repeated batches](#record-numeric-samples-in-batches) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,59 +36,79 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Network feed · `trignoDevice`
+### Muscle activity (EMG) · Network feed · `trignoDevice`
 
 #### Setup
 
-Supply a connection function that opens the primary and auxiliary ports. The [Node example](../../../docs/biofeedback/TRIGNO.md) supplies the TCP connection for you. Pass the [connection or input settings](../../../docs/biofeedback/TRIGNO.md) as `setup`.
+Supply a connection function that opens the primary and auxiliary ports. The [Node example](../../../docs/biofeedback/TRIGNO.md) supplies the TCP connection for you.
+
+[Find the connection settings and examples](../../../docs/biofeedback/TRIGNO.md).
+
+| Pass in | Where it comes from |
+| --- | --- |
+| `connect` | A function that opens the connection when called. |
+| `setup` | The connection settings your network reader needs to reach the sender. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ connect, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { trignoDevice } from 'health-codec/local/trigno';
 
-const sensor = trignoDevice(
-  { emg: 'primary', accelerometer: 'aux' },
-  connect,
-);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ connect, setup }) {
+  const sensor = trignoDevice(
+    { emg: 'primary', accelerometer: 'aux' },
+    connect,
+  );
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getEmg();
 
-  const result = await device.getEmg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.emg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `emg`. Look for `samples`, `sampleRateHz`, `firstSampleIndex`. The connection closes after the read.
+
+To try motion, change `device.getEmg()` to `device.getAccelerometer()` in the task. Look under `result.data.accelerometer`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `trignoDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Muscle activity (EMG) | `device.getEmg()` | `'emg'` | `result.data.emg` | `samples`, `sampleRateHz`, `firstSampleIndex`, `port`, `clockId` |
+| Motion | `device.getAccelerometer()` | `'accelerometer'` | `result.data.accelerometer` | `samples`, `sampleRateHz`, `firstSampleIndex`, `port`, `clockId` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEmg()`, `getAccelerometer()` |
-| Stream names | `emg`, `accelerometer` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `start`, `stop`, `read`, `query`, `querySensor`, `queryChannel`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `emg`, `accelerometer` | `samples`, `sampleRateHz`, `firstSampleIndex`, `port`, `clockId` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -92,11 +127,48 @@ if (end.reason === 'error') throw end.error;
 
 To switch signals, choose another enabled stream name from the table and use its fields. Stop the first reader before switching on a shared connection.
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Muscle activity (EMG)** · Confirm the first primary column carries EMG and enable the mapped ports during setup. Extract one column from each row. The sample index gives nominal elapsed time.
+
+~~~js
+const recording = device.record('emg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const [rows, width] = data.samples.shape;
+    if (!rows || !width) return;
+    const values = data.samples.values.filter((_, i) => i % width === 0);
+
+    return {
+      clockId: data.clockId,
+      startTimeMs: data.firstSampleIndex * 1000 / data.sampleRateHz,
+      sampleRateHz: data.sampleRateHz,
+      channels: [{ key: 'primary-0', values }],
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**emg** · Confirm the first primary column carries EMG and enable the mapped ports during setup. Extract one column from each row. The sample index gives nominal elapsed time.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('emg', {
@@ -188,9 +260,9 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. For the complete readings example, leave the loop with `break` and await the final write.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `trignoDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -420,3 +492,75 @@ physical/vendor-server acceptance is claimed.
 Primary reference: [Delsys MAN-025-3-5 SDK manual](https://delsys.com/downloads/USERSGUIDE/MAN-025-3-5-Trigno-SDK.pdf).
 Current SDK availability/release notes are listed by
 [Delsys Europe](https://delsyseurope.com/support/trigno-sdk/).
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Muscle activity (EMG) · Network feed · Core · trignoDevice
+
+`health-codec/local/trigno` · [Type declarations](../../../dist/local/trigno.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `trignoDevice({ emg: 'primary', accelerometer: 'aux' }, connect)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEmg()` | `result.data.emg` |
+| `await device.getAccelerometer()` | `result.data.accelerometer` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('emg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('emg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('emg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `start`, `stop`, `read`, `query`, `querySensor`, `queryChannel`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof trignoDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  connect: Parameters<typeof trignoDevice>[1];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ connect, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof trignoDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEmg']>;
+type Reply = Awaited<ReturnType<Device['getEmg']>>;
+type EmgData = typeof result.data.emg;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'emg'
+  | 'accelerometer'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~

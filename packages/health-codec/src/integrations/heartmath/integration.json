@@ -4,6 +4,7 @@
   "name": "HeartMath emWave selected DB9 native session records",
   "kind": "integration",
   "guide": "../../../docs/biofeedback/HEARTMATH-EMDB.md",
+  "quickStart": {"task":"Inspect beat intervals from a saved emWave session","needs":"Open a supported emWave session database in read-only mode and select a session."},
   "routes": [
     {
       "kind": "codec",

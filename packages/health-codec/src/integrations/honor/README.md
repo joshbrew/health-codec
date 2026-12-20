@@ -2,72 +2,113 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/HONOR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/HONOR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected signed Health Kit cloud reads and notifications**
+**Look up heart rate, steps or blood pressure in Health Kit.** Use an approved HONOR app and a signed request for the wearer’s region and account.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected signed Health Kit cloud reads and notifications
 
 Public-spec/software baseline checked. Enterprise/region grants, live account and native SDK remain gated.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read heart rate once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Save a response](#save-a-response)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Cloud request · `honorDevice`
+### Heart rate · Cloud request · `honorDevice`
 
 #### Setup
 
-Supply `client` when creating the driver. See the [driver guide](../../../docs/wearables/HONOR.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/wearables/HONOR.md).
 
-Use `HonorTimeRange { fromMs, toMs }` for `request`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `client` | The connected client for this device or account. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ client })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { honorDevice } from 'health-codec/cloud/honor';
 
-const sensor = honorDevice(client);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ client }) {
+  const toMs = Date.now();
+  const request = { fromMs: toMs - 86_400_000, toMs };
+  const sensor = honorDevice(client);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor');
 
-~~~js
-try {
-  const device = await health.start('sensor');
+    // Start task
+    const result = await device.getHeartRate(request);
 
-  const result = await device.getHeartRate(request);
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `data`, `headers`. The connection closes after the read.
+
+To try sleep, change `device.getHeartRate(request)` to `device.getSleep(request)` in the task. Check the request options for this reading. Look under `result.data.sleep`.
+
+**No data?** Check the signed-in account, the permissions it granted and the requested dates.
+
 #### Readings and data fields
 
-| While connected | `honorDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate(request)` | `result.data.heartRate` | `data`, `headers` |
+| Sleep | `device.getSleep(request)` | `result.data.sleep` | `data`, `headers` |
+| Steps | `device.getSteps(request)` | `result.data.steps` | `data`, `headers` |
+| Glucose | `device.getGlucose(request)` | `result.data.glucose` | `length` |
+| Blood pressure | `device.getBloodPressure(request)` | `result.data.bloodPressure` | `length` |
+| Oxygen saturation | `device.getOxygenSaturation(request)` | `result.data.oxygenSaturation` | `length` |
+| Weight | `device.getWeight(request)` | `result.data.weight` | `length` |
+| Body composition | `device.getBodyComposition(request)` | `result.data.bodyComposition` | `length` |
+| Temperature | `device.getTemperature(request)` | `result.data.temperature` | `length` |
+| Activity | `device.getActivity(request)` | `result.data.activity` | `data`, `headers` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getHeartRate(request)`, `getSleep(request)`, `getSteps(request)`, `getGlucose(request)`, `getBloodPressure(request)`, `getOxygenSaturation(request)`, `getWeight(request)`, `getBodyComposition(request)`, `getTemperature(request)`, `getActivity(request)` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `sampleSets`, `statistics`, `sampleRecords`, `statisticRecords`, `healthRecords`, `sportRecords` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `heartRate`, `sleep`, `steps`, `activity` | `data`, `headers` |
-| `glucose`, `bloodPressure`, `oxygenSaturation`, `weight`, `bodyComposition`, `temperature` | `length` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Save a response
 
@@ -84,9 +125,9 @@ await saveBatch([page]);
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop any poller you started and close your own store or HTTP client. Closing the handle leaves the account grant in place.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `honorDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -165,3 +206,75 @@ Runtime checks validate the successful envelope and documented field/container k
 [Samples](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sampleData), [statistics](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-statisticdata), [health records](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-health-record), [workouts](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sports-record), [permissions](https://developer.honor.com/cn/docs/11005/guides/scope), [app availability](https://www.honor.com/uk/support/content/en-us15824237/), [cloud-sync settings](https://www.honor.com/uk/support/content/en-us15824238/). Review date: 2026-11-02; machine-readable notes are in [source.json](source.json).
 
 Focused synthetic tests cover requests/signatures, native response shapes, identity/scope/window gates, malformed payloads, budgets, cancellation, errors and common getters; strict positive/negative TypeScript consumers cover editor hints. Browser-worker, isolated install and selected bundle proofs do not claim a real account, model, phone app, GATT protocol or SDK build. [Account login/verification/refresh and scheduler integration](../../../docs/wearables/HONOR-ACCOUNT.md) is implemented separately. [Final native/model/store/export/push review](../../../docs/wearables/HONOR-FINAL.md) records enterprise/mainland-China/native SDK and other unresolved access contracts. Physical/live accounts remain priority1,last.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Heart rate · Cloud request · Core · honorDevice
+
+`health-codec/cloud/honor` · [Type declarations](../../../dist/cloud/honor.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `honorDevice(client)` | The driver to register as `sensor`. |
+| `await health.start('sensor')` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate(request)` | `result.data.heartRate` |
+| `await device.getSleep(request)` | `result.data.sleep` |
+| `await device.getSteps(request)` | `result.data.steps` |
+| `await device.getGlucose(request)` | `result.data.glucose` |
+| `await device.getBloodPressure(request)` | `result.data.bloodPressure` |
+| `await device.getOxygenSaturation(request)` | `result.data.oxygenSaturation` |
+| `await device.getWeight(request)` | `result.data.weight` |
+| `await device.getBodyComposition(request)` | `result.data.bodyComposition` |
+| `await device.getTemperature(request)` | `result.data.temperature` |
+| `await device.getActivity(request)` | `result.data.activity` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.api` | Driver members · `sampleSets`, `statistics`, `sampleRecords`, `statisticRecords`, `healthRecords`, `sportRecords` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  client: Parameters<typeof honorDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ client }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof honorDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'heartRate'
+  | 'sleep'
+  | 'steps'
+  | 'glucose'
+  | 'bloodPressure'
+  | 'oxygenSaturation'
+  | 'weight'
+  | 'bodyComposition'
+  | 'temperature'
+  | 'activity'
+>['data'];
+
+type Native = Device['api'];
+~~~

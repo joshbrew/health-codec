@@ -51,5 +51,13 @@ void api.device('cloud').getSleep({samples:3});
 const bad:OpticalPpg={red:'data',sampleRateHz:100};
 void bad;
 
+const baseDriver = { id: 'test', transport: 'file', setup: () => healthReady({}) };
+// @ts-expect-error Setup has to report readiness, an action or a failure.
+defineHealthDevice({ ...baseDriver, setup: async () => ({ serial: 'unknown' }) });
+// @ts-expect-error A getter must return a reading or a failure.
+defineHealthDevice({ ...baseDriver, getPpg: async () => new Int32Array(1) });
+// @ts-expect-error Stream items must also be readings or failures.
+defineHealthDevice({ ...baseDriver, streams: { ppg: async function* () { yield 42; } } });
+
 // @ts-expect-error Commands must be callable functions, including in directly registered object trees.
 createHealthApi({bad:{id:'bad',transport:'test',setup:()=>healthReady({}),commands:{inspect:123}}});

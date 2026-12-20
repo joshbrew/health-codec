@@ -4,6 +4,7 @@
   "name": "OptiTrack NatNet4.2",
   "kind": "integration",
   "guide": "../../../docs/motion/OPTITRACK.md",
+  "quickStart": {"task":"Read tracked objects and motion frames","needs":"Enable the compatible NatNet output and choose the receiving network interface."},
   "routes": [
     {
       "kind": "codec",

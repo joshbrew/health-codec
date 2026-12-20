@@ -4,6 +4,7 @@
   "name": "Teslasuit contracts,common handle and estimated native I/O",
   "kind": "integration",
   "guide": "../../../docs/haptics/TESLASUIT.md",
+  "quickStart": {"task":"Read suit signals such as muscle activity and movement from your app","needs":"Provide an authorized host that supplies the samples. The direct vendor SDK connection remains unverified."},
   "routes": [
     {
       "kind": "codec",

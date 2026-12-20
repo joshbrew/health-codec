@@ -2,19 +2,31 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../docs/health-services/WITHINGS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#health-records-and-fitness-services) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/WITHINGS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Cloud OAuth/REST, raw/history/log records and subscriptions**
+**Sync scale, blood pressure and other account records.** Register the server app, connect a Withings account and choose where to save sync progress.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Cloud OAuth/REST, raw/history/log records and subscriptions
 
 Native read/poll/storage fixtures checked. Live account, scopes, subscription and device acceptance pending.
 
+</details>
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
+
+**Sync an authorized account**
+1. On your Node server, set the two Withings environment variables and the callback URL registered for your app. Choose where to save sync progress. Connect one test account before scheduling regular updates.
+2. Open the [code example](../../../docs/health-services/WITHINGS.md#access-and-setup) and supply those inputs.
+3. Check the result. The first sync stores the records that account has granted access to.
 
 ## Setup
 
@@ -504,3 +516,50 @@ Primary references, reviewed 2026-10-21:
 ## Cleanup
 
 Finish pending writes before saving the sync position. Stop any scheduled jobs you started and close the store or file reader you opened.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+`health-codec/cloud/withings` · [Type declarations](../../../dist/cloud/withings.d.ts)
+
+| Function | Pass in | What you get |
+| --- | --- | --- |
+| `createWithingsProvider` | Client ID, secret, redirect URI and history settings | A provider for the cloud engine. |
+
+`health-codec/cloud` · [Type declarations](../../../dist/cloud/index.d.ts)
+
+| Function | Pass in | What you get |
+| --- | --- | --- |
+| `createCloudEngine` | Providers, storage and scheduler settings | Use beginAuthorization and completeAuthorization before read or schedule. |
+
+`health-codec/cloud/node` · [Type declarations](../../../dist/cloud/node.d.ts)
+
+| Function | Pass in | What you get |
+| --- | --- | --- |
+| `createNodeCloudStore` | Database path and encryption key | Persistent storage on the server. |
+
+Paste this block into a TypeScript file. Hover over a name ending in `Args` to see the arguments in order. The next line names the result.
+
+~~~ts
+import type {
+  createWithingsProvider,
+} from 'health-codec/cloud/withings';
+import type {
+  createCloudEngine,
+} from 'health-codec/cloud';
+import type {
+  createNodeCloudStore,
+} from 'health-codec/cloud/node';
+
+type ProviderArgs = Parameters<typeof createWithingsProvider>;
+type Provider = Awaited<ReturnType<typeof createWithingsProvider>>;
+
+type CloudArgs = Parameters<typeof createCloudEngine>;
+type Cloud = Awaited<ReturnType<typeof createCloudEngine>>;
+
+type StoreArgs = Parameters<typeof createNodeCloudStore>;
+type Store = Awaited<ReturnType<typeof createNodeCloudStore>>;
+
+type Page = Awaited<ReturnType<Cloud['read']>>;
+~~~

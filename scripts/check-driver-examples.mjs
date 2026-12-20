@@ -3,6 +3,8 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { orderedHandles } from './driver-guides.mjs';
+import { referenceMarker } from './driver-reference.mjs';
 import assert from 'node:assert/strict';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -12,11 +14,7 @@ mkdirSync(temp, { recursive: true });
 const read = (file) => readFileSync(file, 'utf8');
 const json = (file) => JSON.parse(read(file));
 const paths = {};
-for (const name of [
-  'health-codec',
-  'health-codec-node',
-  'health-codec-zepp',
-]) {
+for (const name of ['health-codec', 'health-codec-node', 'health-codec-zepp']) {
   const folder = resolve(root, 'packages', name);
   for (const [key, value] of Object.entries(
     json(resolve(folder, 'package.json')).exports,
@@ -33,12 +31,33 @@ let factories = 0,
 for (const { id } of json(resolve(core, 'integration-catalog.json'))
   .integrations) {
   const folder = resolve(core, 'src/integrations', id);
-  const { commonHandles = [], access } = json(
-    resolve(folder, 'integration.json'),
-  );
+  const manifest = json(resolve(folder, 'integration.json'));
+  const { access } = manifest;
+  const commonHandles = orderedHandles(manifest);
   const page = read(resolve(folder, 'README.md'));
+  const [, reference, duplicate] = page.split(referenceMarker);
+  assert.equal(duplicate, undefined, id + ' duplicate reference');
+  const examplesTs = [
+    ...(reference ?? '').matchAll(/~~~ts\r?\n([\s\S]+?)\r?\n~~~/g),
+  ].map((m) => m[1]);
+  const inputExamples = [
+    ...(reference ?? '').matchAll(/~~~typescript\r?\n([\s\S]+?)\r?\n~~~/g),
+  ].map((m) => m[1]);
+  assert.equal(inputExamples.length, commonHandles.length, id + ' input types');
+  const gated = !commonHandles.length && access?.kind === 'access-gated';
+  assert.equal(
+    examplesTs.length,
+    gated ? 0 : commonHandles.length || 1,
+    id + ' missing type examples',
+  );
+  if (!gated)
+    assert(
+      page.includes('](#api-reference-and-types)') &&
+        reference.trimStart().startsWith('## API reference and types'),
+      id,
+    );
   const overview = page.split('<!-- end overview -->')[0];
-  if (access?.kind !== 'access-gated') {
+  if (!gated) {
     const sections = [...page.matchAll(/^#+ (Setup|Cleanup)\r?$/gm)];
     assert.deepEqual(
       sections.map((m) => m[1]),
@@ -49,12 +68,15 @@ for (const { id } of json(resolve(core, 'integration-catalog.json'))
       id + ' needs setup before and cleanup after each route',
     );
   }
-  const snippets = [
-    ...overview.matchAll(/~~~js\r?\n([\s\S]+?)\r?\n~~~/g),
-  ].map((m) => m[1]);
+  const snippets = [...overview.matchAll(/~~~js\r?\n([\s\S]+?)\r?\n~~~/g)].map(
+    (m) => m[1],
+  );
   if (!commonHandles.length) {
     if (access.kind === 'access-gated') continue;
     assert(overview.includes('npm install '), id);
+    const typesFile = id + '-reference.mts';
+    files.push(typesFile);
+    writeFileSync(resolve(temp, typesFile), examplesTs[0]);
     for (const code of snippets) {
       const file = id + '-decode.mts';
       files.push(file);
@@ -63,29 +85,69 @@ for (const { id } of json(resolve(core, 'integration-catalog.json'))
     }
     continue;
   }
+  const quick = overview
+    .split('## Quick start')[1]
+    ?.split('## What to install')[0];
+  assert(
+    quick?.includes('](#connect-and-read-once)'),
+    id + ' needs a first read',
+  );
+  const headings = new Set(
+    [...overview.matchAll(/^#{2,5} (.+)$/gm)].map(([, title]) =>
+      title.trim().toLowerCase().replaceAll(' ', '-'),
+    ),
+  );
+  for (const [, name] of overview.matchAll(/<a name="([^"]+)"><\/a>/g))
+    headings.add(name);
+  for (const [, anchor] of quick.matchAll(/\]\(#([^)]+)\)/g))
+    assert(headings.has(anchor), id + ' missing quick start section ' + anchor);
   const examples = [];
   for (const snippet of snippets) {
     if (snippet.includes('const sensor = '))
       examples.push({ code: snippet, variants: [] });
-    else if (snippet.includes("const device = await health.start('sensor'"))
-      examples.at(-1).code += '\n\n' + snippet;
     else examples.at(-1).variants.push(snippet);
   }
   assert.equal(examples.length, commonHandles.length, id);
   for (const section of ['Setup', 'Cleanup', 'Readings and data fields'])
     assert.equal(
-      overview.replaceAll('\r', '').split('#### ' + section + '\n').length -
-        1,
+      overview.replaceAll('\r', '').split('#### ' + section + '\n').length - 1,
       commonHandles.length,
       id + ' ' + section,
     );
-  for (const [i, { code, variants }] of examples.entries()) {
-    const h = commonHandles.find(
-      ({ name, import: entry }) =>
-        code.includes("from '" + entry + "';") &&
-        code.includes('const sensor = ' + name + '('),
+  for (const [i, { code: starter, variants }] of examples.entries()) {
+    const section = overview
+      .split('#### Setup')
+      [i + 1].split('#### Cleanup')[0];
+    assert(section.includes('**What you should see**'), id);
+    assert(section.includes('**No data?**'), id);
+    assert(
+      starter.includes('// Start task') && starter.includes('// End task'),
+      id,
     );
-    assert(h, id + ' needs a registered import');
+    const signature = /^export async function runSensor\((.*)\) \{\r?$/m;
+    const args = starter.match(signature)?.[1];
+    assert.notEqual(args, undefined, id + ' needs a complete starter');
+    const params = new Set(args.match(/\w+/g) ?? []);
+    for (const param of params) {
+      assert(
+        section.includes('| `' + param + '` |'),
+        id + ' needs instructions for ' + param,
+      );
+    }
+    // Check the actual JS body with typed inputs for exactly the advertised arguments.
+    const code = starter;
+    const h = commonHandles[i];
+    assert(
+      code.includes("from '" + h.import + "';") &&
+        code.includes('const sensor = ' + h.name + '('),
+      id + ' needs a registered import',
+    );
+    assert(
+      reference.includes(
+        'export async function runSensor(' + args + ': SensorInputs) {',
+      ),
+      h.name,
+    );
     assert(
       code.includes('await health.close();') && code.includes('} finally {'),
       h.name,
@@ -109,56 +171,47 @@ for (const { id } of json(resolve(core, 'integration-catalog.json'))
     }
     if (h.usage.recording) {
       assert(
-        variants.some((v) => v.includes('device.record(') && v.includes('onBatch(')),
+        variants.some(
+          (v) => v.includes('device.record(') && v.includes('onBatch('),
+        ),
         h.name + ' needs a numeric recording example',
+      );
+      assert(
+        variants.some(
+          (v) =>
+            v.includes('device.record(') &&
+            v.includes('await recording.getBatch('),
+        ),
+        h.name + ' needs a promise example',
       );
     }
     const inputs = [
       'declare function saveBatch(readings: readonly unknown[]): Promise<void>;',
-      'declare const targetUserId: string;',
-      'type First<T> = T extends [infer Value, ...unknown[]] ? Value : undefined;',
-      'declare const setup: First<Parameters<typeof sensor.setup>>;',
+      'declare function suppliedRequest<T>(): T;',
+      inputExamples[i],
     ];
-    if (h.usage.client)
+    if (h.name === 'viatomDevice')
       inputs.push(
-        'declare const clientOptions: Parameters<typeof ' +
-          h.usage.client.make +
-          '>[0];',
+        "declare const navigator: { bluetooth: { requestDevice(options: {filters: {namePrefix: string}[], optionalServices: string[]}): Promise<NonNullable<Parameters<typeof viatomDevice>[1]['device']>> } };",
       );
-    if (h.name === 'brainFlowDevice')
-      inputs.push('declare const channels: `row:${number}`[];');
-    for (const [index, arg] of (h.example.args ?? []).entries()) {
-      if (/^\w+$/.test(arg) && !(arg === 'client' && h.usage.client))
-        inputs.push(
-          'declare const ' +
-            arg +
-            ': Parameters<typeof ' +
-            h.name +
-            '>[' +
-            index +
-            '];',
-        );
-    }
-    if (['files', 'xml'].includes(h.example.start))
-      inputs.push('declare const ' + h.example.start + ': typeof setup;');
-    if (!h.example.read && !h.example.args?.includes('metric'))
-      inputs.push(
-        "declare const metric: import('health-codec/api').HealthMetric;",
-      );
-    const request = h.example.read?.split('(')[0];
-    const typed = code.replace(
-      '  const result =',
-      request &&
-        code.includes('(request)') &&
-        !code.includes('const request =')
-        ? '  const request = suppliedRequest<Parameters<typeof device.' +
-            request +
-            '>[0]>();\n  const result ='
-        : '  const result =',
+
+    const typed = starter
+      .replaceAll('\r', '')
+      .replace(signature, 'export async function runSensor($1: SensorInputs) {')
+      .replace(
+        "const channels = ['row:1'];",
+        "const channels: `row:${number}`[] = ['row:1'];",
+      )
+      .replace('const setup = {', 'const setup: Settings = {')
+      .replace(/(const input = \{[\s\S]*?\n  \});/, '$1 as const;');
+    const anchor = 'api-' + (i + 1);
+    assert(
+      overview.includes('](#' + anchor + ')') &&
+        reference.includes('<a name="' + anchor + '">'),
+      id,
     );
-    if (!request) inputs.push('declare const request: unknown;');
-    inputs.push('declare function suppliedRequest<T>(): T;');
-    const extra = [];
+    assert(examplesTs[i].includes('Parameters<typeof ' + h.name + '>'), id);
+    const extra = [examplesTs[i]];
     assert(h.usage.delivery, h.name);
     assert(
       h.usage.layout || h.usage.payloads,
@@ -214,14 +267,16 @@ for (const { id } of json(resolve(core, 'integration-catalog.json'))
         typed.replace(
           '} finally {',
           [...extra, ...checks, '} finally {'].join('\n'),
-        ) +
-        '\n',
+        ),
     );
   }
 }
 // Check the public handles alongside the snippets, including remote delivery.
 files.push(
-  resolve(root, 'packages/health-codec-node/tests/generated/device-contracts.ts'),
+  resolve(
+    root,
+    'packages/health-codec-node/tests/generated/device-contracts.ts',
+  ),
   resolve(core, 'tests/api-types.ts'),
 );
 writeFileSync(
@@ -250,5 +305,5 @@ console.log(
   alternatives,
   'additional operations and',
   decoders,
-  'decoder examples compiled',
+  'decoder examples compiled with their API types',
 );

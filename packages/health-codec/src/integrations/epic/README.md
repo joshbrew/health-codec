@@ -2,19 +2,31 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/EPIC.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/clinical/EPIC.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Site-authorized FHIR/SMART and explicit Group Bulk Data**
+**Retrieve a report from an Epic site or request an approved group export.** Use the site’s FHIR address, an authorized app and a test record or group ID.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Site-authorized FHIR/SMART and explicit Group Bulk Data
 
 Standards clients and synthetic site workflow. Epic tenant, scopes, resource and live-site acceptance required.
 
+</details>
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
+
+**Read one report**
+1. Get the site’s FHIR address, a function that returns the signed-in user’s authorized token and a test report ID. Pass them as `approvedSiteFhirUrl`, `getAccessToken` and `selectedReportId`.
+2. Open the [code example](../../../docs/clinical/EPIC.md) and supply those inputs.
+3. Check the result. The variable `report` holds the response to the DiagnosticReport request.
 
 ## Setup
 
@@ -65,3 +77,31 @@ Public references: [open.epic interoperability technology](https://open.epic.com
 ## Cleanup
 
 Finish or cancel pending reads. Release any session, listener or transport your app opened. A standalone message parser has no connection to close.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+`health-codec/clinical/epic` · [Type declarations](../../../dist/clinical/epic.d.ts)
+
+| Function | Pass in | What you get |
+| --- | --- | --- |
+| `createEpicFhirClient` | Site URL and token callback | Use read with a resource type and ID. Access depends on the site. |
+| `fhirDevice` | Client, patient ID and measurement settings | Register the driver to use the shared device API. |
+
+Paste this block into a TypeScript file. Hover over a name ending in `Args` to see the arguments in order. The next line names the result.
+
+~~~ts
+import type {
+  createEpicFhirClient,
+  fhirDevice,
+} from 'health-codec/clinical/epic';
+
+type ClientArgs = Parameters<typeof createEpicFhirClient>;
+type Client = Awaited<ReturnType<typeof createEpicFhirClient>>;
+
+type DriverArgs = Parameters<typeof fhirDevice>;
+type Driver = Awaited<ReturnType<typeof fhirDevice>>;
+
+type ResourceReply = Awaited<ReturnType<Client['read']>>;
+~~~

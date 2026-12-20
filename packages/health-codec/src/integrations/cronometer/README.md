@@ -2,19 +2,31 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../docs/health-services/CRONOMETER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#health-records-and-fitness-services) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/CRONOMETER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**User-authorized CSV/recipe JSON imports**
+**Import food servings, nutrients and saved recipes.** Start with an exported CSV or recipe JSON file. Direct partner access requires approval.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+User-authorized CSV/recipe JSON imports
 
 Bounded staged import implemented. Partner cloud approval and actual export acceptance pending.
 
+</details>
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
+
+**Read a food diary export**
+1. Export the servings CSV. Read the file into a Uint8Array named `bytes`. In the example, replace `consume` with `console.log` to inspect a test row.
+2. Open the [code example](../../../docs/health-services/CRONOMETER.md#csv-api-and-data-preservation) and supply those inputs.
+3. Check the result. One row per entry, including the original column values.
 
 ## Setup
 
@@ -129,3 +141,46 @@ Cronometer also documents an [Apple Health connection](https://cronometer.com/bl
 ## Cleanup
 
 Finish pending writes before saving the sync position. Stop any scheduled jobs you started and close the store or file reader you opened.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+`health-codec/files/cronometer` · [Type declarations](../../../dist/files/cronometer.d.ts)
+
+| Function | Pass in | What you get |
+| --- | --- | --- |
+| `readCronometerCsv` | File bytes or text and export settings | Iterate over headers and rows. |
+| `cronometerCells` | Header, row and column name | All cells matching that name, including duplicates. |
+| `readCronometerCsvStream` | Async byte chunks and settings | Read rows as chunks arrive. |
+
+`health-codec/files/cronometer-worker` · [Type declarations](../../../dist/files/cronometer-worker.d.ts)
+
+| Function | Pass in | What you get |
+| --- | --- | --- |
+| `readCronometerCsvInWorker` | Bytes and worker options | Receive groups of events in your callback. |
+
+Paste this block into a TypeScript file. Hover over a name ending in `Args` to see the arguments in order. The next line names the result.
+
+~~~ts
+import type {
+  readCronometerCsv,
+  cronometerCells,
+  readCronometerCsvStream,
+} from 'health-codec/files/cronometer';
+import type {
+  readCronometerCsvInWorker,
+} from 'health-codec/files/cronometer-worker';
+
+type EventsArgs = Parameters<typeof readCronometerCsv>;
+type Events = Awaited<ReturnType<typeof readCronometerCsv>>;
+
+type CellsArgs = Parameters<typeof cronometerCells>;
+type Cells = Awaited<ReturnType<typeof cronometerCells>>;
+
+type StreamArgs = Parameters<typeof readCronometerCsvStream>;
+type Stream = Awaited<ReturnType<typeof readCronometerCsvStream>>;
+
+type WorkerResultArgs = Parameters<typeof readCronometerCsvInWorker>;
+type WorkerResult = Awaited<ReturnType<typeof readCronometerCsvInWorker>>;
+~~~

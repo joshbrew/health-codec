@@ -4,6 +4,7 @@
   "name": "Android/Wear Haptics",
   "kind": "integration",
   "guide": "../../../docs/haptics/ANDROID-HAPTICS.md",
+  "quickStart": {"task":"Check vibration support and request feedback from a phone or watch","needs":"Use the Android or Wear OS host and choose a feedback method the device supports."},
   "routes": [
     {
       "kind": "native",

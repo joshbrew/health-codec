@@ -2,15 +2,37 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/POWERLAB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/biofeedback/POWERLAB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Host-mapped LabChart document/ranges and optional Windows COM process**
+**Read a range of samples from a LabChart document.** Select the document, channels and range. The Windows option needs a licensed LabChart installation.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Host-mapped LabChart document/ranges and optional Windows COM process
 
 Synthetic Python/COM/worker proof and unavailable-runtime gate. Licensed LabChart, real documents and hardware acceptance pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Your selected channels](#setup) | LabChart recording · Core | Read, subscribe, save messages |
+| [Your selected channels](#option-1) | LabChart recording · Node | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [See which readings you enabled](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,60 +43,85 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · LabChart recording. Expand the other options below for their setup and examples.
-
-### LabChart recording · `labChartSourceDevice`
+### Choose a reading · LabChart recording · `labChartSourceDevice`
 
 #### Setup
 
-Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/biofeedback/POWERLAB.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/biofeedback/POWERLAB.md).
+
+| Pass in | Where it comes from |
+| --- | --- |
+| `mapping` | Match the channel names in your source to the readings you want. |
+| `options` | Settings for this driver. |
+| `setup` | Choose the LabChart recording that your reader should open. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ mapping, options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { labChartSourceDevice } from 'health-codec/local/powerlab';
 
-const sensor = labChartSourceDevice(mapping, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ mapping, options, setup, metric, request }) {
+  const sensor = labChartSourceDevice(mapping, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ mapping, options, setup, metric, request })`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `labChartSourceDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Select the document, record, channels and range. Keep the LabChart channel units and sample intervals with each segment.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `getEvents`, `inspect`, `getRecordLength`, `getRecordSecsPerTick`, `getChannelData`, `close` |
 
-Select the document, record, channels and range. Keep the LabChart channel units and sample intervals with each segment. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -173,67 +220,99 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `labChartSourceDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>labChartDevice · LabChart recording · health-codec-node/powerlab</summary>
+<a name="option-1"></a>
 
-### LabChart recording · `labChartDevice`
+<details>
+<summary>Your selected channels · LabChart recording · Node · labChartDevice</summary>
+
+### Choose a reading · LabChart recording · `labChartDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node` requires Windows Python 3.10–3.15 with pywin32==312 and a running licensed LabChart 8.
 
-Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/biofeedback/POWERLAB.md).
 
-`options` uses `{ source, pythonExecutable, documentFullName, recordNumber }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `mapping` | Match the channel names in your source to the readings you want. |
+| `options` | Settings for this driver. Include `source`, `pythonExecutable`, `documentFullName`, `recordNumber`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ mapping, options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { labChartDevice } from 'health-codec-node/powerlab';
 
-const sensor = labChartDevice(mapping, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ mapping, options, metric, request }) {
+  const sensor = labChartDevice(mapping, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ mapping, options, metric, request })`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `labChartDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Select the document, record, channels and range. Keep the LabChart channel units and sample intervals with each segment.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `stats`, `close`, `read`, `getEvents`, `inspect`, `getRecordLength`, `getRecordSecsPerTick`, `getChannelData` |
 
-Select the document, record, channels and range. Keep the LabChart channel units and sample intervals with each segment. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -331,6 +410,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
+[API reference and types for `labChartDevice`](#api-2)
 
 </details>
 
@@ -570,3 +651,110 @@ Sources:
 - [Official Lightning Device SDK](https://github.com/adinstruments/LightningDeviceSDK), audited tree a4d91422488a88b1829541f2a91faa3d146a8d7e:input-device integration boundary.
 - [pywin32==312 package and platform requirements](https://pypi.org/project/pywin32/312/);[pywin32 GetActiveObject/WithEvents source](https://github.com/mhammond/pywin32/blob/main/com/win32com/client/__init__.py).
 - [Vendor export options](https://www.adinstruments.com/support/knowledge-base/can-multiple-labchart-files-be-batch-exported-different-file-format);[Lightning import/export boundary](https://www.adinstruments.com/support/knowledge-base/how-do-i-import-and-export-labchart-lightning).
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Your selected channels · LabChart recording · Core · labChartSourceDevice
+
+`health-codec/local/powerlab` · [Type declarations](../../../dist/local/powerlab.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `labChartSourceDevice(mapping, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `getEvents`, `inspect`, `getRecordLength`, `getRecordSecsPerTick`, `getChannelData`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof labChartSourceDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  mapping: Parameters<typeof labChartSourceDevice>[0];
+  options: Parameters<typeof labChartSourceDevice>[1];
+  setup: Settings;
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ mapping, options, setup, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof labChartSourceDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Your selected channels · LabChart recording · Node · labChartDevice</summary>
+
+`health-codec-node/powerlab` · [Type declarations](../../../../health-codec-node/src/powerlab.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `labChartDevice(mapping, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `stats`, `close`, `read`, `getEvents`, `inspect`, `getRecordLength`, `getRecordSecsPerTick`, `getChannelData` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  mapping: Parameters<typeof labChartDevice>[0];
+  options: Parameters<typeof labChartDevice>[1];
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ mapping, options, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof labChartDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

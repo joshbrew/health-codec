@@ -5,31 +5,9 @@ const block = (lines) => '~~~js\n' + lines.join('\n') + '\n~~~';
 const metric = (call) =>
   call.slice(3, 4).toLowerCase() + call.slice(4, call.indexOf('('));
 
-export function inputs(h) {
-  const { inputs = {}, query, client } = h.usage;
-  const lines = [];
-  if (client) {
-    const fields = client.fields.slice();
-    if (client.make === 'createOuraDataClient') fields.push('accessToken');
-    lines.push(
-      'Pass ' +
-        names(fields) +
-        ' in ' +
-        tick('clientOptions') +
-        '.' +
-        (fields.includes('request')
-          ? ' Supply the HTTP request function from your host.'
-          : ''),
-    );
-  }
-  for (const [key, value] of Object.entries(inputs))
-    lines.push(tick(key) + ' uses ' + tick(value) + '.');
-  if (query)
-    lines.push('Use ' + tick(query) + ' for ' + tick('request') + '.');
-  return lines.join(' ');
-}
+import { label } from './driver-quickstart.mjs';
 
-function feedKey(h) {
+export function feedKey(h) {
   const { streams } = h.usage;
   if (streams === 'selected') return null;
   return streams.includes(metric(h.example.read))
@@ -132,39 +110,81 @@ function batchCode(h, key) {
     '}',
   ];
 }
-function payloadTable(h) {
-  const rows = new Map();
-  for (const [metric, fields] of Object.entries(h.usage.payloads ?? {})) {
-    const shown = names(fields);
-    if (!rows.has(shown)) rows.set(shown, []);
-    rows.get(shown).push(metric);
+function readings(h) {
+  const { reads, streams, payloads, layout, mapping } = h.usage;
+  const rows = [];
+  const namesByKey = new Map();
+  if (reads !== 'selected')
+    for (const call of reads ?? [h.example.read])
+      namesByKey.set(metric(call), call);
+  if (Array.isArray(streams))
+    for (const key of streams)
+      if (!namesByKey.has(key)) namesByKey.set(key, null);
+  if (namesByKey.size) {
+    const table = [
+      '| Reading | Read once |' +
+        (streams ? ' Subscribe with |' : '') +
+        ' Where to find it | Data fields |',
+      '| --- | --- |' + (streams ? ' --- |' : '') + ' --- | --- |',
+    ];
+    for (const [key, call] of namesByKey) {
+      const enabled = Array.isArray(streams) && streams.includes(key);
+      const fields = payloads?.[key];
+      table.push(
+        '| ' +
+          label(key) +
+          ' | ' +
+          (call ? tick('device.' + call) : '—') +
+          ' | ' +
+          (streams ? (enabled ? tick("'" + key + "'") : '—') + ' | ' : '') +
+          (call ? tick('result.data.' + key) : tick('data') + ' in callback') +
+          ' | ' +
+          (fields?.length ? names(fields) : 'See format below') +
+          ' |',
+      );
+    }
+    rows.push(table.join('\n'));
   }
-  if (!rows.size)
-    return [
-      h.usage.layout,
-      h.usage.reads === 'selected'
-        ? 'Inspect ' +
-          tick('device.capabilities()') +
-          ' after startup. On success, ' +
-          tick('result.data[metric]') +
-          ' holds the decoded value and ' +
-          tick('result.raw') +
-          ' keeps the adapter response.'
-        : '',
-    ]
-      .filter(Boolean)
-      .join(' ');
-  return [
-    '| Metric | ' +
-      (h.usage.streams
-        ? 'Fields on the callback’s first argument'
-        : 'Fields inside ' + tick('result.data[metric]')) +
-      ' |',
-    '| --- | --- |',
-    ...[...rows].map(
-      ([fields, metrics]) => '| ' + names(metrics) + ' | ' + fields + ' |',
-    ),
-  ].join('\n');
+  if (reads === 'selected' || streams === 'selected')
+    rows.push(
+      'Your setup chooses the readings. Print ' +
+        tick('device.capabilities()') +
+        ' to see the available names. Choose a name from ' +
+        tick('read') +
+        ' for one value' +
+        (streams ? ' or ' + tick('stream') + ' for updates' : '') +
+        '.',
+    );
+  if (layout) rows.push(layout);
+  if (mapping?.length)
+    rows.push(
+      'Your model may also support ' +
+        names(mapping) +
+        '. Enable the ones you need in the first argument to ' +
+        tick(h.name) +
+        '.',
+    );
+  if (!streams)
+    rows.push(
+      'Call a getter again to refresh the data. This connection has no live subscription.',
+    );
+  if (h.usage.delivery === 'Phone health history')
+    rows.push(
+      'When switching readings, request access to the new record type at startup. The sleep example uses the past 24 hours.',
+    );
+  if (h.name === 'zeppSnapshotDevice')
+    rows.push(
+      'The defaults are heart rate, steps and sleep. For oxygen, for example, pass ' +
+        tick("{ metrics: ['bloodOxygen'] }") +
+        ' to ' +
+        tick('health.start') +
+        ' as the second argument and use ' +
+        tick('getOxygenSaturation()') +
+        '. Temperature uses ' +
+        tick('skinTemperature') +
+        '. The watch must have uploaded that field.',
+    );
+  return rows;
 }
 function savePage(h) {
   const isPhone = h.usage.delivery === 'Phone health history';
@@ -260,14 +280,30 @@ function streamRecipes(h) {
     );
   if (numeric.length) {
     parts.push(
-      '#### Record numeric samples in batches',
-      'Keep the latest 4,096 samples per channel in memory. Each callback receives up to ' +
-        (numeric[0].size ?? 100) +
-        ' samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.',
+      '#### Wait for a batch',
+      'Use this to collect one group of samples and stop. ' +
+        tick('batchSize') +
+        ' counts samples per channel. Once the first sample arrives, ' +
+        tick('maxWaitMs') +
+        ' allows up to one second for the rest. The last group can be shorter.',
     );
     for (const example of numeric)
       parts.push(
-        '**' + example.key + '** · ' + example.note,
+        '**' + label(example.key) + '** · ' + example.note,
+        block(numericCode(example, true)),
+      );
+    parts.push(
+      'Call ' +
+        tick('await recording.getBatch()') +
+        ' again before stopping to get the next unread group. After the last group it returns ' +
+        tick('undefined') +
+        '. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).',
+      '#### Record numeric samples in batches',
+      'Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.',
+    );
+    for (const example of numeric)
+      parts.push(
+        ...(numeric.length > 1 ? ['**' + label(example.key) + '**'] : []),
         block(numericCode(example)),
       );
   }
@@ -313,25 +349,6 @@ export function operations(h) {
   const row = (label, list) => {
     if (list?.length) table.push('| ' + label + ' | ' + names(list) + ' |');
   };
-  row('Metric choices by model', h.usage.mapping);
-  if (reads === 'selected')
-    table.push(
-      '| Available readings | Choose from ' +
-        tick('device.capabilities().read') +
-        ' after setup |',
-    );
-  else row('Read once', reads ?? [h.example.read]);
-  if (streams === 'selected')
-    table.push(
-      '| Stream names | Choose from ' +
-        tick('device.capabilities().stream') +
-        ' after setup |',
-    );
-  else if (streams) row('Stream names', streams);
-  else
-    table.push(
-      '| Streaming | No stream on this handle. Request each update explicitly. |',
-    );
   row(
     'Commands',
     commands?.map(
@@ -347,13 +364,27 @@ export function operations(h) {
   row(tick('device.api.connection()'), connection);
   const parts = [
     '#### Readings and data fields',
-    '| While connected | ' +
-      tick(h.name) +
-      ' |\n| --- | --- |\n' +
-      table.join('\n'),
+    ...readings(h),
+    'Use ' +
+      tick('result.data') +
+      ' for the decoded reading and ' +
+      tick('result.raw') +
+      ' for the original response.' +
+      (streams
+        ? ' The first argument to your callback is the decoded value.'
+        : ''),
   ];
-  const payloads = payloadTable(h);
-  if (payloads) parts.push(payloads);
+  if (table.length)
+    parts.push(
+      '<details>\n<summary>Commands and driver methods</summary>\n\n' +
+        'Use these while connected. ' +
+        tick('device.api') +
+        ' gives you this driver’s own methods. Check ' +
+        tick('device.capabilities()') +
+        ' for commands enabled on your device.\n\n| Where to look | Available names |\n| --- | --- |\n' +
+        table.join('\n') +
+        '\n\n</details>',
+    );
   const choices = [];
   if (reads === 'selected')
     choices.push(
@@ -403,9 +434,20 @@ export function operations(h) {
   const stats = api?.find((k) => k === 'bufferStats' || k === 'stats');
   if (choices.length) {
     parts.push(
-      'Keep the imports and setup above. Inside ' +
-        tick('try') +
-        ', replace the read and its result check with one example below.',
+      '**Try another task** · Replace only the lines between ' +
+        tick('// Start task') +
+        ' and ' +
+        tick('// End task') +
+        ' with one example below. Run the same function again.',
+      ...(choices.some((example) => example.includes('saveBatch('))
+        ? [
+            'For examples that call ' +
+              tick('saveBatch') +
+              ', add ' +
+              tick('const saveBatch = async (rows) => console.log(rows);') +
+              ' above the function to preview test data. Replace the log with your storage code to keep the readings.',
+          ]
+        : []),
       ...choices,
     );
   }
@@ -418,7 +460,7 @@ export function operations(h) {
   return parts.join('\n\n');
 }
 
-const decoders = {
+export const decoders = {
   ads131m08: [
     'decodeAds131m08',
     225,
@@ -446,6 +488,18 @@ const decoders = {
   ],
 };
 export function decoderExample(id) {
+  if (id === 'cephasonics')
+    return [
+      'Try one beam with one sample on each of 64 channels. The console should show the dimensions and 64 values. Use the beam and sample counts from your capture when replacing the test bytes.',
+      block([
+        "import { decodeCephasonicsChcap12 } from 'health-codec/local/cephasonics';",
+        '',
+        'const bytes = new Uint8Array(96);',
+        'const frame = decodeCephasonicsChcap12(bytes, { beams: 1, samples: 1 });',
+        '',
+        'console.log(frame.shape, frame.samples);',
+      ]),
+    ].join('\n\n');
   if (!decoders[id]) return '';
   const [name, length, note] = decoders[id];
   return [

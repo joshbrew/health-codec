@@ -4,6 +4,7 @@
   "name": "Eight Sleep",
   "kind": "integration",
   "guide": "../../../docs/reference/GATED-INTEGRATIONS.md",
+  "quickStart": {"task":"Check what is needed to access Eight Sleep records","needs":"A documented, approved integration is still needed. There is no direct account reader."},
   "routes": [
     {
       "kind": "cloud",

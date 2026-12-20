@@ -2,15 +2,30 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#environment-and-home-automation) · [Guide](../../../docs/environment/ARANET.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#environment-and-home-automation) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/environment/ARANET.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected BLE current/history/settings profiles**
+**Read current conditions or stored sensor history.** Pair a supported model and check which measurements and settings it exposes.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected BLE current/history/settings profiles
 
 Browser/Capacitor/worker and selected v1/v2 software proofs. Wider formats, firmware, cloud/base and physical acceptance remain.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [See which readings you enabled](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -18,60 +33,85 @@ npm install ./release/health-codec-0.1.0.tgz
 
 For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Bluetooth session · `aranetDevice`
+### Choose a reading · Bluetooth session · `aranetDevice`
 
 #### Setup
 
-Supply `model`, `input` when creating the driver. See the [driver guide](../../../docs/environment/ARANET.md) for the accepted values. Pass the [connection or input settings](../../../docs/environment/ARANET.md) as `setup` (`AranetSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/environment/ARANET.md).
 
-`model` uses `AranetModel`. `input` uses `{ targetUserId, connectionId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `model` | The exact model you are using. `AranetModel`. |
+| `input` | The data or connection your app gives the driver. Include `targetUserId`, `connectionId`. |
+| `setup` | The value passed to the connection function when the driver starts. `AranetSetup`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ model, input, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { aranetDevice } from 'health-codec/local/aranet';
 
-const sensor = aranetDevice(model, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ model, input, setup, metric, request }) {
+  const sensor = aranetDevice(model, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ model, input, setup, metric, request })`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `aranetDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Use the model profile to choose supported observations. Distinguish a current measurement from an indexed history entry and preserve its unit.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `current`, `information`, `history`, `logMetadata`, `settings`, `setBluetoothRange`, `setSmartHomeIntegration`, `close` |
 
-Use the model profile to choose supported observations. Distinguish a current measurement from an indexed history entry and preserve its unit. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -170,9 +210,9 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `aranetDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -446,3 +486,62 @@ Settings/log/history/current operations share the same exclusive native lease. N
 The [manufacturer documents a separate Aranet Cloud API](https://help.aranet.com/aranet-cloud-page/aranet-cloud-landing-page/integrations-and-extensions/cloud-api.md) with workspace API keys and its own versioned JSON/UTC contract. That public interface is a future independent cloud adapter,not a claimed approval-only API or a consequence of BLE support. The [PRO MQTT documentation](https://help.aranet.com/base-stations/base-stations/integrations-and-3rd-party-systems/mqtt/general-mqtt-structure.md) requires a separately configured broker,permissions,topics and chosen payload format. No broker/client or cloud scheduler is installed by this entry. Versioned representative CSV/export samples are still needed before a vendor file schema is claimed. Negative-temperature and firmware-header interpretations remain exact-evidence follow-ups,not guessed compatibility modes.
 
 Current and previous increment audits preserve the tested subsets and source hashes;[the canonical audit](../../../evidence/audits/aranet-audit.json) records the final selected3/3 status.79 focused checks,strict installed/downstream types,real module-worker,explicit Capacitor notification/readback boundary,authenticated bounded v1/v2 HTTP commands and offline core-only installation pass. These use synthetic data/transports;physical/account acceptance remains priority1,last.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Your selected channels · Bluetooth session · Core · aranetDevice
+
+`health-codec/local/aranet` · [Type declarations](../../../dist/local/aranet.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `aranetDevice(model, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Settings use `AranetSetup`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `current`, `information`, `history`, `logMetadata`, `settings`, `setBluetoothRange`, `setSmartHomeIntegration`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Selection = Parameters<typeof aranetDevice>[0];
+type Definition = ReturnType<typeof aranetDevice<Selection>>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  model: Parameters<typeof aranetDevice>[0];
+  input: Parameters<typeof aranetDevice>[1];
+  setup: Settings;
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ model, input, setup, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof aranetDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~

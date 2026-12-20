@@ -4,9 +4,18 @@
 
 [Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/MINDRAY.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**General bedside/CMS/eGateway/BeneLink access inventory**
+**Check the connection options for a Mindray bedside system.** The general bedside reader needs approved model and site documentation. A-Series machines have a separate page.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+General bedside/CMS/eGateway/BeneLink access inventory
 
 Approved model/release/transport/semantic/export contract required. General Mindray adapter deferred.
+
+</details>
+
+This page covers access requirements. There is no device connection to run yet.
 
 ## Access requirements
 

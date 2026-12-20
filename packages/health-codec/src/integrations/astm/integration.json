@@ -4,6 +4,7 @@
   "name": "Laboratory ASTM link and application records",
   "kind": "integration",
   "guide": "../../../docs/clinical/ASTM.md",
+  "quickStart": {"task":"Decode messages exchanged by a laboratory instrument","needs":"Start with captured frames. For a live connection, supply a serial or network reader and the site’s reply rules."},
   "routes": [
     {
       "kind": "codec",

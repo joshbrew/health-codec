@@ -4,6 +4,7 @@
   "name": "SR Research EyeLink snapshots and optional owned link",
   "kind": "integration",
   "guide": "../../../docs/motion/EYELINK.md",
+  "quickStart": {"task":"Read gaze, pupil size and eye movement events","needs":"Use the EyeLink host with PyLink or supply sample objects from an existing session."},
   "routes": [
     {
       "kind": "codec",

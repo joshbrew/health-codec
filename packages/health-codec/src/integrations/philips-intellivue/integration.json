@@ -4,6 +4,7 @@
   "name": "Philips IntelliVue read-only Data Export sessions",
   "kind": "integration",
   "guide": "../../../docs/clinical/INTELLIVUE.md",
+  "quickStart": {"task":"Request and read supported monitor measurements","needs":"Use an approved network connection and confirm which measurements the monitor advertises."},
   "routes": [
     {
       "kind": "codec",

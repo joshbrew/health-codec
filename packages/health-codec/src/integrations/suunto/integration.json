@@ -4,6 +4,7 @@
   "name": "suunto",
   "kind": "integration",
   "guide": "../../../docs/wearables/SUUNTO.md",
+  "quickStart": {"task":"Read completed activities and their recorded samples","needs":"Connect an authorized Suunto account. The cloud supplies uploaded workouts and files."},
   "routes": [
     {
       "kind": "cloud",

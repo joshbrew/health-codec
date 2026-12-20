@@ -2,15 +2,40 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/APPLE-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/haptics/APPLE-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**AHAP files, Core Haptics, UIKit, WatchKit, AppKit and controller hosts**
+**Check haptic support and play a supported feedback pattern.** Use the matching Apple app bridge for the device. Pattern files require a compatible player.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+AHAP files, Core Haptics, UIKit, WatchKit, AppKit and controller hosts
 
 Typed JavaScript/Swift host sources and synthetic checks. Apple compilation, pairing and physical output pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Core Haptics patterns](#setup) | Device status and controls · Core | Check support, send commands |
+| [iPhone interface feedback](#option-1) | Device status and controls · Core | Check support, send commands |
+| [Apple Watch feedback](#option-2) | Device status and controls · Core | Check support, send commands |
+| [Mac interface feedback](#option-3) | Device status and controls · Core | Check support, send commands |
+| [A connected game controller](#option-4) | Device status and controls · Core | Check support, send commands |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Check the device before sending feedback](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Try a command](#device-commands)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -18,61 +43,71 @@ npm install ./release/health-codec-0.1.0.tgz
 
 Build the selected Apple target with health-codec-apple-haptics or supply a compatible host.
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Device status and controls. Expand the other options below for their setup and examples.
-
-### Device status and controls · `appleHapticsDevice`
+### Profile or device status · Device status and controls · `appleHapticsDevice`
 
 #### Setup
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/haptics/APPLE-HAPTICS.md).
 
-`options` uses `AppleHapticsOptions { bridge }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `bridge`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { appleHapticsDevice } from 'health-codec/local/apple-haptics';
 
-const sensor = appleHapticsDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = appleHapticsDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `session`, `generation`, `capabilities`. The connection closes after the read.
+
+**No data?** Check the selected source and permissions. Print `device.capabilities()` inside the task to see which requests are available.
+
 #### Readings and data fields
 
-| While connected | `appleHapticsDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `session`, `generation`, `capabilities` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | Commands | `device.command('prepare', input)`, `device.command('play', input)`, `device.command('stop', input)`, `device.command('pause', input)`, `device.command('resume', input)`, `device.command('seek', input)`, `device.command('configure', input)`, `device.command('sendParameters', input)`, `device.command('scheduleCurve', input)`, `device.command('releasePlayer', input)`, `device.command('snapshot')` |
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `prepare`, `command`, `play`, `stop`, `close` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `profile` | `session`, `generation`, `capabilities` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
 
 #### Device commands
 
@@ -88,64 +123,82 @@ console.log(response);
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop active output using the control supported by this device before closing the app.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `appleHapticsDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>uikitFeedbackDevice · Device status and controls · health-codec/local/apple-uikit</summary>
+<a name="option-1"></a>
 
-### Device status and controls · `uikitFeedbackDevice`
+<details>
+<summary>iPhone interface feedback · Device status and controls · Core · uikitFeedbackDevice</summary>
+
+### Profile or device status · Device status and controls · `uikitFeedbackDevice`
 
 #### Setup
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/haptics/APPLE-HAPTICS.md).
 
-`options` uses `UIKitFeedbackOptions { bridge }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `bridge`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { uikitFeedbackDevice } from 'health-codec/local/apple-uikit';
 
-const sensor = uikitFeedbackDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = uikitFeedbackDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `session`, `capabilities`. The connection closes after the read.
+
+**No data?** Check the selected source and permissions. Print `device.capabilities()` inside the task to see which requests are available.
+
 #### Readings and data fields
 
-| While connected | `uikitFeedbackDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `session`, `capabilities` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | Commands | `device.command('play', input)`, `device.command('prepare', input)`, `device.command('release', input)`, `device.command('snapshot')` |
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `prepare`, `play`, `release`, `snapshot`, `close` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `profile` | `session`, `capabilities` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
 
 #### Device commands
 
@@ -161,60 +214,80 @@ console.log(response);
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop active output using the control supported by this device before closing the app.
 
+[API reference and types for `uikitFeedbackDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>watchKitFeedbackDevice · Device status and controls · health-codec/local/apple-watchkit</summary>
+<a name="option-2"></a>
 
-### Device status and controls · `watchKitFeedbackDevice`
+<details>
+<summary>Apple Watch feedback · Device status and controls · Core · watchKitFeedbackDevice</summary>
+
+### Profile or device status · Device status and controls · `watchKitFeedbackDevice`
 
 #### Setup
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/haptics/APPLE-HAPTICS.md).
 
-`options` uses `WatchKitFeedbackOptions { bridge }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `bridge`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { watchKitFeedbackDevice } from 'health-codec/local/apple-watchkit';
 
-const sensor = watchKitFeedbackDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = watchKitFeedbackDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `session`, `capabilities`, `state`. The connection closes after the read.
+
+**No data?** Check the selected source and permissions. Print `device.capabilities()` inside the task to see which requests are available.
+
 #### Readings and data fields
 
-| While connected | `watchKitFeedbackDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `session`, `capabilities`, `state`, `nativeTimeMs` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | Commands | `device.command('play', input)`, `device.command('snapshot')` |
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `play`, `snapshot`, `close` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `profile` | `session`, `capabilities`, `state`, `nativeTimeMs` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
 
 #### Device commands
 
@@ -230,60 +303,80 @@ console.log(response);
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop active output using the control supported by this device before closing the app.
 
+[API reference and types for `watchKitFeedbackDevice`](#api-3)
+
 </details>
 
-<details>
-<summary>appKitFeedbackDevice · Device status and controls · health-codec/local/apple-appkit</summary>
+<a name="option-3"></a>
 
-### Device status and controls · `appKitFeedbackDevice`
+<details>
+<summary>Mac interface feedback · Device status and controls · Core · appKitFeedbackDevice</summary>
+
+### Profile or device status · Device status and controls · `appKitFeedbackDevice`
 
 #### Setup
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/haptics/APPLE-HAPTICS.md).
 
-`options` uses `AppKitFeedbackOptions { bridge }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `bridge`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { appKitFeedbackDevice } from 'health-codec/local/apple-appkit';
 
-const sensor = appKitFeedbackDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = appKitFeedbackDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `session`, `capabilities`, `state`. The connection closes after the read.
+
+**No data?** Check the selected source and permissions. Print `device.capabilities()` inside the task to see which requests are available.
+
 #### Readings and data fields
 
-| While connected | `appKitFeedbackDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `session`, `capabilities`, `state` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | Commands | `device.command('play', input)`, `device.command('snapshot')` |
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `play`, `snapshot`, `close` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `profile` | `session`, `capabilities`, `state` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
 
 #### Device commands
 
@@ -299,18 +392,28 @@ console.log(response);
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop active output using the control supported by this device before closing the app.
 
+[API reference and types for `appKitFeedbackDevice`](#api-4)
+
 </details>
 
-<details>
-<summary>gameControllerHapticsDevice · Device status and controls · health-codec/local/apple-gamecontroller</summary>
+<a name="option-4"></a>
 
-### Device status and controls · `gameControllerHapticsDevice`
+<details>
+<summary>A connected game controller · Device status and controls · Core · gameControllerHapticsDevice</summary>
+
+### Profile or device status · Device status and controls · `gameControllerHapticsDevice`
 
 #### Setup
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/haptics/APPLE-HAPTICS.md).
 
-`options` uses `GameControllerHapticsOptions { bridge, target }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `bridge`, `target`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -318,43 +421,53 @@ import {
   gameControllerHapticsDevice,
 } from 'health-codec/local/apple-gamecontroller';
 
-const sensor = gameControllerHapticsDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = gameControllerHapticsDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `session`, `generation`, `capabilities`. The connection closes after the read.
+
+**No data?** Check the selected source and permissions. Print `device.capabilities()` inside the task to see which requests are available.
+
 #### Readings and data fields
 
-| While connected | `gameControllerHapticsDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `session`, `generation`, `capabilities` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | Commands | `device.command('prepare', input)`, `device.command('play', input)`, `device.command('stop', input)`, `device.command('pause', input)`, `device.command('resume', input)`, `device.command('seek', input)`, `device.command('configure', input)`, `device.command('sendParameters', input)`, `device.command('scheduleCurve', input)`, `device.command('releasePlayer', input)`, `device.command('snapshot')` |
 | `device.api` | `discover`, `connection` |
 | `device.api.connection()` | `profile`, `close`, `play`, `stop`, `prepare`, `command` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `profile` | `session`, `generation`, `capabilities` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
 
 #### Device commands
 
@@ -369,6 +482,8 @@ console.log(response);
 
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop active output using the control supported by this device before closing the app.
+
+[API reference and types for `gameControllerHapticsDevice`](#api-5)
 
 </details>
 
@@ -458,3 +573,258 @@ The host guide includes common device commands, origin/frame restrictions, nativ
 [UIKit feedback](../../../docs/haptics/APPLE-UIKIT.md) now has an independently selected JS adapter and Swift product;native UIKit compilation/output remains unverified. [WatchKit](../../../docs/haptics/APPLE-WATCHKIT.md) watch/phone-relay source is implemented. [AppKit](../../../docs/haptics/APPLE-APPKIT.md) source is implemented. [GameController localities](../../../docs/haptics/APPLE-GAMECONTROLLER.md) source is implemented. [Apple cross-route source review](../../../docs/haptics/APPLE-FINAL.md) is complete. Next:Android/Wear. No native builds or physical acceptance have been performed on this Windows host. Mac/Xcode builds, actual output, settings/app-state behavior, interruptions, latency and watch sensor interaction remain priority 1, last.
 
 Owned pointers: [integration.json](integration.json), [source snapshots](source.json), [audit](../../../evidence/audits/apple-haptics-audit.json). This is an independent implementation from public Apple specifications; no Apple SDK or sample source is bundled.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Core Haptics patterns · Device status and controls · Core · appleHapticsDevice
+
+`health-codec/local/apple-haptics` · [Type declarations](../../../dist/local/apple-haptics.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `appleHapticsDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.command('prepare', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('play', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('stop', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('pause', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('resume', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('seek', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('configure', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('sendParameters', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('scheduleCurve', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('releasePlayer', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('snapshot')` | Check `status` before using the command’s `data`. |
+| `device.api` | Driver members · `connection` |
+| `device.api.connection()` | Connection members · `profile`, `prepare`, `command`, `play`, `stop`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof appleHapticsDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof appleHapticsDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>iPhone interface feedback · Device status and controls · Core · uikitFeedbackDevice</summary>
+
+`health-codec/local/apple-uikit` · [Type declarations](../../../dist/local/apple-uikit.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `uikitFeedbackDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.command('play', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('prepare', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('release', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('snapshot')` | Check `status` before using the command’s `data`. |
+| `device.api` | Driver members · `connection` |
+| `device.api.connection()` | Connection members · `profile`, `prepare`, `play`, `release`, `snapshot`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof uikitFeedbackDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof uikitFeedbackDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>Apple Watch feedback · Device status and controls · Core · watchKitFeedbackDevice</summary>
+
+`health-codec/local/apple-watchkit` · [Type declarations](../../../dist/local/apple-watchkit.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `watchKitFeedbackDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.command('play', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('snapshot')` | Check `status` before using the command’s `data`. |
+| `device.api` | Driver members · `connection` |
+| `device.api.connection()` | Connection members · `profile`, `play`, `snapshot`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof watchKitFeedbackDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof watchKitFeedbackDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+~~~
+
+</details>
+
+<a name="api-4"></a>
+
+<details>
+<summary>Mac interface feedback · Device status and controls · Core · appKitFeedbackDevice</summary>
+
+`health-codec/local/apple-appkit` · [Type declarations](../../../dist/local/apple-appkit.d.ts) · [Setup example](#option-3)
+
+| Call | What you get |
+| --- | --- |
+| `appKitFeedbackDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.command('play', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('snapshot')` | Check `status` before using the command’s `data`. |
+| `device.api` | Driver members · `connection` |
+| `device.api.connection()` | Connection members · `profile`, `play`, `snapshot`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof appKitFeedbackDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof appKitFeedbackDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+~~~
+
+</details>
+
+<a name="api-5"></a>
+
+<details>
+<summary>A connected game controller · Device status and controls · Core · gameControllerHapticsDevice</summary>
+
+`health-codec/local/apple-gamecontroller` · [Type declarations](../../../dist/local/apple-gamecontroller.d.ts) · [Setup example](#option-4)
+
+| Call | What you get |
+| --- | --- |
+| `gameControllerHapticsDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.command('prepare', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('play', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('stop', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('pause', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('resume', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('seek', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('configure', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('sendParameters', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('scheduleCurve', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('releasePlayer', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('snapshot')` | Check `status` before using the command’s `data`. |
+| `device.api` | Driver members · `discover`, `connection` |
+| `device.api.connection()` | Connection members · `profile`, `close`, `play`, `stop`, `prepare`, `command` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof gameControllerHapticsDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof gameControllerHapticsDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+~~~
+
+</details>

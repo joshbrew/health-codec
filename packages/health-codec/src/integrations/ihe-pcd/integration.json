@@ -4,6 +4,7 @@
   "name": "IHE DEV/PCD-01 observations / WCM integer waveforms",
   "kind": "integration",
   "guide": "../../../docs/clinical/IHE-PCD.md",
+  "quickStart": {"task":"Read observations and waveform samples sent in clinical messages","needs":"Use the site’s supported HL7 feed and check the measurement codes, units and timing."},
   "routes": [
     {
       "kind": "codec",

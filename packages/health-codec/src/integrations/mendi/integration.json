@@ -4,6 +4,7 @@
   "name": "Mendi V4 selected BLE optical,IMU and status access",
   "kind": "integration",
   "guide": "../../../docs/optical/MENDI-AUDIT.md",
+  "quickStart": {"task":"Decode optical readings, movement and device status","needs":"Provide captured Mendi V4 notifications or use the supported phone connection."},
   "routes": [
     {
       "kind": "codec",

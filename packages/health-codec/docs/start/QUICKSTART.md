@@ -28,6 +28,7 @@ Once connected, choose how you want to receive data.
 | --- | --- |
 | Get one reading | `await strap.getHeartRate()` |
 | Show each new reading | [`strap.subscribe('heartRate', showHeartRate)`](#a-local-browser-device) |
+| Wait for 100 samples per channel | [`await recording.getBatch(100)`](../api/RECORDING.md#wait-for-a-batch) |
 | Keep recent samples in memory | [`board.record('eeg')`](../api/RECORDING.md#read-without-opening-another-device-stream) |
 | Receive 100 samples at a time | [`board.record('eeg', { batchSize: 100, onBatch })`](../api/RECORDING.md#collect-samples-in-batches) |
 | Compare two signals over the same five seconds | [`readHealthWindow`](../api/RECORDING.md#compare-signals-with-different-sample-rates) |

@@ -2,19 +2,28 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#bluetooth-and-sensor-boards) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Host FIFO bytes → optical sample decoder**
+**Separate red and infrared optical samples.** Read the sensor buffer in firmware first. Supply the packed bytes and the matching bit depth.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Host FIFO bytes → optical sample decoder
 
 Decoder only. Host supplies I2C/SPI, FIFO configuration and acquisition.
 
+</details>
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
+
+Try the example with the included test bytes first. Run it in a JavaScript module. The console shows how the decoder groups the fields. Use real device bytes for actual readings.
 
 ## Setup
 
@@ -52,3 +61,24 @@ Integration ID: `max3010x`. [Full guide](../../../docs/sensors/DEVICE-PROFILES.m
 | codec | decoder-only | [decoder.ts](decoder.ts) | `health-codec/local/devices` |
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+`health-codec/local/devices` · [Type declarations](../../../dist/local/devices/index.d.ts)
+
+| Function | Pass in | What you get |
+| --- | --- | --- |
+| `decodeMax3010x` | One complete 195-byte example frame | Each frame holds 32 red and infrared pairs. Match adcBits to the firmware (18, 19 or 24). The default is 24. |
+
+Paste this block into a TypeScript file. Hover over a name ending in `Args` to see the arguments in order. The next line names the result.
+
+~~~ts
+import type {
+  decodeMax3010x,
+} from 'health-codec/local/devices';
+
+type PacketsArgs = Parameters<typeof decodeMax3010x>;
+type Packets = Awaited<ReturnType<typeof decodeMax3010x>>;
+~~~

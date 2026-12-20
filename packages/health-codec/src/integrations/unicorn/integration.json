@@ -4,6 +4,7 @@
   "name": "g.tec Unicorn",
   "kind": "integration",
   "guide": "../../../docs/eeg/BRAINFLOW-PROFILES.md",
+  "quickStart": {"task":"Read EEG and headset movement","needs":"Use the Unicorn BrainFlow profile and install the required device driver on the host."},
   "routes": [
     {
       "kind": "native",

@@ -4,6 +4,7 @@
   "name": "A&D Medical selected BLE models",
   "kind": "integration",
   "guide": "../../../docs/home-health/AND-MEDICAL.md",
+  "quickStart": {"task":"Read a blood pressure, weight or temperature measurement","needs":"Choose the matching model and start a measurement on the paired Bluetooth device."},
   "routes": [{"kind": "bluetooth", "status": "implemented-selected-SIG-profiles", "sources": ["client.ts", "types.ts", "device.ts"], "entrypoints": ["health-codec/local/and-medical"]}],
   "shared": [
     {"path": "../../local/standard/index.ts", "purpose": "Canonical profile codecs,device ownership,mandatory features,indications and late cleanup"},

@@ -21,7 +21,12 @@ async function run(id, factory, key, match, packets, fail = false) {
   );
   const code = [...operations(handle).matchAll(/~~~js\n([\s\S]+?)\n~~~/g)]
     .map((m) => m[1])
-    .find((s) => s.includes(match));
+    .find(
+      (s) =>
+        s.includes(match) &&
+        (match.includes('getBatch') ||
+          !s.includes('await recording.getBatch(')),
+    );
   assert(code, factory + ' ' + match);
   const logs = [],
     saved = [],
@@ -83,9 +88,17 @@ const eeg = {
   timestamps: Float64Array.from(numbers(207)),
   channels: [{ key: 'lead', values: Float32Array.from(numbers(207)) }],
 };
-const { logs } = await run('lsl', 'lslDevice', 'eeg', 'device.record(', [
-  eeg,
-]);
+const first = await run(
+  'lsl',
+  'lslDevice',
+  'eeg',
+  'await recording.getBatch()',
+  [eeg],
+);
+assert.equal(first.logs.length, 1);
+assert.equal(first.logs[0][0].length, 100);
+assert.equal(first.logs[0][1][0].values[99], 99);
+const { logs } = await run('lsl', 'lslDevice', 'eeg', 'device.record(', [eeg]);
 assert.deepEqual(
   logs.slice(0, -1).map(([ts]) => ts.length),
   [100, 100, 7],

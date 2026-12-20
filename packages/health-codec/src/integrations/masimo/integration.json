@@ -4,6 +4,7 @@
   "name": "Masimo selected Radical-7 service ASCII1",
   "kind": "integration",
   "guide": "../../../docs/home-health/MASIMO.md",
+  "quickStart": {"task":"Read pulse and oxygen values from a Radical-7 monitor","needs":"Provide its ASCII1 serial feed. The reader listens to the configured output."},
   "routes": [
     {
       "kind": "serial",

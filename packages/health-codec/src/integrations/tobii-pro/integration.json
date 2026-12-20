@@ -4,6 +4,7 @@
   "name": "Tobii Pro screen tracker SDK dictionaries",
   "kind": "integration",
   "guide": "../../../docs/motion/TOBII-PRO.md",
+  "quickStart": {"task":"Read gaze and pupil measurements from a screen tracker","needs":"Choose the tracker in the Tobii Pro SDK or use the Python host with the matching SDK."},
   "routes": [
     {
       "kind": "codec",

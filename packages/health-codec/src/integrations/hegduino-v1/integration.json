@@ -4,6 +4,7 @@
   "name": "hegduino-v1",
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
+  "quickStart": {"task":"Read an HEGduino running the first firmware format","needs":"Choose this profile for version 1 packets and select Bluetooth or serial."},
   "routes": [
     {
       "kind": "bluetooth",

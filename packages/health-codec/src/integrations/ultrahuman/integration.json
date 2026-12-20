@@ -4,6 +4,7 @@
   "name": "Ultrahuman",
   "kind": "integration",
   "guide": "../../../docs/wearables/ULTRAHUMAN.md",
+  "quickStart": {"task":"Compare sleep, activity and ring readings for a day","needs":"Use the authorized cloud connector. Check which measurements the account can return."},
   "routes": [
     {
       "kind": "cloud",

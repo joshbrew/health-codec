@@ -4,6 +4,7 @@
   "name": "Sensel Morph independent USB CDC",
   "kind": "integration",
   "guide": "../../../docs/motion/SENSEL.md",
+  "quickStart": {"task":"Read touch positions and pressure across a Morph surface","needs":"Select its serial port and choose contact data or complete force frames."},
   "routes": [
     {
       "kind": "serial",

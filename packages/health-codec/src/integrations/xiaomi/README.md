@@ -2,15 +2,37 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/XIAOMI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/XIAOMI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Observed phone stores, selected HR broadcast/Wear and TCX route**
+**Read synced phone records or listen for live heart rate.** Choose a phone health store for history. Live heart rate requires a model with Bluetooth broadcast enabled.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Observed phone stores, selected HR broadcast/Wear and TCX route
 
 Shared software/profile checks. Exact model/firmware, private BLE/cloud/export and actual device acceptance remain.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Sleep](#setup) | Phone health history · Core | Request records |
+| [Heart rate](#option-1) | Live Bluetooth · Core | Read, subscribe, collect samples |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read sleep once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Save changes](#save-a-page-of-changes)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -18,63 +40,90 @@ npm install ./release/health-codec-0.1.0.tgz
 
 For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Phone health history · Live Bluetooth. Expand the other options below for their setup and examples.
-
-### Phone health history · `xiaomiHealthDevice`
+### Sleep · Phone health history · `xiaomiHealthDevice`
 
 #### Setup
 
-Supply `input` when creating the driver. See the [driver guide](../../../docs/wearables/XIAOMI.md) for the accepted values. Pass the [connection or input settings](../../../docs/wearables/XIAOMI.md) as `setup`.
+Sync the device to the phone’s health store first. Use the source app IDs from that store. Call from a permission button to request the last 24 hours of sleep. [Set up the phone bridge](../../../docs/wearables/XIAOMI.md).
 
-`input` uses `XiaomiHealthOptions { targetUserId, connectionId, bridge, deviceId, provider, originAppIds, records }`. Use `{ fromTimeMs, toTimeMs }` for `request`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `targetUserId`, `connectionId`, `bridge`, `deviceId`, `provider`, `originAppIds`, `records`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { xiaomiHealthDevice } from 'health-codec/local/xiaomi';
 
-const toTimeMs = Date.now();
-const request = { fromTimeMs: toTimeMs - 86_400_000, toTimeMs };
+export async function runSensor({ input }) {
+  const toTimeMs = Date.now();
+  const request = { fromTimeMs: toTimeMs - 86_400_000, toTimeMs };
+  const sensor = xiaomiHealthDevice(input);
+  const health = createHealthApi({ sensor });
 
-const sensor = xiaomiHealthDevice(input);
-const health = createHealthApi({ sensor });
-~~~
+  try {
+    const device = await health.start('sensor', {
+      metrics: ['sleep'],
+      requestPermissions: true,
+    });
 
-#### Connect and read once
+    // Start task
+    const result = await device.getSleep(request);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
-
-  const result = await device.getSleep(request);
-
-  if (result.status === 'ok') {
-    console.log(result.data.sleep);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `sleep`. Look for `changes`, `hasMore`, `nextCursor`. The connection closes after the read.
+
+To try heart rate, change `device.getSleep(request)` to `device.getHeartRate(request)` in the task. Also request permission for `heartRate` in `metrics`. Check the request options for this reading. Look under `result.data.heartRate`.
+
+**No data?** Check the selected date range, the source app and the phone’s read permissions. An empty page can be valid.
+
 #### Readings and data fields
 
-| While connected | `xiaomiHealthDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Sleep | `device.getSleep(request)` | `result.data.sleep` | `changes`, `hasMore`, `nextCursor` |
+| Heart rate | `device.getHeartRate(request)` | `result.data.heartRate` | `changes`, `hasMore`, `nextCursor` |
+| Steps | `device.getSteps(request)` | `result.data.steps` | `changes`, `hasMore`, `nextCursor` |
+| Oxygen saturation | `device.getOxygenSaturation(request)` | `result.data.oxygenSaturation` | `changes`, `hasMore`, `nextCursor` |
+| Activity | `device.getActivity(request)` | `result.data.activity` | `changes`, `hasMore`, `nextCursor` |
+| Weight | `device.getWeight(request)` | `result.data.weight` | `changes`, `hasMore`, `nextCursor` |
+| Body composition | `device.getBodyComposition(request)` | `result.data.bodyComposition` | `changes`, `hasMore`, `nextCursor` |
+| Respiration | `device.getRespiration(request)` | `result.data.respiration` | `changes`, `hasMore`, `nextCursor` |
+| Beat intervals or variability (HRV) | `device.getHrv(request)` | `result.data.hrv` | `changes`, `hasMore`, `nextCursor` |
+| Temperature | `device.getTemperature(request)` | `result.data.temperature` | `changes`, `hasMore`, `nextCursor` |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `kind`, `brand`, `provider`, `originAppIds` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+When switching readings, request access to the new record type at startup. The sleep example uses the past 24 hours.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getSleep(request)`, `getHeartRate(request)`, `getSteps(request)`, `getOxygenSaturation(request)`, `getActivity(request)`, `getWeight(request)`, `getBodyComposition(request)`, `getRespiration(request)`, `getHrv(request)`, `getTemperature(request)`, `getProfile()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `close`, `availability`, `readAccess`, `requestReadAccess`, `historyPage`, `changesPage`, `history`, `changes` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `sleep`, `heartRate`, `steps`, `oxygenSaturation`, `activity`, `weight`, `bodyComposition`, `respiration`, `hrv`, `temperature` | `changes`, `hasMore`, `nextCursor` |
-| `profile` | `kind`, `brand`, `provider`, `originAppIds` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Save a page of changes
 
@@ -97,20 +146,31 @@ if (sleep.hasMore) {
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Save the cursor only after storing its page. Closing the handle leaves the phone’s permission settings unchanged.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `xiaomiHealthDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>xiaomiHeartRateDevice · Live Bluetooth · health-codec/local/xiaomi/heart-rate</summary>
+<a name="option-1"></a>
 
-### Live Bluetooth · `xiaomiHeartRateDevice`
+<details>
+<summary>Heart rate · Live Bluetooth · Core · xiaomiHeartRateDevice</summary>
+
+### Heart rate · Live Bluetooth · `xiaomiHeartRateDevice`
 
 #### Setup
 
-Supply `model` when creating the driver. See the [driver guide](../../../docs/wearables/XIAOMI.md) for the accepted values. Include `targetUserId`, `connectionId` in `setup` (`XiaomiHeartRateSetup`).
+[Find the connection settings and examples](../../../docs/wearables/XIAOMI.md).
+
+| Pass in | Where it comes from |
+| --- | --- |
+| `model` | The exact model you are using. |
+| `targetUserId` | The ID your app uses for the person who owns these readings. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Call it from your Connect button with `await runSensor({ model, targetUserId })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -118,42 +178,55 @@ import {
   xiaomiHeartRateDevice,
 } from 'health-codec/local/xiaomi/heart-rate';
 
-const sensor = xiaomiHeartRateDevice(model);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ model, targetUserId }) {
+  const sensor = xiaomiHeartRateDevice(model);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {
+      targetUserId,
+      connectionId: crypto.randomUUID(),
+    });
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `hr`, `rrIntervalsMs`, `sensorContact`. The connection closes after the read.
+
+**No data?** Wake the device, check that another app is not using it, then pair from a button on HTTPS or localhost.
+
 #### Readings and data fields
 
-| While connected | `xiaomiHeartRateDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `hr`, `rrIntervalsMs`, `sensorContact`, `timestamp`, `energyExpendedKj` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `bufferStats` |
 | `device.api.connection()` | `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `hr`, `rrIntervalsMs`, `sensorContact`, `timestamp`, `energyExpendedKj` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -170,11 +243,35 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Heart rate** · Each notification adds one BPM value at host receipt time. Keep the full reading for RR intervals, contact and energy.
+
+~~~js
+const recording = device.record('heartRate', {
+  capacity: 4096,
+  batchSize: 5,
+  maxWaitMs: 1000,
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 5 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**heartRate** · Each notification adds one BPM value at host receipt time. Keep the full reading for RR intervals, contact and energy.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('heartRate', {
@@ -252,6 +349,8 @@ Inspect the reader with `device.api.bufferStats()` before closing the connection
 2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
 3. For the complete readings example, leave the loop with `break` and await the final write.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
+[API reference and types for `xiaomiHeartRateDevice`](#api-2)
 
 </details>
 
@@ -338,3 +437,132 @@ The [older Health Cloud SDK page](https://dev.mi.com/docs/micloud/health/android
 All three selected review increments are complete. The [final matrix](../../../docs/wearables/XIAOMI-FINAL.md) keeps exact-model and approved-access gates explicit;TCX route replay remains separate from the still-unspecified account archive. Physical devices,real native-store ingestion and live accounts remain priority1,last. Xiaomi fixtures are synthetic,not Mi Fitness captures. HealthKit Swift still needs Apple compilation/device acceptance. Next queued target:HONOR.
 
 Validation: 50 focused JavaScript checks (11 new and 39 affected),strict concrete positive/negative consumer hints,core build,real browser module-worker,authenticated acquisition-worker HTTP and isolated offline core-only install pass. The selected browser graph is43,200 bytes across the Xiaomi entry,canonical store client,common API and shared profile coordinator. It contains no other device,cloud client,native SDK or Capacitor runtime.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Sleep · Phone health history · Core · xiaomiHealthDevice
+
+`health-codec/local/xiaomi` · [Type declarations](../../../dist/local/xiaomi.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `xiaomiHealthDevice(input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', { metrics: ['sleep'], requestPermissions: true })` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getSleep(request)` | `result.data.sleep` |
+| `await device.getHeartRate(request)` | `result.data.heartRate` |
+| `await device.getSteps(request)` | `result.data.steps` |
+| `await device.getOxygenSaturation(request)` | `result.data.oxygenSaturation` |
+| `await device.getActivity(request)` | `result.data.activity` |
+| `await device.getWeight(request)` | `result.data.weight` |
+| `await device.getBodyComposition(request)` | `result.data.bodyComposition` |
+| `await device.getRespiration(request)` | `result.data.respiration` |
+| `await device.getHrv(request)` | `result.data.hrv` |
+| `await device.getTemperature(request)` | `result.data.temperature` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.api` | Driver members · `close`, `availability`, `readAccess`, `requestReadAccess`, `historyPage`, `changesPage`, `history`, `changes` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof xiaomiHealthDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof xiaomiHealthDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getSleep']>;
+type Reply = Awaited<ReturnType<Device['getSleep']>>;
+type SleepData = typeof result.data.sleep;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'sleep'
+  | 'heartRate'
+  | 'steps'
+  | 'oxygenSaturation'
+  | 'activity'
+  | 'weight'
+  | 'bodyComposition'
+  | 'respiration'
+  | 'hrv'
+  | 'temperature'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Heart rate · Live Bluetooth · Core · xiaomiHeartRateDevice</summary>
+
+`health-codec/local/xiaomi/heart-rate` · [Type declarations](../../../dist/local/xiaomi/heart-rate.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `xiaomiHeartRateDevice(model)` | The driver to register as `sensor`. |
+| `await health.start('sensor', { targetUserId, connectionId: crypto.randomUUID() })` | The connected `device`. Settings use `XiaomiHeartRateSetup`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('heartRate', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `bufferStats` |
+| `device.api.connection()` | Connection members · `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  model: Parameters<typeof xiaomiHeartRateDevice>[0];
+  targetUserId: string;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ model, targetUserId }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof xiaomiHeartRateDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>

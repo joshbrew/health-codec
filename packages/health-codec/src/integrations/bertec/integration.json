@@ -4,6 +4,7 @@
   "name": "Bertec force plates SDK2.57",
   "kind": "integration",
   "guide": "../../../docs/motion/BERTEC-AUDIT.md",
+  "quickStart": {"task":"Read force and torque from a platform","needs":"Use the supported Bertec SDK on the host or provide its samples through your app."},
   "routes": [
     {
       "kind": "codec",

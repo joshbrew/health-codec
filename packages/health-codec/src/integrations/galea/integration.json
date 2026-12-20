@@ -4,6 +4,7 @@
   "name": "OpenBCI Galea",
   "kind": "integration",
   "guide": "../../../docs/eeg/GALEA.md",
+  "quickStart": {"task":"Compare brain, muscle, eye and motion signals","needs":"Choose the Galea profile in BrainFlow. Use samples from the same packet when comparing channels."},
   "routes": [
     {
       "kind": "native",

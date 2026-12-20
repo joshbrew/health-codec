@@ -4,6 +4,7 @@
   "name": "DICOMweb / PACS imaging and waveform bytes",
   "kind": "integration",
   "guide": "../../../docs/imaging/DICOMWEB.md",
+  "quickStart": {"task":"Find imaging studies and retrieve metadata, images or frames","needs":"Use an authorized imaging archive that offers DICOMweb and start with a selected test study."},
   "routes": [
     {
       "kind": "cloud",

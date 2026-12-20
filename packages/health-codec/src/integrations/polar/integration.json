@@ -4,6 +4,7 @@
   "name": "polar",
   "kind": "integration",
   "guide": "../../../docs/wearables/POLAR.md",
+  "quickStart": {"task":"Read saved workouts or stream live signals such as ECG","needs":"Choose AccessLink for synced history. For live readings, pair a compatible sensor and enable its signals."},
   "routes": [
     {
       "kind": "cloud",

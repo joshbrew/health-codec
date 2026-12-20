@@ -1,15 +1,14 @@
-import { healthGetters } from './types.js';
 export type * from './recording.js';
 export * from './sample-buffer.js';
-import type { HealthApiOptions, HealthDeviceDefinition, HealthDeviceHandle, HealthFailure, HealthMetric, HealthOperation, HealthPayload } from './types.js';
+import type { HealthApiOptions, HealthDeviceDefinition, HealthDeviceHandle, HealthFailure, HealthGetter, HealthOperation, HealthPayload, HealthSetupResult } from './types.js';
 export * from './types.js';
 export { consumeHealthStream } from './stream.js';
 export type { HealthStreamCallback } from './stream.js';
-type ValidReaders<T> = {
-    [K in keyof T as K extends (typeof healthGetters)[HealthMetric] ? K : never]: T[K] extends HealthOperation ? Awaited<ReturnType<T[K]>> extends HealthPayload<unknown, unknown, unknown> | HealthFailure ? T[K] : never : never;
-};
-type ValidSetup<T extends HealthDeviceDefinition> = {
-    readonly setup: Awaited<ReturnType<T['setup']>> extends import('./types.js').HealthSetupResult<unknown> | HealthFailure ? T['setup'] : never;
+type OperationReturning<R> = (...args: never[]) => R | PromiseLike<R>;
+type ReadingFields = Pick<HealthPayload, 'data' | 'raw'>;
+type ValidReaders = Partial<Record<HealthGetter, OperationReturning<ReadingFields | HealthFailure>>>;
+type ValidSetup = {
+    readonly setup: OperationReturning<HealthSetupResult<unknown> | HealthFailure>;
 };
 type ValidCommands<T> = T extends {
     readonly commands: infer C;
@@ -26,7 +25,7 @@ type ValidStreams<T> = T extends {
     };
 } : unknown;
 /** Preserve every concrete setup/request/output/native method type. No source, radio, SDK or background job is loaded here. */
-export declare function defineHealthDevice<T extends HealthDeviceDefinition>(definition: T & ValidReaders<T> & ValidSetup<T> & ValidStreams<T> & ValidCommands<T>): Readonly<T>;
+export declare function defineHealthDevice<T extends HealthDeviceDefinition & ValidReaders & ValidSetup>(definition: T & ValidStreams<T> & ValidCommands<T>): Readonly<T>;
 /** Mark a completed source setup without widening its concrete session type. */
 export declare function healthReady<Session>(session: Session): {
     readonly status: 'ready';

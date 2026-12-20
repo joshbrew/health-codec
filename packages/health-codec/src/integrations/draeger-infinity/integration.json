@@ -4,6 +4,7 @@
   "name": "Dräger Infinity bedside interface audit",
   "kind": "integration",
   "guide": "../../../docs/clinical/DRAEGER.md",
+  "quickStart": {"task":"Check which Infinity interface your site would need","needs":"Obtain the exact interface and release documentation from the site and vendor. Direct access is still pending."},
   "access": {
     "kind": "access-gated",
     "description": "Source/interface audit only. Matching approved vendor/site specifications and any licensed SDK/runtime are required; no Dräger device factory or native protocol implementation is implied."

@@ -2,33 +2,49 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../docs/health-services/TRAININGPEAKS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#health-records-and-fitness-services) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/TRAININGPEAKS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Approved-partner REST, recorded streams and polling**
+**Review workouts and nutrition for an authorized athlete.** Use an approved partner app and identify the athlete the account may access.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Approved-partner REST, recorded streams and polling
 
 Typed read/OAuth/export/subscription fixtures checked. Partner onboarding, coach targets and live account acceptance pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read activity once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Save a response](#save-a-response)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Cloud request · `trainingPeaksDevice`
+### Activity · Cloud request · `trainingPeaksDevice`
 
 #### Setup
 
-**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+Run on your server. Use an authorized account. `clientOptions.request` is your HTTP function. It takes a request object and returns `{ data, headers }`. Keep account tokens on the server. [Account setup](../../../docs/health-services/TRAININGPEAKS.md).
 
-Use the authorized account and check the [provider guide](../../../docs/health-services/TRAININGPEAKS.md) for grants and query limits.
+| Pass in | Where it comes from |
+| --- | --- |
+| `clientOptions` | The connection and authorization settings for this account. Include `request`, `accessToken`, `grantedScopes`, `environment`, `accountType`, `authenticatedUserId`, `athleteId`. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. Include `startDate`, `endDate`. |
 
-Pass `request`, `accessToken`, `grantedScopes`, `environment`, `accountType`, `authenticatedUserId`, `athleteId` in `clientOptions`. Supply the HTTP request function from your host. Use `{ startDate, endDate }` for `request`.
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ clientOptions, request })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -39,43 +55,58 @@ import {
   createTrainingPeaksDataClient,
 } from 'health-codec/cloud/trainingpeaks';
 
-const client = createTrainingPeaksDataClient(clientOptions);
-const sensor = trainingPeaksDevice(client);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ clientOptions, request }) {
+  const client = createTrainingPeaksDataClient(clientOptions);
+  const sensor = trainingPeaksDevice(client);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor');
 
-~~~js
-try {
-  const device = await health.start('sensor');
+    // Start task
+    const result = await device.getActivity(request);
 
-  const result = await device.getActivity(request);
-
-  if (result.status === 'ok') {
-    console.log(result.data.activity);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `activity`. Look for `length`. The connection closes after the read.
+
+To try profile or device status, change `device.getActivity(request)` to `device.getProfile()` in the task. Look under `result.data.profile`.
+
+**No data?** Check the signed-in account, the permissions it granted and the requested dates.
+
 #### Readings and data fields
 
-| While connected | `trainingPeaksDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Activity | `device.getActivity(request)` | `result.data.activity` | `length` |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | See format below |
+| Nutrition | `device.getNutrition(request)` | `result.data.nutrition` | `NutritionId`, `AthleteId`, `NutritionDate`, `Calories` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getActivity(request)`, `getProfile()`, `getNutrition(request)` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `read`, `identity`, `profile`, `zones`, `metrics`, `nutrition`, `availability`, `strength`, `planned`, `routes`, `subscriptions`, `wod`, `structure`, `events`, `nextEvent` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `activity` | `length` |
-| `nutrition` | `NutritionId`, `AthleteId`, `NutritionDate`, `Calories` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Save a response
 
@@ -92,9 +123,9 @@ await saveBatch([page]);
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop any poller you started and close your own store or HTTP client. Closing the handle leaves the account grant in place.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `trainingPeaksDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -284,3 +315,66 @@ npm run check:package
 ```
 
 Tests exercise synthetic fixed routes, all polling branches and actual encrypted SQLite workers; they do not prove live partner compatibility. Before production, validate approved scopes, sandbox/production identities, role/roster removal, Basic/Premium/trial behavior, the documented route conflicts, real detail/strength/metric payloads, file formats, token rotation, throttling and optional callback/admin contracts. No real user, OAuth credentials, proprietary data or physical device was used for this increment.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Activity · Cloud request · Core · trainingPeaksDevice
+
+`health-codec/api/sources/trainingpeaks` · [Type declarations](../../../dist/integrations/trainingpeaks/device.d.ts) · [Client types](../../../dist/cloud/trainingpeaks.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `createTrainingPeaksDataClient(clientOptions)` | The client to pass to `trainingPeaksDevice`. |
+| `trainingPeaksDevice(client)` | The driver to register as `sensor`. |
+| `await health.start('sensor')` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getActivity(request)` | `result.data.activity` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getNutrition(request)` | `result.data.nutrition` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.api` | Driver members · `read`, `identity`, `profile`, `zones`, `metrics`, `nutrition`, `availability`, `strength`, `planned`, `routes`, `subscriptions`, `wod`, `structure`, `events`, `nextEvent` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Driver = ReturnType<typeof trainingPeaksDevice>;
+
+type SensorInputs = {
+  clientOptions: Parameters<typeof createTrainingPeaksDataClient>[0];
+  request: Parameters<Driver['getActivity']>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ clientOptions, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof trainingPeaksDevice>;
+type ClientOptions = Parameters<typeof createTrainingPeaksDataClient>[0];
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getActivity']>;
+type Reply = Awaited<ReturnType<Device['getActivity']>>;
+type ActivityData = typeof result.data.activity;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'activity'
+  | 'profile'
+  | 'nutrition'
+>['data'];
+
+type Native = Device['api'];
+~~~

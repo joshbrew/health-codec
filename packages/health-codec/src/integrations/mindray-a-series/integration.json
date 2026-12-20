@@ -4,6 +4,7 @@
   "name": "Mindray A-Series native observations,alerts and catalog",
   "kind": "integration",
   "guide": "../../../docs/clinical/MINDRAY-A-SERIES.md",
+  "quickStart": {"task":"Read reported values and events from an A-Series machine","needs":"Select the supported report format and use a serial or network feed. This reader only receives observations."},
   "access": {
     "kind": "device",
     "description": "Selected03.03.00 software baseline3/3:bounded raw serial/common events and Ethernet R01/R40/native common metrics,typed native API,full cleanup receipts and isolated protocol bundles. Physical/site acceptance deferred;no optimized serial semantic or all-model claim."

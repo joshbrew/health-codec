@@ -4,6 +4,7 @@
   "name": "bme280",
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
+  "quickStart": {"task":"Decode temperature, pressure and humidity readings","needs":"Pass packets from your firmware. The board reads the sensor over I²C or SPI."},
   "routes": [
     {
       "kind": "codec",

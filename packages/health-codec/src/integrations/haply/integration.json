@@ -4,6 +4,7 @@
   "name": "Haply Inverse3.5 selected monitoring and native protocols",
   "kind": "integration",
   "guide": "../../../docs/haptics/HAPLY-SERVER.md",
+  "quickStart": {"task":"Follow handle movement and device events","needs":"Start the Inverse service and select the device through the local socket connection."},
   "routes": [
     {
       "kind": "codec",

@@ -4,6 +4,7 @@
   "name": "NeuroPawn Knight / Knight IMU",
   "kind": "integration",
   "guide": "../../../docs/eeg/SERIAL-EEG-PROFILES.md",
+  "quickStart": {"task":"Record EEG from a Knight board","needs":"Choose the Knight or Knight IMU profile and the serial port BrainFlow should open."},
   "routes": [
     {
       "kind": "native",

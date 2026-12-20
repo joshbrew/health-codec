@@ -4,6 +4,7 @@
   "name": "IronBCI32",
   "kind": "integration",
   "guide": "../../../docs/eeg/SERIAL-EEG-PROFILES.md",
+  "quickStart": {"task":"Read brain, heart or muscle signals from IronBCI32","needs":"Provide the board’s serial port and a BrainFlow version that supports the model."},
   "routes": [
     {
       "kind": "native",

@@ -4,7 +4,7 @@ import type { createCorosClient, CorosReadArguments } from './cloud/client.js';
 /** Common COROS reads retain complete native MCP content/structuredContent/isError; human-readable reports are not recast as numeric sensor arrays. */
 export function corosDevice(client: ReturnType<typeof createCorosClient>) {
   return defineHealthDevice({
-    id: 'coros',
+    id: 'coros' as const,
     transport: 'cloud',
     api: client,
     setup: () => healthReady(client),

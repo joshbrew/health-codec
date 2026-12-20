@@ -4,6 +4,7 @@
   "name": "Lab Streaming Layer (LSL)",
   "kind": "integration",
   "guide": "../../../docs/api/BRIDGES.md",
+  "quickStart": {"task":"Read samples that another application is already publishing","needs":"Start the publisher first. Use liblsl on the host, or connect the browser to a running gateway."},
   "routes": [
     {
       "kind": "native",

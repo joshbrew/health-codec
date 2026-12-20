@@ -4,6 +4,7 @@
   "name": "Wear OS",
   "kind": "integration",
   "guide": "../../../docs/wearables/WEAR.md",
+  "quickStart": {"task":"Collect movement samples from a paired watch","needs":"Run the companion on the watch and use the Android phone bridge to choose an available sensor."},
   "routes": [
     {
       "kind": "native",

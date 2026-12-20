@@ -4,6 +4,7 @@
   "name": "Wellue / Viatom health devices",
   "kind": "integration",
   "guide": "../../../docs/home-health/viatom/VIATOM.md",
+  "quickStart": {"task":"Read a Wellue ring live or open a supported monitor recording","needs":"Choose your exact model and connection. The first example uses an O2Ring with the oxy2 protocol."},
   "routes": [
     {
       "kind": "bluetooth",

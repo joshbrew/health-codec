@@ -4,6 +4,7 @@
   "name": "ResMed selected file baseline",
   "kind": "integration",
   "guide": "../../../docs/home-health/RESMED.md",
+  "quickStart": {"task":"Inspect recorded breathing, pressure and session details","needs":"Open the supported files from a copied data card. Check the signal labels in the recording."},
   "routes": [
     {
       "kind": "file",

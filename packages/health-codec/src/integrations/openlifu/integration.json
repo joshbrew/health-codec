@@ -4,6 +4,7 @@
   "name": "Openwater Open-LIFU UART,read-only serial/common and native exports",
   "kind": "integration",
   "guide": "../../../docs/imaging/OPENLIFU-AUDIT.md",
+  "quickStart": {"task":"Review focused ultrasound settings or query device status","needs":"Open a supported JSON export or supply the read-only serial connection. This integration cannot operate the emitter."},
   "routes": [
     {
       "kind": "codec",

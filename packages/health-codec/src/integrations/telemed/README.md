@@ -2,15 +2,37 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/TELEMED.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/imaging/TELEMED.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**CH0001 channel-RF and selected RF/IQ recordings plus native-wrapper inspection**
+**Review recorded ultrasound channels and signal samples.** Provide a supported CH0001, RF or I/Q recording and its channel settings.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+CH0001 channel-RF and selected RF/IQ recordings plus native-wrapper inspection
 
 Independent file/common/Node inspection baseline checked. Live DLL/COM/Android acquisition requires a separate approved implementation and physical acceptance.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Imaging](#setup) | Recording or file · Core | Read, subscribe, save messages |
+| [Imaging](#option-1) | Recording or file · Core | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read imaging once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,63 +43,76 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Recording or file. Expand the other options below for their setup and examples.
-
-### Recording or file · `telemedChannelDevice`
+### Imaging · Recording or file · `telemedChannelDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `input` when creating the driver. See the [driver guide](../../../docs/imaging/TELEMED.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/TELEMED.md) as `setup`.
+[Find the connection settings and examples](../../../docs/imaging/TELEMED.md).
 
-`input` uses `TelemedChannelDeviceOptions`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. `TelemedChannelDeviceOptions`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { telemedChannelDevice } from 'health-codec/files/telemed';
 
-const sensor = telemedChannelDevice(input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input, setup }) {
+  const sensor = telemedChannelDevice(input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getImaging();
 
-  const result = await device.getImaging();
-
-  if (result.status === 'ok') {
-    console.log(result.data.imaging);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `imaging`. Look for `unit`, `samples`, `header`. The connection closes after the read.
+
+To try profile or device status, change `device.getImaging()` to `device.getProfile()` in the task. Look under `result.data.profile`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `telemedChannelDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Imaging | `device.getImaging()` | `'imaging'` | `result.data.imaging` | `unit`, `samples`, `header`, `kind`, `index` |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `format`, `native`, `frames`, `headerBytes`, `frameBytes` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getImaging()`, `getProfile()` |
-| Stream names | `imaging`, `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `readFrame`, `seek`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `imaging` | `unit`, `samples`, `header`, `kind`, `index` |
-| `profile` | `format`, `native`, `frames`, `headerBytes`, `frameBytes` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -151,66 +186,87 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `telemedChannelDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>telemedRfDevice · Recording or file · health-codec/files/telemed</summary>
+<a name="option-1"></a>
 
-### Recording or file · `telemedRfDevice`
+<details>
+<summary>Imaging · Recording or file · Core · telemedRfDevice</summary>
+
+### Imaging · Recording or file · `telemedRfDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `input` when creating the driver. See the [driver guide](../../../docs/imaging/TELEMED.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/TELEMED.md) as `setup`.
+[Find the connection settings and examples](../../../docs/imaging/TELEMED.md).
 
-`input` uses `TelemedRfDeviceOptions`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. `TelemedRfDeviceOptions`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { telemedRfDevice } from 'health-codec/files/telemed';
 
-const sensor = telemedRfDevice(input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input, setup }) {
+  const sensor = telemedRfDevice(input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getImaging();
 
-  const result = await device.getImaging();
-
-  if (result.status === 'ok') {
-    console.log(result.data.imaging);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `imaging`. Look for `unit`, `samples`, `header`. The connection closes after the read.
+
+To try profile or device status, change `device.getImaging()` to `device.getProfile()` in the task. Look under `result.data.profile`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `telemedRfDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Imaging | `device.getImaging()` | `'imaging'` | `result.data.imaging` | `unit`, `samples`, `header`, `kind`, `index` |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `format`, `fileBytes`, `prefixBytes`, `rawPrefix`, `firstFrame` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getImaging()`, `getProfile()` |
-| Stream names | `imaging`, `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `readFrame`, `seek`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `imaging` | `unit`, `samples`, `header`, `kind`, `index` |
-| `profile` | `format`, `fileBytes`, `prefixBytes`, `rawPrefix`, `firstFrame` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -283,6 +339,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
+[API reference and types for `telemedRfDevice`](#api-2)
 
 </details>
 
@@ -426,3 +484,130 @@ The selected three-increment recording/inspection baseline is complete. Live wra
 Fourteen focused checks cover every signed16 bit pattern,complete scalar/table metadata,optional/custom geometry,source ownership,lazy reads,position/seek/EOF,empty frames,shape/byte/count bounds,short/shared sources,busy readers,deadline/abort/late setup,forced close,typed common/native tools and4097 demanded frames with no decoded history. Strict consumers expose concrete setup/source-tool hints and reject invented scanner/clock/sleep methods.
 
 Three publicly supplied channel recordings agree with an independent Python standard-library reference on **97,363,200 sample values and68,960 metadata words**,including full metadata/payload hashes,all sample sums/extrema and boundary values. The reference hash-checks the manufacturer MATLAB loader but does not execute MATLAB/vendor source. Actual browser module-worker,authenticated worker HTTP and isolated offline core-only install proofs pass. The step1 selected unminified browser bundle was25,681 bytes with only this file module and the canonical binary helper. No SDK,external runtime,reference recordings or vendor code ships with it.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Imaging · Recording or file · Core · telemedChannelDevice
+
+`health-codec/files/telemed` · [Type declarations](../../../dist/files/telemed.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `telemedChannelDevice(input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getImaging()` | `result.data.imaging` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('imaging', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('imaging')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `readFrame`, `seek`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof telemedChannelDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  input: Parameters<typeof telemedChannelDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof telemedChannelDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getImaging']>;
+type Reply = Awaited<ReturnType<Device['getImaging']>>;
+type ImagingData = typeof result.data.imaging;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'imaging'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Imaging · Recording or file · Core · telemedRfDevice</summary>
+
+`health-codec/files/telemed` · [Type declarations](../../../dist/files/telemed.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `telemedRfDevice(input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getImaging()` | `result.data.imaging` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('imaging', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('imaging')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `readFrame`, `seek`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof telemedRfDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  input: Parameters<typeof telemedRfDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof telemedRfDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getImaging']>;
+type Reply = Awaited<ReturnType<Device['getImaging']>>;
+type ImagingData = typeof result.data.imaging;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'imaging'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

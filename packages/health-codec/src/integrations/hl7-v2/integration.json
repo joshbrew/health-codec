@@ -4,6 +4,7 @@
   "name": "HL7 v2 ER7 / MLLP / explicit ACK",
   "kind": "integration",
   "guide": "../../../docs/clinical/HL7-V2.md",
+  "quickStart": {"task":"Extract a value from a hospital or lab message","needs":"Start with a test message. Use the network reader when the site sends a continuous stream of framed messages."},
   "routes": [
     {
       "kind": "codec",

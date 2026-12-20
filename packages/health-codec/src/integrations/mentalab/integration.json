@@ -4,6 +4,7 @@
   "name": "Mentalab Explore",
   "kind": "integration",
   "guide": "../../../docs/eeg/MENTALAB.md",
+  "quickStart": {"task":"Stream Explore signals or replay a saved recording","needs":"Choose the direct Bluetooth or USB connection, a recording, an LSL feed or a BrainFlow profile."},
   "routes": [
     {
       "kind": "native",

@@ -2,15 +2,37 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/HEARTMATH-EMDB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/biofeedback/HEARTMATH-EMDB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected historical emWave DB9 session database**
+**Inspect beat intervals from a saved emWave session.** Open a supported emWave session database in read-only mode and select a session.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected historical emWave DB9 session database
 
 Readonly SQLite/source/browser/common/HTTP baseline checked. Current database variants, live hardware and cloud remain gated.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Beat intervals or variability (HRV)](#setup) | Recording or file · Core | Read, subscribe, save messages |
+| [Your selected channels](#option-1) | Recording or file · Node | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read beat intervals or variability (HRV) once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,62 +43,75 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Recording or file. Expand the other options below for their setup and examples.
-
-### Recording or file · `emWaveSessionDevice`
+### Beat intervals or variability (HRV) · Recording or file · `emWaveSessionDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/biofeedback/HEARTMATH-EMDB.md) for the accepted values. Pass the [connection or input settings](../../../docs/biofeedback/HEARTMATH-EMDB.md) as `setup`.
+[Find the connection settings and examples](../../../docs/biofeedback/HEARTMATH-EMDB.md).
 
-`options` uses `EmWaveDeviceOptions { source, parser, ibiUnit, sampledIbiRateHz }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `source`, `parser`, `ibiUnit`, `sampledIbiRateHz`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { emWaveSessionDevice } from 'health-codec/files/heartmath-emdb';
 
-const sensor = emWaveSessionDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options, setup }) {
+  const sensor = emWaveSessionDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getHrv();
 
-  const result = await device.getHrv();
-
-  if (result.status === 'ok') {
-    console.log(result.data.hrv);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `hrv`. Look for `liveIbi`, `sampledIbi`, `done`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `emWaveSessionDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Beat intervals or variability (HRV) | `device.getHrv()` | `'hrv'` | `result.data.hrv` | `liveIbi`, `sampledIbi`, `done` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getHrv()` |
-| Stream names | `hrv` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `readBytes`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `hrv` | `liveIbi`, `sampledIbi`, `done` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -148,67 +183,98 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `emWaveSessionDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>emWaveDatabaseDevice · Recording or file · health-codec-node/heartmath/emdb</summary>
+<a name="option-1"></a>
 
-### Recording or file · `emWaveDatabaseDevice`
+<details>
+<summary>Your selected channels · Recording or file · Node · emWaveDatabaseDevice</summary>
+
+### Choose a reading · Recording or file · `emWaveDatabaseDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node` requires Python and the selected emWave database.
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/biofeedback/HEARTMATH-EMDB.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/biofeedback/HEARTMATH-EMDB.md).
 
-`options` uses `EmWaveDatabaseOptions { source, parser, ibiUnit, sampledIbiRateHz, path, pythonExecutable }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `source`, `parser`, `ibiUnit`, `sampledIbiRateHz`, `path`, `pythonExecutable`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { emWaveDatabaseDevice } from 'health-codec-node/heartmath/emdb';
 
-const sensor = emWaveDatabaseDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options, metric, request }) {
+  const sensor = emWaveDatabaseDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ options, metric, request })`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `emWaveDatabaseDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Read the selected session’s liveIbi and sampledIbi series separately. The former follows individual beats and the latter has a sampling rate.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats`, `database` |
 | `device.api.connection()` | `metadata`, `read`, `readBytes`, `close` |
 
-Read the selected session’s liveIbi and sampledIbi series separately. The former follows individual beats and the latter has a sampling rate. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -307,6 +373,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
+[API reference and types for `emWaveDatabaseDevice`](#api-2)
 
 </details>
 
@@ -497,3 +565,108 @@ For HTTP/socket applications,export a trusted `createDevices(context)` registrat
 Step2 verification:12focused Node checks cover actual BE/LE databases,large exact IDs,readonly file hashes,restart,incremental8MiB BLOBs,WAL snapshot consistency,UTF16 text,version/schema/view/client/session/setup/capacity boundaries,idle lease,old-runtime refusal and authenticated worker HTTP.16core regressions and a real offline two-package install also pass (29focused checks this increment),with strict Node hints. Offline proof installs only the two Node packages and uses the explicitly supplied external Python;it is not a bundled-runtime claim. Source/helper/account/sensor failures are sanitized;synthetic databases only were used.
 
 Next step3/3:current export/native scope and final source/resource audit. Current JSON/XML/RR/assessment CSV schemas and proprietary live access remain separate;actual vendor database/current-runtime/device acceptance remains priority1,last.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Beat intervals or variability (HRV) · Recording or file · Core · emWaveSessionDevice
+
+`health-codec/files/heartmath-emdb` · [Type declarations](../../../dist/files/heartmath-emdb.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `emWaveSessionDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHrv()` | `result.data.hrv` |
+| `device.subscribe('hrv', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('hrv')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `readBytes`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof emWaveSessionDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  options: Parameters<typeof emWaveSessionDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof emWaveSessionDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHrv']>;
+type Reply = Awaited<ReturnType<Device['getHrv']>>;
+type HrvData = typeof result.data.hrv;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Your selected channels · Recording or file · Node · emWaveDatabaseDevice</summary>
+
+`health-codec-node/heartmath/emdb` · [Type declarations](../../../../health-codec-node/src/heartmath-emdb.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `emWaveDatabaseDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats`, `database` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `readBytes`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof emWaveDatabaseDevice>[0];
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof emWaveDatabaseDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

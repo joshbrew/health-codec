@@ -85,12 +85,7 @@ function streamControls(open) {
         if (delay !== void 0) timer = setTimeout(notify, delay);
       });
     }
-    async function* batches(count, config = {}) {
-      const { signal, maxWaitMs: waitMs } = config;
-      checkSize(count, capacity, waitMs);
-      let cursor = config.cursor ?? 0;
-      if (!Number.isSafeInteger(cursor) || cursor < 0 || cursor > total)
-        throw new RangeError("Invalid recording cursor");
+    async function nextBatch(cursor, count, waitMs, signal) {
       let deadline;
       while (!signal?.aborted) {
         const available = total - cursor;
@@ -99,11 +94,39 @@ function streamControls(open) {
           deadline = performance.now() + waitMs;
         const remaining = deadline === void 0 ? void 0 : deadline - performance.now();
         if (available >= count || finished || remaining !== void 0 && remaining <= 0) {
-          const batch = buffer.read({ cursor, limit: count });
-          cursor = batch.nextCursor;
-          deadline = void 0;
-          yield batch;
+          return buffer.read({ cursor, limit: count });
         } else await wait(cursor + (!available && waitMs ? 1 : count), signal, remaining);
+      }
+    }
+    let batchCursor = 0;
+    let pending = false;
+    async function getBatch(count = size, options2 = {}) {
+      const { signal, maxWaitMs: waitMs = maxWaitMs } = options2;
+      checkSize(count, capacity, waitMs);
+      signal?.throwIfAborted();
+      if (pending) throw new Error("Await the previous getBatch() or use batches() for another reader");
+      pending = true;
+      try {
+        const batch = await nextBatch(batchCursor, count, waitMs, signal);
+        signal?.throwIfAborted();
+        if (batch) batchCursor = batch.nextCursor;
+        else if (outcome?.reason === "error") throw outcome.error;
+        return batch;
+      } finally {
+        pending = false;
+      }
+    }
+    async function* batches(count, config = {}) {
+      const { signal, maxWaitMs: waitMs } = config;
+      checkSize(count, capacity, waitMs);
+      let cursor = config.cursor ?? 0;
+      if (!Number.isSafeInteger(cursor) || cursor < 0 || cursor > total)
+        throw new RangeError("Invalid recording cursor");
+      while (!signal?.aborted) {
+        const batch = await nextBatch(cursor, count, waitMs, signal);
+        if (!batch || signal?.aborted) return;
+        cursor = batch.nextCursor;
+        yield batch;
       }
     }
     function fail(error) {
@@ -186,7 +209,7 @@ function streamControls(open) {
       cancel();
       return done;
     };
-    return buffer ? { done, stop, batches, read: buffer.read, latest: buffer.latest, stats: buffer.stats } : { done, stop };
+    return buffer ? { done, stop, getBatch, batches, read: buffer.read, latest: buffer.latest, stats: buffer.stats } : { done, stop };
   }
   return {
     subscribe(metric, callbacks, request) {

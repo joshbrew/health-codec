@@ -4,6 +4,7 @@
   "name": "EMOTIV Cortex",
   "kind": "integration",
   "guide": "../../../docs/eeg/EMOTIV.md",
+  "quickStart": {"task":"Subscribe to headset readings and status events","needs":"Sign in through EMOTIV Launcher, approve the app and select a headset and licensed streams."},
   "routes": [
     {
       "kind": "native",

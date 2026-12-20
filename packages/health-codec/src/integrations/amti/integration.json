@@ -4,6 +4,7 @@
   "name": "AMTI observed NetForce BSF105 recordings",
   "kind": "integration",
   "guide": "../../../docs/motion/AMTI.md",
+  "quickStart": {"task":"Review force plate measurements from a saved trial","needs":"Export a supported NetForce BSF105 file and choose the measurement channels."},
   "routes": [
     {
       "kind": "file",

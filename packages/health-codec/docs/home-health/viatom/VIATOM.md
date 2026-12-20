@@ -33,6 +33,7 @@ const ring = createHealthApi({
       // expectedSerial: 'your independently known native serial',
       source: {
         targetUserId: 'user-123',
+        deviceId: device.id,
         connectionId: 'ring-1',
         transport: 'web-bluetooth',
       },

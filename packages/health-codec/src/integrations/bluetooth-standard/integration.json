@@ -4,6 +4,7 @@
   "name": "Standard Bluetooth health / fitness sensors",
   "kind": "standard-protocols",
   "guide": "../../../docs/sensors/STANDARD-BLE.md",
+  "quickStart": {"task":"Read a heart-rate strap or another standard Bluetooth health sensor","needs":"Turn on the sensor and choose it in the browser or phone app. It must expose a supported Bluetooth service."},
   "routes": [
     {
       "kind": "bluetooth",

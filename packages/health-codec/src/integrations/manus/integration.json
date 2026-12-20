@@ -4,6 +4,7 @@
   "name": "MANUS glove SDK,common data and optional native owner",
   "kind": "integration",
   "guide": "../../../docs/haptics/MANUS.md",
+  "quickStart": {"task":"Inspect connected gloves and read hand movement","needs":"Start the MANUS runtime and choose the glove through its SDK or the companion host."},
   "routes": [
     {
       "kind": "codec",

@@ -4,6 +4,7 @@
   "name": "Callibri EEG / EMG / ECG",
   "kind": "integration",
   "guide": "../../../docs/eeg/BRAINFLOW-PROFILES.md",
+  "quickStart": {"task":"Choose brain, muscle or heart electrical activity","needs":"Select the matching EEG, EMG or ECG profile for the connected Callibri device."},
   "routes": [
     {
       "kind": "native",

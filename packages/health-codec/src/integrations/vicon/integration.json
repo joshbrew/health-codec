@@ -4,6 +4,7 @@
   "name": "Vicon Tracker OSC",
   "kind": "integration",
   "guide": "../../../docs/motion/VICON.md",
+  "quickStart": {"task":"Read tracked movement and event messages","needs":"Enable the supported OSC output in Tracker and set the receiving UDP port."},
   "routes": [
     {
       "kind": "codec",

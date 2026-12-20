@@ -4,6 +4,7 @@
   "name": "Sysmex CS-2500 US3.01/OUS3.02 typed ASTM reports",
   "kind": "integration",
   "guide": "../../../docs/clinical/SYSMEX-CS2500.md",
+  "quickStart": {"task":"Import CS-2500 analyzer reports","needs":"Select the regional report version and the serial or network interface configured by the lab."},
   "routes": [
     {
       "kind": "codec",

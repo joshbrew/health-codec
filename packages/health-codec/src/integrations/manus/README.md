@@ -2,15 +2,30 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/MANUS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/haptics/MANUS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected SDK3.2.1 supplied/native host and process/server**
+**Inspect connected gloves and read hand movement.** Start the MANUS runtime and choose the glove through its SDK or the companion host.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected SDK3.2.1 supplied/native host and process/server
 
 Typed callbacks, finite controls and synthetic SDK/worker proof. Vendor runtime, gloves, licensing and hardware pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read profile or device status once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -23,58 +38,75 @@ Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those 
 
 Use the MANUS runtime and a configured host. The companion package is health-codec-manus.
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### App-supplied data · `manusDevice`
+### Profile or device status · App-supplied data · `manusDevice`
 
 #### Setup
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/MANUS.md) for the accepted values. Include `gloves` in `setup` (`ManusSelection`).
+[Find the connection settings and examples](../../../docs/haptics/MANUS.md).
 
-`options` uses `ManusDeviceOptions { host, expectedSdkVersion }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `host`, `expectedSdkVersion`. |
+| `setup` | The value passed to the connection function when the driver starts. Include `gloves`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { manusDevice } from 'health-codec/local/manus';
 
-const sensor = manusDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options, setup }) {
+  const sensor = manusDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. The connection closes after the read.
+
+To try devices, change `device.getProfile()` to `device.getDevices()` in the task. Look under `result.data.devices`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `manusDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | — | `result.data.profile` | See format below |
+| Devices | `device.getDevices()` | — | `result.data.devices` | See format below |
+| Activity | `device.getActivity()` | `'activity'` | `result.data.activity` | `stream`, `sequence`, `receivedMonotonicNs`, `gloves` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()`, `getDevices()`, `getActivity()` |
-| Stream names | `activity` |
 | Commands | `device.command('output', input)`, `device.command('stop', input)`, `device.command('outputStatus')` |
 | `device.api` | `connection`, `readNative`, `stats` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `activity` | `stream`, `sequence`, `receivedMonotonicNs`, `gloves` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -145,9 +177,9 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `manusDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -249,3 +281,72 @@ Source stages1–4 are implemented. Wearable selected vendor completions are4/9;
 Development commands:build;`check-manus.mjs --tests` / `--bundles`;`check-manus-reference.mjs` with `HEALTH_CODEC_MANUS_INCLUDE_DIR` pointing to existing pinned headers;`check-manus-installed.mjs` with the explicit host TypeScript compiler path;`check-manus-browser.mjs` with an existing host Playwright path. Reference checking compares every schema/catalog declaration with the pinned source and compiles assertions against the actual headers;it links no vendor library and calls no SDK function. Offline package checking installs only health-codec,validates concrete native data hints,and runs the same snapshots in a real module worker. No check downloads a vendor runtime or a browser.
 
 Native stage2 checks: `check-manus-native.mjs` with existing pinned headers;`check-manus-source-package.mjs` checks the independent23-file source archive and absence of dependencies/install hooks/vendor SDK. These use a simulated SDK and do not prove real runtime or hardware behavior.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Profile or device status · App-supplied data · Core · manusDevice
+
+`health-codec/local/manus` · [Type declarations](../../../dist/local/manus.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `manusDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Settings use `ManusSelection`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getDevices()` | `result.data.devices` |
+| `await device.getActivity()` | `result.data.activity` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('activity', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('activity')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `await device.command('output', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('stop', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('outputStatus')` | Check `status` before using the command’s `data`. |
+| `device.api` | Driver members · `connection`, `readNative`, `stats` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof manusDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  options: Parameters<typeof manusDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof manusDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'profile'
+  | 'devices'
+  | 'activity'
+>['data'];
+
+type Native = Device['api'];
+type Listener = ReturnType<Device['subscribe']>;
+~~~

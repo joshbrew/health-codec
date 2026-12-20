@@ -4,6 +4,7 @@
   "name": "BIDS dataset metadata and provenance",
   "kind": "integration",
   "guide": "../../../docs/files/BIDS.md",
+  "quickStart": {"task":"Find research recordings and read their descriptive files","needs":"Point the reader at a BIDS dataset and select a file and its accompanying metadata."},
   "routes": [
     {
       "kind": "file",

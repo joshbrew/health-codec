@@ -3,6 +3,7 @@
 | What you need | Use |
 | --- | --- |
 | Every decoded reading, including events and raw data | [subscribe](#show-each-reading) |
+| Wait for the next group of samples | [await recording.getBatch()](#wait-for-a-batch) |
 | A callback every 100 samples, a chart, or a rolling history | [record](#collect-samples-in-batches) |
 | Your own read loop and driver options | [stream](DEVICE-ACCESS.md) |
 | A specific field or a custom clock | [select](#choose-what-to-record) |
@@ -75,6 +76,66 @@ const live = strap.subscribe('heartRate', {
 
 Use `subscribe` for text, events, 64-bit integers or packets you want to keep intact.
 
+## Wait for a batch
+
+Call `getBatch(10)` to wait for ten samples per channel. The next call starts
+at the first unread sample. You can change the size each time.
+
+```js
+const strap = await connect(userId);
+const recording = strap.record('heartRate', { batchSize: 10 });
+
+try {
+  const first = await recording.getBatch();
+  const next = await recording.getBatch(5, { maxWaitMs: 2000 });
+
+  for (const batch of [first, next]) {
+    if (!batch) break;
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels[0].values);
+  }
+} finally {
+  await recording.stop();
+  await health.close();
+}
+```
+
+For two connected devices, start both recordings before waiting. Each one
+keeps its own buffer, timestamps and sample rate.
+
+```js
+const eeg = board.record('eeg');
+const pulse = strap.record('heartRate');
+
+try {
+  const [brain, heart] = await Promise.all([
+    eeg.getBatch(250),
+    pulse.getBatch(1),
+  ]);
+
+  if (brain && heart) console.log(brain.channels, heart.channels);
+} finally {
+  await Promise.all([eeg.stop(), pulse.stop()]);
+}
+```
+
+[Run the two-device example offline](../../examples/apps/get-batches.mjs).
+The slower device determines when both results are ready. To compare the
+same time interval, [check their clocks and select a time window](#compare-signals-with-different-sample-rates).
+
+- **Waiting.** `getBatch()` uses the recording's `batchSize` and `maxWaitMs`.
+  The partial batch timer starts when a sample is available. To limit the
+  entire wait, including silence, use `getBatch(10, { signal: AbortSignal.timeout(5000) })`.
+  Cancellation rejects that call and keeps unread samples for the next one.
+- **Stopping.** A file ending or a stop can leave a short batch. Keep calling
+  until you receive `undefined`. If the stream failed, the next call after the
+  remaining samples rejects with the error. Check `recording.done` for the final status.
+- **Readers.** Await one call at a time on each recording. For independent
+  readers, use `recording.batches(10)` or `onBatch`. They share the
+  same memory buffer and track their own positions.
+- **Data format.** Use [select](#choose-what-to-record) for device-specific
+  numeric packets. Keep text, events and complete packets with `device.stream()`.
+
 ## Collect samples in batches
 
 To keep recent readings in memory, call `const recording = strap.record('heartRate')`.
@@ -105,7 +166,7 @@ const recording = strap.record('heartRate', {
 });
 ```
 
-- **batchSize** sets how many samples per channel trigger a callback. The
+- **batchSize** sets how many samples per channel go to `getBatch()` or a callback. The
   default is 128, or the capacity if smaller. Three packets of 40 samples
   with a batch size of 100 leave 20 samples for the next batch.
 - **capacity** sets how many samples per channel stay in memory. The default

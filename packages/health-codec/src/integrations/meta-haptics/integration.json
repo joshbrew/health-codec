@@ -4,6 +4,7 @@
   "name": "Meta haptic assets and rendering",
   "kind": "integration",
   "guide": "../../../docs/haptics/META-HAPTICS.md",
+  "quickStart": {"task":"Read a haptic clip and prepare it for a controller","needs":"Supply a supported effect file. Playback needs a compatible OpenXR host and controller."},
   "routes": [
     {
       "kind": "codec",

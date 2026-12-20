@@ -4,6 +4,7 @@
   "name": "Actronika supplied-host device,finite tools and authenticated server",
   "kind": "integration",
   "guide": "../../../docs/haptics/ACTRONIKA.md",
+  "quickStart": {"task":"Check the vest status and receive playback events","needs":"Provide a connection to the Skinetic host that controls the vest."},
   "routes": [
     {
       "kind": "codec",

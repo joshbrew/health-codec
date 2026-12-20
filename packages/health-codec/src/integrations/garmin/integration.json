@@ -4,6 +4,7 @@
   "name": "garmin",
   "kind": "integration",
   "guide": "../../../docs/wearables/GARMIN-PERSONAL.md",
+  "quickStart": {"task":"Review personal health logs or import a recorded activity","needs":"Use an authorized Garmin Personal account or a FIT file. Business sensor feeds require separate approval."},
   "routes": [
     {
       "kind": "cloud",

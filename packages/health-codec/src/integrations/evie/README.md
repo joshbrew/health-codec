@@ -4,9 +4,18 @@
 
 [Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/EVIE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Evie/EvieMED access inventory**
+**Check what access is missing for Evie or EvieMED.** A verified data format and access agreement are still needed. No direct reader is available.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Evie/EvieMED access inventory
 
 Cloud, BLE, native publisher and export schemas unestablished. Adapter deferred.
+
+</details>
+
+This page covers access requirements. There is no device connection to run yet.
 
 ## Access requirements
 

@@ -4,6 +4,7 @@
   "name": "Novint Falcon selected monitoring4/4",
   "kind": "integration",
   "guide": "../../../docs/haptics/NOVINT-FALCON-SERVER.md",
+  "quickStart": {"task":"Track the movement of a Falcon handle","needs":"Select the device driver and provide the matching firmware. This reader monitors position."},
   "routes": [
     {
       "kind": "codec",

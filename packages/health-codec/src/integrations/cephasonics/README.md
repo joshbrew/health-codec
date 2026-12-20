@@ -2,19 +2,28 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/CEPHASONICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/imaging/CEPHASONICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Observed CHCAP12 payload decoder**
+**Unpack ultrasound samples from a CHCAP12 capture.** Supply a supported packed 12-bit payload. Direct scanner access requires a separate SDK.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Observed CHCAP12 payload decoder
 
 Selected packed12 decoder checked. Direct CuSDK/US-Server ABI, connection and schema remain access-gated.
 
+</details>
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
+
+Try the example with the included test bytes first. Run it in a JavaScript module. The console shows how the decoder groups the fields. Use real device bytes for actual readings.
 
 ## Setup
 
@@ -23,6 +32,17 @@ npm install ./release/health-codec-0.1.0.tgz
 Pure pinned SUPRA-observed64-channel CHCAP12 payload decode only. Direct CuSDK/US-Server connection requires exact approved SDK headers/server schema;no device lifecycle or network ABI is guessed.
 
 [Requirements and supported operations](../../../docs/imaging/CEPHASONICS.md)
+
+Try one beam with one sample on each of 64 channels. The console should show the dimensions and 64 values. Use the beam and sample counts from your capture when replacing the test bytes.
+
+~~~js
+import { decodeCephasonicsChcap12 } from 'health-codec/local/cephasonics';
+
+const bytes = new Uint8Array(96);
+const frame = decodeCephasonicsChcap12(bytes, { beams: 1, samples: 1 });
+
+console.log(frame.shape, frame.samples);
+~~~
 
 ## Cleanup
 
@@ -116,3 +136,24 @@ Ten focused tests cover all4096 signed12 patterns in all four positions across64
 An independently compiled, hash-checked SUPRA kernel agrees on312,896 values across eight inputs. A temporary scalar C++ harness supplies CUDA thread indices without changing its packing expressions; no CUDA runtime or vendor SDK is used. The upstream source/generated C++/executable/data are not redistributed. Actual browser module-worker and isolated offline core-only installation proofs pass. The selected unminified browser module is3,468 bytes with no other profiles/backends. This validates the observed byte contract, not live CuSDK/US-Server interoperability or physical calibration.
 
 Cephasonics is **partial/gated** overall: source audit and selected decoder are complete, direct access is pending the contracts above. Priority9 continues with **TELEMED's public SDK/data access review**. SUPRA decoded-file playback is a separate feasible future format route, not the packed native payload implemented here.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+`health-codec/local/cephasonics` · [Type declarations](../../../dist/local/cephasonics.d.ts)
+
+| Function | Pass in | What you get |
+| --- | --- | --- |
+| `decodeCephasonicsChcap12` | Capture bytes and the beam and sample counts | The decoded shape and samples. |
+
+Paste this block into a TypeScript file. Hover over a name ending in `Args` to see the arguments in order. The next line names the result.
+
+~~~ts
+import type {
+  decodeCephasonicsChcap12,
+} from 'health-codec/local/cephasonics';
+
+type FrameArgs = Parameters<typeof decodeCephasonicsChcap12>;
+type Frame = Awaited<ReturnType<typeof decodeCephasonicsChcap12>>;
+~~~

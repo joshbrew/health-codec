@@ -4,6 +4,7 @@
   "name": "Siemens Atellica Rev12 ASTM laboratory reports",
   "kind": "integration",
   "guide": "../../../docs/clinical/ATELLICA.md",
+  "quickStart": {"task":"Read analyzer reports from an Atellica feed","needs":"Pass incoming bytes from the supported ASTM report interface to the reader."},
   "routes": [
     {
       "kind": "codec",

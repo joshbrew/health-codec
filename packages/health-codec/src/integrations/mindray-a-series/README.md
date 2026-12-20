@@ -2,15 +2,38 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/MINDRAY-A-SERIES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/clinical/MINDRAY-A-SERIES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected A-Series R01/R40 serial and TCP/TLS observations**
+**Read reported values and events from an A-Series machine.** Select the supported report format and use a serial or network feed. This reader only receives observations.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected A-Series R01/R40 serial and TCP/TLS observations
 
 Readonly source/common/worker and resource audit checked. Physical model, firmware and clinical/site acceptance pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Events](#setup) | App-supplied data · Core | Read, subscribe, save messages |
+| [Events](#option-1) | Host session · Node | Read, subscribe, save messages |
+| [Events](#option-2) | App-supplied data · Core | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read events once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,17 +44,20 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · App-supplied data · Host session. Expand the other options below for their setup and examples.
-
-### App-supplied data · `mindrayAseriesDevice`
+### Events · App-supplied data · `mindrayAseriesDevice`
 
 #### Setup
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/clinical/MINDRAY-A-SERIES.md) for the accepted values. Pass the [connection or input settings](../../../docs/clinical/MINDRAY-A-SERIES.md) as `setup`.
+[Find the connection settings and examples](../../../docs/clinical/MINDRAY-A-SERIES.md).
+
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. |
+| `setup` | The input needed by your data source. Pass an empty object if the app has already configured the source. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -39,43 +65,57 @@ import {
   mindrayAseriesDevice,
 } from 'health-codec/clinical/mindray-a-series';
 
-const sensor = mindrayAseriesDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options, setup }) {
+  const sensor = mindrayAseriesDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `done`, `report`, `native`. The connection closes after the read.
+
+To try respiration, change `device.getEvents()` to `device.getRespiration()` in the task. Look under `result.data.respiration`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `mindrayAseriesDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `done`, `report`, `native` |
+| Respiration | `device.getRespiration()` | `'respiration'` | `result.data.respiration` | `waveforms`, `observations`, `done` |
+| Pressure | `device.getPressure()` | `'pressure'` | `result.data.pressure` | `waveforms`, `observations`, `done` |
+| Weight | `device.getWeight()` | `'weight'` | `result.data.weight` | `waveforms`, `observations`, `done` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEvents()`, `getRespiration()`, `getPressure()`, `getWeight()` |
-| Stream names | `events`, `respiration`, `pressure`, `weight` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `events` | `done`, `report`, `native` |
-| `respiration`, `pressure`, `weight` | `waveforms`, `observations`, `done` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -148,64 +188,88 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `mindrayAseriesDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>mindrayAseriesDevice · Host session · health-codec-node/mindray-a-series</summary>
+<a name="option-1"></a>
 
-### Host session · `mindrayAseriesDevice`
+<details>
+<summary>Events · Host session · Node · mindrayAseriesDevice</summary>
+
+### Events · Host session · `mindrayAseriesDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node`.
 
-Include `codec`, `endpoint` in `setup` (`MindrayAseriesNodeOptions`).
+[Find the connection settings and examples](../../../docs/clinical/MINDRAY-A-SERIES.md).
+
+| Pass in | Where it comes from |
+| --- | --- |
+| `setup` | The value passed to the connection function when the driver starts. Include `codec`, `endpoint`. |
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { mindrayAseriesDevice } from 'health-codec-node/mindray-a-series';
 
-const sensor = mindrayAseriesDevice();
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ setup }) {
+  const sensor = mindrayAseriesDevice();
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `done`, `report`, `native`. The connection closes after the read.
+
+To try respiration, change `device.getEvents()` to `device.getRespiration()` in the task. Look under `result.data.respiration`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `mindrayAseriesDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `done`, `report`, `native` |
+| Respiration | `device.getRespiration()` | `'respiration'` | `result.data.respiration` | `waveforms`, `observations`, `done` |
+| Pressure | `device.getPressure()` | `'pressure'` | `result.data.pressure` | `waveforms`, `observations`, `done` |
+| Weight | `device.getWeight()` | `'weight'` | `result.data.weight` | `waveforms`, `observations`, `done` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEvents()`, `getRespiration()`, `getPressure()`, `getWeight()` |
-| Stream names | `events`, `respiration`, `pressure`, `weight` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `events` | `done`, `report`, `native` |
-| `respiration`, `pressure`, `weight` | `waveforms`, `observations`, `done` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -278,16 +342,30 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `mindrayAseriesDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>mindrayAseriesSerialDevice · App-supplied data · health-codec/clinical/mindray-a-series</summary>
+<a name="option-2"></a>
 
-### App-supplied data · `mindrayAseriesSerialDevice`
+<details>
+<summary>Events · App-supplied data · Core · mindrayAseriesSerialDevice</summary>
+
+### Events · App-supplied data · `mindrayAseriesSerialDevice`
 
 #### Setup
 
-Include `profile`, `mode`, `source`, `openPort` in `setup` (`MindrayAseriesSerialFeedOptions`).
+[Find the connection settings and examples](../../../docs/clinical/MINDRAY-A-SERIES.md).
+
+| Pass in | Where it comes from |
+| --- | --- |
+| `setup` | The value passed to the connection function when the driver starts. Include `profile`, `mode`, `source`, `openPort`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -295,42 +373,52 @@ import {
   mindrayAseriesSerialDevice,
 } from 'health-codec/clinical/mindray-a-series';
 
-const sensor = mindrayAseriesSerialDevice();
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ setup }) {
+  const sensor = mindrayAseriesSerialDevice();
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `done`, `report`, `native`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `mindrayAseriesSerialDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `done`, `report`, `native` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEvents()` |
-| Stream names | `events` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `events` | `done`, `report`, `native` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -400,6 +488,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
+[API reference and types for `mindrayAseriesSerialDevice`](#api-3)
 
 </details>
 
@@ -1011,3 +1101,188 @@ Current raw serial feed increment: [mindray-a-series-serial-feed-audit.json](../
 Final selected-profile audit: [mindray-a-series-final-audit.json](../../../evidence/audits/mindray-a-series-final-audit.json).
 Bedside Mindray/PDS/CMS interfaces remain separately documented in
 [MINDRAY.md](../../../docs/clinical/MINDRAY.md); this selected anesthesia export does not close those gaps.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Events · App-supplied data · Core · mindrayAseriesDevice
+
+`health-codec/clinical/mindray-a-series` · [Type declarations](../../../dist/clinical/mindray-a-series.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `mindrayAseriesDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEvents()` | `result.data.events` |
+| `await device.getRespiration()` | `result.data.respiration` |
+| `await device.getPressure()` | `result.data.pressure` |
+| `await device.getWeight()` | `result.data.weight` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof mindrayAseriesDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  options: Parameters<typeof mindrayAseriesDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof mindrayAseriesDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'events'
+  | 'respiration'
+  | 'pressure'
+  | 'weight'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Events · Host session · Node · mindrayAseriesDevice</summary>
+
+`health-codec-node/mindray-a-series` · [Type declarations](../../../../health-codec-node/src/mindray-a-series.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `mindrayAseriesDevice()` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Settings use `MindrayAseriesNodeOptions`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEvents()` | `result.data.events` |
+| `await device.getRespiration()` | `result.data.respiration` |
+| `await device.getPressure()` | `result.data.pressure` |
+| `await device.getWeight()` | `result.data.weight` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof mindrayAseriesDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof mindrayAseriesDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'events'
+  | 'respiration'
+  | 'pressure'
+  | 'weight'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>Events · App-supplied data · Core · mindrayAseriesSerialDevice</summary>
+
+`health-codec/clinical/mindray-a-series` · [Type declarations](../../../dist/clinical/mindray-a-series.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `mindrayAseriesSerialDevice()` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Settings use `MindrayAseriesSerialFeedOptions`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEvents()` | `result.data.events` |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof mindrayAseriesSerialDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof mindrayAseriesSerialDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

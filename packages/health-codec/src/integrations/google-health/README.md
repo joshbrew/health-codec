@@ -2,33 +2,48 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../docs/health-services/GOOGLE-HEALTH.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#health-records-and-fitness-services) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/GOOGLE-HEALTH.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Google Health v4 and explicit v4beta selection**
+**Look up health records that connected apps and devices have uploaded.** Authorize your Google Health project and the person whose records you want to read.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Google Health v4 and explicit v4beta selection
 
 Typed reads, OAuth, polling and webhook hints fixture-checked. Live project/user/approval and actual device data pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read sleep once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Save pages](#save-up-to-two-sleep-pages)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Cloud request · `googleHealthDevice`
+### Sleep · Cloud request · `googleHealthDevice`
 
 #### Setup
 
-**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+Run on your server. Use an authorized account. `clientOptions.request` is your HTTP function. It takes a request object and returns `{ data, headers }`. Keep account tokens on the server. [Account setup](../../../docs/health-services/GOOGLE-HEALTH.md).
 
-Use the authorized account and check the [provider guide](../../../docs/health-services/GOOGLE-HEALTH.md) for grants and query limits.
+| Pass in | Where it comes from |
+| --- | --- |
+| `clientOptions` | The connection and authorization settings for this account. Include `request`, `accessToken`, `scopes`. |
 
-Pass `request`, `accessToken`, `scopes` in `clientOptions`. Supply the HTTP request function from your host.
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ clientOptions })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -37,44 +52,66 @@ import {
   createGoogleHealthDataClient,
 } from 'health-codec/cloud/google-health';
 
-const client = createGoogleHealthDataClient(clientOptions);
-const sensor = googleHealthDevice(client);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ clientOptions }) {
+  const client = createGoogleHealthDataClient(clientOptions);
+  const sensor = googleHealthDevice(client);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor');
 
-~~~js
-try {
-  const device = await health.start('sensor');
+    // Start task
+    const result = await device.getSleep();
 
-  const result = await device.getSleep();
-
-  if (result.status === 'ok') {
-    console.log(result.data.sleep);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `sleep`. Look for `dataPoints`, `nextPageToken`. The connection closes after the read.
+
+To try heart rate, change `device.getSleep()` to `device.getHeartRate()` in the task. Look under `result.data.heartRate`.
+
+**No data?** Check the signed-in account, the permissions it granted and the requested dates.
+
 #### Readings and data fields
 
-| While connected | `googleHealthDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Sleep | `device.getSleep()` | `result.data.sleep` | `dataPoints`, `nextPageToken` |
+| Heart rate | `device.getHeartRate()` | `result.data.heartRate` | `dataPoints`, `nextPageToken` |
+| Beat intervals or variability (HRV) | `device.getHrv()` | `result.data.hrv` | `dataPoints`, `nextPageToken` |
+| Steps | `device.getSteps()` | `result.data.steps` | `dataPoints`, `nextPageToken` |
+| Activity | `device.getActivity()` | `result.data.activity` | `dataPoints`, `nextPageToken` |
+| Glucose | `device.getGlucose()` | `result.data.glucose` | `dataPoints`, `nextPageToken` |
+| Weight | `device.getWeight()` | `result.data.weight` | `dataPoints`, `nextPageToken` |
+| Nutrition | `device.getNutrition()` | `result.data.nutrition` | `dataPoints`, `nextPageToken` |
+| Hydration | `device.getHydration()` | `result.data.hydration` | `dataPoints`, `nextPageToken` |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `autoRunningStrideLengthMm`, `name`, `autoWalkingStrideLengthMm`, `membershipStartDate` |
+| Devices | `device.getDevices()` | `result.data.devices` | `pairedDevices`, `nextPageToken` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getSleep()`, `getHeartRate()`, `getHrv()`, `getSteps()`, `getActivity()`, `getGlucose()`, `getWeight()`, `getNutrition()`, `getHydration()`, `getProfile()`, `getDevices()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `identity`, `profile`, `settings`, `irnProfile`, `list`, `reconcile`, `get`, `rollUp`, `dailyRollUp` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `sleep`, `heartRate`, `hrv`, `steps`, `activity`, `glucose`, `weight`, `nutrition`, `hydration` | `dataPoints`, `nextPageToken` |
-| `profile` | `autoRunningStrideLengthMm`, `name`, `autoWalkingStrideLengthMm`, `membershipStartDate` |
-| `devices` | `pairedDevices`, `nextPageToken` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Save up to two sleep pages
 
@@ -112,9 +149,9 @@ console.log(batch.results.heartRate);
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop any poller you started and close your own store or HTTP client. Closing the handle leaves the account grant in place.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `googleHealthDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -399,3 +436,79 @@ User-facing logs (sleep/exercise/nutrition/hydration, metadata/quality flags, de
 - [Webhook protocol, signature, handshake and retries](https://developers.google.com/health/webhooks), [quotas](https://developers.google.com/health/rate-limits)
 
 Google guides credit CC BY 4.0 and code examples Apache 2.0. This implementation uses independent code and protocol facts. API availability, scopes and contracts can change; source hashes/revision and the above validation limits accompany the coverage claim.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Sleep · Cloud request · Core · googleHealthDevice
+
+`health-codec/api/sources/google-health` · [Type declarations](../../../dist/integrations/google-health/device.d.ts) · [Client types](../../../dist/cloud/google-health.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `createGoogleHealthDataClient(clientOptions)` | The client to pass to `googleHealthDevice`. |
+| `googleHealthDevice(client)` | The driver to register as `sensor`. |
+| `await health.start('sensor')` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getSleep()` | `result.data.sleep` |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `await device.getHrv()` | `result.data.hrv` |
+| `await device.getSteps()` | `result.data.steps` |
+| `await device.getActivity()` | `result.data.activity` |
+| `await device.getGlucose()` | `result.data.glucose` |
+| `await device.getWeight()` | `result.data.weight` |
+| `await device.getNutrition()` | `result.data.nutrition` |
+| `await device.getHydration()` | `result.data.hydration` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getDevices()` | `result.data.devices` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.api` | Driver members · `identity`, `profile`, `settings`, `irnProfile`, `list`, `reconcile`, `get`, `rollUp`, `dailyRollUp` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  clientOptions: Parameters<typeof createGoogleHealthDataClient>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ clientOptions }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof googleHealthDevice>;
+type ClientOptions = Parameters<typeof createGoogleHealthDataClient>[0];
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getSleep']>;
+type Reply = Awaited<ReturnType<Device['getSleep']>>;
+type SleepData = typeof result.data.sleep;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'sleep'
+  | 'heartRate'
+  | 'hrv'
+  | 'steps'
+  | 'activity'
+  | 'glucose'
+  | 'weight'
+  | 'nutrition'
+  | 'hydration'
+  | 'profile'
+  | 'devices'
+>['data'];
+
+type Native = Device['api'];
+~~~

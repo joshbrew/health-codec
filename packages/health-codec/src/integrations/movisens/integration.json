@@ -4,6 +4,7 @@
   "name": "Movisens selected BLE attributes",
   "kind": "integration",
   "guide": "../../../docs/biofeedback/MOVISENS.md",
+  "quickStart": {"task":"Read selected sensor attributes or replay exported measurements","needs":"Have your app supply the Bluetooth data or open the corresponding Unisens files."},
   "routes": [
     {
       "kind": "codec",

@@ -4,6 +4,7 @@
   "name": "Home Assistant",
   "kind": "integration",
   "guide": "../../../docs/environment/HOME-ASSISTANT.md",
+  "quickStart": {"task":"Watch a sensor change or look up earlier readings","needs":"Connect to your Home Assistant server, authorize the app and select the entity IDs."},
   "routes": [
     {
       "kind": "native",

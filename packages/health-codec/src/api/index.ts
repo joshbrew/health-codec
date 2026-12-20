@@ -7,28 +7,25 @@ import type {
   HealthDeviceDefinition,
   HealthDeviceHandle,
   HealthFailure,
+  HealthGetter,
   HealthMetric,
   HealthOperation,
   HealthOperationContext,
   HealthPayload,
+  HealthSetupResult,
   HealthSourceInfo,
 } from './types.js';
 export * from './types.js';
 export { consumeHealthStream } from './stream.js';
 export type { HealthStreamCallback } from './stream.js';
 
-type ValidReaders<T> = {
-  [K in keyof T as K extends (typeof healthGetters)[HealthMetric] ? K : never]: T[K] extends HealthOperation
-    ? Awaited<ReturnType<T[K]>> extends HealthPayload<unknown, unknown, unknown> | HealthFailure
-      ? T[K]
-      : never
-    : never;
-};
-type ValidSetup<T extends HealthDeviceDefinition> = {
-  readonly setup: Awaited<ReturnType<T['setup']>> extends
-    import('./types.js').HealthSetupResult<unknown> | HealthFailure
-    ? T['setup']
-    : never;
+// Validate outputs without asking TypeScript to infer T from its own return types.
+// This keeps the concrete arguments of inline drivers with async generators.
+type OperationReturning<R> = (...args: never[]) => R | PromiseLike<R>;
+type ReadingFields = Pick<HealthPayload, 'data' | 'raw'>;
+type ValidReaders = Partial<Record<HealthGetter, OperationReturning<ReadingFields | HealthFailure>>>;
+type ValidSetup = {
+  readonly setup: OperationReturning<HealthSetupResult<unknown> | HealthFailure>;
 };
 type ValidCommands<T> = T extends { readonly commands: infer C }
   ? { readonly commands: { readonly [K in keyof C]: C[K] extends HealthOperation ? C[K] : never } }
@@ -47,8 +44,8 @@ type ValidStreams<T> = T extends { readonly streams: infer Streams }
     }
   : unknown;
 /** Preserve every concrete setup/request/output/native method type. No source, radio, SDK or background job is loaded here. */
-export function defineHealthDevice<T extends HealthDeviceDefinition>(
-  definition: T & ValidReaders<T> & ValidSetup<T> & ValidStreams<T> & ValidCommands<T>,
+export function defineHealthDevice<T extends HealthDeviceDefinition & ValidReaders & ValidSetup>(
+  definition: T & ValidStreams<T> & ValidCommands<T>,
 ): Readonly<T> {
   return Object.freeze({ ...definition });
 }

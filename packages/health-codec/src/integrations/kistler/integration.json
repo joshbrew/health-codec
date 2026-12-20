@@ -4,6 +4,7 @@
   "name": "Kistler observed single-device BioWare DAT",
   "kind": "integration",
   "guide": "../../../docs/motion/KISTLER.md",
+  "quickStart": {"task":"Review force measurements from one recorded device","needs":"Provide a supported single-device BioWare DAT file and choose the columns to read."},
   "routes": [
     {
       "kind": "file",

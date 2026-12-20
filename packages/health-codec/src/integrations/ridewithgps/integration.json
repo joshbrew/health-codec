@@ -4,6 +4,7 @@
   "name": "ridewithgps",
   "kind": "integration",
   "guide": "../../../docs/health-services/RIDEWITHGPS.md",
+  "quickStart": {"task":"Inspect a ride and its saved sensor readings","needs":"Use a permitted Ride with GPS account or a supported activity export."},
   "routes": [
     {
       "kind": "cloud",

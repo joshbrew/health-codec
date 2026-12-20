@@ -4,6 +4,7 @@
   "name": "freeeeg",
   "kind": "shared-family",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
+  "quickStart": {"task":"Decode one FreeEEG packet from an existing capture","needs":"Pick the channel count first. For a live connection, use the separate 16, 32 or 128 channel driver."},
   "routes": [
     {
       "kind": "codec",

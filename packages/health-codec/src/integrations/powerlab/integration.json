@@ -1,5 +1,6 @@
 {
  "schemaVersion":1,"id":"powerlab","name":"ADInstruments PowerLab / LabChart8 COM","kind":"integration","guide":"../../../docs/biofeedback/POWERLAB.md",
+  "quickStart": {"task":"Read a range of samples from a LabChart document","needs":"Select the document, channels and range. The Windows option needs a licensed LabChart installation."},
  "routes":[
   {"kind":"codec","status":"Typed read-only document/range/native callback contract,explicit host metric mapping and exact waveform/event raw types;browser gateway projection;no direct PowerLab USB or Lightning acquisition claim","sources":["types.ts","device.ts"],"entrypoints":["health-codec/local/powerlab"]},
   {"kind":"native","status":"Explicit existing Windows Python3.10–3.15/pywin32==312/LabChart8;owned STA helper,existing-app attachment,pinned document/record,finite/follow reads and optional bounded callbacks;synthetic process/worker HTTP and real unavailable-COM gate;licensed/physical acceptance pending","sources":["../../../../health-codec-node/src/integrations/powerlab/client.mjs","../../../../health-codec-node/src/integrations/powerlab/bridge.py","../../../../health-codec-node/src/powerlab.d.ts"],"entrypoints":["health-codec-node/powerlab"]}

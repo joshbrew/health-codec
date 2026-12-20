@@ -38,7 +38,7 @@ export interface RecordOptions<Data, Reading> extends BufferOptions, StreamEvent
    * Keep this synchronous. By default we recognize numeric bridge batches,
    * SignalBlock, SamplePoint, same-rate EDF/BDF and standard Bluetooth heart rate. */
   select?: (data: Data, reading: Reading) => SamplePoint | SampleBlock | undefined;
-  /** Number of samples per channel to send to onBatch. Defaults to 128 or capacity if smaller. */
+  /** Samples per channel for getBatch() and onBatch. Defaults to 128 or capacity if smaller. */
   batchSize?: number;
   /** Send a partial batch this many milliseconds after the first available sample. */
   maxWaitMs?: number;
@@ -56,6 +56,12 @@ export interface BatchOptions {
 }
 export interface Recording
   extends Subscription, Omit<ReturnType<typeof createSampleBuffer>, 'push'> {
+  /** Wait for the next unread samples per channel. Uses batchSize and maxWaitMs from record()
+   * unless overridden. The wait timer starts with the first available sample.
+   * Await one call at a time. Each successful read advances only this reader.
+   * A final batch can be short. Once drained, resolves undefined on stop or completion
+   * and rejects on a stream error. Aborting the wait rejects without stopping recording. */
+  getBatch(size?: number, options?: Omit<BatchOptions, 'cursor'>): Promise<SampleBatch | undefined>;
   /** Each reader has its own position. Finishes with the remaining samples when recording ends. */
   batches(size: number, options?: BatchOptions): AsyncGenerator<SampleBatch>;
 }
@@ -196,12 +202,7 @@ export function streamControls(open: Open) {
         if (delay !== undefined) timer = setTimeout(notify, delay);
       });
     }
-    async function* batches(count: number, config: BatchOptions = {}) {
-      const { signal, maxWaitMs: waitMs } = config;
-      checkSize(count, capacity, waitMs);
-      let cursor = config.cursor ?? 0;
-      if (!Number.isSafeInteger(cursor) || cursor < 0 || cursor > total)
-        throw new RangeError('Invalid recording cursor');
+    async function nextBatch(cursor: number, count: number, waitMs?: number, signal?: AbortSignal) {
       let deadline: number | undefined;
       while (!signal?.aborted) {
         const available = total - cursor;
@@ -210,11 +211,39 @@ export function streamControls(open: Open) {
           deadline = performance.now() + waitMs;
         const remaining = deadline === undefined ? undefined : deadline - performance.now();
         if (available >= count || finished || (remaining !== undefined && remaining <= 0)) {
-          const batch = buffer!.read({ cursor, limit: count });
-          cursor = batch.nextCursor;
-          deadline = undefined;
-          yield batch;
+          return buffer!.read({ cursor, limit: count });
         } else await wait(cursor + (!available && waitMs ? 1 : count), signal, remaining);
+      }
+    }
+    let batchCursor = 0;
+    let pending = false;
+    async function getBatch(count = size, options: Omit<BatchOptions, 'cursor'> = {}) {
+      const { signal, maxWaitMs: waitMs = maxWaitMs } = options;
+      checkSize(count, capacity, waitMs);
+      signal?.throwIfAborted();
+      if (pending) throw new Error('Await the previous getBatch() or use batches() for another reader');
+      pending = true;
+      try {
+        const batch = await nextBatch(batchCursor, count, waitMs, signal);
+        signal?.throwIfAborted();
+        if (batch) batchCursor = batch.nextCursor;
+        else if (outcome?.reason === 'error') throw outcome.error;
+        return batch;
+      } finally {
+        pending = false;
+      }
+    }
+    async function* batches(count: number, config: BatchOptions = {}) {
+      const { signal, maxWaitMs: waitMs } = config;
+      checkSize(count, capacity, waitMs);
+      let cursor = config.cursor ?? 0;
+      if (!Number.isSafeInteger(cursor) || cursor < 0 || cursor > total)
+        throw new RangeError('Invalid recording cursor');
+      while (!signal?.aborted) {
+        const batch = await nextBatch(cursor, count, waitMs, signal);
+        if (!batch || signal?.aborted) return;
+        cursor = batch.nextCursor;
+        yield batch;
       }
     }
     function fail(error: Error | HealthFailure) {
@@ -302,7 +331,7 @@ export function streamControls(open: Open) {
       return done;
     };
     return buffer
-      ? { done, stop, batches, read: buffer.read, latest: buffer.latest, stats: buffer.stats }
+      ? { done, stop, getBatch, batches, read: buffer.read, latest: buffer.latest, stats: buffer.stats }
       : { done, stop };
   }
   return {

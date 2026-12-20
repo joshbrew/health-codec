@@ -4,6 +4,7 @@
   "name": "AliveCor / Kardia access inventory",
   "kind": "integration",
   "guide": "../../../docs/home-health/ALIVECOR.md",
+  "quickStart": {"task":"Check access options for Kardia ECG recordings","needs":"The direct account and SDK readers need approved access and a documented recording format."},
   "routes": [
     {
       "kind": "cloud",

@@ -4,6 +4,7 @@
   "name": "Pupil Labs Neon",
   "kind": "integration",
   "guide": "../../../docs/motion/NEON.md",
+  "quickStart": {"task":"Collect gaze, head movement and camera data","needs":"Connect to the Neon companion on the network and choose the streams you need."},
   "routes": [
     {
       "kind": "native",

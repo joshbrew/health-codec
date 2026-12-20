@@ -2,75 +2,119 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/HUAWEI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/HUAWEI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Health Service Kit REST, OAuth and subscriptions**
+**Review synced sleep, steps and other Health Kit records.** Authorize your app for the wearer’s region and the data types you want to read.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Health Service Kit REST, OAuth and subscriptions
 
 Public-spec read/poll implementation. Vendor approval, scopes, region and live-account acceptance pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read sleep once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Save a response](#save-a-response)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Cloud request · `huaweiDevice`
+### Sleep · Cloud request · `huaweiDevice`
 
 #### Setup
 
-**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+Run on your server. Use an authorized account. `clientOptions.request` is your HTTP function. It takes a request object and returns `{ data, headers }`. Keep account tokens on the server. [Account setup](../../../docs/wearables/HUAWEI.md).
 
-Use the authorized account and check the [provider guide](../../../docs/wearables/HUAWEI.md) for grants and query limits.
+| Pass in | Where it comes from |
+| --- | --- |
+| `clientOptions` | The connection and authorization settings for this account. Include `request`, `accessToken`, `clientId`, `appVersion`. |
 
-Pass `request`, `accessToken`, `clientId`, `appVersion` in `clientOptions`. Supply the HTTP request function from your host. Use `HuaweiTimeRange { fromMs, toMs }` for `request`.
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ clientOptions })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { huaweiDevice } from 'health-codec/api/sources/huawei';
 import { createHuaweiClient } from 'health-codec/cloud/huawei';
 
-const client = createHuaweiClient(clientOptions);
-const sensor = huaweiDevice(client);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ clientOptions }) {
+  const client = createHuaweiClient(clientOptions);
+  const toMs = Date.now();
+  const request = { fromMs: toMs - 86_400_000, toMs };
+  const sensor = huaweiDevice(client);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor');
 
-~~~js
-try {
-  const device = await health.start('sensor');
+    // Start task
+    const result = await device.getSleep(request);
 
-  const result = await device.getSleep(request);
-
-  if (result.status === 'ok') {
-    console.log(result.data.sleep);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `sleep`. Look for `data`, `headers`. The connection closes after the read.
+
+To try heart rate, change `device.getSleep(request)` to `device.getHeartRate(request)` in the task. Check the request options for this reading. Look under `result.data.heartRate`.
+
+**No data?** Check the signed-in account, the permissions it granted and the requested dates.
+
 #### Readings and data fields
 
-| While connected | `huaweiDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Sleep | `device.getSleep(request)` | `result.data.sleep` | `data`, `headers` |
+| Heart rate | `device.getHeartRate(request)` | `result.data.heartRate` | `data`, `headers` |
+| Beat intervals or variability (HRV) | `device.getHrv(request)` | `result.data.hrv` | `data`, `headers` |
+| Steps | `device.getSteps(request)` | `result.data.steps` | `data`, `headers` |
+| Glucose | `device.getGlucose(request)` | `result.data.glucose` | `data`, `headers` |
+| Weight | `device.getWeight(request)` | `result.data.weight` | `data`, `headers` |
+| Blood pressure | `device.getBloodPressure(request)` | `result.data.bloodPressure` | `data`, `headers` |
+| Oxygen saturation | `device.getOxygenSaturation(request)` | `result.data.oxygenSaturation` | `data`, `headers` |
+| Temperature | `device.getTemperature(request)` | `result.data.temperature` | `data`, `headers` |
+| Heart electrical signal (ECG) | `device.getEcg(request)` | `result.data.ecg` | `data`, `headers` |
+| Respiration | `device.getRespiration(request)` | `result.data.respiration` | `data`, `headers` |
+| Activity | `device.getActivity(request)` | `result.data.activity` | `data`, `headers` |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `data`, `headers` |
+| Devices | `device.getDevices()` | `result.data.devices` | `data`, `headers` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getSleep(request)`, `getHeartRate(request)`, `getHrv(request)`, `getSteps(request)`, `getGlucose(request)`, `getWeight(request)`, `getBloodPressure(request)`, `getOxygenSaturation(request)`, `getTemperature(request)`, `getEcg(request)`, `getRespiration(request)`, `getActivity(request)`, `getProfile()`, `getDevices()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `goals` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `sleep`, `heartRate`, `hrv`, `steps`, `glucose`, `weight`, `bloodPressure`, `oxygenSaturation`, `temperature`, `ecg`, `respiration`, `activity`, `profile`, `devices` | `data`, `headers` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Save a response
 
@@ -101,9 +145,9 @@ console.log(batch.results.devices);
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop any poller you started and close your own store or HTTP client. Closing the handle leaves the account grant in place.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `huaweiDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -253,3 +297,85 @@ Scenario-array goal notifications use a different body and are not accepted by t
 Live Huawei developer approval, scope/history/region entitlements, Watch/Band sync, real token refresh, proprietary score access, enterprise callbacks, scenario-goal registration and native platform/radio behavior remain unvalidated. No claim is made that every named sensor is physically present or readable on every watch. No full-repository test run, credentials or automatic account polling is installed by this increment.
 
 Primary references: [current REST index](https://developer.huawei.com/consumer/en/doc/HMSCore-References/api_server-0000001050116803), [common models](https://developer.huawei.com/consumer/en/doc/HMSCore-References/data-model-0000001054556973), [authentication](https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/auth-example-0000001054581058), [token exchange](https://developer.huawei.com/consumer/en/doc/HMSCore-References/account-obtain-token_hms_reference-0000001050048618), [token identity](https://developer.huawei.com/consumer/en/doc/HMSCore-References/account-gettokeninfo-0000001050050585), [subscription setup](https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/subscription-0000001078496860), [signature contract](https://developer.huawei.com/consumer/en/doc/HMSCore-References/subscriber-event-0000001076878214), and the per-type links in `huaweiDataTypes`.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Sleep · Cloud request · Core · huaweiDevice
+
+`health-codec/api/sources/huawei` · [Type declarations](../../../dist/integrations/huawei/device.d.ts) · [Client types](../../../dist/cloud/huawei.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `createHuaweiClient(clientOptions)` | The client to pass to `huaweiDevice`. |
+| `huaweiDevice(client)` | The driver to register as `sensor`. |
+| `await health.start('sensor')` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getSleep(request)` | `result.data.sleep` |
+| `await device.getHeartRate(request)` | `result.data.heartRate` |
+| `await device.getHrv(request)` | `result.data.hrv` |
+| `await device.getSteps(request)` | `result.data.steps` |
+| `await device.getGlucose(request)` | `result.data.glucose` |
+| `await device.getWeight(request)` | `result.data.weight` |
+| `await device.getBloodPressure(request)` | `result.data.bloodPressure` |
+| `await device.getOxygenSaturation(request)` | `result.data.oxygenSaturation` |
+| `await device.getTemperature(request)` | `result.data.temperature` |
+| `await device.getEcg(request)` | `result.data.ecg` |
+| `await device.getRespiration(request)` | `result.data.respiration` |
+| `await device.getActivity(request)` | `result.data.activity` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getDevices()` | `result.data.devices` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.api` | Driver members · `goals` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  clientOptions: Parameters<typeof createHuaweiClient>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ clientOptions }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof huaweiDevice>;
+type ClientOptions = Parameters<typeof createHuaweiClient>[0];
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getSleep']>;
+type Reply = Awaited<ReturnType<Device['getSleep']>>;
+type SleepData = typeof result.data.sleep;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'sleep'
+  | 'heartRate'
+  | 'hrv'
+  | 'steps'
+  | 'glucose'
+  | 'weight'
+  | 'bloodPressure'
+  | 'oxygenSaturation'
+  | 'temperature'
+  | 'ecg'
+  | 'respiration'
+  | 'activity'
+  | 'profile'
+  | 'devices'
+>['data'];
+
+type Native = Device['api'];
+~~~

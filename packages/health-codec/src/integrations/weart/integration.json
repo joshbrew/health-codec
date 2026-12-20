@@ -4,6 +4,7 @@
   "name": "WEART TouchDIVER",
   "kind": "integration",
   "guide": "../../../docs/haptics/WEART.md",
+  "quickStart": {"task":"Read finger movement and device events from TouchDIVER","needs":"Start the compatible host and select the G1 or Pro device and the channels you need."},
   "routes": [
     {
       "kind": "codec",

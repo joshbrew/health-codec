@@ -4,6 +4,7 @@
   "name": "BioListener8",
   "kind": "integration",
   "guide": "../../../docs/biofeedback/BIOLISTENER.md",
+  "quickStart": {"task":"Collect electrical signals and movement on a local network","needs":"Choose the local address and starting port in BrainFlow. This connection accepts the first incoming device."},
   "routes": [
     {
       "kind": "native",

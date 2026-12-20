@@ -4,6 +4,7 @@
   "name": "Xiaomi / Redmi",
   "kind": "integration",
   "guide": "../../../docs/wearables/XIAOMI.md",
+  "quickStart": {"task":"Read synced phone records or listen for live heart rate","needs":"Choose a phone health store for history. Live heart rate requires a model with Bluetooth broadcast enabled."},
   "routes": [
     {
       "kind": "native-history",

@@ -2,15 +2,39 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/DSI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/eeg/DSI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected DSI LSL and optional public C1.13.1 native SDK**
+**Read electrical signals from a DSI system.** Use an LSL publisher or a compatible DSI SDK on the host. Select the channels for this session.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected DSI LSL and optional public C1.13.1 native SDK
 
 Actual liblsl and selected synthetic native acquisition/control proof. Real runtime, model and platform acceptance pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Brain activity (EEG)](#setup) | LSL feed · Core | Read, subscribe, collect samples |
+| [Brain activity (EEG)](#option-1) | LSL feed · Node | Read, subscribe, collect samples |
+| [Heart electrical signal (ECG)](#option-2) | App-supplied data · Core | Read, subscribe, save messages |
+| [Heart electrical signal (ECG)](#option-3) | Host session · Node | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read brain activity (EEG) once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Wait for one batch](#wait-for-a-batch) · [Collect repeated batches](#record-numeric-samples-in-batches) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,60 +45,72 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · LSL feed · App-supplied data · Host session. Expand the other options below for their setup and examples.
-
-### LSL feed · `dsiLslDevice`
+### Brain activity (EEG) · LSL feed · `dsiLslDevice`
 
 #### Setup
 
-Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/DSI.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/DSI.md) as `setup`.
+[Find the connection settings and examples](../../../docs/eeg/DSI.md).
 
-`input` uses `DsiConfig { uid, eeg }`. `options` uses `DsiDeviceOptions`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `uid`, `eeg`. |
+| `options` | Settings for this driver. `DsiDeviceOptions`. |
+| `setup` | The input for your inlet opener. Pass an empty object if your opener already knows which publisher to use. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input, options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { dsiLslDevice } from 'health-codec/local/dsi';
 
-const sensor = dsiLslDevice(input, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input, options, setup }) {
+  const sensor = dsiLslDevice(input, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getEeg();
 
-  const result = await device.getEeg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.eeg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `eeg`. Look for `channels`, `timestamps`, `sampleRateHz`. The connection closes after the read.
+
+**No data?** Check that the publisher is sending data and that its ID still matches. Restarting a publisher can change its ID.
+
 #### Readings and data fields
 
-| While connected | `dsiLslDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `channels`, `timestamps`, `sampleRateHz`, `streamId`, `sequence` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()` |
-| Stream names | `eeg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg` | `channels`, `timestamps`, `sampleRateHz`, `streamId`, `sequence` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -91,11 +127,35 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Brain activity (EEG)** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+
+~~~js
+const recording = device.record('eeg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**eeg** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('eeg', {
@@ -175,65 +235,86 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `dsiLslDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>dsiDevice · LSL feed · health-codec-node/dsi</summary>
+<a name="option-1"></a>
 
-### LSL feed · `dsiDevice`
+<details>
+<summary>Brain activity (EEG) · LSL feed · Node · dsiDevice</summary>
+
+### Brain activity (EEG) · LSL feed · `dsiDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
 
-Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/DSI.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/eeg/DSI.md).
 
-`config` uses `DsiConfig { uid, eeg }`. `options` uses `DsiNativeOptions { source, libraryPath }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `config` | Choose the signals and settings supported by your model. Include `uid`, `eeg`. |
+| `options` | Settings for this driver. Include `source`, `libraryPath`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ config, options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { dsiDevice } from 'health-codec-node/dsi';
 
-const sensor = dsiDevice(config, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ config, options }) {
+  const sensor = dsiDevice(config, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEeg();
 
-  const result = await device.getEeg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.eeg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `eeg`. Look for `channels`, `timestamps`, `sampleRateHz`. The connection closes after the read.
+
+**No data?** Check that the publisher is sending data and that its ID still matches. Restarting a publisher can change its ID.
+
 #### Readings and data fields
 
-| While connected | `dsiDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `channels`, `timestamps`, `sampleRateHz`, `streamId`, `sequence` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()` |
-| Stream names | `eeg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg` | `channels`, `timestamps`, `sampleRateHz`, `streamId`, `sequence` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -250,11 +331,35 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Brain activity (EEG)** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+
+~~~js
+const recording = device.record('eeg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**eeg** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('eeg', {
@@ -334,60 +439,88 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
 
+[API reference and types for `dsiDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>dsiSdkSourceDevice · App-supplied data · health-codec/local/dsi/sdk</summary>
+<a name="option-2"></a>
 
-### App-supplied data · `dsiSdkSourceDevice`
+<details>
+<summary>Heart electrical signal (ECG) · App-supplied data · Core · dsiSdkSourceDevice</summary>
+
+### Heart electrical signal (ECG) · App-supplied data · `dsiSdkSourceDevice`
 
 #### Setup
 
-Supply `selection`, `input` when creating the driver. See the [driver guide](../../../docs/eeg/DSI.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/eeg/DSI.md).
 
-`selection` uses `DsiSdkSelection`. `input` uses `DsiSdkSourceOptions { source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `selection` | Choose the channels or sensors to use. `DsiSdkSelection`. |
+| `input` | The data or connection your app gives the driver. Include `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ selection, input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { dsiSdkSourceDevice } from 'health-codec/local/dsi/sdk';
 
-const sensor = dsiSdkSourceDevice(selection, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ selection, input }) {
+  const sensor = dsiSdkSourceDevice(selection, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `channels`, `sampleRateHz`, `unit`. The connection closes after the read.
+
+To try brain activity (eeg), change `device.getEcg()` to `device.getEeg()` in the task. Look under `result.data.eeg`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `dsiSdkSourceDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `metric` |
+| Muscle activity (EMG) | `device.getEmg()` | `'emg'` | `result.data.emg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `metric` |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `metric` |
+| Eye movement (EOG) | `device.getEog()` | `'eog'` | `result.data.eog` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `metric` |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `channels`, `sampleRateHz`, `profile`, `serialNumber`, `apiVersion` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
-| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg`, `emg`, `ecg`, `eog` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `metric` |
-| `profile` | `channels`, `sampleRateHz`, `profile`, `serialNumber`, `apiVersion` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -460,62 +593,88 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `dsiSdkSourceDevice`](#api-3)
+
 </details>
 
-<details>
-<summary>dsiSdkDevice · Host session · health-codec-node/dsi/sdk</summary>
+<a name="option-3"></a>
 
-### Host session · `dsiSdkDevice`
+<details>
+<summary>Heart electrical signal (ECG) · Host session · Node · dsiSdkDevice</summary>
+
+### Heart electrical signal (ECG) · Host session · `dsiSdkDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node` requires the approved DSI SDK and its native library.
 
-Supply `selection`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/DSI.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/eeg/DSI.md).
 
-`selection` uses `DsiSdkSelection`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `selection` | Choose the channels or sensors to use. `DsiSdkSelection`. |
+| `options` | Settings for this driver. |
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ selection, options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { dsiSdkDevice } from 'health-codec-node/dsi/sdk';
 
-const sensor = dsiSdkDevice(selection, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ selection, options }) {
+  const sensor = dsiSdkDevice(selection, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEcg();
 
-  const result = await device.getEcg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ecg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ecg`. Look for `channels`, `sampleRateHz`, `unit`. The connection closes after the read.
+
+To try brain activity (eeg), change `device.getEcg()` to `device.getEeg()` in the task. Look under `result.data.eeg`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `dsiSdkDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `metric` |
+| Muscle activity (EMG) | `device.getEmg()` | `'emg'` | `result.data.emg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `metric` |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `metric` |
+| Eye movement (EOG) | `device.getEog()` | `'eog'` | `result.data.eog` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `metric` |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `channels`, `sampleRateHz`, `profile`, `serialNumber`, `apiVersion` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
-| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `metadata`, `runtime`, `getStatus`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg`, `emg`, `ecg`, `eog` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `metric` |
-| `profile` | `channels`, `sampleRateHz`, `profile`, `serialNumber`, `apiVersion` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -587,6 +746,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
+[API reference and types for `dsiSdkDevice`](#api-4)
 
 </details>
 
@@ -727,3 +888,250 @@ The vendor's [downloads page](https://support.wearablesensing.com/help/downloads
 Validation includes 19 focused checks:16 core profile/ownership/limits tests,2 Node/worker HTTP tests and1 actual liblsl1.17.7 C-ABI outlet/inlet check. A synthetic original publisher reproduces the verified descriptor contract; native floats, complete XML/reference metadata and original source times survive the isolated native inlet. A separate original source runs through the actual acquisition module worker and authenticated HTTP without any optional backend. Strict public consumers verify available getters and concrete native methods. The browser proof runs the core profile and owned-array/canonical-event path in a real Edge module worker; it does not claim browser-native LSL.
 
 Physical headset/model/firmware, actual vendor app versions, sustained load, OS-specific native runtime and study/clinical acceptance remain unverified. Direct C acquisition and explicit idle controls/impedance/status/logs are implemented for the selected C1.13.1 baseline;90bindings and25 explicit exclusions account for all115header declarations. Recording/export schemas and current SDK differences remain explicit. Access-gated TCP framing,optical/fNIRS interpretation and newer publisher schema variants require their own verified contract. The package's current scope is acquisition of the specified read-only LSL profile; it does not control stimulation or fabricate unavailable sensor/log fields.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Brain activity (EEG) · LSL feed · Core · dsiLslDevice
+
+`health-codec/local/dsi` · [Type declarations](../../../dist/local/dsi.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `dsiLslDevice(input, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `device.subscribe('eeg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('eeg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('eeg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof dsiLslDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  input: Parameters<typeof dsiLslDevice>[0];
+  options: Parameters<typeof dsiLslDevice>[1];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input, options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof dsiLslDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEeg']>;
+type Reply = Awaited<ReturnType<Device['getEeg']>>;
+type EegData = typeof result.data.eeg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Brain activity (EEG) · LSL feed · Node · dsiDevice</summary>
+
+`health-codec-node/dsi` · [Type declarations](../../../../health-codec-node/src/dsi.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `dsiDevice(config, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `device.subscribe('eeg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('eeg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('eeg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  config: Parameters<typeof dsiDevice>[0];
+  options: Parameters<typeof dsiDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ config, options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof dsiDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEeg']>;
+type Reply = Awaited<ReturnType<Device['getEeg']>>;
+type EegData = typeof result.data.eeg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>Heart electrical signal (ECG) · App-supplied data · Core · dsiSdkSourceDevice</summary>
+
+`health-codec/local/dsi/sdk` · [Type declarations](../../../dist/local/dsi-sdk.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `dsiSdkSourceDevice(selection, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `await device.getEmg()` | `result.data.emg` |
+| `await device.getEcg()` | `result.data.ecg` |
+| `await device.getEog()` | `result.data.eog` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  selection: Parameters<typeof dsiSdkSourceDevice>[0];
+  input: Parameters<typeof dsiSdkSourceDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ selection, input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof dsiSdkSourceDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'eeg'
+  | 'emg'
+  | 'ecg'
+  | 'eog'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-4"></a>
+
+<details>
+<summary>Heart electrical signal (ECG) · Host session · Node · dsiSdkDevice</summary>
+
+`health-codec-node/dsi/sdk` · [Type declarations](../../../../health-codec-node/src/dsi-sdk.d.ts) · [Setup example](#option-3)
+
+| Call | What you get |
+| --- | --- |
+| `dsiSdkDevice(selection, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `await device.getEmg()` | `result.data.emg` |
+| `await device.getEcg()` | `result.data.ecg` |
+| `await device.getEog()` | `result.data.eog` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('ecg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ecg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `metadata`, `runtime`, `getStatus`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  selection: Parameters<typeof dsiSdkDevice>[0];
+  options: Parameters<typeof dsiSdkDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ selection, options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof dsiSdkDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEcg']>;
+type Reply = Awaited<ReturnType<Device['getEcg']>>;
+type EcgData = typeof result.data.ecg;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'eeg'
+  | 'emg'
+  | 'ecg'
+  | 'eog'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

@@ -4,6 +4,7 @@
   "name": "TMSi SAGA / APEX",
   "kind": "integration",
   "guide": "../../../docs/eeg/TMSI.md",
+  "quickStart": {"task":"Read selected SAGA or APEX signal channels","needs":"Choose a published LSL stream, samples from your app or a host with the TMSi SDK."},
   "routes": [
     {
       "kind": "codec",

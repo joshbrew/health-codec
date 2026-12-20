@@ -2,15 +2,37 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/ARRUS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/imaging/ARRUS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Explicit RF/IQ host envelopes, TCP/TLS, optional Python exporter**
+**Read ultrasound samples from a research system.** Supply radio-frequency or paired I/Q data from your ARRUS application or the optional Python exporter.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Explicit RF/IQ host envelopes, TCP/TLS, optional Python exporter
 
 Synthetic NumPy, framing and worker proof. Actual ARRUS runtime, GPU and scanner acceptance pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Imaging](#setup) | App-supplied data · Core | Read, subscribe, save messages |
+| [Imaging](#option-1) | Host session · Node | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read imaging once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,57 +43,70 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · App-supplied data · Host session. Expand the other options below for their setup and examples.
-
-### App-supplied data · `arrusDevice`
+### Imaging · App-supplied data · `arrusDevice`
 
 #### Setup
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/imaging/ARRUS.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/ARRUS.md) as `setup`.
+[Find the connection settings and examples](../../../docs/imaging/ARRUS.md).
+
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. |
+| `setup` | The input needed by your data source. Pass an empty object if the app has already configured the source. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { arrusDevice } from 'health-codec/clinical/arrus';
 
-const sensor = arrusDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options, setup }) {
+  const sensor = arrusDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getImaging();
 
-  const result = await device.getImaging();
-
-  if (result.status === 'ok') {
-    console.log(result.data.imaging);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `imaging`. Look for `header`, `strides`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `arrusDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Imaging | `device.getImaging()` | `'imaging'` | `result.data.imaging` | `header`, `strides` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getImaging()` |
-| Stream names | `imaging` |
 | `device.api` | `connection` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `imaging` | `header`, `strides` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -140,62 +175,82 @@ if (end.reason === 'error') throw end.error;
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `arrusDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>arrusDevice · Host session · health-codec-node/arrus</summary>
+<a name="option-1"></a>
 
-### Host session · `arrusDevice`
+<details>
+<summary>Imaging · Host session · Node · arrusDevice</summary>
+
+### Imaging · Host session · `arrusDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node`.
 
-Include `endpoint` in `setup` (`ArrusConnectOptions`).
+[Find the connection settings and examples](../../../docs/imaging/ARRUS.md).
+
+| Pass in | Where it comes from |
+| --- | --- |
+| `setup` | The value passed to the connection function when the driver starts. Include `endpoint`. |
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { arrusDevice } from 'health-codec-node/arrus';
 
-const sensor = arrusDevice();
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ setup }) {
+  const sensor = arrusDevice();
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getImaging();
 
-  const result = await device.getImaging();
-
-  if (result.status === 'ok') {
-    console.log(result.data.imaging);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `imaging`. Look for `header`, `strides`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `arrusDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Imaging | `device.getImaging()` | `'imaging'` | `result.data.imaging` | `header`, `strides` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getImaging()` |
-| Stream names | `imaging` |
 | `device.api` | `connection` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `imaging` | `header`, `strides` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -263,6 +318,8 @@ if (end.reason === 'error') throw end.error;
 1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
+[API reference and types for `arrusDevice`](#api-2)
 
 </details>
 
@@ -406,3 +463,107 @@ Reviewed 2026-10-24 against ARRUS branch `v0.14.x`, immutable commit [`09799e6bd
 Validation uses original synthetic metadata, independent CPU NumPy output, loopback TCP/mutual TLS and the worker-to-browser-compatible client. No actual ARRUS runtime, us4R/us4OEM hardware, GPU/CUDA session, clinical scanner, patient data, physical probe calibration or sustained device throughput was validated. Other ARRUS versions, compressed/packed hardware encodings, direct unremapped us4OEM interpretation, per-frame hardware trigger clocks, changing pipelines, full native object serialization and direct vendor scanner controls remain explicit follow-up work.
 
 Final verification: **74 focused checks passed** (62 JavaScript and12 Python), with strict core/Node consumer declarations. A fresh offline archive installation verified **136 public imports**, only three selected packages, zero optional backends/implicit downloads and packaged RF/IQ decoding/reading/exporter availability. All six package archive audits were free of bundled SDK/native libraries or mandatory third-party dependencies. [Evidence inventory](../../../evidence/coverage/arrus-coverage.json).
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Imaging · App-supplied data · Core · arrusDevice
+
+`health-codec/clinical/arrus` · [Type declarations](../../../dist/clinical/arrus.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `arrusDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getImaging()` | `result.data.imaging` |
+| `device.subscribe('imaging', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('imaging')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof arrusDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  options: Parameters<typeof arrusDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof arrusDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getImaging']>;
+type Reply = Awaited<ReturnType<Device['getImaging']>>;
+type ImagingData = typeof result.data.imaging;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Imaging · Host session · Node · arrusDevice</summary>
+
+`health-codec-node/arrus` · [Type declarations](../../../../health-codec-node/src/arrus.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `arrusDevice()` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Settings use `ArrusConnectOptions`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getImaging()` | `result.data.imaging` |
+| `device.subscribe('imaging', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('imaging')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof arrusDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof arrusDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getImaging']>;
+type Reply = Awaited<ReturnType<Device['getImaging']>>;
+type ImagingData = typeof result.data.imaging;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

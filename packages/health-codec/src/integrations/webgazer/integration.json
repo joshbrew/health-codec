@@ -4,6 +4,7 @@
   "name": "WebGazer browser webcam gaze estimation",
   "kind": "integration",
   "guide": "../../../docs/motion/WEBGAZER.md",
+  "quickStart": {"task":"Estimate where someone is looking on a screen","needs":"Use a browser camera, load WebGazer and calibrate the gaze estimate for the user."},
   "routes": [
     {
       "kind": "native",

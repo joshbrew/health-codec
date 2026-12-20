@@ -4,6 +4,7 @@
   "name": "NeuroSky / ThinkGear",
   "kind": "integration",
   "guide": "../../../docs/eeg/NEUROSKY.md",
+  "quickStart": {"task":"Read raw EEG and headset status messages","needs":"Use a ThinkGear serial connection or a running ThinkGear Connector service."},
   "routes": [
     {
       "kind": "serial",

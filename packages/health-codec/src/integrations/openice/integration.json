@@ -4,6 +4,7 @@
   "name": "OpenICE / read-only DDS device gateways",
   "kind": "integration",
   "guide": "../../../docs/clinical/OPENICE.md",
+  "quickStart": {"task":"Follow measurements that an OpenICE system publishes","needs":"Select the topics and supply a compatible reader or the optional RTI Connector process."},
   "routes": [
     {
       "kind": "codec",

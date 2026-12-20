@@ -2,15 +2,38 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/POLAR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/POLAR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected PMD BLE streams and AccessLink cloud**
+**Read saved workouts or stream live signals such as ECG.** Choose AccessLink for synced history. For live readings, pair a compatible sensor and enable its signals.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected PMD BLE streams and AccessLink cloud
 
 Independent local formats and synthetic cloud/polling/export checks. Actual models, firmware, OAuth and scopes acceptance pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Saved workouts and health records](#setup) | Cloud request · Core | Request records |
+| [Live electrical, optical or motion signals](#option-1) | Live Bluetooth · Core | Read, subscribe, collect samples |
+| [Time between detected pulses](#option-2) | Live Bluetooth · Core | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read sleep once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Save a response](#save-a-response)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -18,66 +41,82 @@ npm install ./release/health-codec-0.1.0.tgz
 
 For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Cloud request · Live Bluetooth. Expand the other options below for their setup and examples.
-
-### Cloud request · `polarAccessLinkDevice`
+### Sleep · Cloud request · `polarAccessLinkDevice`
 
 #### Setup
 
-**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+Run on your server. Use an authorized account. `clientOptions.request` is your HTTP function. It takes a request object and returns `{ data, headers }`. Keep account tokens on the server. [Account setup](../../../docs/wearables/POLAR.md).
 
-Use the authorized account and check the [provider guide](../../../docs/wearables/POLAR.md) for grants and query limits.
+| Pass in | Where it comes from |
+| --- | --- |
+| `clientOptions` | The connection and authorization settings for this account. Include `request`, `accessToken`, `userId`. |
 
-Pass `request`, `accessToken`, `userId` in `clientOptions`. Supply the HTTP request function from your host.
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ clientOptions })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { polarAccessLinkDevice } from 'health-codec/api/sources/polar';
 import { createPolarAccessLinkClient } from 'health-codec/cloud/polar';
 
-const client = createPolarAccessLinkClient(clientOptions);
-const sensor = polarAccessLinkDevice(client);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ clientOptions }) {
+  const client = createPolarAccessLinkClient(clientOptions);
+  const sensor = polarAccessLinkDevice(client);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor');
 
-~~~js
-try {
-  const device = await health.start('sensor');
+    // Start task
+    const result = await device.getSleep();
 
-  const result = await device.getSleep();
-
-  if (result.status === 'ok') {
-    console.log(result.data.sleep);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `sleep`. Look for `nights`. The connection closes after the read.
+
+To try activity, change `device.getSleep()` to `device.getActivity()` in the task. Look under `result.data.activity`.
+
+**No data?** Check the signed-in account, the permissions it granted and the requested dates.
+
 #### Readings and data fields
 
-| While connected | `polarAccessLinkDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Sleep | `device.getSleep()` | `result.data.sleep` | `nights` |
+| Heart rate | `device.getHeartRate(request)` | `result.data.heartRate` | `polar_user`, `date`, `heart_rate_samples` |
+| Activity | `device.getActivity()` | `result.data.activity` | `length` |
+| Steps | `device.getSteps()` | `result.data.steps` | `length` |
+| Heart electrical signal (ECG) | `device.getEcg()` | `result.data.ecg` | `length` |
+| Temperature | `device.getTemperature()` | `result.data.temperature` | `length` |
+| Oxygen saturation | `device.getOxygenSaturation()` | `result.data.oxygenSaturation` | `length` |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `birthdate`, `gender`, `weight`, `height` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getSleep()`, `getHeartRate(request)`, `getActivity()`, `getSteps()`, `getEcg()`, `getTemperature()`, `getOxygenSaturation()`, `getProfile()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `user`, `register`, `unregister`, `physicalInfo`, `exercises`, `exercise`, `exportExercise`, `activities`, `activity`, `activitySamples`, `activitySamplesForDate`, `sleep`, `sleepForDate`, `availableSleep`, `nightlyRecharge`, `nightlyRechargeForDate`, `continuousHeartRate`, `continuousHeartRateForDate`, `cardioLoad`, `cardioLoadForDate`, `cardioLoadRange`, `cardioLoadDays`, `cardioLoadMonths`, `alertness`, `circadianBedtime`, `bodyTemperature`, `skinTemperature`, `skinContacts`, `ecg`, `spo2` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `sleep` | `nights` |
-| `heartRate` | `polar_user`, `date`, `heart_rate_samples` |
-| `activity`, `steps`, `ecg`, `temperature`, `oxygenSaturation` | `length` |
-| `profile` | `birthdate`, `gender`, `weight`, `height` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Save a response
 
@@ -108,63 +147,95 @@ console.log(batch.results.activity);
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop any poller you started and close your own store or HTTP client. Closing the handle leaves the account grant in place.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `polarAccessLinkDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>polarDevice · Live Bluetooth · health-codec/api/local/polar</summary>
+<a name="option-1"></a>
 
-### Live Bluetooth · `polarDevice`
+<details>
+<summary>Live electrical, optical or motion signals · Live Bluetooth · Core · polarDevice</summary>
+
+### Optical pulse (PPG) · Live Bluetooth · `polarDevice`
 
 #### Setup
 
-**Bluetooth** · Use Web Bluetooth on HTTPS or localhost from a button, or inject a compatible adapter.
+Use the settings advertised by the connected model. Include ppg in config for this example. Only the configured signals can stream.
 
-Use the settings advertised by the connected model. Include ppg in config for this example. Only the configured signals can stream. Include `targetUserId`, `connectionId` in `setup` (`PolarSetup`).
+[Find the connection settings and examples](../../../docs/wearables/POLAR.md).
+
+| Pass in | Where it comes from |
+| --- | --- |
+| `config` | Choose the signals and settings supported by your model. |
+| `targetUserId` | The ID your app uses for the person who owns these readings. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Call it from your Connect button with `await runSensor({ config, targetUserId })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { polarDevice } from 'health-codec/api/local/polar';
 
-const sensor = polarDevice(config);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ config, targetUserId }) {
+  const sensor = polarDevice(config);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {
+      targetUserId,
+      connectionId: crypto.randomUUID(),
+    });
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getPpg();
 
-  const result = await device.getPpg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.ppg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `ppg`. Look for `channels`, `startTimeMs`, `sampleRateHz`. The connection closes after the read.
+
+To try heart electrical signal (ecg), change `device.getPpg()` to `device.getEcg()` in the task. Look under `result.data.ecg`.
+
+**No data?** Wake the device, check that another app is not using it, then pair from a button on HTTPS or localhost.
+
 #### Readings and data fields
 
-| While connected | `polarDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart electrical signal (ECG) | `device.getEcg()` | `'ecg'` | `result.data.ecg` | `channels`, `startTimeMs`, `sampleRateHz`, `polar`, `streamId` |
+| Optical pulse (PPG) | `device.getPpg()` | `'ppg'` | `result.data.ppg` | `channels`, `startTimeMs`, `sampleRateHz`, `polar`, `streamId` |
+| Motion | `device.getAccelerometer()` | `'accelerometer'` | `result.data.accelerometer` | `channels`, `startTimeMs`, `sampleRateHz`, `polar`, `streamId` |
+| Rotation | `device.getGyroscope()` | `'gyroscope'` | `result.data.gyroscope` | `channels`, `startTimeMs`, `sampleRateHz`, `polar`, `streamId` |
+| Magnetometer | `device.getMagnetometer()` | `'magnetometer'` | `result.data.magnetometer` | `channels`, `startTimeMs`, `sampleRateHz`, `polar`, `streamId` |
+| Pressure | `device.getPressure()` | `'pressure'` | `result.data.pressure` | `channels`, `startTimeMs`, `sampleRateHz`, `polar`, `streamId` |
+| Temperature | `device.getTemperature()` | `'temperature'` | `result.data.temperature` | `channels`, `startTimeMs`, `sampleRateHz`, `polar`, `streamId` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEcg()`, `getPpg()`, `getAccelerometer()`, `getGyroscope()`, `getMagnetometer()`, `getPressure()`, `getTemperature()` |
-| Stream names | `ecg`, `ppg`, `accelerometer`, `gyroscope`, `magnetometer`, `pressure`, `temperature` |
 | `device.api` | `connection`, `bufferStats` |
 | `device.api.connection()` | `setSdkMode`, `settings`, `start`, `stop`, `startPpi`, `stopPpi`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ecg`, `ppg`, `accelerometer`, `gyroscope`, `magnetometer`, `pressure`, `temperature` | `channels`, `startTimeMs`, `sampleRateHz`, `polar`, `streamId` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -183,11 +254,35 @@ if (end.reason === 'error') throw end.error;
 
 To switch signals, choose another enabled stream name from the table and use its fields. Stop the first reader before switching on a shared connection.
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Optical pulse (PPG)** · Use the configured measurement’s start time and sample rate. Each batch keeps one array per channel. Start a new recording when switching measurements.
+
+~~~js
+const recording = device.record('ppg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**ppg** · Use the configured measurement’s start time and sample rate. Each batch keeps one array per channel. Start a new recording when switching measurements.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('ppg', {
@@ -266,62 +361,90 @@ Inspect the reader with `device.api.bufferStats()` before closing the connection
 3. For the complete readings example, leave the loop with `break` and await the final write.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `polarDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>polarPpiDevice · Live Bluetooth · health-codec/api/local/polar</summary>
+<a name="option-2"></a>
 
-### Live Bluetooth · `polarPpiDevice`
+<details>
+<summary>Time between detected pulses · Live Bluetooth · Core · polarPpiDevice</summary>
+
+### Heart rate · Live Bluetooth · `polarPpiDevice`
 
 #### Setup
 
 **Bluetooth** · Use Web Bluetooth on HTTPS or localhost from a button, or inject a compatible adapter.
 
-Use the signed-in wearer’s ID for `targetUserId`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `targetUserId` | The ID your app uses for the person who owns these readings. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { polarPpiDevice } from 'health-codec/api/local/polar';
 
-const sensor = polarPpiDevice();
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ targetUserId }) {
+  const sensor = polarPpiDevice();
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {
+      targetUserId,
+      connectionId: crypto.randomUUID(),
+    });
 
-~~~js
-try {
-  const device = await health.start('sensor', {
-    targetUserId,
-    connectionId: crypto.randomUUID(),
-  });
+    // Start task
+    const result = await device.getHeartRate();
 
-  const result = await device.getHeartRate();
-
-  if (result.status === 'ok') {
-    console.log(result.data.heartRate);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `heartRate`. Look for `intervalMs`, `heartRateBpm`, `sampleCount`. The connection closes after the read.
+
+Add `<button id="connect">Connect</button>` to your page. Put this below the function in the same module. Use your own user ID in place of `demo`, click Connect and choose the device. Open the browser console to see the result.
+
+~~~javascript
+document.querySelector('#connect').addEventListener('click', async () => {
+  await runSensor({ targetUserId: 'demo' });
+});
+~~~
+
+**No data?** Wake the device, check that another app is not using it, then pair from a button on HTTPS or localhost.
+
 #### Readings and data fields
 
-| While connected | `polarPpiDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Heart rate | `device.getHeartRate()` | `'heartRate'` | `result.data.heartRate` | `intervalMs`, `heartRateBpm`, `sampleCount`, `streamId`, `sequence` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getHeartRate()` |
-| Stream names | `heartRate` |
 | `device.api` | `connection`, `bufferStats` |
 | `device.api.connection()` | `setSdkMode`, `settings`, `start`, `stop`, `startPpi`, `stopPpi`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `heartRate` | `intervalMs`, `heartRateBpm`, `sampleCount`, `streamId`, `sequence` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -391,6 +514,8 @@ Inspect the reader with `device.api.bufferStats()` before closing the connection
 1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
+[API reference and types for `polarPpiDevice`](#api-3)
 
 </details>
 
@@ -568,3 +693,195 @@ The Polar increment passed a 101-test JavaScript suite, including 26 Polar proto
 ## Primary protocol references
 
 Reviewed Polar's official repository at commit [`166122155cd5011783e884de28933c073d799dc8`](https://github.com/polarofficial/polar-ble-sdk/tree/166122155cd5011783e884de28933c073d799dc8), particularly `PmdMeasurementType`, `PmdSetting`, `PmdControlPointResponse`, `PmdDataFrame`, `AccData`, `EcgData`, `PpgData`, `PmdTimeStampUtils` and the [time-system guide](https://github.com/polarofficial/polar-ble-sdk/blob/166122155cd5011783e884de28933c073d799dc8/documentation/TimeSystemExplained.md). These define capabilities, settings, wire layouts, scaling and device-time semantics. No vendor implementation is imported or bundled. This private, unpublished package does not relicense vendor code or establish a release license.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Saved workouts and health records · Cloud request · Core · polarAccessLinkDevice
+
+`health-codec/api/sources/polar` · [Type declarations](../../../dist/integrations/polar/device.d.ts) · [Client types](../../../dist/cloud/polar-accesslink.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `createPolarAccessLinkClient(clientOptions)` | The client to pass to `polarAccessLinkDevice`. |
+| `polarAccessLinkDevice(client)` | The driver to register as `sensor`. |
+| `await health.start('sensor')` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getSleep()` | `result.data.sleep` |
+| `await device.getHeartRate(request)` | `result.data.heartRate` |
+| `await device.getActivity()` | `result.data.activity` |
+| `await device.getSteps()` | `result.data.steps` |
+| `await device.getEcg()` | `result.data.ecg` |
+| `await device.getTemperature()` | `result.data.temperature` |
+| `await device.getOxygenSaturation()` | `result.data.oxygenSaturation` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.api` | Driver members · `user`, `register`, `unregister`, `physicalInfo`, `exercises`, `exercise`, `exportExercise`, `activities`, `activity`, `activitySamples`, `activitySamplesForDate`, `sleep`, `sleepForDate`, `availableSleep`, `nightlyRecharge`, `nightlyRechargeForDate`, `continuousHeartRate`, `continuousHeartRateForDate`, `cardioLoad`, `cardioLoadForDate`, `cardioLoadRange`, `cardioLoadDays`, `cardioLoadMonths`, `alertness`, `circadianBedtime`, `bodyTemperature`, `skinTemperature`, `skinContacts`, `ecg`, `spo2` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  clientOptions: Parameters<typeof createPolarAccessLinkClient>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ clientOptions }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof polarAccessLinkDevice>;
+type ClientOptions = Parameters<typeof createPolarAccessLinkClient>[0];
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getSleep']>;
+type Reply = Awaited<ReturnType<Device['getSleep']>>;
+type SleepData = typeof result.data.sleep;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'sleep'
+  | 'heartRate'
+  | 'activity'
+  | 'steps'
+  | 'ecg'
+  | 'temperature'
+  | 'oxygenSaturation'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Live electrical, optical or motion signals · Live Bluetooth · Core · polarDevice</summary>
+
+`health-codec/api/local/polar` · [Type declarations](../../../dist/integrations/polar/bluetooth-device.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `polarDevice(config)` | The driver to register as `sensor`. |
+| `await health.start('sensor', { targetUserId, connectionId: crypto.randomUUID() })` | The connected `device`. Settings use `PolarSetup`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEcg()` | `result.data.ecg` |
+| `await device.getPpg()` | `result.data.ppg` |
+| `await device.getAccelerometer()` | `result.data.accelerometer` |
+| `await device.getGyroscope()` | `result.data.gyroscope` |
+| `await device.getMagnetometer()` | `result.data.magnetometer` |
+| `await device.getPressure()` | `result.data.pressure` |
+| `await device.getTemperature()` | `result.data.temperature` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('ppg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('ppg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('ppg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `bufferStats` |
+| `device.api.connection()` | Connection members · `setSdkMode`, `settings`, `start`, `stop`, `startPpi`, `stopPpi`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  config: Parameters<typeof polarDevice>[0];
+  targetUserId: string;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ config, targetUserId }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof polarDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getPpg']>;
+type Reply = Awaited<ReturnType<Device['getPpg']>>;
+type PpgData = typeof result.data.ppg;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'ecg'
+  | 'ppg'
+  | 'accelerometer'
+  | 'gyroscope'
+  | 'magnetometer'
+  | 'pressure'
+  | 'temperature'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>Time between detected pulses · Live Bluetooth · Core · polarPpiDevice</summary>
+
+`health-codec/api/local/polar` · [Type declarations](../../../dist/integrations/polar/bluetooth-device.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `polarPpiDevice()` | The driver to register as `sensor`. |
+| `await health.start('sensor', { targetUserId, connectionId: crypto.randomUUID() })` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getHeartRate()` | `result.data.heartRate` |
+| `device.subscribe('heartRate', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('heartRate')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `bufferStats` |
+| `device.api.connection()` | Connection members · `setSdkMode`, `settings`, `start`, `stop`, `startPpi`, `stopPpi`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  targetUserId: string;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ targetUserId }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof polarPpiDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getHeartRate']>;
+type Reply = Awaited<ReturnType<Device['getHeartRate']>>;
+type HeartRateData = typeof result.data.heartRate;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

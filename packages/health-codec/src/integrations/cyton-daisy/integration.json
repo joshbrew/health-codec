@@ -4,6 +4,7 @@
   "name": "cyton-daisy",
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
+  "quickStart": {"task":"Read both sets of Cyton and Daisy channels","needs":"Choose the combined board’s serial port. Check the order of the alternating packets before pairing them."},
   "routes": [
     {
       "kind": "serial",

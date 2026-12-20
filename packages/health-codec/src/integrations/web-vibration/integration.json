@@ -4,6 +4,7 @@
   "name": "Browser Web Vibration",
   "kind": "integration",
   "guide": "../../../docs/haptics/WEB-VIBRATION.md",
+  "quickStart": {"task":"Request a vibration or cancel an active pattern","needs":"Use a supported browser and trigger the request from a user action. A successful call confirms the request."},
   "routes": [
     {
       "kind": "native",

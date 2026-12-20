@@ -4,6 +4,7 @@
   "name": "SenseGlove SGCore native gloves",
   "kind": "integration",
   "guide": "../../../docs/haptics/SENSEGLOVE.md",
+  "quickStart": {"task":"Read hand pose and movement from a supported glove","needs":"Connect the vendor runtime and choose the exact glove before reading or requesting feedback."},
   "routes": [
     {
       "kind": "native",

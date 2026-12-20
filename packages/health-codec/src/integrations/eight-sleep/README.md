@@ -4,9 +4,18 @@
 
 [Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/reference/GATED-INTEGRATIONS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Cloud access gate**
+**Check what is needed to access Eight Sleep records.** A documented, approved integration is still needed. There is no direct account reader.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Cloud access gate
 
 Approved integration contract required. Adapter deferred.
+
+</details>
+
+This page covers access requirements. There is no device connection to run yet.
 
 ## Access requirements
 

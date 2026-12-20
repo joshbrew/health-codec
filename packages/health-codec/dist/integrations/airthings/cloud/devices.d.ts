@@ -7,7 +7,7 @@ export interface AirthingsConsumerSensorBindings {
 }
 /** Familiar ambient getters with the full native client on .api. The selected serial and bindings are fixed by the host. */
 export declare function airthingsConsumerDevice(client: AirthingsConsumerClient, serialNumber: string, bindings: AirthingsConsumerSensorBindings): Readonly<{
-    id: "airthings-consumer";
+    id: 'airthings-consumer';
     transport: "cloud";
     api: AirthingsConsumerClient;
     setup: () => {
@@ -33,7 +33,7 @@ export declare function airthingsConsumerDevice(client: AirthingsConsumerClient,
 }>;
 /** Business temp/pressure fields are documented. Absent values stay absent;no unsupported sensor is fabricated. */
 export declare function airthingsBusinessDevice(client: AirthingsBusinessClient, serialNumber: string): Readonly<{
-    id: "airthings-business";
+    id: 'airthings-business';
     transport: "cloud";
     api: AirthingsBusinessClient;
     setup: () => {

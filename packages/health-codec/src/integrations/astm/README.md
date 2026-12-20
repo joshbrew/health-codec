@@ -2,15 +2,22 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/ASTM.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/clinical/ASTM.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**ASTM frames and H/L records over serial/TCP**
+**Decode messages exchanged by a laboratory instrument.** Start with captured frames. For a live connection, supply a serial or network reader and the site’s reply rules.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+ASTM frames and H/L records over serial/TCP
 
 Protocol toolbox and synthetic ACK/NAK/worker proof. Analyzer/site profile must be selected explicitly.
 
+</details>
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -20,6 +27,11 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 ~~~
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+**Read a saved lab message**
+1. Start with a test capture. Pass its incoming bytes as a Uint8Array named `capturedIncomingBytes`. The example processes the message locally and sends no replies.
+2. Open the [code example](../../../docs/clinical/ASTM.md#three-independent-boundaries) and supply those inputs.
+3. Check the result. Decoded records when the last frame arrives.
 
 ## Setup
 
@@ -172,3 +184,41 @@ Focused tests cover full split boundaries, corruption, case-equivalent hex check
 ## Cleanup
 
 Finish or cancel pending reads. Release any session, listener or transport your app opened. A standalone message parser has no connection to close.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+`health-codec/clinical/astm` · [Type declarations](../../../dist/clinical/astm.d.ts)
+
+| Function | Pass in | What you get |
+| --- | --- | --- |
+| `createAstmWireDecoder` | Frame limits | Feed bytes to receive control events or frames. |
+| `createAstmReceiver` | Receiver settings | Pass a wire event to receive to get the next action. |
+| `createAstmMessageDecoder` | Message limits | Feed frame text to get messages with records and raw text. |
+| `connectAstmStream` | Transport and receiver settings | Read a batch with readFrame and close the link when finished. |
+
+Paste this block into a TypeScript file. Hover over a name ending in `Args` to see the arguments in order. The next line names the result.
+
+~~~ts
+import type {
+  createAstmWireDecoder,
+  createAstmReceiver,
+  createAstmMessageDecoder,
+  connectAstmStream,
+} from 'health-codec/clinical/astm';
+
+type WireArgs = Parameters<typeof createAstmWireDecoder>;
+type Wire = Awaited<ReturnType<typeof createAstmWireDecoder>>;
+
+type ReceiverArgs = Parameters<typeof createAstmReceiver>;
+type Receiver = Awaited<ReturnType<typeof createAstmReceiver>>;
+
+type MessagesArgs = Parameters<typeof createAstmMessageDecoder>;
+type Messages = Awaited<ReturnType<typeof createAstmMessageDecoder>>;
+
+type LinkArgs = Parameters<typeof connectAstmStream>;
+type Link = Awaited<ReturnType<typeof connectAstmStream>>;
+
+type Batch = Awaited<ReturnType<Link['readFrame']>>;
+~~~

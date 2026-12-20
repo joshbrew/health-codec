@@ -2,15 +2,37 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/SAMSUNG-HISTORY.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/SAMSUNG-HISTORY.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Samsung phone-store mappings and optional Wear Sensor SDK bridge**
+**Read synced Samsung Health records or collect a watch exercise result.** Use Health Connect for phone history. The separate watch example needs a paired app and Samsung sensor access.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Samsung phone-store mappings and optional Wear Sensor SDK bridge
 
 Health Connect/emulator and selected 12-tracker software checks. Proprietary AAR/watch and direct phone SDK approval pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Records synced to the phone](#setup) | Phone health history · Core | Request records |
+| [An exercise session on the paired watch](#option-1) | Paired watch session · Core | Read, subscribe, collect samples |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read sleep once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Save changes](#save-a-page-of-changes)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -18,63 +40,92 @@ npm install ./release/health-codec-0.1.0.tgz
 
 Choose phone history through Health Connect or the paired watch bridge. The watch route uses health-codec-wear. Check separate Samsung SDK access before enabling its sensors.
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Phone health history · Paired watch session. Expand the other options below for their setup and examples.
-
-### Phone health history · `samsungHealthDevice`
+### Sleep · Phone health history · `samsungHealthDevice`
 
 #### Setup
 
-Supply `input` when creating the driver. See the [driver guide](../../../docs/wearables/SAMSUNG-HISTORY.md) for the accepted values. Pass the [connection or input settings](../../../docs/wearables/SAMSUNG-HISTORY.md) as `setup`.
+Sync the device to the phone’s health store first. Use the source app IDs from that store. Call from a permission button to request the last 24 hours of sleep. [Set up the phone bridge](../../../docs/wearables/SAMSUNG-HISTORY.md).
 
-`input` uses `SamsungHealthOptions { targetUserId, connectionId, bridge, deviceId, originAppIds }`. Use `{ fromTimeMs, toTimeMs }` for `request`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `targetUserId`, `connectionId`, `bridge`, `deviceId`, `originAppIds`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { samsungHealthDevice } from 'health-codec/local/samsung';
 
-const toTimeMs = Date.now();
-const request = { fromTimeMs: toTimeMs - 86_400_000, toTimeMs };
+export async function runSensor({ input }) {
+  const toTimeMs = Date.now();
+  const request = { fromTimeMs: toTimeMs - 86_400_000, toTimeMs };
+  const sensor = samsungHealthDevice(input);
+  const health = createHealthApi({ sensor });
 
-const sensor = samsungHealthDevice(input);
-const health = createHealthApi({ sensor });
-~~~
+  try {
+    const device = await health.start('sensor', {
+      metrics: ['sleep'],
+      requestPermissions: true,
+    });
 
-#### Connect and read once
+    // Start task
+    const result = await device.getSleep(request);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
-
-  const result = await device.getSleep(request);
-
-  if (result.status === 'ok') {
-    console.log(result.data.sleep);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `sleep`. Look for `changes`, `hasMore`, `nextCursor`. The connection closes after the read.
+
+To try heart rate, change `device.getSleep(request)` to `device.getHeartRate(request)` in the task. Also request permission for `heartRate` in `metrics`. Check the request options for this reading. Look under `result.data.heartRate`.
+
+**No data?** Check the selected date range, the source app and the phone’s read permissions. An empty page can be valid.
+
 #### Readings and data fields
 
-| While connected | `samsungHealthDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Sleep | `device.getSleep(request)` | `result.data.sleep` | `changes`, `hasMore`, `nextCursor` |
+| Heart rate | `device.getHeartRate(request)` | `result.data.heartRate` | `changes`, `hasMore`, `nextCursor` |
+| Steps | `device.getSteps(request)` | `result.data.steps` | `changes`, `hasMore`, `nextCursor` |
+| Oxygen saturation | `device.getOxygenSaturation(request)` | `result.data.oxygenSaturation` | `changes`, `hasMore`, `nextCursor` |
+| Blood pressure | `device.getBloodPressure(request)` | `result.data.bloodPressure` | `changes`, `hasMore`, `nextCursor` |
+| Glucose | `device.getGlucose(request)` | `result.data.glucose` | `changes`, `hasMore`, `nextCursor` |
+| Weight | `device.getWeight(request)` | `result.data.weight` | `changes`, `hasMore`, `nextCursor` |
+| Nutrition | `device.getNutrition(request)` | `result.data.nutrition` | `changes`, `hasMore`, `nextCursor` |
+| Body composition | `device.getBodyComposition(request)` | `result.data.bodyComposition` | `changes`, `hasMore`, `nextCursor` |
+| Power | `device.getPower(request)` | `result.data.power` | `changes`, `hasMore`, `nextCursor` |
+| Speed | `device.getSpeed(request)` | `result.data.speed` | `changes`, `hasMore`, `nextCursor` |
+| Activity | `device.getActivity(request)` | `result.data.activity` | `changes`, `hasMore`, `nextCursor` |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `kind`, `brand`, `provider`, `originAppIds` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+When switching readings, request access to the new record type at startup. The sleep example uses the past 24 hours.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getSleep(request)`, `getHeartRate(request)`, `getSteps(request)`, `getOxygenSaturation(request)`, `getBloodPressure(request)`, `getGlucose(request)`, `getWeight(request)`, `getNutrition(request)`, `getBodyComposition(request)`, `getPower(request)`, `getSpeed(request)`, `getActivity(request)`, `getProfile()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `close`, `availability`, `readAccess`, `requestReadAccess`, `historyPage`, `changesPage`, `history`, `changes`, `beginChanges` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `sleep`, `heartRate`, `steps`, `oxygenSaturation`, `bloodPressure`, `glucose`, `weight`, `nutrition`, `bodyComposition`, `power`, `speed`, `activity` | `changes`, `hasMore`, `nextCursor` |
-| `profile` | `kind`, `brand`, `provider`, `originAppIds` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Save a page of changes
 
@@ -97,62 +148,87 @@ if (sleep.hasMore) {
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Save the cursor only after storing its page. Closing the handle leaves the phone’s permission settings unchanged.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `samsungHealthDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>samsungRunningDevice · Paired watch session · health-codec/local/samsung/running</summary>
+<a name="option-1"></a>
 
-### Paired watch session · `samsungRunningDevice`
+<details>
+<summary>An exercise session on the paired watch · Paired watch session · Core · samsungRunningDevice</summary>
+
+### Activity · Paired watch session · `samsungRunningDevice`
 
 #### Setup
 
-Start the authorized running session, feed cadence and finish the exercise before waiting for the sweat result. See the [running sequence](../../../docs/wearables/SAMSUNG-LIVE.md). Include `nodeId`, `source`, `samsungUserProfile` in `setup` (`SamsungRunningSetup`).
+Start the authorized running session, feed cadence and finish the exercise before waiting for the sweat result. See the [running sequence](../../../docs/wearables/SAMSUNG-LIVE.md).
+
+[Find the connection settings and examples](../../../docs/wearables/SAMSUNG-HISTORY.md).
+
+| Pass in | Where it comes from |
+| --- | --- |
+| `client` | The connected client for this device or account. |
+| `setup` | The value passed to the connection function when the driver starts. Include `nodeId`, `source`, `samsungUserProfile`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ client, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { samsungRunningDevice } from 'health-codec/local/samsung/running';
 
-const sensor = samsungRunningDevice(client);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ client, setup }) {
+  const sensor = samsungRunningDevice(client);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getActivity();
 
-  const result = await device.getActivity();
-
-  if (result.status === 'ok') {
-    console.log(result.data.activity);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `activity`. Look for `channels`, `timestamps`, `stream`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `samsungRunningDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Activity | `device.getActivity()` | `'activity'` | `result.data.activity` | `channels`, `timestamps`, `stream`, `extras`, `sequence` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getActivity()` |
-| Stream names | `activity` |
 | Commands | `device.command('beginRunning')`, `device.command('feedCadence', input)`, `device.command('finishRunning')`, `device.command('retryExercise')` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `stop`, `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `activity` | `channels`, `timestamps`, `stream`, `extras`, `sequence` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -169,11 +245,52 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Activity** · Keep the Samsung millisecond clock separate from Android elapsed nanoseconds. Skip invalid points and keep the full packets for status and drop counters.
+
+~~~js
+const recording = device.record('activity', {
+  capacity: 4096,
+  batchSize: 5,
+  maxWaitMs: 1000,
+
+  select(data) {
+    if (data.clock !== 'samsung-sdk-ms') {
+      throw new Error('Expected the Samsung millisecond clock');
+    }
+
+    const { key, unit, values } = data.channels[0];
+    const mask = data.valid[0];
+    const times = data.timestamps.filter((_, i) => mask[i] === 1);
+    if (!times.length) return;
+
+    return {
+      clockId: data.clockId,
+      timestampsMs: Float64Array.from(times, Number),
+      channels: [{ key, unit, values: values.filter((_, i) => mask[i] === 1) }],
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 5 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**activity** · Keep the Samsung millisecond clock separate from Android elapsed nanoseconds. Skip invalid points and keep the full packets for status and drop counters.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('activity', {
@@ -270,6 +387,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Disconnect the session to release watch sampling. Finish an active exercise first if you need its result.
 
+[API reference and types for `samsungRunningDevice`](#api-2)
+
 </details>
 
 <!-- end overview -->
@@ -318,3 +437,143 @@ Use a separate native provider identity and cursors. SDK change checkpoints, loc
 Development and distribution are different gates: Samsung documents developer-mode testing for development, while [app verification](https://developer.samsung.com/health/data/guide/app-verification.html) requires registered package/signature for public distribution. Developer mode is not an end-user onboarding workaround. After the owner supplies an accepted SDK locally, a physical-device implementation can be compiled and validated independently without changing existing Health Connect or live Wear handles.
 
 The separate [Sensor SDK release notes](https://developer.samsung.com/health/sensor/release-note.html) identify1.4.1. All12 documented tracker types now have configured software routes,including the [host-fed running/cadence/final-result workflow](../../../docs/wearables/SAMSUNG-RUNNING.md). [Live inputs/units](../../../docs/wearables/SAMSUNG-LIVE.md),permissions and bounded owned lifecycle remain distinct from phone history. Real SDK/model acceptance is pending;no Galaxy Ring access is inferred from a Watch SDK. Selected software audit3/3 is complete;physical/account acceptance stays priority1,last.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Records synced to the phone · Phone health history · Core · samsungHealthDevice
+
+`health-codec/local/samsung` · [Type declarations](../../../dist/local/samsung.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `samsungHealthDevice(input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', { metrics: ['sleep'], requestPermissions: true })` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getSleep(request)` | `result.data.sleep` |
+| `await device.getHeartRate(request)` | `result.data.heartRate` |
+| `await device.getSteps(request)` | `result.data.steps` |
+| `await device.getOxygenSaturation(request)` | `result.data.oxygenSaturation` |
+| `await device.getBloodPressure(request)` | `result.data.bloodPressure` |
+| `await device.getGlucose(request)` | `result.data.glucose` |
+| `await device.getWeight(request)` | `result.data.weight` |
+| `await device.getNutrition(request)` | `result.data.nutrition` |
+| `await device.getBodyComposition(request)` | `result.data.bodyComposition` |
+| `await device.getPower(request)` | `result.data.power` |
+| `await device.getSpeed(request)` | `result.data.speed` |
+| `await device.getActivity(request)` | `result.data.activity` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.api` | Driver members · `close`, `availability`, `readAccess`, `requestReadAccess`, `historyPage`, `changesPage`, `history`, `changes`, `beginChanges` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  input: Parameters<typeof samsungHealthDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof samsungHealthDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getSleep']>;
+type Reply = Awaited<ReturnType<Device['getSleep']>>;
+type SleepData = typeof result.data.sleep;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'sleep'
+  | 'heartRate'
+  | 'steps'
+  | 'oxygenSaturation'
+  | 'bloodPressure'
+  | 'glucose'
+  | 'weight'
+  | 'nutrition'
+  | 'bodyComposition'
+  | 'power'
+  | 'speed'
+  | 'activity'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>An exercise session on the paired watch · Paired watch session · Core · samsungRunningDevice</summary>
+
+`health-codec/local/samsung/running` · [Type declarations](../../../dist/local/samsung-running.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `samsungRunningDevice(client)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Settings use `SamsungRunningSetup`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getActivity()` | `result.data.activity` |
+| `device.subscribe('activity', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('activity')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('activity', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `await device.command('beginRunning')` | Check `status` before using the command’s `data`. |
+| `await device.command('feedCadence', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('finishRunning')` | Check `status` before using the command’s `data`. |
+| `await device.command('retryExercise')` | Check `status` before using the command’s `data`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `stop`, `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof samsungRunningDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  client: Parameters<typeof samsungRunningDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ client, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof samsungRunningDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getActivity']>;
+type Reply = Awaited<ReturnType<Device['getActivity']>>;
+type ActivityData = typeof result.data.activity;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>

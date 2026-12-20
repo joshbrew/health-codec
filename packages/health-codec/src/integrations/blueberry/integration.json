@@ -4,6 +4,7 @@
   "name": "blueberry",
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
+  "quickStart": {"task":"Read optical samples from a Blueberry sensor","needs":"Pair over Bluetooth and choose the original Blueberry packet layout."},
   "routes": [
     {
       "kind": "bluetooth",

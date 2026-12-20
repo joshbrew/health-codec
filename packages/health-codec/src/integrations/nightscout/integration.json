@@ -4,6 +4,7 @@
   "name": "nightscout",
   "kind": "integration",
   "guide": "../../../docs/home-health/NIGHTSCOUT.md",
+  "quickStart": {"task":"Review glucose readings and events from a Nightscout site","needs":"Use the site address and authorized session. Optional change notices tell your app when to refresh."},
   "routes": [
     {
       "kind": "cloud",

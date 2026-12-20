@@ -4,6 +4,7 @@
   "name": "TI ADS1299 raw conversion frames",
   "kind": "integration",
   "guide": "../../../docs/sensors/ADS1299.md",
+  "quickStart": {"task":"Turn board measurements into signed EEG channel values","needs":"Your hardware must collect complete ADS1299 transactions and pass the bytes to the decoder."},
   "routes": [
     {
       "kind": "codec",

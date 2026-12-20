@@ -4,6 +4,7 @@
   "name": "blueberry2",
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
+  "quickStart": {"task":"Read the long and short optical channels","needs":"Pair the second-generation sensor and choose its long or short Bluetooth stream."},
   "routes": [
     {
       "kind": "bluetooth",

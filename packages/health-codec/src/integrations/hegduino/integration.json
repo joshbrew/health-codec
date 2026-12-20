@@ -4,6 +4,7 @@
   "name": "hegduino",
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
+  "quickStart": {"task":"Collect optical readings over Bluetooth or serial","needs":"Choose the current firmware profile and the connection the board uses."},
   "routes": [
     {
       "kind": "bluetooth",

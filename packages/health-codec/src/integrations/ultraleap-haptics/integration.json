@@ -4,6 +4,7 @@
   "name": "Ultraleap HDK-REC192 haptics",
   "kind": "integration",
   "guide": "../../../docs/haptics/ULTRALEAP-HAPTICS.md",
+  "quickStart": {"task":"Read the haptics array status and control point history","needs":"Use the matching SDK and host. This monitoring path leaves ultrasound output off."},
   "routes": [
     {
       "kind": "codec",

@@ -4,6 +4,7 @@
   "name": "OpenIGTLink image/volume/transform streams",
   "kind": "integration",
   "guide": "../../../docs/imaging/OPENIGTLINK.md",
+  "quickStart": {"task":"Receive images and position updates from imaging software","needs":"Start the sender and give the Node reader its network address and port."},
   "routes": [
     {
       "kind": "codec",

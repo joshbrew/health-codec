@@ -309,7 +309,7 @@ export interface HealthDeviceHandle<T extends HealthDeviceDefinition> {
      * For a stream chosen at runtime, check the active mapping before using the decoded data.
      * Call subscription.stop() to finish or return false from onData. */
     subscribe<M extends HealthMetric>(metric: SelectedStream<T, M>, callbacks: OnData<SelectedData<T, M>, SelectedReading<T, M>> | SubscribeOptions<SelectedData<T, M>, SelectedReading<T, M>>, ...args: HealthMetric extends M ? [request?: unknown] : Args<StreamOf<T, M>>): Subscription;
-    /** Keep recent samples in memory. Read latest(n), iterate batches(n) or set onBatch.
+    /** Keep recent samples in memory. Await getBatch(n), read latest(n), iterate batches(n) or set onBatch.
      * Numeric LSL, BrainFlow, SignalBlock, same-rate EDF/BDF and Bluetooth heart rate work directly.
      * For other formats use select(data, reading) to check the layout and supply values and timestamps. */
     record<M extends HealthMetric>(metric: SelectedStream<T, M>, ...args: HealthMetric extends M ? [options?: RecordOptions<unknown, SelectedReading<T, M>>, request?: unknown] : [] extends Args<StreamOf<T, M>> ? [options?: RecordOptions<DataFor<T, M>, Success<T, M>>, ...Args<StreamOf<T, M>>] : [options: RecordOptions<DataFor<T, M>, Success<T, M>>, ...Args<StreamOf<T, M>>]): Recording;

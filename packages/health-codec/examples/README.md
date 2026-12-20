@@ -8,6 +8,7 @@ Run these from `packages/health-codec` with Node.js 22.18 or newer. The examples
 
 | Run | What you should see |
 | --- | --- |
+| [`node examples/apps/get-batches.mjs`](apps/get-batches.mjs) | Two simulated devices deliver separate EEG and heart rate batches. Each call picks up at the next unread sample. |
 | [`node examples/apps/replay-eeg.mjs`](apps/replay-eeg.mjs) | Eight EEG samples from an EDF file arrive in batches of 3, 3 and 2. |
 | [`node examples/apps/compare-signals.mjs`](apps/compare-signals.mjs) | Three optical readings and two motion readings fall in the same 30 ms window. |
 | [`node examples/apps/sleep-report.mjs`](apps/sleep-report.mjs) | A simulated Oura response reports 7.5 hours. The request stays local. |

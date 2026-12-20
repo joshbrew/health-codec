@@ -2,80 +2,117 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/RESMED.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/home-health/RESMED.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected SAD/SA2/TCV/EDF card files and session evidence**
+**Inspect recorded breathing, pressure and session details.** Open the supported files from a copied data card. Check the signal labels in the recording.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected SAD/SA2/TCV/EDF card files and session evidence
 
 Source-backed containers/CRC/EOF/common/worker baseline checked. Unknown checksums, semantics, recovery and actual files remain limited.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Respiration](#setup) | Recording or file · Core | Read, subscribe, collect samples |
+| [Profile or device status](#option-1) | Recording or file · Core | Read, subscribe, save messages |
+| [Profile or device status](#option-2) | Recording or file · Core | Read, subscribe, save messages |
+| [Profile or device status](#option-3) | Recording or file · Core | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read respiration once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Wait for one batch](#wait-for-a-batch) · [Collect repeated batches](#record-numeric-samples-in-batches) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Recording or file. Expand the other options below for their setup and examples.
-
-### Recording or file · `resmedEdfDevice`
+### Respiration · Recording or file · `resmedEdfDevice`
 
 #### Setup
 
-**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+Choose a BRP recording and verify the first signal matches Flow.40ms. Set the source and file opener in options.
 
-Choose a BRP recording and verify the first signal matches Flow.40ms. Set the source and file opener in options. Pass the [connection or input settings](../../../docs/home-health/RESMED.md) as `setup`.
+[Find the connection settings and examples](../../../docs/home-health/RESMED.md).
 
-`options` uses `ResmedEdfOptions { source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `source`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { resmedEdfDevice } from 'health-codec/files/resmed';
 
-const sensor = resmedEdfDevice(
-  'BRP',
-  [{ role: 'flow', signalIndex: 0, label: 'Flow.40ms' }],
-  options,
-);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options, setup }) {
+  const sensor = resmedEdfDevice(
+    'BRP',
+    [{ role: 'flow', signalIndex: 0, label: 'Flow.40ms' }],
+    options,
+  );
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getRespiration();
 
-  const result = await device.getRespiration();
-
-  if (result.status === 'ok') {
-    console.log(result.data.respiration);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `respiration`. Look for `channels`, `recordIndex`, `onsetSeconds`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `resmedEdfDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Respiration | `device.getRespiration()` | `'respiration'` | `result.data.respiration` | `channels`, `recordIndex`, `onsetSeconds`, `clockId`, `done` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getRespiration()` |
-| Stream names | `respiration` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `container`, `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `respiration` | `channels`, `recordIndex`, `onsetSeconds`, `clockId`, `done` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -92,11 +129,35 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Respiration** · The recorder uses EDF onset times and the rate in the signal header. Choose channels with one rate and a known onset. Keep the full record for other channels.
+
+~~~js
+const recording = device.record('respiration', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**respiration** · The recorder uses EDF onset times and the rate in the signal header. Choose channels with one rate and a known onset. Keep the full record for other channels.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('respiration', {
@@ -176,65 +237,87 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `resmedEdfDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>resmedIdentificationDevice · Recording or file · health-codec/files/resmed</summary>
+<a name="option-1"></a>
 
-### Recording or file · `resmedIdentificationDevice`
+<details>
+<summary>Profile or device status · Recording or file · Core · resmedIdentificationDevice</summary>
+
+### Profile or device status · Recording or file · `resmedIdentificationDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `kind`, `inputOptions` when creating the driver. See the [driver guide](../../../docs/home-health/RESMED.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/RESMED.md) as `setup`.
+[Find the connection settings and examples](../../../docs/home-health/RESMED.md).
 
-`kind` uses `ResmedIdentificationKind`. `inputOptions` uses `ResmedIdentificationDeviceOptions { source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `kind` | Choose the format or device type the driver should use. `ResmedIdentificationKind`. |
+| `inputOptions` | The recording source and the settings for opening its files. Include `source`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ kind, inputOptions, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { resmedIdentificationDevice } from 'health-codec/files/resmed';
 
-const sensor = resmedIdentificationDevice(kind, inputOptions);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ kind, inputOptions, setup }) {
+  const sensor = resmedIdentificationDevice(kind, inputOptions);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `kind`, `format`, `sourceText`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `resmedIdentificationDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `kind`, `format`, `sourceText`, `recognized`, `reported` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Stream names | `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `profile` | `kind`, `format`, `sourceText`, `recognized`, `reported` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -306,62 +389,88 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `resmedIdentificationDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>resmedStrDevice · Recording or file · health-codec/files/resmed</summary>
+<a name="option-2"></a>
 
-### Recording or file · `resmedStrDevice`
+<details>
+<summary>Profile or device status · Recording or file · Core · resmedStrDevice</summary>
+
+### Profile or device status · Recording or file · `resmedStrDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/home-health/RESMED.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/RESMED.md) as `setup`.
+[Find the connection settings and examples](../../../docs/home-health/RESMED.md).
 
-`options` uses `ResmedStrOptions { source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `source`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { resmedStrDevice } from 'health-codec/files/resmed';
 
-const sensor = resmedStrDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options, setup }) {
+  const sensor = resmedStrDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `representation`, `recordIndex`, `clock`. The connection closes after the read.
+
+To try respiration, change `device.getProfile()` to `device.getRespiration()` in the task. Look under `result.data.respiration`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `resmedStrDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `representation`, `recordIndex`, `clock`, `mask`, `summary` |
+| Respiration | `device.getRespiration()` | `'respiration'` | `result.data.respiration` | `representation`, `recordIndex`, `clock`, `fields`, `done` |
+| Pressure | `device.getPressure()` | `'pressure'` | `result.data.pressure` | `representation`, `recordIndex`, `clock`, `fields`, `done` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()`, `getRespiration()`, `getPressure()` |
-| Stream names | `profile`, `respiration`, `pressure` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `container`, `schema`, `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `profile` | `representation`, `recordIndex`, `clock`, `mask`, `summary` |
-| `respiration`, `pressure` | `representation`, `recordIndex`, `clock`, `fields`, `done` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -435,61 +544,83 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `resmedStrDevice`](#api-3)
+
 </details>
 
-<details>
-<summary>resmedSessionsDevice · Recording or file · health-codec/files/resmed</summary>
+<a name="option-3"></a>
 
-### Recording or file · `resmedSessionsDevice`
+<details>
+<summary>Profile or device status · Recording or file · Core · resmedSessionsDevice</summary>
+
+### Profile or device status · Recording or file · `resmedSessionsDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/home-health/RESMED.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/home-health/RESMED.md).
 
-`options` uses `ResmedSessionsDeviceOptions { source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { resmedSessionsDevice } from 'health-codec/files/resmed';
 
-const sensor = resmedSessionsDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = resmedSessionsDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor');
 
-~~~js
-try {
-  const device = await health.start('sensor');
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `kind`, `clock`, `str`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `resmedSessionsDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `kind`, `clock`, `str`, `identification`, `unresolvedStrRecords` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Stream names | `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `profile` | `kind`, `clock`, `str`, `identification`, `unresolvedStrRecords` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -560,6 +691,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
+[API reference and types for `resmedSessionsDevice`](#api-4)
 
 </details>
 
@@ -968,3 +1101,230 @@ OSCAR's published loader is a primary implementation reference for the role/labe
 Remaining ResMed contracts:additional stock model/firmware semantics,malformed/vendor header encodings,vendor CRC parameters and explicit recovery/clock policies. Selected closed STR-window association and annotation partitioning are implemented;noon-crossing repairs,clock changes and discontinuous numeric reconstruction remain unresolved evidence for the final audit. Philips DreamStation is now the active priority3 target. Real card/firmware,timezone/device identity,platform and sustained acceptance remain priority1. Synthetic fixtures deliberately use unusual rates/counts to verify preservation;they are not evidence of actual machine output.
 
 Final selected-baseline audit validation:25 new integrity/profile/gzip/sidecar/lifecycle checks+136 focused existing ResMed/EDF/NeXus/recording regressions+4 actual acquisition-worker HTTP checks (165 total),strict public consumer types,independent Python gzip/header-CRC fixtures and pinned primary hashes. Synthetic acceptance only;no real card/firmware or clinical claim. ResMed6/6 source-backed baseline steps complete with explicit gates;priority3 continues with Philips DreamStation.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Respiration · Recording or file · Core · resmedEdfDevice
+
+`health-codec/files/resmed` · [Type declarations](../../../dist/files/resmed.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `resmedEdfDevice('BRP', [{ role: 'flow', signalIndex: 0, label: 'Flow.40ms' }], options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getRespiration()` | `result.data.respiration` |
+| `device.subscribe('respiration', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('respiration')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('respiration', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `container`, `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof resmedEdfDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  options: Parameters<typeof resmedEdfDevice>[2];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof resmedEdfDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getRespiration']>;
+type Reply = Awaited<ReturnType<Device['getRespiration']>>;
+type RespirationData = typeof result.data.respiration;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Profile or device status · Recording or file · Core · resmedIdentificationDevice</summary>
+
+`health-codec/files/resmed` · [Type declarations](../../../dist/files/resmed.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `resmedIdentificationDevice(kind, inputOptions)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `device.subscribe('profile', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('profile')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof resmedIdentificationDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  kind: Parameters<typeof resmedIdentificationDevice>[0];
+  inputOptions: Parameters<typeof resmedIdentificationDevice>[1];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ kind, inputOptions, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof resmedIdentificationDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>Profile or device status · Recording or file · Core · resmedStrDevice</summary>
+
+`health-codec/files/resmed` · [Type declarations](../../../dist/files/resmed.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `resmedStrDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getRespiration()` | `result.data.respiration` |
+| `await device.getPressure()` | `result.data.pressure` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('profile', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('profile')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `container`, `schema`, `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof resmedStrDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  options: Parameters<typeof resmedStrDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof resmedStrDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'profile'
+  | 'respiration'
+  | 'pressure'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-4"></a>
+
+<details>
+<summary>Profile or device status · Recording or file · Core · resmedSessionsDevice</summary>
+
+`health-codec/files/resmed` · [Type declarations](../../../dist/files/resmed.d.ts) · [Setup example](#option-3)
+
+| Call | What you get |
+| --- | --- |
+| `resmedSessionsDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor')` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `device.subscribe('profile', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('profile')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof resmedSessionsDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof resmedSessionsDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

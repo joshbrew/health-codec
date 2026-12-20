@@ -4,6 +4,7 @@
   "name": "NIfTI MRI and multidimensional files",
   "kind": "integration",
   "guide": "../../../docs/imaging/NIFTI.md",
+  "quickStart": {"task":"Inspect image dimensions and read part of an MRI volume","needs":"Open a NIfTI file and choose how many image values to load. A Node reader can handle compressed files."},
   "routes": [
     {
       "kind": "file",

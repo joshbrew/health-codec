@@ -4,6 +4,7 @@
   "name": "strava",
   "kind": "integration",
   "guide": "../../../docs/health-services/STRAVA.md",
+  "quickStart": {"task":"Inspect your own activity and its recorded samples","needs":"Use a signed-in athlete’s account for the requested activity. The reader handles requests on demand."},
   "routes": [
     {
       "kind": "cloud",

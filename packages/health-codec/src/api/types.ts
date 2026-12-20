@@ -414,7 +414,7 @@ export interface HealthDeviceHandle<T extends HealthDeviceDefinition> {
       | SubscribeOptions<SelectedData<T, M>, SelectedReading<T, M>>,
     ...args: HealthMetric extends M ? [request?: unknown] : Args<StreamOf<T, M>>
   ): Subscription;
-  /** Keep recent samples in memory. Read latest(n), iterate batches(n) or set onBatch.
+  /** Keep recent samples in memory. Await getBatch(n), read latest(n), iterate batches(n) or set onBatch.
    * Numeric LSL, BrainFlow, SignalBlock, same-rate EDF/BDF and Bluetooth heart rate work directly.
    * For other formats use select(data, reading) to check the layout and supply values and timestamps. */
   record<M extends HealthMetric>(

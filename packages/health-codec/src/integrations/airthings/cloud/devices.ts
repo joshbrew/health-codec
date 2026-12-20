@@ -31,7 +31,7 @@ export function airthingsConsumerDevice(client: AirthingsConsumerClient, serialN
     return healthReading({serialNumber:serial,sensorType,present:sensors.length>0,sensors},raw);
   };
   return defineHealthDevice({
-    id:'airthings-consumer', transport:'cloud', api:client, setup:()=>healthReady(client),
+    id: 'airthings-consumer' as const, transport:'cloud', api:client, setup:()=>healthReady(client),
     getDevices:async()=>healthReading(await client.devices()),
     getProfile:async()=>{
       const raw = await client.devices();
@@ -51,7 +51,7 @@ export function airthingsBusinessDevice(client: AirthingsBusinessClient, serialN
     return healthReading({present:Object.hasOwn(data,field),value:value as number|null|undefined,unit},raw);
   };
   return defineHealthDevice({
-    id:'airthings-business',transport:'cloud',api:client,setup:()=>healthReady(client),
+    id: 'airthings-business' as const,transport:'cloud',api:client,setup:()=>healthReady(client),
     getDevices:async()=>healthReading(await client.devices()),
     getProfile:async()=>healthReading(await client.device({serialNumber:serial})),
     getTemperature:()=>read('temp','degC'),getPressure:()=>read('pressure','hPa'),

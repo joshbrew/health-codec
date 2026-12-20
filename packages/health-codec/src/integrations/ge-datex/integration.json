@@ -4,6 +4,7 @@
   "name": "GE / Datex native observations and reviewed serial sessions",
   "kind": "integration",
   "guide": "../../../docs/clinical/DATEX-AUDIT.md",
+  "quickStart": {"task":"Read observations and waveform packets from a Datex feed","needs":"Use the supported DRI interface and provide its serial bytes and channel selections."},
   "access": {
     "kind": "device",
     "description": "Typed selected native observations via passive feed or explicit reviewed active request/stop plans; host supplies an authorized exclusive serial endpoint and model/software contract."

@@ -4,6 +4,7 @@
   "name": "whoop",
   "kind": "integration",
   "guide": "../../../docs/wearables/WHOOP.md",
+  "quickStart": {"task":"Review sleep, workouts and heart-rate variability","needs":"Authorize the wearer’s WHOOP account. Partner data needs a separate contract."},
   "routes": [
     {
       "kind": "cloud",

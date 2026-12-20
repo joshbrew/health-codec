@@ -2,15 +2,40 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#optical-sensors-and-nirs) · [Guide](../../../docs/optical/ARTINIS-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#optical-sensors-and-nirs) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/optical/ARTINIS-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Observed OxySoft/Brite LSL, gateway and scoped standard SNIRF**
+**Compare optical channels from an Artinis session.** Use an OxySoft or Brite LSL stream or open a compatible SNIRF recording.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Observed OxySoft/Brite LSL, gateway and scoped standard SNIRF
 
 Actual liblsl/browser path checked. Proprietary formats, direct radio/controls and current models remain gated.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Near-infrared measurements (NIRS)](#setup) | LSL feed · Core | Read, subscribe, collect samples |
+| [Near-infrared measurements (NIRS)](#option-1) | LSL feed · Core | Read, subscribe, collect samples |
+| [Near-infrared measurements (NIRS)](#option-2) | LSL feed · Node | Read, subscribe, collect samples |
+| [Near-infrared measurements (NIRS)](#option-3) | Recording or file · Core | Read, subscribe, collect samples |
+| [Near-infrared measurements (NIRS)](#option-4) | Recording or file · Node | Read, subscribe, collect samples |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read near-infrared measurements (NIRS) once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Wait for one batch](#wait-for-a-batch) · [Collect repeated batches](#record-numeric-samples-in-batches) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,60 +46,72 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · LSL feed · Recording or file. Expand the other options below for their setup and examples.
-
-### LSL feed · `artinisDevice`
+### Near-infrared measurements (NIRS) · LSL feed · `artinisDevice`
 
 #### Setup
 
-Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/optical/ARTINIS-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/optical/ARTINIS-AUDIT.md) as `setup`.
+[Find the connection settings and examples](../../../docs/optical/ARTINIS-AUDIT.md).
 
-`config` uses `ArtinisConfig { channels, uid }`. `options` uses `NirsDeviceOptions`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `config` | Choose the signals and settings supported by your model. Include `channels`, `uid`. |
+| `options` | Settings for this driver. `NirsDeviceOptions`. |
+| `setup` | The input for your inlet opener. Pass an empty object if your opener already knows which publisher to use. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ config, options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { artinisDevice } from 'health-codec/local/artinis';
 
-const sensor = artinisDevice(config, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ config, options, setup }) {
+  const sensor = artinisDevice(config, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getNirs();
 
-  const result = await device.getNirs();
-
-  if (result.status === 'ok') {
-    console.log(result.data.nirs);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `nirs`. Look for `channels`, `timestamps`, `sampleRateHz`. The connection closes after the read.
+
+**No data?** Check that the publisher is sending data and that its ID still matches. Restarting a publisher can change its ID.
+
 #### Readings and data fields
 
-| While connected | `artinisDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Near-infrared measurements (NIRS) | `device.getNirs()` | `'nirs'` | `result.data.nirs` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getNirs()` |
-| Stream names | `nirs` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `nirs` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -91,11 +128,35 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Near-infrared measurements (NIRS)** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+
+~~~js
+const recording = device.record('nirs', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**nirs** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('nirs', {
@@ -175,63 +236,82 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `artinisDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>artinisGatewayDevice · LSL feed · health-codec/local/artinis</summary>
+<a name="option-1"></a>
 
-### LSL feed · `artinisGatewayDevice`
+<details>
+<summary>Near-infrared measurements (NIRS) · LSL feed · Core · artinisGatewayDevice</summary>
+
+### Near-infrared measurements (NIRS) · LSL feed · `artinisGatewayDevice`
 
 #### Setup
 
-Supply `config`, `input` when creating the driver. See the [driver guide](../../../docs/optical/ARTINIS-AUDIT.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/optical/ARTINIS-AUDIT.md).
 
-`config` uses `ArtinisConfig { channels, uid }`. `input` uses `PinnedNirsGatewayOptions { gateway }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `config` | Choose the signals and settings supported by your model. Include `channels`, `uid`. |
+| `input` | The data or connection your app gives the driver. Include `gateway`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ config, input })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { artinisGatewayDevice } from 'health-codec/local/artinis';
 
-const sensor = artinisGatewayDevice(config, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ config, input }) {
+  const sensor = artinisGatewayDevice(config, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getNirs();
 
-  const result = await device.getNirs();
-
-  if (result.status === 'ok') {
-    console.log(result.data.nirs);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `nirs`. Look for `channels`, `timestamps`, `sampleRateHz`. The connection closes after the read.
+
+**No data?** Check that the publisher is sending data and that its ID still matches. Restarting a publisher can change its ID.
+
 #### Readings and data fields
 
-| While connected | `artinisGatewayDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Near-infrared measurements (NIRS) | `device.getNirs()` | `'nirs'` | `result.data.nirs` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getNirs()` |
-| Stream names | `nirs` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `close`, `read`, `clockCorrection` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `nirs` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -248,11 +328,35 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Near-infrared measurements (NIRS)** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+
+~~~js
+const recording = device.record('nirs', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**nirs** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('nirs', {
@@ -332,61 +436,82 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
 
+[API reference and types for `artinisGatewayDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>artinisDevice · LSL feed · health-codec-node/artinis</summary>
+<a name="option-2"></a>
 
-### LSL feed · `artinisDevice`
+<details>
+<summary>Near-infrared measurements (NIRS) · LSL feed · Node · artinisDevice</summary>
+
+### Near-infrared measurements (NIRS) · LSL feed · `artinisDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
 
-Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/optical/ARTINIS-AUDIT.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/optical/ARTINIS-AUDIT.md).
 
-`config` uses `ArtinisConfig { channels, uid }`. `options` uses `PinnedNirsDeviceOptions { native }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `config` | Choose the signals and settings supported by your model. Include `channels`, `uid`. |
+| `options` | Settings for this driver. Include `native`. |
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ config, options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { artinisDevice } from 'health-codec-node/artinis';
 
-const sensor = artinisDevice(config, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ config, options }) {
+  const sensor = artinisDevice(config, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getNirs();
 
-  const result = await device.getNirs();
-
-  if (result.status === 'ok') {
-    console.log(result.data.nirs);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `nirs`. Look for `channels`, `timestamps`, `sampleRateHz`. The connection closes after the read.
+
+**No data?** Check that the publisher is sending data and that its ID still matches. Restarting a publisher can change its ID.
+
 #### Readings and data fields
 
-| While connected | `artinisDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Near-infrared measurements (NIRS) | `device.getNirs()` | `'nirs'` | `result.data.nirs` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getNirs()` |
-| Stream names | `nirs` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `nirs` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -403,11 +528,35 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Near-infrared measurements (NIRS)** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+
+~~~js
+const recording = device.record('nirs', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**nirs** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('nirs', {
@@ -487,60 +636,81 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
 
+[API reference and types for `artinisDevice`](#api-3)
+
 </details>
 
-<details>
-<summary>artinisSnirfDevice · Recording or file · health-codec/files/artinis</summary>
+<a name="option-3"></a>
 
-### Recording or file · `artinisSnirfDevice`
+<details>
+<summary>Near-infrared measurements (NIRS) · Recording or file · Core · artinisSnirfDevice</summary>
+
+### Near-infrared measurements (NIRS) · Recording or file · `artinisSnirfDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/optical/ARTINIS-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/optical/ARTINIS-AUDIT.md) as `setup`.
+[Find the connection settings and examples](../../../docs/optical/ARTINIS-AUDIT.md).
 
-`options` uses `ArtinisSnirfOptions { expected }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `expected`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { artinisSnirfDevice } from 'health-codec/files/artinis';
 
-const sensor = artinisSnirfDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options, setup }) {
+  const sensor = artinisSnirfDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getNirs();
 
-  const result = await device.getNirs();
-
-  if (result.status === 'ok') {
-    console.log(result.data.nirs);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `nirs`. Look for `time`, `samples`, `measurements`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `artinisSnirfDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Near-infrared measurements (NIRS) | `device.getNirs()` | `'nirs'` | `result.data.nirs` | `time`, `samples`, `measurements`, `format`, `formatVersion` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getNirs()` |
-| Stream names | `nirs` |
 | `device.api` | `connection` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `nirs` | `time`, `samples`, `measurements`, `format`, `formatVersion` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -557,11 +727,55 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Near-infrared measurements (NIRS)** · Choose one file and data block. Check the first measurement’s source, detector and wavelength. Extract column zero from each row and keep its file-relative times. This example accepts seconds or milliseconds.
+
+~~~js
+const recording = device.record('nirs', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const [rows, columns] = data.samples.shape;
+    if (!rows || !columns) return;
+    const scale = data.time.unit === 's' ? 1000 : 1;
+    if (!['s', 'ms'].includes(data.time.unit)) {
+      throw new Error('Check the SNIRF time unit');
+    }
+
+    const values = new Float64Array(rows);
+    for (let i = 0; i < rows; i++) {
+      values[i] = data.samples.values[i * columns];
+    }
+
+    return {
+      clockId: 'snirf-file',
+      timestampsMs: Float64Array.from(data.time.values, t => t * scale),
+      channels: [{ key: 'measurement-1', values }],
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**nirs** · Choose one file and data block. Check the first measurement’s source, detector and wavelength. Extract column zero from each row and keep its file-relative times. This example accepts seconds or milliseconds.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('nirs', {
@@ -659,60 +873,80 @@ if (end.reason === 'error') throw end.error;
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `artinisSnirfDevice`](#api-4)
+
 </details>
 
-<details>
-<summary>artinisSnirfDevice · Recording or file · health-codec-node/artinis/snirf</summary>
+<a name="option-4"></a>
 
-### Recording or file · `artinisSnirfDevice`
+<details>
+<summary>Near-infrared measurements (NIRS) · Recording or file · Node · artinisSnirfDevice</summary>
+
+### Near-infrared measurements (NIRS) · Recording or file · `artinisSnirfDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node` requires h5wasm@0.10.3 and the selected SNIRF file.
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/optical/ARTINIS-AUDIT.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/optical/ARTINIS-AUDIT.md).
 
-`options` uses `ArtinisSnirfFileOptions { path, expected }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `path`, `expected`. |
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { artinisSnirfDevice } from 'health-codec-node/artinis/snirf';
 
-const sensor = artinisSnirfDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = artinisSnirfDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getNirs();
 
-  const result = await device.getNirs();
-
-  if (result.status === 'ok') {
-    console.log(result.data.nirs);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `nirs`. Look for `time`, `samples`, `measurements`. The connection closes after the read.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `artinisSnirfDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Near-infrared measurements (NIRS) | `device.getNirs()` | `'nirs'` | `result.data.nirs` | `time`, `samples`, `measurements`, `format`, `formatVersion` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getNirs()` |
-| Stream names | `nirs` |
 | `device.api` | `connection` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `nirs` | `time`, `samples`, `measurements`, `format`, `formatVersion` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -729,11 +963,55 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Near-infrared measurements (NIRS)** · Choose one file and data block. Check the first measurement’s source, detector and wavelength. Extract column zero from each row and keep its file-relative times. This example accepts seconds or milliseconds.
+
+~~~js
+const recording = device.record('nirs', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const [rows, columns] = data.samples.shape;
+    if (!rows || !columns) return;
+    const scale = data.time.unit === 's' ? 1000 : 1;
+    if (!['s', 'ms'].includes(data.time.unit)) {
+      throw new Error('Check the SNIRF time unit');
+    }
+
+    const values = new Float64Array(rows);
+    for (let i = 0; i < rows; i++) {
+      values[i] = data.samples.values[i * columns];
+    }
+
+    return {
+      clockId: 'snirf-file',
+      timestampsMs: Float64Array.from(data.time.values, t => t * scale),
+      channels: [{ key: 'measurement-1', values }],
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**nirs** · Choose one file and data block. Check the first measurement’s source, detector and wavelength. Extract column zero from each row and keep its file-relative times. This example accepts seconds or milliseconds.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('nirs', {
@@ -830,6 +1108,8 @@ if (end.reason === 'error') throw end.error;
 3. For the complete readings example, leave the loop with `break` and await the final write.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
+[API reference and types for `artinisSnirfDevice`](#api-5)
 
 </details>
 
@@ -873,3 +1153,285 @@ Five final regressions supplement the34route/regression checks:accessor/unknown-
 The final end-to-end proof uses an installed browser's real module workers,origin-bound authenticated WebSocket gateway and an actual isolated liblsl inlet fed by an original synthetic outlet. Exact double64 values,zeros,NaN/Infinity,unselected channels,XML and native timestamps survive;setup and idle add zero waveform pulls. Source correction stays separate clock evidence. Client disconnect is followed by acknowledged native cleanup. This closes the earlier Node-worker embedding gap without claiming physical vendor acceptance. The native library and optional HDF5 backend are loaded only by explicitly chosen runtime routes;core/import/construction remain inert.
 
 Core/Node strict hints,registry/ownership pointers,package archives and offline installs without optional backends cover the public boundaries. Shared SNIRF setup/selection/error identity is reused by Artinis and OBELAB. No backend binaries,source credentials or vendor artifacts are packaged. Priority7 advances to NIRx;remaining contracts stay in the tracked follow-up queue.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Near-infrared measurements (NIRS) · LSL feed · Core · artinisDevice
+
+`health-codec/local/artinis` · [Type declarations](../../../dist/local/artinis.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `artinisDevice(config, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getNirs()` | `result.data.nirs` |
+| `device.subscribe('nirs', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('nirs')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('nirs', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof artinisDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  config: Parameters<typeof artinisDevice>[0];
+  options: Parameters<typeof artinisDevice>[1];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ config, options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof artinisDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getNirs']>;
+type Reply = Awaited<ReturnType<Device['getNirs']>>;
+type NirsData = typeof result.data.nirs;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Near-infrared measurements (NIRS) · LSL feed · Core · artinisGatewayDevice</summary>
+
+`health-codec/local/artinis` · [Type declarations](../../../dist/local/artinis.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `artinisGatewayDevice(config, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getNirs()` | `result.data.nirs` |
+| `device.subscribe('nirs', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('nirs')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('nirs', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `close`, `read`, `clockCorrection` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  config: Parameters<typeof artinisGatewayDevice>[0];
+  input: Parameters<typeof artinisGatewayDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ config, input }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof artinisGatewayDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getNirs']>;
+type Reply = Awaited<ReturnType<Device['getNirs']>>;
+type NirsData = typeof result.data.nirs;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>Near-infrared measurements (NIRS) · LSL feed · Node · artinisDevice</summary>
+
+`health-codec-node/artinis` · [Type declarations](../../../../health-codec-node/src/artinis.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `artinisDevice(config, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getNirs()` | `result.data.nirs` |
+| `device.subscribe('nirs', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('nirs')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('nirs', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  config: Parameters<typeof artinisDevice>[0];
+  options: Parameters<typeof artinisDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ config, options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof artinisDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getNirs']>;
+type Reply = Awaited<ReturnType<Device['getNirs']>>;
+type NirsData = typeof result.data.nirs;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-4"></a>
+
+<details>
+<summary>Near-infrared measurements (NIRS) · Recording or file · Core · artinisSnirfDevice</summary>
+
+`health-codec/files/artinis` · [Type declarations](../../../dist/files/artinis.d.ts) · [Setup example](#option-3)
+
+| Call | What you get |
+| --- | --- |
+| `artinisSnirfDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getNirs()` | `result.data.nirs` |
+| `device.subscribe('nirs', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('nirs')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('nirs', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof artinisSnirfDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  options: Parameters<typeof artinisSnirfDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof artinisSnirfDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getNirs']>;
+type Reply = Awaited<ReturnType<Device['getNirs']>>;
+type NirsData = typeof result.data.nirs;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-5"></a>
+
+<details>
+<summary>Near-infrared measurements (NIRS) · Recording or file · Node · artinisSnirfDevice</summary>
+
+`health-codec-node/artinis/snirf` · [Type declarations](../../../../health-codec-node/src/artinis-snirf.d.ts) · [Setup example](#option-4)
+
+| Call | What you get |
+| --- | --- |
+| `artinisSnirfDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getNirs()` | `result.data.nirs` |
+| `device.subscribe('nirs', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('nirs')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('nirs', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof artinisSnirfDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof artinisSnirfDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getNirs']>;
+type Reply = Awaited<ReturnType<Device['getNirs']>>;
+type NirsData = typeof result.data.nirs;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>

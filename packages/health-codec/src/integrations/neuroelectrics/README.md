@@ -2,15 +2,42 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Enobio/Starstim EASY/NEDF, selected NIC TCP and LSL**
+**Inspect EEG and markers from Enobio or Starstim.** Open an EASY or NEDF recording, or enable a supported network or LSL feed in the recording software.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Enobio/Starstim EASY/NEDF, selected NIC TCP and LSL
 
 Vendor recording references, actual C-outlet/inlet and browser/HTTP proofs. Physical/current NIC and vendor runtime acceptance pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Brain activity (EEG)](#setup) | Recording or file · Core | Read, subscribe, collect samples |
+| [Brain activity (EEG)](#option-1) | Network feed · Core | Read, subscribe, collect samples |
+| [Brain activity (EEG)](#option-2) | Network feed · Node | Read, subscribe, collect samples |
+| [Your selected channels](#option-3) | LSL feed · Core | Read, subscribe, save messages |
+| [Your selected channels](#option-4) | LSL feed · Node | Read, subscribe, save messages |
+| [Brain activity (EEG)](#option-5) | Recording or file · Core | Read, subscribe, collect samples |
+| [Brain activity (EEG)](#option-6) | Recording or file · Node | Read, subscribe, collect samples |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read brain activity (EEG) once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Wait for one batch](#wait-for-a-batch) · [Collect repeated batches](#record-numeric-samples-in-batches) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,60 +48,74 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Recording or file · Network feed · LSL feed. Expand the other options below for their setup and examples.
-
-### Recording or file · `neuroelectricsDevice`
+### Brain activity (EEG) · Recording or file · `neuroelectricsDevice`
 
 #### Setup
 
-Supply `layout`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) as `setup`.
+[Find the connection settings and examples](../../../docs/eeg/NEUROELECTRICS-AUDIT.md).
 
-`layout` uses `NeuroelectricsLayout { eeg }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `layout` | Column order and channel definitions for the incoming data. Include `eeg`. |
+| `options` | Settings for this driver. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ layout, options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { neuroelectricsDevice } from 'health-codec/local/neuroelectrics';
 
-const sensor = neuroelectricsDevice(layout, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ layout, options, setup }) {
+  const sensor = neuroelectricsDevice(layout, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getEeg();
 
-  const result = await device.getEeg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.eeg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `eeg`. Look for `channels`, `timestampsMs`, `sampleRateHz`. The connection closes after the read.
+
+To try events, change `device.getEeg()` to `device.getEvents()` in the task. Look under `result.data.events`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `neuroelectricsDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `channels`, `timestampsMs`, `sampleRateHz`, `unit` |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `length` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()`, `getEvents()` |
-| Stream names | `eeg`, `events` |
 | `device.api` | `readEasy`, `readInfo`, `eeg`, `motion`, `events` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg` | `channels`, `timestampsMs`, `sampleRateHz`, `unit` |
-| `events` | `length` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -93,11 +134,49 @@ if (end.reason === 'error') throw end.error;
 
 To switch signals, choose another enabled stream name from the table and use its fields. Stop the first reader before switching on a shared connection.
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Brain activity (EEG)** · Keep the file timestamps and use the column numbers as channel keys.
+
+~~~js
+const recording = device.record('eeg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    if (!data.timestampsMs.length) return;
+
+    return {
+      clockId: 'easy-file',
+      timestampsMs: data.timestampsMs,
+      channels: data.channels.map(channel => ({
+        key: String(channel.column),
+        unit: channel.unit,
+        values: channel.values,
+      })),
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**eeg** · Keep the file timestamps and use the column numbers as channel keys.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('eeg', {
@@ -189,22 +268,32 @@ if (end.reason === 'error') throw end.error;
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `neuroelectricsDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>neuroelectricsTcpSourceDevice · Network feed · health-codec/local/neuroelectrics/tcp</summary>
+<a name="option-1"></a>
 
-### Network feed · `neuroelectricsTcpSourceDevice`
+<details>
+<summary>Brain activity (EEG) · Network feed · Core · neuroelectricsTcpSourceDevice</summary>
+
+### Brain activity (EEG) · Network feed · `neuroelectricsTcpSourceDevice`
 
 #### Setup
 
-Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) as `setup`.
+[Find the connection settings and examples](../../../docs/eeg/NEUROELECTRICS-AUDIT.md).
 
-`input` uses `NeuroelectricsTcpLayout { eeg, markers, sampleRateHz }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `eeg`, `markers`, `sampleRateHz`. |
+| `options` | Settings for this driver. |
+| `setup` | The connection settings your network reader needs to reach the sender. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input, options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -212,42 +301,52 @@ import {
   neuroelectricsTcpSourceDevice,
 } from 'health-codec/local/neuroelectrics/tcp';
 
-const sensor = neuroelectricsTcpSourceDevice(input, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input, options, setup }) {
+  const sensor = neuroelectricsTcpSourceDevice(input, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getEeg();
 
-  const result = await device.getEeg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.eeg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `eeg`. Look for `channels`, `sampleRateHz`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `neuroelectricsTcpSourceDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `firstSample` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()` |
-| Stream names | `eeg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `firstSample` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -264,11 +363,50 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Brain activity (EEG)** · The first sample index and rate give elapsed milliseconds on this recording’s clock. Use channel indices as stable keys. Preserve original packets for calibration or loss information.
+
+~~~js
+const recording = device.record('eeg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    if (!data.sampleCount) return;
+
+    return {
+      clockId: data.clockId,
+      startTimeMs: data.firstSample * 1000 / data.sampleRateHz,
+      sampleRateHz: data.sampleRateHz,
+      channels: data.channels.map(channel => ({
+        key: String(channel.channelIndex),
+        unit: data.unit,
+        values: channel.values,
+      })),
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**eeg** · The first sample index and rate give elapsed milliseconds on this recording’s clock. Use channel indices as stable keys. Preserve original packets for calibration or loss information.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('eeg', {
@@ -362,20 +500,33 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. For the complete readings example, leave the loop with `break` and await the final write.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `neuroelectricsTcpSourceDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>neuroelectricsTcpDevice · Network feed · health-codec-node/neuroelectrics/tcp</summary>
+<a name="option-2"></a>
 
-### Network feed · `neuroelectricsTcpDevice`
+<details>
+<summary>Brain activity (EEG) · Network feed · Node · neuroelectricsTcpDevice</summary>
+
+### Brain activity (EEG) · Network feed · `neuroelectricsTcpDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node`.
 
-Supply `layout`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/eeg/NEUROELECTRICS-AUDIT.md).
 
-`layout` uses `NeuroelectricsTcpLayout { eeg, markers, sampleRateHz }`. `options` uses `NeuroelectricsTcpNativeOptions { host, port, source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `layout` | Column order and channel definitions for the incoming data. Include `eeg`, `markers`, `sampleRateHz`. |
+| `options` | Settings for this driver. Include `host`, `port`, `source`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ layout, options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -383,42 +534,52 @@ import {
   neuroelectricsTcpDevice,
 } from 'health-codec-node/neuroelectrics/tcp';
 
-const sensor = neuroelectricsTcpDevice(layout, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ layout, options }) {
+  const sensor = neuroelectricsTcpDevice(layout, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEeg();
 
-  const result = await device.getEeg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.eeg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `eeg`. Look for `channels`, `sampleRateHz`, `unit`. The connection closes after the read.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `neuroelectricsTcpDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `firstSample` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()` |
-| Stream names | `eeg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `stats`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `firstSample` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -435,11 +596,50 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Brain activity (EEG)** · The first sample index and rate give elapsed milliseconds on this recording’s clock. Use channel indices as stable keys. Preserve original packets for calibration or loss information.
+
+~~~js
+const recording = device.record('eeg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    if (!data.sampleCount) return;
+
+    return {
+      clockId: data.clockId,
+      startTimeMs: data.firstSample * 1000 / data.sampleRateHz,
+      sampleRateHz: data.sampleRateHz,
+      channels: data.channels.map(channel => ({
+        key: String(channel.channelIndex),
+        unit: data.unit,
+        values: channel.values,
+      })),
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**eeg** · The first sample index and rate give elapsed milliseconds on this recording’s clock. Use channel indices as stable keys. Preserve original packets for calibration or loss information.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('eeg', {
@@ -533,18 +733,32 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. For the complete readings example, leave the loop with `break` and await the final write.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `neuroelectricsTcpDevice`](#api-3)
+
 </details>
 
-<details>
-<summary>neuroelectricsLslSourceDevice · LSL feed · health-codec/local/neuroelectrics/lsl</summary>
+<a name="option-3"></a>
 
-### LSL feed · `neuroelectricsLslSourceDevice`
+<details>
+<summary>Your selected channels · LSL feed · Core · neuroelectricsLslSourceDevice</summary>
+
+### Choose a reading · LSL feed · `neuroelectricsLslSourceDevice`
 
 #### Setup
 
-Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/eeg/NEUROELECTRICS-AUDIT.md).
 
-`input` uses `NeuroelectricsLslConfig { uid, sourceId, channels, kind, unit }`. `options` uses `NeuroelectricsLslOptions`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `uid`, `sourceId`, `channels`, `kind`, `unit`. |
+| `options` | Settings for this driver. `NeuroelectricsLslOptions`. |
+| `setup` | The input for your inlet opener. Pass an empty object if your opener already knows which publisher to use. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input, options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -552,44 +766,63 @@ import {
   neuroelectricsLslSourceDevice,
 } from 'health-codec/local/neuroelectrics/lsl';
 
-const sensor = neuroelectricsLslSourceDevice(input, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input, options, setup, metric, request }) {
+  const sensor = neuroelectricsLslSourceDevice(input, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ input, options, setup, metric, request })`.
+
+**No data?** Check that the publisher is sending data and that its ID still matches. Restarting a publisher can change its ID.
+
 #### Readings and data fields
 
-| While connected | `neuroelectricsLslSourceDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Choose one NIC outlet by UID and declare its channel order and units. Keep the LSL timestamps with the samples.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `close` |
 
-Choose one NIC outlet by UID and declare its channel order and units. Keep the LSL timestamps with the samples. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -689,20 +922,35 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
 
+[API reference and types for `neuroelectricsLslSourceDevice`](#api-4)
+
 </details>
 
-<details>
-<summary>neuroelectricsLslDevice · LSL feed · health-codec-node/neuroelectrics/lsl</summary>
+<a name="option-4"></a>
 
-### LSL feed · `neuroelectricsLslDevice`
+<details>
+<summary>Your selected channels · LSL feed · Node · neuroelectricsLslDevice</summary>
+
+### Choose a reading · LSL feed · `neuroelectricsLslDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
 
-Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/eeg/NEUROELECTRICS-AUDIT.md).
 
-`config` uses `NeuroelectricsLslConfig { uid, sourceId, channels, kind, unit }`. `options` uses `NeuroelectricsLslNativeOptions { source, libraryPath }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `config` | Choose the signals and settings supported by your model. Include `uid`, `sourceId`, `channels`, `kind`, `unit`. |
+| `options` | Settings for this driver. Include `source`, `libraryPath`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ config, options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -710,44 +958,63 @@ import {
   neuroelectricsLslDevice,
 } from 'health-codec-node/neuroelectrics/lsl';
 
-const sensor = neuroelectricsLslDevice(config, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ config, options, metric, request }) {
+  const sensor = neuroelectricsLslDevice(config, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ config, options, metric, request })`.
+
+**No data?** Check that the publisher is sending data and that its ID still matches. Restarting a publisher can change its ID.
+
 #### Readings and data fields
 
-| While connected | `neuroelectricsLslDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Choose one NIC outlet by UID and declare its channel order and units. Keep the LSL timestamps with the samples.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
 
-Choose one NIC outlet by UID and declare its channel order and units. Keep the LSL timestamps with the samples. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -847,20 +1114,33 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
 
+[API reference and types for `neuroelectricsLslDevice`](#api-5)
+
 </details>
 
-<details>
-<summary>neuroelectricsNedfDevice · Recording or file · health-codec/files/neuroelectrics-nedf</summary>
+<a name="option-5"></a>
 
-### Recording or file · `neuroelectricsNedfDevice`
+<details>
+<summary>Brain activity (EEG) · Recording or file · Core · neuroelectricsNedfDevice</summary>
+
+### Brain activity (EEG) · Recording or file · `neuroelectricsNedfDevice`
 
 #### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `settings` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) as `setup`.
+[Find the connection settings and examples](../../../docs/eeg/NEUROELECTRICS-AUDIT.md).
 
-`settings` uses `{ source }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `settings` | Settings for this device. Include `source`. |
+| `setup` | The input your file opener expects, such as a selected file. Use an empty object if the opener already has the file. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ settings, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -868,43 +1148,55 @@ import {
   neuroelectricsNedfDevice,
 } from 'health-codec/files/neuroelectrics-nedf';
 
-const sensor = neuroelectricsNedfDevice(settings);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ settings, setup }) {
+  const sensor = neuroelectricsNedfDevice(settings);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getEeg();
 
-  const result = await device.getEeg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.eeg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `eeg`. Look for `channels`, `sampleRateHz`, `unit`. The connection closes after the read.
+
+To try events, change `device.getEeg()` to `device.getEvents()` in the task. Look under `result.data.events`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `neuroelectricsNedfDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `firstSample` |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `length` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()`, `getEvents()` |
-| Stream names | `eeg`, `events` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `headerBytes`, `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `firstSample` |
-| `events` | `length` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -923,11 +1215,50 @@ if (end.reason === 'error') throw end.error;
 
 To switch signals, choose another enabled stream name from the table and use its fields. Stop the first reader before switching on a shared connection.
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Brain activity (EEG)** · The first sample index and rate give elapsed milliseconds on this recording’s clock. Use channel indices as stable keys. Preserve original packets for calibration or loss information.
+
+~~~js
+const recording = device.record('eeg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    if (!data.sampleCount) return;
+
+    return {
+      clockId: data.clockId,
+      startTimeMs: data.firstSample * 1000 / data.sampleRateHz,
+      sampleRateHz: data.sampleRateHz,
+      channels: data.channels.map(channel => ({
+        key: String(channel.channelIndex),
+        unit: data.unit,
+        values: channel.values,
+      })),
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**eeg** · The first sample index and rate give elapsed milliseconds on this recording’s clock. Use channel indices as stable keys. Preserve original packets for calibration or loss information.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('eeg', {
@@ -1022,20 +1353,32 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
+[API reference and types for `neuroelectricsNedfDevice`](#api-6)
+
 </details>
 
-<details>
-<summary>neuroelectricsNedfFileDevice · Recording or file · health-codec-node/neuroelectrics/nedf</summary>
+<a name="option-6"></a>
 
-### Recording or file · `neuroelectricsNedfFileDevice`
+<details>
+<summary>Brain activity (EEG) · Recording or file · Node · neuroelectricsNedfFileDevice</summary>
+
+### Brain activity (EEG) · Recording or file · `neuroelectricsNedfFileDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node`.
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/eeg/NEUROELECTRICS-AUDIT.md).
 
-`options` uses `NeuroelectricsNedfFileOptions { source, path }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `source`, `path`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -1043,43 +1386,55 @@ import {
   neuroelectricsNedfFileDevice,
 } from 'health-codec-node/neuroelectrics/nedf';
 
-const sensor = neuroelectricsNedfFileDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = neuroelectricsNedfFileDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEeg();
 
-  const result = await device.getEeg();
-
-  if (result.status === 'ok') {
-    console.log(result.data.eeg);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `eeg`. Look for `channels`, `sampleRateHz`, `unit`. The connection closes after the read.
+
+To try events, change `device.getEeg()` to `device.getEvents()` in the task. Look under `result.data.events`.
+
+**No data?** Check the file format and channel names. A file reader stops at the end. Reopen the file to replay it.
+
 #### Readings and data fields
 
-| While connected | `neuroelectricsNedfFileDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Brain activity (EEG) | `device.getEeg()` | `'eeg'` | `result.data.eeg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `firstSample` |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `length` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEeg()`, `getEvents()` |
-| Stream names | `eeg`, `events` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `headerBytes`, `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `eeg` | `channels`, `sampleRateHz`, `unit`, `sampleCount`, `firstSample` |
-| `events` | `length` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -1098,11 +1453,50 @@ if (end.reason === 'error') throw end.error;
 
 To switch signals, choose another enabled stream name from the table and use its fields. Stop the first reader before switching on a shared connection.
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Brain activity (EEG)** · The first sample index and rate give elapsed milliseconds on this recording’s clock. Use channel indices as stable keys. Preserve original packets for calibration or loss information.
+
+~~~js
+const recording = device.record('eeg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    if (!data.sampleCount) return;
+
+    return {
+      clockId: data.clockId,
+      startTimeMs: data.firstSample * 1000 / data.sampleRateHz,
+      sampleRateHz: data.sampleRateHz,
+      channels: data.channels.map(channel => ({
+        key: String(channel.channelIndex),
+        unit: data.unit,
+        values: channel.values,
+      })),
+    };
+  },
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**eeg** · The first sample index and rate give elapsed milliseconds on this recording’s clock. Use channel indices as stable keys. Preserve original packets for calibration or loss information.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('eeg', {
@@ -1196,6 +1590,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. For the complete readings example, leave the loop with `break` and await the final write.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
+[API reference and types for `neuroelectricsNedfFileDevice`](#api-7)
 
 </details>
 
@@ -1364,3 +1760,420 @@ SDK and MatNIC wire contracts; SDEEG schema; excluded NEDF mode/variant extensio
 and actual NIC/model/firmware/OS, calibration, clocks, sustained throughput and
 device/account acceptance. Physical/live-account acceptance remains priority 1,
 last. The next priority-6 target is SMARTING, then ProComp and HeartMath.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Brain activity (EEG) · Recording or file · Core · neuroelectricsDevice
+
+`health-codec/local/neuroelectrics` · [Type declarations](../../../dist/local/neuroelectrics.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `neuroelectricsDevice(layout, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `await device.getEvents()` | `result.data.events` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('eeg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('eeg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('eeg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `readEasy`, `readInfo`, `eeg`, `motion`, `events` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof neuroelectricsDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  layout: Parameters<typeof neuroelectricsDevice>[0];
+  options: Parameters<typeof neuroelectricsDevice>[1];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ layout, options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof neuroelectricsDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEeg']>;
+type Reply = Awaited<ReturnType<Device['getEeg']>>;
+type EegData = typeof result.data.eeg;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'eeg'
+  | 'events'
+>['data'];
+
+type Native = Device['api'];
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Brain activity (EEG) · Network feed · Core · neuroelectricsTcpSourceDevice</summary>
+
+`health-codec/local/neuroelectrics/tcp` · [Type declarations](../../../dist/local/neuroelectrics-tcp.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `neuroelectricsTcpSourceDevice(input, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `device.subscribe('eeg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('eeg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('eeg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof neuroelectricsTcpSourceDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  input: Parameters<typeof neuroelectricsTcpSourceDevice>[0];
+  options: Parameters<typeof neuroelectricsTcpSourceDevice>[1];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input, options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof neuroelectricsTcpSourceDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEeg']>;
+type Reply = Awaited<ReturnType<Device['getEeg']>>;
+type EegData = typeof result.data.eeg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>Brain activity (EEG) · Network feed · Node · neuroelectricsTcpDevice</summary>
+
+`health-codec-node/neuroelectrics/tcp` · [Type declarations](../../../../health-codec-node/src/neuroelectrics-tcp.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `neuroelectricsTcpDevice(layout, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `device.subscribe('eeg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('eeg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('eeg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  layout: Parameters<typeof neuroelectricsTcpDevice>[0];
+  options: Parameters<typeof neuroelectricsTcpDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ layout, options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof neuroelectricsTcpDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEeg']>;
+type Reply = Awaited<ReturnType<Device['getEeg']>>;
+type EegData = typeof result.data.eeg;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-4"></a>
+
+<details>
+<summary>Your selected channels · LSL feed · Core · neuroelectricsLslSourceDevice</summary>
+
+`health-codec/local/neuroelectrics/lsl` · [Type declarations](../../../dist/local/neuroelectrics-lsl.d.ts) · [Setup example](#option-3)
+
+| Call | What you get |
+| --- | --- |
+| `neuroelectricsLslSourceDevice(input, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof neuroelectricsLslSourceDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  input: Parameters<typeof neuroelectricsLslSourceDevice>[0];
+  options: Parameters<typeof neuroelectricsLslSourceDevice>[1];
+  setup: Settings;
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input, options, setup, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof neuroelectricsLslSourceDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-5"></a>
+
+<details>
+<summary>Your selected channels · LSL feed · Node · neuroelectricsLslDevice</summary>
+
+`health-codec-node/neuroelectrics/lsl` · [Type declarations](../../../../health-codec-node/src/neuroelectrics-lsl.d.ts) · [Setup example](#option-4)
+
+| Call | What you get |
+| --- | --- |
+| `neuroelectricsLslDevice(config, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  config: Parameters<typeof neuroelectricsLslDevice>[0];
+  options: Parameters<typeof neuroelectricsLslDevice>[1];
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ config, options, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof neuroelectricsLslDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-6"></a>
+
+<details>
+<summary>Brain activity (EEG) · Recording or file · Core · neuroelectricsNedfDevice</summary>
+
+`health-codec/files/neuroelectrics-nedf` · [Type declarations](../../../dist/files/neuroelectrics-nedf.d.ts) · [Setup example](#option-5)
+
+| Call | What you get |
+| --- | --- |
+| `neuroelectricsNedfDevice(settings)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `await device.getEvents()` | `result.data.events` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('eeg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('eeg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('eeg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `headerBytes`, `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof neuroelectricsNedfDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  settings: Parameters<typeof neuroelectricsNedfDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ settings, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof neuroelectricsNedfDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEeg']>;
+type Reply = Awaited<ReturnType<Device['getEeg']>>;
+type EegData = typeof result.data.eeg;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'eeg'
+  | 'events'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-7"></a>
+
+<details>
+<summary>Brain activity (EEG) · Recording or file · Node · neuroelectricsNedfFileDevice</summary>
+
+`health-codec-node/neuroelectrics/nedf` · [Type declarations](../../../../health-codec-node/src/neuroelectrics-nedf.d.ts) · [Setup example](#option-6)
+
+| Call | What you get |
+| --- | --- |
+| `neuroelectricsNedfFileDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEeg()` | `result.data.eeg` |
+| `await device.getEvents()` | `result.data.events` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('eeg', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('eeg')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('eeg', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `headerBytes`, `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof neuroelectricsNedfFileDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof neuroelectricsNedfFileDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEeg']>;
+type Reply = Awaited<ReturnType<Device['getEeg']>>;
+type EegData = typeof result.data.eeg;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'eeg'
+  | 'events'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>

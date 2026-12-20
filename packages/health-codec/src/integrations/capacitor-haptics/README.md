@@ -2,15 +2,28 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/CAPACITOR-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/haptics/CAPACITOR-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Explicit Capacitor plugin → six audited native APIs**
+**Add feedback to a button in a mobile app.** Install the Capacitor Haptics plugin, sync the native app and pass the plugin instance.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Explicit Capacitor plugin → six audited native APIs
 
 Published SDK/type and synthetic lifecycle checks. Host native build and physical output pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Check the device before sending feedback](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -18,17 +31,20 @@ npm install ./release/health-codec-0.1.0.tgz
 
 Connect the Capacitor Haptics plugin in the native app and supply the plugin instance.
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Device status and controls · `capacitorHapticsDevice`
+### Profile or device status · Device status and controls · `capacitorHapticsDevice`
 
 #### Setup
 
-Supply `input` when creating the driver. See the [driver guide](../../../docs/haptics/CAPACITOR-HAPTICS.md) for the accepted values. Pass the [connection or input settings](../../../docs/haptics/CAPACITOR-HAPTICS.md) as `setup` (`CapacitorHapticsSetup`).
+[Find the connection settings and examples](../../../docs/haptics/CAPACITOR-HAPTICS.md).
 
-`input` uses `CapacitorHapticsOptions { targetUserId, connectionId }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `targetUserId`, `connectionId`. |
+| `setup` | The value passed to the connection function when the driver starts. `CapacitorHapticsSetup`. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
@@ -36,50 +52,60 @@ import {
   capacitorHapticsDevice,
 } from 'health-codec/local/capacitor-haptics';
 
-const sensor = capacitorHapticsDevice(input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input, setup }) {
+  const sensor = capacitorHapticsDevice(input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `auditedPluginVersion`, `methods`, `capabilities`. The connection closes after the read.
+
+**No data?** Check the selected source and permissions. Print `device.capabilities()` inside the task to see which requests are available.
+
 #### Readings and data fields
 
-| While connected | `capacitorHapticsDevice` |
+| Reading | Read once | Where to find it | Data fields |
+| --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `result.data.profile` | `auditedPluginVersion`, `methods`, `capabilities`, `selection` |
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | Commands | `device.command('play', input)`, `device.command('selectionStart')`, `device.command('selectionChanged')`, `device.command('selectionEnd')` |
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `play`, `selectionStart`, `selectionChanged`, `selectionEnd`, `close`, `stats` |
 
-| Metric | Fields inside `result.data[metric]` |
-| --- | --- |
-| `profile` | `auditedPluginVersion`, `methods`, `capabilities`, `selection` |
+</details>
 
 #### Cleanup
 
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 2. Stop active output using the control supported by this device before closing the app.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `capacitorHapticsDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -177,3 +203,60 @@ Direct `.api.plugin` calls bypass the adapter's lifecycle,selection bookkeeping,
 No phone simulator,Android/iOS native build,hardware output or physical cancellation is verified by these software tests. Native build,app-state,device/platform settings,latency and output behavior remain priority1,last. Apple,Android/Wear,Windows and Meta/OpenXR remain separately queued routes.
 
 [Integration ownership](integration.json) · [Queue](../../../../../docs/health-codec-priority-queue.md)
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Profile or device status · Device status and controls · Core · capacitorHapticsDevice
+
+`health-codec/local/capacitor-haptics` · [Type declarations](../../../dist/local/capacitor-haptics.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `capacitorHapticsDevice(input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Settings use `CapacitorHapticsSetup`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.command('play', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('selectionStart')` | Check `status` before using the command’s `data`. |
+| `await device.command('selectionChanged')` | Check `status` before using the command’s `data`. |
+| `await device.command('selectionEnd')` | Check `status` before using the command’s `data`. |
+| `device.api` | Driver members · `connection` |
+| `device.api.connection()` | Connection members · `profile`, `play`, `selectionStart`, `selectionChanged`, `selectionEnd`, `close`, `stats` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof capacitorHapticsDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  input: Parameters<typeof capacitorHapticsDevice>[0];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof capacitorHapticsDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+~~~

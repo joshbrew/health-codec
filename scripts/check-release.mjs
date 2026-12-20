@@ -31,7 +31,7 @@ const source = createSource({targetUserId:'sample',connectionId:'test',deviceId:
 if (typeof createOuraProvider !== 'function' || source.deviceId !== 'test') throw Error('Missing provider or source');
 const health = createHealthApi({strap:heartRateDevice()});
 const strap = health.device('strap');
-function checkTypes() {
+  async function checkTypes() {
   strap.subscribe('heartRate', {
     onData(measurement, reading) {
       const bpm: number = measurement.hr;
@@ -44,6 +44,8 @@ function checkTypes() {
     onBatch(batch) { const times: Float64Array = batch.timestampsMs; }
   });
   const sample: number = recording.latest(1).channels[0].values[0];
+    const batch = await recording.getBatch(5, { maxWaitMs: 1000 });
+    if (batch) { const times: Float64Array = batch.timestampsMs; }
   // @ts-expect-error The Bluetooth heart-rate strap cannot stream EEG.
   strap.record('eeg');
 }
@@ -51,10 +53,24 @@ await health.close();`;
   writeFileSync(join(cwd,'example.ts'),code);
   run(join(root,'packages/health-codec/node_modules/typescript/bin/tsc'),'--strict','--target','es2022','--module','nodenext','example.ts');
   run('example.js');
-  for (const demo of ['replay-eeg', 'sleep-report', 'compare-signals']) {
+  for (const demo of ['replay-eeg', 'sleep-report', 'compare-signals', 'get-batches']) {
     run(join(cwd, 'node_modules/health-codec/examples/apps', demo + '.mjs'));
   }
   install('health-codec','health-codec-node','health-codec-zepp');
+  // Run the same two blocks a reader copies, without a network request or hardware.
+  for (const [id, expected] of [
+    ['oura', 'demo-night'],
+    ['zepp', 'current: 72'],
+    ['empatica', '70, 71, 72'],
+  ]) {
+    const page = readFileSync(join(root, 'packages/health-codec/src/integrations', id, 'README.md'), 'utf8');
+    const blocks = [...page.matchAll(/^~~~(?:js|javascript)\r?\n([\s\S]*?)^~~~/gm)];
+    assert(blocks[1][1].includes('await runSensor('), id);
+    writeFileSync(join(cwd, 'sensor.mjs'), blocks[0][1] + '\n' + blocks[1][1]);
+    const output = execFileSync(process.execPath, ['sensor.mjs'], { cwd, encoding: 'utf8' });
+    assert(output.includes(expected), id + ' quick start output: ' + output);
+    console.log(id, 'quick start passed');
+  }
   for (const example of ['lsl-eeg', 'brainflow-eeg', 'live-heart-rate']) {
     run('--input-type=module','-e', "import './node_modules/health-codec/examples/apps/" + example + ".mjs'");
   }

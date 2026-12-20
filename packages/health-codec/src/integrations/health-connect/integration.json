@@ -4,6 +4,7 @@
   "name": "Android Health Connect",
   "kind": "integration",
   "guide": "../../../docs/health-services/HEALTH-HISTORY.md",
+  "quickStart": {"task":"Read a day of Android health data and pick up later changes","needs":"Ask for the specific records on the phone and choose which source apps to include."},
   "routes": [
     {
       "kind": "native",

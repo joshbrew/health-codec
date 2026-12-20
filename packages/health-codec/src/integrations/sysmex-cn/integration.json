@@ -4,6 +4,7 @@
   "name": "Sysmex CN-series9.03 typed ASTM reports",
   "kind": "integration",
   "guide": "../../../docs/clinical/SYSMEX-CN.md",
+  "quickStart": {"task":"Read analyzer results and quality-control reports","needs":"Select the CN model and supported message version. Supply the serial or network receiver."},
   "routes": [
     {
       "kind": "codec",

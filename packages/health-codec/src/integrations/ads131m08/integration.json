@@ -4,6 +4,7 @@
   "name": "ads131m08",
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
+  "quickStart": {"task":"Unpack eight channels of voltage measurements","needs":"Supply complete frames from your board. Your firmware controls the sensor and timing."},
   "routes": [
     {
       "kind": "codec",

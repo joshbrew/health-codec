@@ -4,6 +4,7 @@
   "name": "espruino",
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
+  "quickStart": {"task":"Receive messages from an Espruino program and send text commands","needs":"Run your program on the board and connect to its Bluetooth serial service."},
   "routes": [
     {
       "kind": "bluetooth",

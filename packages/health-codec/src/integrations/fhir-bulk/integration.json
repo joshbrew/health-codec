@@ -4,6 +4,7 @@
   "name": "Clinical FHIR Bulk Data / Epic Group Export",
   "kind": "integration",
   "guide": "../../../docs/clinical/BULK-DATA.md",
+  "quickStart": {"task":"Download records for an approved group","needs":"Get the server address, group ID and permission to run a bulk export. Your app checks the job until the files are ready."},
   "routes": [
     {
       "kind": "cloud",

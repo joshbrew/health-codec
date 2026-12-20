@@ -2,15 +2,30 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#optical-sensors-and-nirs) · [Guide](../../../docs/optical/MENDI-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#optical-sensors-and-nirs) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/optical/MENDI-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected Mendi V4 BLE optical/IMU/status feed**
+**Decode optical readings, movement and device status.** Provide captured Mendi V4 notifications or use the supported phone connection.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected Mendi V4 BLE optical/IMU/status feed
 
 Six-message source/Capacitor/common/server baseline checked. Community firmware, physical model and optical calibration pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read events once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run this command there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -18,64 +33,81 @@ npm install ./release/health-codec-0.1.0.tgz
 
 For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### App-supplied data · `mendiDevice`
+### Events · App-supplied data · `mendiDevice`
 
 #### Setup
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/optical/MENDI-AUDIT.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/optical/MENDI-AUDIT.md).
 
-`options` uses `{ device, source, expected }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `device`, `source`, `expected`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { mendiDevice } from 'health-codec/local/mendi';
 
-const sensor = mendiDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = mendiDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `packet`, `sequence`, `receivedTimeMs`. The connection closes after the read.
+
+To try optical pulse (ppg), change `device.getEvents()` to `device.getPpg()` in the task. Look under `result.data.ppg`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `mendiDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Optical pulse (PPG) | `device.getPpg()` | `'ppg'` | `result.data.ppg` | `unit`, `pulse`, `clock`, `encoded` |
+| Near-infrared measurements (NIRS) | `device.getNirs()` | `'nirs'` | `result.data.nirs` | `channels`, `unit`, `clock`, `encoded` |
+| Motion | `device.getAccelerometer()` | `'accelerometer'` | `result.data.accelerometer` | `unit`, `x`, `y`, `z`, `clock` |
+| Rotation | `device.getGyroscope()` | `'gyroscope'` | `result.data.gyroscope` | `unit`, `x`, `y`, `z`, `clock` |
+| Temperature | `device.getTemperature()` | `'temperature'` | `result.data.temperature` | `unit`, `value`, `clock` |
+| Power | `device.getPower()` | `'power'` | `result.data.power` | `voltageMv`, `charging`, `usb`, `clock`, `encoded` |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `packet`, `sequence`, `receivedTimeMs`, `clock`, `retainedBytes` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getPpg()`, `getNirs()`, `getAccelerometer()`, `getGyroscope()`, `getTemperature()`, `getPower()`, `getEvents()` |
-| Stream names | `ppg`, `nirs`, `accelerometer`, `gyroscope`, `temperature`, `power`, `events` |
 | Commands | `device.command('readMessage', input)`, `device.command('setOpticalEnabled', input)`, `device.command('sensor', input)`, `device.command('imu', input)`, `device.command('calibration', input)` |
 | `device.api` | `connection`, `bufferStats` |
 | `device.api.connection()` | `start`, `stop`, `close`, `readMessage`, `sensor`, `imu`, `calibration`, `setOpticalEnabled`, `stats` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `ppg` | `unit`, `pulse`, `clock`, `encoded` |
-| `nirs` | `channels`, `unit`, `clock`, `encoded` |
-| `accelerometer`, `gyroscope` | `unit`, `x`, `y`, `z`, `clock` |
-| `temperature` | `unit`, `value`, `clock` |
-| `power` | `voltageMv`, `charging`, `usb`, `clock`, `encoded` |
-| `events` | `packet`, `sequence`, `receivedTimeMs`, `clock`, `retainedBytes` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -148,9 +180,9 @@ Inspect the reader with `device.api.bufferStats()` before closing the connection
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `mendiDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -223,3 +255,80 @@ The loop yields between bounded batches; event-loop heartbeats were observed. Ti
 Current focused validation:24codec +23existing session +8new final regressions +18shared GATT regressions =73test cases; resource, actual browser module-worker, authenticated worker HTTP and offline two-package proofs bring this increment to77checks. Strict core/Node hints, source hashes, package boundaries and work-state mirrors are checked. Earlier27- and68-check audits remain historical evidence, not additional current counts.
 
 The selected baseline is complete; the two official research/API/export follow-ups keep overall Mendi partial/access-gated. Existing local coverage does not depend on those future backends. Continue priority7 with Moxy's exact ANT/BLE/serial/export source audit; real-device/account acceptance remains last.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Events · App-supplied data · Core · mendiDevice
+
+`health-codec/local/mendi` · [Type declarations](../../../dist/local/mendi.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `mendiDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getPpg()` | `result.data.ppg` |
+| `await device.getNirs()` | `result.data.nirs` |
+| `await device.getAccelerometer()` | `result.data.accelerometer` |
+| `await device.getGyroscope()` | `result.data.gyroscope` |
+| `await device.getTemperature()` | `result.data.temperature` |
+| `await device.getPower()` | `result.data.power` |
+| `await device.getEvents()` | `result.data.events` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `await device.command('readMessage', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('setOpticalEnabled', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('sensor', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('imu', input)` | Check `status` before using the command’s `data`. |
+| `await device.command('calibration', input)` | Check `status` before using the command’s `data`. |
+| `device.api` | Driver members · `connection`, `bufferStats` |
+| `device.api.connection()` | Connection members · `start`, `stop`, `close`, `readMessage`, `sensor`, `imu`, `calibration`, `setOpticalEnabled`, `stats` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof mendiDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof mendiDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'ppg'
+  | 'nirs'
+  | 'accelerometer'
+  | 'gyroscope'
+  | 'temperature'
+  | 'power'
+  | 'events'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~

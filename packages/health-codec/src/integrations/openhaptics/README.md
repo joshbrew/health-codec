@@ -2,15 +2,30 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/OPENHAPTICS-SERVER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/haptics/OPENHAPTICS-SERVER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected HD/HL native monitoring and worker HTTP/socket**
+**Monitor handle position, force and torque.** Install the compatible OpenHaptics runtime and host bridge, then choose the device to monitor.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected HD/HL native monitoring and worker HTTP/socket
 
 Pinned ABI contracts and synthetic SDK/browser/package proofs. Real SDK/platform/hardware and managed output pending.
 
+</details>
+
+## Quick start
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read activity once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops) · [Try a command](#device-commands)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,63 +36,78 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-### Host session · `openHapticsDevice`
+### Activity · Host session · `openHapticsDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node` requires Python, the bridge library and OpenHaptics runtime.
 
-Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/OPENHAPTICS-SERVER.md) for the accepted values. Pass the [connection or input settings](../../../docs/haptics/OPENHAPTICS-SERVER.md) as `setup`.
+[Find the connection settings and examples](../../../docs/haptics/OPENHAPTICS-SERVER.md).
 
-`options` uses `OpenHapticsDeviceOptions { pythonExecutable, bridgeLibraryPath, libraryPath, profile, selection, mode }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `options` | Settings for this driver. Include `pythonExecutable`, `bridgeLibraryPath`, `libraryPath`, `profile`, `selection`, `mode`. |
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { openHapticsDevice } from 'health-codec-node/openhaptics/device';
 
-const sensor = openHapticsDevice(options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ options }) {
+  const sensor = openHapticsDevice(options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getActivity();
 
-  const result = await device.getActivity();
-
-  if (result.status === 'ok') {
-    console.log(result.data.activity);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `activity`. Look for `HD_CURRENT_BUTTONS`, `HD_CURRENT_SAFETY_SWITCH`, `HD_CURRENT_INKWELL_SWITCH`. The connection closes after the read.
+
+To try force, change `device.getActivity()` to `device.getForce()` in the task. Look under `result.data.force`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `openHapticsDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Force | `device.getForce()` | `'force'` | `result.data.force` | `HD_CURRENT_FORCE` |
+| Torque | `device.getTorque()` | `'torque'` | `result.data.torque` | `HD_CURRENT_TORQUE`, `HD_CURRENT_JOINT_TORQUE`, `HD_CURRENT_GIMBAL_TORQUE` |
+| Activity | `device.getActivity()` | `'activity'` | `result.data.activity` | `HD_CURRENT_BUTTONS`, `HD_CURRENT_SAFETY_SWITCH`, `HD_CURRENT_INKWELL_SWITCH`, `HD_CURRENT_ENCODER_VALUES`, `HD_CURRENT_POSITION` |
+| Profile or device status | `device.getProfile()` | — | `result.data.profile` | See format below |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getForce()`, `getTorque()`, `getActivity()`, `getProfile()` |
-| Stream names | `activity`, `force`, `torque` |
 | Commands | `device.command('status')` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `readBatch`, `close`, `stats` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `activity` | `HD_CURRENT_BUTTONS`, `HD_CURRENT_SAFETY_SWITCH`, `HD_CURRENT_INKWELL_SWITCH`, `HD_CURRENT_ENCODER_VALUES`, `HD_CURRENT_POSITION` |
-| `force` | `HD_CURRENT_FORCE` |
-| `torque` | `HD_CURRENT_TORQUE`, `HD_CURRENT_JOINT_TORQUE`, `HD_CURRENT_GIMBAL_TORQUE` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -159,9 +189,9 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `openHapticsDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 <!-- end overview -->
 
@@ -303,3 +333,70 @@ node packages/health-codec-node/examples/openhaptics-server.mjs /absolute/config
 19 selected server checks cover strict inert config,byte-serial/path aliases,exact audiences,outer grants,filtered-source reservation release,exclusive reservations,all49 formats,real HTTP/socket workers,native errors,revocation before egress,restored-access quarantine,pre-open recovery,serial mismatch,blocked startup,force/close errors,crash and rejected-frame diagnostics. Fifteen affected shared-resource/cleanup/haptics-supervision checks also pass. The selected common workflow and strict local/remote hints are checked alongside them. A real headless Edge module worker runs authenticated HTTP,and an offline core+Node install exercises HTTP without optional backends,SDK binaries or workspace links.
 
 All native software checks use our original compiled Windows64 monitor and synthetic HDAPI. No vendor SDK binary,physical device,servo scheduler or actuator output has run. Linux runtime/ABI,driver/model/firmware/physical/throughput acceptance remains priority1,last. The next force-feedback candidate is **Novint/libnifalcon**;full HL/HDU/QuickHaptics and managed output remain separate routes rather than implied by this selected4/4 baseline.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Activity · Host session · Node · openHapticsDevice
+
+`health-codec-node/openhaptics/device` · [Type declarations](../../../../health-codec-node/src/openhaptics-device.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `openHapticsDevice(options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getForce()` | `result.data.force` |
+| `await device.getTorque()` | `result.data.torque` |
+| `await device.getActivity()` | `result.data.activity` |
+| `await device.getProfile()` | `result.data.profile` |
+| `await device.getData(requests)` | Pass one key per reading with its options or `undefined`. Check `results` for each status if the overall status is `partial`. |
+| `device.subscribe('activity', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('activity')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `await device.command('status')` | Check `status` before using the command’s `data`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `metadata`, `read`, `readBatch`, `close`, `stats` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  options: Parameters<typeof openHapticsDevice>[0];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures. `Readings` shows the possible fields in a group of results. Only requested readings that succeed appear there.
+
+~~~ts
+type DriverArgs = Parameters<typeof openHapticsDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getActivity']>;
+type Reply = Awaited<ReturnType<Device['getActivity']>>;
+type ActivityData = typeof result.data.activity;
+type Original = typeof result.raw;
+
+type Readings = import('health-codec/api').HealthBatchResult<
+  typeof sensor,
+  | 'force'
+  | 'torque'
+  | 'activity'
+  | 'profile'
+>['data'];
+
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~

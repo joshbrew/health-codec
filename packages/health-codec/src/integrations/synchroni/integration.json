@@ -4,6 +4,7 @@
   "name": "Synchroni EEG / ECG models",
   "kind": "integration",
   "guide": "../../../docs/eeg/SYNCHRONI.md",
+  "quickStart": {"task":"Read electrical signals from a supported Synchroni board","needs":"Match the BrainFlow profile and Bluetooth identifier to your exact board."},
   "routes": [
     {
       "kind": "native",

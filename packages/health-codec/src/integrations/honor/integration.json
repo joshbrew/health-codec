@@ -4,6 +4,7 @@
   "name": "HONOR Health Kit",
   "kind": "integration",
   "guide": "../../../docs/wearables/HONOR.md",
+  "quickStart": {"task":"Look up heart rate, steps or blood pressure in Health Kit","needs":"Use an approved HONOR app and a signed request for the wearer’s region and account."},
   "routes": [
     {
       "kind": "cloud",

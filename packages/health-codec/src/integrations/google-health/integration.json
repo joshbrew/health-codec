@@ -4,6 +4,7 @@
   "name": "Google Health / Fitbit",
   "kind": "integration",
   "guide": "../../../docs/health-services/GOOGLE-HEALTH.md",
+  "quickStart": {"task":"Look up health records that connected apps and devices have uploaded","needs":"Authorize your Google Health project and the person whose records you want to read."},
   "routes": [
     {
       "kind": "cloud",

@@ -4,6 +4,7 @@
   "name": "Roche/Hitachi cobas c 311 New Mode v1.3 ASTM reports",
   "kind": "integration",
   "guide": "../../../docs/clinical/COBAS-C311.md",
+  "quickStart": {"task":"Read uploaded test reports from a cobas c 311","needs":"Use the matching New Mode interface and supply the bytes from the configured serial port."},
   "routes": [
     {
       "kind": "codec",

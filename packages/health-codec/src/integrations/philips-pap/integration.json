@@ -4,6 +4,7 @@
   "name": "Philips PAP PRS1 sessions,events,reports,signals and card files",
   "kind": "integration",
   "guide": "../../../docs/home-health/PHILIPS-PAP.md",
+  "quickStart": {"task":"Review events and signals from a saved breathing therapy session","needs":"Supply supported unencrypted report, event or signal files and choose the matching format."},
   "routes": [
     {
       "kind": "file",

@@ -2,15 +2,39 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/SMARTING-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/eeg/SMARTING-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Observed numeric/marker LSL plus canonical BDF/XDF playback**
+**Collect numeric samples and experiment markers.** Use the LSL streams published by the recording software. Select sample and marker streams separately.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Observed numeric/marker LSL plus canonical BDF/XDF playback
 
 Actual liblsl/worker proofs and standard synthetic recordings. Real vendor exports, publisher/quality schema and hardware pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Profile or device status](#setup) | LSL feed · Core | Read, subscribe, collect samples |
+| [Profile or device status](#option-1) | LSL feed · Node | Read, subscribe, collect samples |
+| [Events](#option-2) | LSL feed · Core | Read, subscribe, save messages |
+| [Events](#option-3) | LSL feed · Node | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [Read profile or device status once](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Show each reading](#subscribe-to-readings) · [Wait for one batch](#wait-for-a-batch) · [Collect repeated batches](#record-numeric-samples-in-batches) · [Save full messages](#record-complete-readings) · [Handle errors and stops](#handle-events-and-stops)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,60 +45,72 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · LSL feed. Expand the other options below for their setup and examples.
-
-### LSL feed · `smartingLslSourceDevice`
+### Profile or device status · LSL feed · `smartingLslSourceDevice`
 
 #### Setup
 
-Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/SMARTING-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/SMARTING-AUDIT.md) as `setup`.
+[Find the connection settings and examples](../../../docs/eeg/SMARTING-AUDIT.md).
 
-`input` uses `SmartingLslConfig { uid, sourceId, name, type, sampleRateHz, format, channels }`. `options` uses `SmartingLslOptions`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `uid`, `sourceId`, `name`, `type`, `sampleRateHz`, `format`, `channels`. |
+| `options` | Settings for this driver. `SmartingLslOptions`. |
+| `setup` | The input for your inlet opener. Pass an empty object if your opener already knows which publisher to use. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input, options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { smartingLslSourceDevice } from 'health-codec/local/smarting';
 
-const sensor = smartingLslSourceDevice(input, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input, options, setup }) {
+  const sensor = smartingLslSourceDevice(input, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `channels`, `timestamps`, `sampleRateHz`. The connection closes after the read.
+
+**No data?** Check that the publisher is sending data and that its ID still matches. Restarting a publisher can change its ID.
+
 #### Readings and data fields
 
-| While connected | `smartingLslSourceDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `channels`, `timestamps`, `sampleRateHz`, `streamId`, `sequence` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Stream names | `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `profile` | `channels`, `timestamps`, `sampleRateHz`, `streamId`, `sequence` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -91,11 +127,35 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Profile or device status** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+
+~~~js
+const recording = device.record('profile', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**profile** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('profile', {
@@ -175,65 +235,86 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `smartingLslSourceDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>smartingLslDevice · LSL feed · health-codec-node/smarting</summary>
+<a name="option-1"></a>
 
-### LSL feed · `smartingLslDevice`
+<details>
+<summary>Profile or device status · LSL feed · Node · smartingLslDevice</summary>
+
+### Profile or device status · LSL feed · `smartingLslDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
 
-Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/SMARTING-AUDIT.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/eeg/SMARTING-AUDIT.md).
 
-`config` uses `SmartingLslConfig { uid, sourceId, name, type, sampleRateHz, format, channels }`. `options` uses `SmartingLslNativeOptions { source, libraryPath }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `config` | Choose the signals and settings supported by your model. Include `uid`, `sourceId`, `name`, `type`, `sampleRateHz`, `format`, `channels`. |
+| `options` | Settings for this driver. Include `source`, `libraryPath`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ config, options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { smartingLslDevice } from 'health-codec-node/smarting';
 
-const sensor = smartingLslDevice(config, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ config, options }) {
+  const sensor = smartingLslDevice(config, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getProfile();
 
-  const result = await device.getProfile();
-
-  if (result.status === 'ok') {
-    console.log(result.data.profile);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `profile`. Look for `channels`, `timestamps`, `sampleRateHz`. The connection closes after the read.
+
+**No data?** Check that the publisher is sending data and that its ID still matches. Restarting a publisher can change its ID.
+
 #### Readings and data fields
 
-| While connected | `smartingLslDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Profile or device status | `device.getProfile()` | `'profile'` | `result.data.profile` | `channels`, `timestamps`, `sampleRateHz`, `streamId`, `sequence` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getProfile()` |
-| Stream names | `profile` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `profile` | `channels`, `timestamps`, `sampleRateHz`, `streamId`, `sequence` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -250,11 +331,35 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Wait for a batch
+
+Use this to collect one group of samples and stop. `batchSize` counts samples per channel. Once the first sample arrives, `maxWaitMs` allows up to one second for the rest. The last group can be shorter.
+
+**Profile or device status** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+
+~~~js
+const recording = device.record('profile', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+});
+
+try {
+  const batch = await recording.getBatch();
+  if (batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  }
+} finally {
+  await recording.stop();
+}
+~~~
+
+Call `await recording.getBatch()` again before stopping to get the next unread group. After the last group it returns `undefined`. [Set a deadline or read several devices](../../../docs/api/RECORDING.md#wait-for-a-batch).
+
 #### Record numeric samples in batches
 
-Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
-
-**profile** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+Use this for automatic updates. This example runs for up to ten seconds and keeps the latest 4,096 samples per channel in memory. Replace the log with your storage call to keep each group.
 
 ~~~js
 const recording = device.record('profile', {
@@ -334,59 +439,81 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 5. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
 
+[API reference and types for `smartingLslDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>smartingLslMarkerSourceDevice · LSL feed · health-codec/local/smarting</summary>
+<a name="option-2"></a>
 
-### LSL feed · `smartingLslMarkerSourceDevice`
+<details>
+<summary>Events · LSL feed · Core · smartingLslMarkerSourceDevice</summary>
+
+### Events · LSL feed · `smartingLslMarkerSourceDevice`
 
 #### Setup
 
-Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/SMARTING-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/SMARTING-AUDIT.md) as `setup`.
+[Find the connection settings and examples](../../../docs/eeg/SMARTING-AUDIT.md).
 
-`input` uses `SmartingLslMarkerConfig { uid, sourceId, name, type, sampleRateHz, format, channels }`. `options` uses `SmartingLslMarkerOptions`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `input` | The data or connection your app gives the driver. Include `uid`, `sourceId`, `name`, `type`, `sampleRateHz`, `format`, `channels`. |
+| `options` | Settings for this driver. `SmartingLslMarkerOptions`. |
+| `setup` | The input for your inlet opener. Pass an empty object if your opener already knows which publisher to use. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ input, options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { smartingLslMarkerSourceDevice } from 'health-codec/local/smarting';
 
-const sensor = smartingLslMarkerSourceDevice(input, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ input, options, setup }) {
+  const sensor = smartingLslMarkerSourceDevice(input, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `length`. The connection closes after the read.
+
+**No data?** Check that the publisher is sending data and that its ID still matches. Restarting a publisher can change its ID.
+
 #### Readings and data fields
 
-| While connected | `smartingLslMarkerSourceDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `length` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEvents()` |
-| Stream names | `events` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `events` | `length` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -458,61 +585,84 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
 
+[API reference and types for `smartingLslMarkerSourceDevice`](#api-3)
+
 </details>
 
-<details>
-<summary>smartingLslMarkerDevice · LSL feed · health-codec-node/smarting</summary>
+<a name="option-3"></a>
 
-### LSL feed · `smartingLslMarkerDevice`
+<details>
+<summary>Events · LSL feed · Node · smartingLslMarkerDevice</summary>
+
+### Events · LSL feed · `smartingLslMarkerDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
 
-Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/SMARTING-AUDIT.md) for the accepted values.
+[Find the connection settings and examples](../../../docs/eeg/SMARTING-AUDIT.md).
 
-`config` uses `SmartingLslMarkerConfig { uid, sourceId, name, type, sampleRateHz, format, channels }`. `options` uses `SmartingLslMarkerNativeOptions { source, libraryPath }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `config` | Choose the signals and settings supported by your model. Include `uid`, `sourceId`, `name`, `type`, `sampleRateHz`, `format`, `channels`. |
+| `options` | Settings for this driver. Include `source`, `libraryPath`. |
+
+For `source`, use the person’s ID (`targetUserId`), the selected device ID (`deviceId`), a fresh `connectionId` from `crypto.randomUUID()` and the connection type (`transport`).
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ config, options })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { smartingLslMarkerDevice } from 'health-codec-node/smarting';
 
-const sensor = smartingLslMarkerDevice(config, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ config, options }) {
+  const sensor = smartingLslMarkerDevice(config, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', {});
 
-~~~js
-try {
-  const device = await health.start('sensor', {});
+    // Start task
+    const result = await device.getEvents();
 
-  const result = await device.getEvents();
-
-  if (result.status === 'ok') {
-    console.log(result.data.events);
-  } else {
-    console.error(result.status);
+    if (result.status !== 'ok') throw new Error(result.status);
+    console.log(result.data);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the reading under `events`. Look for `length`. The connection closes after the read.
+
+**No data?** Check that the publisher is sending data and that its ID still matches. Restarting a publisher can change its ID.
+
 #### Readings and data fields
 
-| While connected | `smartingLslMarkerDevice` |
+| Reading | Read once | Subscribe with | Where to find it | Data fields |
+| --- | --- | --- | --- | --- |
+| Events | `device.getEvents()` | `'events'` | `result.data.events` | `length` |
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Read once | `getEvents()` |
-| Stream names | `events` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
 
-| Metric | Fields on the callback’s first argument |
-| --- | --- |
-| `events` | `length` |
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Subscribe to readings
 
@@ -583,6 +733,8 @@ Inspect the reader with `device.api.stats()` before closing the connection.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 4. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
+
+[API reference and types for `smartingLslMarkerDevice`](#api-4)
 
 </details>
 
@@ -723,3 +875,224 @@ The selected baseline is complete. Remaining SDK/radio/UDP/status specifications
 and actual model/runtime/OS/firmware, metadata, units/calibration, processing,
 source clocks/loss and sustained throughput acceptance stay explicit under
 priority 1,last. Priority 6 advances to **ProComp**, then HeartMath.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Profile or device status · LSL feed · Core · smartingLslSourceDevice
+
+`health-codec/local/smarting` · [Type declarations](../../../dist/local/smarting.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `smartingLslSourceDevice(input, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `device.subscribe('profile', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('profile')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('profile', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof smartingLslSourceDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  input: Parameters<typeof smartingLslSourceDevice>[0];
+  options: Parameters<typeof smartingLslSourceDevice>[1];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input, options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof smartingLslSourceDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Profile or device status · LSL feed · Node · smartingLslDevice</summary>
+
+`health-codec-node/smarting` · [Type declarations](../../../../health-codec-node/src/smarting.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `smartingLslDevice(config, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getProfile()` | `result.data.profile` |
+| `device.subscribe('profile', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('profile')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.record('profile', options)` | A `Recording`. Set `batchSize` in samples per channel. Use the example’s conversion settings for this format. |
+| `await recording.getBatch(n)` | The next unread `SampleBatch`. A final batch can be short. After the recording drains, the next call returns `undefined` or throws on failure. |
+| `recording.batches(n)` | An async iterator with its own position. Each batch includes `timestampsMs`, `channels`, `count`, `missed`. |
+| `await recording.stop()` | An end report after the last callback finishes. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  config: Parameters<typeof smartingLslDevice>[0];
+  options: Parameters<typeof smartingLslDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ config, options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof smartingLslDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getProfile']>;
+type Reply = Awaited<ReturnType<Device['getProfile']>>;
+type ProfileData = typeof result.data.profile;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+type Recorder = ReturnType<Device['record']>;
+type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>Events · LSL feed · Core · smartingLslMarkerSourceDevice</summary>
+
+`health-codec/local/smarting` · [Type declarations](../../../dist/local/smarting.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `smartingLslMarkerSourceDevice(input, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEvents()` | `result.data.events` |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `read`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Definition = ReturnType<typeof smartingLslMarkerSourceDevice>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  input: Parameters<typeof smartingLslMarkerSourceDevice>[0];
+  options: Parameters<typeof smartingLslMarkerSourceDevice>[1];
+  setup: Settings;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ input, options, setup }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof smartingLslMarkerSourceDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-4"></a>
+
+<details>
+<summary>Events · LSL feed · Node · smartingLslMarkerDevice</summary>
+
+`health-codec-node/smarting` · [Type declarations](../../../../health-codec-node/src/smarting.d.ts) · [Setup example](#option-3)
+
+| Call | What you get |
+| --- | --- |
+| `smartingLslMarkerDevice(config, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', {})` | The connected `device`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.getEvents()` | `result.data.events` |
+| `device.subscribe('events', callback)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream('events')` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `stats` |
+| `device.api.connection()` | Connection members · `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type SensorInputs = {
+  config: Parameters<typeof smartingLslMarkerDevice>[0];
+  options: Parameters<typeof smartingLslMarkerDevice>[1];
+};
+~~~
+
+The typed function starts with `export async function runSensor({ config, options }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. `Reply` includes failures.
+
+~~~ts
+type DriverArgs = Parameters<typeof smartingLslMarkerDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type ReadArgs = Parameters<Device['getEvents']>;
+type Reply = Awaited<ReturnType<Device['getEvents']>>;
+type EventsData = typeof result.data.events;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

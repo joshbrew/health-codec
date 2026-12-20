@@ -2,15 +2,38 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#environment-and-home-automation) · [Guide](../../../docs/environment/ESPHOME.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[Driver directory](../README.md#environment-and-home-automation) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/environment/ESPHOME.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
-**Selected HTTP/SSE plus optional native TCP/Noise**
+**Check a home sensor or listen for changes.** Select the device address and entities. Choose its web interface or the compatible native connection.
+
+<details>
+<summary>Supported formats and testing limits</summary>
+
+Selected HTTP/SSE plus optional native TCP/Noise
 
 Independent codecs, real protocol peers, browser/worker/HTTP and offline package proofs. Actual firmware/device acceptance pending.
 
+</details>
+
+## Quick start
+
+| Choose an example | Connection and package | What it shows |
+| --- | --- | --- |
+| [Your selected channels](#setup) | Host query · Core | Request records |
+| [Your selected channels](#option-1) | Live state feed · Core | Read, subscribe, save messages |
+| [Your selected channels](#option-2) | Live state feed · Node | Read, subscribe, save messages |
+
+The first example is open below. For a different one, follow its link and expand the heading.
+
+1. [Install the packages](#what-to-install) and [prepare the inputs](#setup).
+2. [See which readings you enabled](#connect-and-read-once). Check the console for the result.
+3. [Check the data fields](#readings-and-data-fields) or try an example below. The starter [closes the connection](#cleanup) for you.
+
+[Save a response](#save-a-response)
+
 ## What to install
 
-Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+Use Node.js 22.18 or newer. [Build the packages once](../../../docs/start/QUICKSTART.md#build-the-local-packages) if you do not have the archives. Copy `release/` into your app folder and run one of these commands there.
 
 ~~~sh
 npm install ./release/health-codec-0.1.0.tgz
@@ -21,62 +44,87 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Device API
-
-Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
-
-**Choose a route** · Host query · Live state feed. Expand the other options below for their setup and examples.
-
-### Host query · `esphomeWebDevice`
+### Choose a reading · Host query · `esphomeWebDevice`
 
 #### Setup
 
-Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/environment/ESPHOME.md) as `setup` (`EsphomeWebSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/environment/ESPHOME.md).
 
-`input` uses `{ targetUserId, connectionId, url }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `bindings` | Match your actual sensor IDs to the readings you want. |
+| `input` | The data or connection your app gives the driver. Include `targetUserId`, `connectionId`, `url`. |
+| `setup` | The value passed to the connection function when the driver starts. `EsphomeWebSetup`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ bindings, input, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { esphomeWebDevice } from 'health-codec/local/esphome/web';
 
-const sensor = esphomeWebDevice(bindings, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ bindings, input, setup, metric, request }) {
+  const sensor = esphomeWebDevice(bindings, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ bindings, input, setup, metric, request })`.
+
+**No data?** Check the selected source and permissions. Print `device.capabilities()` inside the task to see which requests are available.
+
 #### Readings and data fields
 
-| While connected | `esphomeWebDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value.
+
+Bind the entity ID or native key to your metric. Separate discovery metadata from state updates and check availability before using a value.
+
+Call a getter again to refresh the data. This connection has no live subscription.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `connection` |
 | `device.api.connection()` | `close` |
 
-Bind the entity ID or native key to your metric. Separate discovery metadata from state updates and check availability before using a value. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -104,65 +152,96 @@ await saveBatch([page]);
 
 1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
-The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+[API reference and types for `esphomeWebDevice`](#api-1)
 
-Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+[More examples](../../../examples/README.md) · [Device setup](../../../docs/api/DEVICE-ACCESS.md) · [Recording guide](../../../docs/api/RECORDING.md)
 
 ## Other ways to connect or read
 
-<details>
-<summary>esphomeEventDevice · Live state feed · health-codec/local/esphome/events</summary>
+<a name="option-1"></a>
 
-### Live state feed · `esphomeEventDevice`
+<details>
+<summary>Your selected channels · Live state feed · Core · esphomeEventDevice</summary>
+
+### Choose a reading · Live state feed · `esphomeEventDevice`
 
 #### Setup
 
-Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/environment/ESPHOME.md) as `setup` (`EsphomeWebSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/environment/ESPHOME.md).
 
-`input` uses `EsphomeEventDeviceOptions { targetUserId, connectionId, url }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `bindings` | Match your actual sensor IDs to the readings you want. |
+| `input` | The data or connection your app gives the driver. Include `targetUserId`, `connectionId`, `url`. |
+| `setup` | The value passed to the connection function when the driver starts. `EsphomeWebSetup`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+#### Connect and read once
+
+Copy the whole block into your app’s JavaScript module. Run it with `await runSensor({ bindings, input, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { esphomeEventDevice } from 'health-codec/local/esphome/events';
 
-const sensor = esphomeEventDevice(bindings, input);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ bindings, input, setup, metric, request }) {
+  const sensor = esphomeEventDevice(bindings, input);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ bindings, input, setup, metric, request })`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `esphomeEventDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Bind the entity ID or native key to your metric. Separate discovery metadata from state updates and check availability before using a value.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `bufferStats` |
 | `device.api.connection()` | `fetch`, `entity`, `current`, `configuration`, `snapshot`, `stats`, `close` |
 
-Bind the entity ID or native key to your metric. Separate discovery metadata from state updates and check availability before using a value. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -261,63 +340,96 @@ Inspect the reader with `device.api.bufferStats()` before closing the connection
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
+[API reference and types for `esphomeEventDevice`](#api-2)
+
 </details>
 
-<details>
-<summary>esphomeNativeDevice · Live state feed · health-codec-node/esphome/device</summary>
+<a name="option-2"></a>
 
-### Live state feed · `esphomeNativeDevice`
+<details>
+<summary>Your selected channels · Live state feed · Node · esphomeNativeDevice</summary>
+
+### Choose a reading · Live state feed · `esphomeNativeDevice`
 
 #### Setup
 
 **Node host** · `health-codec-node`.
 
-Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/environment/ESPHOME.md) as `setup` (`EsphomeNativeSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+[Find the connection settings and examples](../../../docs/environment/ESPHOME.md).
 
-`options` uses `EsphomeNativeDeviceOptions { targetUserId, connectionId, host }`.
+| Pass in | Where it comes from |
+| --- | --- |
+| `bindings` | Match your actual sensor IDs to the readings you want. |
+| `options` | Settings for this driver. Include `targetUserId`, `connectionId`, `host`. |
+| `setup` | The value passed to the connection function when the driver starts. `EsphomeNativeSetup`. |
+| `metric` | Leave this out on the first run to list readings. Then pass one name from that list. |
+| `request` | The options for this reading. Pass undefined if this reading takes no options. |
+
+#### Connect and read once
+
+Save this as `sensor.mjs` in your Node app. Run it with `await runSensor({ bindings, options, setup })`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { esphomeNativeDevice } from 'health-codec-node/esphome/device';
 
-const sensor = esphomeNativeDevice(bindings, options);
-const health = createHealthApi({ sensor });
-~~~
+export async function runSensor({ bindings, options, setup, metric, request }) {
+  const sensor = esphomeNativeDevice(bindings, options);
+  const health = createHealthApi({ sensor });
 
-#### Connect and read once
+  try {
+    const device = await health.start('sensor', setup);
 
-~~~js
-try {
-  const device = await health.start('sensor', setup);
+    if (metric === undefined) {
+      console.log(device.capabilities());
+      return;
+    }
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
+    // Start task
+    if (!device.capabilities().read.includes(metric)) {
+      throw new Error('Choose a metric registered for this device');
+    }
 
-  const result = await device.read(metric, request);
+    const result = await device.read(metric, request);
 
-  if (result.status === 'ok') {
+    if (result.status !== 'ok') throw new Error(result.status);
     console.log(result.data);
-  } else {
-    console.error(result.status);
+    // End task
+  } finally {
+    await health.close();
   }
-} finally {
-  await health.close();
 }
 ~~~
 
+**What you should see** · The console shows the names your setup enabled. This first call closes after listing the names.
+
+Pick a name from `read` for one reading or from `stream` for the subscription example. Set `metric` to that name. Set `request` to the options for that reading, or `undefined` if it takes none. Run `await runSensor({ bindings, options, setup, metric, request })`.
+
+**No data?** Check that the source is sending data. Run `console.log(device.capabilities())` inside the task to see which readings your setup enabled.
+
 #### Readings and data fields
 
-| While connected | `esphomeNativeDevice` |
+Your setup chooses the readings. Print `device.capabilities()` to see the available names. Choose a name from `read` for one value or `stream` for updates.
+
+Bind the entity ID or native key to your metric. Separate discovery metadata from state updates and check availability before using a value.
+
+Use `result.data` for the decoded reading and `result.raw` for the original response. The first argument to your callback is the decoded value.
+
+<details>
+<summary>Commands and driver methods</summary>
+
+Use these while connected. `device.api` gives you this driver’s own methods. Check `device.capabilities()` for commands enabled on your device.
+
+| Where to look | Available names |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
 | `device.api` | `connection`, `bufferStats` |
 | `device.api.connection()` | `snapshot`, `entity`, `current`, `subscribe`, `close`, `stats` |
 
-Bind the entity ID or native key to your metric. Separate discovery metadata from state updates and check availability before using a value. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+</details>
 
-Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+**Try another task** · Replace only the lines between `// Start task` and `// End task` with one example below. Run the same function again.
+
+For examples that call `saveBatch`, add `const saveBatch = async (rows) => console.log(rows);` above the function to preview test data. Replace the log with your storage code to keep the readings.
 
 #### Inspect the active mapping
 
@@ -415,6 +527,8 @@ Inspect the reader with `device.api.bufferStats()` before closing the connection
 1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
 2. For the complete readings example, leave the loop with `break` and await the final write.
 3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
+[API reference and types for `esphomeNativeDevice`](#api-3)
 
 </details>
 
@@ -627,3 +741,166 @@ The same definition works behind the existing optional authenticated Node server
 98 focused checks (51 live/parser/lifecycle +47 current-read checks),strict306 factory/installed hints,actual Node/browser-worker HTTP/SSE peers,authenticated workers and offline core-only proofs support these increments. Current reads select23,796bytes/three modules;live SSE selects43,418bytes/four modules including the canonical common callback runtime and shared private error class. Each entry excludes the other transport client;TCP/Noise,MQTT,SDK,firmware,server and other integrations are not loaded. [Audit](../../../evidence/audits/esphome-audit.json),[read source facts](source.json),[SSE source facts](event-source.json),[owned manifest](integration.json).
 
 The independent protocol examples are software proofs,not physical ESPHome/sensor acceptance. Actual firmware/features,identity/auth configuration,TLS/CORS/private-network behavior,sustained rates and cleanup remain priority1,last. Source facts were reviewed against public2026.10.1 serializers/configuration;no upstream C++/Python source,firmware or SDK is redistributed. The split upstream source-license note is recorded in [NOTICE](NOTICE). Native device registers/sampling/raw electrical/optical protocols and cloud histories are not implied by scalar web entity access.
+
+<!-- generated API reference -->
+
+## API reference and types
+
+For a reading, check `result.status` first. When it is `'ok'`, use the data path below. `result.raw` holds the original response. `result.receivedTimeMs` tells you when it arrived. Use the device timestamp for the measurement time when available.
+
+On failure, inspect `status`, `operation` and the optional `code`. A failed read has no data. [Shared API types](../../../dist/api/index.d.ts)
+
+<a name="api-1"></a>
+
+### Your selected channels · Host query · Core · esphomeWebDevice
+
+`health-codec/local/esphome/web` · [Type declarations](../../../dist/local/esphome/web.d.ts) · [Setup example](#setup)
+
+| Call | What you get |
+| --- | --- |
+| `esphomeWebDevice(bindings, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Settings use `EsphomeWebSetup`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.api` | Driver members · `connection` |
+| `device.api.connection()` | Connection members · `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Selection = Parameters<typeof esphomeWebDevice>[0];
+type Definition = ReturnType<typeof esphomeWebDevice<Selection>>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  bindings: Parameters<typeof esphomeWebDevice>[0];
+  input: Parameters<typeof esphomeWebDevice>[1];
+  setup: Settings;
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ bindings, input, setup, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof esphomeWebDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+~~~
+
+<a name="api-2"></a>
+
+<details>
+<summary>Your selected channels · Live state feed · Core · esphomeEventDevice</summary>
+
+`health-codec/local/esphome/events` · [Type declarations](../../../dist/local/esphome/events.d.ts) · [Setup example](#option-1)
+
+| Call | What you get |
+| --- | --- |
+| `esphomeEventDevice(bindings, input)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Settings use `EsphomeWebSetup`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `bufferStats` |
+| `device.api.connection()` | Connection members · `fetch`, `entity`, `current`, `configuration`, `snapshot`, `stats`, `close` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Selection = Parameters<typeof esphomeEventDevice>[0];
+type Definition = ReturnType<typeof esphomeEventDevice<Selection>>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  bindings: Parameters<typeof esphomeEventDevice>[0];
+  input: Parameters<typeof esphomeEventDevice>[1];
+  setup: Settings;
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ bindings, input, setup, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof esphomeEventDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>
+
+<a name="api-3"></a>
+
+<details>
+<summary>Your selected channels · Live state feed · Node · esphomeNativeDevice</summary>
+
+`health-codec-node/esphome/device` · [Type declarations](../../../../health-codec-node/src/esphome-device.d.ts) · [Setup example](#option-2)
+
+| Call | What you get |
+| --- | --- |
+| `esphomeNativeDevice(bindings, options)` | The driver to register as `sensor`. |
+| `await health.start('sensor', setup)` | The connected `device`. Settings use `EsphomeNativeSetup`. Catch setup errors here. |
+| `device.capabilities()` | Available names in `read`, `stream`, `commands` and sign-in support in `login`, `refresh`. |
+| `await device.read(metric, request)` | Check `result.data[metric]` against your channel settings. Its type depends on the selected name. |
+| `device.subscribe(metric, callback, request)` | A `Subscription`. Your callback receives the value first and the full reading second. Return `false` to finish. |
+| `device.stream(metric, request)` | An async iterator. Use `for await` to check each reading’s status yourself. |
+| `await live.stop()` | The same end report as `await live.done`. Check `reason` for `done`, `stopped`, `error`. |
+| `device.api` | Driver members · `connection`, `bufferStats` |
+| `device.api.connection()` | Connection members · `snapshot`, `entity`, `current`, `subscribe`, `close`, `stats` |
+| `await device.disconnect()` | Close this device. Use `await health.close()` to close all registered devices. |
+
+**Type the inputs** · In a TypeScript file, place this block below the starter’s imports.
+
+~~~typescript
+type Selection = Parameters<typeof esphomeNativeDevice>[0];
+type Definition = ReturnType<typeof esphomeNativeDevice<Selection>>;
+type Settings = Parameters<Definition['setup']>[0];
+
+type SensorInputs = {
+  bindings: Parameters<typeof esphomeNativeDevice>[0];
+  options: Parameters<typeof esphomeNativeDevice>[1];
+  setup: Settings;
+  metric?: import('health-codec/api').HealthMetric;
+  request?: unknown;
+};
+~~~
+
+The typed function starts with `export async function runSensor({ bindings, options, setup, metric, request }: SensorInputs) {`.
+
+**Check the results** · Paste these lines just above `// End task`. Hover over a name to see its fields. `SetupArgs` lists the arguments after `'sensor'`. Validate the selected data before using it.
+
+~~~ts
+type DriverArgs = Parameters<typeof esphomeNativeDevice>;
+type Device = typeof device;
+type SetupArgs = Parameters<Device['start']>;
+
+type SelectedData = typeof result.data;
+type Original = typeof result.raw;
+type Native = Device['api'];
+type Connection = ReturnType<Native['connection']>;
+type Listener = ReturnType<Device['subscribe']>;
+~~~
+
+</details>

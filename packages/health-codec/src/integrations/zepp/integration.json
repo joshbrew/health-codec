@@ -4,6 +4,7 @@
   "name": "Zepp / Amazfit",
   "kind": "integration",
   "guide": "../../../docs/wearables/ZEPP.md",
+  "quickStart": {"task":"Show the latest watch update, including heart rate, steps and sleep","needs":"Use a snapshot from the watch receiver or saved archive. The example also works with the sample below."},
   "routes": [
     {
       "kind": "native",

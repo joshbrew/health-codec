@@ -338,7 +338,10 @@ if (!step) throw new Error('Missing sample interval');`,
   return [{ key, ...layout }];
 }
 
-export function numericCode({ key, select, prelude, size = 100 }) {
+export function numericCode(
+  { key, select, prelude, size = 100 },
+  once = false,
+) {
   return [
     ...(prelude ? [prelude, ''] : []),
     "const recording = device.record('" + key + "', {",
@@ -348,20 +351,36 @@ export function numericCode({ key, select, prelude, size = 100 }) {
     ...(select
       ? ['', ...select.split('\n').map((s) => (s ? '  ' + s : ''))]
       : []),
-    '',
-    '  onBatch(batch) {',
-    "    if (batch.missed) console.warn('Overwritten samples', batch.missed);",
-    '    console.log(batch.timestampsMs, batch.channels);',
-    '  },',
-    '});',
-    '',
-    'const timer = setTimeout(() => recording.stop(), 10_000);',
-    'try {',
-    '  const end = await recording.done;',
-    "  if (end.reason === 'error') throw end.error;",
-    '  console.log(recording.latest(10));',
-    '} finally {',
-    '  clearTimeout(timer);',
-    '}',
+    ...(once
+      ? [
+          '});',
+          '',
+          'try {',
+          '  const batch = await recording.getBatch();',
+          '  if (batch) {',
+          "    if (batch.missed) console.warn('Overwritten samples', batch.missed);",
+          '    console.log(batch.timestampsMs, batch.channels);',
+          '  }',
+          '} finally {',
+          '  await recording.stop();',
+          '}',
+        ]
+      : [
+          '',
+          '  onBatch(batch) {',
+          "    if (batch.missed) console.warn('Overwritten samples', batch.missed);",
+          '    console.log(batch.timestampsMs, batch.channels);',
+          '  },',
+          '});',
+          '',
+          'const timer = setTimeout(() => recording.stop(), 10_000);',
+          'try {',
+          '  const end = await recording.done;',
+          "  if (end.reason === 'error') throw end.error;",
+          '  console.log(recording.latest(10));',
+          '} finally {',
+          '  clearTimeout(timer);',
+          '}',
+        ]),
   ];
 }
