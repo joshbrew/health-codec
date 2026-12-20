@@ -2,25 +2,361 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../EMOTIBIT.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/EMOTIBIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **BrainFlow plus selected native WiFi/OSC and recordings**
 
 Independent tag/packet and worker paths implemented. Physical firmware, radio, timing and controls acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Node host** · `health-codec-node` requires koffi@3.3.3 and the BrainFlow BoardController library for your platform.
+
+Match the exact board model below. Supply the BoardController path, source identity and the connection settings for that model. Include `source`, `libraryPath` in `setup` (`BrainFlowProfileSetup`).
 
 ~~~js
-import { brainFlowProfileDevice } from "health-codec-node/profiles"
-import { emotiBitDevice } from "health-codec/local/emotibit"
-import { emotiBitWifiDevice } from "health-codec-node/emotibit"
-import { emotiBitOscDevice } from "health-codec/local/emotibit"
-import { emotiBitOscUdpDevice } from "health-codec-node/emotibit"
+import { createHealthApi } from 'health-codec/api';
+import { brainFlowProfileDevice } from 'health-codec-node/profiles';
+
+const sensor = brainFlowProfileDevice('emotibit');
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getPpg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `brainFlowProfileDevice` |
+| --- | --- |
+| Read once | `getPpg()`, `getAccelerometer()`, `getGyroscope()`, `getMagnetometer()`, `getEda()`, `getTemperature()` |
+| Stream names | `ppg`, `accelerometer`, `gyroscope`, `magnetometer`, `eda`, `temperature` |
+| Commands | `device.command('describe')`, `device.command('insertMarker', input)` |
+| `device.api` | `connection`, `stats`, `profile` |
+| `device.api.connection()` | `insertMarker`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ppg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Request `describe` through the shared command API.
+
+~~~js
+const response = await device.command('describe');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>emotiBitDevice · health-codec/local/emotibit</summary>
+
+Supply `metrics`, `input` when creating the driver. See the [driver guide](../../../docs/biofeedback/EMOTIBIT.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`metrics` uses `readonly EmotiBitMetric[]`. `input` uses `{ source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { emotiBitDevice } from 'health-codec/local/emotibit';
+
+const sensor = emotiBitDevice(metrics, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `emotiBitDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>emotiBitWifiDevice · health-codec-node/emotibit</summary>
+
+**Node host** · `health-codec-node`.
+
+Supply `metrics`, `options` when creating the driver. See the [driver guide](../../../docs/biofeedback/EMOTIBIT.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`metrics` uses `readonly EmotiBitMetric[]`. `options` uses `EmotiBitWifiDeviceOptions { source, wifi }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { emotiBitWifiDevice } from 'health-codec-node/emotibit';
+
+const sensor = emotiBitWifiDevice(metrics, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `emotiBitWifiDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| Commands | `device.command('setPower', input)`, `device.command('startRecording', input)`, `device.command('stopRecording')` |
+| `device.api` | `connection`, `stats`, `wifi` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>emotiBitOscDevice · health-codec/local/emotibit</summary>
+
+Supply `metrics`, `input` when creating the driver. See the [driver guide](../../../docs/biofeedback/EMOTIBIT.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `{ source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { emotiBitOscDevice } from 'health-codec/local/emotibit';
+
+const sensor = emotiBitOscDevice(metrics, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `emotiBitOscDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>emotiBitOscUdpDevice · health-codec-node/emotibit</summary>
+
+**Node host** · `health-codec-node`.
+
+Supply `metrics`, `input` when creating the driver. See the [driver guide](../../../docs/biofeedback/EMOTIBIT.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `EmotiBitOscUdpOptions { source, udp }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { emotiBitOscUdpDevice } from 'health-codec-node/emotibit';
+
+const sensor = emotiBitOscUdpDevice(metrics, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `emotiBitOscUdpDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats`, `udp` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-[Route manifest](integration.json) · [Direct Wi-Fi/native packet guide](../../../EMOTIBIT.md) · [Existing BrainFlow presets](../../../BRAINFLOW-PROFILES.md)
+[Route manifest](integration.json) · [Direct Wi-Fi/native packet guide](../../../docs/biofeedback/EMOTIBIT.md) · [Existing BrainFlow presets](../../../docs/eeg/BRAINFLOW-PROFILES.md)
 
 The direct codec owns types.ts,tags.ts,codec.ts and control.ts. OSC framing/patches/common getters live in osc.ts;firmware sidecar/EM observation types in metadata.ts. Native and OSC connections share datagrams.ts ownership/deadline/close handling;client.ts/device.ts provide native getters. Public entry:`health-codec/local/emotibit`.
 
@@ -210,7 +546,7 @@ Scalar output is a Float64Array with a separate Uint8Array `finite` mask. Explic
 
 ## Native packet contracts
 
-The packet source is the manufacturer's [EmotiBit_XPlat_Utils](https://github.com/EmotiBit/EmotiBit_XPlat_Utils/tree/0312eaa57a61ba0ae0185cdea2b4bb851f948713) revision `0312eaa57a61ba0ae0185cdea2b4bb851f948713`, especially `EmotiBitPacket.h/.cpp` and `EmotiBitComms.h`. The active workflow/OSC relay is independently implemented against [ofxEmotiBit](https://github.com/EmotiBit/ofxEmotiBit/tree/ce0018c5a0838f3d1827dc2f817a75f5feaaf649) revision `ce0018c5a0838f3d1827dc2f817a75f5feaaf649` and [EmotiBit_FeatherWing](https://github.com/EmotiBit/EmotiBit_FeatherWing/tree/47f981cef55dd1e0c012b85c7473624a2492c765) revision `47f981cef55dd1e0c012b85c7473624a2492c765`. OSC framing follows the [OSC1.0 specification](https://opensoundcontrol.stanford.edu/spec-1_0.html); the optional bare/bundle sender was also audited against [openFrameworks0.12.1](https://github.com/openframeworks/openFrameworks/tree/0.12.1/addons/ofxOsc/src). The [machine inventory](../../../emotibit-coverage.json) pins file hashes and source vocabulary. Vendor sources are research references only; no upstream runtime or SDK is imported or packaged.
+The packet source is the manufacturer's [EmotiBit_XPlat_Utils](https://github.com/EmotiBit/EmotiBit_XPlat_Utils/tree/0312eaa57a61ba0ae0185cdea2b4bb851f948713) revision `0312eaa57a61ba0ae0185cdea2b4bb851f948713`, especially `EmotiBitPacket.h/.cpp` and `EmotiBitComms.h`. The active workflow/OSC relay is independently implemented against [ofxEmotiBit](https://github.com/EmotiBit/ofxEmotiBit/tree/ce0018c5a0838f3d1827dc2f817a75f5feaaf649) revision `ce0018c5a0838f3d1827dc2f817a75f5feaaf649` and [EmotiBit_FeatherWing](https://github.com/EmotiBit/EmotiBit_FeatherWing/tree/47f981cef55dd1e0c012b85c7473624a2492c765) revision `47f981cef55dd1e0c012b85c7473624a2492c765`. OSC framing follows the [OSC1.0 specification](https://opensoundcontrol.stanford.edu/spec-1_0.html); the optional bare/bundle sender was also audited against [openFrameworks0.12.1](https://github.com/openframeworks/openFrameworks/tree/0.12.1/addons/ofxOsc/src). The [machine inventory](../../../evidence/coverage/emotibit-coverage.json) pins file hashes and source vocabulary. Vendor sources are research references only; no upstream runtime or SDK is imported or packaged.
 
 The six native fields are `timestamp,packetNumber,dataLength,typeTag,protocolVersion,dataReliability`, followed by an optional comma and payload, then LF. Timestamp is uint32, packet number and payload length uint16, version/reliability uint8. The firmware's header creator uses millis(); host-created records may have another origin. All values are retained without wrap extension, UTC conversion or inferred sample periods. Type tags are two native characters. Header timestamps cannot locate every sample within a packet.
 

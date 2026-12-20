@@ -2,23 +2,203 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../EMPATICA.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/EMPATICA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **E4 recording archives and authorized EmbracePlus study-storage imports**
 
 Bounded native/common readers and study-object wiring checked. E4 live SDK/server/radio and vendor REST administration are unavailable in this adapter. Actual study/export acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `files` when creating the driver. See the [driver guide](../../../docs/biofeedback/EMPATICA.md) for the accepted values.
 
 ~~~js
-import { empaticaE4Device } from "health-codec/files/empatica"
-import { empaticaBiomarkerDevice } from "health-codec/files/empatica"
-import { empaticaRawDevice } from "health-codec/files/empatica"
+import { createHealthApi } from 'health-codec/api';
+import { empaticaE4Device } from 'health-codec/files/empatica';
+
+const sensor = empaticaE4Device(files);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `empaticaE4Device` |
+| --- | --- |
+| Read once | `getHeartRate()`, `getAccelerometer()`, `getPpg()`, `getEda()`, `getTemperature()`, `getHrv()` |
+| Stream names | `heartRate`, `accelerometer`, `ppg`, `eda`, `temperature`, `hrv` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>empaticaBiomarkerDevice · health-codec/files/empatica</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { empaticaBiomarkerDevice } from 'health-codec/files/empatica';
+
+const sensor = empaticaBiomarkerDevice(mapping);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `empaticaBiomarkerDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+</details>
+
+<details>
+<summary>empaticaRawDevice · health-codec/files/empatica</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `metrics`, `open` when creating the driver. See the [driver guide](../../../docs/biofeedback/EMPATICA.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`metrics` uses `readonly EmbracePlusMetric[]`. `open` uses `callback`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { empaticaRawDevice } from 'health-codec/files/empatica';
+
+const sensor = empaticaRawDevice(metrics, open);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `empaticaRawDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+</details>
 
 <!-- end overview -->
 
-Integration ID: `empatica`. [Full guide](../../../EMPATICA.md). [Machine-readable routes](integration.json).
+Integration ID: `empatica`. [Full guide](../../../docs/biofeedback/EMPATICA.md). [Machine-readable routes](integration.json).
 
 - File: [E4/biomarker readers](files.ts), [Avro raw data](raw.ts), [nine reports and metadata/demographics](reports.ts), [expected sensor/biomarker models](models.ts).
 - Common typed file handles: [empaticaE4Device,empaticaBiomarkerDevice,empaticaRawDevice](device.ts), exported by `health-codec/files/empatica`. Native helpers remain explicit; `.api` has no invented live SDK.
@@ -32,7 +212,7 @@ Imports are inert. See the guide for clocks,units,ownership,limits and validatio
 
 ## Empatica: E4 archives and EmbracePlus study data
 
-Independent file readers, typed common handles and read-only study-storage wiring. Nothing acquires a device, selects a participant, fetches data or starts a timer at import. The base package has no runtime dependencies. [Route inventory](../../../src/integrations/empatica/integration.json), [coverage/validation](../../../empatica-coverage.json).
+Independent file readers, typed common handles and read-only study-storage wiring. Nothing acquires a device, selects a participant, fetches data or starts a timer at import. The base package has no runtime dependencies. [Route inventory](integration.json), [coverage/validation](../../../evidence/coverage/empatica-coverage.json).
 
 Empatica retired E4 and its collection software on **2025-02-14**. Existing recordings can be imported; this package does not claim an operational E4 SDK, realtime server, direct Bluetooth driver or replacement for the retired services. See the [vendor sunset notice](https://www.empatica.com/research/e4-sunset).
 
@@ -63,7 +243,7 @@ Each operation opens a fresh replayable source. A getter returns the **first bou
 
 Concrete supplied keys select typed getters: ACC → `getAccelerometer`, BVP → `getPpg`, EDA → `getEda`, TEMP → `getTemperature`, HR → `getHeartRate`, IBI → `getHrv`. IBI is a native irregular beat-interval sequence; the shared HRV vocabulary does not assert a calculated HRV statistic. Only supplied keys are available in TypeScript. The common runtime returns `unsupported` for unregistered metrics. `.api.route` identifies file acquisition; there is no fabricated native SDK connection.
 
-Source callbacks receive the operation `AbortSignal` and may return a string, owned byte view, Blob/File, bounded UTF-8 byte stream or `BinaryFileSource`. A source must be replayable if getters/streams will be called again. Authorization and staging are host-owned: select the owner/user before exposing or persisting a file. File contents are not authenticated patient identity. See [common API](../../../API.md) and [server/wire integration](../../../SERVER.md).
+Source callbacks receive the operation `AbortSignal` and may return a string, owned byte view, Blob/File, bounded UTF-8 byte stream or `BinaryFileSource`. A source must be replayable if getters/streams will be called again. Authorization and staging are host-owned: select the owner/user before exposing or persisting a file. File contents are not authenticated patient identity. See [common API](../../../docs/api/API.md) and [server/wire integration](../../../docs/api/SERVER.md).
 
 ## E4 format and native values
 
@@ -128,7 +308,7 @@ The reusable `health-codec/files/avro` reader supports Avro Object Container Fil
 
 Uncompressed and raw-DEFLATE blocks are supported. DEFLATE uses bounded `DecompressionStream('deflate-raw')`; unsupported platforms/codecs fail explicitly. A direct-reader `decompress(codec,bytes,{maxOutputBytes,signal})` hook can supply another bounded implementation. Snappy requires the host to decode and verify Avro's trailing big-endian CRC32; no unsupported codec is silently interpreted as uncompressed data. Browser worker options cannot carry functions: install a codec inside a caller-owned worker when needed. The vendor reference does not establish one codec for every study/file version.
 
-Native envelopes are compatible with the existing health wire codec, including bigint timestamps and shared raw/data references. Ordinary `JSON.stringify` cannot represent bigint. Use the [HTTP/socket wire protocol](../../../SERVER.md); configure bounded frame sizes or select smaller host payloads for large blocks. No automatic fragmentation or large-frame assumption is made.
+Native envelopes are compatible with the existing health wire codec, including bigint timestamps and shared raw/data references. Ordinary `JSON.stringify` cannot represent bigint. Use the [HTTP/socket wire protocol](../../../docs/api/SERVER.md); configure bounded frame sizes or select smaller host payloads for large blocks. No automatic fragmentation or large-frame assumption is made.
 
 ## Biomarkers, reports and logs
 

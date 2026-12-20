@@ -14,12 +14,12 @@ try {
 }
 const entry = import.meta.resolve("health-codec/files/tekscan");
 const audit = JSON.parse(
-  await readFile(new URL("../../tekscan-step1-audit.json", entry), "utf8"),
+  await readFile(new URL("../../evidence/audits/tekscan-step1-audit.json", entry), "utf8"),
 );
 assert.equal(audit.completedSteps, 1);
 assert.equal(audit.validation.referenceFrames, 514);
 assert.match(
-  await readFile(new URL("../../TEKSCAN.md", entry), "utf8"),
+  await readFile(new URL("../../docs/motion/TEKSCAN.md", entry), "utf8"),
   /No PSI-to-kPa conversion/,
 );
 console.log(

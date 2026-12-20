@@ -3,7 +3,7 @@
   "id": "telemed",
   "name": "TELEMED native channel/RF/IQ playback and optional DLL file inspection",
   "kind": "integration",
-  "guide": "../../../TELEMED.md",
+  "guide": "../../../docs/imaging/TELEMED.md",
   "routes": [
     {
       "kind": "file",
@@ -60,12 +60,16 @@
     {
       "name": "telemedChannelDevice",
       "source": "channel-device.ts",
-      "import": "health-codec/files/telemed"
+      "import": "health-codec/files/telemed",
+      "example": {"args": ["input"], "start": "setup", "read": "getImaging()"},
+      "usage": {"inputs":{"input":"TelemedChannelDeviceOptions"},"reads":["getImaging()","getProfile()"],"streams":["imaging","profile"],"api":["connection","stats"],"connection":["read","readFrame","seek","stats","close"]}
     },
     {
       "name": "telemedRfDevice",
       "source": "rf-device.ts",
-      "import": "health-codec/files/telemed"
+      "import": "health-codec/files/telemed",
+      "example": {"args": ["input"], "start": "setup", "read": "getImaging()"},
+      "usage": {"inputs":{"input":"TelemedRfDeviceOptions"},"reads":["getImaging()","getProfile()"],"streams":["imaging","profile"],"api":["connection","stats"],"connection":["read","readFrame","seek","stats","close"]}
     }
   ]
 }

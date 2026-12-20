@@ -2,22 +2,165 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../NEXUS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/NEXUS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Explicit BioTrace+ EDF/EDF+ exports and Node file host**
 
 Standard recording/common/browser/HTTP checks. Vendor export acceptance and live NeXus transport remain separate.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/biofeedback/NEXUS.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `{ source }`.
 
 ~~~js
-import { nexusEdfDevice } from "health-codec/local/nexus"
-import { nexusFileDevice } from "health-codec-node/nexus"
+import { createHealthApi } from 'health-codec/api';
+import { nexusEdfDevice } from 'health-codec/local/nexus';
+
+const sensor = nexusEdfDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `nexusEdfDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `stats`, `connection` |
+| `device.api.connection()` | `metadata`, `read`, `close`, `container` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>nexusFileDevice · health-codec-node/nexus</summary>
+
+**Node host** · `health-codec-node`.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/biofeedback/NEXUS.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `NexusFileOptions { path, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { nexusFileDevice } from 'health-codec-node/nexus';
+
+const sensor = nexusFileDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `nexusFileDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `stats`, `connection` |
+| `device.api.connection()` | `metadata`, `read`, `close`, `container` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-The owned vendor factory pins EDF/EDF+ and points to the shared standard decoder/common file cursor. See [integration.json](integration.json) for protocol/source/public pointers and [NEXUS.md](../../../NEXUS.md) for export/setup, typed shapes, clock/calibration provenance, ownership and validation gates.
+The owned vendor factory pins EDF/EDF+ and points to the shared standard decoder/common file cursor. See [integration.json](integration.json) for protocol/source/public pointers and [NEXUS.md](../../../docs/biofeedback/NEXUS.md) for export/setup, typed shapes, clock/calibration provenance, ownership and validation gates.
 
 Public factories: `nexusEdfDevice` from `health-codec/local/nexus`, `nexusFileDevice` from the optional `health-codec-node/nexus`. No live device, proprietary BCD or automatic hardware-identification claim is implied.
 
@@ -96,7 +239,7 @@ await board.disconnect();
 
 The Node adapter opens one regular file read-only and range-reads one record at a time using built-in filesystem I/O. It pins that file handle and checks identity, size and modification time before/after each read. A detected change fails rather than mixing sessions. This is not an atomic filesystem snapshot; use a finished, immutable export, especially on network filesystems. It does not follow renamed/replaced paths. File errors disclose sanitized codes without paths or participant text.
 
-The [included trusted server registration](../../../../health-codec-node/examples/nexus-devices.mjs) uses `NEXUS_EDF_PATH` and `context.source('board','file')`. Run it with the existing `startHealthDemoWorker` as in [SERVER.md](../../../SERVER.md). File decoding and HTTP handling then execute in the worker; browser/backend clients use `connectHealthServer(url,{token})` and familiar getters. Remote setup cannot choose the file path, owner, parser limits or channel mapping. Ordinary HTTP needs no optional socket dependency; existing socket adapters remain available when explicitly selected.
+The [included trusted server registration](../../../../health-codec-node/examples/nexus-devices.mjs) uses `NEXUS_EDF_PATH` and `context.source('board','file')`. Run it with the existing `startHealthDemoWorker` as in [SERVER.md](../../../docs/api/SERVER.md). File decoding and HTTP handling then execute in the worker; browser/backend clients use `connectHealthServer(url,{token})` and familiar getters. Remote setup cannot choose the file path, owner, parser limits or channel mapping. Ordinary HTTP needs no optional socket dependency; existing socket adapters remain available when explicitly selected.
 
 ## One cursor, finite ranges and ownership
 
@@ -141,4 +284,4 @@ The same V2018A manual documents an optional live-output `DataChan.bin`, but it 
 
 ## Validation
 
-17 new core checks and3 Node checks pass, plus15 existing shared-pull regressions. Tests cover multirate/calibration/raw counts, discontinuous TAL events, finite/empty ranges, cancellation/deadline/late cleanup, exact channel pins, shared cursor ownership and changed-file detection. Actual browser Blob/module-worker and authenticated Node file/worker HTTP proofs pass. Public positive/negative compiler consumers check getter and output hints. Fixtures are synthetic standard EDF/BDF files; actual BioTrace/current-version/physical and sustained-throughput acceptance remain pending. [Machine-readable coverage](../../../nexus-coverage.json).
+17 new core checks and3 Node checks pass, plus15 existing shared-pull regressions. Tests cover multirate/calibration/raw counts, discontinuous TAL events, finite/empty ranges, cancellation/deadline/late cleanup, exact channel pins, shared cursor ownership and changed-file detection. Actual browser Blob/module-worker and authenticated Node file/worker HTTP proofs pass. Public positive/negative compiler consumers check getter and output hints. Fixtures are synthetic standard EDF/BDF files; actual BioTrace/current-version/physical and sustained-throughput acceptance remain pending. [Machine-readable coverage](../../../evidence/coverage/nexus-coverage.json).

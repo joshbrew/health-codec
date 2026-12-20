@@ -131,28 +131,28 @@
   "transportSourceImplemented": true,
   "transport": {
     "source": "transport-source.json",
-    "guide": "../../../ANDROID-WEBVIEW.md",
+    "guide": "../../../docs/haptics/ANDROID-WEBVIEW.md",
     "sourceImplemented": true,
     "androidRuntimeExecuted": false
   },
   "vibratorSourceImplemented": true,
   "vibrator": {
     "source": "vibrator-source.json",
-    "guide": "../../../ANDROID-VIBRATOR.md",
+    "guide": "../../../docs/haptics/ANDROID-VIBRATOR.md",
     "sourceImplemented": true,
     "androidRuntimeExecuted": false
   },
   "managerSourceImplemented": true,
   "manager": {
     "source": "manager-source.json",
-    "guide": "../../../ANDROID-VIBRATOR-MANAGER.md",
+    "guide": "../../../docs/haptics/ANDROID-VIBRATOR-MANAGER.md",
     "sourceImplemented": true,
     "androidRuntimeExecuted": false
   },
   "envelopeSourceImplemented": true,
   "envelopes": {
     "source": "envelope-source.json",
-    "guide": "../../../ANDROID-ENVELOPES.md",
+    "guide": "../../../docs/haptics/ANDROID-ENVELOPES.md",
     "sourceImplemented": true,
     "androidRuntimeExecuted": false
   },

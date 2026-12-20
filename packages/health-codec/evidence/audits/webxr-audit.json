@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "priority": 10,
+  "candidate": "webxr-haptics",
+  "parentTarget": "browser-mobile-haptics",
+  "status": "implemented",
+  "selectedBaselineComplete": true,
+  "scope": "Capability-driven borrowed XR session/input haptics:explicit pulse slot or reported native effects,typed boolean/enum receipts,anonymous native metadata/full .api and bounded shared actuator ownership. Exact source removal/session visibility/end/pagehide/abort fences;no host session ending or navigator fallback. Pinned Chromium XR actuator returns nullptr,so browser/headset support is not assumed.30 focused XR+31 affected Gamepad checks,strict309 factories/native hints,actual Window fixtures and isolated core-only installed proofs;physical acceptance priority1,last.",
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "webxr",
+    "scope": "Capability-driven explicit native output for one borrowed XR session/input source. Separate pulse and Gamepad effect contracts;no universal WebXR haptics or Chromium XR support inferred.",
+    "sources": [
+      {
+        "role": "XR Gamepad association,anonymous id/index,source/session lifetime and navigator separation",
+        "url": "https://github.com/immersive-web/webxr-gamepads-module/blob/f620e6c7b335ed9da2bf18735b0ff1b763752cf7/index.bs",
+        "ref": "f620e6c7b335ed9da2bf18735b0ff1b763752cf7"
+      },
+      {
+        "role": "Exact XR input objects,session visibility states and events;document visibility is independent",
+        "url": "https://github.com/immersive-web/webxr/blob/101f2243407ab9c29bd3f3f27d7619730d6e41eb/index.bs",
+        "ref": "101f2243407ab9c29bd3f3f27d7619730d6e41eb"
+      },
+      {
+        "role": "Actual Chromium XR limitation:GetVibrationActuatorForGamepad returns nullptr",
+        "url": "https://github.com/chromium/chromium/blob/30edb410bebb20a835e3c92de28eb7a1cc07a95e/third_party/blink/renderer/modules/xr/xr_input_source.h",
+        "ref": "30edb410bebb20a835e3c92de28eb7a1cc07a95e"
+      },
+      {
+        "role": "Legacy pulse(value,duration) Promise<boolean> interface,not universal XR availability",
+        "url": "https://github.com/mozilla/gecko-dev/blob/59b33b03adf2430bc1d5ef659aa50f2377fcba52/dom/webidl/GamepadHapticActuator.webidl",
+        "ref": "59b33b03adf2430bc1d5ef659aa50f2377fcba52"
+      },
+      {
+        "role": "Native Mozilla pulse delegation and dimensionless/millisecond inputs;boolean is retained without an invented completion meaning",
+        "url": "https://github.com/mozilla/gecko-dev/blob/886c2c65a880ae0e37adccd572f60a4b81c8309c/dom/gamepad/GamepadHapticActuator.cpp",
+        "ref": "886c2c65a880ae0e37adccd572f60a4b81c8309c"
+      },
+      {
+        "role": "Gamepad effect shapes and complete/preempted/reset semantics",
+        "url": "https://github.com/w3c/gamepad/blob/81ad0752c4dd06011722b158314eef68cbc2460d/index.html",
+        "ref": "81ad0752c4dd06011722b158314eef68cbc2460d"
+      },
+      {
+        "role": "Chromium effect/extra native result enums",
+        "url": "https://github.com/chromium/chromium/blob/2fc12fc2d747493d3a98f25de740ea0a6b8f1f64/third_party/blink/renderer/modules/gamepad/gamepad_haptic_actuator.idl",
+        "ref": "2fc12fc2d747493d3a98f25de740ea0a6b8f1f64"
+      }
+    ],
+    "coverage": {
+      "modes": [
+        "pulse",
+        "effect"
+      ],
+      "pulseResult": "boolean",
+      "effectResults": [
+        "complete",
+        "preempted",
+        "invalid-parameter",
+        "not-supported"
+      ],
+      "borrowedSession": true,
+      "endsHostSession": false,
+      "selectsByExactSourceObject": true,
+      "navigatorFallback": false,
+      "pulseImpliesDurationComplete": false,
+      "pulseStopRequest": [
+        0,
+        0
+      ],
+      "chromiumXrActuator": "nullptr",
+      "assumedHeadsetSupport": false,
+      "physicalXr": false
+    },
+    "contractNotes": [
+      "Native empty ids,index-1,profiles/handedness/gamepad fields and clocks preserved;no invented hardware identity or UTC",
+      "One canonical shared actuator lease/operation/reset owner and own-data Gamepad effect request validator",
+      "Reserve native dispatch credit and publish reset/close promises before host reentry",
+      "Borrowed source removal,session end/visibility,pagehide and abort own only adapter lifecycle;no session.end call",
+      "XR visibility is separate from HTML document visibility;visible-blurred and hidden close output ownership",
+      "Mode-specific generic expected I/O and original native session/input types retained on .api",
+      "No output on import/registration/setup,no native objects transferred to workers,no polling/queue/replay/automatic reconnect",
+      "Unsettled native work retains lease until settlement;forced stop is not reported as confirmed physical output"
+    ],
+    "distribution": {
+      "upstreamRuntimeBundled": false,
+      "runtimeDependencies": [],
+      "optionalDependencies": [],
+      "sdkOrPolyfillFetched": false
+    },
+    "remaining": [
+      "Priority1: actual browser/headset/controller/API exposure,permissions,visibility/preemption/stop/latency and sustained-output acceptance,last",
+      "Parent target: Apple,Android/Wear,Windows,Meta/OpenXR and final cross-platform/server review"
+    ]
+  },
+  "contract": {
+    "inertRegistration": true,
+    "noSetupOutput": true,
+    "borrowedSession": true,
+    "exactSourceMembership": true,
+    "explicitModeAndActuator": true,
+    "nativeBooleanAndEnumDistinct": true,
+    "pulseNotRelabeledComplete": true,
+    "rawNativeObjects": true,
+    "fullNativeGenericHints": true,
+    "sharedCanonicalActuatorOwner": true,
+    "synchronousReentryBounded": true,
+    "lateWorkQuarantined": true,
+    "xrVisibilitySeparateFromDocument": true,
+    "canonicalCommonCommands": true,
+    "optionalBackend": true,
+    "endsHostSession": false,
+    "universalHeadsetSupport": false,
+    "physicalXr": false
+  },
+  "validation": {
+    "focusedTests": 30,
+    "affectedTestsRerun": 61,
+    "strictConsumerHints": true,
+    "commonFactoryBindings": 309,
+    "browser": {
+      "inertRegistration": true,
+      "setupHasNoOutput": true,
+      "explicitPulseAndEffect": true,
+      "nativeBooleanAndEnumDistinct": true,
+      "anonymousIdentityAndRawInput": true,
+      "borrowedSessionNeverEnded": true,
+      "sessionVisibilityAndCleanup": true,
+      "oneSharedActuatorLeasePool": true,
+      "optionalBackendsInstalled": false,
+      "physicalXr": false,
+      "actualWindow": true,
+      "borrowedSessionFixture": true,
+      "workerAcquisition": false,
+      "injectedActuator": true,
+      "browser": "156.0.4314.58"
+    },
+    "bundle": {
+      "bytes": 17655,
+      "modules": [
+        "dist/local/haptics-owner.js",
+        "dist/api/index.js",
+        "dist/local/webxr.js"
+      ],
+      "gamepadDriver": false,
+      "otherIntegrations": false,
+      "optionalBackend": false,
+      "node": false,
+      "workerRuntime": false
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "inertRegistration": true,
+        "setupHasNoOutput": true,
+        "explicitPulseAndEffect": true,
+        "nativeBooleanAndEnumDistinct": true,
+        "anonymousIdentityAndRawInput": true,
+        "borrowedSessionNeverEnded": true,
+        "sessionVisibilityAndCleanup": true,
+        "oneSharedActuatorLeasePool": true,
+        "optionalBackendsInstalled": false,
+        "physicalXr": false,
+        "strictInstalledDeclarations": true
+      }
+    }
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/docs/haptics/WEBXR.md": "392695f8742c6bb1d9c76f5359da1d6fc135d4419d7aa6efd0360dceb591725c",
+    "packages/health-codec/src/local/webxr.ts": "9163b918c5aec555adcba49b93e18b9b61de1f39baab1e9fe32d7ab814f6c5fa",
+    "packages/health-codec/src/local/haptics-owner.ts": "b48d91fbaeb0e3090a2f882284902edcafe5800186559f608a4874c94b532dfe",
+    "packages/health-codec/src/local/haptics-request.ts": "677fd16d2e1cb3d6a6fa0b120f33db98e46dd8263c8ee1ba83b25abcf67b3fb0",
+    "packages/health-codec/src/integrations/webxr/types.ts": "a58e723fb47aa4029397ff4018b5eeeceeabbb05ab3ebf7de88e3af0c7bfd709",
+    "packages/health-codec/src/integrations/webxr/client.ts": "2a44b9520fa9e1e75af5b682dd5ce35b97d289acc0de97384157a31ab6272b27",
+    "packages/health-codec/src/integrations/webxr/device.ts": "84da9681d238f23b5e18fa9db3bc3dd2c9cd4958ad7b419b08929a5dbab87754",
+    "packages/health-codec/tests/webxr.test.mjs": "8c0bccfba8d7379c6636d549c4952f29de623d77f92da5df0a3378b7b9c08afe",
+    "packages/health-codec-node/tests/webxr-types.ts": "159109acf68832c527628fc65cfe659d5ebf067c2e371f81338cb7864e769e19"
+  },
+  "sourceManifestHashes": {
+    "packages/health-codec/src/integrations/webxr/source.json": "85e3ba77b929427f4f9f4933b03fa0905b7ca19e5a6491a0224dce5f68b7e1dd",
+    "packages/health-codec/src/integrations/webxr/integration.json": "81825dc9f0f7abf2b131484d2ce5fea0a13c7a191628392ee4631b269312c691"
+  },
+  "implementationRefs": [
+    "packages/health-codec/docs/haptics/WEBXR.md",
+    "packages/health-codec/src/integrations/webxr/types.ts",
+    "packages/health-codec/src/integrations/webxr/client.ts",
+    "packages/health-codec/src/integrations/webxr/device.ts",
+    "packages/health-codec/src/integrations/webxr/source.json",
+    "packages/health-codec/src/local/webxr.ts",
+    "packages/health-codec/src/local/haptics-owner.ts",
+    "packages/health-codec/src/local/haptics-request.ts",
+    "packages/health-codec/tests/webxr.test.mjs",
+    "packages/health-codec/tests/webxr-proof.mjs",
+    "packages/health-codec-node/tests/webxr-types.ts",
+    "packages/health-codec/scripts/check-webxr.mjs",
+    "packages/health-codec/scripts/check-webxr-browser.mjs",
+    "packages/health-codec/scripts/check-webxr-bundle.mjs",
+    "packages/health-codec/scripts/check-webxr-installed.mjs"
+  ],
+  "remaining": [
+    "Priority1: actual browser/headset/controller/API exposure,permissions,visibility/preemption/stop/latency and sustained-output acceptance,last",
+    "Parent target: Apple,Android/Wear,Windows,Meta/OpenXR and final cross-platform/server review"
+  ]
+}

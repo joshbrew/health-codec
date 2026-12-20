@@ -3,7 +3,7 @@
   "id": "callibri",
   "name": "Callibri EEG / EMG / ECG",
   "kind": "integration",
-  "guide": "../../../BRAINFLOW-PROFILES.md",
+  "guide": "../../../docs/eeg/BRAINFLOW-PROFILES.md",
   "routes": [
     {
       "kind": "native",
@@ -23,7 +23,9 @@
     {
       "name": "brainFlowProfileDevice",
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
-      "import": "health-codec-node/profiles"
+      "import": "health-codec-node/profiles",
+      "example": {"args": ["'callibri-eeg'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getEeg()"},
+      "usage": {"streams":["eeg"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     }
   ]
 }

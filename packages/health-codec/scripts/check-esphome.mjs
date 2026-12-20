@@ -14,7 +14,7 @@ const root = new URL("../../../", import.meta.url),
     createHash("sha256")
       .update(await readFile(new URL(p, root)))
       .digest("hex"),
-  a = await read("packages/health-codec/esphome-audit.json");
+  a = await read("packages/health-codec/evidence/audits/esphome-audit.json");
 assert.equal(a.status, "implemented");
 assert.equal(a.completedSteps, 4);
 assert.equal(a.totalSteps, 4);

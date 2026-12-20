@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
 const root=new URL('../',import.meta.url);
-const inventory=JSON.parse(await readFile(new URL('ismrmrd-xml-coverage.json',root),'utf8'));
+const inventory=JSON.parse(await readFile(new URL('evidence/coverage/ismrmrd-xml-coverage.json',root),'utf8'));
 for(const entry of inventory.implementationFiles){
  const bytes=await readFile(new URL(entry.path,root));
  assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.sha256,entry.path);

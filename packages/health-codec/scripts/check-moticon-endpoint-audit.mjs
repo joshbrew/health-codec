@@ -4,7 +4,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url);
 const read = async (p, base = root) =>
   JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("moticon-endpoint-step1-audit.json", core),
+const a = await read("evidence/audits/moticon-endpoint-step1-audit.json", core),
   v = a.validation;
 assert.equal(a.completedSteps, 1);
 assert.equal(a.totalSteps, 3);
@@ -62,7 +62,7 @@ if (w.completedSteps === 1) {
 } else
   assert.equal(
     w.step1Audit,
-    "packages/health-codec/moticon-endpoint-step1-audit.json",
+    "packages/health-codec/evidence/audits/moticon-endpoint-step1-audit.json",
   );
 for (const name of [
   "device-coverage-inventory",
@@ -84,11 +84,11 @@ for (const p of [...a.implementationRefs, ...t.implementation_refs])
 const pkg = await read("package.json", core);
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.ok(pkg.exports["./local/moticon-endpoint"]);
-for (const f of ["MOTICON-ENDPOINT.md", "moticon-endpoint-step1-audit.json"])
+for (const f of ["docs/motion/MOTICON-ENDPOINT.md", "evidence/audits/moticon-endpoint-step1-audit.json"])
   assert.ok(pkg.files.includes(f));
-const c = await read("moticon-coverage.json", core);
+const c = await read("evidence/coverage/moticon-coverage.json", core);
 assert.ok(c.publicImports.includes("health-codec/local/moticon-endpoint"));
-const text = await readFile(new URL("MOTICON-ENDPOINT.md", core), "utf8");
+const text = await readFile(new URL("docs/motion/MOTICON-ENDPOINT.md", core), "utf8");
 for (const s of ["opaque protobuf", "step2", "16", "44", "512"])
   assert.ok(text.includes(s), s);
 console.log(

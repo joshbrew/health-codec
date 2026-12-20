@@ -3,7 +3,7 @@
   "id": "mediapipe",
   "name": "MediaPipe browser landmark and gesture inference",
   "kind": "integration",
-  "guide": "../../../MEDIAPIPE.md",
+  "guide": "../../../docs/motion/MEDIAPIPE.md",
   "routes": [
     {
       "kind": "native",
@@ -40,7 +40,9 @@
     {
       "name": "mediaPipeDevice",
       "source": "device.ts",
-      "import": "health-codec/local/mediapipe"
+      "import": "health-codec/local/mediapipe",
+      "example": {"args": ["input"], "start": "{}", "read": "getActivity()"},
+      "usage": {"inputs":{"input":"{ source, runtime, task }"},"reads":["getActivity()","getProfile()"],"streams":["activity","profile"],"api":["connection","stats"],"connection":["infer","read","metadata","stats","close"]}
     }
   ]
 }

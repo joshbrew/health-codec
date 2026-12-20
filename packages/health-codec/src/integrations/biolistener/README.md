@@ -2,21 +2,110 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../BIOLISTENER.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/BIOLISTENER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **BioListener8 reverse TCP → BrainFlow**
 
 Actual simulated-peer/playback proof. Physical device, network and framing acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Node host** · `health-codec-node` requires koffi@3.3.3 and the BrainFlow BoardController library for your platform.
+
+Match the exact board model below. Supply the BoardController path, source identity and the connection settings for that model. Include `source`, `libraryPath` in `setup` (`BrainFlowProfileSetup`).
 
 ~~~js
-import { brainFlowProfileDevice } from "health-codec-node/profiles"
+import { createHealthApi } from 'health-codec/api';
+import { brainFlowProfileDevice } from 'health-codec-node/profiles';
+
+const sensor = brainFlowProfileDevice('biolistener');
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `brainFlowProfileDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getAccelerometer()`, `getGyroscope()`, `getTemperature()` |
+| Stream names | `eeg`, `emg`, `ecg`, `eog`, `accelerometer`, `gyroscope`, `temperature` |
+| Commands | `device.command('describe')`, `device.command('insertMarker', input)` |
+| `device.api` | `connection`, `stats`, `profile` |
+| `device.api.connection()` | `insertMarker`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+To receive batches of 100 samples for up to ten seconds, use this version with numeric data.
+
+~~~js
+const recording = device.record('eeg', {
+  batchSize: 100,
+  onBatch(batch) {
+    console.log(batch);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+Request `describe` through the shared command API.
+
+~~~js
+const response = await device.command('describe');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `biolistener`. [Full guide](../../../BIOLISTENER.md). [Machine-readable routes](integration.json).
+Integration ID: `biolistener`. [Full guide](../../../docs/biofeedback/BIOLISTENER.md). [Machine-readable routes](integration.json).
 
 Owned model and setup policy: [../../../../health-codec-node/src/integrations/biolistener/brainflow.mjs](../../../../health-codec-node/src/integrations/biolistener/brainflow.mjs). Public `health-codec-node/profiles`;canonical `brainFlowProfileDevice` uses the existing shared descriptor/isolated native backend and demand-driven common reader. `.api` exposes native tools.
 
@@ -28,7 +117,7 @@ Imports are inert;all runtimes remain explicit/optional. See the guide for exact
 
 <img src="../../../assets/icons/biolistener.svg" width="28" height="28" alt="BioListener electrical and motion streams">
 
-The `biolistener` profile in `health-codec-node/profiles` adds typed8-channel electrical and independent motion/chip-temperature reads using the existing isolated BrainFlow5.23 backend. Integration-owned policy lives in `health-codec-node/src/integrations/biolistener/brainflow.mjs`; the shared coordinator supplies setup, getters and streaming. [Coverage/evidence](../../../eeg-expansion-coverage.json), [shared profile workflow](../../../SERIAL-EEG-PROFILES.md), [optional backend boundaries](../../../BACKENDS.md).
+The `biolistener` profile in `health-codec-node/profiles` adds typed8-channel electrical and independent motion/chip-temperature reads using the existing isolated BrainFlow5.23 backend. Integration-owned policy lives in `health-codec-node/src/integrations/biolistener/brainflow.mjs`; the shared coordinator supplies setup, getters and streaming. [Coverage/evidence](../../../evidence/coverage/eeg-expansion-coverage.json), [shared profile workflow](../../../docs/eeg/SERIAL-EEG-PROFILES.md), [optional backend boundaries](../../../docs/start/BACKENDS.md).
 
 ```js
 import { createHealthApi } from 'health-codec/api';
@@ -92,10 +181,10 @@ The existing reader adds no prefetch queue or idle polling loop. Per-preset nati
 
 ## Playback, remote use and validation
 
-For explicit file playback, pass `playback:true,params:{file:'signals.tsv',file_aux:'motion.tsv'}`. Each selected preset needs its corresponding file; no inbound server/device reset occurs in playback mode. The same common backend supports authenticated browser/HTTP applications through [SERVER.md](../../../SERVER.md); trusted host registration pins library path, bind settings and source identity. Nothing installs the SDK, opens a server or downloads a runtime during import.
+For explicit file playback, pass `playback:true,params:{file:'signals.tsv',file_aux:'motion.tsv'}`. Each selected preset needs its corresponding file; no inbound server/device reset occurs in playback mode. The same common backend supports authenticated browser/HTTP applications through [SERVER.md](../../../docs/api/SERVER.md); trusted host registration pins library path, bind settings and source identity. Nothing installs the SDK, opens a server or downloads a runtime during import.
 
 With only a motion/temperature metric selected, playback needs only file_aux. The typed setup follows the selected metrics and accepts that auxiliary-only configuration without a dummy default-preset file; actual native playback verifies this path. Selecting electrical and auxiliary metrics requires both files in TypeScript and runtime.
 
-Validation includes actual released5.23 read-only metadata, both native playback presets, an actual native reverse TCP listener connected to an original JavaScript simulator, and authenticated worker HTTP without optional backends. The simulator verifies ADC conversion, both motion axis groups, chip temperature/battery, original counters, the20ms device-stamp difference and graceful reset/start/stop lifecycle. All values are synthetic; no hospital/patient data or physical devices were used. [Combined test and package evidence](../../../eeg-expansion-coverage.json).
+Validation includes actual released5.23 read-only metadata, both native playback presets, an actual native reverse TCP listener connected to an original JavaScript simulator, and authenticated worker HTTP without optional backends. The simulator verifies ADC conversion, both motion axis groups, chip temperature/battery, original counters, the20ms device-stamp difference and graceful reset/start/stop lifecycle. All values are synthetic; no hospital/patient data or physical devices were used. [Combined test and package evidence](../../../evidence/coverage/eeg-expansion-coverage.json).
 
 The pinned [BrainFlow5.23 source](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/biolistener/biolistener.cpp), [packed record definition](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/biolistener/inc/biolistener.h) and [native command constants](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/biolistener/inc/biolistener_defines.h) inform the profile/simulator. No vendor implementation/runtime was copied into the package. This route covers the SDK's8-channel board64; the source's16-channel template is not a separately registered/validated model. Physical hardware, current firmware, network/OS/throughput, native controls and an independent robust TCP decoder remain explicit work.

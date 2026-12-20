@@ -4,7 +4,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("kistler-step1-audit.json", core),
+const a = await read("evidence/audits/kistler-step1-audit.json", core),
   b = await read("docs/health-codec-integration-backlog.json"),
   w = b.kistler_direct_work;
 assert.equal(a.completedSteps, 1);
@@ -75,14 +75,14 @@ for (const ref of [...a.implementationRefs, ...t.implementation_refs])
 const pkg = await read("package.json", core);
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.ok(pkg.exports["./files/kistler"]);
-for (const p of ["KISTLER.md", "kistler-step1-audit.json"])
+for (const p of ["docs/motion/KISTLER.md", "evidence/audits/kistler-step1-audit.json"])
   assert.ok(pkg.files.includes(p));
 for (const s of a.sources.filter((s) => s.file)) {
   assert.match(s.sha256, /^[0-9a-f]{64}$/);
   assert.equal(s.executed, false);
   assert.equal(s.packaged, false);
 }
-const guide = await readFile(new URL("KISTLER.md", core), "utf8");
+const guide = await readFile(new URL("docs/motion/KISTLER.md", core), "utf8");
 for (const s of [
   "step1/3",
   "13 focused tests",

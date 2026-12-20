@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 8,
+  "target": "moticon-live",
+  "status": "partial_gated",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "selectedBaselineComplete": true,
+  "rawEndpointCoreImplemented": true,
+  "nodeTcpListenerImplemented": true,
+  "directBleImplemented": false,
+  "protobufSchemasIncluded": false,
+  "newPublicImports": 0,
+  "newRuntimeDependencies": 0,
+  "implicitDownloads": 0,
+  "scope": "Selected Moticon baseline3/3 complete:source/model/resource audit of recorded/desktop routes plus independent opaque Endpoint framing,native/common activity/profile and optional incoming TCP/worker HTTP/browser routes. Fixed close-before-failed-bind acknowledgment race;native peer-address resets cannot escape connection callback.6new+86related checks,4096synthetic frames/499592exact bytes,IPv6,idle abort,12fixed-port abort/reopens,actual server-worker shutdown/rebind,strict hints,real browser and offline package proof. Overall partial/contract-gated:matching sensor schemas,direct BLE/control/storage,other models/current formats and longer server cleanup budgets remain;physical acceptance last.",
+  "step1Audit": "evidence/audits/moticon-endpoint-step1-audit.json",
+  "step2Audit": "evidence/audits/moticon-endpoint-step2-audit.json",
+  "sourcesRechecked": [
+    {
+      "url": "https://moticon.com/opengo/software",
+      "notes": "Endpoint/Insole SDK distinction and Python desktop export/report library;no matching sensor schemas supplied."
+    },
+    {
+      "url": "https://moticon.com/faqs/opengo-do-you-offer-a-software-development-kit-sdk",
+      "notes": "Product SDK availability is not a versioned wire definition."
+    }
+  ],
+  "fixes": [
+    "Close-before-bind-error acknowledges settled native failure without waiting for nonexistent close event.",
+    "Native peer address is captured once and compared against a precomputed canonical selected IP;invalid/reset peer is rejected within callback."
+  ],
+  "contract": {
+    "publicCore": "health-codec/local/moticon-endpoint",
+    "publicNode": "health-codec-node/moticon/endpoint",
+    "commonGetters": [
+      "activity",
+      "profile"
+    ],
+    "nativeTools": ".api",
+    "payload": "opaque-protobuf",
+    "exactAllMessages": true,
+    "noCommands": true,
+    "noAutomaticReconnect": true,
+    "noJsPacketQueue": true,
+    "canonicalByteOwner": true,
+    "defaultNativeCloseMs": 2000,
+    "testedInnerServerCleanupMs": 3000,
+    "testedOuterServerShutdownMs": 5000,
+    "physicalAcquisitionStopClaim": false
+  },
+  "validation": {
+    "newFinalTests": 6,
+    "relatedNodeTests": 26,
+    "relatedCoreTests": 60,
+    "totalFocusedTests": 92,
+    "strictCoreAndNodeHints": true,
+    "backpressure": {
+      "syntheticEnvelopes": 4096,
+      "wireBytes": 499592,
+      "expectedSha256": "50f62ce34396f30bba84a2971f47db0a26225cb4810752a58a26f339e9851f80",
+      "everyRawEnvelopeCompared": true,
+      "concatenatedHashMatched": true,
+      "noIdleChunkDelivery": true,
+      "observedNodeBufferWithin65536": true,
+      "finDrained": true,
+      "originalDeviceCapture": false
+    },
+    "ipv6CanonicalLiteral": true,
+    "idleAbortWorkspaceFreed": true,
+    "closeBeforeFailedBindAcknowledged": true,
+    "fixedPortPartialAbortReopenCycles": 12,
+    "actualBrowserWorkerHttp": {
+      "actualModuleWorker": true,
+      "actualTcpListener": true,
+      "authenticatedWorkerHttp": true,
+      "opaqueSchema": true,
+      "exactBytes": true,
+      "typedPayload": true,
+      "allEnvelopesRetained": true,
+      "sourcePinned": true,
+      "localOrder": true,
+      "hostReceipt": true,
+      "syntheticPhone": true,
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.58"
+    },
+    "isolatedCoreNodeInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "actualTcpListener": true,
+        "authenticatedWorkerHttp": true,
+        "syntheticPhone": true,
+        "exactAllEnvelopeBytes": true,
+        "typedRawPayload": true,
+        "emptyEnvelopePreserved": true,
+        "sourcePinned": true,
+        "localOrder": true,
+        "hostReceiptOnly": true,
+        "hostPolicyPinned": true,
+        "ungrantedWriteRejected": true,
+        "reopen": true,
+        "canonicalWireOnly": true,
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false,
+        "workerShutdown": {
+          "actualServerWorkerShutdown": true,
+          "pendingReadSettled": true,
+          "actualListenerPortRebound": true,
+          "syntheticPhone": true,
+          "forced": false,
+          "physicalHardware": false
+        }
+      }
+    },
+    "actualServerWorkerShutdown": {
+      "actualServerWorkerShutdown": true,
+      "pendingReadSettled": true,
+      "actualListenerPortRebound": true,
+      "syntheticPhone": true,
+      "forced": false,
+      "physicalHardware": false
+    },
+    "physicalHardware": false,
+    "realPhone": false,
+    "syntheticPhone": true,
+    "optionalBackendsInstalled": 0,
+    "vendorSdkExecuted": false
+  },
+  "followups": [
+    {
+      "id": "moticon-endpoint-protobuf-schema",
+      "name": "Moticon Endpoint sensor/status schema",
+      "status": "partial_gated",
+      "next_requirement": "Matching authorized Endpoint common.proto/service.proto,version/model captures and full native sensor/status/unit/clock semantics remain required;payloads stay opaque."
+    },
+    {
+      "id": "moticon-insole-ble-controls",
+      "name": "Moticon direct Insole BLE,controls and storage",
+      "status": "access_gated",
+      "next_requirement": "Direct Insole BLE/control/storage requires common.proto/insole.proto plus exact GATT/MTU/handshake/command/ack/calibration/recording contracts and original firmware vectors."
+    },
+    {
+      "id": "moticon-models-exports",
+      "name": "Moticon model/current exports and ReGo contracts",
+      "status": "partial_gated",
+      "next_requirement": "ReGo/other model generations,current formats/rates and undocumented exports require separate contracts;OpenGo desktop units do not establish raw SDK units."
+    },
+    {
+      "id": "moticon-server-cleanup-budgets",
+      "name": "Moticon/server cleanup budgets",
+      "status": "partial_gated",
+      "next_requirement": "Generic server cleanup-budget alignment remains:default2s native close fits tested3s inner/5s outer waits;longer/hung waits are not proven by default cleanup."
+    }
+  ],
+  "remaining": [
+    "Matching authorized Endpoint common.proto/service.proto,version/model captures and full native sensor/status/unit/clock semantics remain required;payloads stay opaque.",
+    "Direct Insole BLE/control/storage requires common.proto/insole.proto plus exact GATT/MTU/handshake/command/ack/calibration/recording contracts and original firmware vectors.",
+    "ReGo/other model generations,current formats/rates and undocumented exports require separate contracts;OpenGo desktop units do not establish raw SDK units.",
+    "Generic server cleanup-budget alignment remains:default2s native close fits tested3s inner/5s outer waits;longer/hung waits are not proven by default cleanup.",
+    "Physical phone/insole/desktop/current firmware/platform/rate/loss/calibration acceptance remains priority1,last."
+  ],
+  "implementationRefs": [
+    "packages/health-codec/docs/motion/MOTICON-ENDPOINT-AUDIT.md",
+    "packages/health-codec/evidence/audits/moticon-endpoint-final-audit.json",
+    "packages/health-codec/scripts/check-moticon-endpoint-final-audit.mjs",
+    "packages/health-codec-node/src/transports/network/tcp-listener.mjs",
+    "packages/health-codec-node/tests/moticon-endpoint-final.test.mjs",
+    "packages/health-codec-node/tests/moticon-endpoint-shutdown-proof.mjs",
+    "packages/health-codec-node/tests/moticon-endpoint-server-fixture.mjs",
+    "packages/health-codec-node/tests/moticon-endpoint-proof.mjs",
+    "packages/health-codec-node/scripts/check-moticon-endpoint.mjs",
+    "packages/health-codec/docs/motion/MOTICON-ENDPOINT.md",
+    "packages/health-codec/docs/motion/MOTICON-ENDPOINT-TCP.md",
+    "packages/health-codec/evidence/coverage/moticon-coverage.json",
+    "docs/health-codec-moticon-direct-source-audit.md"
+  ]
+}

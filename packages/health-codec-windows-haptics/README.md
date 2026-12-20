@@ -27,11 +27,11 @@ the input thread.
 The host forwards focus/suspension/navigation/transport revocation through
 SetActive(false) or Invalidate. Invalidate retains the current native opt-in but
 revokes the request generation;SetActive(false) also revokes opt-in. Reactivation
-does not replay output. The [stock app/frame binding](../health-codec/WINDOWS-WEBVIEW.md) now supplies exact-origin,top-level token/ready wiring and bounded worker decoding.
+does not replay output. The [stock app/frame binding](../health-codec/docs/haptics/WINDOWS-WEBVIEW.md) now supplies exact-origin,top-level token/ready wiring and bounded worker decoding.
 No all-frame bridge or arbitrary request callback is installed.
 
 InputSession.Request accepts open/play/stop/snapshot/close and their canonical
-typed DTOs. See the [JavaScript/data contract](../health-codec/WINDOWS-HAPTICS.md).
+typed DTOs. See the [JavaScript/data contract](../health-codec/docs/haptics/WINDOWS-HAPTICS.md).
 Replies are native envelopes. Callback exceptions are isolated and reported to
 the required lifecycle error handler. One input-thread lease spans all session
 instances. Queue credits are15 ordinary,one close and one lifecycle task;

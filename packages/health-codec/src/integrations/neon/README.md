@@ -2,21 +2,99 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../NEON.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/NEON.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Pupil Neon HTTP/WS, RTSP UDP/WS, gaze/IMU and media units**
 
 Independent packet/parser/gateway and worker workflow. Physical firmware, camera/media timing and throughput acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+The optional Node status socket uses ws@8.22.0. The data socket can use a native WebSocket.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/motion/NEON.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `{ expectedDeviceId, origin }`.
 
 ~~~js
-import { neonDevice } from "health-codec/local/neon"
+import { createHealthApi } from 'health-codec/api';
+import { neonDevice } from 'health-codec/local/neon';
+
+const sensor = neonDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `neonDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| Commands | `device.command('sendEvent', input)` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `start`, `stop`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `neon`. [Full guide](../../../NEON.md). [Machine-readable routes](integration.json).
+Integration ID: `neon`. [Full guide](../../../docs/motion/NEON.md). [Machine-readable routes](integration.json).
 
 - native: Independent HTTP/status WS,RTSP UDP/time echo and common worker handles implemented; browser-native WebSocket data tunnel implemented;physical Neon acceptance pending. Sources: [http.ts](http.ts), [watch-status.ts](watch-status.ts), [session.ts](session.ts), [device.ts](device.ts), [../../../../health-codec-node/src/integrations/neon/rtsp.mjs](../../../../health-codec-node/src/integrations/neon/rtsp.mjs), [../../../../health-codec-node/src/integrations/neon/status.mjs](../../../../health-codec-node/src/integrations/neon/status.mjs), [../../../../health-codec-node/src/integrations/neon/time-echo.mjs](../../../../health-codec-node/src/integrations/neon/time-echo.mjs). Imports: `health-codec/local/neon`, `health-codec-node/neon`.
 - codec: Six native gaze variants,eye events,IMU protobuf,RTP/RTCP,exact clocks and SDP implemented; encoded media with explicit bounded H264 NAL reassembly. Sources: [models.ts](models.ts), [codec.ts](codec.ts), [json.ts](json.ts), [sdp.ts](sdp.ts), [time-echo.ts](time-echo.ts). Imports: `health-codec/local/neon`.
@@ -35,7 +113,7 @@ The separate `h264-headers.ts` and `h264-access-units.ts` implement bounded prog
 
 Independent local HTTP/status-WebSocket,RTP codecs and typed common handles,with browser-native WebSocket RTSP acquisition. The optional Node driver supplies RTSP control plus UDP RTP/RTCP acquisition and time echo; it works in Node workers. No vendor runtime, cloud account or API key is required. Construction/imports do not open connections.
 
-This is **Neon**, separate from the implemented [Core ZeroMQ and image pipeline](../../../PUPIL-CORE.md). Pupil Invisible has overlapping upstream APIs but is not declared compatible without its own audit. Real Neon Companion/glasses, sustained throughput and browser/mobile acceptance remain untested.
+This is **Neon**, separate from the implemented [Core ZeroMQ and image pipeline](../../../docs/motion/PUPIL-CORE.md). Pupil Invisible has overlapping upstream APIs but is not declared compatible without its own audit. Real Neon Companion/glasses, sustained throughput and browser/mobile acceptance remain untested.
 
 ## A small common workflow
 
@@ -144,7 +222,7 @@ const clock = await measureNeonTimeOffset({
 });
 ```
 
-In browsers, omit `socketFactory` to use the browser WebSocket. HTTP may require CORS and local-network permission, and an HTTPS app may block an HTTP/ws Companion. Use the existing [hosted HTTP/socket API](../../../SERVER.md) when needed. Origin/DNS identity checks do not replace TLS or network authorization. No mDNS discovery/scanning is implemented: `neon.local` uses ordinary host DNS resolution. The documented discovery service is `_http._tcp.local.` with `PI monitor:` names; it is not needed by this explicit selection API.
+In browsers, omit `socketFactory` to use the browser WebSocket. HTTP may require CORS and local-network permission, and an HTTPS app may block an HTTP/ws Companion. Use the existing [hosted HTTP/socket API](../../../docs/api/SERVER.md) when needed. Origin/DNS identity checks do not replace TLS or network authorization. No mDNS discovery/scanning is implemented: `neon.local` uses ordinary host DNS resolution. The documented discovery service is `_http._tcp.local.` with `PI monitor:` names; it is not needed by this explicit selection API.
 
 ## Native data and clocks
 
@@ -168,7 +246,7 @@ Default main bounds: eight packets/batch,262144 estimated retained bytes/batch,1
 
 HTTP defaults to a10s total deadline and1MiB response cap; JSON uses32 nesting levels and65536 nodes. The Node status WebSocket caps frames at262144 bytes, disables compression/redirects and verifies TLS normally for wss. Node UDP/control queue defaults and exact option ranges are documented in the [driver source](../../../../health-codec-node/src/integrations/neon/rtsp.mjs); no ports open at import/factory construction.
 
-Run the whole registry/acquisition in a Node worker to move HTTP, RTSP, decoding and downstream processing off the UI/main thread. [Existing server/gateway handlers](../../../SERVER.md) support shared result/command envelopes and explicit remote command allowlists. Bigint timestamps and typed buffers use the existing [wire encoding](../../../SERVER.md). No native SDK binaries are added; explicitly install the optional `ws@8.22.0` peer for the Node status socket. HTTP/RTSP/UDP do not load it.
+Run the whole registry/acquisition in a Node worker to move HTTP, RTSP, decoding and downstream processing off the UI/main thread. [Existing server/gateway handlers](../../../docs/api/SERVER.md) support shared result/command envelopes and explicit remote command allowlists. Bigint timestamps and typed buffers use the existing [wire encoding](../../../docs/api/SERVER.md). No native SDK binaries are added; explicitly install the optional `ws@8.22.0` peer for the Node status socket. HTTP/RTSP/UDP do not load it.
 
 ## Evidence and remaining acceptance
 
@@ -254,7 +332,7 @@ An optional `socketFactory(url,'binary')` accepts a fresh connecting standard-co
 
 Validation adds19 parser/fake-host checks,10 actual local WebSocket checks and an acquisition-worker/authenticated HTTP proof. Coverage includes every byte cut,one-byte messages,real WebSocket frame fragmentation with ping,control/media coalescence,nonconsecutive channels,revoked access,pre-anchor clocks,original AAC at its8kHz rate and native header-only video transport. With existing Neon/AAC/UDP checks,98 focused tests and strict main/Node consumers pass;the full suite is not rerun. A real installed Edge module worker runs the shipped factory/common handle,returns byte-exact gaze RTP and exact bigint SR timing,and confirms TEARDOWN. The original test peer uses Node builtins only;no WebSocket library or vendor backend is needed by the proof.
 
-Protocol facts follow [RTSP1 interleaving](https://www.rfc-editor.org/rfc/rfc2326.html#section-10.12),[WebSocket framing](https://www.rfc-editor.org/rfc/rfc6455.html) and the pinned public monitor/library in [tunnel-audit.json](../../../src/integrations/neon/tunnel-audit.json). This establishes transport acceptance against that contract and synthetic peers. Physical/current Neon Companion,all sensor query variants,real throughput,TLS endpoints and mobile permission/CORS/mixed-content behavior remain acceptance gates. The adapter does not bypass browser policy or provision TLS. Use the existing host gateway where direct access is not permitted.
+Protocol facts follow [RTSP1 interleaving](https://www.rfc-editor.org/rfc/rfc2326.html#section-10.12),[WebSocket framing](https://www.rfc-editor.org/rfc/rfc6455.html) and the pinned public monitor/library in [tunnel-audit.json](tunnel-audit.json). This establishes transport acceptance against that contract and synthetic peers. Physical/current Neon Companion,all sensor query variants,real throughput,TLS endpoints and mobile permission/CORS/mixed-content behavior remain acceptance gates. The adapter does not bypass browser policy or provision TLS. Use the existing host gateway where direct access is not permitted.
 
 ## Explicit H264 NAL pipeline
 
@@ -320,7 +398,7 @@ The independent Python stdlib fixture contains68 original vectors/138 packets co
 
 The [browser WebSocket source](#browser-websocket-acquisition) now transports these same readings through the pinned public monitor RTSP/interleaved contract. H264 helpers work after either explicit transport choice;no upstream monitor/library runtime is bundled.
 
-Protocol facts were audited against [RFC6184](https://www.rfc-editor.org/rfc/rfc6184.html),including sections5.1/5.4/5.7.1/5.8. Source hashes and exact validation scope are recorded in [neon-coverage.json](../../../neon-coverage.json); the source RFC and SDK runtime are not bundled.
+Protocol facts were audited against [RFC6184](https://www.rfc-editor.org/rfc/rfc6184.html),including sections5.1/5.4/5.7.1/5.8. Source hashes and exact validation scope are recorded in [neon-coverage.json](../../../evidence/coverage/neon-coverage.json); the source RFC and SDK runtime are not bundled.
 
 ## Explicit H264 picture assembly
 
@@ -378,7 +456,7 @@ An access unit is delivered after the next syntax boundary,so a stream without d
 
 Each SPS/PPS is capped at8192 bytes;IDs bound the cache to32SPS/256PPS entries. The prefix bit reader consumes at most32768 bits without copying/scanning the entire entropy payload. Existing per-NAL/fragment/packet limits also apply. Chunks are retained once and copied for output;there is no repeated growing concatenation. These are explicit buffer quotas,not a VM/native heap measurement or hardware throughput guarantee.
 
-The original Python stdlib header fixture covers four profiles,scaling lists,POC0/1/2,IDR/PPS/reference/POC boundaries,crop and unsupported variants. Its slices are **header-prefix vectors**,not entropy-coded image fixtures. The separate real Edge module-worker proof encodes actual pictures,removes every RTP marker,independently assembles access units and compares decoded reference pixels exactly. The RTSP/UDP/RTCP→worker→authenticated HTTP proof also exercises multi-slice assembly and exact source clocks/packets with no optional backend. Focused checks and source hashes are recorded in [neon-coverage.json](../../../neon-coverage.json). Physical Neon remains an acceptance gate;the WebSocket transport has its own source-boundary proof above. The following opt-in decoder supplies bounded pixel conversion and consumer credit;PCM audio follows in its own section.
+The original Python stdlib header fixture covers four profiles,scaling lists,POC0/1/2,IDR/PPS/reference/POC boundaries,crop and unsupported variants. Its slices are **header-prefix vectors**,not entropy-coded image fixtures. The separate real Edge module-worker proof encodes actual pictures,removes every RTP marker,independently assembles access units and compares decoded reference pixels exactly. The RTSP/UDP/RTCP→worker→authenticated HTTP proof also exercises multi-slice assembly and exact source clocks/packets with no optional backend. Focused checks and source hashes are recorded in [neon-coverage.json](../../../evidence/coverage/neon-coverage.json). Physical Neon remains an acceptance gate;the WebSocket transport has its own source-boundary proof above. The following opt-in decoder supplies bounded pixel conversion and consumer credit;PCM audio follows in its own section.
 
 ## Opt-in streaming video decode
 
@@ -434,7 +512,7 @@ Actual coded width/height are capped at8192 each. Encoded accounting includes NA
 
 The dedicated lifecycle tests use a clearly synthetic WebCodecs-compatible host to exercise delayed/reordered output,credit,loss/configuration changes,RTP wrap and negative floor rounding,missing frames,late callbacks,abort/deadline/resource cleanup and budgets. These tests do not claim entropy decoding. Separately,the **shipped helper** runs in a real Edge module worker against actual cropped H264 key/delta pictures and returns exactly the original decoder's pixels with native UTC still undefined. Browser tooling is development-only and host supplied;no browser or media backend is downloaded by the package. Physical Neon/mobile permissions,hardware decoder throughput and other AVC variants remain pending. AAC units and the opt-in streaming PCM helper are documented below;the WebSocket transport is documented above.
 
-The implementation was checked against [WebCodecs4.5/4.6](https://www.w3.org/TR/2026/WD-webcodecs-20261019/#videodecoder-interface) and the [AVC WebCodecs registration](https://w3c.github.io/webcodecs/avc_codec_registration.html),including complete-AU input,AnnexB key parameters,flush/key semantics and resource lifetime. Exact validation is recorded in [neon-coverage.json](../../../neon-coverage.json).
+The implementation was checked against [WebCodecs4.5/4.6](https://www.w3.org/TR/2026/WD-webcodecs-20261019/#videodecoder-interface) and the [AVC WebCodecs registration](https://w3c.github.io/webcodecs/avc_codec_registration.html),including complete-AU input,AnnexB key parameters,flush/key semantics and resource lifetime. Exact validation is recorded in [neon-coverage.json](../../../evidence/coverage/neon-coverage.json).
 
 ## AAC audio access units
 
@@ -505,7 +583,7 @@ The shared RTP parser caps a single packet at1MiB. Fragments are held as packet 
 
 Validation includes19 focused codec tests,93 independent Python ASC configurations and33 original packet vectors covering every cut and one-byte fragments. These packet-layout vectors contain synthetic entropy bytes and do not claim actual AAC decoding. A separate original synthetic440Hz signal is encoded with development-only PyAV18.1.0/FFmpeg into9 actual AAC-LC units at8kHz mono. In the installed Edge module worker,the new helper reassembles those units through aggregation,fragmentation and sequence/timestamp rollover,then the real browser decoder produces exactly the same9216 reference PCM samples before/after reassembly. This is decoder-reference equivalence,not lossless recovery of pre-encoding audio;encoder delay/padding is not trimmed. This browser has no tested AAC encoder configuration,so the evidence explicitly identifies the independent PyAV encoder. Tools/binaries are outside the packages;only original encoded fixture bytes and generator source are retained for development tests.
 
-The actual RTSP/UDP/RTCP→worker→authenticated HTTP proof exercises those original AAC frames,source routing,bigint native time,exact packet retention and TEARDOWN with no optional runtime backend. Together with existing Neon checks,68 focused tests and strict public consumers pass. The full repository suite is not rerun. Physical microphone/Companion firmware,platform permission behavior,other AAC/transport variants and sustained throughput remain unverified. Precise source hashes,fixture generation versions and acceptance limits are recorded in [neon-coverage.json](../../../neon-coverage.json).
+The actual RTSP/UDP/RTCP→worker→authenticated HTTP proof exercises those original AAC frames,source routing,bigint native time,exact packet retention and TEARDOWN with no optional runtime backend. Together with existing Neon checks,68 focused tests and strict public consumers pass. The full repository suite is not rerun. Physical microphone/Companion firmware,platform permission behavior,other AAC/transport variants and sustained throughput remain unverified. Precise source hashes,fixture generation versions and acceptance limits are recorded in [neon-coverage.json](../../../evidence/coverage/neon-coverage.json).
 
 ### Opt-in streaming PCM audio
 
@@ -566,7 +644,7 @@ Native `AudioData` is copied and closed before any consumer runs. Every retained
 
 Validation adds22 focused lifecycle tests for split/grouped/primed/no-output paths,stereo rounding,loss/recovery,retention/credit,source mutation,stale callbacks,deadlines,abort and resource cleanup. The **shipped helper** also runs in a real installed Edge module worker over51 original synthetic RTP packets and9 real AAC units,producing exactly the same9216 Float32 samples as direct native decoding. It preserves undefined source UTC and ends with zero pending units. This is reference decoder equivalence,not recovery of pre-encoding samples or a physical microphone test. Strict public consumers include native constructor injection and precise PCM/provenance hints. The encoder/browser harness stays development-only. Source audit follows [WebCodecs3.5/3.6 and AudioData](https://www.w3.org/TR/2026/WD-webcodecs-20261019/#audiodecoder-interface) and [AAC registration2–5](https://www.w3.org/TR/2026/DNOTE-webcodecs-aac-codec-registration-20260924/).
 
-Pinned primary references and content hashes are in [neon-coverage.json](../../../neon-coverage.json):
+Pinned primary references and content hashes are in [neon-coverage.json](../../../evidence/coverage/neon-coverage.json):
 
 - [Neon realtime API](https://docs.pupil-labs.com/neon/real-time-api/) and [protocol guide](https://pupil-labs.github.io/pl-realtime-api/dev/guides/under-the-hood/).
 - [OpenAPI](https://github.com/pupil-labs/realtime-network-api) at489f4871ac20b5d565f60f92d3200dd4524e77de (Neon2.1.0).

@@ -25,7 +25,7 @@ if(process.argv.includes('--haptics-tests')){
  const result={entries,runtimeDependencies:0,optionalBackendImported:false,mainEntryImportsCatalog:false};
  if(process.env.HEALTH_CODEC_MANUS_BUNDLE_EVIDENCE)await writeFile(process.env.HEALTH_CODEC_MANUS_BUNDLE_EVIDENCE,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
 }else{
- const a=await read('packages/health-codec/manus-audit.json'),s=await read('packages/health-codec/src/integrations/manus/source.json');
+ const a=await read('packages/health-codec/evidence/audits/manus-audit.json'),s=await read('packages/health-codec/src/integrations/manus/source.json');
  assert.equal(a.completedSteps,4);assert.equal(a.status,'source-implemented');assert.equal(a.deviceBaselineComplete,true);assert.equal(s.sdkVersion,'3.2.1');
  assert.ok(a.validation.native.nativeOwnerChecks>=1500);assert.equal(a.validation.native.scenarios,39);assert.equal(a.validation.native.nativeFiniteHaptics,true);assert.equal(a.validation.native.sdkRuntimeExecuted,false);assert.equal(a.validation.native.actualCoreWireAndDtoDecode,true);
  assert.equal(a.validation.sourcePackage.files,23);assert.equal(a.validation.sourcePackage.sourceOnly,true);assert.equal(a.validation.sourcePackage.coreDependsOnBackend,false);

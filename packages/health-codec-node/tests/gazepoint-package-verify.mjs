@@ -61,7 +61,7 @@ try {
   assert.equal(e.data.events[0].clock.kind, "sample");
   assert.equal(e.raw.message.data.ID, "CALIB_START_PT");
   const guide = await readFile(
-    new URL("./node_modules/health-codec/GAZEPOINT.md", import.meta.url),
+    new URL("./node_modules/health-codec/docs/motion/GAZEPOINT.md", import.meta.url),
     "utf8",
   );
   assert.match(guide, /revision 2021-02-09/);

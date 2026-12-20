@@ -3,8 +3,8 @@ import { readFile, stat } from "node:fs/promises";
 const core = new URL("../", import.meta.url),
   workspace = new URL("../../../", import.meta.url),
   json = async (url) => JSON.parse(await readFile(url, "utf8"));
-const a = await json(new URL("moxy-final-audit.json", core)),
-  previous = await json(new URL("moxy-step2-audit.json", core)),
+const a = await json(new URL("evidence/audits/moxy-final-audit.json", core)),
+  previous = await json(new URL("evidence/audits/moxy-step2-audit.json", core)),
   b = await json(
     new URL("docs/health-codec-integration-backlog.json", workspace),
   );
@@ -34,7 +34,7 @@ for (const f of a.followups) {
   assert.equal(f.status, "access_gated");
   assert.equal(
     b.priority_plan.access_followups.find((x) => x.id === f.id).evidence_ref,
-    "packages/health-codec/moxy-final-audit.json",
+    "packages/health-codec/evidence/audits/moxy-final-audit.json",
   );
 }
 const p7 = b.priority_plan.priorities.find((p) => p.number === 7),
@@ -66,12 +66,12 @@ const meta = await json(
     new URL("src/integrations/moxy/integration.json", core),
   ),
   pkg = await json(new URL("package.json", core));
-assert.equal(meta.guide, "../../../MOXY-AUDIT.md");
-assert.ok(pkg.files.includes("MOXY-AUDIT.md"));
-assert.ok(pkg.files.includes("moxy-final-audit.json"));
+assert.equal(meta.guide, "../../../docs/optical/MOXY-AUDIT.md");
+assert.ok(pkg.files.includes("docs/optical/MOXY-AUDIT.md"));
+assert.ok(pkg.files.includes("evidence/audits/moxy-final-audit.json"));
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.match(
-  await readFile(new URL("MOXY-AUDIT.md", core), "utf8"),
+  await readFile(new URL("docs/optical/MOXY-AUDIT.md", core), "utf8"),
   /Overall Moxy remains partial\/contract-gated/,
 );
 console.log(

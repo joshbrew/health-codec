@@ -9,4 +9,4 @@
 
 Import the public API from `health-codec-node/server`. HTTP uses Node built-ins. WebSocket serving loads the optional `ws` peer when enabled. Device-specific drivers and their runtime dependencies are selected by the registry. The [binary gateway](../gateway/) has its own worker and wire format.
 
-[Server setup and API](../../../health-codec/SERVER.md)
+[Server setup and API](../../../health-codec/docs/api/SERVER.md)

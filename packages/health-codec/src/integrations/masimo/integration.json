@@ -3,7 +3,7 @@
   "id": "masimo",
   "name": "Masimo selected Radical-7 service ASCII1",
   "kind": "integration",
-  "guide": "../../../MASIMO.md",
+  "guide": "../../../docs/home-health/MASIMO.md",
   "routes": [
     {
       "kind": "serial",
@@ -24,6 +24,12 @@
     {"path": "../../local/byte-session.ts", "purpose": "One canonical ownership/deadline/cleanup registry shared with Nonin"}
   ],
   "commonHandles": [
-    {"name": "masimoAscii1Device", "source": "device.ts", "import": "health-codec/local/masimo"}
+    {
+      "name": "masimoAscii1Device",
+      "source": "device.ts",
+      "import": "health-codec/local/masimo",
+      "example": {"args": ["input"], "start": "setup", "read": "getHeartRate()"},
+      "usage": {"inputs":{"input":"{ profile, lineEnding }"},"reads":["getHeartRate()","getOxygenSaturation()"],"streams":["heartRate","oxygenSaturation"],"api":["connection","stats"],"connection":["read","stats","close"]}
+    }
   ]
 }

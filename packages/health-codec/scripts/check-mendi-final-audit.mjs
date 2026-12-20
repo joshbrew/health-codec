@@ -7,8 +7,8 @@ const root = new URL("../", import.meta.url),
   workspace = new URL("../../", root),
   read = async (base, p) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read(root, "mendi-final-audit.json"),
-  previous = await read(root, "mendi-step2-audit.json"),
+const a = await read(root, "evidence/audits/mendi-final-audit.json"),
+  previous = await read(root, "evidence/audits/mendi-step2-audit.json"),
   pkg = await read(root, "package.json");
 assert.equal(a.completedSteps, 3);
 assert.equal(a.totalSteps, 3);
@@ -97,7 +97,7 @@ for (const f of a.followups) {
   assert.equal(f.status, "access_gated");
   assert.ok(f.url && f.next_requirement);
 }
-for (const f of ["MENDI-AUDIT.md", "mendi-final-audit.json"])
+for (const f of ["docs/optical/MENDI-AUDIT.md", "evidence/audits/mendi-final-audit.json"])
   assert.ok(pkg.files.includes(f));
 for (const f of a.implementationRefs)
   assert.ok((await stat(new URL(f, workspace))).isFile(), f);

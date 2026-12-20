@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "integration": "mentalab",
+  "profile": "explorepy-e0263d7",
+  "reviewedAt": "2026-10-31",
+  "selectedBaseline": "implemented",
+  "directSteps": "3/3",
+  "sourceCommit": "e0263d7af468c85e9661d337a82b03a2a1646835",
+  "sourceFiles": [
+    {
+      "path": "src/explorepy/packet.py",
+      "sha256": "1751330653af966c58dcd0b887f3afc8a085dcaf6ac19464d391d445b4c0a78d",
+      "bytes": 28463,
+      "matched": true
+    },
+    {
+      "path": "src/explorepy/parser.py",
+      "sha256": "688a36294cf975270637a619d77f2347759fc99b032a1555e47dab35562fa27d",
+      "bytes": 17772,
+      "matched": true
+    },
+    {
+      "path": "src/explorepy/tools.py",
+      "sha256": "699e812fa6316bbbcb3a50953a0438abdd0879f65d99687eec695b49f5bc95b9",
+      "bytes": 30221,
+      "matched": true
+    },
+    {
+      "path": "src/explorepy/BLEClient.py",
+      "sha256": "1fe7fe586bdd6a82db8447c2d2fbfac57b35dc72146fc921351d1c6087a2feeb",
+      "bytes": 9656,
+      "matched": true
+    },
+    {
+      "path": "src/explorepy/serial_client.py",
+      "sha256": "0837a67a31fb49d34727cfcd6faf12b6c7136bbccb22cef962314e752635f36f",
+      "bytes": 6408,
+      "matched": true
+    },
+    {
+      "path": "src/explorepy/command.py",
+      "sha256": "146277fa246d7f2124c24c6664407f51b2b363a8123e9dcdf1d2c01b798f29e6",
+      "bytes": 9829,
+      "matched": true
+    }
+  ],
+  "coverage": {
+    "registeredPacketIds": [
+      13,
+      14,
+      19,
+      27,
+      62,
+      96,
+      97,
+      98,
+      99,
+      100,
+      111,
+      144,
+      146,
+      148,
+      150,
+      151,
+      152,
+      153,
+      177,
+      178,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      199,
+      208,
+      210
+    ],
+    "exgLayouts": [
+      62,
+      144,
+      146,
+      148,
+      150,
+      151,
+      152,
+      153,
+      208,
+      210
+    ],
+    "timestampBytes": [
+      4,
+      8
+    ],
+    "packetReferenceCases": 124,
+    "commandReferenceFrames": 346,
+    "routes": [
+      "finite-binary-recording",
+      "passive-owned-byte-feed",
+      "selected-gatt",
+      "selected-usb",
+      "explicit-host-duplex",
+      "checked-lsl-profile",
+      "optional-brainflow-profile"
+    ],
+    "modelCertification": false,
+    "nativeControls": [
+      "samplingRate",
+      "impedance",
+      "testSignal",
+      "formatMemory",
+      "resetSettings"
+    ],
+    "commandOutcome": "applied:not-established",
+    "virtualChannelMask": "common host selection;not a guessed nativeA2 command",
+    "binaryTime": {
+      "declaredPayloadBytes": 40,
+      "actualFrameBytes": 64,
+      "expectedFrameFromDeclaredLength": 44,
+      "parameterBytes": 51,
+      "reason": "Inconsistent public serializer;requires verified firmware length/grammar contract before a native setter."
+    }
+  },
+  "lifecycle": {
+    "physicalReadersPerSource": 1,
+    "activeCommandsPerSource": 1,
+    "foregroundCursorsPerSource": 1,
+    "nativePacketYieldInterval": 128,
+    "fragmentedInputReadYieldInterval": 128,
+    "idleBusyPolling": false,
+    "fifo": "O(1),count and retained-storage bounds,no overwrite",
+    "unfinishedWrites": "no concurrent USB cleanup;owner quarantine until verified cleanup",
+    "receipts": "isolated snapshots from raw cursor and retained history",
+    "implicitSettings": false,
+    "clockPolicy": "exact source ticks and units,no automatic UTC/wrap/loss/resampling or fusion",
+    "defaultQueuedPackets": 512,
+    "hardQueuedPackets": 65536,
+    "defaultQueuedBytes": 8388608,
+    "hardQueuedBytes": 67108864,
+    "parserScratchBytes": 554,
+    "totalProcessOrDriverHeapBound": false,
+    "nativeAcquisitionStoppedConfirmed": false
+  },
+  "runtime": {
+    "node": "v22.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "runtimeDependencies": 0,
+    "vendorImports": false,
+    "optionalBackendsDownloaded": false,
+    "physicalHardware": false,
+    "browserWorkerEvidence": "evidence/reports/mentalab-wire-browser-validation.json"
+  },
+  "syntheticThroughput": {
+    "method": "warm128;2048 decodes for each10 ExG layouts and2 timestamp widths;4096 native packets consumed through actual bounded FIFO;no timing threshold",
+    "decodedLayouts": [
+      {
+        "id": 62,
+        "timestampBytes": 4,
+        "channels": 8,
+        "samplesPerChannel": 16,
+        "frameBytes": 444,
+        "iterations": 2048,
+        "elapsedMs": 30.222,
+        "packetsPerSecond": 67765
+      },
+      {
+        "id": 62,
+        "timestampBytes": 8,
+        "channels": 8,
+        "samplesPerChannel": 16,
+        "frameBytes": 448,
+        "iterations": 2048,
+        "elapsedMs": 27.361,
+        "packetsPerSecond": 74850
+      },
+      {
+        "id": 144,
+        "timestampBytes": 4,
+        "channels": 4,
+        "samplesPerChannel": 33,
+        "frameBytes": 507,
+        "iterations": 2048,
+        "elapsedMs": 16.089,
+        "packetsPerSecond": 127294
+      },
+      {
+        "id": 144,
+        "timestampBytes": 8,
+        "channels": 4,
+        "samplesPerChannel": 33,
+        "frameBytes": 511,
+        "iterations": 2048,
+        "elapsedMs": 15.905,
+        "packetsPerSecond": 128767
+      },
+      {
+        "id": 146,
+        "timestampBytes": 4,
+        "channels": 8,
+        "samplesPerChannel": 16,
+        "frameBytes": 444,
+        "iterations": 2048,
+        "elapsedMs": 14.998,
+        "packetsPerSecond": 136547
+      },
+      {
+        "id": 146,
+        "timestampBytes": 8,
+        "channels": 8,
+        "samplesPerChannel": 16,
+        "frameBytes": 448,
+        "iterations": 2048,
+        "elapsedMs": 13.448,
+        "packetsPerSecond": 152287
+      },
+      {
+        "id": 148,
+        "timestampBytes": 4,
+        "channels": 32,
+        "samplesPerChannel": 4,
+        "frameBytes": 408,
+        "iterations": 2048,
+        "elapsedMs": 13.733,
+        "packetsPerSecond": 149132
+      },
+      {
+        "id": 148,
+        "timestampBytes": 8,
+        "channels": 32,
+        "samplesPerChannel": 4,
+        "frameBytes": 412,
+        "iterations": 2048,
+        "elapsedMs": 14.798,
+        "packetsPerSecond": 138392
+      },
+      {
+        "id": 150,
+        "timestampBytes": 4,
+        "channels": 8,
+        "samplesPerChannel": 16,
+        "frameBytes": 444,
+        "iterations": 2048,
+        "elapsedMs": 15.055,
+        "packetsPerSecond": 136037
+      },
+      {
+        "id": 150,
+        "timestampBytes": 8,
+        "channels": 8,
+        "samplesPerChannel": 16,
+        "frameBytes": 448,
+        "iterations": 2048,
+        "elapsedMs": 14.657,
+        "packetsPerSecond": 139730
+      },
+      {
+        "id": 151,
+        "timestampBytes": 4,
+        "channels": 8,
+        "samplesPerChannel": 1,
+        "frameBytes": 36,
+        "iterations": 2048,
+        "elapsedMs": 10.798,
+        "packetsPerSecond": 189661
+      },
+      {
+        "id": 151,
+        "timestampBytes": 8,
+        "channels": 8,
+        "samplesPerChannel": 1,
+        "frameBytes": 40,
+        "iterations": 2048,
+        "elapsedMs": 9.683,
+        "packetsPerSecond": 211496
+      },
+      {
+        "id": 152,
+        "timestampBytes": 4,
+        "channels": 32,
+        "samplesPerChannel": 1,
+        "frameBytes": 108,
+        "iterations": 2048,
+        "elapsedMs": 13.195,
+        "packetsPerSecond": 155211
+      },
+      {
+        "id": 152,
+        "timestampBytes": 8,
+        "channels": 32,
+        "samplesPerChannel": 1,
+        "frameBytes": 112,
+        "iterations": 2048,
+        "elapsedMs": 10.943,
+        "packetsPerSecond": 187150
+      },
+      {
+        "id": 153,
+        "timestampBytes": 4,
+        "channels": 16,
+        "samplesPerChannel": 1,
+        "frameBytes": 60,
+        "iterations": 2048,
+        "elapsedMs": 7.648,
+        "packetsPerSecond": 267793
+      },
+      {
+        "id": 153,
+        "timestampBytes": 8,
+        "channels": 16,
+        "samplesPerChannel": 1,
+        "frameBytes": 64,
+        "iterations": 2048,
+        "elapsedMs": 7.471,
+        "packetsPerSecond": 274138
+      },
+      {
+        "id": 208,
+        "timestampBytes": 4,
+        "channels": 4,
+        "samplesPerChannel": 33,
+        "frameBytes": 507,
+        "iterations": 2048,
+        "elapsedMs": 15.11,
+        "packetsPerSecond": 135541
+      },
+      {
+        "id": 208,
+        "timestampBytes": 8,
+        "channels": 4,
+        "samplesPerChannel": 33,
+        "frameBytes": 511,
+        "iterations": 2048,
+        "elapsedMs": 16.438,
+        "packetsPerSecond": 124586
+      },
+      {
+        "id": 210,
+        "timestampBytes": 4,
+        "channels": 8,
+        "samplesPerChannel": 16,
+        "frameBytes": 444,
+        "iterations": 2048,
+        "elapsedMs": 13.822,
+        "packetsPerSecond": 148167
+      },
+      {
+        "id": 210,
+        "timestampBytes": 8,
+        "channels": 8,
+        "samplesPerChannel": 16,
+        "frameBytes": 448,
+        "iterations": 2048,
+        "elapsedMs": 13.466,
+        "packetsPerSecond": 152081
+      }
+    ],
+    "native": {
+      "packets": 4096,
+      "sourceBurstPackets": 64,
+      "elapsedMs": 341.901,
+      "packetsPerSecond": 11980,
+      "timerHeartbeats": 32,
+      "stats": {
+        "receivedBytes": 163878,
+        "acceptedPackets": 4097,
+        "pendingBytes": 0,
+        "failed": false,
+        "queuedPackets": 0,
+        "queuedBytes": 0,
+        "peakQueuedPackets": 1,
+        "peakQueuedBytes": 3734,
+        "deliveredPackets": 4097,
+        "discardedPackets": 0
+      },
+      "cleanup": {
+        "forced": false,
+        "portClosed": true,
+        "partialBytes": 0,
+        "nativeAcquisitionStopped": false,
+        "usbStopWriteCompleted": null,
+        "discardedPackets": 0,
+        "discardedRetainedBytes": 0
+      }
+    },
+    "interpretation": "Machine-specific synthetic diagnostic;not hardware/transport/clinical/sustained throughput acceptance;assertions and accounting add cost"
+  },
+  "remaining": [
+    "Priority1 physical/current firmware/driver/platform/sustained acceptance,last",
+    "Verified firmware grammar for malformed binary-time serializer,separate USB marker port and clock synchronization",
+    "Unspecified reduced/active-channel packet layouts and model-specific rate/control acceptance",
+    "Computed electrode impedance/clinical validation;native mode,tone data and calibration remain accessible",
+    "Device memory enumeration/download and application log/export contracts are separate from provided binary bytes/live frames"
+  ]
+}

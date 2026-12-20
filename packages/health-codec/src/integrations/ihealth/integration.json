@@ -3,7 +3,7 @@
   "id": "ihealth",
   "name": "iHealth cloud and selected native SDK",
   "kind": "integration",
-  "guide": "../../../IHEALTH.md",
+  "guide": "../../../docs/home-health/IHEALTH.md",
   "routes": [
     {
       "kind": "cloud",
@@ -46,12 +46,16 @@
     {
       "name": "iHealthDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/ihealth",
+      "example": {"args": ["client"], "read": "getBloodPressure()"},
+      "usage": {"reads":["getBloodPressure()","getWeight()","getGlucose()","getOxygenSaturation()","getActivity()","getSleep()","getNutrition()","getTemperature()","getHeartRate()","getProfile()"],"api":["measurements","pages","profile"],"client":{"from":"health-codec/cloud/ihealth","make":"createIHealthDataClient","fields":["clientId","clientSecret","redirectUri","sc","sv","accessToken","providerUserId","apiNames","request","authorizeRead"]}}
     },
     {
       "name": "iHealthSdkDevice",
       "source": "native/device.ts",
-      "import": "health-codec/local/ihealth"
+      "import": "health-codec/local/ihealth",
+      "example": {"args": ["model", "input"], "start": "setup", "fields": ["targetUserId", "connectionId"], "inputType": "IHealthSdkSetup", "read": "getEvents()"},
+      "usage": {"inputs":{"model":"IHealthSdkModel","input":"IHealthSdkDeviceOptions { deviceId }"},"streams":["events"],"api":["connection","bufferStats"],"connection":["getDeviceInfo","startMeasurement","getBattery","begin","close"]}
     }
   ]
 }

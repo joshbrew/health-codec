@@ -2,15 +2,21 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../ALIVECOR.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/ALIVECOR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Kardia cloud, SDK and recording access inventory**
 
 Approval and exact data/auth/SDK contracts required. Adapter deferred.
 
+## Access requirements
+
+Obtain the selected cloud/SDK/recording contract before implementing a device handle.
+
+[Requirements and supported operations](../../../docs/home-health/ALIVECOR.md)
+
 <!-- end overview -->
 
-Integration ID: `alivecor`. [Access audit](../../../ALIVECOR.md). [Route inventory](integration.json). [Coverage](../../../alivecor-coverage.json).
+Integration ID: `alivecor`. [Access audit](../../../docs/home-health/ALIVECOR.md). [Route inventory](integration.json). [Coverage](../../../evidence/coverage/alivecor-coverage.json).
 
 Cloud/SDK/EHR routes require their actual authorized contracts. Consumer PDF export is a document workflow,not a raw ECG decoder. No acquisition factory,guessed API,radio codec,SDK dependency or vendor binary is shipped. Existing generic EDF/clinical readers do not imply AliveCor-specific support. This folder deliberately owns documentation of the gate instead of an executable placeholder.
 
@@ -18,7 +24,7 @@ Cloud/SDK/EHR routes require their actual authorized contracts. Consumer PDF exp
 
 ## AliveCor / Kardia access audit
 
-Status: **access-gated; no proprietary acquisition adapter implemented**. [Coverage](../../../alivecor-coverage.json). [Owned route inventory](../../../src/integrations/alivecor/integration.json). Reviewed2026-10-28.
+Status: **access-gated; no proprietary acquisition adapter implemented**. [Coverage](../../../evidence/coverage/alivecor-coverage.json). [Owned route inventory](integration.json). Reviewed2026-10-28.
 
 AliveCor documents three distinct integration paths: a mobile recording SDK, the KardiaPro cloud API and EHR integration. Its public pages describe capabilities rather than the callable contracts needed for a reliable adapter. The raw-data support article directs developers to API/SDK access through the vendor. No endpoint, radio framing, credential flow, sample layout or webhook signature is inferred from marketing text.
 

@@ -2,37 +2,284 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../APPLE-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/APPLE-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **AHAP files, Core Haptics, UIKit, WatchKit, AppKit and controller hosts**
 
 Typed JavaScript/Swift host sources and synthetic checks. Apple compilation, pairing and physical output pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+Build the selected Apple target with health-codec-apple-haptics or supply a compatible host.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
+
+`options` uses `AppleHapticsOptions { bridge }`.
 
 ~~~js
-import { appleHapticsDevice } from "health-codec/local/apple-haptics"
-import { uikitFeedbackDevice } from "health-codec/local/apple-uikit"
-import { watchKitFeedbackDevice } from "health-codec/local/apple-watchkit"
-import { appKitFeedbackDevice } from "health-codec/local/apple-appkit"
-import { gameControllerHapticsDevice } from "health-codec/local/apple-gamecontroller"
+import { createHealthApi } from 'health-codec/api';
+import { appleHapticsDevice } from 'health-codec/local/apple-haptics';
+
+const sensor = appleHapticsDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `appleHapticsDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('prepare', input)`, `device.command('play', input)`, `device.command('stop', input)`, `device.command('pause', input)`, `device.command('resume', input)`, `device.command('seek', input)`, `device.command('configure', input)`, `device.command('sendParameters', input)`, `device.command('scheduleCurve', input)`, `device.command('releasePlayer', input)`, `device.command('snapshot')` |
+| `device.api` | `connection` |
+| `device.api.connection()` | `profile`, `prepare`, `command`, `play`, `stop`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Request `snapshot` through the shared command API.
+
+~~~js
+const response = await device.command('snapshot');
+console.log(response);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>uikitFeedbackDevice · health-codec/local/apple-uikit</summary>
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
+
+`options` uses `UIKitFeedbackOptions { bridge }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { uikitFeedbackDevice } from 'health-codec/local/apple-uikit';
+
+const sensor = uikitFeedbackDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `uikitFeedbackDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('play', input)`, `device.command('prepare', input)`, `device.command('release', input)`, `device.command('snapshot')` |
+| `device.api` | `connection` |
+| `device.api.connection()` | `profile`, `prepare`, `play`, `release`, `snapshot`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Request `snapshot` through the shared command API.
+
+~~~js
+const response = await device.command('snapshot');
+console.log(response);
+~~~
+
+</details>
+
+<details>
+<summary>watchKitFeedbackDevice · health-codec/local/apple-watchkit</summary>
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
+
+`options` uses `WatchKitFeedbackOptions { bridge }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { watchKitFeedbackDevice } from 'health-codec/local/apple-watchkit';
+
+const sensor = watchKitFeedbackDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `watchKitFeedbackDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('play', input)`, `device.command('snapshot')` |
+| `device.api` | `connection` |
+| `device.api.connection()` | `profile`, `play`, `snapshot`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Request `snapshot` through the shared command API.
+
+~~~js
+const response = await device.command('snapshot');
+console.log(response);
+~~~
+
+</details>
+
+<details>
+<summary>appKitFeedbackDevice · health-codec/local/apple-appkit</summary>
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
+
+`options` uses `AppKitFeedbackOptions { bridge }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { appKitFeedbackDevice } from 'health-codec/local/apple-appkit';
+
+const sensor = appKitFeedbackDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `appKitFeedbackDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('play', input)`, `device.command('snapshot')` |
+| `device.api` | `connection` |
+| `device.api.connection()` | `profile`, `play`, `snapshot`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Request `snapshot` through the shared command API.
+
+~~~js
+const response = await device.command('snapshot');
+console.log(response);
+~~~
+
+</details>
+
+<details>
+<summary>gameControllerHapticsDevice · health-codec/local/apple-gamecontroller</summary>
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
+
+`options` uses `GameControllerHapticsOptions { bridge, target }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  gameControllerHapticsDevice,
+} from 'health-codec/local/apple-gamecontroller';
+
+const sensor = gameControllerHapticsDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `gameControllerHapticsDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('prepare', input)`, `device.command('play', input)`, `device.command('stop', input)`, `device.command('pause', input)`, `device.command('resume', input)`, `device.command('seek', input)`, `device.command('configure', input)`, `device.command('sendParameters', input)`, `device.command('scheduleCurve', input)`, `device.command('releasePlayer', input)`, `device.command('snapshot')` |
+| `device.api` | `discover`, `connection` |
+| `device.api.connection()` | `profile`, `close`, `play`, `stop`, `prepare`, `command` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Request `snapshot` through the shared command API.
+
+~~~js
+const response = await device.command('snapshot');
+console.log(response);
+~~~
+
+</details>
 
 <!-- end overview -->
 
-Owner: [integration.json](integration.json). Guide: [../../../APPLE-HAPTICS.md](../../../APPLE-HAPTICS.md).
+Owner: [integration.json](integration.json). Guide: [../../../APPLE-HAPTICS.md](../../../docs/haptics/APPLE-HAPTICS.md).
 
 `health-codec/files/ahap` independently selects the native AHAP reader/writer. `health-codec/local/apple-haptics` selects typed Core Haptics access and the common `appleHapticsDevice` factory. `json.ts` is one private own-data serializer for both routes. Native source is a separate optional [Swift package](../../../../health-codec-apple-haptics/README.md);no SDK/backend is a core dependency. Native compilation/output remains unverified. UIKit,WatchKit,AppKit and GameController selected source adapters are implemented;Apple cross-route source review is complete;actual native acceptance remains priority1,last.
 
-`health-codec/local/apple-uikit` independently selects UIKit cues with `uikitFeedbackDevice`. It does not select Core Haptics or AHAP. [UIKit guide](../../../APPLE-UIKIT.md).
+`health-codec/local/apple-uikit` independently selects UIKit cues with `uikitFeedbackDevice`. It does not select Core Haptics or AHAP. [UIKit guide](../../../docs/haptics/APPLE-UIKIT.md).
 
-`health-codec/local/apple-watchkit` independently selects WatchKit cues with `watchKitFeedbackDevice` and the shared discrete-cue owner. [WatchKit guide](../../../APPLE-WATCHKIT.md). Watch and optional phone relay targets have no Core Haptics/UIKit dependencies.
+`health-codec/local/apple-watchkit` independently selects WatchKit cues with `watchKitFeedbackDevice` and the shared discrete-cue owner. [WatchKit guide](../../../docs/haptics/APPLE-WATCHKIT.md). Watch and optional phone relay targets have no Core Haptics/UIKit dependencies.
 
-`health-codec/local/apple-appkit` selects AppKit cues with `appKitFeedbackDevice`;the independent Swift product retains native synchronous alignment-filter/performer access. [AppKit guide](../../../APPLE-APPKIT.md).
+`health-codec/local/apple-appkit` selects AppKit cues with `appKitFeedbackDevice`;the independent Swift product retains native synchronous alignment-filter/performer access. [AppKit guide](../../../docs/haptics/APPLE-APPKIT.md).
 
-`health-codec/local/apple-gamecontroller` owns exact reported controller/locality haptics through `gameControllerHapticsDevice`,with passive inventory and canonical Core player controls. [GameController guide](../../../APPLE-GAMECONTROLLER.md).
+`health-codec/local/apple-gamecontroller` owns exact reported controller/locality haptics through `gameControllerHapticsDevice`,with passive inventory and canonical Core player controls. [GameController guide](../../../docs/haptics/APPLE-GAMECONTROLLER.md).
 
-[Apple source review](../../../APPLE-FINAL.md) records the selected five-route baseline,shared lifecycle fixes and remaining native acceptance.
+[Apple source review](../../../docs/haptics/APPLE-FINAL.md) records the selected five-route baseline,shared lifecycle fixes and remaining native acceptance.
 
 <!-- generated driver guide -->
 
@@ -40,7 +287,7 @@ Owner: [integration.json](integration.json). Guide: [../../../APPLE-HAPTICS.md](
 
 ![Apple haptics pattern](../../../assets/icons/apple-haptics.svg)
 
-Priority 10, platform route 5 of 8 **selected source baseline complete;native acceptance pending**. The independent AHAP codec and optional Core Haptics JavaScript/Swift bridge source are implemented. Apple SDK compilation and actual output remain unverified. The independently selected [UIKit feedback](../../../APPLE-UIKIT.md) JS/Swift source is implemented;[WatchKit](../../../APPLE-WATCHKIT.md) watch/phone-relay source is also implemented;[AppKit](../../../APPLE-APPKIT.md) performer/alignment source is implemented;[GameController localities](../../../APPLE-GAMECONTROLLER.md) source is implemented;[cross-route source review is complete](../../../APPLE-FINAL.md). The file entry below never plays an actuator or opens an audio resource and needs no Apple SDK, HealthKit, Capacitor, account or backend.
+Priority 10, platform route 5 of 8 **selected source baseline complete;native acceptance pending**. The independent AHAP codec and optional Core Haptics JavaScript/Swift bridge source are implemented. Apple SDK compilation and actual output remain unverified. The independently selected [UIKit feedback](../../../docs/haptics/APPLE-UIKIT.md) JS/Swift source is implemented;[WatchKit](../../../docs/haptics/APPLE-WATCHKIT.md) watch/phone-relay source is also implemented;[AppKit](../../../docs/haptics/APPLE-APPKIT.md) performer/alignment source is implemented;[GameController localities](../../../docs/haptics/APPLE-GAMECONTROLLER.md) source is implemented;[cross-route source review is complete](../../../docs/haptics/APPLE-FINAL.md). The file entry below never plays an actuator or opens an audio resource and needs no Apple SDK, HealthKit, Capacitor, account or backend.
 
 ```ts
 import { readAhap, writeAhap } from 'health-codec/files/ahap';
@@ -101,6 +348,6 @@ await haptics.close();
 
 The host guide includes common device commands, origin/frame restrictions, native lifecycle forwarding, audio resource limits and callback overflow/sequence behavior. Core imports do not include the Swift package or an Apple SDK. Node/server hosts can provide the same typed request/subscription interface through their own optional native endpoint; this entry does not claim a Node Apple runtime or install one.
 
-[UIKit feedback](../../../APPLE-UIKIT.md) now has an independently selected JS adapter and Swift product;native UIKit compilation/output remains unverified. [WatchKit](../../../APPLE-WATCHKIT.md) watch/phone-relay source is implemented. [AppKit](../../../APPLE-APPKIT.md) source is implemented. [GameController localities](../../../APPLE-GAMECONTROLLER.md) source is implemented. [Apple cross-route source review](../../../APPLE-FINAL.md) is complete. Next:Android/Wear. No native builds or physical acceptance have been performed on this Windows host. Mac/Xcode builds, actual output, settings/app-state behavior, interruptions, latency and watch sensor interaction remain priority 1, last.
+[UIKit feedback](../../../docs/haptics/APPLE-UIKIT.md) now has an independently selected JS adapter and Swift product;native UIKit compilation/output remains unverified. [WatchKit](../../../docs/haptics/APPLE-WATCHKIT.md) watch/phone-relay source is implemented. [AppKit](../../../docs/haptics/APPLE-APPKIT.md) source is implemented. [GameController localities](../../../docs/haptics/APPLE-GAMECONTROLLER.md) source is implemented. [Apple cross-route source review](../../../docs/haptics/APPLE-FINAL.md) is complete. Next:Android/Wear. No native builds or physical acceptance have been performed on this Windows host. Mac/Xcode builds, actual output, settings/app-state behavior, interruptions, latency and watch sensor interaction remain priority 1, last.
 
-Owned pointers: [integration.json](../../../src/integrations/apple-haptics/integration.json), [source snapshots](../../../src/integrations/apple-haptics/source.json), [audit](../../../apple-haptics-audit.json). This is an independent implementation from public Apple specifications; no Apple SDK or sample source is bundled.
+Owned pointers: [integration.json](integration.json), [source snapshots](source.json), [audit](../../../evidence/audits/apple-haptics-audit.json). This is an independent implementation from public Apple specifications; no Apple SDK or sample source is bundled.

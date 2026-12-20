@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-25",
+  "purpose": "Hospital/clinic/device-tooling scan. Research and protocol candidates are not supported devices or vendor-specific implementations.",
+  "entries": [
+    {
+      "id": "fhir-r4",
+      "name": "FHIR R4 clinical resources",
+      "status": "implemented foundation",
+      "scope": "Read/search/version/history, native resource types, coded observations/devices/reports/encounters/orders/provenance",
+      "source": "https://hl7.org/fhir/R4/http.html",
+      "guide": "docs/clinical/FHIR.md"
+    },
+    {
+      "id": "smart",
+      "name": "SMART app launch / backend services",
+      "status": "implemented foundation",
+      "scope": "PKCE, refresh, RS384/ES384 assertions, bounded demand-only token reuse",
+      "source": "https://hl7.org/fhir/smart-app-launch/STU2.2/index.html",
+      "guide": "docs/clinical/SMART.md"
+    },
+    {
+      "id": "epic",
+      "name": "Epic / MyChart-facing standards",
+      "status": "standards entry implemented; tenant acceptance pending",
+      "scope": "Approved R4 base and scopes; proprietary APIs and actual tenant resources are not inferred",
+      "source": "https://open.epic.com/Interface/FHIR",
+      "guide": "docs/clinical/EPIC.md"
+    },
+    {
+      "id": "oracle-health",
+      "name": "Oracle Health Millennium / Cerner",
+      "status": "standards-client candidate; no vendor-specific validation",
+      "scope": "R4 documentation available; tenant auth, supported parameters/resources and onboarding need acceptance",
+      "source": "https://docs.oracle.com/en/industries/health/millennium-platform-apis/mfrap/toc.htm"
+    },
+    {
+      "id": "athenahealth",
+      "name": "athenahealth",
+      "status": "standards-client candidate; no vendor-specific validation",
+      "scope": "FHIR and practice context need site-specific configuration; athenaOne native APIs separate",
+      "source": "https://docs.athenahealth.com/api/guides/authorize-endpoint"
+    },
+    {
+      "id": "meditech",
+      "name": "MEDITECH / Greenfield",
+      "status": "research candidate; detailed API/site audit pending",
+      "scope": "Public sandbox program reference; exact Expanse endpoints, permissions and current specifications require audit",
+      "source": "https://blog.meditech.com/setting-a-course-for-the-next-frontier-of-cloud-based-patient-access"
+    },
+    {
+      "id": "canvas",
+      "name": "Canvas Medical",
+      "status": "standards-client candidate; no vendor-specific validation",
+      "scope": "Documented R4 and US Core with explicit organization/patient/developer access routes",
+      "source": "https://docs.canvasmedical.com/api/"
+    },
+    {
+      "id": "openemr",
+      "name": "OpenEMR",
+      "status": "standards-client candidate; local fixture acceptance pending",
+      "scope": "FHIR/REST/SMART public code/docs; exact release/configuration audit required",
+      "source": "https://github.com/openemr/openemr/blob/master/Documentation/api/README.md"
+    },
+    {
+      "id": "hapi",
+      "name": "HAPI FHIR / test and self-hosted servers",
+      "status": "Plain Server R4 loopback preflight",
+      "scope": "Synthetic patient-scoped search, pagination, native versions and history, and common getters",
+      "source": "https://hapifhir.io/hapi-fhir/docs/server_plain/introduction.html",
+      "guide": "docs/clinical/FHIR.md#local-hapi-fhir-preflight"
+    },
+    {
+      "id": "redox",
+      "name": "Redox clinical connectivity",
+      "status": "research candidate; vendor/account adapter not implemented",
+      "scope": "Documented FHIR and message/network tooling; credentials, destinations and vendor contracts are external",
+      "source": "https://docs.redoxengine.com/"
+    },
+    {
+      "id": "fhir-bulk",
+      "name": "FHIR Bulk Data / Epic Group Export",
+      "status": "STU2 GET/Epic Group workflow implemented; live site acceptance pending",
+      "scope": "Typed scoped job start/status/resume/delete, bounded polling and raw NDJSON streams; output/deleted/error separation and explicit token-recipient rules",
+      "source": "https://fhir.epic.com/Documentation?docId=fhir_bulk_data&section=Using_the_Bulk_Data_APIs",
+      "guide": "docs/clinical/BULK-DATA.md"
+    },
+    {
+      "id": "hl7-v2",
+      "name": "HL7 v2 / MLLP",
+      "status": "ER7/MLLP/explicit ACK and optional TCP/verified TLS implemented; site/profile/clinical association and durability acceptance pending",
+      "scope": "Native messages/ERR,original/enhanced policy,v2.5.1 general ACK and exact correlation;bounded owned sockets,explicit local-write outcomes and worker demo;host profiles/storage/replay remain external",
+      "source": "https://hl7.eu/HL7v2x/v251/std251/ch02.html",
+      "guide": "docs/clinical/HL7-V2.md"
+    },
+    {
+      "id": "dicomweb",
+      "name": "DICOMweb / PACS / imaging and waveform metadata",
+      "status": "Read-only QIDO/WADO/native codecs implemented; live PACS/site acceptance pending",
+      "scope": "All 34 native JSON VRs, six search resource paths, UID-bound metadata, native instances/frames/issued bulk URI retrieval and bounded binary multipart",
+      "source": "https://dicom.nema.org/medical/dicom/current/output/html/part18.html",
+      "guide": "docs/imaging/DICOMWEB.md"
+    },
+    {
+      "id": "clinical-documents",
+      "name": "C-CDA / CDA / document references",
+      "status": "research candidate",
+      "scope": "FHIR DocumentReference/Binary are typed; downloading/parsing documents and XML safety are not implemented",
+      "source": "https://hl7.org/fhir/R4/documentreference.html"
+    },
+    {
+      "id": "subscriptions",
+      "name": "FHIR subscriptions / CDS Hooks / FHIRcast",
+      "status": "research candidate",
+      "scope": "Notification validation/context/capabilities and version distinctions required; no clinical automation/control inferred",
+      "source": "https://hl7.org/fhir/R4/subscription.html"
+    },
+    {
+      "id": "ihe-pcd",
+      "name": "IHE DEV/PCD DEC / waveform communication",
+      "status": "typed PCD-01/DEC and WCM0 receive foundation implemented;full profile/site/clinical acceptance pending",
+      "scope": "All20 native OBX projections,numeric hierarchy/scoped identity/time,14 WCM attributes,three timing choices,exact lexical counts/rational clocks,existing TCP/verified TLS/worker HTTP and explicit2.6 general ACKs",
+      "source": "https://www.ihe.net/ihe_domains/devices/",
+      "guide": "docs/clinical/IHE-PCD.md",
+      "evidence": "evidence/coverage/ihe-pcd-coverage.json"
+    },
+    {
+      "id": "sdc",
+      "name": "IEEE11073 SDC / IHE SDPi / sdc11073",
+      "status": "read-only BICEPS codec/tooling gateway implemented;SDPi/physical/clinical acceptance not established",
+      "scope": "255 source-derived types,raw SOAP/decimal waveforms,version/context/clock reports,explicit optional Python consumer,verified mutual TLS and worker HTTP;no discovery/control/clinical deployment",
+      "source": "https://profiles.ihe.net/DEV/SDPi/index.html",
+      "guide": "docs/clinical/SDC.md",
+      "evidence": "evidence/coverage/sdc-coverage.json"
+    },
+    {
+      "id": "sdc-tooling",
+      "name": "Dräger sdc11073 reference tooling",
+      "status": "explicit optional sdc11073 3.0.0 process route implemented;upstream excludes clinical products/routine/studies",
+      "scope": "SDK externally installed only when selected;read-only snapshots,Get queries and subscriptions,synchronous callback queue,abort/deadlines/close;synthetic Windows acceptance",
+      "source": "https://github.com/Draegerwerk/sdc11073",
+      "guide": "docs/clinical/SDC.md"
+    },
+    {
+      "id": "openice",
+      "name": "OpenICE / MD PnP / DDS",
+      "status": "read-only types/gateway and optional isolated RTI/Python process implemented;synthetic Windows only",
+      "scope": "Open device adapters/simulators useful for source audit and synthetic lab; DDS/middleware requirements remain external",
+      "source": "https://github.com/mdpnp/mdpnp",
+      "guide": "docs/clinical/OPENICE.md",
+      "evidence": "evidence/coverage/openice-coverage.json"
+    },
+    {
+      "id": "philips-monitor",
+      "name": "Philips IntelliVue family",
+      "status": "per-model gateway/specification/physical acceptance pending",
+      "scope": "OpenICE demonstrates one MP70 route; this does not validate every Philips monitor or waveform",
+      "source": "https://www.openice.info/"
+    },
+    {
+      "id": "drager-monitor",
+      "name": "Dräger bedside/ventilator families",
+      "status": "per-model gateway/specification/physical acceptance pending",
+      "scope": "SDC/public tooling is a route to research; legacy MEDIBUS/Infinity models require exact approved interfaces",
+      "source": "https://www.draeger.com/en-us_ca/Hospital/Interoperability-ISO-IEEE-11073-SDC"
+    },
+    {
+      "id": "other-bedside",
+      "name": "GE / Mindray / Nihon Kohden / Spacelabs monitor families",
+      "status": "market research candidates only; vendor protocols not audited",
+      "scope": "No universal decoder or availability claim; require exact model/manual, source/clock/quality metadata and synthetic acceptance",
+      "source": "https://github.com/mdpnp/mdpnp"
+    },
+    {
+      "id": "home-vitals",
+      "name": "Masimo / Welch Allyn-Baxter / other clinical BP and oximetry",
+      "status": "market research candidates only; per-model access not audited",
+      "scope": "Other vendors/models remain research candidates;Nonin OEM III Rev J has its own bounded implemented entry below. Existing BLE codecs apply only to actual advertised services.",
+      "source": "https://www.ihe.net/ihe_domains/devices/"
+    },
+    {
+      "id": "lab-poct",
+      "name": "Laboratory / POCT / ASTM-CLSI instrument interfaces",
+      "status": "Independent ASTM boundary/receive-side and Atellica Rev12 profile implemented;other vendors/normative/site acceptance pending",
+      "scope": "Checked frames,record boundaries,exact escaped/native text,explicit ACK policy and typed vendor reports;no orders or clinical decision/control",
+      "source": "https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1086358",
+      "guide": "docs/clinical/ASTM.md",
+      "evidence": "evidence/coverage/astm-coverage.json"
+    },
+    {
+      "id": "wfdb",
+      "name": "WFDB / PhysioNet waveform tooling",
+      "status": "Independent waveform/header/compact+AHA reader/writer,validated byte-exact copies,explicit optional FLAC and owned file worker implemented;actual medical exports/site/clinical acceptance pending",
+      "scope": "10 stored encodings plus null signals,exact counts/calibration/missing/skew metadata,multirate/segment parts,full stored-count checksum passes,bigint native annotations and worker HTTP",
+      "source": "https://www.physionet.org/content/wfdb/10.7.0/",
+      "guide": "docs/files/WFDB.md",
+      "evidence": "evidence/coverage/wfdb-coverage.json"
+    },
+    {
+      "id": "edf",
+      "name": "EDF/EDF+ / BDF and clinical EEG exports",
+      "status": "existing file routes plus further format/model audit",
+      "scope": "Check current FILES guide; do not equate a supported archive reader with real-time clinical hardware access",
+      "source": "https://www.edfplus.info/",
+      "guide": "docs/files/FILES.md"
+    },
+    {
+      "id": "clinical-eeg",
+      "name": "Natus / Compumedics / Cadwell / clinical EEG systems",
+      "status": "market research candidates only",
+      "scope": "Per-model export/live SDK/approved device feed needs source/access audit; generic EEG getters do not imply connectivity",
+      "source": "https://www.ihe.net/ihe_domains/devices/"
+    },
+    {
+      "id": "optical-nir",
+      "name": "NIRx / Artinis / SNIRF / other optical medical systems",
+      "status": "existing NIRS/file foundation; further vendor acquisition pending",
+      "scope": "Exact-UID LSL and SNIRF paths already implemented; additional vendors require explicit wavelengths/geometry/units/quality and calibration provenance",
+      "source": "https://github.com/fNIRS/snirf",
+      "guide": "docs/optical/NIRS.md"
+    },
+    {
+      "id": "signal-processing",
+      "name": "BrainFlow / LSL / signal workers",
+      "status": "existing native and signal foundation",
+      "scope": "Reuse bounded acquisition/worker pipelines; EHR chart timing is not a raw-sensor capture clock",
+      "source": "https://brainflow.org/",
+      "guide": "docs/api/BRIDGES.md"
+    },
+    {
+      "id": "openigtlink",
+      "name": "OpenIGTLink image/volume/transform streams",
+      "status": "independent codec/optional TCP worker route implemented; physical/source acceptance pending",
+      "scope": "Header1/2,CRC64,protocol3 metadata,8 scalar pixel types,subvolumes and native transform matrices; no scanner control or modality inference",
+      "source": "https://openigtlink.org/",
+      "guide": "docs/imaging/OPENIGTLINK.md"
+    },
+    {
+      "id": "mri",
+      "name": "MRI archives,raw data and reconstruction tooling",
+      "status": "DICOMweb/OpenIGTLink,NIfTI,established ISMRMRD binary/HDF5/XML and newer MRD Yardl binary/NDJSON implemented;BIDS/producer/vendor acceptance remains",
+      "scope": "Separate saved studies,reconstructed images,k-space,physiology and sequence/control domains; exact model/research access required",
+      "source": "https://ismrmrd.readthedocs.io/en/stable/overview.html",
+      "guide": "docs/imaging/IMAGING.md"
+    },
+    {
+      "id": "ultrasound",
+      "name": "Ultrasound image/volume,RF/IQ and acquisition gateways",
+      "status": "Shared DICOMweb/OpenIGTLink plus independent ARRUS RF/IQ host-output bridge implemented;approved vendor/hardware/GPU/model acceptance pending",
+      "scope": "Typed host RF/IQ output with native acquisition context/probe/TX/RX snapshots,explicit CPU ownership and bounded threaded TCP/TLS/worker receive;no scanner control or inferred calibrated channel mapping",
+      "source": "https://pluslib.readthedocs.io/en/latest/devices/index.html",
+      "guide": "docs/imaging/IMAGING.md",
+      "evidence": "evidence/coverage/arrus-coverage.json"
+    },
+    {
+      "id": "nonin",
+      "name": "Nonin OEM III Rev J UART",
+      "status": "Independent read-only OEM III Rev J formats1/2/7 implemented; synthetic/reference/worker validation; physical hardware and other model revisions pending",
+      "scope": "Passive formats1/2/7 serial waveform/quality and native averages;no commands,other model inference or new backend",
+      "source": "https://www.nonin.com/wp-content/uploads/2018/09/OEM-III-Module-Specifications.pdf",
+      "guide": "docs/home-health/NONIN.md",
+      "evidence": "evidence/coverage/nonin-coverage.json"
+    },
+    {
+      "id": "atellica",
+      "name": "Siemens Atellica Solution/CI ASTM reports",
+      "status": "Receive-only analyzer-to-LIS Rev12 ASTM source profile implemented;synthetic/reference/worker acceptance only",
+      "scope": "Analyzer-to-LIS13 record kinds/73typed fields,QC/calibration/native statuses and existing TCP-worker-HTTP;vendor HL7/order/clinical acceptance separate",
+      "source": "https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1086358",
+      "guide": "docs/clinical/ATELLICA.md",
+      "evidence": "evidence/coverage/atellica-coverage.json"
+    }
+  ],
+  "next": [
+    "IEEE11073 SDC/SDPi source/runtime audit and bounded MDIB/state/waveform gateways",
+    "Approved actual OpenICE Java/device/site acceptance;modern DDS backends remain separate",
+    "Other source-audited medical integrations and approved ultrasound RF/IQ"
+  ],
+  "notPerformed": [
+    "No hospital or real patient connection",
+    "No account registration/API key request/paid entitlement",
+    "No chart/device control writes or deployment",
+    "No vendor SDK/middleware installation"
+  ],
+  "openiceEvidence": "evidence/coverage/openice-coverage.json"
+}

@@ -62,7 +62,7 @@ report={'schemaVersion':1,'integration':'brainaccess','reviewedAt':'2026-10-31',
                      'pythonTracedRetainedGrowthBytes':after_cycles-baseline,'pythonTracedPeakBytes':max(peak_copy,peak_cycles),
                      'nativeSdkHeapBoundClaimed':False,'processRssBoundClaimed':False,'managerCallsInSteadyStateCallback':0,
                      'perSampleMessages':0,'cleanShutdown':True},'physicalHardware':False,'vendorSdkLoaded':False}
-destination=Path(sys.argv[1])if len(sys.argv)>1 else package.parent/'health-codec/brainaccess-native-benchmark.json'
+destination=Path(sys.argv[1])if len(sys.argv)>1 else package.parent/'health-codec/evidence/reports/brainaccess-native-benchmark.json'
 destination.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({'syntheticCopyMiBPerSecond':round(report['throughput']['rawMiBPerSecond'],2),'fixedCallbacks':len(callbacks),
                   'retainedGrowthBytes':report['resources']['pythonTracedRetainedGrowthBytes'],'physicalHardware':False}))

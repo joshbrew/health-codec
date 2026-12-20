@@ -2,27 +2,89 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../GARMIN-PERSONAL.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/GARMIN-PERSONAL.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Garmin Personal cloud, Business account controls and FIT files**
 
 Live auth/settings/subject preflight and official FIT sample checked. Other live data and Business sensor feeds remain pending/gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/wearables/GARMIN-PERSONAL.md) for grants and query limits.
+
+Pass `request`, `accessToken` in `clientOptions`. Supply the HTTP request function from your host. Use `{ date }` for `request`.
 
 ~~~js
-import { garminPersonalDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { garminPersonalDevice } from 'health-codec/api/sources/garmin';
+import {
+  createGarminPersonalClient,
+} from 'health-codec/cloud/garmin/personal';
+
+const client = createGarminPersonalClient(clientOptions);
+const sensor = garminPersonalDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getSleep(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `garminPersonalDevice` |
+| --- | --- |
+| Read once | `getSleep(request)`, `getHeartRate(request)`, `getHrv(request)`, `getActivity()`, `getProfile()`, `getNutrition(request)` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `read`, `downloadActivity` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  activity: undefined,
+  profile: undefined,
+});
+
+console.log(batch.results.activity);
+console.log(batch.results.profile);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `garmin`. [Full guide](../../../GARMIN-PERSONAL.md). [Machine-readable routes](integration.json).
+Integration ID: `garmin`. [Full guide](../../../docs/wearables/GARMIN-PERSONAL.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [expected-garmin-personal.ts](cloud/expected-garmin-personal.ts), [garmin-business.ts](cloud/garmin-business.ts), [garmin-personal.ts](cloud/garmin-personal.ts), [device.ts](device.ts) | `health-codec/cloud/garmin/personal`, `health-codec/cloud/garmin/business` |
 
-Common handles: [garminPersonalDevice](device.ts) (`health-codec/api/sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [garminPersonalDevice](device.ts) (`health-codec/api/sources/garmin`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Personal client implemented; Business sensor feeds require approved access.
 
@@ -97,7 +159,7 @@ establish availability of every data set on that account/device.
 
 Personal access is for the user's own data. Mapping that account to an app's
 `targetUserId` does not turn it into a commercial multi-user API. Business follows
-through its separate approved program; see [GARMIN.md](../../../GARMIN.md).
+through its separate approved program; see [GARMIN.md](../../../docs/wearables/GARMIN.md).
 
 ## Host setup and polling
 
@@ -150,7 +212,7 @@ engine.start(); // explicit opt-in; construction/linking do not start collection
 // await engine.stop(); await store.close();
 ```
 
-Use the [cloud host/storage contract](../../../CLOUD.md) for application authorization,
+Use the [cloud host/storage contract](../../../docs/api/CLOUD.md) for application authorization,
 durable encryption-key handling, service lifecycle, diagnostics, response budgets
 and retention. To import once, `engine.enqueue` then `engine.runDue` replaces the
 schedule/start calls. No application UI or Google Drive sharing automatically
@@ -284,14 +346,14 @@ Garmin returns the activity's original format. This can be a ZIP containing FIT,
 not necessarily bare FIT bytes. The client preserves content type and bytes;
 it does not automatically unzip, interpret headers as filenames, or parse
 unbounded archives. After host-controlled bounded extraction, use the independent
-[FIT reader](../../../FIT.md). Live downloads, archive contents and all device/file formats
+[FIT reader](../../../docs/files/FIT.md). Live downloads, archive contents and all device/file formats
 remain unverified.
 
 ## Validation and reproducibility
 
 The public Swagger embeds 26 GET operations and 109 schemas; the separate
 documented token POST brings the surface to 27 operations. The machine audit
-[garmin-personal-coverage.json](../../../garmin-personal-coverage.json) inventories every
+[garmin-personal-coverage.json](../../../evidence/coverage/garmin-personal-coverage.json) inventories every
 operation/parameter and schema field. No fields are allowlisted out of responses.
 The extractor `scripts/audit-garmin.py` reads the JSON string in the public
 documentation bundle without running that JavaScript or importing a vendor SDK.

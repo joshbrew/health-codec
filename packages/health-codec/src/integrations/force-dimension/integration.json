@@ -3,7 +3,7 @@
   "id": "force-dimension",
   "name": "Force Dimension SDK3.17.7 selected monitoring4/4",
   "kind": "integration",
-  "guide": "../../../FORCE-DIMENSION-SERVER.md",
+  "guide": "../../../docs/haptics/FORCE-DIMENSION-SERVER.md",
   "routes": [
     {
       "kind": "native",
@@ -86,7 +86,9 @@
     {
       "name": "forceDimensionDevice",
       "source": "../../../../health-codec-node/src/integrations/force-dimension/device.mjs",
-      "import": "health-codec-node/force-dimension/device"
+      "import": "health-codec-node/force-dimension/device",
+      "example": {"args": ["options"], "start": "setup", "read": "getActivity()"},
+      "usage": {"inputs":{"options":"ForceDimensionDeviceOptions { pythonExecutable, libraryPath, selection, mode }"},"reads":["getForce()","getTorque()","getActivity()","getProfile()"],"streams":["activity","force","torque"],"commands":["status"],"api":["connection","stats"],"connection":["metadata","read","readBatch","close","stats"]}
     }
   ]
 }

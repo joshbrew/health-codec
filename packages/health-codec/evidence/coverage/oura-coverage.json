@@ -1,0 +1,2347 @@
+{
+  "provider": "Oura",
+  "reviewed": "2026-10-21",
+  "version": "API V2 / OpenAPI asset 1.42",
+  "sources": [
+    "https://cloud.ouraring.com/v2/docs",
+    "https://cloud.ouraring.com/v2/static/json/openapi-1.42.json",
+    "https://cloud.ouraring.com/docs/authentication",
+    "https://support.ouraring.com/hc/en-us/articles/4415266939155-Oura-API"
+  ],
+  "sourceSha256": "ea1a896ab0a3163888b29d497b16be7b9a9b37f807bb871843e6794977a32c8d",
+  "totals": {
+    "schemaOperations": 75,
+    "productionDataOperations": 35,
+    "sandboxDataOperations": 34,
+    "subscriptionOperations": 6,
+    "collectionMetrics": 18
+  },
+  "oauth": {
+    "implemented": [
+      "authorization-code + S256 PKCE",
+      "single-use state",
+      "legacy/universal-link consent URL",
+      "single-use rotating refresh token",
+      "verified personal_info subject",
+      "server scope response or conservative upstream grant probes"
+    ],
+    "excluded": [
+      {
+        "path": "/oauth/revoke?access_token=...",
+        "reason": "Documented manual remote grant revocation; engine disconnect is local and does not call this token-in-query endpoint. Host must separately revoke the grant through Oura."
+      }
+    ],
+    "unsupported": [
+      "deprecated personal access tokens",
+      "implicit grant",
+      "assumed callback/requested scopes",
+      "JWT claims without signature validation"
+    ]
+  },
+  "records": {
+    "fields": "All returned object fields retained, including unknown/null/quality/algorithm fields; no field projection by default.",
+    "ids": "Document IDs; series hash(timestamp UTC epoch ms, source where applicable). Exact unsafe integer JSON tokens preserved as decimal strings.",
+    "clocks": "Returned local calendar day and original timezone strings retained. observedTimeMs only from timezone-qualified instants; sampled intervals remain in provider JSON.",
+    "history": "Explicit start, 30-day windows (1–90 configurable), next_token before advancing windows, seven-day reconciliation by default.",
+    "deletes": "Authenticated delete event to durable object tombstone; persistent per-object event-time watermark, lease/version fences, no deletion inference from list absence/404.",
+    "logs": "Full authenticated notification JSON in events-<metric>, with the same metric scope and host authorization.",
+    "coverageLimit": "No raw ring PPG/ECG/EEG/accelerometer stream, cloud HRV waveform or unlisted glucose/nutrition/reproductive endpoints are invented."
+  },
+  "access": {
+    "appReview": "Official current overview limits unapproved apps to 10 users.",
+    "membership": "Active Oura membership required for Gen3 and later data access, per member support; endpoint/device gates still apply.",
+    "rate": "Current docs describe both per-token and app limits, but publish the numeric 5000/5min only in FAQ. Adapter uses conservative shared app+account 5000/5min and honors Retry-After; app operators must match their actual limits.",
+    "scopes": "Current schema adds heart_health beyond eight legacy auth-doc scopes. Resource-group scope mappings and optional extapi: token-scope normalization need real OAuth verification."
+  },
+  "validation": {
+    "synthetic": "See tests/oura.test.mjs and docs/wearables/OURA.md; actual worker-backed SQLite, independent HMAC and HTTP fixtures.",
+    "publicSandbox": {
+      "date": "2026-10-21",
+      "collectionsSucceeded": 18,
+      "latestQueriesSucceeded": 2,
+      "byIdHttp500": 16,
+      "independentReproduction": "Sleep by-ID HTTP 500 confirmed using Invoke-WebRequest with a collection-returned ID.",
+      "realAccounts": false,
+      "checks": [
+        {
+          "metric": "daily-activity",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "daily-cardiovascular-age",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "daily-readiness",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "daily-resilience",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "daily-sleep",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "daily-spo2",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "daily-stress",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "enhanced-tags",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "heart-rate",
+          "operation": "latest",
+          "ok": true
+        },
+        {
+          "metric": "rest-mode",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "ring-battery",
+          "operation": "latest",
+          "ok": true
+        },
+        {
+          "metric": "ring-configuration",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "sessions",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "sleep",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "sleep-time",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "tags",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "vo2-max",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        },
+        {
+          "metric": "workouts",
+          "operation": "by-id",
+          "ok": false,
+          "code": "transient",
+          "status": 500
+        }
+      ]
+    },
+    "liveAccount": "Not exercised; no credentials supplied.",
+    "physicalHardware": "Not exercised.",
+    "summary": "295 tests passed: 23 Oura, 44 cloud, 19 Withings and 209 existing local/core checks. Strict build/public-consumer declarations and synthetic Oura example passed. All 18 generated public sandbox collections and both latest-sample queries succeeded; all 16 by-ID sandbox reads returned HTTP 500 using their returned IDs (sleep independently reproduced). Real OAuth, app-specific scope mappings, signed upstream delivery, subscription mutations and physical devices remain unverified."
+  },
+  "models": {
+    "DailyResilienceModel": {
+      "fields": [
+        "id",
+        "day",
+        "contributors",
+        "level"
+      ],
+      "required": [
+        "id",
+        "day",
+        "contributors",
+        "level"
+      ]
+    },
+    "EnhancedTagModel": {
+      "fields": [
+        "id",
+        "tag_type_code",
+        "start_time",
+        "end_time",
+        "start_day",
+        "end_day",
+        "comment",
+        "custom_name"
+      ],
+      "required": [
+        "id",
+        "start_time",
+        "start_day"
+      ]
+    },
+    "PublicActivityContributors": {
+      "fields": [
+        "meet_daily_targets",
+        "move_every_hour",
+        "recovery_time",
+        "stay_active",
+        "training_frequency",
+        "training_volume"
+      ],
+      "required": []
+    },
+    "PublicDailyActivity": {
+      "fields": [
+        "id",
+        "active_calories",
+        "average_met_minutes",
+        "class_5_min",
+        "contributors",
+        "day",
+        "equivalent_walking_distance",
+        "high_activity_met_minutes",
+        "high_activity_time",
+        "inactivity_alerts",
+        "low_activity_met_minutes",
+        "low_activity_time",
+        "medium_activity_met_minutes",
+        "medium_activity_time",
+        "met",
+        "meters_to_target",
+        "non_wear_time",
+        "resting_time",
+        "score",
+        "sedentary_met_minutes",
+        "sedentary_time",
+        "steps",
+        "target_calories",
+        "target_meters",
+        "timestamp",
+        "total_calories"
+      ],
+      "required": [
+        "id",
+        "active_calories",
+        "average_met_minutes",
+        "contributors",
+        "day",
+        "equivalent_walking_distance",
+        "high_activity_met_minutes",
+        "high_activity_time",
+        "inactivity_alerts",
+        "low_activity_met_minutes",
+        "low_activity_time",
+        "medium_activity_met_minutes",
+        "medium_activity_time",
+        "met",
+        "meters_to_target",
+        "non_wear_time",
+        "resting_time",
+        "sedentary_met_minutes",
+        "sedentary_time",
+        "steps",
+        "target_calories",
+        "target_meters",
+        "timestamp",
+        "total_calories"
+      ]
+    },
+    "PublicDailyCardiovascularAge": {
+      "fields": [
+        "id",
+        "day",
+        "pulse_wave_velocity",
+        "vascular_age"
+      ],
+      "required": [
+        "id",
+        "day"
+      ]
+    },
+    "PublicDailyReadiness": {
+      "fields": [
+        "id",
+        "contributors",
+        "day",
+        "score",
+        "temperature_deviation",
+        "temperature_trend_deviation",
+        "timestamp"
+      ],
+      "required": [
+        "id",
+        "contributors",
+        "day",
+        "timestamp"
+      ]
+    },
+    "PublicDailySleep": {
+      "fields": [
+        "id",
+        "contributors",
+        "day",
+        "score",
+        "timestamp"
+      ],
+      "required": [
+        "id",
+        "contributors",
+        "day",
+        "timestamp"
+      ]
+    },
+    "PublicDailySpO2": {
+      "fields": [
+        "id",
+        "breathing_disturbance_index",
+        "day",
+        "spo2_percentage"
+      ],
+      "required": [
+        "id",
+        "day"
+      ]
+    },
+    "PublicDailyStress": {
+      "fields": [
+        "id",
+        "day",
+        "day_summary",
+        "recovery_high",
+        "stress_high"
+      ],
+      "required": [
+        "id",
+        "day"
+      ]
+    },
+    "PublicHeartRateRow": {
+      "fields": [
+        "timestamp",
+        "timestamp_unix",
+        "bpm",
+        "source"
+      ],
+      "required": [
+        "timestamp",
+        "timestamp_unix",
+        "bpm",
+        "source"
+      ]
+    },
+    "PublicModifiedSleepModel": {
+      "fields": [
+        "id",
+        "average_breath",
+        "average_heart_rate",
+        "average_hrv",
+        "awake_time",
+        "bedtime_end",
+        "bedtime_start",
+        "day",
+        "deep_sleep_duration",
+        "efficiency",
+        "heart_rate",
+        "hrv",
+        "latency",
+        "light_sleep_duration",
+        "low_battery_alert",
+        "lowest_heart_rate",
+        "movement_30_sec",
+        "period",
+        "readiness",
+        "readiness_score_delta",
+        "rem_sleep_duration",
+        "restless_periods",
+        "sleep_algorithm_version",
+        "sleep_analysis_reason",
+        "sleep_phase_30_sec",
+        "sleep_phase_5_min",
+        "sleep_score_delta",
+        "time_in_bed",
+        "total_sleep_duration",
+        "type",
+        "ring_id",
+        "app_sleep_phase_5_min"
+      ],
+      "required": [
+        "id",
+        "bedtime_end",
+        "bedtime_start",
+        "day",
+        "low_battery_alert",
+        "period",
+        "time_in_bed"
+      ]
+    },
+    "PublicReadiness": {
+      "fields": [
+        "contributors",
+        "score",
+        "temperature_deviation",
+        "temperature_trend_deviation"
+      ],
+      "required": [
+        "contributors"
+      ]
+    },
+    "PublicReadinessContributors": {
+      "fields": [
+        "activity_balance",
+        "body_temperature",
+        "hrv_balance",
+        "previous_day_activity",
+        "previous_night",
+        "recovery_index",
+        "resting_heart_rate",
+        "sleep_balance",
+        "sleep_regularity"
+      ],
+      "required": []
+    },
+    "PublicRestModeEpisode": {
+      "fields": [
+        "tags",
+        "timestamp"
+      ],
+      "required": [
+        "tags",
+        "timestamp"
+      ]
+    },
+    "PublicRestModePeriod": {
+      "fields": [
+        "id",
+        "end_day",
+        "end_time",
+        "episodes",
+        "start_day",
+        "start_time"
+      ],
+      "required": [
+        "id",
+        "episodes",
+        "start_day"
+      ]
+    },
+    "PublicRingBatteryLevelRow": {
+      "fields": [
+        "timestamp",
+        "timestamp_unix",
+        "charging",
+        "in_charger",
+        "level"
+      ],
+      "required": [
+        "timestamp",
+        "timestamp_unix",
+        "level"
+      ]
+    },
+    "PublicRingConfiguration": {
+      "fields": [
+        "id",
+        "color",
+        "design",
+        "firmware_version",
+        "hardware_type",
+        "set_up_at",
+        "size"
+      ],
+      "required": [
+        "id"
+      ]
+    },
+    "PublicSample": {
+      "fields": [
+        "interval",
+        "items",
+        "timestamp"
+      ],
+      "required": [
+        "interval",
+        "items",
+        "timestamp"
+      ]
+    },
+    "PublicSession": {
+      "fields": [
+        "id",
+        "day",
+        "end_datetime",
+        "heart_rate",
+        "heart_rate_variability",
+        "mood",
+        "motion_count",
+        "start_datetime",
+        "type"
+      ],
+      "required": [
+        "id",
+        "day",
+        "end_datetime",
+        "start_datetime",
+        "type"
+      ]
+    },
+    "PublicSleepContributors": {
+      "fields": [
+        "deep_sleep",
+        "efficiency",
+        "latency",
+        "rem_sleep",
+        "restfulness",
+        "timing",
+        "total_sleep"
+      ],
+      "required": []
+    },
+    "PublicSleepTime": {
+      "fields": [
+        "id",
+        "day",
+        "optimal_bedtime",
+        "recommendation",
+        "status"
+      ],
+      "required": [
+        "id",
+        "day"
+      ]
+    },
+    "PublicSleepTimeWindow": {
+      "fields": [
+        "day_tz",
+        "end_offset",
+        "start_offset"
+      ],
+      "required": [
+        "day_tz",
+        "end_offset",
+        "start_offset"
+      ]
+    },
+    "PublicSpo2AggregatedValues": {
+      "fields": [
+        "average"
+      ],
+      "required": [
+        "average"
+      ]
+    },
+    "PublicVO2Max": {
+      "fields": [
+        "id",
+        "day",
+        "timestamp",
+        "vo2_max"
+      ],
+      "required": [
+        "id",
+        "day",
+        "timestamp",
+        "vo2_max"
+      ]
+    },
+    "PublicWorkout": {
+      "fields": [
+        "id",
+        "activity",
+        "calories",
+        "day",
+        "distance",
+        "end_datetime",
+        "intensity",
+        "label",
+        "source",
+        "start_datetime"
+      ],
+      "required": [
+        "id",
+        "activity",
+        "day",
+        "end_datetime",
+        "intensity",
+        "source",
+        "start_datetime"
+      ]
+    },
+    "ResilienceContributors": {
+      "fields": [
+        "sleep_recovery",
+        "daytime_recovery",
+        "stress"
+      ],
+      "required": [
+        "sleep_recovery",
+        "daytime_recovery",
+        "stress"
+      ]
+    },
+    "TagModel": {
+      "fields": [
+        "id",
+        "day",
+        "text",
+        "timestamp",
+        "tags"
+      ],
+      "required": [
+        "id",
+        "day",
+        "text",
+        "timestamp",
+        "tags"
+      ]
+    }
+  },
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_activity",
+      "operationId": "Sandbox___Multiple_daily_activity_Documents_v2_sandbox_usercollection_daily_activity_get",
+      "metric": "daily-activity",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicDailyActivity_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Daily Activity Documents V2 Sandbox Usercollection Daily Activity Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_activity/{document_id}",
+      "operationId": "Sandbox___Single_daily_activity_Document_v2_sandbox_usercollection_daily_activity__document_id__get",
+      "metric": "daily-activity",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicDailyActivity"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_cardiovascular_age",
+      "operationId": "Sandbox___Multiple_daily_cardiovascular_age_Documents_v2_sandbox_usercollection_daily_cardiovascular_age_get",
+      "metric": "daily-cardiovascular-age",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicDailyCardiovascularAge_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Daily Cardiovascular Age Documents V2 Sandbox Usercollection Daily Cardiovascular Age Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_cardiovascular_age/{document_id}",
+      "operationId": "Sandbox___Single_daily_cardiovascular_age_Document_v2_sandbox_usercollection_daily_cardiovascular_age__document_id__get",
+      "metric": "daily-cardiovascular-age",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicDailyCardiovascularAge"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_readiness",
+      "operationId": "Sandbox___Multiple_daily_readiness_Documents_v2_sandbox_usercollection_daily_readiness_get",
+      "metric": "daily-readiness",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicDailyReadiness_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Daily Readiness Documents V2 Sandbox Usercollection Daily Readiness Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_readiness/{document_id}",
+      "operationId": "Sandbox___Single_daily_readiness_Document_v2_sandbox_usercollection_daily_readiness__document_id__get",
+      "metric": "daily-readiness",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicDailyReadiness"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_resilience",
+      "operationId": "Sandbox___Multiple_daily_resilience_Documents_v2_sandbox_usercollection_daily_resilience_get",
+      "metric": "daily-resilience",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_DailyResilienceModel_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Daily Resilience Documents V2 Sandbox Usercollection Daily Resilience Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_resilience/{document_id}",
+      "operationId": "Sandbox___Single_daily_resilience_Document_v2_sandbox_usercollection_daily_resilience__document_id__get",
+      "metric": "daily-resilience",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/DailyResilienceModel"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_sleep",
+      "operationId": "Sandbox___Multiple_daily_sleep_Documents_v2_sandbox_usercollection_daily_sleep_get",
+      "metric": "daily-sleep",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicDailySleep_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Daily Sleep Documents V2 Sandbox Usercollection Daily Sleep Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_sleep/{document_id}",
+      "operationId": "Sandbox___Single_daily_sleep_Document_v2_sandbox_usercollection_daily_sleep__document_id__get",
+      "metric": "daily-sleep",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicDailySleep"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_spo2",
+      "operationId": "Sandbox___Multiple_daily_spo2_Documents_v2_sandbox_usercollection_daily_spo2_get",
+      "metric": "daily-spo2",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicDailySpO2_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Daily Spo2 Documents V2 Sandbox Usercollection Daily Spo2 Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_spo2/{document_id}",
+      "operationId": "Sandbox___Single_daily_spo2_Document_v2_sandbox_usercollection_daily_spo2__document_id__get",
+      "metric": "daily-spo2",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicDailySpO2"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_stress",
+      "operationId": "Sandbox___Multiple_daily_stress_Documents_v2_sandbox_usercollection_daily_stress_get",
+      "metric": "daily-stress",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicDailyStress_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Daily Stress Documents V2 Sandbox Usercollection Daily Stress Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/daily_stress/{document_id}",
+      "operationId": "Sandbox___Single_daily_stress_Document_v2_sandbox_usercollection_daily_stress__document_id__get",
+      "metric": "daily-stress",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicDailyStress"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/enhanced_tag",
+      "operationId": "Sandbox___Multiple_enhanced_tag_Documents_v2_sandbox_usercollection_enhanced_tag_get",
+      "metric": "enhanced-tags",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_EnhancedTagModel_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Enhanced Tag Documents V2 Sandbox Usercollection Enhanced Tag Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/enhanced_tag/{document_id}",
+      "operationId": "Sandbox___Single_enhanced_tag_Document_v2_sandbox_usercollection_enhanced_tag__document_id__get",
+      "metric": "enhanced-tags",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/EnhancedTagModel"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/heartrate",
+      "operationId": "Sandbox___Multiple_heartrate_Documents_v2_sandbox_usercollection_heartrate_get",
+      "metric": "heart-rate",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_datetime",
+        "end_datetime",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/TimeSeriesResponse_PublicHeartRateRow_"
+          },
+          {
+            "$ref": "#/components/schemas/TimeSeriesResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Heartrate Documents V2 Sandbox Usercollection Heartrate Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/rest_mode_period",
+      "operationId": "Sandbox___Multiple_rest_mode_period_Documents_v2_sandbox_usercollection_rest_mode_period_get",
+      "metric": "rest-mode",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicRestModePeriod_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Rest Mode Period Documents V2 Sandbox Usercollection Rest Mode Period Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/rest_mode_period/{document_id}",
+      "operationId": "Sandbox___Single_rest_mode_period_Document_v2_sandbox_usercollection_rest_mode_period__document_id__get",
+      "metric": "rest-mode",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicRestModePeriod"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/ring_battery_level",
+      "operationId": "Sandbox___Multiple_ring_battery_level_Documents_v2_sandbox_usercollection_ring_battery_level_get",
+      "metric": "ring-battery",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_datetime",
+        "end_datetime",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/TimeSeriesResponse_PublicRingBatteryLevelRow_"
+          },
+          {
+            "$ref": "#/components/schemas/TimeSeriesResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Ring Battery Level Documents V2 Sandbox Usercollection Ring Battery Level Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/ring_configuration",
+      "operationId": "Sandbox___Multiple_ring_configuration_Documents_v2_sandbox_usercollection_ring_configuration_get",
+      "metric": "ring-configuration",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicRingConfiguration_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Ring Configuration Documents V2 Sandbox Usercollection Ring Configuration Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/ring_configuration/{document_id}",
+      "operationId": "Sandbox___Single_ring_configuration_Document_v2_sandbox_usercollection_ring_configuration__document_id__get",
+      "metric": "ring-configuration",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicRingConfiguration"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/session",
+      "operationId": "Sandbox___Multiple_session_Documents_v2_sandbox_usercollection_session_get",
+      "metric": "sessions",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicSession_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Session Documents V2 Sandbox Usercollection Session Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/session/{document_id}",
+      "operationId": "Sandbox___Single_session_Document_v2_sandbox_usercollection_session__document_id__get",
+      "metric": "sessions",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicSession"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/sleep",
+      "operationId": "Sandbox___Multiple_sleep_Documents_v2_sandbox_usercollection_sleep_get",
+      "metric": "sleep",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicModifiedSleepModel_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Sleep Documents V2 Sandbox Usercollection Sleep Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/sleep/{document_id}",
+      "operationId": "Sandbox___Single_sleep_Document_v2_sandbox_usercollection_sleep__document_id__get",
+      "metric": "sleep",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicModifiedSleepModel"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/sleep_time",
+      "operationId": "Sandbox___Multiple_sleep_time_Documents_v2_sandbox_usercollection_sleep_time_get",
+      "metric": "sleep-time",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicSleepTime_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Sleep Time Documents V2 Sandbox Usercollection Sleep Time Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/sleep_time/{document_id}",
+      "operationId": "Sandbox___Single_sleep_time_Document_v2_sandbox_usercollection_sleep_time__document_id__get",
+      "metric": "sleep-time",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicSleepTime"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/tag",
+      "operationId": "Sandbox___Multiple_tag_Documents_v2_sandbox_usercollection_tag_get",
+      "metric": "tags",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_TagModel_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Tag Documents V2 Sandbox Usercollection Tag Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/tag/{document_id}",
+      "operationId": "Sandbox___Single_tag_Document_v2_sandbox_usercollection_tag__document_id__get",
+      "metric": "tags",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/TagModel"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/vO2_max",
+      "operationId": "Sandbox___Multiple_vO2_max_Documents_v2_sandbox_usercollection_vO2_max_get",
+      "metric": "vo2-max",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicVO2Max_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Vo2 Max Documents V2 Sandbox Usercollection Vo2 Max Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/vO2_max/{document_id}",
+      "operationId": "Sandbox___Single_vO2_max_Document_v2_sandbox_usercollection_vO2_max__document_id__get",
+      "metric": "vo2-max",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicVO2Max"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/workout",
+      "operationId": "Sandbox___Multiple_workout_Documents_v2_sandbox_usercollection_workout_get",
+      "metric": "workouts",
+      "status": "implemented-live-tested with public generated data only",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token"
+      ],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicWorkout_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Sandbox   Multiple Workout Documents V2 Sandbox Usercollection Workout Get"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandbox/usercollection/workout/{document_id}",
+      "operationId": "Sandbox___Single_workout_Document_v2_sandbox_usercollection_workout__document_id__get",
+      "metric": "workouts",
+      "status": "implemented-fixture-tested; public sandbox returned HTTP 500 for its own collection ID",
+      "surface": "public generated-data read client/sandbox provider",
+      "queryParameters": [],
+      "scopePolicy": [
+        "sandbox"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicWorkout"
+      },
+      "authentication": "fixed synthetic placeholder header; no real token"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_activity",
+      "operationId": "Multiple_daily_activity_Documents_v2_usercollection_daily_activity_get",
+      "metric": "daily-activity",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicDailyActivity_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Daily Activity Documents V2 Usercollection Daily Activity Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_activity/{document_id}",
+      "operationId": "Single_daily_activity_Document_v2_usercollection_daily_activity__document_id__get",
+      "metric": "daily-activity",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicDailyActivity"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_cardiovascular_age",
+      "operationId": "Multiple_daily_cardiovascular_age_Documents_v2_usercollection_daily_cardiovascular_age_get",
+      "metric": "daily-cardiovascular-age",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "heart_health"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicDailyCardiovascularAge_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Daily Cardiovascular Age Documents V2 Usercollection Daily Cardiovascular Age Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_cardiovascular_age/{document_id}",
+      "operationId": "Single_daily_cardiovascular_age_Document_v2_usercollection_daily_cardiovascular_age__document_id__get",
+      "metric": "daily-cardiovascular-age",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "heart_health"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicDailyCardiovascularAge"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_readiness",
+      "operationId": "Multiple_daily_readiness_Documents_v2_usercollection_daily_readiness_get",
+      "metric": "daily-readiness",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicDailyReadiness_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Daily Readiness Documents V2 Usercollection Daily Readiness Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_readiness/{document_id}",
+      "operationId": "Single_daily_readiness_Document_v2_usercollection_daily_readiness__document_id__get",
+      "metric": "daily-readiness",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicDailyReadiness"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_resilience",
+      "operationId": "Multiple_daily_resilience_Documents_v2_usercollection_daily_resilience_get",
+      "metric": "daily-resilience",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_DailyResilienceModel_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Daily Resilience Documents V2 Usercollection Daily Resilience Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_resilience/{document_id}",
+      "operationId": "Single_daily_resilience_Document_v2_usercollection_daily_resilience__document_id__get",
+      "metric": "daily-resilience",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/DailyResilienceModel"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_sleep",
+      "operationId": "Multiple_daily_sleep_Documents_v2_usercollection_daily_sleep_get",
+      "metric": "daily-sleep",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicDailySleep_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Daily Sleep Documents V2 Usercollection Daily Sleep Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_sleep/{document_id}",
+      "operationId": "Single_daily_sleep_Document_v2_usercollection_daily_sleep__document_id__get",
+      "metric": "daily-sleep",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicDailySleep"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_spo2",
+      "operationId": "Multiple_daily_spo2_Documents_v2_usercollection_daily_spo2_get",
+      "metric": "daily-spo2",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "spo2"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicDailySpO2_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Daily Spo2 Documents V2 Usercollection Daily Spo2 Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_spo2/{document_id}",
+      "operationId": "Single_daily_spo2_Document_v2_usercollection_daily_spo2__document_id__get",
+      "metric": "daily-spo2",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "spo2"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicDailySpO2"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_stress",
+      "operationId": "Multiple_daily_stress_Documents_v2_usercollection_daily_stress_get",
+      "metric": "daily-stress",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicDailyStress_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Daily Stress Documents V2 Usercollection Daily Stress Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/daily_stress/{document_id}",
+      "operationId": "Single_daily_stress_Document_v2_usercollection_daily_stress__document_id__get",
+      "metric": "daily-stress",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicDailyStress"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/enhanced_tag",
+      "operationId": "Multiple_enhanced_tag_Documents_v2_usercollection_enhanced_tag_get",
+      "metric": "enhanced-tags",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "tag"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_EnhancedTagModel_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Enhanced Tag Documents V2 Usercollection Enhanced Tag Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/enhanced_tag/{document_id}",
+      "operationId": "Single_enhanced_tag_Document_v2_usercollection_enhanced_tag__document_id__get",
+      "metric": "enhanced-tags",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "tag"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/EnhancedTagModel"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/heartrate",
+      "operationId": "Multiple_heartrate_Documents_v2_usercollection_heartrate_get",
+      "metric": "heart-rate",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_datetime",
+        "end_datetime",
+        "next_token",
+        "latest",
+        "fields"
+      ],
+      "scopePolicy": [
+        "heartrate"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/TimeSeriesResponse_PublicHeartRateRow_"
+          },
+          {
+            "$ref": "#/components/schemas/TimeSeriesResponseDict"
+          }
+        ],
+        "title": "Response Multiple Heartrate Documents V2 Usercollection Heartrate Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/personal_info",
+      "operationId": "Single_Personal_Info_Document_v2_usercollection_personal_info_get",
+      "metric": "personal-info",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [],
+      "scopePolicy": [],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PersonalInfoResponse"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/rest_mode_period",
+      "operationId": "Multiple_rest_mode_period_Documents_v2_usercollection_rest_mode_period_get",
+      "metric": "rest-mode",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicRestModePeriod_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Rest Mode Period Documents V2 Usercollection Rest Mode Period Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/rest_mode_period/{document_id}",
+      "operationId": "Single_rest_mode_period_Document_v2_usercollection_rest_mode_period__document_id__get",
+      "metric": "rest-mode",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicRestModePeriod"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/ring_battery_level",
+      "operationId": "Multiple_ring_battery_level_Documents_v2_usercollection_ring_battery_level_get",
+      "metric": "ring-battery",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_datetime",
+        "end_datetime",
+        "next_token",
+        "latest",
+        "fields"
+      ],
+      "scopePolicy": [],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/TimeSeriesResponse_PublicRingBatteryLevelRow_"
+          },
+          {
+            "$ref": "#/components/schemas/TimeSeriesResponseDict"
+          }
+        ],
+        "title": "Response Multiple Ring Battery Level Documents V2 Usercollection Ring Battery Level Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/ring_configuration",
+      "operationId": "Multiple_ring_configuration_Documents_v2_usercollection_ring_configuration_get",
+      "metric": "ring-configuration",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "fields",
+        "next_token"
+      ],
+      "scopePolicy": [],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicRingConfiguration_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Ring Configuration Documents V2 Usercollection Ring Configuration Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/ring_configuration/{document_id}",
+      "operationId": "Single_ring_configuration_Document_v2_usercollection_ring_configuration__document_id__get",
+      "metric": "ring-configuration",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicRingConfiguration"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/session",
+      "operationId": "Multiple_session_Documents_v2_usercollection_session_get",
+      "metric": "sessions",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "session"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicSession_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Session Documents V2 Usercollection Session Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/session/{document_id}",
+      "operationId": "Single_session_Document_v2_usercollection_session__document_id__get",
+      "metric": "sessions",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "session"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicSession"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/sleep",
+      "operationId": "Multiple_sleep_Documents_v2_usercollection_sleep_get",
+      "metric": "sleep",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicModifiedSleepModel_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Sleep Documents V2 Usercollection Sleep Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/sleep/{document_id}",
+      "operationId": "Single_sleep_Document_v2_usercollection_sleep__document_id__get",
+      "metric": "sleep",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicModifiedSleepModel"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/sleep_time",
+      "operationId": "Multiple_sleep_time_Documents_v2_usercollection_sleep_time_get",
+      "metric": "sleep-time",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicSleepTime_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Sleep Time Documents V2 Usercollection Sleep Time Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/sleep_time/{document_id}",
+      "operationId": "Single_sleep_time_Document_v2_usercollection_sleep_time__document_id__get",
+      "metric": "sleep-time",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "daily"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicSleepTime"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/tag",
+      "operationId": "Multiple_tag_Documents_v2_usercollection_tag_get",
+      "metric": "tags",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "tag"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_TagModel_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Tag Documents V2 Usercollection Tag Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/tag/{document_id}",
+      "operationId": "Single_tag_Document_v2_usercollection_tag__document_id__get",
+      "metric": "tags",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "tag"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/TagModel"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/vO2_max",
+      "operationId": "Multiple_vO2_max_Documents_v2_usercollection_vO2_max_get",
+      "metric": "vo2-max",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "heart_health"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicVO2Max_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Vo2 Max Documents V2 Usercollection Vo2 Max Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/vO2_max/{document_id}",
+      "operationId": "Single_vO2_max_Document_v2_usercollection_vO2_max__document_id__get",
+      "metric": "vo2-max",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "heart_health"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicVO2Max"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/workout",
+      "operationId": "Multiple_workout_Documents_v2_usercollection_workout_get",
+      "metric": "workouts",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "durable collection job / data-client list",
+      "queryParameters": [
+        "start_date",
+        "end_date",
+        "next_token",
+        "fields"
+      ],
+      "scopePolicy": [
+        "workout"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponse_PublicWorkout_"
+          },
+          {
+            "$ref": "#/components/schemas/MultiDocumentResponseDict"
+          }
+        ],
+        "title": "Response Multiple Workout Documents V2 Usercollection Workout Get"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/usercollection/workout/{document_id}",
+      "operationId": "Single_workout_Document_v2_usercollection_workout__document_id__get",
+      "metric": "workouts",
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "data-client get / durable webhook object fetch",
+      "queryParameters": [],
+      "scopePolicy": [
+        "workout"
+      ],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/PublicWorkout"
+      },
+      "authentication": "OAuth bearer with verified subject and host ownership/scope policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/webhook/subscription",
+      "operationId": "list_webhook_subscriptions_v2_webhook_subscription_get",
+      "metric": null,
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "explicit host-only subscription client",
+      "queryParameters": [],
+      "scopePolicy": [],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "items": {
+          "$ref": "#/components/schemas/WebhookSubscriptionModel"
+        },
+        "type": "array",
+        "title": "Response List Webhook Subscriptions V2 Webhook Subscription Get"
+      },
+      "authentication": "app client-id/client-secret; separate host administrator policy"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/webhook/subscription",
+      "operationId": "create_webhook_subscription_v2_webhook_subscription_post",
+      "metric": null,
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "explicit host-only subscription client",
+      "queryParameters": [],
+      "scopePolicy": [],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": null,
+      "authentication": "app client-id/client-secret; separate host administrator policy"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/webhook/subscription/renew/{id}",
+      "operationId": "renew_webhook_subscription_v2_webhook_subscription_renew__id__put",
+      "metric": null,
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "explicit host-only subscription client",
+      "queryParameters": [],
+      "scopePolicy": [],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/WebhookSubscriptionModel"
+      },
+      "authentication": "app client-id/client-secret; separate host administrator policy"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/webhook/subscription/{id}",
+      "operationId": "get_webhook_subscription_v2_webhook_subscription__id__get",
+      "metric": null,
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "explicit host-only subscription client",
+      "queryParameters": [],
+      "scopePolicy": [],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/WebhookSubscriptionModel"
+      },
+      "authentication": "app client-id/client-secret; separate host administrator policy"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/webhook/subscription/{id}",
+      "operationId": "update_webhook_subscription_v2_webhook_subscription__id__put",
+      "metric": null,
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "explicit host-only subscription client",
+      "queryParameters": [],
+      "scopePolicy": [],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": {
+        "$ref": "#/components/schemas/WebhookSubscriptionModel"
+      },
+      "authentication": "app client-id/client-secret; separate host administrator policy"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/webhook/subscription/{id}",
+      "operationId": "delete_webhook_subscription_v2_webhook_subscription__id__delete",
+      "metric": null,
+      "status": "implemented-fixture-tested; authenticated validation pending",
+      "surface": "explicit host-only subscription client",
+      "queryParameters": [],
+      "scopePolicy": [],
+      "scopeCaveat": "The published schema lists OAuth2 without per-operation scopes; adapter group assignments require live app verification. Upstream authorization is never bypassed.",
+      "responseSchema": null,
+      "authentication": "app client-id/client-secret; separate host administrator policy"
+    }
+  ]
+}

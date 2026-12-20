@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const root=new URL('../',import.meta.url);
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-const evidence=JSON.parse(await readFile(new URL('mrd-coverage.json',root),'utf8'));
+const evidence=JSON.parse(await readFile(new URL('evidence/coverage/mrd-coverage.json',root),'utf8'));
 for(const item of evidence.implementationFiles)assert.equal(hash(await readFile(new URL(item.path,root))),item.sha256,item.path);
 for(const item of evidence.sourceAudit.schemas)assert.equal(hash(await readFile(new URL(item.path,root))),item.sha256,item.path);
 const fixture=JSON.parse(await readFile(new URL('tests/fixtures/mrd-vectors.json',root),'utf8'));

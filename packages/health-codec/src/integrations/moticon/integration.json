@@ -3,7 +3,7 @@
   "id": "moticon",
   "name": "Moticon OpenGo exports,desktop UDP and opaque Endpoint framing",
   "kind": "integration",
-  "guide": "../../../MOTICON.md",
+  "guide": "../../../docs/motion/MOTICON.md",
   "routes": [
     {
       "kind": "file",
@@ -93,27 +93,37 @@
     {
       "name": "moticonTextDevice",
       "source": "device.ts",
-      "import": "health-codec/local/moticon"
+      "import": "health-codec/local/moticon",
+      "example": {"args": ["mapping", "input"], "start": "{}"},
+      "usage": {"inputs":{"input":"MoticonTextDeviceOptions { source }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected"}
     },
     {
       "name": "moticonUdpDevice",
       "source": "device.ts",
-      "import": "health-codec/local/moticon"
+      "import": "health-codec/local/moticon",
+      "example": {"args": ["mapping", "input"], "start": "{}"},
+      "usage": {"inputs":{"input":"{ source, layout }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","write","stats","close"],"reads":"selected"}
     },
     {
       "name": "moticonUdpDeviceNode",
       "source": "../../../../health-codec-node/src/integrations/moticon/device.mjs",
-      "import": "health-codec-node/moticon"
+      "import": "health-codec-node/moticon",
+      "example": {"args": ["mapping", "options"], "start": "{}"},
+      "usage": {"inputs":{"options":"MoticonNodeOptions { udp, source, layout }"},"streams":"selected","api":["connection","stats","udp"],"connection":["metadata","read","write","stats","close"],"reads":"selected"}
     },
     {
       "name": "moticonEndpointDevice",
       "source": "endpoint/device.ts",
-      "import": "health-codec/local/moticon-endpoint"
+      "import": "health-codec/local/moticon-endpoint",
+      "example": {"args": ["mapping", "options"], "start": "setup"},
+      "usage": {"inputs":{"mapping":"MoticonEndpointMapping","options":"MoticonEndpointDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","stats","close"],"reads":"selected"}
     },
     {
       "name": "moticonEndpointDeviceNode",
       "source": "../../../../health-codec-node/src/integrations/moticon/endpoint.mjs",
-      "import": "health-codec-node/moticon/endpoint"
+      "import": "health-codec-node/moticon/endpoint",
+      "example": {"args": ["mapping", "options"], "start": "{}"},
+      "usage": {"inputs":{"mapping":"MoticonEndpointMapping","options":"MoticonEndpointNodeOptions { profile, source, tcp }"},"streams":"selected","api":["connection","stats"],"connection":["tcp","metadata","read","stats","close"],"reads":"selected"}
     }
   ]
 }

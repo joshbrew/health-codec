@@ -38,7 +38,7 @@
       "id": "gated-cloud",
       "status": "deferred by user;implementation requires approval",
       "remaining": [],
-      "scope_decision": "User confirmed no approved documents and authorized exclusions/placeholders on2026-10-22. See packages/health-codec/GATED-INTEGRATIONS.md. Existing account controls and exports retained."
+      "scope_decision": "User confirmed no approved documents and authorized exclusions/placeholders on2026-10-22. See packages/health-codec/docs/reference/GATED-INTEGRATIONS.md. Existing account controls and exports retained."
     },
     {
       "id": "files",
@@ -72,14 +72,14 @@
     "integrationFolders": 53,
     "registeredHardwareProfiles": 23,
     "inertPublicImportsValidated": 70,
-    "guide": "packages/health-codec/INTEGRATIONS.md",
+    "guide": "packages/health-codec/docs/reference/INTEGRATIONS.md",
     "catalog": "packages/health-codec/integration-catalog.json",
     "validation": "Strict main/optional native public types;195 focused facade/source/export/file/Oura/WHOOP tests and53 decoder/Capacitor/worker tests pass. Native LSL/BrainFlow source moves validated separately."
   },
   "latest_user_steering": "Keep LSL/BrainFlow/gateway thorough;few-line consistent device workflows and backend integration;ship a demo server with HTTP/socket handles and worker threading.",
   "server": {
     "status": "implemented",
-    "guide": "packages/health-codec/SERVER.md",
+    "guide": "packages/health-codec/docs/api/SERVER.md",
     "features": [
       "inert typed device registry and host-owned setup/login mapping",
       "common named getters/read/getData/start/stream over HTTP or sockets",
@@ -118,7 +118,7 @@
   ],
   "streamlining": {
     "status": "implemented",
-    "guide": "packages/health-codec/QUICKSTART.md",
+    "guide": "packages/health-codec/docs/start/QUICKSTART.md",
     "changes": [
       "same typed start on local device and coordinator, retaining native .api access",
       "remote start is one atomic server request and coalesces identical concurrent starts",
@@ -136,7 +136,7 @@
   },
   "integration_sweep": {
     "status": "implemented",
-    "guide": "packages/health-codec/INTEGRATION-AUDIT.md",
+    "guide": "packages/health-codec/docs/reference/INTEGRATION-AUDIT.md",
     "changes": [
       "Native tools exposed only on .api; no alias, deprecation path or fallback",
       "Sixteen configured cloud bindings and Bangle/Polar/Wear/BrainFlow/LSL factories owned by their integration folders",

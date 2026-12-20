@@ -4,8 +4,8 @@ const core = new URL("../", import.meta.url),
   root = new URL("../../../", import.meta.url),
   json = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await json("nirx-final-audit.json", core),
-  previous = await json("nirx-step2-audit.json", core),
+const a = await json("evidence/audits/nirx-final-audit.json", core),
+  previous = await json("evidence/audits/nirx-step2-audit.json", core),
   b = await json("docs/health-codec-integration-backlog.json");
 assert.equal(a.status, "partial_gated");
 assert.equal(a.completedSteps, 3);
@@ -22,7 +22,7 @@ for (const f of a.followups) {
   assert.equal(f.status, "access_gated");
   assert.equal(
     b.priority_plan.access_followups.find((x) => x.id === f.id).evidence_ref,
-    "packages/health-codec/nirx-final-audit.json",
+    "packages/health-codec/evidence/audits/nirx-final-audit.json",
   );
 }
 const v = a.validation,
@@ -97,7 +97,7 @@ assert.ok(next);
 assert.equal(b.nirx_direct_work.completedSteps, 3);
 assert.equal(
   b.nirx_direct_work.audit,
-  "packages/health-codec/nirx-final-audit.json",
+  "packages/health-codec/evidence/audits/nirx-final-audit.json",
 );
 for (const path of [
   "docs/device-coverage-inventory.json",
@@ -113,11 +113,11 @@ for (const path of [
   await stat(new URL(path, root));
 const meta = await json("src/integrations/nirx/integration.json", core),
   pkg = await json("package.json", core);
-assert.equal(meta.guide, "../../../NIRX-AUDIT.md");
-for (const path of ["NIRX-AUDIT.md", "nirx-final-audit.json"])
+assert.equal(meta.guide, "../../../docs/optical/NIRX-AUDIT.md");
+for (const path of ["docs/optical/NIRX-AUDIT.md", "evidence/audits/nirx-final-audit.json"])
   assert.ok(pkg.files.includes(path));
 assert.deepEqual(pkg.dependencies ?? {}, {});
-const guide = await readFile(new URL("NIRX-AUDIT.md", core), "utf8");
+const guide = await readFile(new URL("docs/optical/NIRX-AUDIT.md", core), "utf8");
 for (const text of [
   "Overall NIRx remains partial/contract-gated",
   "queued implementation",

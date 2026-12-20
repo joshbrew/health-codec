@@ -62,5 +62,5 @@ export declare const withingsNotificationCategories: Readonly<{
         metrics: readonly string[];
     }>;
 }>;
-/** Independent Withings 2.0 adapter; no network/timers on construction. See WITHINGS.md. */
+/** Independent Withings 2.0 adapter; no network/timers on construction. See docs/health-services/WITHINGS.md. */
 export declare function createWithingsProvider(options: WithingsOptions): CloudTypedProvider<WithingsRecordOutputs>;

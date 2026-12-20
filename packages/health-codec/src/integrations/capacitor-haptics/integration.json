@@ -3,7 +3,7 @@
   "id": "capacitor-haptics",
   "name": "Capacitor Haptics",
   "kind": "integration",
-  "guide": "../../../CAPACITOR-HAPTICS.md",
+  "guide": "../../../docs/haptics/CAPACITOR-HAPTICS.md",
   "routes": [
     {
       "kind": "native",
@@ -36,7 +36,9 @@
     {
       "name": "capacitorHapticsDevice",
       "source": "device.ts",
-      "import": "health-codec/local/capacitor-haptics"
+      "import": "health-codec/local/capacitor-haptics",
+      "example": {"args": ["input"], "start": "setup", "inputType": "CapacitorHapticsSetup", "read": "getProfile()"},
+      "usage": {"inputs":{"input":"CapacitorHapticsOptions { targetUserId, connectionId }"},"commands":["play(input)","selectionStart","selectionChanged","selectionEnd"],"api":["connection"],"connection":["profile","play","selectionStart","selectionChanged","selectionEnd","close","stats"]}
     }
   ]
 }

@@ -3,7 +3,7 @@
   "id": "max3010x",
   "name": "max3010x",
   "kind": "integration",
-  "guide": "../../../DEVICE-PROFILES.md",
+  "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "routes": [
     {
       "kind": "codec",

@@ -124,7 +124,7 @@ const prop = (r) =>
     ? "Glasses3OpenEnum<" + r.values.map(JSON.stringify).join(" | ") + ">"
     : value(r.type));
 let out =
-  '/** Generated factual API signatures with original JSDoc;full source audit in TOBII-GLASSES3.md. */\nimport type {Glasses3Json,Glasses3JsonObject,Glasses3GazeData,Glasses3ImuData,Glasses3EventData,Glasses3SyncData,Glasses3Sample} from "./types.js";\nexport type Glasses3OpenEnum<T extends string> = T | (string & {});\n';
+  '/** Generated factual API signatures with original JSDoc;full source audit in docs/motion/TOBII-GLASSES3.md. */\nimport type {Glasses3Json,Glasses3JsonObject,Glasses3GazeData,Glasses3ImuData,Glasses3EventData,Glasses3SyncData,Glasses3Sample} from "./types.js";\nexport type Glasses3OpenEnum<T extends string> = T | (string & {});\n';
 for (const [name, kind] of [
   ["Glasses3Properties", "property"],
   ["Glasses3Actions", "action"],
@@ -208,7 +208,7 @@ await writeFile(new URL("api-types.ts", root), out);
 const guide = [
   "# Glasses3 native API signatures",
   "",
-  "Independent wire-signature inventory from the pinned2.2.4 API snapshot. All calls are explicit; no vendor prose,SDK implementation,observed device IDs or recording lists are redistributed. Object/array contents remain JSON where the source supplies no deeper schema; known gaze/IMU/event records have separate precise types. See [the workflow guide](TOBII-GLASSES3.md).",
+  "Independent wire-signature inventory from the pinned2.2.4 API snapshot. All calls are explicit; no vendor prose,SDK implementation,observed device IDs or recording lists are redistributed. Object/array contents remain JSON where the source supplies no deeper schema; known gaze/IMU/event records have separate precise types. See [the workflow guide](docs/motion/TOBII-GLASSES3.md).",
   "",
   "Use `client.get(property)`, `client.set(writableProperty,value)`, `client.call(action,args)` and `client.subscribe(signal,callback)`. Each RPC result includes `data`, original parsed `raw`, and exact `text`. Action arguments are a positional array;property writes are a scalar body;subscription/unsubscription use null/numeric ID. `<UUID>` and `<SerialNumber>` are validated dynamic path segments.",
   "",
@@ -243,7 +243,7 @@ for (const [title, kind] of [
   guide.push("");
 }
 await writeFile(
-  new URL("../TOBII-GLASSES3-API.md", import.meta.url),
+  new URL("../docs/motion/TOBII-GLASSES3-API.md", import.meta.url),
   guide.join("\n"),
 );
 console.log(

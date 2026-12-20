@@ -2,27 +2,73 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../BIOSTRAP.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/BIOSTRAP.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Biostrap/Sensor Bio REST, OAuth/org access and selected exports**
 
 Synthetic/SQLite and actual HTTP/2 loopback evidence. Current account entitlements and newer raw-device exports pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/wearables/BIOSTRAP.md) for grants and query limits.
+
+Pass `request`, `authentication` in `clientOptions`. Supply the HTTP request function from your host. Use `{ date }` for `request`.
 
 ~~~js
-import { biostrapDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { biostrapDevice } from 'health-codec/api/sources/biostrap';
+import { createBiostrapDataClient } from 'health-codec/cloud/biostrap';
+
+const client = createBiostrapDataClient(clientOptions);
+const sensor = biostrapDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getSleep(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `biostrapDevice` |
+| --- | --- |
+| Read once | `getSleep(request)`, `getHeartRate(request)`, `getHrv(request)`, `getActivity(request)`, `getDevices()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `read`, `identity`, `user`, `biometrics`, `activities`, `steps`, `devices`, `scores`, `insights`, `monitoring`, `calories`, `stepDetails`, `recovery` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `biostrap`. [Full guide](../../../BIOSTRAP.md). [Machine-readable routes](integration.json).
+Integration ID: `biostrap`. [Full guide](../../../docs/wearables/BIOSTRAP.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [biostrap-admin.ts](cloud/biostrap-admin.ts), [biostrap-data.ts](cloud/biostrap-data.ts), [biostrap-node.d.ts](cloud/biostrap-node.d.ts), [biostrap-node.mjs](cloud/biostrap-node.mjs), [biostrap-routes.ts](cloud/biostrap-routes.ts), [biostrap.ts](cloud/biostrap.ts), [expected-biostrap.ts](cloud/expected-biostrap.ts), [device.ts](device.ts) | `health-codec/cloud/biostrap` |
 
-Common handles: [biostrapDevice](device.ts) (`health-codec/api/sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [biostrapDevice](device.ts) (`health-codec/api/sources/biostrap`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
@@ -123,7 +169,7 @@ Refresh supports rotating or omitted refresh tokens. The core persists a replace
 
 ## Complete read coverage
 
-[biostrap-coverage.json](../../../biostrap-coverage.json) accounts for all **33 current operations / 33 paths**, **97 current schemas / 344 property entries**, the historical **25 paths / 90 schemas**, source checksums, date/device restrictions, source conflicts and excluded writes. `biostrapReads` exports fixed metadata; `api.read(operation, parameters)` provides all **21 JSON reads**, including two explicitly gated retired reads. Parameter names, scalar enums, bounds and declarations are available without a runtime schema compiler.
+[biostrap-coverage.json](../../../evidence/coverage/biostrap-coverage.json) accounts for all **33 current operations / 33 paths**, **97 current schemas / 344 property entries**, the historical **25 paths / 90 schemas**, source checksums, date/device restrictions, source conflicts and excluded writes. `biostrapReads` exports fixed metadata; `api.read(operation, parameters)` provides all **21 JSON reads**, including two explicitly gated retired reads. Parameter names, scalar enums, bounds and declarations are available without a runtime schema compiler.
 
 | Area | Client tree / data preserved |
 |---|---|

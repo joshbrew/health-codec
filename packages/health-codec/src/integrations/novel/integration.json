@@ -3,7 +3,7 @@
   "id": "novel",
   "name": "Novel recorded exports and embd analog application composition",
   "kind": "integration",
-  "guide": "../../../NOVEL.md",
+  "guide": "../../../docs/motion/NOVEL.md",
   "routes": [
     {
       "kind": "file",
@@ -66,7 +66,9 @@
     {
       "name": "novelAsciiDevice",
       "source": "device.ts",
-      "import": "health-codec/local/novel"
+      "import": "health-codec/local/novel",
+      "example": {"args": ["profile", "mapping", "input"], "start": "{}"},
+      "usage": {"inputs":{"profile":"NovelProfile","input":"NovelDeviceOptions { source }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected"}
     }
   ]
 }

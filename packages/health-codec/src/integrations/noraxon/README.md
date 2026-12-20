@@ -2,21 +2,91 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../NORAXON.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/NORAXON.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **MR HTTP v1 and host-mapped common handles**
 
 Independent native scalar/vector/continuity tools and fixture HTTP proof. Licensed runtime and physical acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `NoraxonOpenOptions { source, channelControl, url }`.
 
 ~~~js
-import { noraxonDevice } from "health-codec/local/noraxon"
+import { createHealthApi } from 'health-codec/api';
+import { noraxonDevice } from 'health-codec/local/noraxon';
+
+const sensor = noraxonDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `noraxonDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Owned HTTP v1 types, codec, client and common factory. See [integration.json](integration.json) for protocol/public/shared pointers and [the authoritative guide](../../../NORAXON.md) for setup, data shapes, clocks, controls, optional LSL/server routing, validation and remaining gates.
+Owned HTTP v1 types, codec, client and common factory. See [integration.json](integration.json) for protocol/public/shared pointers and [the authoritative guide](../../../docs/motion/NORAXON.md) for setup, data shapes, clocks, controls, optional LSL/server routing, validation and remaining gates.
 
 Public import: `health-codec/local/noraxon`. HTTP acquisition/decode runs in JavaScript; the existing server worker provides isolation. No vendor SDK/runtime or old device-decoder package is imported. Native tools use `.api.connection().client`.
 
@@ -30,7 +100,7 @@ This is a source-protocol implementation, tested against synthetic MR HTTP respo
 
 ## Source and software boundary
 
-The audit pins [Noraxon/Noraxon-LSL](https://github.com/Noraxon/Noraxon-LSL/tree/73823d54fe220bc18f158dced203cc6d6369c99a), especially `mr_stream_client.py`, `sample_parse.py`, `stream_worker.py`, `timestamps.py`, `pc_clock.py`, `lsl_outlets.py` and `version.py`. [Coverage evidence](../../../noraxon-coverage.json) records Git blob hashes and the implementation/validation boundary. The vendor code is a reference; this package neither imports nor ships that bridge/backend. [Reference attribution](../../../src/integrations/noraxon/NOTICE.md).
+The audit pins [Noraxon/Noraxon-LSL](https://github.com/Noraxon/Noraxon-LSL/tree/73823d54fe220bc18f158dced203cc6d6369c99a), especially `mr_stream_client.py`, `sample_parse.py`, `stream_worker.py`, `timestamps.py`, `pc_clock.py`, `lsl_outlets.py` and `version.py`. [Coverage evidence](../../../evidence/coverage/noraxon-coverage.json) records Git blob hashes and the implementation/validation boundary. The vendor code is a reference; this package neither imports nor ships that bridge/backend. [Reference attribution](NOTICE.md).
 
 [Noraxon's LSL setup guide](https://www.noraxon.com/article/lab-streaming-layer-lsl-integration-with-noraxon-ultium/) identifies MR **4.2026.4+**, Ultium firmware **11.39+**, an **Ultium Receiver**, and Ultium EMG, Core EMG and Ultium Motion (raw IMU and joint angles). It excludes earlier receivers. Those are the documented bridge prerequisites, rather than a claim of blanket brand/model compatibility. This adapter checks exact HTTP `ver:1` or `ver:"1"`; earlier/unversioned and future versions are explicitly unsupported until audited.
 
@@ -159,7 +229,7 @@ One connection owns its local cursor. The host must coordinate other connections
 
 ## Existing server and browser routes
 
-The included [trusted registration](../../../../health-codec-node/examples/noraxon-devices.mjs) uses `context.source('board','http')`; set `NORAXON_MR_URL` on the host and replace the channel ID from `/headers`. Start it with `startHealthDemoWorker({moduleUrl,ownerId,deviceIds:['board'],allowedOrigins:[appOrigin],sockets:false})` as in [SERVER.md](../../../SERVER.md). HTTP fetch/decode and acquisition then run in the worker; the browser uses `connectHealthServer(url,{token})` and the same `getEmg()`/`stream('emg')`. Source attribution comes from the authorized server context, and remote setup cannot retarget it. A backend can plug the same registration into the existing request/response or socket adapters. The optional WebSocket backend is installed only if that route is selected.
+The included [trusted registration](../../../../health-codec-node/examples/noraxon-devices.mjs) uses `context.source('board','http')`; set `NORAXON_MR_URL` on the host and replace the channel ID from `/headers`. Start it with `startHealthDemoWorker({moduleUrl,ownerId,deviceIds:['board'],allowedOrigins:[appOrigin],sockets:false})` as in [SERVER.md](../../../docs/api/SERVER.md). HTTP fetch/decode and acquisition then run in the worker; the browser uses `connectHealthServer(url,{token})` and the same `getEmg()`/`stream('emg')`. Source attribution comes from the authorized server context, and remote setup cannot retarget it. A backend can plug the same registration into the existing request/response or socket adapters. The optional WebSocket backend is installed only if that route is selected.
 
 Direct browser fetch requires MR's actual CORS policy and browser secure-context/local-network permissions to permit the request. Those have not been validated against real MR. HTTPS pages may block plain HTTP. When blocked, run the host worker beside MR and use the existing authenticated gateway; no `no-cors`, token-in-URL or insecure browser flags are required. Browser proof uses an actual module worker with controlled same-origin HTTP fixtures; it does not establish vendor CORS support.
 

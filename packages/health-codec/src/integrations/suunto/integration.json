@@ -3,7 +3,7 @@
   "id": "suunto",
   "name": "suunto",
   "kind": "integration",
-  "guide": "../../../SUUNTO.md",
+  "guide": "../../../docs/wearables/SUUNTO.md",
   "routes": [
     {
       "kind": "cloud",
@@ -25,7 +25,9 @@
     {
       "name": "suuntoDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/suunto",
+      "example": {"args": ["client"], "read": "getSleep(request)"},
+      "usage": {"query":"{ fromMs, toMs }","reads":["getSleep(request)","getHeartRate(request)","getActivity()"],"api":["uploadStatus"],"client":{"from":"health-codec/cloud/suunto","make":"createSuuntoDataClient","fields":["request","accessToken","subscriptionKey"]}}
     }
   ]
 }

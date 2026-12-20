@@ -2,21 +2,67 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../FHIR.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md) · [Example](../../../RECIPES.md#clinic-or-hospital-fhir-records)
+[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/FHIR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md) · [Example](../../../docs/start/RECIPES.md#clinic-or-hospital-fhir-records)
 
 **FHIR R4 read/search/history and SMART authorization**
 
 Generated resource types and synthetic/local HAPI evidence. Site grants and actual patient/resource acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `client`, `options` when creating the driver. See the [driver guide](../../../docs/clinical/FHIR.md) for the accepted values. Pass the [connection or input settings](../../../docs/clinical/FHIR.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `FhirDeviceOptions { patientId, metrics }`.
 
 ~~~js
-import { fhirDevice } from "health-codec/clinical/fhir"
+import { createHealthApi } from 'health-codec/api';
+import { fhirDevice } from 'health-codec/clinical/fhir';
+
+const sensor = fhirDevice(client, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `fhirDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `capabilities`, `read`, `vread`, `search`, `next`, `searchPages`, `history`, `close` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[integration.json](integration.json) lists the explicit clinical route, sources and public imports. [Detailed guide](../../../FHIR.md), [clinical tooling scan](../../../CLINICAL.md) and [type/source audit](../../../fhir-coverage.json) distinguish implemented standards code from site/vendor/device validation and future protocols.
+[integration.json](integration.json) lists the explicit clinical route, sources and public imports. [Detailed guide](../../../docs/clinical/FHIR.md), [clinical tooling scan](../../../docs/clinical/CLINICAL.md) and [type/source audit](../../../evidence/coverage/fhir-coverage.json) distinguish implemented standards code from site/vendor/device validation and future protocols.
 
 No hospital, patient account or public sandbox was connected. Native resource data remains unedited; no proprietary Epic implementation or universal clinical/medical device compatibility is asserted.
 
@@ -74,7 +120,7 @@ The example uses the Plain Server classes in the JAR to serve fixed synthetic re
 
 `FhirResponse<T>` contains `data:T`, `raw:T` (the **same complete parsed object**), exact original UTF8 `rawText`, HTTP status, ETag and Last-Modified. Parsed JSON numbers follow JavaScript number precision; `rawText` preserves decimal lexemes and other exact JSON text. No field stripping, unit conversion, time normalization or interpretation is applied. Keep raw data and error objects out of automatic diagnostic logs: resources, queries and OperationOutcome diagnostics can contain clinical content.
 
-All146 R4 resources and680 schema definitions are generated from the pinned official schema with full field JSDoc, primitive-extension fields, components and native nested shapes. This includes Observation/SampledData, Device/DeviceMetric/DeviceUseStatement, DiagnosticReport, Patient, Encounter, ServiceRequest, Specimen, DocumentReference/Binary, ImagingStudy, Medication resources, Consent, Provenance and AuditEvent. **146 typed resource names is not146 APIs offered by Epic or any given site.** Actual resource interactions/searches depend on its CapabilityStatement, OAuth grants and site configuration. [Generated type provenance and limitations](../../../FHIR-R4-NOTICE.md).
+All146 R4 resources and680 schema definitions are generated from the pinned official schema with full field JSDoc, primitive-extension fields, components and native nested shapes. This includes Observation/SampledData, Device/DeviceMetric/DeviceUseStatement, DiagnosticReport, Patient, Encounter, ServiceRequest, Specimen, DocumentReference/Binary, ImagingStudy, Medication resources, Consent, Provenance and AuditEvent. **146 typed resource names is not146 APIs offered by Epic or any given site.** Actual resource interactions/searches depend on its CapabilityStatement, OAuth grants and site configuration. [Generated type provenance and limitations](../../../docs/clinical/FHIR-R4-NOTICE.md).
 
 Examples preserve clinical distinctions: Observation values can be Quantity, string/code, boolean, range, ratio, timing or SampledData; components can carry blood-pressure panels; DiagnosticReport can link observations and reports. A SampledData field is not automatically live PPG/EEG or evidence of an acquisition clock. Resource `effective[x]`, `issued`, `meta.lastUpdated`, UCUM/coding strings, data-absent reasons, quality/interpretation, device/provenance links and extensions remain native. The client never follows references, renders XHTML, downloads attachments, decodes Binary payloads or dereferences external images automatically.
 
@@ -88,10 +134,10 @@ Common getters make one page request; they do not secretly fetch an entire chart
 
 ## HTTP, limits and execution
 
-HTTPS is required, with explicit HTTP loopback support for local development. Base URLs reject credentials, fragments and query strings. Resource IDs cannot escape the service path. Next-links may carry opaque search tokens at the exact service root, with or without a trailing slash, or under its path on the same origin. Redirects, cookies, referrers and caching are disabled; no 401 retry, cross-tenant fallback or anonymous retry follows a rejected token provider. The host's `getAccessToken(signal)` handles its account/refresh policy; [SMART](../../../SMART.md) supplies compatible auth and demand-only token caching.
+HTTPS is required, with explicit HTTP loopback support for local development. Base URLs reject credentials, fragments and query strings. Resource IDs cannot escape the service path. Next-links may carry opaque search tokens at the exact service root, with or without a trailing slash, or under its path on the same origin. Redirects, cookies, referrers and caching are disabled; no 401 retry, cross-tenant fallback or anonymous retry follows a rejected token provider. The host's `getAccessToken(signal)` handles its account/refresh policy; [SMART](../../../docs/clinical/SMART.md) supplies compatible auth and demand-only token caching.
 
 The default HTTP deadline is15s (100ms–120s), covering a stalled token provider/fetch/body. Default JSON response budget is1MiB, configurable1KiB–8MiB. `maxConcurrentRequests` defaults to4 (maximum32), failing before another token callback/request when full; there is no hidden queue. JSON parsing also caps100000 nodes/depth64. Responses are expected JSON/FHIR JSON; XML, NDJSON/bulk and raw Binary bodies are separate routes. Early type/size/protocol failures cancel response bodies, including late responses from a host fetcher that ignored cancellation. Error messages contain only a stable code/status; typed native OperationOutcome is available on `FhirError.outcome` without copying its diagnostics into the message. These transport/envelope checks are not full FHIR/profile/terminology validation.
 
 Factories/imports are inert, and all requests are demand-driven with no idle timer. Async HTTP can run in an existing host/server worker; no worker is silently started. Pure JSON parsing runs in the invoking execution context, so place large chart reads in your host worker where needed. Generated types do not become runtime validator payloads. Browser CORS and site permissions remain the service's configuration; a backend gateway can keep OAuth/private keys on the server.
 
-See [SMART.md](../../../SMART.md), [Epic's standards boundary](../../../EPIC.md), [clinical tooling inventory](../../../CLINICAL.md), [coverage/source inventory](../../../fhir-coverage.json), [synthetic HTTP/common tests](../../../tests/fhir.test.mjs) and [strict consumer checks](../../../tests/consumer-clinical.ts). No hospital account, public sandbox patient, real patient record or live EHR was accessed for these tests. [Bulk Data jobs and NDJSON](../../../BULK-DATA.md) now have a separate bounded module. Writes/transactions, subscriptions, terminology validation, OIDC identity verification and vendor proprietary workflows remain explicit subsequent work.
+See [SMART.md](../../../docs/clinical/SMART.md), [Epic's standards boundary](../../../docs/clinical/EPIC.md), [clinical tooling inventory](../../../docs/clinical/CLINICAL.md), [coverage/source inventory](../../../evidence/coverage/fhir-coverage.json), [synthetic HTTP/common tests](../../../tests/fhir.test.mjs) and [strict consumer checks](../../../tests/consumer-clinical.ts). No hospital account, public sandbox patient, real patient record or live EHR was accessed for these tests. [Bulk Data jobs and NDJSON](../../../docs/clinical/BULK-DATA.md) now have a separate bounded module. Writes/transactions, subscriptions, terminology validation, OIDC identity verification and vendor proprietary workflows remain explicit subsequent work.

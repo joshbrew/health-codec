@@ -11,4 +11,4 @@ Public entry: `health-codec/local/viatom/vtm20f`.
 
 Shared code: `../pc-oximetry/gatt.ts` owns exact frozen FFE UUID constants also used by AD5; wire policies remain separate. `../command-session.ts` and `../bounded-queue.ts` own lifetime and FIFO behavior. Existing pull/RPC/optional worker-server infrastructure supplies common and remote routes.
 
-See [VIATOM-VTM20F.md](../../../../VIATOM-VTM20F.md) for every field, source pins, native/common examples, one-cursor semantics, bounded batches and acceptance limits. Current queue: [support audit](../../../../VIATOM-SUPPORT.md).
+See [VIATOM-VTM20F.md](../../../../docs/home-health/viatom/VIATOM-VTM20F.md) for every field, source pins, native/common examples, one-cursor semantics, bounded batches and acceptance limits. Current queue: [support audit](../../../../docs/home-health/viatom/VIATOM-SUPPORT.md).

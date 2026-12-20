@@ -3,7 +3,7 @@
   "id": "mentalab",
   "name": "Mentalab Explore",
   "kind": "integration",
-  "guide": "../../../MENTALAB.md",
+  "guide": "../../../docs/eeg/MENTALAB.md",
   "routes": [
     {
       "kind": "native",
@@ -33,7 +33,7 @@
     },
     {
       "kind": "codec",
-      "status": "Selected independent29-ID packet/file/passive-host baseline complete3/3 with owned BLE/USB and typed explicit control receipts. Final six-source-hash/model/runtime/resource/control audit,strict types,source vectors,actual worker/browser/HTTP/offline proofs passed. Raw counts/status/ticks preserved;no SDK/backend dependency. Model/firmware/physical acceptance and undeclared reduced-channel/time/marker/memory contracts remain explicit;see mentalab-native-audit.json.",
+      "status": "Selected independent29-ID packet/file/passive-host baseline complete3/3 with owned BLE/USB and typed explicit control receipts. Final six-source-hash/model/runtime/resource/control audit,strict types,source vectors,actual worker/browser/HTTP/offline proofs passed. Raw counts/status/ticks preserved;no SDK/backend dependency. Model/firmware/physical acceptance and undeclared reduced-channel/time/marker/memory contracts remain explicit;see evidence/audits/mentalab-native-audit.json.",
       "sources": [
         "wire/types.ts",
         "wire/codec.ts",
@@ -119,32 +119,44 @@
     {
       "name": "brainFlowProfileDevice",
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
-      "import": "health-codec-node/profiles"
+      "import": "health-codec-node/profiles",
+      "example": {"args": ["'mentalab-explore-4'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getEeg()"},
+      "usage": {"reads":["getEeg()","getAccelerometer()","getGyroscope()","getTemperature()"],"streams":["eeg","accelerometer","gyroscope","temperature"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     },
     {
       "name": "mentalabLslDevice",
       "source": "device.ts",
-      "import": "health-codec/local/mentalab"
+      "import": "health-codec/local/mentalab",
+      "example": {"args": ["input", "options"], "start": "setup"},
+      "usage": {"inputs":{"input":"MentalabConfig { kind, uid, deviceName }","options":"MentalabDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["read","close"],"reads":"selected"}
     },
     {
       "name": "mentalabDevice",
       "source": "../../../../health-codec-node/src/integrations/mentalab/device.mjs",
-      "import": "health-codec-node/mentalab"
+      "import": "health-codec-node/mentalab",
+      "example": {"args": ["config", "options"], "start": "{}"},
+      "usage": {"inputs":{"config":"MentalabConfig { kind, uid, deviceName }","options":"MentalabNativeOptions { source, libraryPath }"},"streams":"selected","api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"reads":"selected"}
     },
     {
       "name": "mentalabWireDevice",
       "source": "wire/device.ts",
-      "import": "health-codec/local/mentalab/wire"
+      "import": "health-codec/local/mentalab/wire",
+      "example": {"args": ["selection", "options"], "start": "{}", "read": "getEcg()"},
+      "usage": {"inputs":{"selection":"MentalabWireSelection","options":"{ profile, source, timestampBytes }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","stats","metadata","close"]}
     },
     {
       "name": "mentalabRecordingDevice",
       "source": "wire/device.ts",
-      "import": "health-codec/local/mentalab/wire"
+      "import": "health-codec/local/mentalab/wire",
+      "example": {"args": ["selection", "options"], "start": "{}", "read": "getEcg()"},
+      "usage": {"inputs":{"selection":"MentalabWireSelection","options":"{ profile, source, timestampBytes, bytes }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","stats","metadata","close"]}
     },
     {
       "name": "mentalabNativeDevice",
       "source": "wire/native-device.ts",
-      "import": "health-codec/local/mentalab/wire"
+      "import": "health-codec/local/mentalab/wire",
+      "example": {"args": ["selection", "input"], "start": "{}", "read": "getEcg()"},
+      "usage": {"inputs":{"selection":"MentalabWireSelection","input":"{ profile, transport, source, timestampBytes }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","stats","metadata","close","setSamplingRate","setImpedanceMode","setTestSignal","formatMemory","resetSettings"]}
     }
   ]
 }

@@ -83,4 +83,4 @@ Foreground sensor subscriptions are generation-fenced. Stop invalidates old call
 
 Primary native references: [HeartRate](https://docs.zepp.com/docs/reference/device-app-api/newAPI/sensor/HeartRate/), [Step](https://docs.zepp.com/docs/reference/device-app-api/newAPI/sensor/Step/), [Sleep](https://docs.zepp.com/docs/reference/device-app-api/newAPI/sensor/Sleep/), [Time](https://docs.zepp.com/docs/reference/device-app-api/newAPI/sensor/Time/).
 
-See the [model/setup matrix](../health-codec/ZEPP-MODELS.md) for API/layout eligibility, background permission cancellation and separate Ring/Pro/store/cloud gates. The native permission page handles immediate approval, asynchronous results and stale callbacks; the common handle does not substitute for that user-owned watch setup.
+See the [model/setup matrix](../health-codec/docs/wearables/ZEPP-MODELS.md) for API/layout eligibility, background permission cancellation and separate Ring/Pro/store/cloud gates. The native permission page handles immediate approval, asynchronous results and stale callbacks; the common handle does not substitute for that user-owned watch setup.

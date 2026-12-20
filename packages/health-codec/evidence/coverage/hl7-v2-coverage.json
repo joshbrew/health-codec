@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-23",
+  "entrypoint": "health-codec/clinical/hl7-v2",
+  "route": "codec + optional Node native transport",
+  "status": "Independent bounded ER7/MLLP and explicit original/enhanced ACK policy,v2.5.1/v2.6 general ACK generation and native MSA/ERR correlation implemented; site profile/clinical association/durability acceptance remains host-owned; Owned demand-driven TCP/verified TLS and authenticated socket adoption implemented; bounded buffers,active deadlines,explicit local-write/unknown-delivery outcomes and worker demo tested; no automatic ACK/replay or site acceptance",
+  "functions": [
+    "parseHl7V2",
+    "hl7Field",
+    "hl7EscapeTokens",
+    "createMllpDecoder",
+    "encodeMllp",
+    "hl7AckPolicy",
+    "hl7AckRequired",
+    "buildHl7Ack",
+    "readHl7Ack",
+    "matchHl7Ack"
+  ],
+  "encoding": [
+    "strict ASCII",
+    "explicit UTF-8"
+  ],
+  "retained": [
+    "owned original raw bytes",
+    "original header/segment/field strings",
+    "unknown Z segments",
+    "trailing empty and explicit null fields",
+    "repetitions/components/subcomponents",
+    "custom delimiters and truncation marker",
+    "escape code/token/raw distinctions",
+    "complete earlier frames in a later-error batch",
+    "native MSA and every ERR segment",
+    "exact reciprocal ACK routing,trigger,processing/version and control IDs",
+    "native TCP/TLS socket on .api.socket",
+    "complete received MLLP frame plus separate owned parsed bytes",
+    "host final-buffer-read time kept separate from acquisition/arrival clocks"
+  ],
+  "limits": {
+    "messageDefaultBytes": 1048576,
+    "messageMaximumBytes": 16777216,
+    "segmentsDefault": 4096,
+    "segmentsMaximum": 16384,
+    "totalFieldsDefault": 65536,
+    "fieldsPerSegmentDefault": 1024,
+    "nestedSplitMaximum": 1024,
+    "escapeTokensMaximum": 65536,
+    "mllpChunkDefaultBytes": 65536,
+    "mllpChunkMaximumBytes": 1048576,
+    "mllpFramesPerChunkDefault": 64,
+    "node": {
+      "messageDefaultBytes": 1048576,
+      "messageMaximumBytes": 16777216,
+      "readChunkDefaultBytes": 65536,
+      "bufferDefaultBytes": 262144,
+      "bufferMinimumBytes": 131072,
+      "bufferMaximumBytes": 16777216,
+      "requiredReadableHeadroomBytes": 65536,
+      "readDefaultMs": 30000,
+      "partialFrameNetworkWaitDefaultMs": 30000,
+      "connectDefaultMs": 10000,
+      "writeDefaultMs": 10000,
+      "closeDefaultMs": 2000,
+      "pendingReads": 1,
+      "pendingWrites": 1
+    }
+  },
+  "validation": {
+    "newAckChecks": 11,
+    "newNodeChecks": 19,
+    "codecRegressions": 16,
+    "backendBoundaryRegressions": 3,
+    "selectedChecks": 49,
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      "tests/hl7-v2.test.mjs",
+      "tests/hl7-ack.test.mjs",
+      "../health-codec-node/tests/hl7-v2.test.mjs",
+      "../health-codec-node/tests/backends.test.mjs"
+    ],
+    "workerFixtures": [
+      "tests/fixtures/hl7-worker.mjs",
+      "../health-codec-node/tests/hl7-worker-fixture.mjs"
+    ],
+    "strictConsumers": [
+      "tests/consumer-hl7-v2.ts",
+      "../health-codec-node/tests/hl7-types.ts"
+    ],
+    "strictConfigs": [
+      "tests/tsconfig.clinical.json",
+      "../health-codec-node/tests/tsconfig.json"
+    ],
+    "actualNodeWorker": true,
+    "actualTcp": true,
+    "actualTls": true,
+    "actualMutualTls": true,
+    "verifiedTrustRejection": true,
+    "allMllpSplitPositions": true,
+    "finiteWorkerDemo": true,
+    "optionalRuntimeDependencies": 0,
+    "realPatientData": false,
+    "liveHospital": false,
+    "physicalDevices": false,
+    "bufferedResultsFencedOnClose": true
+  },
+  "sources": [
+    "https://hapifhir.github.io/hapi-hl7v2/xref/ca/uhn/hl7v2/llp/MinLowerLayerProtocol.html",
+    "https://hapifhir.github.io/hapi-hl7v2/hapi-hl7overhttp/specification.html",
+    "https://www.hl7.eu/HL7v2x/v24/std24/ch07.htm",
+    "https://www.hl7.eu/HL7v2x/v251/hl7v251segmOBX.htm",
+    "https://hl7.eu/HL7v2x/v251/std251/ch02.html",
+    "https://nodejs.org/download/release/v22.18.0/docs/api/tls.html",
+    "https://nodejs.org/download/release/v22.18.0/docs/api/net.html",
+    "https://www.ihe.net/uploadedFiles/Documents/DEV/IHE_DEV_TF_Vol2.pdf"
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/integrations/hl7-v2/codec.ts",
+      "sha256": "69e4eeee1f7c7c626cd420b5ae9e0ec9b827ed66fa9952e27732b81f3d74af5e"
+    },
+    {
+      "path": "src/integrations/hl7-v2/mllp.ts",
+      "sha256": "9f418118aadf6e03dc598347efe154c806e325f40038b4f7a08719696c5df53c"
+    },
+    {
+      "path": "src/integrations/hl7-v2/ack.ts",
+      "sha256": "4b50b4c6435166ce02e90e26d2b3fcab2a727f3683e9613055328b1fe45643f6"
+    },
+    {
+      "path": "src/clinical/hl7-v2.ts",
+      "sha256": "ca8efd2fe5773dcde268b2d3049df694634bb9846833bb7559101b0a1b356928"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/hl7-v2/link.mjs",
+      "sha256": "8e6caaa99e365d2fb2c29e7fb1c09f6eb196c507d7ca609ad507b6d9d70e3950"
+    },
+    {
+      "path": "../health-codec-node/src/hl7-v2.mjs",
+      "sha256": "212471f06ba8bbd857c5de9ca0e7685654c02bcb1cc15c7d528f287e5b4bb940"
+    },
+    {
+      "path": "../health-codec-node/src/hl7-v2.d.ts",
+      "sha256": "6860acf3054224cab52252a66cdbff0074b994dcd72f57435e5099af29f42731"
+    },
+    {
+      "path": "../health-codec-node/examples/hl7-demo.mjs",
+      "sha256": "cf85e2772e43d0f40822cd35ecd20b14d39229b5a2270f6562c4f6132ca41bba"
+    }
+  ],
+  "remaining": [
+    "Host-approved message/version/site profiles and application-specific response/later-exchange choreography",
+    "Actual durable inbox,storage failure handling,deduplication,sequence and replay policy",
+    "Host listener/connection limits,TLS principal authorization and clinical owner/target association",
+    "Patient/encounter/specimen/order/device identity,clock/unit/quality/correction semantics",
+    "Other ACK generation versions,non-ASCII/non-UTF8 charsets,batch envelopes and proprietary variants",
+    "Live hospital/interface-engine/device and other-platform acceptance"
+  ],
+  "nodeEntrypoint": "health-codec-node/hl7-v2",
+  "nodeFunctions": [
+    "connectHl7V2",
+    "adoptHl7V2Socket"
+  ],
+  "ack": {
+    "conditions": [
+      "AL",
+      "NE",
+      "ER",
+      "SU"
+    ],
+    "codes": [
+      "AA",
+      "AE",
+      "AR",
+      "CA",
+      "CE",
+      "CR"
+    ],
+    "positiveHostAssertions": [
+      "durably-accepted",
+      "application-accepted"
+    ],
+    "reciprocalExactCorrelation": true,
+    "maxControlIdCharacters": 20,
+    "maxNativeErrSegments": 16,
+    "maxNativeErrSegmentCharacters": 8192,
+    "automaticAck": false,
+    "durableStore": false,
+    "applicationSpecificChoreography": false,
+    "generationVersions": [
+      "2.5.1",
+      "2.6"
+    ],
+    "version26Evidence": {
+      "guide": "docs/clinical/IHE-PCD.md",
+      "inventory": "evidence/coverage/ihe-pcd-coverage.json",
+      "source": "DEV TF10.0 2024-11-04 Appendices B.1–B.3/G.1",
+      "validation": "Existing ACK tests plus native2.6 host-approved exchange,negative ERR and current PCD report correlation;no automatic acceptance or site conformance"
+    }
+  }
+}

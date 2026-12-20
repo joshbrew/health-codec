@@ -1,7 +1,7 @@
 import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
 import {createNovintFalcon} from '../src/novint-falcon.mjs';
 const root=new URL('../../../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8'));
-const a=read('packages/health-codec/novint-falcon-audit.json'),s=a.stage2.windowsFtd2xx;
+const a=read('packages/health-codec/evidence/audits/novint-falcon-audit.json'),s=a.stage2.windowsFtd2xx;
 assert.equal(a.completedSteps,4);assert.equal(a.activeStep,null);assert.equal(a.deviceBaselineComplete,true);assert.equal(a.nativeBackendImplemented,true);
 assert.equal(a.stage2.status,'implemented');assert.equal(s.status,'implemented');assert.equal(a.stage2.libusb.status,'implemented');
 assert.equal(s.functions.length,17);assert.equal(s.validation.focusedTests,36);assert.equal(s.validation.compiledSyntheticDriver,true);assert.equal(s.validation.nodeModuleWorker,true);

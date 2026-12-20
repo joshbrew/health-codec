@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "mendi-step1",
+  "reviewedAt": "2026-11-01",
+  "status": "selected-six-message-codec-implemented",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "adapterImplemented": false,
+  "scope": "Mendi1/3:independent bounded community-V4 protobuf codec for all6messages/33field declarations;typed native values,presence,all ordered raw/unknown/duplicate encodings,nested ADC merging and float bits. Raw optical/motion words retained,not inferred HbO/HbR. No BLE/common-handle/command or physical-model claim yet.",
+  "publicEntries": [
+    "health-codec/local/mendi"
+  ],
+  "sources": [
+    {
+      "file": "device_v4.proto",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/proto/device_v4.proto",
+      "bytes": 2341,
+      "sha256": "94da93a7d6737cc794c630fa4d66bc2135325cc5c4a6e89ac01fb65fe4f19cb4",
+      "boundary": "33field declarations across six messages;all fields retained. Community V4 contract,not manufacturer attestation.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "protocol.rs",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/src/protocol.rs",
+      "bytes": 5745,
+      "sha256": "9f9c4b29041e1b072b36d2b903de3f9f72339329768f258f98c1b78c37e2b723",
+      "boundary": "Explicit six-characteristic vendor UUID namespace and standard revision-service distinction.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "parse.rs",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/src/parse.rs",
+      "bytes": 3515,
+      "sha256": "70ee4353e46b6d46274abd77d82e7459a452423cf2306802e94b15af63914fc5",
+      "boundary": "Parser cross-check,empty Frame handling. No receipt-time fabrication or sensor flag loss copied.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "mendi_client.rs",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/src/mendi_client.rs",
+      "bytes": 24671,
+      "sha256": "3d79fcdfc9f1f463bdc92b5c330160ed3a4ec80caedf5c6ed1bfa26fe751106c",
+      "boundary": "Acquisition/control reference for next step only;not executed or adopted as an automatic workflow.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/LICENSE",
+      "bytes": 1056,
+      "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+      "boundary": "MIT reference license retained in NOTICE;no dependency on the upstream package.",
+      "executed": false,
+      "packaged": false
+    }
+  ],
+  "additionalReviewedSources": [
+    {
+      "url": "https://github.com/BioMycoBit/mendi-ble-python/blob/e3b60ae5eb0bd1a6fe01116138324a4ed5b7b7be/README.md",
+      "boundary": "Conflicting ABB5/optical/request-response interpretation rejected for selected V4;no raw-to-hemoglobin or CCCD polling assumptions copied."
+    },
+    {
+      "url": "https://help.mendi.io/hc/en-gb/articles/23407503222684-Mendi-Won-t-Connect-Bluetooth-Connectivity",
+      "boundary": "Manufacturer app connection help,not an official wire schema."
+    },
+    {
+      "url": "https://protobuf.dev/programming-guides/encoding/",
+      "boundary": "Wire types,integer and float encodings,duplicate scalar and nested-message merge semantics."
+    },
+    {
+      "url": "https://protobuf.dev/programming-guides/proto3/",
+      "boundary": "Proto3 defaults/unknown fields;the selected decoder adds encoded presence and original wire preservation."
+    }
+  ],
+  "contract": {
+    "messageKinds": [
+      "frame",
+      "sensor",
+      "imu",
+      "adc",
+      "diagnostics",
+      "calibration"
+    ],
+    "fieldDeclarations": 33,
+    "defaultMaxBytes": 512,
+    "maximumMaxBytes": 65536,
+    "defaultMaxFields": 128,
+    "maximumMaxFields": 4096,
+    "fieldBudgetIncludesNested": true,
+    "inputCopy": "one bounded owned copy;raw/IMU/nested views share only that owned buffer",
+    "unsupportedWireGroups": "explicit format error",
+    "emptyFrame": "format error",
+    "scalarDuplicates": "last encoded value",
+    "nestedAdcDuplicates": "merge encoded known fields;all individual occurrences retained",
+    "noImplicitTimestamps": true,
+    "noImplicitOpticalOrMotionConversion": true,
+    "noTransport": true
+  },
+  "validation": {
+    "currentCoreChecks": 24,
+    "independentReferenceProofs": 1,
+    "actualBrowserWorkerProofs": 1,
+    "offlineTarballChecks": 1,
+    "totalFocusedChecksThisIncrement": 27,
+    "strictPublicHints": true,
+    "optionalBackendsInstalled": 0,
+    "vendorCodeExecuted": false,
+    "physicalHardware": false
+  },
+  "referenceProof": {
+    "independentPythonStruct": true,
+    "syntheticVectors": 28,
+    "comparedFields": 73,
+    "messageKinds": [
+      "frame",
+      "adc",
+      "sensor",
+      "imu",
+      "calibration",
+      "diagnostics"
+    ],
+    "vendorCodeExecuted": false,
+    "physicalHardware": false
+  },
+  "browserProof": {
+    "actualModuleWorker": true,
+    "values": [
+      -1,
+      36.5
+    ],
+    "voltage": 3900,
+    "imuBytes": [
+      0,
+      128,
+      255
+    ],
+    "inputCopied": true,
+    "present": [
+      "acc_x",
+      "temp"
+    ],
+    "capacity": true,
+    "format": true,
+    "service": "fc3eabb0-c6c4-49e6-922a-6e551c455af5",
+    "optionalBackends": 0,
+    "physicalHardware": false,
+    "browserVersion": "156.0.4314.50",
+    "physicalNeon": false
+  },
+  "installedPackageProof": {
+    "offlineTarballInstall": "passed",
+    "installedPackages": [
+      "health-codec"
+    ],
+    "optionalBackendsInstalled": false,
+    "workspaceLinks": false,
+    "proof": {
+      "nativeCounts": true,
+      "allSixMessageKinds": true,
+      "sourceNoticePackaged": true,
+      "guideAndAuditPackaged": true,
+      "radioOpened": false,
+      "optionalPackagesInstalled": 0,
+      "physicalHardware": false
+    }
+  },
+  "implementationRefs": [
+    "packages/health-codec/docs/optical/MENDI.md",
+    "packages/health-codec/evidence/audits/mendi-step1-audit.json",
+    "packages/health-codec/assets/icons/mendi.svg",
+    "packages/health-codec/src/local/mendi.ts",
+    "packages/health-codec/src/integrations/mendi/types.ts",
+    "packages/health-codec/src/integrations/mendi/codec.ts",
+    "packages/health-codec/src/integrations/mendi/protocol.ts",
+    "packages/health-codec/src/integrations/mendi/integration.json",
+    "packages/health-codec/src/integrations/mendi/README.md",
+    "packages/health-codec/src/integrations/mendi/NOTICE.md",
+    "packages/health-codec/tests/mendi.test.mjs",
+    "packages/health-codec/tests/consumer-mendi.ts",
+    "packages/health-codec/tests/mendi-proof.mjs",
+    "packages/health-codec/tests/fixtures/mendi-reference.py",
+    "packages/health-codec/scripts/check-mendi-reference.mjs",
+    "packages/health-codec/scripts/check-mendi-browser.mjs",
+    "packages/health-codec/scripts/check-mendi-installed.mjs",
+    "packages/health-codec/scripts/check-mendi-audit.mjs"
+  ],
+  "remaining": [
+    "Step2 selected BLE/host transport and common/native workflow with device/firmware pins,bounded notifications/full data surface and awaited cleanup.",
+    "Step3 source/model/runtime/resource/access audit.",
+    "Physical/current model/firmware/platform acceptance remains priority1,last."
+  ]
+}

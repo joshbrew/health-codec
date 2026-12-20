@@ -58,7 +58,7 @@ for (const s of Object.values(schema.metadata)) {
 let out =
   "/** Generated from BIDS " +
   schema.bidsVersion +
-  "; CC BY 4.0 BIDS Contributors. See BIDS.md and LICENSE. Do not edit. */\n";
+  "; CC BY 4.0 BIDS Contributors. See docs/files/BIDS.md and LICENSE. Do not edit. */\n";
 out +=
   "/** Optional object keys may be absent; the parser never produces an explicit undefined JSON value. */\nexport type BidsJsonValue = null | boolean | number | string | readonly BidsJsonValue[] | { readonly [key: string]: BidsJsonValue | undefined };\n";
 out +=

@@ -2,7 +2,7 @@
 
 Protocol: local plaintext BLE,FFB0 service/FFB2 duplex,AA55/reflectedCRC8. Models41/100 are explicit SDK selections.
 
-- [Public guide and complete I/O/clock/control/resource contract](../../../../VIATOM-AP20.md)
+- [Public guide and complete I/O/clock/control/resource contract](../../../../docs/home-health/viatom/VIATOM-AP20.md)
 - `types.ts`:device-specific/native discriminated shapes and source limits.
 - `codec.ts`:finite requests and oxygen/nasal/config payloads;canonical PC-oximetry frame/info/oxygen primitives.
 - `native.ts`:pinned model/GATT/identity,explicit feed ACKs,read-only queries,bounded queue and shared command ownership.

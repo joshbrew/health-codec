@@ -2,21 +2,93 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#environment-and-home-automation) · [Guide](../../../ARANET.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#environment-and-home-automation) · [Guide](../../../docs/environment/ARANET.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected BLE current/history/settings profiles**
 
 Browser/Capacitor/worker and selected v1/v2 software proofs. Wider formats, firmware, cloud/base and physical acceptance remain.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `model`, `input` when creating the driver. See the [driver guide](../../../docs/environment/ARANET.md) for the accepted values. Pass the [connection or input settings](../../../docs/environment/ARANET.md) as `setup` (`AranetSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`model` uses `AranetModel`. `input` uses `{ targetUserId, connectionId }`.
 
 ~~~js
-import { aranetDevice } from "health-codec/local/aranet"
+import { createHealthApi } from 'health-codec/api';
+import { aranetDevice } from 'health-codec/local/aranet';
+
+const sensor = aranetDevice(model, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `aranetDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `current`, `information`, `history`, `logMetadata`, `settings`, `setBluetoothRange`, `setSmartHomeIntegration`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Owned [manifest](integration.json),[wire/source matrix](source.json),[license notice](NOTICE) and [setup/data guide](../../../ARANET.md).
+Owned [manifest](integration.json),[wire/source matrix](source.json),[license notice](NOTICE) and [setup/data guide](../../../docs/environment/ARANET.md).
 
 `health-codec/local/aranet` owns five selected Home sensor GATT current contracts. It reuses the canonical command-GATT ownership and pull coordinator;Web Bluetooth or an explicitly injected existing Capacitor transport supplies the radio. No optional backend/cloud dependency is imported. Model/service/format are explicit;common ambient getters coexist with complete `.api.connection().current()` and standard information reads. History,advertisements and settings are pending,not advertised as implemented;physical validation remains priority1,last.
 
@@ -117,7 +189,7 @@ The Aranet entry imports no Capacitor plugin,Python/Bleak,cloud client,other dev
 
 ## Evidence and remaining work
 
-The manufacturer [points DIY BLE users to third-party implementations](https://forum.aranet.com/aranet-home-devices-aranet4-aranet2-aranet-radiation-aranet-radon/is-there-any-kind-of-developer-specification-available-which-explains-how-to-interact-with-the-aranet4-via-bluetooth/). Wire evidence is the [pinned vendor-linked MIT Python project](https://github.com/Anrijs/Aranet4-Python/blob/414079ccb3abc6baf95ce32a919a6be3226d6c39/aranet4/client.py),not an official stable GATT contract. The [manufacturer's current integration guide](https://help.aranet.com/aranet-home-app/aranet-home-app/integrations.md) describes Smart Home Integration and selected Home models. [Source decisions](../../../src/integrations/aranet/source.json),[attribution](../../../src/integrations/aranet/NOTICE) and [increment audit](../../../aranet-audit.json) record the exact implemented subset. Synthetic vectors/bridges are software evidence;no physical model,firmware,range,battery,calibration or medical accuracy acceptance is claimed.
+The manufacturer [points DIY BLE users to third-party implementations](https://forum.aranet.com/aranet-home-devices-aranet4-aranet2-aranet-radiation-aranet-radon/is-there-any-kind-of-developer-specification-available-which-explains-how-to-interact-with-the-aranet4-via-bluetooth/). Wire evidence is the [pinned vendor-linked MIT Python project](https://github.com/Anrijs/Aranet4-Python/blob/414079ccb3abc6baf95ce32a919a6be3226d6c39/aranet4/client.py),not an official stable GATT contract. The [manufacturer's current integration guide](https://help.aranet.com/aranet-home-app/aranet-home-app/integrations.md) describes Smart Home Integration and selected Home models. [Source decisions](source.json),[attribution](NOTICE) and [increment audit](../../../evidence/audits/aranet-audit.json) record the exact implemented subset. Synthetic vectors/bridges are software evidence;no physical model,firmware,range,battery,calibration or medical accuracy acceptance is claimed.
 
 The implemented v2,advertisement,selected v1 and setting contracts are described below. Wider v1 radiation/radon formats,signed-temperature encodings and actual firmware acceptance remain partial. No calibration/reset/DFU/arbitrary register command,private radio,CSV archive,PRO/base-station,Aranet Cloud,Home Assistant server or MQTT client is implemented by this Home BLE profile. Those products/paths do not inherit Home BLE compatibility. Hardware/live accounts remain priority1,last.
 
@@ -285,4 +357,4 @@ Settings/log/history/current operations share the same exclusive native lease. N
 
 The [manufacturer documents a separate Aranet Cloud API](https://help.aranet.com/aranet-cloud-page/aranet-cloud-landing-page/integrations-and-extensions/cloud-api.md) with workspace API keys and its own versioned JSON/UTC contract. That public interface is a future independent cloud adapter,not a claimed approval-only API or a consequence of BLE support. The [PRO MQTT documentation](https://help.aranet.com/base-stations/base-stations/integrations-and-3rd-party-systems/mqtt/general-mqtt-structure.md) requires a separately configured broker,permissions,topics and chosen payload format. No broker/client or cloud scheduler is installed by this entry. Versioned representative CSV/export samples are still needed before a vendor file schema is claimed. Negative-temperature and firmware-header interpretations remain exact-evidence follow-ups,not guessed compatibility modes.
 
-Current and previous increment audits preserve the tested subsets and source hashes;[the canonical audit](../../../aranet-audit.json) records the final selected3/3 status.79 focused checks,strict installed/downstream types,real module-worker,explicit Capacitor notification/readback boundary,authenticated bounded v1/v2 HTTP commands and offline core-only installation pass. These use synthetic data/transports;physical/account acceptance remains priority1,last.
+Current and previous increment audits preserve the tested subsets and source hashes;[the canonical audit](../../../evidence/audits/aranet-audit.json) records the final selected3/3 status.79 focused checks,strict installed/downstream types,real module-worker,explicit Capacitor notification/readback boundary,authenticated bounded v1/v2 HTTP commands and offline core-only installation pass. These use synthetic data/transports;physical/account acceptance remains priority1,last.

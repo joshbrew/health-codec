@@ -1,6 +1,6 @@
 # WEART TCP worker
 
-Owned optional Node transport for [WEART](../../../../health-codec/WEART.md).
+Owned optional Node transport for [WEART](../../../../health-codec/docs/haptics/WEART.md).
 The core integration.json points here;the core package never imports this backend.
 
 Public entry: health-codec-node/weart,connectWeartTcp. client.mjs owns one bounded

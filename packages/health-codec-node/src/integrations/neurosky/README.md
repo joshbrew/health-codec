@@ -1,6 +1,6 @@
 # NeuroSky / ThinkGear Connector TCP
 
-Public import: `health-codec-node/neurosky`. [Complete workflows, typed native methods and limits](../../../../health-codec/NEUROSKY.md). [Implementation](connector.mjs).
+Public import: `health-codec-node/neurosky`. [Complete workflows, typed native methods and limits](../../../../health-codec/docs/eeg/NEUROSKY.md). [Implementation](connector.mjs).
 
 `openThinkGearConnector({signal,port})` supplies a fresh owned loopback TCP port, default127.0.0.1:13854. Only127.0.0.1/::1 are accepted. This is the documented earlier plaintext TCP route, not WebSocket or proof of wearer identity. Existing bounded Node TCP I/O is reused; no additional runtime dependency, discovery, installer or cloud access is added.
 

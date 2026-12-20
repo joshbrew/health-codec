@@ -6,7 +6,7 @@ const core = new URL("../", import.meta.url),
   root = new URL("../../../", import.meta.url),
   read = async (p, b = core) =>
     JSON.parse(await readFile(new URL(p, b), "utf8"));
-const a = await read("evie-audit.json"),
+const a = await read("evidence/audits/evie-audit.json"),
   s = await read("src/integrations/evie/source.json"),
   m = await read("src/integrations/evie/integration.json"),
   pkg = await read("package.json"),
@@ -57,8 +57,8 @@ assert.ok(
     /^\.\/(local|cloud|files)\/evie(?:$|\/)/.test(k),
   ),
 );
-assert.ok(pkg.files.includes("EVIE.md"));
-assert.ok(pkg.files.includes("evie-audit.json"));
+assert.ok(pkg.files.includes("docs/wearables/EVIE.md"));
+assert.ok(pkg.files.includes("evidence/audits/evie-audit.json"));
 assert.equal(a.clinicalLabel.primaryDi, "00850047602282");
 assert.equal(a.clinicalLabel.consumerEquivalence, false);
 assert.equal(a.clinicalLabel.measurementAccess, false);

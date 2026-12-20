@@ -3,7 +3,7 @@
   "id": "empatica",
   "name": "Empatica E4 / EmbracePlus",
   "kind": "integration",
-  "guide": "../../../EMPATICA.md",
+  "guide": "../../../docs/biofeedback/EMPATICA.md",
   "routes": [
     {
       "kind": "file",
@@ -48,17 +48,23 @@
     {
       "name": "empaticaE4Device",
       "source": "device.ts",
-      "import": "health-codec/files/empatica"
+      "import": "health-codec/files/empatica",
+      "example": {"args": ["files"], "start": "{}", "read": "getHeartRate()"},
+      "usage": {"reads":["getHeartRate()","getAccelerometer()","getPpg()","getEda()","getTemperature()","getHrv()"],"streams":["heartRate","accelerometer","ppg","eda","temperature","hrv"]}
     },
     {
       "name": "empaticaBiomarkerDevice",
       "source": "device.ts",
-      "import": "health-codec/files/empatica"
+      "import": "health-codec/files/empatica",
+      "example": {"args": ["mapping"], "start": "{}"},
+      "usage": {"streams":"selected","reads":"selected"}
     },
     {
       "name": "empaticaRawDevice",
       "source": "device.ts",
-      "import": "health-codec/files/empatica"
+      "import": "health-codec/files/empatica",
+      "example": {"args": ["metrics", "open"], "start": "{}"},
+      "usage": {"inputs":{"metrics":"readonly EmbracePlusMetric[]","open":"callback"},"streams":"selected","reads":"selected"}
     }
   ]
 }

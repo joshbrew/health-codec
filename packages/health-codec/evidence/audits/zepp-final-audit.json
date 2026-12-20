@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 10,
+  "candidate": "zepp-depth",
+  "status": "partial_gated",
+  "selectedBaselineComplete": true,
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "scope": "Priority10 / Zepp/Amazfit/Helio selected public software review3/3 complete;overall partial/gated. Existing typed watch/Google snapshot and original Strap standard broadcast handles stay canonical and modular. Final model matrix separates actual API_LEVEL>=3.0/round layout and firmware,other watch layouts,Helio Ring/fused app provenance,Pro HR/waist components,unverified phone-store mappings and partner approval. No private radio/history/raw PPG or automatic reboot continuity inferred. Native permission page now handles immediate approval,asynchronous/duplicate grants,selection changes,closed pages,denied status queries,exceptions and failed start/stop;one generation owns setup and stale completion cannot rewrite later intent. Twelve new actual-page VM checks plus40 affected Zepp checks pass (52);strict hints and official watch build pass. Fresh offline installs prove the exact native/common client and portable data/Drive/queue/server imports without core or Google OAuth SDK. Unchanged adapter retains the prior real module-worker and27632-byte three-module proof;no server/Google/Zepp runtime/other device forced. SDK documentation/boolean typedef disagreement is recorded rather than hidden. Physical watch/account/firmware/Strap acceptance stays priority1,last;simulator remains paused. Move to Xiaomi/Redmi.",
+  "increments": [
+    {
+      "id": "source-and-helio-broadcast",
+      "status": "implemented"
+    },
+    {
+      "id": "watch-google-common-workflow",
+      "status": "implemented"
+    },
+    {
+      "id": "final-model-modularity-access-audit",
+      "status": "implemented"
+    }
+  ],
+  "previous": "packages/health-codec/evidence/audits/zepp-depth-step2-audit.json",
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-01",
+    "scope": "Selected public software review complete; overall family remains partial/gated, not physical or every-model acceptance.",
+    "watchBuild": {
+      "minimumApiLevel": "3.0",
+      "layout": "round; runtime width scaling from a 480 reference",
+      "buildTarget": "Amazfit GTR 4",
+      "latestDocumentedGtr4ApiLevel": "3.6",
+      "latestDocumentedGtr4Os": "3.5",
+      "minimumApiComesFromAppManifest": true,
+      "api4ReloadOptionUsed": false,
+      "rebootRestartGuaranteed": false,
+      "squareOrBandLayoutValidated": false,
+      "allRoundModelsValidated": false
+    },
+    "boundaries": [
+      {
+        "id": "zepp-os-watch",
+        "status": "implemented",
+        "scope": "Selected HeartRate/Step/Sleep app, passive App Service, phone outbox and canonical common snapshot client; firmware/permission/model/real account acceptance stays separate."
+      },
+      {
+        "id": "helio-strap-broadcast",
+        "status": "implemented",
+        "scope": "Explicit setting guidance and host-selected standard HRS service probe/decoder. No private history, raw PPG or model identity guarantee."
+      },
+      {
+        "id": "other-watch-models",
+        "status": "partial_gated",
+        "scope": "Actual API_LEVEL >=3.0 and compatible layout/build target are separate requirements. Older API levels cannot use this app; square/band targets need layout work and exact model acceptance."
+      },
+      {
+        "id": "helio-ring",
+        "status": "partial_gated",
+        "scope": "Vendor manual documents phone pairing and fused app data, not this watch app or a public native radio/history contract. Ring identity must not be inferred from a Zepp-published/fused record."
+      },
+      {
+        "id": "helio-strap-pro",
+        "status": "partial_gated",
+        "scope": "Separate HR and waist-motion components; documented heart-rate push does not establish the base Strap's exact GATT/firmware contract or a waist-motion decoder. Probe supported standard services explicitly; private motion/history remain unimplemented."
+      },
+      {
+        "id": "phone-stores",
+        "status": "partial_gated",
+        "scope": "Existing authorized HealthKit/Health Connect infrastructure can read actually shared scoped records. No Zepp-specific publisher/type/category matrix was established; app/account/model fusion must not be labeled as one physical device."
+      },
+      {
+        "id": "partner-cloud",
+        "status": "access_gated",
+        "scope": "Enterprise, application and data approval plus exact authorized schemas are needed. Expected-model research is not a running client. Requested Google bypass stays implemented; no universal polling or account scraping."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.zepp.com/docs/reference/related-resources/device-list/",
+        "role": "Current model/API_LEVEL/shape table; GTR4 latest API3.6/OS3.5 is not a guarantee for older installed firmware or another model."
+      },
+      {
+        "url": "https://docs.zepp.com/docs/guides/framework/device/compatibility/",
+        "role": "Check actual firmware API_LEVEL against app minVersion; OS version/model marketing alone is insufficient."
+      },
+      {
+        "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app/requestPermission/",
+        "role": "Return0 waits for callback, return2 permits immediate use, other results do not grant permission. Delayed/duplicate results need one owned setup attempt."
+      },
+      {
+        "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app/queryPermission/",
+        "role": "Query values0/1/2 mean unauthorized/unknown/authorized respectively."
+      },
+      {
+        "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app-service/start/",
+        "role": "App Service requires API3.0 and dynamic permission; reload is API4.0. Documented numeric return codes conflict with the boolean Result typedef; preserve explicit documented0 success and defer actual SDK behavior acceptance."
+      },
+      {
+        "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app-service/stop/",
+        "role": "Asynchronous completion with boolean result; immediate return is documented0 success despite the boolean typedef. Disable acquisition intent before teardown."
+      },
+      {
+        "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app-service/getAllAppServices/",
+        "role": "Array of running service filenames, distinct from persisted user intent or a successful permission prompt."
+      },
+      {
+        "url": "https://support.amazfit.com/us/amazfit_helio_ring/files/user-manual.pdf.pdf",
+        "role": "Phone/app pairing and ring/watch data fusion. App summaries may differ from physical device display; no public BLE/raw/export contract established by this manual."
+      },
+      {
+        "url": "https://support.amazfit.com/en/amazfit_helio_strap_pro/docs/XAqjduUc8oe5NUx2HoMcv38RnJb",
+        "role": "Separate HR/waist components, limited workout pairing and heart-rate push with connection limits. Not proof of arbitrary sensor access or base Strap decoder compatibility."
+      },
+      {
+        "url": "https://devopen.zepp.com/docs/getting-started/partner-onboarding",
+        "role": "Verified enterprise/registered app/approved data categories precede production access; health summaries push and activity FIT ping-pull remain distinct."
+      }
+    ],
+    "newCloudClient": false,
+    "newPrivateRadioProtocol": false,
+    "googleBypassPreserved": true,
+    "physicalWatchOrAccountValidation": false,
+    "simulatorOpened": false
+  },
+  "modelGroups": [
+    {
+      "id": "zepp-os-watch",
+      "status": "implemented",
+      "scope": "Selected HeartRate/Step/Sleep app, passive App Service, phone outbox and canonical common snapshot client; firmware/permission/model/real account acceptance stays separate.",
+      "name": "Selected Zepp OS watch/Google software",
+      "implementation_refs": [
+        "packages/health-codec-zepp/lib/device.mjs",
+        "packages/health-codec-zepp/app/page/privacy.js"
+      ]
+    },
+    {
+      "id": "helio-strap-broadcast",
+      "status": "implemented",
+      "scope": "Explicit setting guidance and host-selected standard HRS service probe/decoder. No private history, raw PPG or model identity guarantee.",
+      "name": "Original Helio Strap standard broadcast",
+      "implementation_refs": [
+        "packages/health-codec/src/integrations/helio-strap/device.ts"
+      ]
+    },
+    {
+      "id": "other-watch-models",
+      "status": "partial_gated",
+      "scope": "Actual API_LEVEL >=3.0 and compatible layout/build target are separate requirements. Older API levels cannot use this app; square/band targets need layout work and exact model acceptance.",
+      "name": "Other watch API/layout/model eligibility",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/ZEPP-MODELS.md",
+        "packages/health-codec/src/integrations/zepp/final-source.json"
+      ]
+    },
+    {
+      "id": "helio-ring",
+      "status": "partial_gated",
+      "scope": "Vendor manual documents phone pairing and fused app data, not this watch app or a public native radio/history contract. Ring identity must not be inferred from a Zepp-published/fused record.",
+      "name": "Helio Ring and phone fusion provenance",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/ZEPP-MODELS.md",
+        "packages/health-codec/src/integrations/zepp/final-source.json"
+      ]
+    },
+    {
+      "id": "helio-strap-pro",
+      "status": "partial_gated",
+      "scope": "Separate HR and waist-motion components; documented heart-rate push does not establish the base Strap's exact GATT/firmware contract or a waist-motion decoder. Probe supported standard services explicitly; private motion/history remain unimplemented.",
+      "name": "Helio Strap Pro HR/waist components",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/ZEPP-MODELS.md",
+        "packages/health-codec/src/integrations/zepp/final-source.json"
+      ]
+    },
+    {
+      "id": "phone-stores",
+      "status": "partial_gated",
+      "scope": "Existing authorized HealthKit/Health Connect infrastructure can read actually shared scoped records. No Zepp-specific publisher/type/category matrix was established; app/account/model fusion must not be labeled as one physical device.",
+      "name": "Zepp-specific phone-store observations",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/ZEPP-MODELS.md",
+        "packages/health-codec/src/integrations/zepp/final-source.json"
+      ]
+    },
+    {
+      "id": "partner-cloud",
+      "status": "access_gated",
+      "scope": "Enterprise, application and data approval plus exact authorized schemas are needed. Expected-model research is not a running client. Requested Google bypass stays implemented; no universal polling or account scraping.",
+      "name": "Partner-cloud approval/contracts",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/ZEPP-MODELS.md",
+        "packages/health-codec/src/integrations/zepp/final-source.json"
+      ]
+    }
+  ],
+  "contract": {
+    "entry": "health-codec-zepp/device",
+    "factory": "zeppSnapshotDevice",
+    "canonicalEnvelope": "health-codec.zepp.snapshot.v1",
+    "metrics": [
+      "heartRate",
+      "steps",
+      "sleep"
+    ],
+    "exactNativeApi": true,
+    "snapshotCommand": true,
+    "rawIsValidatedSelectedSnapshot": true,
+    "clocksConverted": false,
+    "rawPpgInferred": false,
+    "hostOwnsTransportAndCredentials": true,
+    "genericDisconnectClosesHost": false,
+    "automaticPolling": false,
+    "implicitLoginOrServer": false,
+    "defaultFetchCallerCancellation": true,
+    "lateResultFence": true,
+    "watchGenerationFence": true,
+    "partialStartRollback": true,
+    "failedUnregisterRetry": true,
+    "passiveContinuousAcquisition": false,
+    "newExchangeFormat": false,
+    "googleBypassPreserved": true,
+    "simulatorOpened": false,
+    "physicalValidation": false,
+    "permissionImmediateApproval": true,
+    "permissionSingleFlight": true,
+    "staleGrantFence": true,
+    "changedSelectionRechecked": true,
+    "stopDisablesIntentFirst": true,
+    "staleCompletionCannotRewriteIntent": true,
+    "statusQueryFailureAllowsPermissionSetup": true,
+    "sdkResultTypeConflictRecorded": true,
+    "api4ReloadInferred": false,
+    "allModelsSupported": false,
+    "ringIdentityInferredFromApp": false,
+    "proMotionDecoder": false,
+    "zeppSpecificStoreMapVerified": false,
+    "cloudApprovalGranted": false
+  },
+  "validation": {
+    "newTests": 12,
+    "affectedTests": 40,
+    "totalTests": 52,
+    "failures": 0,
+    "skipped": 0,
+    "actualPrivacySourceWithNativeDoubles": true,
+    "strictBuildAndHints": true,
+    "officialWatchBuild": true,
+    "installed": {
+      "common": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-zepp"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "proof": {
+          "canonicalEnvelope": true,
+          "typedNativeFields": true,
+          "selectedRaw": true,
+          "exactNativeApi": true,
+          "cleanDisconnect": true,
+          "noImplicitIo": true,
+          "physicalWatch": false,
+          "liveGoogleAccount": false
+        }
+      },
+      "portable": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec-zepp"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "proof": {
+          "portableEntriesWithoutCore": true,
+          "serverImportWithoutGoogleSdk": true,
+          "noImplicitIo": true
+        }
+      }
+    },
+    "browserAndBundleEvidence": "step2;all adapter runtime hashes unchanged",
+    "browser": {
+      "canonicalEnvelope": true,
+      "typedNativeFields": true,
+      "selectedRaw": true,
+      "exactNativeApi": true,
+      "cleanDisconnect": true,
+      "noImplicitIo": true,
+      "physicalWatch": false,
+      "liveGoogleAccount": false,
+      "actualModuleWorker": true,
+      "browserVersion": "157.0.4341.46"
+    },
+    "bundle": {
+      "bytes": 32630,
+      "modules": [
+        "../health-codec/dist/api/index.js",
+        "app/lib/metric-catalog.js",
+        "lib/data.mjs",
+        "lib/device.mjs"
+      ],
+      "otherDevices": false,
+      "server": false,
+      "googleSdk": false,
+      "zeppRuntime": false
+    },
+    "physicalWatch": false,
+    "liveGoogleAccount": false
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec-zepp/lib/device.mjs": "139904133ae8264ae2f129ff960f0995d24efedd151cf871145e61806a850113",
+    "packages/health-codec-zepp/lib/device.d.mts": "47c640c6f59e4d813618e4ef518f9317d886662ad98dc2f8dc2e7f67e608d880",
+    "packages/health-codec-zepp/lib/data.mjs": "174212f83d0db274cca04e31ea7e4cc90d81a20cef12fe4625ec71359e0f31eb",
+    "packages/health-codec-zepp/lib/data.d.mts": "0d3fb85d6efb4a996dfc9ff5dc28e17fe3dca4e465818293226ff1a946e1877e",
+    "packages/health-codec-zepp/lib/google-drive.mjs": "5462dc79c6ecff034c6735443ee6fa71ea10235345f207cd88ec4bac8b458c89",
+    "packages/health-codec-zepp/lib/google-drive.d.mts": "8f69f95d63ef31920d3629970bf0cdd81e9294a9be1dfe568ca4112f18481f98",
+    "packages/health-codec-zepp/app/lib/sensors.js": "476205c8f3cfb5fad03401429a3b9feb6a180c7040c1dafe8ca65aee701c2ad5",
+    "packages/health-codec-zepp/app/page/index.js": "8f02d99a0241cac6c0f5db17ed61bebe8e101d5b1cd6251a315a7dc30a2d81ee",
+    "packages/health-codec-zepp/app/app-service/collector.js": "1d7c4f80129d9f6e92c0531562651656bf89efa894eb0b41ecfde7ae045a1670",
+    "packages/health-codec-zepp/app/page/privacy.js": "19b1b95d18034d917c6ab7da7a16c58990e2bddd31873e2d83b285dac1610568",
+    "packages/health-codec-zepp/app/lib/metric-catalog.js": "06f3ba241b55560369ac3295e323aae88c262befb4efca507e823496dcda4cf0",
+    "packages/health-codec-zepp/app/lib/consent.js": "dae459725670779ee59d57f4028e668f9e06e254f3d545dd9b3ff43e21957bda",
+    "packages/health-codec-zepp/app/lib/phone-queue.js": "2056fa21561308ccb4e2da4ede890e3a3d9a9c729f4c4c672f79e9c8208fbfec",
+    "packages/health-codec-zepp/app/setting/index.js": "3c09046a626d52d1e43fe1fe57d7a33d2f532e4c0f2320dbb5f36cec8916302a",
+    "packages/health-codec-zepp/app/app.json": "4fd1301c2a9e4dcface96e0498f059fb79fd338ab8bbaacd77a59d5fe97e4757",
+    "packages/health-codec-zepp/scripts/cli.mjs": "6d408cb02ea2888f11bb28a977ddb9be8753cfe041b8b47bd7079452801c4088",
+    "packages/health-codec-zepp/app/lib/foreground.js": "1aa3d251477b118baabd604bc42a8075ba8cc10e75ecfe40dfbe545209e64596",
+    "packages/health-codec-zepp/app/lib/live-delivery.js": "255104c57133d737e2a0c13563ad3d277fbaec46e29863b2fceeee5190993e41",
+    "packages/health-codec-zepp/app/app-side/index.js": "de86aaaed6f4bb6a916189ca458fc73500c372620dfedc534300d442be46c27d",
+    "packages/health-codec-zepp/lib/queue.mjs": "56942c2af9565aaa78a071931a327b6eabac3a3256eace08f748d74a7040a5d9",
+    "packages/health-codec-zepp/lib/queue.d.mts": "642e3fb1262149de3b5422652fe099479550ba53bdfb73e96497acd8a837b5c7",
+    "packages/health-codec-zepp/server/receiver.mjs": "a9d802ed94fa715bfd931d22074f307c6ae2c9607ba33fb7ea2196d4bdb75350",
+    "packages/health-codec-zepp/server/google-host.mjs": "e90099a6cae08f3bbfacb3c8916367e46fb87100396c767b15e0878ef8b579d7",
+    "packages/health-codec-zepp/server/index.d.mts": "bbf937335dd66822748e911c8d02218651a8152d935a5f6256569959000ca694",
+    "packages/health-codec-zepp/package.json": "310b35405393d0491f062c1c4db1b3cead8fc1fd0755068108f1fecef3390b34",
+    "packages/health-codec-zepp/lib/google-sheets.mjs": "86db00b9f18c5132050873387f27bb70d8eb6692d4c097cb801defa755e93359",
+    "packages/health-codec-zepp/lib/google-sheets.d.mts": "6d59f619ed89b38dac0166c764ba19ada00e1f8bb9fcedbe9662f1d90c226e2e",
+    "packages/health-codec-zepp/lib/zepp-sheets-sync.mjs": "96e4ae66a376d21d05593617c95cb86749bc5203f59ed609d82988de947c0da6",
+    "packages/health-codec-zepp/web/index.html": "1bad70013ecfe47e182b117f08d86ad40f8e35b7607edda001874d8d50ffb7e6",
+    "packages/health-codec-zepp/web/app.js": "bc091cbf02be701d4cc7f4971685cfb43c514883c3c48221772861f727fb865f",
+    "packages/health-codec-zepp/lib/google-health-sheets.mjs": "c6787a7149f3123f3fa68eb6e601ab2e9602ba741431fcb27aa8f4f3c7e2e858",
+    "packages/health-codec-zepp/lib/google-health-sheets.d.mts": "56c1fde6f632527bcdacfb58ad5380bf7443537e542552ae1e438d163ce92a1b",
+    "packages/health-codec-zepp/lib/google-health-rows.mjs": "edf81066d8adb435b6910820ae58e1944f8490b47854ae526b69be0d152aca9b",
+    "packages/health-codec-zepp/lib/cloud-wearable-writer.mjs": "269f0f99a106a4436a0d581376b247c5eec1b5bf7e10968260a1b39e57ad1a20",
+    "packages/health-codec-zepp/server/google-health-cloud.mjs": "4955446d8f82d6307ab677b236dac8bfb50f55af0fc318fead18b55187ce9382",
+    "packages/health-codec-zepp/lib/samsung-sheets.mjs": "25bebb2b95f846c3c77aba9123c133eda0a249c880ea3c214e7e75c8e805ce6a",
+    "packages/health-codec-zepp/lib/samsung-sheets.d.mts": "6260f9aef09488bd915b3a78686fbe8b0cd8355bdf8de91e40c5d0bffb5a5779",
+    "packages/health-codec-zepp/lib/samsung-health-rows.mjs": "d452360ed6c2854c18c0b9c6bce3d7f3c43516a3ca89fad9bd788db108a69a6a",
+    "packages/health-codec-zepp/lib/healthkit-sheets.mjs": "87bc9ad04267580063266e7c943b6ddd87a6cb77076818bd81b743b9f19d82e7",
+    "packages/health-codec-zepp/lib/healthkit-sheets.d.mts": "f4a2937b78c8a9b4c133517e3fdc20085056fdfd8ffc22897cf219267b636c2f",
+    "packages/health-codec-zepp/lib/healthkit-sheet-rows.mjs": "276873fbe8f0775a7ca420d4f27ce4d496e8639ee33fc6d07f1ae076ccdd3f8b",
+    "packages/health-codec-zepp/lib/native-sheet-page.mjs": "c6140600367c1785072b5d5bcf600196f8991e85f49e9b833e10033bf2d49e10"
+  },
+  "sourceManifestHashes": {
+    "packages/health-codec/src/integrations/zepp/final-source.json": "d993f5a0881f46a0dcf72cc0a88360eaea86dffa4354f2c74cdbb441b7c39daf",
+    "packages/health-codec/src/integrations/zepp/integration.json": "30ed9505d2e9ffef938c21d1f6e83b779c3ef4460ee2dbae957685ad34b8a254"
+  },
+  "implementationRefs": [
+    "packages/health-codec-zepp/lib/device.mjs",
+    "packages/health-codec-zepp/lib/device.d.mts",
+    "packages/health-codec-zepp/lib/data.mjs",
+    "packages/health-codec-zepp/lib/data.d.mts",
+    "packages/health-codec-zepp/lib/google-drive.mjs",
+    "packages/health-codec-zepp/lib/google-drive.d.mts",
+    "packages/health-codec-zepp/app/lib/sensors.js",
+    "packages/health-codec-zepp/app/page/index.js",
+    "packages/health-codec-zepp/app/app-service/collector.js",
+    "packages/health-codec-zepp/DEVICE.md",
+    "packages/health-codec-zepp/package.json",
+    "packages/health-codec-zepp/tests/device.test.mjs",
+    "packages/health-codec-zepp/tests/watch-sensors.test.mjs",
+    "packages/health-codec-zepp/tests/drive-cancellation.test.mjs",
+    "packages/health-codec-zepp/tests/types.ts",
+    "packages/health-codec-zepp/tests/device-proof.mjs",
+    "packages/health-codec-zepp/scripts/check-device-browser.mjs",
+    "packages/health-codec-zepp/scripts/check-device-installed.mjs",
+    "packages/health-codec/src/integrations/zepp/workflow-source.json",
+    "packages/health-codec/src/integrations/zepp/integration.json",
+    "packages/health-codec/evidence/audits/zepp-depth-step2-audit.json",
+    "packages/health-codec/scripts/check-zepp-depth-step2.mjs",
+    "packages/health-codec-zepp/app/page/privacy.js",
+    "packages/health-codec-zepp/tests/watch-privacy.test.mjs",
+    "packages/health-codec-zepp/tests/data-installed.mjs",
+    "packages/health-codec/docs/wearables/ZEPP-MODELS.md",
+    "packages/health-codec/src/integrations/zepp/final-source.json",
+    "packages/health-codec/evidence/audits/zepp-final-audit.json",
+    "packages/health-codec/scripts/check-zepp-final.mjs",
+    "packages/health-codec-zepp/app/lib/metric-catalog.js",
+    "packages/health-codec-zepp/app/lib/consent.js",
+    "packages/health-codec-zepp/app/lib/phone-queue.js",
+    "packages/health-codec-zepp/app/setting/index.js",
+    "packages/health-codec-zepp/app/app.json",
+    "packages/health-codec-zepp/scripts/cli.mjs",
+    "packages/health-codec-zepp/README.md",
+    "packages/health-codec-zepp/GOOGLE.md",
+    "packages/health-codec-zepp/tests/watch-delivery.test.mjs",
+    "packages/health-codec-zepp/tests/host.test.mjs",
+    "packages/health-codec-zepp/tests/google-drive.test.mjs",
+    "packages/health-codec-zepp/app/lib/foreground.js",
+    "packages/health-codec-zepp/app/lib/live-delivery.js",
+    "packages/health-codec-zepp/app/app-side/index.js",
+    "packages/health-codec-zepp/lib/queue.mjs",
+    "packages/health-codec-zepp/lib/queue.d.mts",
+    "packages/health-codec-zepp/server/receiver.mjs",
+    "packages/health-codec-zepp/server/google-host.mjs",
+    "packages/health-codec-zepp/server/index.d.mts",
+    "packages/health-codec-zepp/tests/watch-foreground.test.mjs",
+    "packages/health-codec-zepp/tests/watch-background.test.mjs",
+    "packages/health-codec-zepp/lib/google-sheets.mjs",
+    "packages/health-codec-zepp/lib/google-sheets.d.mts",
+    "packages/health-codec-zepp/lib/zepp-sheets-sync.mjs",
+    "packages/health-codec-zepp/web/index.html",
+    "packages/health-codec-zepp/web/app.js",
+    "packages/health-codec-zepp/tests/sheets-fixture.mjs",
+    "src/components/app/wearableDashboard.tsx",
+    "src/components/app/healthLogView.tsx",
+    "src/components/app/appTrackerActions.ts",
+    "tests/wearable-dashboard.browser.mjs",
+    "packages/health-codec-zepp/lib/google-health-sheets.mjs",
+    "packages/health-codec-zepp/lib/google-health-sheets.d.mts",
+    "packages/health-codec-zepp/lib/google-health-rows.mjs",
+    "packages/health-codec-zepp/lib/cloud-wearable-writer.mjs",
+    "packages/health-codec-zepp/server/google-health-cloud.mjs",
+    "packages/health-codec-zepp/tests/google-health-sheets.test.mjs",
+    "packages/health-codec-zepp/lib/samsung-sheets.mjs",
+    "packages/health-codec-zepp/lib/samsung-sheets.d.mts",
+    "packages/health-codec-zepp/lib/samsung-health-rows.mjs",
+    "packages/health-codec/src/local/health/types.ts",
+    "packages/health-codec/src/local/health/client.ts",
+    "packages/health-codec-native/android/src/main/java/org/healthcodec/nativebridge/HealthConnectRecords.kt",
+    "packages/health-codec-zepp/tests/samsung-sheets.test.mjs",
+    "packages/health-codec-native/example/samsung-sheets.js",
+    "packages/health-codec-native/example/index.html",
+    "packages/health-codec-native/example/android/app/src/main/AndroidManifest.xml",
+    "packages/health-codec-zepp/lib/healthkit-sheets.mjs",
+    "packages/health-codec-zepp/lib/healthkit-sheets.d.mts",
+    "packages/health-codec-zepp/lib/healthkit-sheet-rows.mjs",
+    "packages/health-codec-zepp/lib/native-sheet-page.mjs",
+    "packages/health-codec-zepp/tests/healthkit-sheets.test.mjs",
+    "packages/health-codec-native/example/healthkit-sheets.js",
+    "packages/health-codec-native/example/private-sheet.js",
+    "src/styles/12-color-and-contrast.css"
+  ],
+  "remaining": [
+    "Actual watch/firmware/API/round-layout/background/reboot/service replacement/battery/delivery and live Google owner/recipient/public-account acceptance remain priority1,last;simulator stays paused.",
+    "Other watch models/shapes and API levels need exact eligibility/layout/firmware acceptance;API<3.0 cannot run the current app. Native SDK boolean Result typedef conflicts with documented numeric0/error codes and requires actual firmware confirmation.",
+    "Helio Ring has no dedicated radio/history adapter or verified Zepp store mapping;retain phone-store provenance and do not infer ring identity from fused app/account data.",
+    "Helio Strap Pro HR/waist components remain separate;documented HR push can be explicitly probed using generic supported services,but no base-Strap GATT/firmware equivalence or proprietary waist-motion/history contract is inferred.",
+    "Dedicated Zepp HealthKit/Health Connect publisher/type/category/model mapping requires actual authorized observations;generic scoped readers remain available.",
+    "Partner cloud requires enterprise/application/data approval and exact authorized schemas. Existing models are research,not a runnable client;retain the user-selected Google bypass."
+  ],
+  "next": "Priority10 / Xiaomi/Redmi:source/Health Connect/HealthKit/export/approved partner access review before any proprietary route.",
+  "acceptancePreflight": {
+    "reviewedAt": "2026-11-12",
+    "focusedTests": 78,
+    "officialGtr4Build": true,
+    "simulatorOpened": false,
+    "physicalWatch": false,
+    "liveGoogleAccount": false,
+    "deliverySecondsDefault": 60,
+    "foregroundSeconds": [
+      15,
+      30,
+      60,
+      120,
+      300,
+      600,
+      1800,
+      3600
+    ],
+    "backgroundMinutes": [
+      1,
+      2,
+      5,
+      10,
+      15,
+      30,
+      60
+    ],
+    "passiveSensorChoices": 13,
+    "heartRateBufferLimit": 512,
+    "exactRetry": true,
+    "pairingIsolated": true,
+    "installerDevelopmentTokenExcluded": true,
+    "hostFlushDefaultSeconds": 60,
+    "hostFlushSecondsBounds": [
+      15,
+      3600
+    ],
+    "appServiceLimits": "Minute-based passive collection. High-power motion and location use foreground capture.",
+    "source": "https://docs.zepp.com/docs/guides/framework/device/app-service/",
+    "foregroundSensorChoices": [
+      "accelerometer",
+      "gyroscope",
+      "location",
+      "barometer",
+      "compass"
+    ],
+    "nativeHighMode": [
+      "accelerometer",
+      "gyroscope"
+    ],
+    "nativeHighModeWhenAvailable": [
+      "compass"
+    ],
+    "fixedNumericRateAsserted": false,
+    "nativeChangeMetrics": [
+      "steps",
+      "calories",
+      "distance",
+      "standing",
+      "fatBurning",
+      "bloodOxygen",
+      "stress",
+      "wearStatus",
+      "battery"
+    ],
+    "motionPerMetricLimit": 2048,
+    "slowCallbacksPerMetricLimit": 256,
+    "sparseSpreadsheetRows": true,
+    "independentImportState": "Track processed fileId/sha256 and upsert stable row IDs.",
+    "directSheetsWriter": true,
+    "zeppFoodLogApiVerified": false,
+    "sources": {
+      "appService": "https://docs.zepp.com/docs/guides/framework/device/app-service/",
+      "accelerometer": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/sensor/Accelerometer/",
+      "gyroscope": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/sensor/Gyroscope/",
+      "geolocation": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/sensor/Geolocation/",
+      "barometer": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/sensor/Barometer/",
+      "compass": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/sensor/Compass/",
+      "foodLog": "https://us.amazfit.com/blogs/blog/how-to-use-the-amazfit-food-log"
+    },
+    "sheetsDayPartition": "UTC",
+    "sheetsCheckpoint": "Separate hidden tab. The atomic values request commits file ID, SHA-256, and offset with its sparse readings.",
+    "mixedProviderBrowserFixture": true,
+    "confirmedTrackerImports": true,
+    "googleHealthSheetPublisher": true,
+    "googleHealthLiveOAuth": false,
+    "samsungHealthSheetPublisher": true,
+    "healthKitSheetPublisher": true,
+    "savedWearableWorkbooks": true,
+    "googleHealthAcquisitionRecovery": true
+  }
+}

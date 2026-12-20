@@ -1,6 +1,6 @@
 /** Offline SDC model/source/implementation/icon checks;no SDK or network. */
 import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {createHash} from 'node:crypto';
-const root=new URL('../',import.meta.url),hash=b=>createHash('sha256').update(b).digest('hex'),e=JSON.parse(await readFile(new URL('sdc-coverage.json',root),'utf8'));
+const root=new URL('../',import.meta.url),hash=b=>createHash('sha256').update(b).digest('hex'),e=JSON.parse(await readFile(new URL('evidence/coverage/sdc-coverage.json',root),'utf8'));
 for(const f of [...e.implementationFiles,...e.sourceAudit.bundled])assert.equal(hash(await readFile(new URL(f.path,root))),f.sha256,f.path);
 assert.equal(hash(await readFile(new URL(e.sourceAudit.syntheticMdib.fixture,root))),e.sourceAudit.syntheticMdib.sha256);
 const m=JSON.parse(await readFile(new URL('src/integrations/sdc/schema/model.json',root),'utf8'));

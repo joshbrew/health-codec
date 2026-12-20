@@ -3,7 +3,7 @@
   "id": "synchroni",
   "name": "Synchroni EEG / ECG models",
   "kind": "integration",
-  "guide": "../../../SYNCHRONI.md",
+  "guide": "../../../docs/eeg/SYNCHRONI.md",
   "routes": [
     {
       "kind": "native",
@@ -26,7 +26,9 @@
     {
       "name": "brainFlowProfileDevice",
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
-      "import": "health-codec-node/profiles"
+      "import": "health-codec-node/profiles",
+      "example": {"args": ["'synchroni-trio'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getEeg()"},
+      "usage": {"reads":["getEeg()","getEcg()"],"streams":["eeg","ecg"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     }
   ]
 }

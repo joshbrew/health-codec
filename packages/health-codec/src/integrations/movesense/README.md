@@ -2,21 +2,91 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [Guide](../../../MOVESENSE.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#bluetooth-and-sensor-boards) · [Guide](../../../docs/sensors/MOVESENSE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **GSPv1 BLE plus SBEM/explicit Heatshrink recordings**
 
 Independent native controls/download and vendor corpus/worker checks. Physical firmware and MDS acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/sensors/MOVESENSE.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
 
 ~~~js
-import { movesenseDevice } from "health-codec/local/movesense"
+import { createHealthApi } from 'health-codec/api';
+import { movesenseDevice } from 'health-codec/local/movesense';
+
+const sensor = movesenseDevice(mapping);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `movesenseDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `stats`, `subscribe`, `get`, `getRaw`, `fetchLog`, `clearLogbook`, `setLoggerConfig`, `setLoggerState`, `setUtcTime`, `setSystemMode`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `movesense`. [Full guide](../../../MOVESENSE.md). [Machine-readable routes](integration.json).
+Integration ID: `movesense`. [Full guide](../../../docs/sensors/MOVESENSE.md). [Machine-readable routes](integration.json).
 
 - bluetooth: GSPv1 acquisition/native controls and bounded raw downloads; independent typed SBEM file/explicit Heatshrink readers; physical/MDS acceptance pending. Sources: [protocol.ts](protocol.ts), [client.ts](client.ts), [bluetooth.ts](bluetooth.ts), [device.ts](device.ts), [models.ts](models.ts). Imports: `health-codec/local/movesense`, `health-codec/local/capacitor`.
 
@@ -103,11 +173,11 @@ const openLink = (signal, packet, fail) =>
   openMovesenseBle({ bluetooth, signal }, packet, fail);
 ```
 
-BLE service `34802252-7185-4d5d-b431-630e7050e8f0` contains write `34800001-…` and notify `34800002-…`. Commands use write-with-response. Default **20-byte ATT value limit** fits a baseline MTU23 connection; larger paths/logger configurations must fit a verified negotiated MTU. The optional `maxWriteBytes` is ATT MTU minus3, bounded20..512. Native `bluetooth.getMtu(deviceId)` may provide the negotiated value; Web Bluetooth does not offer a general negotiated-MTU getter. Do not raise it from an assumed device capability alone. Commands are never split into an invented protocol. Capacitor initialization/permissions and platform pairing remain app responsibilities. [Capacitor guide](../../../CAPACITOR-BLE.md).
+BLE service `34802252-7185-4d5d-b431-630e7050e8f0` contains write `34800001-…` and notify `34800002-…`. Commands use write-with-response. Default **20-byte ATT value limit** fits a baseline MTU23 connection; larger paths/logger configurations must fit a verified negotiated MTU. The optional `maxWriteBytes` is ATT MTU minus3, bounded20..512. Native `bluetooth.getMtu(deviceId)` may provide the negotiated value; Web Bluetooth does not offer a general negotiated-MTU getter. Do not raise it from an assumed device capability alone. Commands are never split into an invented protocol. Capacitor initialization/permissions and platform pairing remain app responsibilities. [Capacitor guide](../../../docs/sensors/CAPACITOR-BLE.md).
 
 Web Bluetooth itself is generally a main-thread API. The GSP coordinator/decoders have no DOM imports; a host can run them with a notification-preserving native GATT adapter in a Node worker, or send owned payloads to a decoding worker. `MovesenseStream.decode` may return a promise, permitting the host's bounded worker decoder. Do not transfer/detach a retained `reading.payload`/native buffer; transfer a copy or the new buffers from `movesenseReadingToSignalBlock`. The actual-worker test runs synthetic acquisition, decode and filtering together. It does not prove worker availability for browser Bluetooth or a physical Android radio.
 
-For HTTP/socket applications, pin `source`, `expectedSerial` and `openLink` in a principal-scoped `movesenseDevice` factory. Then `start({})` needs no client function or device secret. A request cannot override the host link factory or conflicting identity. The host still authorizes that user's device and raw sensor scope. Existing [server](../../../SERVER.md)/[gateway](../../../BRIDGES.md) infrastructure carries typed sensor values; SDK/link objects stay on the host. Explicitly expose only the native commands your application permits. No additional server or application-side Google sharing is activated here.
+For HTTP/socket applications, pin `source`, `expectedSerial` and `openLink` in a principal-scoped `movesenseDevice` factory. Then `start({})` needs no client function or device secret. A request cannot override the host link factory or conflicting identity. The host still authorizes that user's device and raw sensor scope. Existing [server](../../../docs/api/SERVER.md)/[gateway](../../../docs/api/BRIDGES.md) infrastructure carries typed sensor values; SDK/link objects stay on the host. Explicitly expose only the native commands your application permits. No additional server or application-side Google sharing is activated here.
 
 ## Stream shapes and clock handling
 
@@ -122,7 +192,7 @@ For HTTP/socket applications, pin `source`, `expectedSerial` and `openLink` in a
 
 Motion kinds are `accelerometer`, `gyroscope`, `magnetometer`, `imu6` (Acc+Gyro), `imu6m` (Acc+Magn) and `imu9` (all3). Rates are positive integer resource paths, with support determined by the chosen firmware. No hidden filter/config write is used to obtain a requested rate. Conflicting simultaneous acquisition settings remain device constraints.
 
-The HR `rrCount` is an exact frame contract. Native RR arrays can vary; a fixed-count contract must not be presented as a universal parser for every burst. If firmware emits variable-sized GSP frames, provide its verified framing adapter or use the existing standard [heart-rate BLE route](../../../STANDARD-BLE.md) when that firmware exposes it. This implementation rejects incompatible lengths instead of swallowing bytes. It does not implement every third-party Movesense custom GATT firmware.
+The HR `rrCount` is an exact frame contract. Native RR arrays can vary; a fixed-count contract must not be presented as a universal parser for every burst. If firmware emits variable-sized GSP frames, provide its verified framing adapter or use the existing standard [heart-rate BLE route](../../../docs/sensors/STANDARD-BLE.md) when that firmware exposes it. This implementation rejects incompatible lengths instead of swallowing bytes. It does not implement every third-party Movesense custom GATT firmware.
 
 Live GSP data is generated SBEM value content, **not a complete SBEM file** and not the GET object's array-count encoding. Required `frameBytes` permits deterministic assembly across DATA and DATA_PART2 for each subscription reference. At most2 notification parts are accepted, matching this GSPv1 contract. Orphan/oversized/replaced/missing continuations fail closed. No padding removal, frame-length guess, checksum invention or silent resynchronization is performed.
 
@@ -255,7 +325,7 @@ Fresh offline archives pass 145 public imports, including log decoding/compressi
 
 Research references: official [device library](https://bitbucket.org/movesense/movesense-device-lib/src/87254d2a34b9e3569817e9218fb1a059c9c7b3e2/) commit `87254d2a34b9e3569817e9218fb1a059c9c7b3e2` (2.3.2) and [Python tool](https://bitbucket.org/movesense/python-datalogger-tool/src/9bd91c119dd5adcee2bd5064b9aec9b6d646c247/) commit `9bd91c119dd5adcee2bd5064b9aec9b6d646c247`. The official SBEM generator was actually executed against its resource YAML/generated headers; resulting serializer field order was inspected for ECG/counts/mV, all motion groups, HR and temperature. Generated vendor C++/native SDK binaries remain temporary research material; the independent JS implementation imports none of them. Reproducible test-only GET fixture generation is in `tests/generate-movesense-fixtures.py` and requires a separately obtained reference/PyYAML.
 
-No physical Movesense/MD/Flash device, real browser/phone radio, sustained rate/FIFO/battery behavior, MDS native ABI, native production logs or vendor firmware acceptance was tested. Complete frame loss and source clock quality remain limitations of the native evidence. [Machine coverage](../../../movesense-coverage.json), [integration folder](../../../src/integrations/movesense/README.md), [mobile architecture](https://www.movesense.com/docs/mobile/mobile_sw_overview/).
+No physical Movesense/MD/Flash device, real browser/phone radio, sustained rate/FIFO/battery behavior, MDS native ABI, native production logs or vendor firmware acceptance was tested. Complete frame loss and source clock quality remain limitations of the native evidence. [Machine coverage](../../../evidence/coverage/movesense-coverage.json), [integration folder](README.md), [mobile architecture](https://www.movesense.com/docs/mobile/mobile_sw_overview/).
 
 Development regeneration uses `scripts/audit-movesense-reference.py <pinned-reference> <temporary-output>` (optional `--run-sbem-generator`), then `node scripts/generate-movesense-models.mjs <temporary-output>/api-audit.json [report.json]`. PyYAML/SDK references are development-only and are not installed by health-codec. The scripts require the audited source commit so provenance cannot silently describe a different firmware generation.
 

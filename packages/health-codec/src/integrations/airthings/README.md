@@ -2,33 +2,339 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#environment-and-home-automation) · [Guide](../../../AIRTHINGS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#environment-and-home-automation) · [Guide](../../../docs/environment/AIRTHINGS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Wave/Atom BLE, Consumer/Business REST, MQTT/HTTPS push**
 
 Selected software review complete with broker, worker and HTTP proofs. Local-history, contract and physical/account limits remain.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `model`, `input` when creating the driver. See the [driver guide](../../../docs/environment/AIRTHINGS.md) for the accepted values. Pass the [connection or input settings](../../../docs/environment/AIRTHINGS.md) as `setup` (`AirthingsSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`model` uses `AirthingsWaveModel`. `input` uses `{ targetUserId, connectionId }`.
 
 ~~~js
-import { airthingsDevice } from "health-codec/local/airthings"
-import { airthingsAtomDevice } from "health-codec/local/airthings/atom"
-import { airthingsConsumerDevice } from "health-codec/cloud/airthings-consumer"
-import { airthingsBusinessDevice } from "health-codec/cloud/airthings-business"
-import { airthingsPublisherDevice } from "health-codec/cloud/airthings-push"
+import { createHealthApi } from 'health-codec/api';
+import { airthingsDevice } from 'health-codec/local/airthings';
+
+const sensor = airthingsDevice(model, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `airthingsDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `current`, `information`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>airthingsAtomDevice · health-codec/local/airthings/atom</summary>
+
+Supply `model`, `input` when creating the driver. See the [driver guide](../../../docs/environment/AIRTHINGS.md) for the accepted values. Pass the [connection or input settings](../../../docs/environment/AIRTHINGS.md) as `setup` (`AirthingsSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`model` uses `AirthingsAtomModel`. `input` uses `{ targetUserId, connectionId, service }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { airthingsAtomDevice } from 'health-codec/local/airthings/atom';
+
+const sensor = airthingsAtomDevice(model, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `airthingsAtomDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `current`, `connectivity`, `information`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>airthingsConsumerDevice · health-codec/cloud/airthings-consumer</summary>
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers.
+
+`bindings` uses `AirthingsConsumerSensorBindings { temperature, pressure }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  airthingsConsumerDevice,
+} from 'health-codec/cloud/airthings-consumer';
+
+const sensor = airthingsConsumerDevice(client, serialNumber, bindings);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getDevices();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `airthingsConsumerDevice` |
+| --- | --- |
+| Read once | `getDevices()`, `getProfile()`, `getTemperature()`, `getPressure()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `accounts`, `devices`, `sensors`, `remoteControlState` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  devices: undefined,
+  profile: undefined,
+});
+
+console.log(batch.results.devices);
+console.log(batch.results.profile);
+~~~
+
+</details>
+
+<details>
+<summary>airthingsBusinessDevice · health-codec/cloud/airthings-business</summary>
+
+Supply `client`, `serialNumber` when creating the driver. See the [driver guide](../../../docs/environment/AIRTHINGS.md) for the accepted values.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  airthingsBusinessDevice,
+} from 'health-codec/cloud/airthings-business';
+
+const sensor = airthingsBusinessDevice(client, serialNumber);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getDevices();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `airthingsBusinessDevice` |
+| --- | --- |
+| Read once | `getDevices()`, `getProfile()`, `getTemperature()`, `getPressure()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `accounts`, `devices`, `device`, `battery`, `latestBattery`, `latestSamples`, `samples`, `hourlyRadon`, `mold`, `virusRisk`, `occupancy`, `ventilation`, `thresholdBreaches`, `segments`, `segment`, `segmentSamples`, `segmentMold`, `segmentVirusRisk`, `segmentOccupancy`, `segmentVentilation`, `segmentHourlyRadon`, `locations`, `location`, `locationLatestSamples`, `webhooks`, `organizations` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  devices: undefined,
+  profile: undefined,
+});
+
+console.log(batch.results.devices);
+console.log(batch.results.profile);
+~~~
+
+</details>
+
+<details>
+<summary>airthingsPublisherDevice · health-codec/cloud/airthings-push</summary>
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/environment/AIRTHINGS.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `AirthingsPublisherOptions { kind, client, accountId, locationId, serialNumber, targetUserId, connectionId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  airthingsPublisherDevice,
+} from 'health-codec/cloud/airthings-push';
+
+const sensor = airthingsPublisherDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `airthingsPublisherDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Owned [manifest](integration.json),[local sources](source.json),[cloud sources](cloud/source.json),[push sources](cloud/push-source.json),[final route/model matrix](final-source.json),[attribution](NOTICE),and [local guide](../../../AIRTHINGS.md).
+Owned [manifest](integration.json),[local sources](source.json),[cloud sources](cloud/source.json),[push sources](cloud/push-source.json),[final route/model matrix](final-source.json),[attribution](NOTICE),and [local guide](../../../docs/environment/AIRTHINGS.md).
 
-Selected software review3/3 complete,overall partial/gated for explicit contract defects/unavailable routes;hardware/accounts remain priority1,last. Local Wave/Atom,Consumer REST,Business REST and current Publisher/webhook entries are separate imports. [Cloud guide](../../../AIRTHINGS-CLOUD.md) and [push guide](../../../AIRTHINGS-PUSH.md) explain setup,ownership,typed native tools and optional backends. No MQTT runtime,server,Python or radio backend is forced. The retired hosted broker is not reimplemented.
+Selected software review3/3 complete,overall partial/gated for explicit contract defects/unavailable routes;hardware/accounts remain priority1,last. Local Wave/Atom,Consumer REST,Business REST and current Publisher/webhook entries are separate imports. [Cloud guide](../../../docs/environment/AIRTHINGS-CLOUD.md) and [push guide](../../../docs/environment/AIRTHINGS-PUSH.md) explain setup,ownership,typed native tools and optional backends. No MQTT runtime,server,Python or radio backend is forced. The retired hosted broker is not reimplemented.
 
 <!-- generated driver guide -->
 
 ## Airthings
 
-Priority10 / Airthings selected software review **3/3 complete**,overall partial/gated for explicit source-contract gaps. [Cloud REST/auth/history](../../../AIRTHINGS-CLOUD.md) and [current Publisher/webhooks](../../../AIRTHINGS-PUSH.md) now accompany the local Wave/Atom entries. [Final route/model matrix](../../../src/integrations/airthings/final-source.json) records limits. Next:Home Assistant;physical/live accounts remain priority1,last.
+Priority10 / Airthings selected software review **3/3 complete**,overall partial/gated for explicit source-contract gaps. [Cloud REST/auth/history](../../../docs/environment/AIRTHINGS-CLOUD.md) and [current Publisher/webhooks](../../../docs/environment/AIRTHINGS-PUSH.md) now accompany the local Wave/Atom entries. [Final route/model matrix](final-source.json) records limits. Next:Home Assistant;physical/live accounts remain priority1,last.
 
 ## Atom:Wave Enhance and Corentium Home2
 
@@ -90,7 +396,7 @@ await device.disconnect();
 
 ## Local history and server boundary
 
-The reviewed manufacturer Atom request enum contains latest/connectivity only. Wave current radon averages and Corentium period averages are aggregates,not downloadable historical samples. No local archive/history endpoint was established,so neither native connection invents `history()`. Apps can explicitly archive successive raw readings;cloud account/history routes are documented in [the separate cloud guide](../../../AIRTHINGS-CLOUD.md).
+The reviewed manufacturer Atom request enum contains latest/connectivity only. Wave current radon averages and Corentium period averages are aggregates,not downloadable historical samples. No local archive/history endpoint was established,so neither native connection invents `history()`. Apps can explicitly archive successive raw readings;cloud account/history routes are documented in [the separate cloud guide](../../../docs/environment/AIRTHINGS-CLOUD.md).
 
 For HTTP/socket applications,register only the selected factory with the optional `health-codec-node` server. The server owns the device and participant/resource selection;call common getters remotely. If native diagnostics/connectivity are needed,allowlist those fixed read-only commands in the host definition. Do not expose an arbitrary `.api` method name or raw GATT write. The focused server fixture in `health-codec-node/tests/airthings-local-server-fixture.mjs` demonstrates this pattern. The device package itself imports no HTTP server,Node backend,Capacitor plugin,Python or cloud runtime.
 
@@ -220,6 +526,6 @@ The Wave entry imports no Capacitor plugin,Python/Bleak,Atom/CBOR library,cloud 
 
 ## Sources and next increments
 
-The [manufacturer-maintained MIT BLE project](https://github.com/Airthings/airthings-ble/tree/ab83bb2f7360d42343a22d3580ec04e3c75ae858) is the primary reference,including its own signed-temperature/missing-dependency vectors. [Source matrix](../../../src/integrations/airthings/source.json),[license notice](../../../src/integrations/airthings/NOTICE) and [current increment audit](../../../airthings-audit.json) record what was implemented. The vectors and transport fixtures prove software behavior;no physical firmware/platform/accuracy acceptance is claimed.
+The [manufacturer-maintained MIT BLE project](https://github.com/Airthings/airthings-ble/tree/ab83bb2f7360d42343a22d3580ec04e3c75ae858) is the primary reference,including its own signed-temperature/missing-dependency vectors. [Source matrix](source.json),[license notice](NOTICE) and [current increment audit](../../../evidence/audits/airthings-audit.json) record what was implemented. The vectors and transport fixtures prove software behavior;no physical firmware/platform/accuracy acceptance is claimed.
 
 Wave Enhance and Corentium now have the separate Atom route documented above. View/Hub/Renew BLE onboarding does not imply sensor access. Consumer/Business REST authentication,polling and Business history now have separate entries. Current Publisher/webhook support and the selected final source review are complete;explicit contract gaps remain. No physical firmware/platform/accuracy acceptance is claimed.

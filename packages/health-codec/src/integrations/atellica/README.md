@@ -2,21 +2,86 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../ATELLICA.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/ATELLICA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Rev12 ASTM reports over host byte port/TCP**
 
 Selected native records and synthetic worker/HTTP checked. Physical analyzer/site acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/clinical/ATELLICA.md) for the accepted values.
+
+`input` uses `AtellicaDeviceOptions { source, mode }`.
 
 ~~~js
-import { atellicaDevice } from "health-codec/clinical/atellica"
+import { createHealthApi } from 'health-codec/api';
+import { atellicaDevice } from 'health-codec/clinical/atellica';
+
+const sensor = atellicaDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `atellicaDevice` |
+| --- | --- |
+| Read once | `getEvents()` |
+| Stream names | `events` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Vendor-owned native record profile and familiar report handle. [integration.json](integration.json) identifies codec/native routes; [the full guide](../../../ATELLICA.md) documents all fields, source semantics, minimal setup, raw-frame scope and acceptance gates.
+Vendor-owned native record profile and familiar report handle. [integration.json](integration.json) identifies codec/native routes; [the full guide](../../../docs/clinical/ATELLICA.md) documents all fields, source semantics, minimal setup, raw-frame scope and acceptance gates.
 
 - `fields.json`: original factual position inventory from 11312743 Rev12; one authority for generated field interfaces and runtime mapping.
 - `models.ts` / `field-map.ts`: generated 13-kind/73-field expected output types and JSDoc.
@@ -30,7 +95,7 @@ TCP/IP is the audited physical route. Shared ASTM serial support does not establ
 
 ## Atellica laboratory reports
 
-Independent **receive-only ASTM** projection from Siemens **Atellica Solution LIS Interface Guide, 11312743 Rev.12, 2024-11**. [Manufacturer document](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1086358). Public import: `health-codec/clinical/atellica`. [Field inventory](../../../src/integrations/atellica/fields.json) · [Coverage/source evidence](../../../atellica-coverage.json) · [Shared ASTM transport and records](../../../ASTM.md).
+Independent **receive-only ASTM** projection from Siemens **Atellica Solution LIS Interface Guide, 11312743 Rev.12, 2024-11**. [Manufacturer document](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1086358). Public import: `health-codec/clinical/atellica`. [Field inventory](fields.json) · [Coverage/source evidence](../../../evidence/coverage/atellica-coverage.json) · [Shared ASTM transport and records](../../../docs/clinical/ASTM.md).
 
 This supplies 13 native record kinds and 73 named field mappings with editor hints, complete original records/bytes and a single `getEvents()`/`stream('events')` cursor. Source-specific result values and timestamps remain native text. It does not implement order downloads, queries, assay controls, calibration commands or the guide's separate HL7/IHE-LAW vendor profile. Existing generic HL7 support remains a separate boundary. Physical Atellica Solution/CI, configured LIS and site/clinical acceptance remain pending.
 
@@ -95,7 +160,7 @@ try {
 }
 ```
 
-`journal` is a caller-supplied, appropriately durable frame sink; no storage/database/backend is bundled. For a synthetic in-memory demo, `acceptFrame: () => true` explicitly acknowledges memory receipt only. [The shared guide](../../../ASTM.md#owned-source-passive-or-receiver) explains ACK timing, retries, bounds and operational ownership. Host setup pins the source, endpoint, protocol mode and acceptance policy; common `start({})` cannot retarget them. Source `targetUserId` identifies the authorized feed owner/operator, not a patient automatically derived from an incoming record.
+`journal` is a caller-supplied, appropriately durable frame sink; no storage/database/backend is bundled. For a synthetic in-memory demo, `acceptFrame: () => true` explicitly acknowledges memory receipt only. [The shared guide](../../../docs/clinical/ASTM.md#owned-source-passive-or-receiver) explains ACK timing, retries, bounds and operational ownership. Host setup pins the source, endpoint, protocol mode and acceptance policy; common `start({})` cannot retarget them. Source `targetUserId` identifies the authorized feed owner/operator, not a patient automatically derived from an incoming record.
 
 Each call returns the next complete H…L application message once. It may contain multiple patients, orders, result aspects, QC/calibration data, comments or diagnostics. Read it once, then select every relevant result with `atellicaResults`. There is no separate per-assay polling, silent status filtering, global SetID merge, replay cache or automatic `getGlucose()` mapping. All source instruments/units/status/subject context must be mapped explicitly by the host.
 
@@ -131,13 +196,13 @@ const results = atellicaResults(message);
 
 `applicationBytes` must be complete H…L records, not a raw wire log containing control bytes. Raw logs use the shared ASTM decoder/state machine before application parsing. A browser does not gain arbitrary native TCP access through this parser. A host byte bridge or the optional Node worker/server owns that transport.
 
-For an existing middleware mirror, select `mode: 'passive-tap'` and omit `acceptFrame`. It never writes and expects the incoming sender's ENQ/frame/EOT stream. Another host must own the actual analyzer handshake. [Runnable passive registration](../../../../health-codec-node/examples/atellica-devices.mjs) reads only trusted `HEALTH_CODEC_LAB_HOST`, `HEALTH_CODEC_LAB_PORT` and `HEALTH_CODEC_LAB_OWNER` environment settings. Start it with `startHealthDemoWorker({moduleUrl, ownerId, deviceIds:['lab'], allowedOrigins:[], sockets:false})`; the browser uses the existing `connectHealthServer(url,{token})`. See [SERVER.md](../../../SERVER.md) for authentication, TLS mounting, explicit origins, session teardown and HTTP/socket budgets.
+For an existing middleware mirror, select `mode: 'passive-tap'` and omit `acceptFrame`. It never writes and expects the incoming sender's ENQ/frame/EOT stream. Another host must own the actual analyzer handshake. [Runnable passive registration](../../../../health-codec-node/examples/atellica-devices.mjs) reads only trusted `HEALTH_CODEC_LAB_HOST`, `HEALTH_CODEC_LAB_PORT` and `HEALTH_CODEC_LAB_OWNER` environment settings. Start it with `startHealthDemoWorker({moduleUrl, ownerId, deviceIds:['lab'], allowedOrigins:[], sockets:false})`; the browser uses the existing `connectHealthServer(url,{token})`. See [SERVER.md](../../../docs/api/SERVER.md) for authentication, TLS mounting, explicit origins, session teardown and HTTP/socket budgets.
 
 This route uses Node built-ins only. No Siemens/vendor SDK, Python, FFI, database, serial package or WebSocket dependency is installed implicitly. The source guide describes TCP/IP; generic ASTM/Web Serial capability does not establish a physical serial route on Atellica. Native diagnostics are under `lab.api.connection().stats()` and the full session is available through `lab.api.connection()`. `.api` is the only native-tools property.
 
 ## Typed native records
 
-Every record has a discriminating `kind`, concrete `native` fields, its original `record` and a message-local `parentRecordIndex`. Each named field is an `AstmField` with exact `raw`, `state` and escaped `repetitions`/components. Null/empty/delete/absent states and every unknown extra field remain available. The [original factual mapping](../../../src/integrations/atellica/fields.json) is the authority; `scripts/generate-atellica-types.mjs` generates interfaces and the runtime position map from it. Native protocol field numbering is one-based.
+Every record has a discriminating `kind`, concrete `native` fields, its original `record` and a message-local `parentRecordIndex`. Each named field is an `AstmField` with exact `raw`, `state` and escaped `repetitions`/components. Null/empty/delete/absent states and every unknown extra field remain available. The [original factual mapping](fields.json) is the authority; `scripts/generate-atellica-types.mjs` generates interfaces and the runtime position map from it. Native protocol field numbering is one-based.
 
 | Kind                       | Native positions retained with named hints                                                                                                                                           |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -171,7 +236,7 @@ The source's older diagrams, newer frame-size sections and diagnostic examples h
 
 ## Bounds, raw access and acceptance
 
-Shared frame/record/message/transport limits are documented in [ASTM.md](../../../ASTM.md#demand-workers-and-limits). Atellica adds one complete-message deadline (default 15s, maximum 5min) that intermediate frames cannot reset, at most 4096 retained frame references (maximum 65536) and an 8MiB full-native-frame byte budget (maximum 32MiB). Coalesced following messages remain as a bounded accepted-frame suffix until the next pull. No following application message is prefetched into a result queue. Hot buffered streams periodically yield while active.
+Shared frame/record/message/transport limits are documented in [ASTM.md](../../../docs/clinical/ASTM.md#demand-workers-and-limits). Atellica adds one complete-message deadline (default 15s, maximum 5min) that intermediate frames cannot reset, at most 4096 retained frame references (maximum 65536) and an 8MiB full-native-frame byte budget (maximum 32MiB). Coalesced following messages remain as a bounded accepted-frame suffix until the next pull. No following application message is prefetched into a result queue. Hot buffered streams periodically yield while active.
 
 `rawMessage.raw` is the exact H…L application message. `frames` contains complete checked native frames that contributed to it; **a shared frame may also contain neighboring messages or subjects**. These raw frames are for an authorized whole-feed consumer, not a patient-filtered export. Structural patient/order indices do not create row-level authorization. Use explicitly authorized upstream middleware/filtering when the application must expose narrower data.
 

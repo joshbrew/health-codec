@@ -2,7 +2,7 @@
 
 Independent selected SDK1.3.9 plaintext PC-66B/PC66B-VE policy and public API. Entry:`health-codec/local/viatom/pc66`;aggregate:`health-codec/local/viatom`.
 
-See [complete API/data/lifecycle guide](../../../../VIATOM-PC66.md),parent [integration.json](../integration.json),[shared engine](../pc-oximetry/README.md) and [model queue](../../../../VIATOM-SUPPORT.md).
+See [complete API/data/lifecycle guide](../../../../docs/home-health/viatom/oximetry/VIATOM-PC66.md),parent [integration.json](../integration.json),[shared engine](../pc-oximetry/README.md) and [model queue](../../../../docs/home-health/viatom/VIATOM-SUPPORT.md).
 
 - `types.ts`: PC66 model/profile/frame/reading hints and required complete native INFO+serial pins;shared expected data contracts have one owner.
 - `native.ts`: exact model42/162 FFF0/F0-serial policies and selected native factory;does not register a PC60 alias.

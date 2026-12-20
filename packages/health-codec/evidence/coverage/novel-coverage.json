@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-27",
+  "integration": "novel",
+  "publicImports": [
+    "health-codec/local/novel"
+  ],
+  "profiles": [
+    "pedar-asc-99",
+    "loadsol-ios-ascii"
+  ],
+  "documentation": [
+    "https://www.novelusa.com/assets/pdf/manual_old/old/pedarX_v22_final.pdf",
+    "https://www.novelusa.com/assets/pdf/manual_old/old/loadsol%20manual%20v1.4.72_v2.pdf",
+    "https://github.com/cran/pressuRe/tree/e8511653c7eb1492ffc17f3ae05edfaef9b471c8",
+    "https://novel.de/support/pedar-support/",
+    "https://novel.de/support/loadsol-loadpad-support/",
+    "https://novel.de/support/studio-support/",
+    "https://novelusa.com/support"
+  ],
+  "sourcePins": {
+    "researchSampleCommit": "e8511653c7eb1492ffc17f3ae05edfaef9b471c8",
+    "researchSampleGitBlob": "8eb660d1b2b129e4f2fb3899b85893ebf14b877b",
+    "pedarManualSha256": "67f02a889c986ab157d9e36cdc2204cf6c8ce6b1edd2766de8f81835f783b165",
+    "loadsolManualSha256": "bbc667880c81d1d9ba5b69c9fbe7bc546d3163a5840a47a64d18f65516168c7c",
+    "manualVersions": "pedar filenamev22/footerFebruary2011 version20,export pp115-116;loadsoliOS1.4.72 December2017 pp51-52;not current Studio/native SDK specification"
+  },
+  "implemented": [
+    "Independent full99+99 pedar kPa ASC native pressure/raw/header/mask/time reader",
+    "Independent documented loadsol iOS ASCII reader with explicit full host column layout,separate force/phone clocks,force components/totals and retained numeric fields",
+    "Typed profile-selected generic pressure/force/accelerometer/activity/profile getters and concrete native .api connection",
+    "Shared internal bounded UTF8 random-access lines with Moticon,one reused decoder and zero intermediate byte copy for in-chunk lines",
+    "Finite demand batches,range deadlines/abort,raw nonfinite masks,host-owned custom source handles and existing browser-worker/authenticated HTTP reuse",
+    "Tested embd analog application recipe through existing Phidget VoltageInput with explicit host calibration;not a Novel digital protocol or physical acceptance."
+  ],
+  "contractDecisions": [
+    "Recorded-file access only;no direct radio/USB/SDK,private manual bypass or implicit backend",
+    "pedar strict full99 sensor IDs perfoot/kPa profile;no geometry,area/COP/force inference,masked/other exports or clock reconstruction from declared rate",
+    "loadsol layout host-declared because native whitespace headers are ambiguous;separate time-column index per signal,all channels/raw retained,no resampling or clock merging",
+    "loadsol forceN,time seconds,other units explicit;comma thousands and period decimals only,no locale inference",
+    "Original header strings/rows retain native metadata;no UTC/timezone/person/device authentication or clinical/gait interpretation",
+    "Custom BinaryFileSource external handles remain host-owned;close aborts reader waits without claiming external handle closure"
+  ],
+  "validation": {
+    "coreTests": 24,
+    "nodeWorkerHttpTests": 1,
+    "focusedTests": 25,
+    "sharedApiRegressions": 45,
+    "moticonRegressions": 27,
+    "totalFocusedTests": 97,
+    "strictCorePublicTypes": true,
+    "strictNodePublicTypes": true,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "incrementalBlob": true,
+      "pedar198Channels": true,
+      "loadsolIndependentClocks": true,
+      "nativeMasksAndValues": true,
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "referenceProof": {
+      "reference": "cran/pressuRe/inst/extdata/pedar_example.asc",
+      "commit": "e8511653c7eb1492ffc17f3ae05edfaef9b471c8",
+      "gitBlob": "8eb660d1b2b129e4f2fb3899b85893ebf14b877b",
+      "sampleSha256": "47d56d0689ea2bcf9e7e66589b9c9c24aac1b5b866e79ac50e9a9efb5714184f",
+      "independentParser": "Python standard library whitespace/float",
+      "rows": 1505,
+      "numericColumns": 199,
+      "pressureChannels": 198,
+      "valuesCompared": 299495,
+      "allEqual": true,
+      "recordingShipped": false,
+      "vendorCodeShipped": false,
+      "physicalHardware": false
+    },
+    "authenticatedAcquisitionWorkerHttp": true,
+    "loadsolRealRecording": false,
+    "physicalHardware": false,
+    "fullSuiteRerun": false,
+    "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+    "isolatedImports": 185,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 44,
+    "novelWorkerHttp": true,
+    "novelPedar198Channels": true,
+    "novelIndependentLoadsolClocks": true,
+    "optionalBackendsInstalledInConsumer": 0,
+    "explicitMissingBackendChecks": 17,
+    "implicitDownloads": 0,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 104
+  },
+  "runtimeDependencies": [],
+  "implicitDownloads": 0,
+  "sourceRedistribution": {
+    "originalImplementation": true,
+    "vendorSdk": false,
+    "vendorSource": false,
+    "manuals": false,
+    "researchRecording": false
+  },
+  "notImplemented": [
+    "Physical/current pedar/loadsol/loadapp/Studio export acceptance and a real loadsol recording",
+    "Native Bluetooth/WiFi/USB/vendor SDK,calibration/geometry/control and licensed/client-only material",
+    "Studio/plidar/PDO/SOL/COL binary files,partial/reordered masks,other units and other text formats",
+    "FGT/COP/gait reports,geometry/area integration or clinical interpretation",
+    "Other pressure-mat/insole vendors and direct Novel digital live streams"
+  ],
+  "liveAccessAudit": "evidence/audits/novel-live-audit.json",
+  "analogCompositionGuide": "docs/motion/NOVEL-LIVE.md",
+  "compositionPublicImports": [
+    "health-codec/local/phidgets"
+  ],
+  "directNovelDigitalProtocolsImplemented": 0
+}

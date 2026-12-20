@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-24",
+  "guide": "docs/imaging/IMAGING.md",
+  "implementedSharedRoutes": [
+    {
+      "id": "dicomweb",
+      "scope": "Saved native study/series/instance metadata and encoded instance/frame/bulk representations",
+      "guide": "docs/imaging/DICOMWEB.md"
+    },
+    {
+      "id": "openigtlink",
+      "scope": "Independent image/volume/transform/opaque stream codec and optional read-only TCP gateway receiver",
+      "guide": "docs/imaging/OPENIGTLINK.md"
+    },
+    {
+      "id": "nifti",
+      "scope": "Independent NIfTI1/2 native file/range reader,explicit typed/affine/scaling tools,finite common imaging handle and optional built-in gzip file worker",
+      "guide": "docs/imaging/NIFTI.md"
+    },
+    {
+      "id": "ismrmrd",
+      "scope": "Independent established fixed-header raw MRI/trajectory/image/waveform/array/text codecs and read-only file/TCP workers",
+      "guide": "docs/imaging/ISMRMRD.md"
+    },
+    {
+      "id": "ismrmrd-hdf5",
+      "scope": "Established HDF5 acquisition/trajectory/image/waveform/array/text and header-only access through selected isolated native process",
+      "guide": "docs/imaging/ISMRMRD-HDF5.md"
+    },
+    {
+      "id": "ismrmrd-xml",
+      "scope": "Independent typed36-type experiment XML profile and ordered image MetaAttributes,raw XML/tree preservation and explicit native encoding selection",
+      "guide": "docs/imaging/ISMRMRD-XML.md"
+    },
+    {
+      "id": "mrd-yardl",
+      "scope": "Independent MRD2.2.1 Yardl binary/NDJSON,83 schema definitions,22 mixed stream variants and separate noise covariance with optional file/TCP workers",
+      "guide": "docs/imaging/MRD.md"
+    },
+    {
+      "id": "bids-metadata",
+      "scope": "Explicit inventory,451 metadata definitions/441 field hints,strict JSON inheritance/origins,nearest simple sidecars and inert linked-dataset descriptors;full validator/modality semantics remain separate",
+      "guide": "docs/files/BIDS.md"
+    },
+    {
+      "id": "arrus",
+      "scope": "Independent RF/IQ host-output envelope,typed native acquisition metadata and optional bounded CPU Python/TCP/TLS receive pipeline;actual ARRUS/hardware/GPU pending",
+      "guide": "docs/imaging/ARRUS.md",
+      "evidence": "evidence/coverage/arrus-coverage.json"
+    }
+  ],
+  "mri": [
+    {
+      "id": "mr-dicom",
+      "status": "generic DICOMweb implemented; IOD semantics/pixel/spectroscopy interpretation pending",
+      "source": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_A.36.html"
+    },
+    {
+      "id": "mr-live-images",
+      "status": "shared OpenIGTLink wire route implemented; actual scanner sender/access/calibration pending",
+      "source": "https://openigtlink.org/"
+    },
+    {
+      "id": "mrd-raw",
+      "status": "Established binary/HDF5/typed XML and newer MRD2.2.1 Yardl binary/NDJSON implemented;producer/platform/calibration acceptance remains",
+      "fields": [
+        "complex channel/sample arrays",
+        "encoding counters/flags",
+        "trajectory",
+        "discard/center samples",
+        "experiment XML",
+        "image outputs",
+        "physiological waveforms"
+      ],
+      "source": "https://ismrmrd.readthedocs.io/en/stable/overview.html"
+    },
+    {
+      "id": "gadgetron",
+      "status": "external reconstruction backend candidate; not installed or launched",
+      "source": "https://github.com/gadgetron/gadgetron"
+    },
+    {
+      "id": "nifti-bids",
+      "status": "NIfTI1/2 core+Node file worker and BIDS metadata/sidecar provenance implemented;full BIDS validation/modality semantics/producer acceptance pending",
+      "sources": [
+        "https://nifti.nimh.nih.gov/nifti-1/index.html",
+        "https://bids-specification.readthedocs.io/en/stable/"
+      ]
+    },
+    {
+      "id": "pulseq",
+      "status": "separate research sequence/control domain; no execution or acquisition access implemented",
+      "source": "https://github.com/pulseq/pulseq"
+    }
+  ],
+  "mriVendorResearchTargets": {
+    "names": [
+      "Siemens Healthineers",
+      "GE HealthCare",
+      "Philips",
+      "Canon Medical",
+      "United Imaging",
+      "Bruker"
+    ],
+    "status": "market audit targets only; require exact model/software conformance or authorized research specs; no vendor-wide driver claim"
+  },
+  "ultrasound": [
+    {
+      "id": "us-dicom",
+      "status": "generic DICOMweb route implemented; image/volume calibration/scan conversion pending",
+      "source": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_A.59.html"
+    },
+    {
+      "id": "us-live-images",
+      "status": "shared OpenIGTLink implemented; no inferred RF/IQ/Doppler or paired tracking calibration",
+      "source": "https://openigtlink.org/"
+    },
+    {
+      "id": "plus-acquisition",
+      "status": "PLUS lists external adapters; no health-codec SDK binding or model/physical acceptance",
+      "targets": [
+        "BK ProFocus",
+        "Clarius CAST",
+        "Clarius OEM",
+        "Interson legacy SDK",
+        "Interson current SDK",
+        "Philips",
+        "Sonix/Ultrasonix",
+        "Telemed",
+        "Capistrano Labs",
+        "US Simulator"
+      ],
+      "source": "https://pluslib.readthedocs.io/en/latest/devices/index.html"
+    },
+    {
+      "id": "clarius-research",
+      "status": "direct approved SDK/raw package adapter pending",
+      "source": "https://clarius.com/specialties/research/"
+    },
+    {
+      "id": "research-rf-iq",
+      "status": "Verasonics/Cephasonics and other research systems are unimplemented audit targets; no raw/channel/beamforming capability claim",
+      "fields": [
+        "RF/IQ sample rate and ADC layout",
+        "channel/element order",
+        "transmit/receive events",
+        "probe geometry/delays/time-zero",
+        "units",
+        "compression/scan conversion",
+        "native acquisition clocks"
+      ]
+    },
+    {
+      "id": "arrus-rf-iq",
+      "status": "Independent host-output bridge and CPU exporter implemented;6 dtypes,typed source snapshots,bounded TCP/verified TLS/worker path;not ARRUS-native wire/scanner control,hardware/GPU acceptance pending",
+      "source": "https://github.com/us4useu/arrus",
+      "sourceCommit": "09799e6bd2155e4d1c6e44e7db51bc974f5772f8",
+      "guide": "docs/imaging/ARRUS.md",
+      "evidence": "evidence/coverage/arrus-coverage.json"
+    }
+  ],
+  "automaticBackendDownloads": false,
+  "scannerControl": false,
+  "physicalValidation": false,
+  "realPatientData": false,
+  "next": [
+    "Approved vendor ultrasound SDKs and actual ARRUS/runtime/device/probe/GPU acceptance",
+    "Remaining medical/electrical/NIR routes;external file compatibility is optional follow-up",
+    "Real imaging producer/platform acceptance,full BIDS semantics and per-site/device conformance"
+  ],
+  "bidsEvidence": "evidence/coverage/bids-coverage.json"
+}

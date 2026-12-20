@@ -3,7 +3,7 @@
   "id": "nifti",
   "name": "NIfTI MRI and multidimensional files",
   "kind": "integration",
-  "guide": "../../../NIFTI.md",
+  "guide": "../../../docs/imaging/NIFTI.md",
   "routes": [
     {
       "kind": "file",
@@ -46,7 +46,9 @@
     {
       "name": "niftiDevice",
       "source": "device.ts",
-      "import": "health-codec/files/nifti"
+      "import": "health-codec/files/nifti",
+      "example": {"args": ["options"], "start": "setup", "read": "getImaging(request)"},
+      "usage": {"inputs":{"options":"NiftiDeviceOptions"},"query":"NiftiRead { count }","streams":["imaging"],"api":["connection"]}
     }
   ]
 }

@@ -3,7 +3,7 @@
   "id": "viatom",
   "name": "Wellue / Viatom health devices",
   "kind": "integration",
-  "guide": "../../../VIATOM.md",
+  "guide": "../../../docs/home-health/viatom/VIATOM.md",
   "routes": [
     {
       "kind": "bluetooth",
@@ -707,7 +707,7 @@
         "oxy-models/README.md",
         "oxy2-models/README.md",
         "oxy2-models/automatic/README.md",
-        "../../../VIATOM-OXY-MODEL-COVERAGE.md"
+        "../../../docs/home-health/viatom/oximetry/VIATOM-OXY-MODEL-COVERAGE.md"
       ],
       "entrypoints": [
         "health-codec/local/viatom/oxy-models",
@@ -1569,7 +1569,7 @@
       "purpose": "One finite S2/S3 native sleep projection with own product metadata/canonical raw kinds and released reader"
     },
     {
-      "path": "../../../viatom-coverage.json",
+      "path": "../../../evidence/coverage/viatom-coverage.json",
       "purpose": "Single original127-label/source/SDK registry/explicit-route disposition ledger;38 additional SDK selections counted separately,BS1 implementation remains open"
     },
     {
@@ -1585,368 +1585,514 @@
     {
       "name": "viatomDevice",
       "source": "device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"{ source, family, expectedDeviceId }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","read","getInfo","getBattery","listFiles","readFile","stats","close","getRawPpg"],"mapping":["oxygenSaturation","heartRate","ppg","activity","events","profile"]}
     },
     {
       "name": "viatomRecordingDevice",
       "source": "device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ heartRate: true }","input"],"start":"{}","read":"getHeartRate()"},
+      "usage": {"inputs":{"input":"ViatomRecordingOptions { source, family }"},"streams":["heartRate"],"api":["connection","stats"],"connection":["metadata","read","bytes","close"],"mapping":["heartRate","activity","oxygenSaturation","events","profile"]}
     },
     {
       "name": "viatomEcgDevice",
       "source": "ecg/device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"{ source, family, expectedDeviceId }"},"streams":["ecg"],"api":["connection","stats"],"connection":["metadata","read","getInfo","getConfig","readFile","stats","close"],"mapping":["ecg","heartRate","activity","profile"]}
     },
     {
       "name": "viatomEcgRecordingDevice",
       "source": "ecg/recording-device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"ViatomEcgRecordingOptions { source, family, profile, expectedVersion, expectedMagic, checksum }"},"streams":["ecg"],"api":["connection","stats"],"connection":["read","metadata","bytes","readBlock","close"],"mapping":["ecg","profile"]}
     },
     {
       "name": "viatomEcgLogDevice",
       "source": "ecg/log-device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ heartRate: true }","input"],"start":"{}","read":"getHeartRate()"},
+      "usage": {"inputs":{"input":"{ profile, family, expectedVersion, checksum, source }"},"streams":["heartRate"],"api":["connection","stats"],"connection":["read","metadata","bytes","readBlock","close"],"mapping":["heartRate","events","profile","activity"]}
     },
     {
       "name": "viatomPc80Device",
       "source": "pc80/device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"ViatomPc80DeviceOptions { profile, source, expectedDeviceId }"},"streams":["ecg"],"api":["connection","stats"],"connection":["metadata","read","stats","close"],"mapping":["ecg","heartRate","events","profile"]}
     },
     {
       "name": "viatomPc80RecordingDevice",
       "source": "pc80/recording-device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"ViatomPc80RecordingOptions { source, profile, waveCodec }"},"streams":["ecg"],"api":["connection","stats"],"connection":["read","metadata","bytes","section","readBlock","close"],"mapping":["ecg","profile"]}
     },
     {
       "name": "viatomCheckmeLeLogDevice",
       "source": "checkme-le/device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ events: true }","input"],"start":"{}","read":"getEvents()"},
+      "usage": {"inputs":{"input":"ViatomCheckmeLeLogDeviceOptions { profile, kind, checksum, source }"},"streams":["events"],"api":["connection","stats"],"connection":["acquisition","read","metadata","bytes","readBlock","close"],"mapping":["events","profile"]}
     },
     {
       "name": "viatomCheckmeLeRecordingDevice",
       "source": "checkme-le/device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"ViatomCheckmeLeRecordingDeviceOptions { profile, checksum, source }"},"streams":["ecg"],"api":["connection","stats"],"connection":["acquisition","read","metadata","bytes","readBlock","readHeartRateBlock","close"],"mapping":["ecg","heartRate","profile"]}
     },
     {
       "name": "viatomCheckmePodDevice",
       "source": "checkme-pod/device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ heartRate: true }","input"],"start":"{}","read":"getHeartRate()"},
+      "usage": {"inputs":{"input":"{ profile, source, expectedInfo, expectedDeviceId, responseCounter, sizeReplyBytes }"},"streams":["heartRate"],"api":["connection","stats"],"connection":["getInfo","metadata","read","readLog","close","stats","readFile","syncTime"],"mapping":["heartRate","oxygenSaturation","temperature","ppg","events","profile"]}
     },
     {
       "name": "viatomCheckmePodLogDevice",
       "source": "checkme-pod/device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ heartRate: true }","input"],"start":"{}","read":"getHeartRate()"},
+      "usage": {"inputs":{"input":"ViatomCheckmePodLogDeviceOptions { profile, checksum, source }"},"streams":["heartRate"],"api":["connection","stats"],"connection":["acquisition","read","metadata","bytes","readBlock","close"],"mapping":["heartRate","temperature","oxygenSaturation","events","profile"]}
     },
     {
       "name": "viatomCheckmeMonitorDevice",
       "source": "checkme-monitor/device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"{ profile, source, expectedDeviceId, startup, headerByte3 }"},"streams":["ecg"],"api":["connection","stats"],"connection":["read","requestStream","metadata","stats","close"],"mapping":["ecg","ppg","heartRate","oxygenSaturation","events","profile"]}
     },
     {
       "name": "viatomCheckmeProLogDevice",
       "source": "checkme-pro/device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ sleep: true }","input"],"start":"{}","read":"getSleep()"},
+      "usage": {"inputs":{"input":"ViatomCheckmeProLogDeviceOptions { profile, selection, checksum, source }"},"streams":["sleep"],"api":["connection","stats"],"connection":["acquisition","read","metadata","bytes","readBlock","close"],"mapping":["sleep","heartRate","steps","activity","glucose","temperature","oxygenSaturation","bloodPressure","events","profile"]}
     },
     {
       "name": "viatomCheckmeProLiveDevice",
       "source": "checkme-pro/live-device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"{ profile, source, expectedDeviceId, startup, headerByte3 }"},"streams":["ecg"],"api":["connection","stats"],"connection":["read","metadata","stats","close"],"mapping":["ecg","ppg","heartRate","oxygenSaturation","events","profile"]}
     },
     {
       "name": "viatomCheckmeProRecordingDevice",
       "source": "checkme-pro/recording-device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args": ["selected", "input"], "start": "{}"},
+      "usage": {"inputs":{"input":"ViatomCheckmeProRecordingDeviceOptions { profile, checksum, source }"},"streams":"selected","api":["connection","stats"],"connection":["acquisition","read","metadata","bytes","readBlock","readHeartRateBlock","close"],"reads":"selected"}
     },
     {
       "name": "viatomCheckmeProSleepDevice",
       "source": "checkme-pro/recording-device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args": ["selected", "input"], "start": "{}"},
+      "usage": {"inputs":{"input":"ViatomCheckmeProSleepDeviceOptions { profile, checksum, source }"},"streams":"selected","api":["connection","stats"],"connection":["acquisition","read","metadata","bytes","readBlock","close"],"reads":"selected"}
     },
     {
       "name": "viatomBp2Device",
       "source": "bp2/device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"{ profile, source, expectedInfo, expectedDeviceId, responseCounter, responseStatus }"},"streams":["ecg"],"api":["connection","stats"],"connection":["metadata","read","getStatus","getInfo","getConfig","listFiles","readFile","stats","close"],"mapping":["ecg","heartRate","bloodPressure","events","profile"]}
     },
     {
       "name": "viatomBp2RecordingDevice",
       "source": "bp2/recording-device.ts",
-      "import": "health-codec/local/viatom"
+      "import": "health-codec/local/viatom",
+      "example": {"args":["{ heartRate: true }","input"],"start":"{}","read":"getHeartRate()"},
+      "usage": {"inputs":{"input":"ViatomBp2RecordingDeviceOptions { profile, kind, expectedVersion, checksum, source }"},"streams":["heartRate"],"api":["connection","stats"],"connection":["acquisition","read","metadata","bytes","readBlock","readHeartRateBlock","close"],"mapping":["heartRate","profile"]}
     },
     {
       "name": "viatomBp2wDevice",
       "source": "bp2w/device.ts",
-      "import": "health-codec/local/viatom/bp2w"
+      "import": "health-codec/local/viatom/bp2w",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"{ profile, source, expectedInfo, expectedDeviceId, responseCounter, responseStatus }"},"streams":["ecg"],"api":["connection","stats"],"connection":["metadata","getInfo","read","getStatus","getConfig","readFile","close","stats","listFiles"],"mapping":["ecg","heartRate","bloodPressure","events","profile"]}
     },
     {
       "name": "viatomBp2wRecordingDevice",
       "source": "bp2w/recording-device.ts",
-      "import": "health-codec/local/viatom/bp2w"
+      "import": "health-codec/local/viatom/bp2w",
+      "example": {"args":["{ heartRate: true }","input"],"start":"{}","read":"getHeartRate()"},
+      "usage": {"inputs":{"input":"ViatomBp2wRecordingDeviceOptions { profile, kind, expectedVersion, checksum, source }"},"streams":["heartRate"],"api":["connection","stats"],"connection":["acquisition","metadata","close","bytes","readBlock","readHeartRateBlock"],"mapping":["heartRate","profile"]}
     },
     {
       "name": "viatomLpBp2wDevice",
       "source": "lpbp2w/device.ts",
-      "import": "health-codec/local/viatom/lpbp2w"
+      "import": "health-codec/local/viatom/lpbp2w",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"{ profile, source, expectedInfo, expectedDeviceId, responseCounter, responseStatus }"},"streams":["ecg"],"api":["connection","stats"],"connection":["metadata","getInfo","read","getStatus","getConfig","readIndex","readFile","close","stats"],"mapping":["ecg","heartRate","bloodPressure","events","profile"]}
     },
     {
       "name": "viatomLpBp2wIndexDevice",
       "source": "lpbp2w/index-device.ts",
-      "import": "health-codec/local/viatom/lpbp2w"
+      "import": "health-codec/local/viatom/lpbp2w",
+      "example": {"args":["{ heartRate: true }","input"],"start":"{}","read":"getHeartRate()"},
+      "usage": {"inputs":{"input":"Input { kind, profile, expectedVersion, expectedType, source, expectedUid }"},"streams":["heartRate"],"api":["connection","stats"],"connection":["profile","readBlock","index","acquisition","close"],"mapping":["heartRate","profile"]}
     },
     {
       "name": "viatomLpBp2wRecordingDevice",
       "source": "lpbp2w/recording-device.ts",
-      "import": "health-codec/local/viatom/lpbp2w"
+      "import": "health-codec/local/viatom/lpbp2w",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"ViatomLpBp2wRecordingDeviceOptions { expectedUid, profile, expectedVersion, expectedType, source }"},"streams":["ecg"],"api":["connection","stats"],"connection":["acquisition","metadata","bytes","readBlock","readHeartRateBlock","close"],"mapping":["ecg","heartRate","profile"]}
     },
     {
       "name": "viatomAirBpDevice",
       "source": "airbp/device.ts",
-      "import": "health-codec/local/viatom/airbp"
+      "import": "health-codec/local/viatom/airbp",
+      "example": {"args":["{ pressure: true }","input"],"start":"{}","read":"getPressure()"},
+      "usage": {"inputs":{"input":"{ profile, source, expectedInfo, expectedDeviceId }"},"streams":["pressure"],"api":["connection","stats"],"connection":["metadata","getInfo","getBattery","getConfig","read","stats","close"],"mapping":["pressure","bloodPressure","heartRate","events","profile"]}
     },
     {
       "name": "viatomBp3Device",
       "source": "bp3/device.ts",
-      "import": "health-codec/local/viatom/bp3"
+      "import": "health-codec/local/viatom/bp3",
+      "example": {"args":["{ pressure: true }","input"],"start":"{}","read":"getPressure()"},
+      "usage": {"inputs":{"input":"{ profile, source, model, expectedInfo, expectedDeviceId, responseCounter, responseStatus }"},"streams":["pressure"],"api":["connection","stats"],"connection":["metadata","getInfo","read","getStatus","getConfig","getBattery","readIndex","readFile","stats","close"],"mapping":["pressure","ecg","heartRate","bloodPressure","events","profile"]}
     },
     {
       "name": "viatomBp3IndexDevice",
       "source": "bp3/index-device.ts",
-      "import": "health-codec/local/viatom/bp3"
+      "import": "health-codec/local/viatom/bp3",
+      "example": {"args":["{ heartRate: true }","input"],"start":"{}","read":"getHeartRate()"},
+      "usage": {"inputs":{"input":"Input { kind, profile, expectedVersion, expectedType, source, expectedUid }"},"streams":["heartRate"],"api":["connection","stats"],"connection":["profile","readBlock","index","acquisition","close"],"mapping":["heartRate","profile"]}
     },
     {
       "name": "viatomBp3RecordingDevice",
       "source": "bp3/recording-device.ts",
-      "import": "health-codec/local/viatom/bp3"
+      "import": "health-codec/local/viatom/bp3",
+      "example": {"args":["{ profile: true }","input"],"start":"{}","read":"getProfile()"},
+      "usage": {"inputs":{"input":"ViatomBp3RecordingDeviceOptions { kind, context, profile, expectedVersion, expectedType, source }"},"streams":["profile"],"api":["connection","stats"],"connection":["acquisition","metadata","bytes","readBlock","close"],"mapping":["profile"]}
     },
     {
       "name": "viatomBpm188Device",
       "source": "bpm188/device.ts",
-      "import": "health-codec/local/viatom/bpm188"
+      "import": "health-codec/local/viatom/bpm188",
+      "example": {"args":["{ pressure: true }","input"],"start":"{}","read":"getPressure()"},
+      "usage": {"inputs":{"input":"{ profile, source, expectedDeviceId, expectedVersion, deviceUserId }"},"streams":["pressure"],"api":["connection","stats"],"connection":["metadata","getInfo","getState","readHistory","read","stats","close"],"mapping":["pressure","bloodPressure","heartRate","events","profile"]}
     },
     {
       "name": "viatomBpm188HistoryDevice",
       "source": "bpm188/history-device.ts",
-      "import": "health-codec/local/viatom/bpm188"
+      "import": "health-codec/local/viatom/bpm188",
+      "example": {"args":["{ bloodPressure: true }","input"],"start":"{}","read":"getBloodPressure()"},
+      "usage": {"inputs":{"input":"ViatomBpm188HistoryDeviceOptions { profile, source, expectedDeviceId, expectedVersion, deviceUserId }"},"streams":["bloodPressure"],"api":["connection","stats"],"connection":["profile","readBlock","history","acquisition","close"],"mapping":["bloodPressure","heartRate","profile"]}
     },
     {
       "name": "viatomPc60Device",
       "source": "pc60/device.ts",
-      "import": "health-codec/local/viatom/pc60"
+      "import": "health-codec/local/viatom/pc60",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"ViatomPc60DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","getInfo","getBranch","getSerial","setStreaming","heartbeat","read","stats","close"],"mapping":["oxygenSaturation","heartRate","ppg","events","profile"]}
     },
     {
       "name": "viatomPc66Device",
       "source": "pc66/device.ts",
-      "import": "health-codec/local/viatom/pc66"
+      "import": "health-codec/local/viatom/pc66",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"{ profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","getInfo","getBranch","getSerial","setStreaming","heartbeat","read","stats","close"],"mapping":["oxygenSaturation","heartRate","ppg","events","profile"]}
     },
     {
       "name": "viatomPc68Device",
       "source": "pc68/device.ts",
-      "import": "health-codec/local/viatom/pc68"
+      "import": "health-codec/local/viatom/pc68",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"ViatomPc68DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","getInfo","getSerial","getConfig","getTime","setStreaming","heartbeat","listFiles","readFile","read","stats","close"],"mapping":["oxygenSaturation","heartRate","ppg","events","profile"]}
     },
     {
       "name": "viatomPc68RecordingDevice",
       "source": "pc68/recording-device.ts",
-      "import": "health-codec/local/viatom/pc68"
+      "import": "health-codec/local/viatom/pc68",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"ViatomPc68RecordingDeviceOptions"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["acquisition","profile","readBlock","bytes","close"],"mapping":["oxygenSaturation","heartRate","profile"]}
     },
     {
       "name": "viatomPfPodDevice",
       "source": "pf-pod/device.ts",
-      "import": "health-codec/local/viatom/pf-pod"
+      "import": "health-codec/local/viatom/pf-pod",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"{ profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","getInfo","getBranch","getSerial","setStreaming","heartbeat","read","stats","close"],"mapping":["oxygenSaturation","heartRate","ppg","events","profile"]}
     },
     {
       "name": "viatomPf10Aw1Device",
       "source": "pf10aw1/device.ts",
-      "import": "health-codec/local/viatom/pf10aw1"
+      "import": "health-codec/local/viatom/pf10aw1",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"ViatomPf10Aw1DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","getInfo","getBattery","getConfig","listFiles","readFile","setStreaming","read","stats","close"],"mapping":["oxygenSaturation","heartRate","ppg","events","profile"]}
     },
     {
       "name": "viatomPf10Aw1RecordingDevice",
       "source": "pf10aw1/recording-device.ts",
-      "import": "health-codec/local/viatom/pf10aw1"
+      "import": "health-codec/local/viatom/pf10aw1",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"ViatomPf10Aw1RecordingDeviceOptions { profile, expectedVersion, expectedFileType, expectedDeviceModel, expectedMagic, checksum, source }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["acquisition","profile","readBlock","bytes","close"],"mapping":["oxygenSaturation","heartRate","profile"]}
     },
     {
       "name": "viatomOxySmartDevice",
       "source": "oxysmart/device.ts",
-      "import": "health-codec/local/viatom/oxysmart"
+      "import": "health-codec/local/viatom/oxysmart",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"{ profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","getInfo","getBranch","getSerial","setStreaming","heartbeat","read","stats","close"],"mapping":["oxygenSaturation","heartRate","ppg","events","profile"]}
     },
     {
       "name": "viatomSp20Device",
       "source": "sp20/device.ts",
-      "import": "health-codec/local/viatom/sp20"
+      "import": "health-codec/local/viatom/sp20",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"ViatomSp20DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","getInfo","getSerial","getBattery","getConfig","setStreaming","read","stats","close"],"mapping":["oxygenSaturation","heartRate","ppg","temperature","events","profile"]}
     },
     {
       "name": "viatomOxyModelDevice",
       "source": "oxy-models/device.ts",
-      "import": "health-codec/local/viatom/oxy-models"
+      "import": "health-codec/local/viatom/oxy-models",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"ViatomOxyModelDeviceOptions { profile, source, model, expectedInfo, expectedDeviceId }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","read","getInfo","getBattery","listFiles","readFile","stats","close","getRawPpg"],"mapping":["oxygenSaturation","heartRate","ppg","activity","events","profile"]}
     },
     {
       "name": "viatomS3Device",
       "source": "oxy-s3/device.ts",
-      "import": "health-codec/local/viatom/oxy-s3"
+      "import": "health-codec/local/viatom/oxy-s3",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","getInfo","setStreaming","read","close","stats"],"mapping":["oxygenSaturation","heartRate","ppg","accelerometer","sleep","activity","events","profile"]}
     },
     {
       "name": "viatomS2Device",
       "source": "oxy-s2/device.ts",
-      "import": "health-codec/local/viatom/oxy-s2"
+      "import": "health-codec/local/viatom/oxy-s2",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","getInfo","setStreaming","read","close","stats"],"mapping":["oxygenSaturation","heartRate","ppg","accelerometer","sleep","activity","events","profile"]}
     },
     {
       "name": "viatomSiDevice",
       "source": "oxy-si/device.ts",
-      "import": "health-codec/local/viatom/oxy-si"
+      "import": "health-codec/local/viatom/oxy-si",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","getInfo","setStreaming","read","close","stats"],"mapping":["oxygenSaturation","heartRate","ppg","accelerometer","sleep","activity","events","profile"]}
     },
     {
       "name": "viatomFe60Device",
       "source": "oxy-fe60/device.ts",
-      "import": "health-codec/local/viatom/oxy-fe60"
+      "import": "health-codec/local/viatom/oxy-fe60",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"ViatomFe60DeviceOptions { profile, source, model, expectedInfo, expectedDeviceId }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","read","getInfo","getBattery","listFiles","readFile","stats","close","getRawPpg"],"mapping":["oxygenSaturation","heartRate","ppg","activity","events","profile"]}
     },
     {
       "name": "viatomOxy2ModelDevice",
       "source": "oxy2-models/device.ts",
-      "import": "health-codec/local/viatom/oxy2-models"
+      "import": "health-codec/local/viatom/oxy2-models",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"ViatomOxy2ModelDeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","read","getInfo","getBattery","listFiles","readFile","stats","close","getRawPpg","getConfig"],"mapping":["oxygenSaturation","heartRate","ppg","activity","events","profile"]}
     },
     {
       "name": "viatomOxy2AutomaticDevice",
       "source": "oxy2-models/automatic/device.ts",
-      "import": "health-codec/local/viatom/oxy2-models"
+      "import": "health-codec/local/viatom/oxy2-models",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","getInfo","setStreaming","read","close","stats"],"mapping":["oxygenSaturation","heartRate","ppg","accelerometer","sleep","activity","events","profile"]}
     },
     {
       "name": "viatomOxy2EncryptedAutomaticDevice",
       "source": "oxy2-models/encrypted/device.ts",
-      "import": "health-codec/local/viatom/oxy2-models"
+      "import": "health-codec/local/viatom/oxy2-models",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter, authentication }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","stats","close","read","getInfo","setStreaming"],"mapping":["oxygenSaturation","heartRate","ppg","accelerometer","sleep","activity","events","profile"]}
     },
     {
       "name": "viatomOxy2PpgRecordingDevice",
       "source": "oxy2-models/ppg-recording-device.ts",
-      "import": "health-codec/local/viatom/oxy2-models"
+      "import": "health-codec/local/viatom/oxy2-models",
+      "example": {"args":["{ ppg: true }","input"],"start":"{}","read":"getPpg()"},
+      "usage": {"inputs":{"input":"ViatomOxy2PpgRecordingDeviceOptions { source, profile, expectedVersion, expectedType }"},"streams":["ppg"],"api":["connection","stats"],"connection":["metadata","bytes","readBlock","close"],"mapping":["ppg","profile"]}
     },
     {
       "name": "viatomOxyA5Device",
       "source": "oxy-models/a5/device.ts",
-      "import": "health-codec/local/viatom/oxy-models"
+      "import": "health-codec/local/viatom/oxy-models",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"{ profile, source, model, expectedDeviceId, expectedInfoPayload }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","getConfig","getParameters","close","read","stats","getBattery","listFiles","getInfo","readFile","getRawPpg"],"mapping":["oxygenSaturation","heartRate","ppg","activity","events","profile"]}
     },
     {
       "name": "viatomS3RecordingDevice",
       "source": "oxy-s3/recording-device.ts",
-      "import": "health-codec/local/viatom/oxy-s3"
+      "import": "health-codec/local/viatom/oxy-s3",
+      "example": {"args":["{ sleep: true }","input"],"start":"{}","read":"getSleep()"},
+      "usage": {"inputs":{"input":"ViatomS3RecordingDeviceOptions { profile, expectedVersion, expectedType, layout, source }"},"streams":["sleep"],"api":["connection","stats"],"connection":["acquisition","metadata","bytes","readBlock","close"],"mapping":["sleep","oxygenSaturation","heartRate","activity","profile"]}
     },
     {
       "name": "viatomS2RecordingDevice",
       "source": "oxy-s2/recordings.ts",
-      "import": "health-codec/local/viatom/oxy-s2"
+      "import": "health-codec/local/viatom/oxy-s2",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"ViatomS2RecordingDeviceOptions { profile, expectedVersion, source }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","bytes","readBlock","acquisition","close"],"mapping":["oxygenSaturation","heartRate","activity","profile"]}
     },
     {
       "name": "viatomS2SleepRecordingDevice",
       "source": "oxy-s2/recordings.ts",
-      "import": "health-codec/local/viatom/oxy-s2"
+      "import": "health-codec/local/viatom/oxy-s2",
+      "example": {"args":["{ sleep: true }","input"],"start":"{}","read":"getSleep()"},
+      "usage": {"inputs":{"input":"ViatomS2SleepRecordingDeviceOptions { profile, expectedVersion, expectedType, layout, source }"},"streams":["sleep"],"api":["connection","stats"],"connection":["acquisition","metadata","bytes","readBlock","close"],"mapping":["sleep","oxygenSaturation","heartRate","activity","profile"]}
     },
     {
       "name": "viatomSiRecordingDevice",
       "source": "oxy-si/recording-device.ts",
-      "import": "health-codec/local/viatom/oxy-si"
+      "import": "health-codec/local/viatom/oxy-si",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"ViatomSiRecordingDeviceOptions { profile, expectedVersion, source, model }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","bytes","readBlock","acquisition","close"],"mapping":["oxygenSaturation","heartRate","activity","profile"]}
     },
     {
       "name": "viatomEcgModelDevice",
       "source": "ecg-models/device.ts",
-      "import": "health-codec/local/viatom/ecg-models"
+      "import": "health-codec/local/viatom/ecg-models",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"{ profile, source, model, expectedSerial, expectedDeviceId, expectedBranch, expectedFirmware }"},"streams":["ecg"],"api":["connection","stats"],"connection":["metadata","read","getInfo","getConfig","readFile","stats","close"],"mapping":["ecg","heartRate","activity","profile"]}
     },
     {
       "name": "viatomPulsebitRecordingDevice",
       "source": "pulsebit/device.ts",
-      "import": "health-codec/local/viatom/pulsebit"
+      "import": "health-codec/local/viatom/pulsebit",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"ViatomPulsebitRecordingDeviceOptions { profile, model, checksum, source }"},"streams":["ecg"],"api":["connection","stats"],"connection":["acquisition","read","metadata","bytes","readBlock","readHeartRateBlock","close"],"mapping":["ecg","heartRate","profile"]}
     },
     {
       "name": "viatomEcnDevice",
       "source": "ecn/device.ts",
-      "import": "health-codec/local/viatom/ecn"
+      "import": "health-codec/local/viatom/ecn",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"{ profile, source, expectedDeviceId, responseCounter }"},"streams":["ecg"],"api":["connection","stats"],"connection":["metadata","read","getCollectData","getState","getDiagnosisResult","listFiles","readFile","stats","close"],"mapping":["ecg","activity","events","profile"]}
     },
     {
       "name": "viatomEcnStreamDevice",
       "source": "ecn/device.ts",
-      "import": "health-codec/local/viatom/ecn"
+      "import": "health-codec/local/viatom/ecn",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"{ profile, source, expectedDeviceId, responseCounter }"},"streams":["ecg"],"api":["connection","stats"],"connection":["metadata","read","startRtData","stopRtData","startCollect","stopCollect","stats","close","listFiles","readFile","getState","getDiagnosisResult"],"mapping":["ecg","activity","events","profile"]}
     },
     {
       "name": "viatomAoj20aDevice",
       "source": "aoj20a/device.ts",
-      "import": "health-codec/local/viatom/aoj20a"
+      "import": "health-codec/local/viatom/aoj20a",
+      "example": {"args":["{ temperature: true }","input"],"start":"{}","read":"getTemperature()"},
+      "usage": {"inputs":{"input":"{ profile, source, expectedDeviceId }"},"streams":["temperature"],"api":["connection","stats"],"connection":["metadata","getInfo","read","requestTemperature","readHistory","stats","close"],"mapping":["temperature","events","profile"]}
     },
     {
       "name": "viatomAp20Device",
       "source": "ap20/device.ts",
-      "import": "health-codec/local/viatom/ap20"
+      "import": "health-codec/local/viatom/ap20",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"ViatomAp20DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","getInfo","getSerial","getBattery","getConfig","setStreaming","read","stats","close"],"mapping":["oxygenSaturation","heartRate","ppg","respiration","events","profile"]}
     },
     {
       "name": "viatomBiolandDevice",
       "source": "bioland/device.ts",
-      "import": "health-codec/local/viatom/bioland"
+      "import": "health-codec/local/viatom/bioland",
+      "example": {"args":["{ glucose: true }","input"],"start":"{}","read":"getGlucose()"},
+      "usage": {"inputs":{"input":"ViatomBiolandDeviceOptions { profile, source, expectedDeviceId }"},"streams":["glucose"],"api":["connection","stats"],"connection":["metadata","getInfo","getGlucose","read","stats","close"],"mapping":["glucose","events","profile"]}
     },
     {
       "name": "viatomPc100Device",
       "source": "pc100/device.ts",
-      "import": "health-codec/local/viatom/pc100"
+      "import": "health-codec/local/viatom/pc100",
+      "example": {"args":["{ bloodPressure: true }","input"],"start":"{}","read":"getBloodPressure()"},
+      "usage": {"inputs":{"input":"ViatomPc100DeviceOptions { profile, source, expectedDeviceId, expectedInfoPayload, expectedIdentityPayload, expectedNativeIdPayload }"},"streams":["bloodPressure"],"api":["connection","stats"],"connection":["metadata","getInfo","getBpUnit","startBloodPressure","stopBloodPressure","read","stats","close"],"mapping":["bloodPressure","oxygenSaturation","heartRate","ppg","events","profile"]}
     },
     {
       "name": "viatomPc300Device",
       "source": "pc300/device.ts",
-      "import": "health-codec/local/viatom/pc300"
+      "import": "health-codec/local/viatom/pc300",
+      "example": {"args":["{ ecg: true }","input"],"start":"{}","read":"getEcg()"},
+      "usage": {"inputs":{"input":"ViatomPc300DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, expectedIdentityPayload, expectedNativeIdPayload, infoEdition }"},"streams":["ecg"],"api":["connection","stats"],"connection":["metadata","getInfo","getBpMode","setBpMode","getTempMode","setTempMode","getGlucometerType","getEcgStatus","startEcg","stopEcg","startBloodPressure","stopBloodPressure","setEcgDigit","read","stats","close"],"mapping":["ecg","glucose","temperature","bloodPressure","oxygenSaturation","heartRate","ppg","events","profile"]}
     },
     {
       "name": "viatomPoctorDevice",
       "source": "poctor/device.ts",
-      "import": "health-codec/local/viatom/poctor"
+      "import": "health-codec/local/viatom/poctor",
+      "example": {"args":["{ glucose: true }","input"],"start":"{}","read":"getGlucose()"},
+      "usage": {"inputs":{"input":"ViatomPoctorDeviceOptions { profile, source, expectedDeviceId }"},"streams":["glucose"],"api":["connection","stats"],"connection":["metadata","read","stats","close"],"mapping":["glucose","events","profile"]}
     },
     {
       "name": "viatomAd5Device",
       "source": "ad5/device.ts",
-      "import": "health-codec/local/viatom/ad5"
+      "import": "health-codec/local/viatom/ad5",
+      "example": {"args":["{ heartRate: true }","input"],"start":"{}","read":"getHeartRate()"},
+      "usage": {"inputs":{"input":"ViatomAd5DeviceOptions { profile, source, expectedDeviceId }"},"streams":["heartRate"],"api":["connection","stats"],"connection":["metadata","read","startRealtime","stopRealtime","stats","close"],"mapping":["heartRate","events","profile"]}
     },
     {
       "name": "viatomMd1000Device",
       "source": "md1000/device.ts",
-      "import": "health-codec/local/viatom/md1000"
+      "import": "health-codec/local/viatom/md1000",
+      "example": {"args":["{ heartRate: true }","input"],"start":"{}","read":"getHeartRate()"},
+      "usage": {"inputs":{"input":"ViatomMd1000DeviceOptions { profile, source, expectedDeviceId }"},"streams":["heartRate"],"api":["connection","stats"],"connection":["metadata","read","startRealtime","stopRealtime","stats","close"],"mapping":["heartRate","events","profile"]}
     },
     {
       "name": "viatomFhr666Device",
       "source": "fhr666/device.ts",
-      "import": "health-codec/local/viatom/fhr666"
+      "import": "health-codec/local/viatom/fhr666",
+      "example": {"args":["{ heartRate: true }","input"],"start":"{}","read":"getHeartRate()"},
+      "usage": {"inputs":{"input":"ViatomFhr666DeviceOptions { profile, source, expectedDeviceId }"},"streams":["heartRate"],"api":["connection","stats"],"connection":["metadata","read","stats","close"],"mapping":["heartRate","audio","events","profile"]}
     },
     {
       "name": "viatomVcominDevice",
       "source": "vcomin/device.ts",
-      "import": "health-codec/local/viatom/vcomin"
+      "import": "health-codec/local/viatom/vcomin",
+      "example": {"args":["{ heartRate: true }","input"],"start":"{}","read":"getHeartRate()"},
+      "usage": {"inputs":{"input":"ViatomVcominDeviceOptions { profile, source, expectedDeviceId }"},"streams":["heartRate"],"api":["connection","stats"],"connection":["metadata","read","stats","close"],"mapping":["heartRate","events","profile"]}
     },
     {
       "name": "viatomVtm20fDevice",
       "source": "vtm20f/device.ts",
-      "import": "health-codec/local/viatom/vtm20f"
+      "import": "health-codec/local/viatom/vtm20f",
+      "example": {"args":["{ oxygenSaturation: true }","input"],"start":"{}","read":"getOxygenSaturation()"},
+      "usage": {"inputs":{"input":"ViatomVtm20fDeviceOptions { profile, source, expectedDeviceId }"},"streams":["oxygenSaturation"],"api":["connection","stats"],"connection":["metadata","read","readBatch","stats","close"],"mapping":["oxygenSaturation","heartRate","ppg","events","profile"]}
     },
     {
       "name": "viatomLemDevice",
       "source": "lem/device.ts",
-      "import": "health-codec/local/viatom/lem"
+      "import": "health-codec/local/viatom/lem",
+      "example": {"args":["{ events: true }","input"],"start":"{}","read":"getEvents()"},
+      "usage": {"inputs":{"input":"ViatomLemDeviceOptions { profile, source, expectedDeviceId }"},"streams":["events"],"api":["connection","stats"],"connection":["getInfo","getBattery","read","readBatch","metadata","stats","close"],"mapping":["events","profile"]}
     },
     {
       "name": "viatomLpm311Device",
       "source": "lpm311/device.ts",
-      "import": "health-codec/local/viatom/lpm311"
+      "import": "health-codec/local/viatom/lpm311",
+      "example": {"args":["{ lipids: true }","input"],"start":"{}","read":"getLipids()"},
+      "usage": {"inputs":{"input":"ViatomLpm311DeviceOptions { profile, source, expectedDeviceId }"},"streams":["lipids"],"api":["connection","stats"],"connection":["requestData","read","readBatch","metadata","stats","close"],"mapping":["lipids","events","profile"]}
     },
     {
       "name": "viatomVentilatorDevice",
       "source": "ventilator/device.ts",
-      "import": "health-codec/local/viatom/ventilator"
+      "import": "health-codec/local/viatom/ventilator",
+      "example": {"args":["{ respiration: true }","input"],"start":"{}","read":"getRespiration()"},
+      "usage": {"inputs":{"input":"ViatomVentilatorDeviceOptions { profile, source, model, expectedDeviceId }"},"streams":["respiration"],"api":["connection","stats"],"connection":["getFileList","readFile","readStatisticsFile","getInfo","getVersionInfo","getSystemSetting","getMeasureSetting","getVentilationSetting","getWarningSetting","getRtParam","getRtState","read","readBatch","metadata","stats","close"],"mapping":["respiration","heartRate","oxygenSaturation","events","profile"]}
     },
     {
       "name": "viatomVentilatorStatisticsDevice",
       "source": "ventilator/statistics-device.ts",
-      "import": "health-codec/local/viatom/ventilator"
+      "import": "health-codec/local/viatom/ventilator",
+      "example": {"args":["{ respiration: true }","input"],"start":"{}","read":"getRespiration()"},
+      "usage": {"inputs":{"input":"ViatomVentilatorStatisticsDeviceOptions"},"streams":["respiration"],"api":["connection","stats"],"connection":["close"],"mapping":["respiration","heartRate","oxygenSaturation","profile"]}
     },
     {
       "name": "viatomBs1Device",
       "source": "bbsm-bs1/device.ts",
-      "import": "health-codec/local/viatom/bbsm-bs1"
+      "import": "health-codec/local/viatom/bbsm-bs1",
+      "example": {"args":["{ respiration: true }","input"],"start":"{}","read":"getRespiration()"},
+      "usage": {"inputs":{"input":"ViatomBs1DeviceOptions { profile, source, expectedDeviceId }"},"streams":["respiration"],"api":["connection","stats"],"connection":["getFileList","readFile","readFileContent","getInfo","getBattery","getConfig","getRtData","read","readBatch","metadata","stats","close"],"mapping":["respiration","temperature","events","profile"]}
     },
     {
       "name": "viatomBs1FileDevice",
       "source": "bbsm-bs1/file-device.ts",
-      "import": "health-codec/local/viatom/bbsm-bs1"
+      "import": "health-codec/local/viatom/bbsm-bs1",
+      "example": {"args":["{ events: true }","input"],"start":"{}","read":"getEvents()"},
+      "usage": {"inputs":{"input":"ViatomBs1FileDeviceOptions"},"streams":["events"],"api":["connection","stats"],"connection":["close"],"mapping":["events","profile"]}
     }
   ],
-  "inventoryGuide": "../../../VIATOM-MODEL-INVENTORY.md"
+  "inventoryGuide": "../../../docs/home-health/viatom/VIATOM-MODEL-INVENTORY.md"
 }

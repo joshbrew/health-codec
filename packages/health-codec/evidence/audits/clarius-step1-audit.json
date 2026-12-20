@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "ultrasound-exporters",
+  "candidate": "clarius",
+  "status": "in_progress",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "currentStep": 2,
+  "selectedBaselineComplete": false,
+  "nativeRawImplemented": true,
+  "commonDeviceImplemented": true,
+  "castLiveImplemented": false,
+  "solumLiveImplemented": false,
+  "sidecarImplemented": false,
+  "scope": "Priority 9 / ultrasound / Clarius: step 1/3 complete. Cast,Research,Solum and IMU sources are pinned separately across21 primary files. Independent browser-native decompressed .raw playback preserves the five native uint32 header words,full uint64 nanosecond timestamps,raw frame/header bytes and unsigned8/signed16/interleaved signed16-pair sample representations. Explicit host kind validates width without guessing firmware/model or changed ID meanings. Header-only lazy setup,demand-driven finite imaging/profile getters,seek/readFrame and concrete native source tools use the canonical owned-file/pull lifecycle,with bounds,whole-operation deadlines,abort/late-open cleanup and forced receipts.16 focused checks,all65536 signed16 values,a32769-frame/16-byte-read window with zero frame cache,strict hints,96 manufacturer-NumPy-reference recordings/144 frames/6878 values,actual browser worker,authenticated worker HTTP and offline core-only install pass. Selected24500-byte-class browser bundle has no SDK/archive/backend or other device profile. YAML/geometry/IMU/TGC interpretation is step2;exact licensed live SDK receive and final audit step3. Unit/version discrepancies remain explicit;physical acceptance stays priority1,last. Open-LIFU remains selected-baseline3/3 complete;ultrasound-wide implementation continues.",
+  "increments": [
+    {
+      "id": "source-and-native-raw-playback",
+      "name": "Clarius source/product audit and native raw playback/common access",
+      "status": "implemented"
+    },
+    {
+      "id": "native-sidecar-imu-and-tgc",
+      "name": "Native metadata,geometry,IMU/TGC and exact units/clocks",
+      "status": "in_progress"
+    },
+    {
+      "id": "native-callback-and-final-audit",
+      "name": "Exact SDK receive callbacks,optional host/gateway and final coverage/resource audit",
+      "status": "queued"
+    }
+  ],
+  "source": {
+    "sourceManifestSha256": "55437c7267099c7a3d3c2855b1c514c4b2038f50e1e15a59dbe204e29cdb8eed",
+    "repositories": {
+      "cast": {
+        "repository": "https://github.com/clariusdev/cast",
+        "commit": "87b5ba58556c5a3b65ab325124a1995266af8844",
+        "license": "BSD-3-Clause",
+        "files": 7
+      },
+      "research": {
+        "repository": "https://github.com/clariusdev/research",
+        "commit": "f6b475cd66c987fc918e86f0f8f496e920e30222",
+        "license": "BSD-3-Clause",
+        "files": 5
+      },
+      "solum": {
+        "repository": "https://github.com/clariusdev/solum",
+        "commit": "d197a18d7171d5ffdebf8a4dce457136109a447c",
+        "license": "BSD-3-Clause",
+        "files": 6
+      },
+      "imu": {
+        "repository": "https://github.com/clariusdev/imu",
+        "commit": "d0235c989d7472d9c242c198c4bb34ca6c815932",
+        "license": "BSD-3-Clause",
+        "files": 3
+      }
+    },
+    "findings": [
+      {
+        "id": "raw-id-drift",
+        "detail": "RF ID2 up to12.x vs4 in13.1;per-channel RF5 in13.1. Sample width and explicit caller meaning remain authoritative."
+      },
+      {
+        "id": "magnetometer-units-conflict",
+        "detail": "IMU README describes Gauss;Cast CusPosInfo comments describe normalization to earth field (T/T). No chosen conversion/unit is implemented;exact path/version must resolve this before physical projection."
+      },
+      {
+        "id": "uint64-timestamp",
+        "detail": "Raw-format docs specify uint64 nanoseconds;Python reference stores timestamps into signed int64. Native JS reader retains full uint64 as bigint;reference comparisons use signed-int64-compatible synthetic timestamps."
+      },
+      {
+        "id": "version-boundaries",
+        "detail": "Current public Cast/Solum docs trackv12,while Research documentation includes13.1 layouts/packages. Shared branding does not establish ABI/app/firmware compatibility."
+      }
+    ],
+    "hardwareSdkImported": false,
+    "upstreamSourceBundled": false
+  },
+  "contract": {
+    "publicEntry": "health-codec/files/clarius",
+    "commonFactory": "clariusRawDevice",
+    "commonMetrics": [
+      "imaging",
+      "profile"
+    ],
+    "canonicalNativeProperty": ".api",
+    "headerBytes": 20,
+    "timestampBytes": 8,
+    "timestamp": "uint64 bigint nanoseconds;no inferred epoch",
+    "sampleWidths": [
+      1,
+      2,
+      4
+    ],
+    "sampleKinds": [
+      "native",
+      "envelope",
+      "rf",
+      "iq",
+      "channel-rf"
+    ],
+    "idBasedSemantics": false,
+    "wholeFileSizeChecked": true,
+    "layoutArithmetic": "bigint before allocation/numeric offsets",
+    "zeroFramesSupported": true,
+    "zeroAxesSupported": true,
+    "lazySetupBytes": 20,
+    "oneFramePerDemand": true,
+    "prefetch": false,
+    "cachedFrames": 0,
+    "randomAccess": true,
+    "sharedOwnedFileLifecycle": true,
+    "concreteSourceToolsPreserved": true,
+    "typedViewsIntoOwnedFrames": true,
+    "perFrameHeaderSnapshots": true,
+    "rawUnitsConverted": false,
+    "defaultFileBytes": 8589934592,
+    "maxFileBytes": 1099511627776,
+    "defaultFrameBytes": 67108864,
+    "maxFrameBytes": 268435456,
+    "archiveBackend": false,
+    "automaticDeviceIo": false
+  },
+  "validation": {
+    "focusedTests": 16,
+    "skipped": 0,
+    "strictBuildAndHints": true,
+    "allSigned16Patterns": 65536,
+    "streamWindow": {
+      "frames": 32769,
+      "frameRangeBytes": 16,
+      "payloadBytes": 262152,
+      "cachedFrames": 0
+    },
+    "manufacturerReference": {
+      "sourceCommit": "f6b475cd66c987fc918e86f0f8f496e920e30222",
+      "numpyVersion": "2.3.4",
+      "manufacturerReaderExecuted": true,
+      "recordings": 96,
+      "frames": 144,
+      "samples": 6878,
+      "exactBytes": 14887,
+      "hardwareSdkImported": false,
+      "physicalHardware": false
+    },
+    "browserWorker": {
+      "nativeRawFrames": true,
+      "ownedTypedViews": true,
+      "nativeBigintTimestamps": true,
+      "lazyHeaderOnlySetup": true,
+      "randomAccess": true,
+      "commonImaging": true,
+      "cleanClose": true,
+      "deviceOpened": false,
+      "hardwareSdkImported": false,
+      "optionalBackends": 0,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58",
+      "physicalNeon": false
+    },
+    "authenticatedGateway": {
+      "authenticatedWorkerHttp": true,
+      "hostRecordingAndKindPinned": true,
+      "nativeBigintAndTypedFrames": true,
+      "typedValuesAndRawPreserved": true,
+      "sharedSampleBufferAcrossHttp": false,
+      "commonImaging": true,
+      "cleanWorkerClose": true,
+      "deviceOpened": false,
+      "hardwareSdkImported": false
+    },
+    "isolatedCoreInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "nativeRawFrames": true,
+        "ownedTypedViews": true,
+        "nativeBigintTimestamps": true,
+        "lazyHeaderOnlySetup": true,
+        "randomAccess": true,
+        "commonImaging": true,
+        "cleanClose": true,
+        "deviceOpened": false,
+        "hardwareSdkImported": false,
+        "optionalBackends": 0
+      }
+    },
+    "selectedBundle": {
+      "bytes": 24467,
+      "modules": [
+        "dist/files/binary.js",
+        "dist/files/clarius.js"
+      ],
+      "otherDeviceProfiles": false,
+      "hardwareSdk": false,
+      "archiveBackend": false,
+      "optionalBackends": 0
+    },
+    "newRuntimeDependencies": 0,
+    "optionalBackendsInstalled": 0,
+    "physicalHardware": false
+  },
+  "implementationRefs": [
+    "packages/health-codec/docs/imaging/CLARIUS.md",
+    "packages/health-codec/evidence/audits/clarius-step1-audit.json",
+    "packages/health-codec/src/files/clarius.ts",
+    "packages/health-codec/src/integrations/clarius/integration.json",
+    "packages/health-codec/src/integrations/clarius/README.md",
+    "packages/health-codec/src/integrations/clarius/NOTICE.md",
+    "packages/health-codec/src/integrations/clarius/source.json",
+    "packages/health-codec/src/integrations/clarius/types.ts",
+    "packages/health-codec/src/integrations/clarius/codec.ts",
+    "packages/health-codec/src/integrations/clarius/reader.ts",
+    "packages/health-codec/src/integrations/clarius/device.ts",
+    "packages/health-codec/src/files/binary.ts",
+    "packages/health-codec/src/files/owned-input.ts",
+    "packages/health-codec/src/api/pull.ts",
+    "packages/health-codec/tests/clarius.test.mjs",
+    "packages/health-codec/tests/clarius-fixture.mjs",
+    "packages/health-codec/tests/consumer-clarius.ts",
+    "packages/health-codec/tests/clarius-proof.mjs",
+    "packages/health-codec/tests/clarius-installed.mjs",
+    "packages/health-codec/scripts/reference-clarius.py",
+    "packages/health-codec/scripts/check-clarius-reference.mjs",
+    "packages/health-codec/scripts/check-clarius-browser.mjs",
+    "packages/health-codec/scripts/check-clarius-http.mjs",
+    "packages/health-codec/scripts/check-clarius-package.mjs",
+    "packages/health-codec/scripts/check-clarius-bundle.mjs",
+    "packages/health-codec/scripts/check-clarius.mjs",
+    "packages/health-codec-node/tests/clarius-server-fixture.mjs"
+  ],
+  "remaining": [
+    "Step 2:native YAML sidecar metadata,geometry,IMU and per-frame TGC;preserve source text/unknowns and resolve exact version/path units without assuming a conversion.",
+    "Step 3:exact Cast SDK receive callbacks and optional native host/gateway with native raw data/cleanup,Solum OEM boundary and final type/resource/package audit. No shared-branding ABI or licensing assumptions.",
+    "Live Cast/Solum,App/probe entitlements,archive decompression and physical firmware/site acceptance are not implemented by native recording playback. Physical acceptance remains priority1,last;generic HTTP currently copies raw/sample views separately and applies its own payload limits."
+  ],
+  "next": "Remain on priority9 / ultrasound / Clarius:step2 native sidecar/geometry/IMU/TGC,then exact live SDK receive boundary and final audit."
+}

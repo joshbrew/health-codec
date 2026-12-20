@@ -3,7 +3,7 @@
   "id": "haply",
   "name": "Haply Inverse3.5 selected monitoring and native protocols",
   "kind": "integration",
-  "guide": "../../../HAPLY-SERVER.md",
+  "guide": "../../../docs/haptics/HAPLY-SERVER.md",
   "routes": [
     {
       "kind": "codec",
@@ -63,12 +63,16 @@
     {
       "name": "haplyDevice",
       "source": "device.ts",
-      "import": "health-codec/local/haply/device"
+      "import": "health-codec/local/haply/device",
+      "example": {"args": ["options"], "read": "getProfile()"},
+      "usage": {"inputs":{"options":"HaplyMonitoringOptions { selection, endpointAccess, expectedServiceVersion, url }"},"reads":["getProfile()","getDevices()","getActivity()"],"streams":["activity"],"commands":["status"],"api":["connection","stats"],"connection":["read","close","status","profile"]}
     },
     {
       "name": "haplyEventsDevice",
       "source": "device.ts",
-      "import": "health-codec/local/haply/device"
+      "import": "health-codec/local/haply/device",
+      "example": {"args": ["options"], "read": "getProfile()"},
+      "usage": {"inputs":{"options":"HaplyEventsOptions { serviceUrl, serviceWideAccess, expectedServiceVersion, url }"},"reads":["getProfile()","getEvents()"],"streams":["events"],"commands":["status"],"api":["connection","stats"],"connection":["read","close","status","profile"]}
     }
   ]
 }

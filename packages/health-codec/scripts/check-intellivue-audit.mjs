@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("intellivue-step1-audit.json", core),
+const a = await read("evidence/audits/intellivue-step1-audit.json", core),
   v = a.validation;
 assert.equal(a.selectedProfile, "philips-intellivue");
 assert.equal(a.completedSteps, 1);
@@ -81,7 +81,7 @@ if (!w.step2DataImplemented) {
 } else
   assert.equal(
     w.step1Audit,
-    "packages/health-codec/intellivue-step1-audit.json",
+    "packages/health-codec/evidence/audits/intellivue-step1-audit.json",
   );
 for (const name of [
   "device-coverage-inventory",
@@ -116,9 +116,9 @@ for (const p of [...a.implementationRefs, ...t.implementation_refs])
 const p = await read("package.json", core);
 assert.deepEqual(p.dependencies ?? {}, {});
 assert.ok(p.exports["./clinical/intellivue"]);
-for (const f of ["INTELLIVUE.md", "intellivue-step1-audit.json"])
+for (const f of ["docs/clinical/INTELLIVUE.md", "evidence/audits/intellivue-step1-audit.json"])
   assert.ok(p.files.includes(f));
-const guide = await readFile(new URL("INTELLIVUE.md", core), "utf8");
+const guide = await readFile(new URL("docs/clinical/INTELLIVUE.md", core), "utf8");
 for (const s of [
   "step1/3",
   "16focused",

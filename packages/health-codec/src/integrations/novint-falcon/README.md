@@ -2,29 +2,104 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../NOVINT-FALCON-SERVER.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/NOVINT-FALCON-SERVER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected FTD2XX/libusb monitoring and worker HTTP/socket**
 
 Reference formatter, synthetic native driver and browser/package proofs. Firmware, real driver/platform and output acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Node host** · `health-codec-node` requires Python, the chosen backend library and matching firmware.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/NOVINT-FALCON-SERVER.md) for the accepted values. Pass the [connection or input settings](../../../docs/haptics/NOVINT-FALCON-SERVER.md) as `setup`.
+
+`options` uses `NovintFalconDeviceOptions { pythonExecutable, libraryPath, backend, firmware, selection, mode }`.
 
 ~~~js
-import { novintFalconDevice } from "health-codec-node/novint-falcon/device"
+import { createHealthApi } from 'health-codec/api';
+import { novintFalconDevice } from 'health-codec-node/novint-falcon/device';
+
+const sensor = novintFalconDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getActivity();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `novintFalconDevice` |
+| --- | --- |
+| Read once | `getActivity()`, `getProfile()` |
+| Stream names | `activity` |
+| Commands | `device.command('status')` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('activity', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Request `status` through the shared command API.
+
+~~~js
+const response = await device.command('status');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Owned protocol folder. [integration.json](integration.json) lists source and protocol pointers. See [setup,packet types,source discrepancies and native plan](../../../NOVINT-FALCON.md).
+Owned protocol folder. [integration.json](integration.json) lists source and protocol pointers. See [setup,packet types,source discrepancies and native plan](../../../docs/haptics/NOVINT-FALCON.md).
 
 `codec.ts` owns the independent16-byte response decoder,fragment parser,pure command representation and single-packet FTDI status boundary. `contract.ts` contains pinned source facts and operation effects;it is not a C++ ABI binding. `source.json` records upstream file/archive hashes. `NOTICE` records attribution and external dependency boundaries. Public entry:`health-codec/local/novint-falcon`.
 
 Stage1/4 is SDK/driver/firmware/thread/device independent. The separately selected [Windows native owner](../../../../health-codec-node/NOVINT-FALCON.md) implements explicit zero-command monitoring with preloaded firmware. The same explicit factory also selects the libusb owner with raw USB status/serial descriptor types. Native stage2/4 and common handles3/4 are implemented;authenticated server review is complete for selected monitoring4/4. No firmware image or arbitrary writer is shipped.
 
-The canonical [common device handle3/4](../../../NOVINT-FALCON-DEVICE.md) adds pinned setup,typed activity/profile,streams and awaited observation callbacks through `health-codec-node/novint-falcon/device`. Registering it is inert;native tools and packet forms remain backend-specific. Authenticated server ownership is implemented through the separate /server entry.
+The canonical [common device handle3/4](../../../docs/haptics/NOVINT-FALCON-DEVICE.md) adds pinned setup,typed activity/profile,streams and awaited observation callbacks through `health-codec-node/novint-falcon/device`. Registering it is inert;native tools and packet forms remain backend-specific. Authenticated server ownership is implemented through the separate /server entry.
 
-The [selected monitoring baseline4/4](../../../NOVINT-FALCON-SERVER.md) now includes `health-codec-node/novint-falcon/server`:authenticated HTTP/socket workers,pinned setup,exact audience,mandatory resource aliases and retained cleanup quarantine.
+The [selected monitoring baseline4/4](../../../docs/haptics/NOVINT-FALCON-SERVER.md) now includes `health-codec-node/novint-falcon/server`:authenticated HTTP/socket workers,pinned setup,exact audience,mandatory resource aliases and retained cleanup quarantine.
 
 <!-- generated driver guide -->
 
@@ -74,13 +149,13 @@ try {
 }
 ```
 
-The demo binds loopback only and issues an ephemeral runtime token; it does not persist credentials or start acquiring on construction. For a deployed HTTP application use `createHealthService({...registry, authorize})` and `createHealthRequestHandler(service)`, supplying your application's authenticated `{subject, targetUserId, deviceIds}` grant. The framework-neutral `service.request()` returns an encoded response for other request/response or socket servers. See [the shared server guide](../../../SERVER.md) for authorization,business hooks,transport limits and custom registries.
+The demo binds loopback only and issues an ephemeral runtime token; it does not persist credentials or start acquiring on construction. For a deployed HTTP application use `createHealthService({...registry, authorize})` and `createHealthRequestHandler(service)`, supplying your application's authenticated `{subject, targetUserId, deviceIds}` grant. The framework-neutral `service.request()` returns an encoded response for other request/response or socket servers. See [the shared server guide](../../../docs/api/SERVER.md) for authorization,business hooks,transport limits and custom registries.
 
 For sockets, explicitly set `sockets: true`, install the optional backend in the host application,and use `healthSocketTransport(socketUrl,{token})` with `connectHealthServer`. The device API and canonical health-wire data remain the same. A browser requires only the core remote client,not Python,USB access or a native library.
 
 ## Selected setup and typed results
 
-The host may instead choose `backend: 'libusb-1.0'` with the explicit library path and physical-path/LANGID/raw-serial selection from the [native guide](../../../../health-codec-node/NOVINT-FALCON.md). The [common guide](../../../NOVINT-FALCON-DEVICE.md) documents every activity/profile/callback field. The registry pins backend,paths,identity,preloaded-firmware assertion,zero-command mode and transfer/lifecycle limits. Remote setup data cannot change them or introduce a callback,module loader,firmware uploader or writer.
+The host may instead choose `backend: 'libusb-1.0'` with the explicit library path and physical-path/LANGID/raw-serial selection from the [native guide](../../../../health-codec-node/NOVINT-FALCON.md). The [common guide](../../../docs/haptics/NOVINT-FALCON-DEVICE.md) documents every activity/profile/callback field. The registry pins backend,paths,identity,preloaded-firmware assertion,zero-command mode and transfer/lifecycle limits. Remote setup data cannot change them or introduce a callback,module loader,firmware uploader or writer.
 
 Use `connectHealthServer<NovintFalconServerDefinitions<'libusb-1.0'>>(url,{token})` in TypeScript,importing that type from `health-codec-node/novint-falcon/server`. It is a type-only import;the browser runtime still uses only `health-codec/api/remote`. Choose `'ftd2xx-windows-x64'` for D2XX-specific hints. Backend-specific profile,raw packets and cleanup hints survive the remote handle;the local native `.api` does not cross RPC.
 

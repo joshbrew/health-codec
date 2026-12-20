@@ -23,7 +23,7 @@ await assert.rejects(
 const audit = JSON.parse(
   await readFile(
     new URL(
-      "../../kistler-step1-audit.json",
+      "../../evidence/audits/kistler-step1-audit.json",
       import.meta.resolve("health-codec/files/kistler"),
     ),
     "utf8",

@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, b = core) =>
     JSON.parse(await readFile(new URL(p, b), "utf8"));
-const a = await read("clarius-step1-audit.json"),
+const a = await read("evidence/audits/clarius-step1-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   s = await read("src/integrations/clarius/source.json"),
   m = await read("src/integrations/clarius/integration.json"),
@@ -71,7 +71,7 @@ assert.equal(v.physicalHardware, false);
 const w = b.clarius_work;
 if (w.completedSteps === 1) assert.deepEqual(w, a);
 else
-  assert.equal(w.sourceAudit, "packages/health-codec/clarius-step1-audit.json");
+  assert.equal(w.sourceAudit, "packages/health-codec/evidence/audits/clarius-step1-audit.json");
 for (const n of [
   "device-coverage-inventory",
   "device-api-progress",

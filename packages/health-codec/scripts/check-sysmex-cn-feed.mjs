@@ -5,7 +5,7 @@ const core = new URL("../", import.meta.url),
   root = new URL("../../../", import.meta.url),
   read = async (p, base = core) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("sysmex-cn-feed-audit.json"),
+const a = await read("evidence/audits/sysmex-cn-feed-audit.json"),
   facts = await read("src/integrations/sysmex-cn/references.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   w = b.sysmex_cn_work;
@@ -15,7 +15,7 @@ assert.equal(a.currentStep, 3);
 assert.equal(a.selectedBaselineComplete, false);
 assert.equal(a.commonDeviceImplemented, true);
 assert.equal(a.liveTransportImplemented, true);
-assert.equal(a.sourceAudit, "packages/health-codec/sysmex-cn-audit.json");
+assert.equal(a.sourceAudit, "packages/health-codec/evidence/audits/sysmex-cn-audit.json");
 assert.ok(a.increments.slice(0, 2).every((s) => s.status === "implemented"));
 assert.equal(
   a.referenceInventorySha256,
@@ -108,7 +108,7 @@ assert.equal(v.newRuntimeDependencies, 0);
 assert.equal(v.selectedBrowserBundle.unusedTransportsRemoved, true);
 if (w.completedSteps === 2) assert.deepEqual(w, a);
 else
-  assert.equal(w.feedAudit, "packages/health-codec/sysmex-cn-feed-audit.json");
+  assert.equal(w.feedAudit, "packages/health-codec/evidence/audits/sysmex-cn-feed-audit.json");
 for (const n of [
   "device-coverage-inventory",
   "device-api-progress",
@@ -134,8 +134,8 @@ const pkg = await read("package.json");
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
 for (const p of [
-  "SYSMEX-CN-FEED.md",
-  "sysmex-cn-feed-audit.json",
+  "docs/clinical/SYSMEX-CN-FEED.md",
+  "evidence/audits/sysmex-cn-feed-audit.json",
   "src/integrations/sysmex-cn/references.json",
 ])
   assert.ok(pkg.files.includes(p));

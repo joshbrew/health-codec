@@ -2,21 +2,81 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../OMRON.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/OMRON.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **US Partner cloud measurement API**
 
 OAuth/native/common and notification-triggered reads implemented. Partner/live-account acceptance and direct SDK access pending/gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/home-health/OMRON.md) for grants and query limits. Supply the query for `getBloodPressure` as `request`.
+
+Pass `environment`, `request`, `accessToken`, `providerUserId`, `authorizeRead` in `clientOptions`. Supply the HTTP request function from your host.
 
 ~~~js
-import { omronUsDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { omronUsDevice } from 'health-codec/api/sources/omron';
+import { createOmronUsDataClient } from 'health-codec/cloud/omron';
+
+const client = createOmronUsDataClient(clientOptions);
+const sensor = omronUsDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getBloodPressure(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `omronUsDevice` |
+| --- | --- |
+| Read once | `getBloodPressure()`, `getActivity()`, `getWeight()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `measurements`, `pages` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  bloodPressure: undefined,
+  activity: undefined,
+});
+
+console.log(batch.results.bloodPressure);
+console.log(batch.results.activity);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `omron`. [Full guide](../../../OMRON.md). [Machine-readable routes](integration.json).
+Integration ID: `omron`. [Full guide](../../../docs/home-health/OMRON.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
@@ -35,7 +95,7 @@ Server-side, notification-triggered blood-pressure, activity and weight access. 
 ```ts
 import { createOmronUsDataClient } from 'health-codec/cloud/omron';
 import { createHealthApi } from 'health-codec/api';
-import { omronUsDevice } from 'health-codec/api/sources';
+import { omronUsDevice } from 'health-codec/api/sources/omron';
 
 // These values come from your server's verified account and authorized job.
 const native = createOmronUsDataClient({
@@ -102,7 +162,7 @@ Redirect URIs must be HTTPS and registered. Bind state to the initiating login s
 | Europe temperature/oxygen and other regional contracts | Not implemented by this US client; no inferred regional compatibility |
 | Physical model identification, all monitor/scale models, raw waveform access | Not claimed by cloud records or common getters |
 
-The selected cloud implementation is complete at this boundary. Unavailable direct SDK specifications remain an access follow-up; they do not block work on the next vendor. See [machine-readable coverage](../../../omron-coverage.json), [route manifest](../../../src/integrations/omron/integration.json) and [integration folder](../../../src/integrations/omron/README.md).
+The selected cloud implementation is complete at this boundary. Unavailable direct SDK specifications remain an access follow-up; they do not block work on the next vendor. See [machine-readable coverage](../../../evidence/coverage/omron-coverage.json), [route manifest](integration.json) and [integration folder](README.md).
 
 ## Sources and checks
 

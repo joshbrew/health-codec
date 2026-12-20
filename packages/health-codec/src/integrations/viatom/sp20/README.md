@@ -1,6 +1,6 @@
 # SP20 / Bluetooth AA55
 
-Public entry:`health-codec/local/viatom/sp20`;[complete model/setup/I/O/temperature/query/clock/bounds guide](../../../../VIATOM-SP20.md).
+Public entry:`health-codec/local/viatom/sp20`;[complete model/setup/I/O/temperature/query/clock/bounds guide](../../../../docs/home-health/viatom/oximetry/VIATOM-SP20.md).
 
 - `native.ts`:SDK51/93/99 explicit FFF0/FFF2/FFF1 selections,pinned full serial+hex INFO,read-only battery/config queries,explicit acknowledged feeds and bounded native ownership/cleanup.
 - `codec.ts`:canonical AA55 framing with finite SP20 requests,complete INFO/serial/battery/parameters/wave/config/temperature/raw contracts. Temperature uses BE16/100;config echoes are checked natively.

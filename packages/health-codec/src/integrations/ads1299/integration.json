@@ -3,7 +3,7 @@
   "id": "ads1299",
   "name": "TI ADS1299 raw conversion frames",
   "kind": "integration",
-  "guide": "../../../ADS1299.md",
+  "guide": "../../../docs/sensors/ADS1299.md",
   "routes": [
     {
       "kind": "codec",
@@ -27,7 +27,9 @@
     {
       "name": "ads1299Device",
       "source": "device.ts",
-      "import": "health-codec/local/ads1299"
+      "import": "health-codec/local/ads1299",
+      "example": {"args": ["'eeg'", "options"], "start": "setup", "read": "getEeg()"},
+      "usage": {"inputs":{"options":"Ads1299DeviceOptions { channels }"},"streams":["eeg"],"api":["connection","bufferStats"],"connection":["start","stop","close"]}
     }
   ]
 }

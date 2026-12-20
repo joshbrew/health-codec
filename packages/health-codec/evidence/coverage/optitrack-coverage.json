@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-27",
+  "integration": "optitrack",
+  "publicImports": [
+    "health-codec/local/optitrack",
+    "health-codec-node/optitrack"
+  ],
+  "profile": "natnet-4.2",
+  "sources": [
+    {
+      "repo": "whoenig/NatNetSDKCrossplatform",
+      "commit": "4218ed0668d8bba7d566dac5794f5ad16734a1c9",
+      "path": "include/NatNetTypes.h",
+      "sha": "2a7627d3cd623ef6b86174b08b7b06155cf56bdc",
+      "origin": "Vendor-authored sample/header;individual file identifies4.2"
+    },
+    {
+      "repo": "whoenig/NatNetSDKCrossplatform",
+      "commit": "4218ed0668d8bba7d566dac5794f5ad16734a1c9",
+      "path": "samples/PacketClient/PacketClient.cpp",
+      "sha": "0773f11b8817d95bef991029453d5c406aeda19f",
+      "origin": "Vendor-authored sample/header;individual file identifies4.2"
+    },
+    {
+      "repo": "whoenig/NatNetSDKCrossplatform",
+      "commit": "4218ed0668d8bba7d566dac5794f5ad16734a1c9",
+      "path": "samples/PythonClient/NatNetClient.py",
+      "sha": "c8138dde9bfa778db43d6ec2f6434d7607d7f3ee",
+      "origin": "Vendor-authored sample/header;individual file identifies4.2"
+    }
+  ],
+  "documentation": [
+    "https://docs.optitrack.com/developer-tools/natnet-sdk/natnet-4.5",
+    "https://docs.optitrack.com/developer-tools/natnet-sdk/natnet-data-types"
+  ],
+  "sourceAudit": {
+    "actualFileHeaderVersion": "4.2",
+    "repositoryReadmeVersionNotUsed": true,
+    "vendorReferenceRuntimeExecuted": false,
+    "newer45ArchiveRetrieved": false,
+    "vendorSourceRedistributed": false
+  },
+  "nativeFrameSections": [
+    "markerSets",
+    "otherMarkers",
+    "rigidBodies",
+    "skeletons",
+    "assets",
+    "labeledMarkers",
+    "forcePlates",
+    "devices"
+  ],
+  "descriptionTypes": [
+    "marker-set",
+    "rigid-body",
+    "skeleton",
+    "force-plate",
+    "device",
+    "camera",
+    "asset"
+  ],
+  "implemented": [
+    "Independent little-endian4.2 packet decoder,all eight frame sections and seven model descriptions,typed server metadata/logs/responses and unknown bodies",
+    "Exact native UInt64 ticks,precision/timecode words,quaternions,residuals,rotational offsets and calibration;bounded source bytes/finite masks",
+    "Minimal common activity/events/explicit analog bindings and opt-in profile;one native .api and complete raw packets",
+    "Selected built-in UDP and explicit snapshotted IPv4 membership,shared feed/pull/UDP ring,existing authenticated acquisition worker and browser workers"
+  ],
+  "contractDecisions": [
+    "Required4.2 host profile;packet frames do not themselves advertise version and no4.5 claim is made",
+    "No handshake/version/downgrade/discovery/private commands;native multicast requires a compatible configured sender or explicit forwarding feed",
+    "Bitstream-change flag yields opaque pure-decoder data and closes owned connections with code version/raw diagnostics",
+    "C++ unsigned clocks and packed sender metadata take precedence over incomplete Python clock display path;no residual/rotation conversion",
+    "Model profiles are opt-in and need model-description packets in the selected feed;no automatic model cache or metadata requests"
+  ],
+  "validation": {
+    "coreTests": 20,
+    "nodeUdpMulticastWorkerHttpTests": 7,
+    "focusedTests": 27,
+    "sharedNodeTransportRegressions": 19,
+    "totalFocusedTests": 46,
+    "independentPythonVectors": 18,
+    "strictCorePublicTypes": true,
+    "strictNodePublicTypes": true,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "independentVectors": 18,
+      "typedMotionAnalogModels": true,
+      "exactClockTicks": true,
+      "canonicalEvents": true,
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "physicalHardware": false,
+    "fullSuiteRerun": false,
+    "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+    "isolatedImports": 177,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 39,
+    "optitrackNatNetWorkerHttp": true,
+    "optitrackNatNetMulticast": true,
+    "optitrackNatNetModels": true,
+    "optitrackNatNetExactWire": true,
+    "optionalBackendsInstalledInConsumer": 0,
+    "explicitMissingBackendChecks": 15,
+    "implicitDownloads": 0,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 99
+  },
+  "runtimeDependencies": [],
+  "implicitDownloads": 0,
+  "sourceRedistribution": {
+    "originalImplementation": true,
+    "vendorCode": false,
+    "vendorHeaders": false,
+    "vendorSdk": false,
+    "vendorRecordings": false
+  },
+  "notImplemented": [
+    "Physical cameras/current Motive/profile/firmware/bitness and sustained/platform acceptance",
+    "Other NatNet profiles including4.5,active unicast registration/version/keepalive/commands and discovery",
+    "Large/fragmented packet variants,video,file exports,full native SDK and control APIs",
+    "Automatic models-to-frame binding,anatomical transforms,calibration/unit application,analog alignment/sampling rate and UTC/loss reconstruction"
+  ]
+}

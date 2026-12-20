@@ -1,0 +1,1588 @@
+{
+  "schemaVersion": 1,
+  "integration": "tmsi",
+  "reviewedAt": "2026-10-31",
+  "sdkVersion": "5.3.0.0",
+  "repository": "https://gitlab.com/tmsi/tmsi-python-interface",
+  "commit": "a681b36e4ba7eb8c64a78453f740fad654dc1627",
+  "sourceFiles": [
+    {
+      "path": "TMSiSDK/sample_data_server/sample_data.py",
+      "bytes": 2215,
+      "sha256": "05c5a5c373dd47d80397b0d1be61f64e9040eb34cf1dae54f18d37f04538484d"
+    },
+    {
+      "path": "TMSiSDK/sample_data_server/sample_data_server.py",
+      "bytes": 5082,
+      "sha256": "8da5bc917aa5b745ea35b8ef321d7cf44b55e430856fb188097627f33eee6423"
+    },
+    {
+      "path": "TMSiSDK/device/tmsi_channel.py",
+      "bytes": 5361,
+      "sha256": "3192f87d56c246988dafc5de76309793258cf8eb08ff20446f83bf2fcd724880"
+    },
+    {
+      "path": "TMSiSDK/device/tmsi_impedance_channel.py",
+      "bytes": 1422,
+      "sha256": "dc6aa1a15d598cf73ad40a5876ba68a3324bb867783eafdff375615f5afdc3f5"
+    },
+    {
+      "path": "TMSiSDK/device/tmsi_device_enums.py",
+      "bytes": 2614,
+      "sha256": "e477c28543be19964cc4ede4191a278da757eacb6db86963f12a03ab14a0b693"
+    },
+    {
+      "path": "TMSiSDK/device/tmsi_device.py",
+      "bytes": 21622,
+      "sha256": "a8b649905d169d686e05252e5a452cc9117b9ec1517e590fa8b6a11db42b032a"
+    },
+    {
+      "path": "TMSiSDK/device/tmsi_measurement.py",
+      "bytes": 6724,
+      "sha256": "ba082c60e5816a1472cbb68a1bb9df1dde2af777ea6f332de44578b42aa4b723"
+    },
+    {
+      "path": "TMSiSDK/device/devices/saga/measurements/signal_measurement.py",
+      "bytes": 8569,
+      "sha256": "51b6189f15b7d69d2686b0aed786ecaf24dce1822756678f53e11ce90789b718"
+    },
+    {
+      "path": "TMSiSDK/device/devices/saga/measurements/impedance_measurement.py",
+      "bytes": 7652,
+      "sha256": "d288fcf91e7e7a291468f59f1072f381678610f12bec099c89fd0eef74a8b7b4"
+    },
+    {
+      "path": "TMSiSDK/device/devices/saga/measurements/download_measurement.py",
+      "bytes": 3328,
+      "sha256": "1b905d54952930a3b7532e086579f22ea00554a07f2ad3d533bed12cb01a3cb2"
+    },
+    {
+      "path": "TMSiSDK/device/devices/saga/saga_structures/saga_channel.py",
+      "bytes": 2799,
+      "sha256": "2971584520ade7d424e8fd6501e5af8d94ae524a23d6b72f97fb375c7efb5ad4"
+    },
+    {
+      "path": "TMSiSDK/device/devices/saga/saga_structures/saga_config.py",
+      "bytes": 14885,
+      "sha256": "25aedd4fefb9b6dd160c464fcce1e20bbb36e759382f7f44de0dc20204473978"
+    },
+    {
+      "path": "TMSiSDK/device/devices/saga/saga_API_structures.py",
+      "bytes": 19948,
+      "sha256": "5453fc0b8bbf72548ece9402ffbe5901cf4d38d38e3fb77d6db097eb664bc477"
+    },
+    {
+      "path": "TMSiSDK/device/devices/apex/measurements/signal_measurement.py",
+      "bytes": 7728,
+      "sha256": "1f43648233b5e3cbe5f6ac6c63929a260854561da3e3b26236344865b1b6106e"
+    },
+    {
+      "path": "TMSiSDK/device/devices/apex/measurements/impedance_measurement.py",
+      "bytes": 6470,
+      "sha256": "b6d643304d8165c7112dcf73a0ecef838ea2c58d855695ee5881142d4541d2da"
+    },
+    {
+      "path": "TMSiSDK/device/devices/apex/measurements/download_measurement.py",
+      "bytes": 3785,
+      "sha256": "e82d34e421e10b2fdb9500a162579268bf3a0b17508fbd683b438f7a2117f062"
+    },
+    {
+      "path": "TMSiSDK/device/devices/apex/apex_structures/apex_channel.py",
+      "bytes": 1650,
+      "sha256": "37fd812cf73ed9cfcb03ecd8b9d636a6940e65fc830b81bebc1e25fe45676ad7"
+    },
+    {
+      "path": "TMSiSDK/device/devices/apex/apex_structures/apex_config.py",
+      "bytes": 8612,
+      "sha256": "65d148558ac6294a00d829640c21c1732d9521307ceb986b8c159079c5cd6693"
+    },
+    {
+      "path": "TMSiSDK/device/devices/apex/apex_API_structures.py",
+      "bytes": 17099,
+      "sha256": "57abe7b87de597705e5e4a8979a8a2c73b5979f33adf113fc8939a6c71c3b8a2"
+    },
+    {
+      "path": "TMSiSDK/device/devices/apex/apex_structures/apex_impedance_channel.py",
+      "bytes": 2277,
+      "sha256": "6fb9d922cc6dab6e9d3cad618cd497390becc4338653ad6aae5c224fccc2fd52"
+    },
+    {
+      "path": "TMSiSDK/device/devices/saga/saga_structures/saga_sensor.py",
+      "bytes": 5847,
+      "sha256": "62ab083713672056e3a17e7fb89369cacdb03df155c98d68c042e6e02dc8a5f1"
+    }
+  ],
+  "sampleDataFields": [
+    "num_sample_sets",
+    "num_samples_per_sample_set",
+    "samples"
+  ],
+  "enums": {
+    "DeviceInterfaceType": {
+      "none": 0,
+      "usb": 1,
+      "network": 2,
+      "wifi": 3,
+      "docked": 4,
+      "optical": 5,
+      "bluetooth": 6,
+      "serial": 7
+    },
+    "DeviceState": {
+      "disconnected": 0,
+      "connected": 1,
+      "sampling": 2
+    },
+    "PairingStatus": {
+      "no_pairing_needed": 0,
+      "paired": 1,
+      "not_paired": 2
+    },
+    "ChannelType": {
+      "unknown": 0,
+      "UNI": 1,
+      "BIP": 2,
+      "AUX": 3,
+      "sensor": 4,
+      "status": 5,
+      "counter": 6,
+      "impedance": 7,
+      "cycling_status": 8,
+      "all_types": 9
+    },
+    "ReferenceMethod": {
+      "common": 0,
+      "average": 1
+    },
+    "DeviceType": {
+      "none": 0,
+      "saga": 1,
+      "apex": 2
+    },
+    "ReferenceSwitch": {
+      "fixed": 0,
+      "auto": 1
+    }
+  },
+  "publicMethods": {
+    "TMSiSDK/sample_data_server/sample_data.py": [
+      {
+        "class": "SampleSet",
+        "methods": []
+      },
+      {
+        "class": "SampleData",
+        "methods": []
+      },
+      {
+        "class": "SampleDataConsumer",
+        "methods": []
+      }
+    ],
+    "TMSiSDK/sample_data_server/sample_data_server.py": [
+      {
+        "class": "SampleDataServer",
+        "methods": [
+          {
+            "name": "get_consumer_list",
+            "arguments": "self",
+            "returns": "list"
+          },
+          {
+            "name": "get_event_consumer_list",
+            "arguments": "self",
+            "returns": "list"
+          },
+          {
+            "name": "put_event_data",
+            "arguments": "self, id: int, data: EventData",
+            "returns": null
+          },
+          {
+            "name": "put_sample_data",
+            "arguments": "self, id: int, data: SampleData",
+            "returns": null
+          },
+          {
+            "name": "register_consumer",
+            "arguments": "self, id: int, q: Queue",
+            "returns": null
+          },
+          {
+            "name": "register_event_consumer",
+            "arguments": "self, id: int, q: Queue",
+            "returns": null
+          },
+          {
+            "name": "unregister_consumer",
+            "arguments": "self, id: int, q: Queue",
+            "returns": null
+          },
+          {
+            "name": "unregister_event_consumer",
+            "arguments": "self, id: int, q: Queue",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/tmsi_channel.py": [
+      {
+        "class": "TMSiChannel",
+        "methods": [
+          {
+            "name": "get_channel_bandwidth",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_channel_divider",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_channel_exp",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_channel_format",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_channel_imp_divider",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_channel_index",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_channel_name",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_channel_sampling_frequency",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_channel_type",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_channel_unit_name",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "is_reference",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "set_channel_information",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "set_channel_divider",
+            "arguments": "self, base_sample_rate, divider=-1",
+            "returns": null
+          },
+          {
+            "name": "set_channel_index",
+            "arguments": "self, index",
+            "returns": null
+          },
+          {
+            "name": "set_channel_name",
+            "arguments": "self, default_channel_name=None, alternative_channel_name=None",
+            "returns": null
+          },
+          {
+            "name": "set_reference",
+            "arguments": "self, is_reference",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/tmsi_impedance_channel.py": [
+      {
+        "class": "TMSiImpedanceChannel",
+        "methods": [
+          {
+            "name": "get_channel_index",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_channel_name",
+            "arguments": "self",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/tmsi_device_enums.py": [
+      {
+        "class": "DeviceInterfaceType",
+        "methods": []
+      },
+      {
+        "class": "DeviceState",
+        "methods": []
+      },
+      {
+        "class": "PairingStatus",
+        "methods": []
+      },
+      {
+        "class": "ChannelType",
+        "methods": []
+      },
+      {
+        "class": "ReferenceMethod",
+        "methods": []
+      },
+      {
+        "class": "DeviceType",
+        "methods": []
+      },
+      {
+        "class": "ReferenceSwitch",
+        "methods": []
+      },
+      {
+        "class": "MeasurementType",
+        "methods": []
+      }
+    ],
+    "TMSiSDK/device/tmsi_device.py": [
+      {
+        "class": "TMSiDevice",
+        "methods": [
+          {
+            "name": "apply_mask",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "close",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "discover",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "download_file_from_device",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "export_configuration",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "import_configuration",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_card_recording_config",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_card_status",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_active_channels",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_active_impedance_channels",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_card_file_info",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_bandwidth",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_card_file_list",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_channels",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_data",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_handle_value",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_impedance_channels",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_impedance_data",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_info_report",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_interface",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_interface_status",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_list",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_name",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_power_status",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_references",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_repair_logging",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_sampling_config",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_sampling_frequency",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_serial_number",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_state",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_sync_out_config",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_time",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_triggers",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_device_type",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_dongle_list",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_dongle_serial_number",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_downloaded_percentage",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_dr_interface",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_event",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_event_buffer",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_file_channels",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_id",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_live_impedance",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_num_active_channels",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_num_active_impedance_channels",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_num_channels",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_num_impedance_channels",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_pairing_status",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "get_sdk",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "open",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "pair_device",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "reload_device",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "reset_device_card",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "reset_device_data_buffer",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "reset_device_event_buffer",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "reset_masks",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "reset_to_factory_default",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_card_recording_config",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_device_active_channels",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_device_backup_logging",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_device_channel_names",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_device_download_file_request",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_device_impedance_request",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_device_interface",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_device_references",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_device_repair_logging",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_device_sampling_config",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_device_sampling_request",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_device_sync_out_config",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_device_time",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "set_device_triggers",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "start_download_file",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "start_measurement",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "stop_download_file",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "stop_measurement",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          },
+          {
+            "name": "user_abort_download",
+            "arguments": "*args, **kwargs",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/tmsi_measurement.py": [
+      {
+        "class": "TMSiMeasurement",
+        "methods": [
+          {
+            "name": "get_conversion_pause",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sampling_pause",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "is_timeout",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_download_percentage",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_name",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "set_conversion_pause",
+            "arguments": "self, pause",
+            "returns": null
+          },
+          {
+            "name": "set_download_samples_limit",
+            "arguments": "self, max_number_of_samples=None",
+            "returns": null
+          },
+          {
+            "name": "set_sampling_pause",
+            "arguments": "self, pause",
+            "returns": null
+          },
+          {
+            "name": "start",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "stop",
+            "arguments": "self",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/devices/saga/measurements/signal_measurement.py": [
+      {
+        "class": "SignalMeasurement",
+        "methods": [
+          {
+            "name": "apply_mask",
+            "arguments": "self, mask",
+            "returns": null
+          },
+          {
+            "name": "start",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "stop",
+            "arguments": "self",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/devices/saga/measurements/impedance_measurement.py": [
+      {
+        "class": "ImpedanceMeasurement",
+        "methods": [
+          {
+            "name": "start",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "stop",
+            "arguments": "self",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/devices/saga/measurements/download_measurement.py": [
+      {
+        "class": "DownloadMeasurement",
+        "methods": [
+          {
+            "name": "start",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "stop",
+            "arguments": "self",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/devices/saga/saga_structures/saga_channel.py": [
+      {
+        "class": "SagaChannel",
+        "methods": [
+          {
+            "name": "get_sensor_information",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "set_channel_information",
+            "arguments": "self, channel_description",
+            "returns": null
+          },
+          {
+            "name": "set_sensor_information",
+            "arguments": "self, sensor, bipolar=False",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/devices/saga/saga_structures/saga_config.py": [
+      {
+        "class": "SagaConfig",
+        "methods": [
+          {
+            "name": "export_to_xml",
+            "arguments": "self, filename",
+            "returns": null
+          },
+          {
+            "name": "import_from_xml",
+            "arguments": "self, filename",
+            "returns": null
+          },
+          {
+            "name": "get_active_channels",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_active_imp_channels",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_auto_reference_method",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_channels",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_configured_interface",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_dr_sync_out_divider",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_dr_sync_out_duty_cycle",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_impedance_channels",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_impedance_limit",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_mask_info",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_reference_method",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_repair_logging",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sample_rate",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sampling_frequency",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_triggers",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "set_channels",
+            "arguments": "self, channels",
+            "returns": null
+          },
+          {
+            "name": "set_sensors",
+            "arguments": "self, sensors",
+            "returns": null
+          },
+          {
+            "name": "set_configured_interface",
+            "arguments": "self, configured_interface",
+            "returns": null
+          },
+          {
+            "name": "set_device_auto_reference_method",
+            "arguments": "self, auto_reference_method",
+            "returns": null
+          },
+          {
+            "name": "set_device_config",
+            "arguments": "self, device_config",
+            "returns": null
+          },
+          {
+            "name": "set_device_impedance_channels",
+            "arguments": "self, channels",
+            "returns": null
+          },
+          {
+            "name": "set_device_reference_method",
+            "arguments": "self, reference_method",
+            "returns": null
+          },
+          {
+            "name": "set_dr_sync_out_divider",
+            "arguments": "self, divider",
+            "returns": null
+          },
+          {
+            "name": "set_dr_sync_out_duty_cycle",
+            "arguments": "self, duty_cycle",
+            "returns": null
+          },
+          {
+            "name": "set_mask_info",
+            "arguments": "self, channels, functions",
+            "returns": null
+          },
+          {
+            "name": "set_repair_logging",
+            "arguments": "self, enable_repair_logging=True",
+            "returns": null
+          },
+          {
+            "name": "set_triggers",
+            "arguments": "self, triggers",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/devices/saga/saga_API_structures.py": [
+      {
+        "class": "TMSiDevList",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevStatReport",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevFullStatReport",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevBatReport",
+        "methods": []
+      },
+      {
+        "class": "TMSiTime",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevStorageReport",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevGetConfig",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevChDesc",
+        "methods": []
+      },
+      {
+        "class": "SensorDataHeader",
+        "methods": []
+      },
+      {
+        "class": "SensorDefaultChannel",
+        "methods": []
+      },
+      {
+        "class": "SensorDummyChannel",
+        "methods": []
+      },
+      {
+        "class": "TMSiContact",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevSetConfig",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevSetChCfg",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevGetSens",
+        "methods": []
+      },
+      {
+        "class": "TMSiSetDevSens",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevSampleReq",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevImpReq",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevRecList",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevRecDetails",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevImpReport",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevRecCfg",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevRepairReq",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevChCal",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevGetDiagStat",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevSetDiagStat",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevFWStatusReport",
+        "methods": []
+      },
+      {
+        "class": "TMSiFWHeaderFile",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevProductConfig",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevProductChCfg",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevNetworkConfig",
+        "methods": []
+      },
+      {
+        "class": "SagaCardStatus",
+        "methods": []
+      }
+    ],
+    "TMSiSDK/device/devices/apex/measurements/signal_measurement.py": [
+      {
+        "class": "SignalMeasurement",
+        "methods": [
+          {
+            "name": "start",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "stop",
+            "arguments": "self",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/devices/apex/measurements/impedance_measurement.py": [
+      {
+        "class": "ImpedanceMeasurement",
+        "methods": [
+          {
+            "name": "start",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "stop",
+            "arguments": "self",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/devices/apex/measurements/download_measurement.py": [
+      {
+        "class": "DownloadMeasurement",
+        "methods": [
+          {
+            "name": "start",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "stop",
+            "arguments": "self",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/devices/apex/apex_structures/apex_channel.py": [
+      {
+        "class": "ApexChannel",
+        "methods": [
+          {
+            "name": "set_channel_information",
+            "arguments": "self, channel_metadata",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/devices/apex/apex_structures/apex_config.py": [
+      {
+        "class": "ApexConfig",
+        "methods": [
+          {
+            "name": "export_to_xml",
+            "arguments": "self, filename",
+            "returns": null
+          },
+          {
+            "name": "import_from_xml",
+            "arguments": "self, filename",
+            "returns": null
+          },
+          {
+            "name": "get_channels",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_impedance_channels",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_impedance_limit",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_live_impedance",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sample_rate",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sampling_frequency",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "set_channels",
+            "arguments": "self, channels",
+            "returns": null
+          },
+          {
+            "name": "set_device_impedance_channels",
+            "arguments": "self, channels",
+            "returns": null
+          },
+          {
+            "name": "set_device_sampling_config",
+            "arguments": "self, device_sampling_config",
+            "returns": null
+          },
+          {
+            "name": "set_sampling_frequency",
+            "arguments": "self, sampling_frequency",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/devices/apex/apex_API_structures.py": [
+      {
+        "class": "TMSiDevList",
+        "methods": []
+      },
+      {
+        "class": "TMSiDongleList",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevInfoReport",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevPowerStatus",
+        "methods": []
+      },
+      {
+        "class": "TMSiTime",
+        "methods": []
+      },
+      {
+        "class": "TMSiInterfaceStatus",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevSamplingCfg",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevChName",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevAltChName",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevChanRef",
+        "methods": []
+      },
+      {
+        "class": "TMSiSampleMetadataHeader",
+        "methods": []
+      },
+      {
+        "class": "TMSiChannelMetadata",
+        "methods": []
+      },
+      {
+        "class": "TMSiCyclingStateMetadata",
+        "methods": []
+      },
+      {
+        "class": "TMSiImpedanceMetadata",
+        "methods": []
+      },
+      {
+        "class": "TMSiImpedanceSample",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevSampleRequest",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevImpedanceRequest",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevCardRecCfg",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevCardStatus",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevCardFileInfo",
+        "methods": []
+      },
+      {
+        "class": "TMSiFileMetadataHeader",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevCardFileDetails",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevImpReportMetadata",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevImpReport",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevSetCardFileReq",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevChCal",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevProductConfig",
+        "methods": []
+      },
+      {
+        "class": "TMSiDevProductChCfg",
+        "methods": []
+      },
+      {
+        "class": "TMSiEvent",
+        "methods": []
+      },
+      {
+        "class": "TMSiDeviceDriverVersionInfo",
+        "methods": []
+      }
+    ],
+    "TMSiSDK/device/devices/apex/apex_structures/apex_impedance_channel.py": [
+      {
+        "class": "ApexImpedanceChannel",
+        "methods": [
+          {
+            "name": "get_channel_index",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_channel_unit_name",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "set_device_impedance_channel_metadata",
+            "arguments": "self, channel_metadata",
+            "returns": null
+          }
+        ]
+      }
+    ],
+    "TMSiSDK/device/devices/saga/saga_structures/saga_sensor.py": [
+      {
+        "class": "SagaSensor",
+        "methods": [
+          {
+            "name": "get_sensor_name",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sensor_exp",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sensor_unit_name",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sensor_gain",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sensor_idx_total_channel_list",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sensor_id",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sensor_IOMode",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sensor_manufacturer_id",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sensor_serial_nr",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sensor_product_id",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "get_sensor_offset",
+            "arguments": "self",
+            "returns": null
+          },
+          {
+            "name": "set_sensor_name",
+            "arguments": "self, name",
+            "returns": null
+          },
+          {
+            "name": "set_sensor_exp",
+            "arguments": "self, exp",
+            "returns": null
+          },
+          {
+            "name": "set_sensor_unit_name",
+            "arguments": "self, unit_name",
+            "returns": null
+          },
+          {
+            "name": "set_sensor_gain",
+            "arguments": "self, gain",
+            "returns": null
+          },
+          {
+            "name": "set_sensor_idx_total_channel_list",
+            "arguments": "self, idx_total_channel_list",
+            "returns": null
+          },
+          {
+            "name": "set_sensor_id",
+            "arguments": "self, id",
+            "returns": null
+          },
+          {
+            "name": "set_sensor_IOMode",
+            "arguments": "self, IOMode",
+            "returns": null
+          },
+          {
+            "name": "set_sensor_manufacturer_id",
+            "arguments": "self, manufacturer_id",
+            "returns": null
+          },
+          {
+            "name": "set_sensor_serial_nr",
+            "arguments": "self, serial_nr",
+            "returns": null
+          },
+          {
+            "name": "set_sensor_product_id",
+            "arguments": "self, product_id",
+            "returns": null
+          },
+          {
+            "name": "set_sensor_offset",
+            "arguments": "self, offset",
+            "returns": null
+          }
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "signal": "sample-set-major interleaved",
+    "sagaImpedance": "one native scalar per active impedance row",
+    "apexImpedance": "sample-set-major real0,imaginary0,real1,imaginary1;metadata order retained",
+    "lslWriterIndependentHash": "2bf4235fa9107d78ee7e3ec7024385d231bca1a970109621f3e430e3b9f12a92"
+  },
+  "conversionBoundaries": [
+    "SampleData is after vendor conversion,including original exponent scaling,optional sensor calibration/masks,format0x0020 bit reinterpretation and overflow-to-zero handling",
+    "Float64 input preserves those Python numbers;it cannot restore information already discarded by upstream conversion",
+    "The LSL outlet uses float32;direct SampleData avoids that additional rounding",
+    "SAGA signal uses get_num_active_channels/get_device_active_channels;APEX signal uses get_num_channels/get_device_channels. Preserve all emitted rows,including disabled APEX rows.",
+    "SAGA scalar impedance source-unit semantics are not established by normal channel-unit labels;keep device-native",
+    "APEX real and imaginary units come from independent metadata fields;the SDK converter discards per-record ChanIdx and retains positional pairs. No restored native tags,magnitude or phase.",
+    "Channel.get_channel_sampling_frequency may differ across aligned sample-set rows;preserve each reported rate",
+    "Receipt time is host provenance;no per-sample timestamps or live/stored provenance is inferred"
+  ],
+  "implementedScope": "Independent owned SampleData snapshots,typed complete metadata/impedance and common host-source handles;no device backend yet",
+  "remaining": [
+    "Physical/current driver/model/firmware/sustained acceptance priority1,last"
+  ],
+  "vendorImported": false,
+  "nativeRuntimeLoaded": false,
+  "binariesBundled": false,
+  "physicalHardware": false,
+  "finalAudit": "evidence/audits/tmsi-final-audit.json"
+}

@@ -2,21 +2,79 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../BRAINALIVE.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/BRAINALIVE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Host-supplied BA_FLEX notifications → decoder/common handle**
 
 Selected frame/source contract implemented. Direct radio, startup and physical acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/eeg/BRAINALIVE.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/BRAINALIVE.md) as `setup`.
 
 ~~~js
-import { brainAliveDevice } from "health-codec/local/brainalive"
+import { createHealthApi } from 'health-codec/api';
+import { brainAliveDevice } from 'health-codec/local/brainalive';
+
+const sensor = brainAliveDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `brainAliveDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getAccelerometer()`, `getGyroscope()`, `getEvents()` |
+| Stream names | `eeg`, `accelerometer`, `gyroscope`, `events` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `start`, `stop`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[integration.json](integration.json) records the codec route and canonical common factory. [Complete guide](../../../BRAINALIVE.md) and [source/fixture audit](../../../safe-eeg-coverage.json) document exact I/O, data units, clock limits, host transport contract and missing direct device setup.
+[integration.json](integration.json) records the codec route and canonical common factory. [Complete guide](../../../docs/eeg/BRAINALIVE.md) and [source/fixture audit](../../../evidence/coverage/safe-eeg-coverage.json) document exact I/O, data units, clock limits, host transport contract and missing direct device setup.
 
 [codec.ts](codec.ts) is the independent bounded parser; [device.ts](device.ts) registers typed common getters. Shared callback/notification ownership stays shared. No vendor native decoder, SDK runtime or Bluetooth discovery is bundled or triggered.
 
@@ -111,4 +169,4 @@ Parsing accepts only8 or220 bytes; arbitrary byte fragments/concatenated notific
 
 The module is worker-safe; an actual worker test decodes and transfers typed buffers. The application chooses where to run its host bridge/decoder or existing DSP worker pipeline. This factory does not silently move native SDK/BLE access into a worker or claim cross-platform browser radio support. There is no native library, vendor package, automatic scan, server or background thread started by import.
 
-The [source/fixture inventory](../../../safe-eeg-coverage.json), [independent Python vectors](../../../tests/fixtures/generate-safe-eeg.py), [focused parser/lifecycle/worker checks](../../../tests/safe-eeg.test.mjs), and [strict declaration/consumer checks](../../../tests/consumer-safe-eeg.ts) document synthetic validation. The source pin is BrainFlow5.23 commit `7994b54b4ee23898456d96446dc7e51ebfa18840`: [driver](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/brainalive/brainalive.cpp) and [layout constants](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/brainalive/inc/brainalive.h). These are references for a new implementation; no native decoder code is vendored. Direct browser/Capacitor GATT setup, verified command acknowledgements, firmware variants, physical validation, sensor logs and unexposed native tools remain future routes.
+The [source/fixture inventory](../../../evidence/coverage/safe-eeg-coverage.json), [independent Python vectors](../../../tests/fixtures/generate-safe-eeg.py), [focused parser/lifecycle/worker checks](../../../tests/safe-eeg.test.mjs), and [strict declaration/consumer checks](../../../tests/consumer-safe-eeg.ts) document synthetic validation. The source pin is BrainFlow5.23 commit `7994b54b4ee23898456d96446dc7e51ebfa18840`: [driver](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/brainalive/brainalive.cpp) and [layout constants](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/brainalive/inc/brainalive.h). These are references for a new implementation; no native decoder code is vendored. Direct browser/Capacitor GATT setup, verified command acknowledgements, firmware variants, physical validation, sensor logs and unexposed native tools remain future routes.

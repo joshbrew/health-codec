@@ -86,5 +86,5 @@ for(const [provider,prefix,file,url]of specs){
  await writeFile(new URL('../src/models/'+provider+'.ts',import.meta.url),`/** Compatibility type entry; canonical models are owned by the integration. */\nexport type * from '../${modelPath.slice(4).replace(/\.ts$/,'.js')}';\n`);
  report.push({provider,prefix,implementation:modelPath,source:file,sourceUrl:url,sourceSha256:createHash('sha256').update(bytes).digest('hex'),models:names.size,responseOperations:duplicateOps.size,unresolvedRefs:[...unresolved],properties:Object.values(schemas).reduce((n,s)=>n+Object.keys(s.properties??{}).length,0)});
 }
-await writeFile(new URL('../model-generation-report.json',import.meta.url),JSON.stringify({generatedAt:'2026-10-21',status:'Expected schema shapes,not live validation or full response runtime validators',providers:report},null,2)+'\n');
+await writeFile(new URL('../evidence/reports/model-generation-report.json',import.meta.url),JSON.stringify({generatedAt:'2026-10-21',status:'Expected schema shapes,not live validation or full response runtime validators',providers:report},null,2)+'\n');
 console.log(JSON.stringify(report.map(({provider,models,responseOperations,unresolvedRefs})=>({provider,models,responseOperations,unresolvedRefs:unresolvedRefs.length}))));

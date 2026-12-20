@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { assertPriorityReached } from './assert-priority-reached.mjs';
 const root = new URL('../../../', import.meta.url), read = async p => JSON.parse(await readFile(new URL(p, root), 'utf8'));
-const a = await read('packages/health-codec/xiaomi-step1-audit.json');
+const a = await read('packages/health-codec/evidence/audits/xiaomi-step1-audit.json');
 assert.equal(a.status, 'in_progress');assert.equal(a.completedSteps, 1);assert.equal(a.totalSteps, 3);assert.equal(a.selectedBaselineComplete, false);assert.equal(a.increments[0].status, 'implemented');assert.equal(a.increments[1].status, 'in_progress');
 assert.deepEqual(a.source, await read('packages/health-codec/src/integrations/xiaomi/source.json'));
 for (const [p, digest] of Object.entries({ ...a.runtimeContractHashes, ...a.sourceManifestHashes })) assert.equal(createHash('sha256').update(await readFile(new URL(p, root))).digest('hex'), digest, p);
@@ -17,5 +17,5 @@ assert.equal(v.installed.offlineTarballInstall, 'passed');assert.deepEqual(v.ins
 assert.equal(v.bundle.bytes, 43200);assert.deepEqual(v.bundle.modules.slice().sort(), ['dist/api/health-store-profile.js', 'dist/api/index.js', 'dist/local/health/index.js', 'dist/local/xiaomi.js']);for (const k of ['otherDeviceProfiles', 'vendorCloud', 'nativeBackends', 'capacitorRuntime']) assert.equal(v.bundle[k], false, k);
 for (const name of ['health-codec-integration-backlog', 'device-coverage-inventory', 'device-api-progress', 'health-codec-typed-unified-progress']) assert.deepEqual((await read('docs/' + name + '.json')).xiaomi_store_work, a);
 const backlog = await read('docs/health-codec-integration-backlog.json');assertPriorityReached(backlog.priority_plan, 10);const target = backlog.priority_plan.priorities.find(p => p.number === 10).targets.find(t => t.id === 'xiaomi');assert.equal(target.increments[0].status, 'implemented');
-const pkg = await read('packages/health-codec/package.json');assert.ok(pkg.exports['./local/xiaomi']);assert.ok(pkg.files.includes('xiaomi-step1-audit.json'));assert.deepEqual(pkg.dependencies ?? {}, {});assert.deepEqual(pkg.optionalDependencies ?? {}, {});
+const pkg = await read('packages/health-codec/package.json');assert.ok(pkg.exports['./local/xiaomi']);assert.ok(pkg.files.includes('evidence/audits/xiaomi-step1-audit.json'));assert.deepEqual(pkg.dependencies ?? {}, {});assert.deepEqual(pkg.optionalDependencies ?? {}, {});
 console.log(JSON.stringify({ priority: 10, target: 'xiaomi', completed: '1/3', checks: 50, physicalXiaomi: false, next: a.next }));

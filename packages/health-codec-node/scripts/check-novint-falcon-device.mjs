@@ -1,6 +1,6 @@
 import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
 import {novintFalconDevice} from '../src/novint-falcon-device.mjs';
-const root=new URL('../../../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8')),a=read('packages/health-codec/novint-falcon-audit.json');
+const root=new URL('../../../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8')),a=read('packages/health-codec/evidence/audits/novint-falcon-audit.json');
 assert.equal(a.completedSteps,4);assert.equal(a.activeStep,null);assert.equal(a.deviceBaselineComplete,true);assert.equal(a.stage3.status,'implemented');assert.equal(a.stage3.factory,'novintFalconDevice');assert.equal(a.stage3.validation.focusedTests,45);assert.equal(a.stage3.validation.actualNodeModuleWorkers,2);assert.equal(a.stage3.validation.installed.optionalBackendsInstalled,false);assert.equal(a.stage3.validation.installed.strictInstalledDeclarations,true);
 for(const b of ['d2xx','usb']){const p=a.stage3.validation.installed.proof[b];assert.equal(p.commonSetupProfileAndGetters,true);assert.equal(p.retainedStartupWithoutReplay,true);assert.equal(p.awaitedObservationPerBatch,true);assert.equal(p.actualProcessExit,true);assert.equal(p.vendorLibraryLoaded,false);assert.equal(p.deviceConnected,false);}
 for(const [p,h] of Object.entries(a.runtimeContractHashes))assert.equal(createHash('sha256').update(fs.readFileSync(new URL(p,root))).digest('hex'),h,p);

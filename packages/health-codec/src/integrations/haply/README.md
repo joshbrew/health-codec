@@ -2,22 +2,159 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../HAPLY-SERVER.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/HAPLY-SERVER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected Inverse3.5 browser/Node socket monitoring**
 
 Native protocol/common/server and offline proofs. Vendor runtime, physical hardware and managed output remain separate.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/HAPLY-SERVER.md) for the accepted values.
+
+`options` uses `HaplyMonitoringOptions { selection, endpointAccess, expectedServiceVersion, url }`.
 
 ~~~js
-import { haplyDevice } from "health-codec/local/haply/device"
-import { haplyEventsDevice } from "health-codec/local/haply/device"
+import { createHealthApi } from 'health-codec/api';
+import { haplyDevice } from 'health-codec/local/haply/device';
+
+const sensor = haplyDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `haplyDevice` |
+| --- | --- |
+| Read once | `getProfile()`, `getDevices()`, `getActivity()` |
+| Stream names | `activity` |
+| Commands | `device.command('status')` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close`, `status`, `profile` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('activity', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Request `status` through the shared command API.
+
+~~~js
+const response = await device.command('status');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>haplyEventsDevice · health-codec/local/haply/device</summary>
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/HAPLY-SERVER.md) for the accepted values.
+
+`options` uses `HaplyEventsOptions { serviceUrl, serviceWideAccess, expectedServiceVersion, url }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { haplyEventsDevice } from 'health-codec/local/haply/device';
+
+const sensor = haplyEventsDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `haplyEventsDevice` |
+| --- | --- |
+| Read once | `getProfile()`, `getEvents()` |
+| Stream names | `events` |
+| Commands | `device.command('status')` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close`, `status`, `profile` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Request `status` through the shared command API.
+
+~~~js
+const response = await device.command('status');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Owned source folder. [integration.json](integration.json) identifies the codec and selected monitoring routes,source files,shared helpers and common factories. [../../../HAPLY-SERVER.md](../../../HAPLY-SERVER.md) documents the completed selected monitoring review and remaining output/runtime gates. [Local setup](../../../HAPLY-MONITORING.md) and [protocol tools](../../../HAPLY.md) remain independently selectable.
+Owned source folder. [integration.json](integration.json) identifies the codec and selected monitoring routes,source files,shared helpers and common factories. [../../../HAPLY-SERVER.md](../../../docs/haptics/HAPLY-SERVER.md) documents the completed selected monitoring review and remaining output/runtime gates. [Local setup](../../../docs/haptics/HAPLY-MONITORING.md) and [protocol tools](../../../docs/haptics/HAPLY.md) remain independently selectable.
 
 No runtime/SDK,WebSocket implementation,native driver or other device is imported here. `source.json` pins the public interface sources and records specification conflicts;native source values are not silently converted.
 
@@ -79,7 +216,7 @@ Add `--sockets` only when desired. It prints the local URL/token once,does not s
 
 | Configuration/grant | Meaning |
 | --- | --- |
-| `device` | Pinned [selected monitoring options](../../../HAPLY-MONITORING.md),without injected functions,signals or callbacks. |
+| `device` | Pinned [selected monitoring options](../../../docs/haptics/HAPLY-MONITORING.md),without injected functions,signals or callbacks. |
 | `events` | Optional independent service-event options,including its own explicit socket and HTTP service root. |
 | audience `endpointAccess:true` | Whole-endpoint inventory/raw response access,including other detected devices. This is broader than a single selected device's projected activity. |
 | audience `serviceWideEvents:true` | Independent global event access,including other sessions/devices. Device access alone does not grant it. |
@@ -124,6 +261,6 @@ The optional server already runs acquisition/decoding in per-session workers;the
 
 Haply permits independent monitoring sessions. No exclusive physical-resource key is invented by default. To impose application exclusivity,set stable `resourceIds.device` and/or `.events`. The returned keys apply within one service. Reusing an ID for aliases keeps it reserved until **every** aliased handle confirms disconnect. The shared server now snapshots resource maps and tracks per-handle reservation generations,so one disconnect or a mutated caller object cannot release another handle's reservation. Missing/forced startup or cleanup retains the optional resource quarantine even after worker termination. A new user or elapsed time is not a release acknowledgement.
 
-These leases are not vendor controller ownership,OS/distributed locks or proof of physical stop. Host applications coordinate independent services and aliases. Native monitoring sends no actuator commands;the existing [control-contract conflicts](../../../HAPLY.md) still prevent a managed force/position executor claim.
+These leases are not vendor controller ownership,OS/distributed locks or proof of physical stop. Host applications coordinate independent services and aliases. Native monitoring sends no actuator commands;the existing [control-contract conflicts](../../../docs/haptics/HAPLY.md) still prevent a managed force/position executor claim.
 
 Validation covers exact audience/target admission,independent scope grants,parallel monitoring,pinned setup,HTTP/socket workers,native-only API exclusion,authorization before egress,shared aliases and real unacknowledged native-socket cleanup. The separate offline HTTP proof installs only `health-codec` and `health-codec-node`,with no workspace links or optional backends. Source-specific runtime and physical acceptance remain explicit gates in `haply-audit.json`.

@@ -2,23 +2,88 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../SYSMEX-CS2500.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/SYSMEX-CS2500.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected US3.01/OUS3.02 reports via serial/TCP**
 
 Native fields/regions, ACK/cursor and worker/HTTP source checks. Actual cable, release and site acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/clinical/SYSMEX-CS2500.md) for the accepted values. Pass the [connection or input settings](../../../docs/clinical/SYSMEX-CS2500.md) as `setup` (`SysmexCs2500Setup`).
+
+`input` uses `SysmexCs2500Options { source, mode }`.
 
 ~~~js
-import { sysmexCs2500Device } from "health-codec/clinical/sysmex-cs2500"
+import { createHealthApi } from 'health-codec/api';
+import { sysmexCs2500Device } from 'health-codec/clinical/sysmex-cs2500';
+
+const sensor = sysmexCs2500Device(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `sysmexCs2500Device` |
+| --- | --- |
+| Read once | `getEvents()` |
+| Stream names | `events` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
 <img src="../../../assets/icons/astm.svg" width="28" height="28" alt="ASTM laboratory protocol">
 
-Owned [route manifest](integration.json) · [US/default and transport guide](../../../SYSMEX-CS2500.md) · [OUS3.02 guide](../../../SYSMEX-CS2500-OUS.md).
+Owned [route manifest](integration.json) · [US/default and transport guide](../../../docs/clinical/SYSMEX-CS2500.md) · [OUS3.02 guide](../../../docs/clinical/SYSMEX-CS2500-OUS.md).
 
 Selected **US3.01 and explicit OUS3.02 / E1394-97** receive-only software profiles are complete3/3. One `sysmexCs2500Device` supplies setup,`getEvents()`,stream and disconnect;`.api.connection().api.port()` retains the exact native port. Serial and accepted plain TCP reuse the canonical ASTM engine with caller-selected source/ACK policy. No backend is required by the core import.
 
@@ -32,11 +97,11 @@ Selected **US3.01 and explicit OUS3.02 / E1394-97** receive-only software profil
 
 <img src="../../../assets/icons/astm.svg" width="28" height="28" alt="ASTM laboratory protocol">
 
-**Selected software baseline: 3/3 complete — source/typed codec,owned native/common feed and final resource audit.** Import `health-codec/clinical/sysmex-cs2500`. [Owned folder](../../../src/integrations/sysmex-cs2500/README.md) · [factual field inventory](../../../src/integrations/sysmex-cs2500/fields.json) · [final audit](../../../sysmex-cs2500-final-audit.json) · [historical feed audit](../../../sysmex-cs2500-feed-audit.json) · [historical codec audit](../../../sysmex-cs2500-audit.json) · [shared ASTM tools](../../../ASTM.md).
+**Selected software baseline: 3/3 complete — source/typed codec,owned native/common feed and final resource audit.** Import `health-codec/clinical/sysmex-cs2500`. [Owned folder](README.md) · [factual field inventory](fields.json) · [final audit](../../../evidence/audits/sysmex-cs2500-final-audit.json) · [historical feed audit](../../../evidence/audits/sysmex-cs2500-feed-audit.json) · [historical codec audit](../../../evidence/audits/sysmex-cs2500-audit.json) · [shared ASTM tools](../../../docs/clinical/ASTM.md).
 
 The source is Sysmex's **CS-2500 ASTM Host Interface Specifications for US, Revision3.01, revised March14,2020**, retrieved from the [current manufacturer library document](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1178774). The library entry was updated July7,2026;that metadata date is not the protocol revision. The 62-page PDF SHA256 is `e6f4e61eceadec1bbe7c1f98217e19df7be6f411dbc92e8f1a3146e871dd9fa6`. Manufacturer PDF,prose and software are not bundled. Only original factual mappings and independent code are shipped.
 
-[Explicit OUS3.02 profile](../../../SYSMEX-CS2500-OUS.md) is also implemented through the same factory and transport engine. US3.01 remains the default;the header cannot select the region. Its separate source/platelet/type/resource receipt is [here](../../../sysmex-cs2500-ous-audit.json).
+[Explicit OUS3.02 profile](../../../docs/clinical/SYSMEX-CS2500-OUS.md) is also implemented through the same factory and transport engine. US3.01 remains the default;the header cannot select the region. Its separate source/platelet/type/resource receipt is [here](../../../evidence/audits/sysmex-cs2500-ous-audit.json).
 
 ## Decode a report
 
@@ -160,7 +225,7 @@ The listener belongs to the host and is never closed implicitly by `acceptTcpPor
 
 The port keeps paused native buffering (default1MiB,max64MiB),bounded packet reads (default64KiB,max16MiB),read/write deadlines and immutable close receipts. Adoption additionally requires native readable high-water mark plus64KiB to fit the configured buffer. `readTimeoutMs:null` leaves idle raw reads untimed;the ASTM whole-report deadline still applies while a report is demanded. TCP write completion means local socket I/O,not peer receipt. Native EOF drains buffered bytes,then reports closure;it does not invent an empty laboratory sample. The exact socket is available at `lab.api.connection().api.port().api.socket()`;an explicitly adopted Socket subtype retains its concrete hints.
 
-[Runnable trusted worker registration](../../../../health-codec-node/examples/sysmex-cs2500-devices.mjs) reads only `HEALTH_CODEC_LAB_BIND`,`HEALTH_CODEC_LAB_PORT`,`HEALTH_CODEC_LAB_PEER`. Start it with `startHealthDemoWorker({moduleUrl,ownerId,deviceIds:['lab'],allowedOrigins:[],sockets:false})`;the existing `connectHealthServer(url,{token})` client then starts `lab` and calls the same `getEvents()`. The example explicitly ACKs **memory receipt only**;replace its `acceptFrame` with your host journal/capacity policy. Authentication grants own source attribution;remote setup cannot retarget the listener,peer,owner,ACK policy or source profile. The listener/receiver/HTTP work runs in the existing workers. See [SERVER.md](../../../SERVER.md) for grants and request/cleanup budgets.
+[Runnable trusted worker registration](../../../../health-codec-node/examples/sysmex-cs2500-devices.mjs) reads only `HEALTH_CODEC_LAB_BIND`,`HEALTH_CODEC_LAB_PORT`,`HEALTH_CODEC_LAB_PEER`. Start it with `startHealthDemoWorker({moduleUrl,ownerId,deviceIds:['lab'],allowedOrigins:[],sockets:false})`;the existing `connectHealthServer(url,{token})` client then starts `lab` and calls the same `getEvents()`. The example explicitly ACKs **memory receipt only**;replace its `acceptFrame` with your host journal/capacity policy. Authentication grants own source attribution;remote setup cannot retarget the listener,peer,owner,ACK policy or source profile. The listener/receiver/HTTP work runs in the existing workers. See [SERVER.md](../../../docs/api/SERVER.md) for grants and request/cleanup budgets.
 
 No background ACK service is installed. Advance reads/stream promptly enough for the IPU's own timing,including consumer callback pauses. Frame ACK precedes application projection and confirms the host policy at that layer;it does not confirm a clinical result or attachment acquisition.
 
@@ -191,8 +256,8 @@ PNG/CSV reference values keep their escaped source strings. The library does not
 | Route/version | Current state |
 | --- | --- |
 | CS-2500 US3.01,E1394-97,CR-terminated,ISO8859-1 | Selected software baseline3/3 complete:typed codec,owned authorized serial/native TCP feed,common/native cursor,worker HTTP and final resource audit with synthetic sources. |
-| CS-2500 OUS3.02 | [Explicit separately audited OUS3.02 profile](../../../SYSMEX-CS2500-OUS.md) implemented3/3 through the shared engine. |
-| CN-3000/6000/3500/6500 Rev9.03 | [Separate CN codec step1/3](../../../SYSMEX-CN.md) implemented;its own130field inventory and native result/comment views. Live feed/reference/final audit next. |
+| CS-2500 OUS3.02 | [Explicit separately audited OUS3.02 profile](../../../docs/clinical/SYSMEX-CS2500-OUS.md) implemented3/3 through the shared engine. |
+| CN-3000/6000/3500/6500 Rev9.03 | [Separate CN codec step1/3](../../../docs/clinical/SYSMEX-CN.md) implemented;its own130field inventory and native result/comment views. Live feed/reference/final audit next. |
 | CS-2500 E1394-95/version1 or no record CR | Not implemented. Do not reuse this application decoder without the selected record contract. |
 | Shift-JIS,GB2312-80,Windows1251 IPU text | Outside selected text contract. Byte preservation is not text-encoding compatibility;Shift-JIS can include delimiter-valued bytes. |
 | Order/re-analysis downloads,commands,calibration/assay changes | Not implemented. The parser only observes native inquiry/request fields. |

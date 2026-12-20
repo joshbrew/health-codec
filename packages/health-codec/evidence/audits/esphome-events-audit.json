@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "priority": 10,
+  "candidate": "esphome",
+  "status": "in_progress",
+  "selectedBaselineComplete": false,
+  "completedSteps": 2,
+  "totalSteps": 4,
+  "scope": "ESPHome step2/4 implemented:independent owned fetch/SSE selected state for23 typed native entity kinds,initial configuration/uptime pings,sorting and opt-in raw logs. Strict incremental UTF8 SSE parsing preserves native raw blocks,id inheritance/retry hints/receipt clocks;no reconnect,cursor,initial-state completion marker or fake history. Separate latest/detail caches,first-state getters,pre-credit callback filters and canonical common streams preserve native null/zero/string/units/omissions. Bounded chunks/frame/cache/callbacks,task yielding,startup/idle deadlines and idempotent owned close.51 new plus47 current-read focused checks,strict306 factory hints,actual Node/browser-worker SSE peers,authenticated worker and offline core-only proof. Live43,418bytes/four selected modules;GET23,796bytes/three. No TCP/Noise,MQTT,SDK,server/firmware or other backend forced. Native API and final review remain;actual devices/deployment priority1,last.",
+  "increments": [
+    {
+      "id": "esphome-web-current",
+      "name": "Current web entity reads,metadata,typed native/common APIs and owned HTTP lifecycle",
+      "status": "implemented"
+    },
+    {
+      "id": "esphome-web-events",
+      "name": "Web SSE/state/config-ping/log transport and bounded callbacks",
+      "status": "implemented"
+    },
+    {
+      "id": "esphome-native-api",
+      "name": "Independently optional native TCP/Noise/protobuf data/API route",
+      "status": "queued"
+    },
+    {
+      "id": "esphome-final-review",
+      "name": "Final source/model/permission/setup/backend review",
+      "status": "queued"
+    }
+  ],
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "esphome",
+    "contractVersion": "2026.10.1",
+    "scope": "Step1/4:independent selected read-only current web entity API.23 typed native domains. No SSE/logs,TCP/Noise,MQTT,firmware control or physical-device support inferred.",
+    "sources": [
+      {
+        "role": "Official public web GET/SSE and current exact-name/sub-device identifiers",
+        "url": "https://esphome.io/web-api/"
+      },
+      {
+        "role": "Web enablement,authentication,CORS/allowed_origins/private-network and logger settings",
+        "url": "https://esphome.io/components/web_server/"
+      },
+      {
+        "role": "Pinned native web domain serializers,exact routes,metadata and JSON type/omission semantics",
+        "url": "https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/web_server/web_server.cpp",
+        "ref": "2026.10.1"
+      },
+      {
+        "role": "Pinned domain/entity/sub-device matching and native web structures",
+        "url": "https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/web_server/web_server.h",
+        "ref": "2026.10.1"
+      },
+      {
+        "role": "Pinned current web auth defaults and deployment validation",
+        "url": "https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/web_server/__init__.py",
+        "ref": "2026.10.1"
+      },
+      {
+        "role": "Pinned web authentication middleware and Basic/Digest selection",
+        "url": "https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/web_server_base/web_server_base.h",
+        "ref": "2026.10.1"
+      },
+      {
+        "role": "Pinned native light capability/color/effect JSON fields",
+        "url": "https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/light/light_json_schema.cpp",
+        "ref": "2026.10.1"
+      },
+      {
+        "role": "Native TCP/Noise framing research only;not implemented in this increment",
+        "url": "https://developers.esphome.io/architecture/api/protocol_details/"
+      },
+      {
+        "role": "Upstream split source licensing",
+        "url": "https://github.com/esphome/esphome/blob/2026.10.1/LICENSE",
+        "ref": "2026.10.1"
+      }
+    ],
+    "domains": [
+      "sensor",
+      "binary_sensor",
+      "text_sensor",
+      "switch",
+      "button",
+      "fan",
+      "light",
+      "cover",
+      "number",
+      "date",
+      "time",
+      "datetime",
+      "text",
+      "select",
+      "climate",
+      "lock",
+      "valve",
+      "alarm_control_panel",
+      "water_heater",
+      "infrared",
+      "radio_frequency",
+      "event",
+      "update"
+    ],
+    "contractNotes": [
+      "Current domain/entity-name or domain/sub-device-name/entity-name IDs;exact UTF8 names encoded per path segment,no legacy object-ID adapter",
+      "All own requests are GET with no action segments,POST,OTA or node configuration",
+      "Sensor numeric/null values differ from number/climate formatted strings;stateless buttons lack state/value",
+      "Native units/metadata are optional and never inherited from another response",
+      "Date/time/datetime strings lack an asserted timezone;host receipt is separate,no acquisition clock manufactured",
+      "Unknown native extensions remain in owned bytes/text/parsed raw;schema trees are frozen",
+      "Exact selected identity/domain/name/device response fences;these are not authentication of hardware or a patient",
+      "Host explicit auth header/provider;one bounded401 challenge opportunity,no Digest implementation/SDK or implicit downgrade",
+      "Web CORS and optional private-network settings must match the actual host deployment"
+    ],
+    "distribution": {
+      "independentImplementation": true,
+      "upstreamSourceBundled": false,
+      "firmwareBundled": false,
+      "requiredThirdPartyRuntime": false,
+      "sseBackendForced": false,
+      "nativeTcpNoiseForced": false,
+      "sourceLicenses": {
+        "cppRuntime": "GPLv3",
+        "pythonOther": "MIT"
+      }
+    },
+    "remaining": [
+      "Step2 selected web SSE/state/ping/log transport and callback lifecycle",
+      "Step3 independently optional native TCP/Noise/protobuf data/API access",
+      "Step4 final source/model/permission/setup/backend review",
+      "Physical ESPHome/configured sensors/firmware/auth/TLS/CORS/private-network/throughput acceptance priority1,last"
+    ]
+  },
+  "contract": {
+    "all23NativeReadKinds": true,
+    "exactNameSubdeviceSelectors": true,
+    "noLegacyAliases": true,
+    "typedSpecificDomainOutputs": true,
+    "immutableSchemaTree": true,
+    "rawOwnedBytesTextJson": true,
+    "noInheritedUnitsOrClocks": true,
+    "nativeNullZeroBooleanStrings": true,
+    "hostAuthorizationProvider": true,
+    "bounded401Opportunity": true,
+    "noCookiesRedirectsOrActuation": true,
+    "boundedOwnedHttpLifecycle": true,
+    "lateCredentialsAndResponseFenced": true,
+    "canonicalCommonApi": true,
+    "optionalBackend": true,
+    "sseImplemented": true,
+    "nativeTcpNoiseImplemented": false,
+    "mqttImplemented": false,
+    "physicalEsphome": false,
+    "typedNativeStreamEvents": true,
+    "configurationReadinessNotEntityCompletion": true,
+    "metadataSeparateFromLatest": true,
+    "logsExplicitOptIn": true,
+    "strictIncrementalSse": true,
+    "nativeIdRetryHintsOnly": true,
+    "noAutomaticReconnectOrReplay": true,
+    "boundedCacheChunksAndCallbackCredits": true,
+    "preCreditFiltering": true,
+    "taskYieldsForTimers": true,
+    "boundedOwnedSseCleanup": true,
+    "canonicalCommonStreams": true
+  },
+  "validation": {
+    "totalTests": 98,
+    "nativeDomainExamples": 23,
+    "strictConsumerHints": true,
+    "commonFactoryBindings": 306,
+    "network": {
+      "node": {
+        "all23NativeReadKinds": true,
+        "exactNameSubdeviceSelectors": true,
+        "nativeZeroNullBooleanString": true,
+        "noInheritedUnitsOrClocks": true,
+        "ownedBytesAndSource": true,
+        "setupGuideAndCommonGetters": true,
+        "noImplicitPollingOrActuation": true,
+        "boundedOwnedCleanup": true,
+        "actualHttp": true,
+        "optionalBackendInstalled": false,
+        "physicalEsphome": false
+      },
+      "browser": {
+        "all23NativeReadKinds": true,
+        "exactNameSubdeviceSelectors": true,
+        "nativeZeroNullBooleanString": true,
+        "noInheritedUnitsOrClocks": true,
+        "ownedBytesAndSource": true,
+        "setupGuideAndCommonGetters": true,
+        "noImplicitPollingOrActuation": true,
+        "boundedOwnedCleanup": true,
+        "actualHttp": true,
+        "optionalBackendInstalled": false,
+        "physicalEsphome": false,
+        "actualModuleWorker": true
+      },
+      "actualLoopbackHttp": true,
+      "readOnly58Gets": true,
+      "noCookieForwarding": true,
+      "basicHeaderSupplied": true,
+      "testProtocolPeerOnly": true,
+      "physicalEsphome": false
+    },
+    "http": {
+      "authenticatedWorkerHttp": true,
+      "unauthorizedRejected": true,
+      "currentAndProfileNativeKinds": true,
+      "originalWireBytesAndSource": true,
+      "unlistedActuationDenied": true,
+      "cleanClose": true,
+      "physicalEsphome": false
+    },
+    "bundle": {
+      "bytes": 23796,
+      "modules": [
+        "dist/local/esphome/error.js",
+        "dist/api/index.js",
+        "dist/local/esphome/web.js"
+      ],
+      "nativeTcpNoise": false,
+      "sse": false,
+      "mqtt": false,
+      "otherIntegrations": false,
+      "nativeBackend": false
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "all23NativeReadKinds": true,
+        "exactNameSubdeviceSelectors": true,
+        "nativeZeroNullBooleanString": true,
+        "noInheritedUnitsOrClocks": true,
+        "ownedBytesAndSource": true,
+        "setupGuideAndCommonGetters": true,
+        "noImplicitPollingOrActuation": true,
+        "boundedOwnedCleanup": true,
+        "actualHttp": false,
+        "optionalBackendInstalled": false,
+        "physicalEsphome": false,
+        "strictInstalledDeclarations": true
+      }
+    },
+    "events": {
+      "focusedTests": 51,
+      "nativeDomainExamples": 23,
+      "strictConsumerHints": true,
+      "network": {
+        "node": {
+          "all23NativeStreamKinds": true,
+          "currentFormatSelectors": true,
+          "nativeNullZeroAndRawLogs": true,
+          "separateMetadataAndNativeClocks": true,
+          "ownedBytesAndSource": true,
+          "commonCachedGettersAndAwaitedCallbacks": true,
+          "noPollingReconnectOrActuation": true,
+          "boundedOwnedCleanup": true,
+          "actualHttp": true,
+          "optionalBackendsInstalled": false,
+          "physicalEsphome": false
+        },
+        "browser": {
+          "all23NativeStreamKinds": true,
+          "currentFormatSelectors": true,
+          "nativeNullZeroAndRawLogs": true,
+          "separateMetadataAndNativeClocks": true,
+          "ownedBytesAndSource": true,
+          "commonCachedGettersAndAwaitedCallbacks": true,
+          "noPollingReconnectOrActuation": true,
+          "boundedOwnedCleanup": true,
+          "actualHttp": true,
+          "optionalBackendsInstalled": false,
+          "physicalEsphome": false,
+          "actualModuleWorker": true
+        },
+        "actualLoopbackSse": true,
+        "requests": 4,
+        "ownedStreamsClosed": 4,
+        "noCookieForwarding": true,
+        "hostAuthorization": true,
+        "testProtocolPeerOnly": true,
+        "physicalEsphome": false
+      },
+      "bundle": {
+        "bytes": 43418,
+        "modules": [
+          "dist/local/esphome/error.js",
+          "dist/api/index.js",
+          "dist/api/local.js",
+          "dist/local/esphome/events.js"
+        ],
+        "nativeTcpNoise": false,
+        "webGetClient": false,
+        "mqtt": false,
+        "otherIntegrations": false,
+        "nativeBackend": false
+      },
+      "http": {
+        "authenticatedWorkerHttp": true,
+        "unauthorizedRejected": true,
+        "currentAndLiveCacheNativeKinds": true,
+        "originalWireBytesAndSource": true,
+        "separateMetadata": true,
+        "unlistedActuationDenied": true,
+        "cleanClose": true,
+        "physicalEsphome": false
+      },
+      "installed": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "proof": {
+          "all23NativeStreamKinds": true,
+          "currentFormatSelectors": true,
+          "nativeNullZeroAndRawLogs": true,
+          "separateMetadataAndNativeClocks": true,
+          "ownedBytesAndSource": true,
+          "commonCachedGettersAndAwaitedCallbacks": true,
+          "noPollingReconnectOrActuation": true,
+          "boundedOwnedCleanup": true,
+          "actualHttp": false,
+          "optionalBackendsInstalled": false,
+          "physicalEsphome": false,
+          "strictInstalledDeclarations": true
+        }
+      }
+    }
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/integrations/esphome/web-schema.ts": "7bd48e4bc90d1a68c2118649d4e901a291807872584aac03d86f8cf04e1bf3fe",
+    "packages/health-codec/src/integrations/esphome/web-types.ts": "da466089b4b22394db7b6e49dd570ee92311011b42baf4c369c15c4f4bf5ba92",
+    "packages/health-codec/src/integrations/esphome/web-codec.ts": "e39386dfb02eab6fb6b508ee98e1a6e8ff02b3559431024dc9f0b294395cfee9",
+    "packages/health-codec/src/integrations/esphome/web-client.ts": "8d14b8e999228e75a21ae2f77cbc7f0efdab3db98e42517c2e64d5743ee00746",
+    "packages/health-codec/src/integrations/esphome/web-device.ts": "3511b97a861695b4d46049d173bb93d6e2cd624aa27b59019367a06639b1efb6",
+    "packages/health-codec/src/local/esphome/web.ts": "31e154718b43e6ba09cac401cdd03b5321787ee11155312a0954ec4ff052af56",
+    "packages/health-codec/src/integrations/esphome/event-types.ts": "e12945b81fbcb835d8056519c124a329d0706f0f0f6a8c876daf0a23acf25412",
+    "packages/health-codec/src/integrations/esphome/sse.ts": "d0c86357fadce690a4f5ab79c5699342a3651e596f5f122578f2e8f7eb7ecde8",
+    "packages/health-codec/src/integrations/esphome/events.ts": "189010b0d765330dceda71d9c690f71970bd2c36410f679321ae9d5190e7baa2",
+    "packages/health-codec/src/integrations/esphome/event-device.ts": "10bdc359141bd4bbec5e45cda60f92c1874060ee4b1a65ed54cc71dcfd920ab0",
+    "packages/health-codec/src/local/esphome/events.ts": "8213a985d949d6050b41ca8e606281f808153abbf9463176050c01b45d6130fb"
+  },
+  "reusedRuntimeHashes": {
+    "packages/health-codec/src/api/index.ts": "18a98bba266202413b3e3370bd1dbcc154c6397e8f276c4cae944e489bed02ab",
+    "packages/health-codec/src/api/types.ts": "30f808a9b0431ab1acc350782bbfb40a15367027630ac5eea8d48f672a13d428",
+    "packages/health-codec/src/api/callback.ts": "0c1180e3f7eb46efedd4e214680ae6a859f41a4cf594a78aa1554f478032c5cc"
+  },
+  "sourceManifestHashes": {
+    "packages/health-codec/src/integrations/esphome/integration.json": "05db90c614fd3c57c85db8529c706e7fa84eb518a80423ef25f2fd35d02c4507",
+    "packages/health-codec/src/integrations/esphome/source.json": "29efde7c82152a5ac55bbc0c9f951d2e60653705fac2e655d2d7213eb723cafe",
+    "packages/health-codec/src/integrations/esphome/event-source.json": "20804a3011bb7df80da24ab06182366c8d696e7150e02e949c3beb388fed582f"
+  },
+  "implementationRefs": [
+    "packages/health-codec/docs/environment/ESPHOME.md",
+    "packages/health-codec/src/local/esphome/web.ts",
+    "packages/health-codec/src/integrations/esphome/integration.json",
+    "packages/health-codec/src/integrations/esphome/source.json",
+    "packages/health-codec/src/integrations/esphome/NOTICE",
+    "packages/health-codec/tests/esphome-web.test.mjs",
+    "packages/health-codec/tests/consumer-esphome-web.ts",
+    "packages/health-codec/scripts/check-esphome-web-network.mjs",
+    "packages/health-codec/scripts/check-esphome-web-http.mjs",
+    "packages/health-codec/src/local/esphome/events.ts",
+    "packages/health-codec/src/integrations/esphome/event-source.json",
+    "packages/health-codec/tests/esphome-events.test.mjs",
+    "packages/health-codec/tests/consumer-esphome-events.ts",
+    "packages/health-codec/scripts/check-esphome-events-network.mjs",
+    "packages/health-codec/scripts/check-esphome-events-http.mjs",
+    "packages/health-codec/scripts/check-esphome-events-installed.mjs",
+    "packages/health-codec/scripts/check-esphome-events-bundle.mjs"
+  ],
+  "next": "Priority10 / ESPHome step3:independently optional native TCP/Noise/protobuf API/data access;physical/accounts priority1,last.",
+  "eventSource": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "esphome",
+    "contractVersion": "2026.10.1",
+    "scope": "Step2/4:independent selected read-only fetch/SSE state/configuration-ping/sorting and opt-in raw logs;23 current native entity schemas shared with owned web codec. No TCP/Noise,firmware control or physical acceptance inferred.",
+    "sources": [
+      {
+        "role": "Official web API events and current entity identifiers",
+        "url": "https://esphome.io/web-api/"
+      },
+      {
+        "role": "Pinned initial full configuration,state-detail-to-state rewrite,periodic uptime pings,sorting groups and raw logger message serialization",
+        "url": "https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/web_server/web_server.cpp",
+        "ref": "2026.10.1"
+      },
+      {
+        "role": "Pinned IDF SSE event/data/id/retry framing and logger wire behavior",
+        "url": "https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/web_server_idf/web_server_idf.cpp",
+        "ref": "2026.10.1"
+      },
+      {
+        "role": "Enablement,authentication,expose_log,CORS/private-network configuration",
+        "url": "https://esphome.io/components/web_server/"
+      },
+      {
+        "role": "UTF8/BOM,CR/LF,field parsing,data joining,id inheritance and EOF semantics",
+        "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html#parsing-an-event-stream"
+      }
+    ],
+    "contractNotes": [
+      "One GET /events fetch;no EventSource,automatic reconnect,Last-Event-ID,retry scheduler or replay archive",
+      "Initial ping carries title/comment/ota/log/lang/uptime;later ping carries native uptime seconds. Ready is configuration receipt,not completion of selected initial states",
+      "Firmware state_detail_all is rewritten to state on the wire;no separate detail event or initial-state-complete marker is invented",
+      "Current state IDs use exact domain/name or domain/device/name;23 native domain schemas and selectors remain shared,not copied",
+      "Native IDs may be repeated millis counters;retry is only a hint. No unique event cursor,UTC or resume support is inferred",
+      "Detail metadata is retained separately from latest state;no unit/name fields merged into state-only raw payloads",
+      "sorting_group carries name and numeric sorting_weight;log is raw text including ANSI/multiline content,with no separate native level/tag field",
+      "Client selection and includeLogs filter cache/delivery only;firmware still sends its exposed stream. They are not server-side permissions or network redaction",
+      "Logs default off,no log archive. Unknown events ignored unless opted in. No invented waveform rate or medical semantics from scalar values",
+      "Strict UTF8 decoding rejects invalid native bytes rather than replacement;owned raw complete frame retains BOM/comments/line endings/unknown fields",
+      "One bounded grown frame buffer,owned bounded reader chunks,bounded expanded selected cache and asynchronous callback credits;periodic task yields preserve timers",
+      "One pinned host authorization challenge,credential/config startup deadline,idle deadline and bounded idempotent close;late host results cannot reopen acquisition"
+    ],
+    "distribution": {
+      "independentImplementation": true,
+      "upstreamSourceBundled": false,
+      "firmwareBundled": false,
+      "requiredThirdPartyRuntime": false,
+      "nativeTcpNoiseForced": false,
+      "webGetClientForced": false
+    },
+    "remaining": [
+      "Step3 independently optional native TCP/Noise/protobuf data/API access",
+      "Step4 final source/model/permission/setup/backend review",
+      "Physical ESPHome/configured sensors/firmware/auth/TLS/CORS/private-network/sustained-throughput acceptance priority1,last"
+    ]
+  },
+  "previousAudit": "packages/health-codec/evidence/audits/esphome-web-audit.json",
+  "remaining": [
+    "Step3 independently optional native TCP/Noise/protobuf data/API access",
+    "Step4 final source/model/permission/setup/backend review",
+    "Physical ESPHome/configured sensors/firmware/auth/TLS/CORS/private-network/sustained-throughput acceptance priority1,last"
+  ]
+}

@@ -26,9 +26,9 @@ Focused ultrasound data,planning/simulation,and energy-delivery commands have di
 
 ## Available foundations
 
-- [us4us/ARRUS host-output RF/IQ](../packages/health-codec/ARRUS.md): implemented host-output bridge;not a new vendor hardware driver or control acceptance.
-- [OpenIGTLink/PLUS](../packages/health-codec/OPENIGTLINK.md): implemented generic image/transform reader;PLUS vendor adapters are externally managed.
-- [DICOMweb](../packages/health-codec/DICOMWEB.md): implemented native object/frame/metadata reads;does not establish vendor procedure/control exports.
+- [us4us/ARRUS host-output RF/IQ](../packages/health-codec/docs/imaging/ARRUS.md): implemented host-output bridge;not a new vendor hardware driver or control acceptance.
+- [OpenIGTLink/PLUS](../packages/health-codec/docs/imaging/OPENIGTLINK.md): implemented generic image/transform reader;PLUS vendor adapters are externally managed.
+- [DICOMweb](../packages/health-codec/docs/imaging/DICOMWEB.md): implemented native object/frame/metadata reads;does not establish vendor procedure/control exports.
 
 ## Integration rules
 

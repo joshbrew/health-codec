@@ -2,21 +2,96 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../TESLASUIT.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/TESLASUIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Supplied host raw/native data, codec/common/server**
 
 Synthetic host and bounded lifecycle checks. Approved native SDK ABI/runtime, real suit and output acceptance remain gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+For the experimental Node SDK binding install koffi@3.3.3 and provide the approved vendor runtime.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/TESLASUIT.md) for the accepted values.
+
+`options` uses `TeslasuitDeviceOptions { host, streams, sourceId, selection, expectedSdkVersion }`.
 
 ~~~js
-import { teslasuitDevice } from "health-codec/local/teslasuit"
+import { createHealthApi } from 'health-codec/api';
+import { teslasuitDevice } from 'health-codec/local/teslasuit';
+
+const sensor = teslasuitDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `teslasuitDevice` |
+| --- | --- |
+| Read once | `getEmg()`, `getHeartRate()`, `getHrv()`, `getPpg()`, `getAccelerometer()`, `getGyroscope()`, `getMagnetometer()`, `getActivity()`, `getBodyComposition()`, `getEvents()`, `getProfile()` |
+| Stream names | `events`, `activity`, `accelerometer`, `gyroscope`, `magnetometer`, `ppg`, `heartRate`, `hrv`, `emg`, `bodyComposition` |
+| Commands | `device.command('status')` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Request `status` through the shared command API.
+
+~~~js
+const response = await device.command('status');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[Complete setup,field schemas,getters,native tools,ownership and remaining stages](../../../TESLASUIT.md).
+[Complete setup,field schemas,getters,native tools,ownership and remaining stages](../../../docs/haptics/TESLASUIT.md).
 
 integration.json owns route/common-handle pointers. source.json pins vendor web references and separates software status from statusCodes. types.ts/schema.ts/reader.ts/catalog.ts own14 native copied records and138 C declarations. device-types.ts owns the authored nine-family native getter aggregation. device-validation.ts validates native availability/counts and stream ownership without copying sample subtrees. device.ts owns canonical teslasuitDevice over the shared callback bridge/private native-record snapshot engine.
 
@@ -78,7 +153,7 @@ The controller queries initialized existence/loop/duration before playback,retai
 
 Owner close and actual parent IPC loss clean up output before closing the device/SDK. Receipts preserve original statuses,initialized scalar outputs,typed native inputs and separate stop/remove evidence. Every receipt keeps `vendorValidated:false,physicalConfirmation:'not-reported'`;a JS force-hold watchdog and successful SDK stop cannot certify physical cessation. No calibration or clinical limit is inferred. Forty-two focused synthetic native cases plus36 owner/33 callback/8 binding checks pass,including late activation,cancellation,mutable native inputs,stop failures,core receipt copying and real IPC disconnect. [Profiles,limits,cleanup and full typed I/O](../../../../health-codec-node/src/integrations/teslasuit/README.md#optional-finite-output-profiles).
 
-Eight focused tests against an original MSVC x64 synthetic DLL cover138 symbol bindings,14 compiler record sizes,49 field offsets,19 rejected argument cases,exact64-bit extrema,negative zero,hash checks and process isolation. **This proves internal compiler agreement,not Teslasuit ABI compatibility.** The SDK is unavailable and the user requested an estimate;all metadata reports `vendorValidated:false`. Installed header packing/widths/calling conventions and callback drain/cleanup still require vendor validation. See the [Node setup,I/O and limitations guide](../../../../health-codec-node/src/integrations/teslasuit/README.md) and [native source audit](../../../src/integrations/teslasuit/native-source.json).
+Eight focused tests against an original MSVC x64 synthetic DLL cover138 symbol bindings,14 compiler record sizes,49 field offsets,19 rejected argument cases,exact64-bit extrema,negative zero,hash checks and process isolation. **This proves internal compiler agreement,not Teslasuit ABI compatibility.** The SDK is unavailable and the user requested an estimate;all metadata reports `vendorValidated:false`. Installed header packing/widths/calling conventions and callback drain/cleanup still require vendor validation. See the [Node setup,I/O and limitations guide](../../../../health-codec-node/src/integrations/teslasuit/README.md) and [native source audit](native-source.json).
 
 ## Records and complete source fields
 
@@ -267,7 +342,7 @@ Only optional `{signal}` is accepted by common setup and sensor queries;native i
 
 `command('status')` is the sole common command. It uses the reserved lane independently of an occupied sensor read and returns the cached descriptor,`closed`,latest device event,sanitized failure,cleanup receipt and counters. A terminal native event is retained there even when immediate source shutdown clears the delivery queue. Status is available after successful setup until common disconnect invalidates the generation. No native query/output or sensor cache is created by reading it. Failed setup has no ready command context;its checked native cleanup remains available locally under `.api.lastCloseResult` for later server supervision.
 
-The complete structural contracts and editor hints are defined in [device-types.ts](../../../src/integrations/teslasuit/device-types.ts);[device-validation.ts](../../../src/integrations/teslasuit/device-validation.ts) owns the availability/count/ownership validation. These are the single authored host formats,not alternate wrappers around a second provider schema.
+The complete structural contracts and editor hints are defined in [device-types.ts](device-types.ts);[device-validation.ts](device-validation.ts) owns the availability/count/ownership validation. These are the single authored host formats,not alternate wrappers around a second provider schema.
 
 The native provider's idempotent `close()` reports this authored receipt:
 

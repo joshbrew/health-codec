@@ -2,29 +2,145 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../IHEALTH.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/IHEALTH.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **OpenAPI v2 cloud and selected supplied mobile SDK**
 
 BP3L/BP5S/HS2/PO3 and cloud contracts checked. Host SDK, native platform, device and account acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/home-health/IHEALTH.md) for grants and query limits.
+
+Pass `clientId`, `clientSecret`, `redirectUri`, `sc`, `sv`, `accessToken`, `providerUserId`, `apiNames`, `request`, `authorizeRead` in `clientOptions`. Supply the HTTP request function from your host.
 
 ~~~js
-import { iHealthDevice } from "health-codec/api/sources"
-import { iHealthSdkDevice } from "health-codec/local/ihealth"
+import { createHealthApi } from 'health-codec/api';
+import { iHealthDevice } from 'health-codec/api/sources/ihealth';
+import { createIHealthDataClient } from 'health-codec/cloud/ihealth';
+
+const client = createIHealthDataClient(clientOptions);
+const sensor = iHealthDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getBloodPressure();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `iHealthDevice` |
+| --- | --- |
+| Read once | `getBloodPressure()`, `getWeight()`, `getGlucose()`, `getOxygenSaturation()`, `getActivity()`, `getSleep()`, `getNutrition()`, `getTemperature()`, `getHeartRate()`, `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `measurements`, `pages`, `profile` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  bloodPressure: undefined,
+  weight: undefined,
+});
+
+console.log(batch.results.bloodPressure);
+console.log(batch.results.weight);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>iHealthSdkDevice · health-codec/local/ihealth</summary>
+
+Supply `model`, `input` when creating the driver. See the [driver guide](../../../docs/home-health/IHEALTH.md) for the accepted values. Include `targetUserId`, `connectionId` in `setup` (`IHealthSdkSetup`).
+
+`model` uses `IHealthSdkModel`. `input` uses `IHealthSdkDeviceOptions { deviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { iHealthSdkDevice } from 'health-codec/local/ihealth';
+
+const sensor = iHealthSdkDevice(model, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `iHealthSdkDevice` |
+| --- | --- |
+| Read once | `getEvents()` |
+| Stream names | `events` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `getDeviceInfo`, `startMeasurement`, `getBattery`, `begin`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Integration ID: `ihealth`. [Full guide](../../../IHEALTH.md). [Machine-readable routes](integration.json).
+Integration ID: `ihealth`. [Full guide](../../../docs/home-health/IHEALTH.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | Selected BP3L/BP5S/HS2/PO3 native SDK | implemented with injected Android/iOS bindings;physical acceptance pending | [client](native/client.ts), [types](native/types.ts), [runtime](native/runtime.ts), [codec](native/codec.ts), [device](native/device.ts) | `health-codec/local/ihealth` |
 | Global OpenAPI V2 user cloud | implemented:ten measurement lists,profile,OAuth helpers and explicit unbinding | [client.ts](cloud/client.ts), [expected types](cloud/types.ts), [device.ts](device.ts) | `health-codec/cloud/ihealth` |
 
-Common handle: `iHealthDevice` from `health-codec/api/sources`. Native tools use `.api`;native records/units/source clocks and credential-stripped page envelopes accompany familiar getters. Per-user ownership,grants,SC/SV and per-request host authorization are explicit. No automatic polling,regional fallback,SDK dependency or binary download. The selected mobile SDK adapter uses `iHealthSdkDevice` from `health-codec/local/ihealth`;[native guide](../../../IHEALTH-NATIVE.md). Android license and iOS permission/build requirements differ;other models and broader concurrency remain follow-ups. See the guide for the exact access and acceptance boundaries.
+Common handle: `iHealthDevice` from `health-codec/api/sources`. Native tools use `.api`;native records/units/source clocks and credential-stripped page envelopes accompany familiar getters. Per-user ownership,grants,SC/SV and per-request host authorization are explicit. No automatic polling,regional fallback,SDK dependency or binary download. The selected mobile SDK adapter uses `iHealthSdkDevice` from `health-codec/local/ihealth`;[native guide](../../../docs/home-health/IHEALTH-NATIVE.md). Android license and iOS permission/build requirements differ;other models and broader concurrency remain follow-ups. See the guide for the exact access and acceptance boundaries.
 
 <!-- generated driver guide -->
 
@@ -40,7 +156,7 @@ import {
   parseIHealthApiNames,
 } from 'health-codec/cloud/ihealth';
 import { createHealthApi } from 'health-codec/api';
-import { iHealthDevice } from 'health-codec/api/sources';
+import { iHealthDevice } from 'health-codec/api/sources/ihealth';
 
 // grant is from your server's completed OAuth flow,stored under a verified account.
 const native = createIHealthDataClient({
@@ -164,12 +280,12 @@ For polling,run the client in your host's authorized per-account jobs with saved
 
 ## Separate local SDK route
 
-The selected BP3L,BP5S,HS2 and PO3 native SDK baseline is now implemented in the optional `health-codec/local/ihealth` entry. It supplies model-specific common getters,live waves/results/history/metadata,explicit platform side effects and bounded ownership/cleanup over a host-linked SDK. See [the full native guide](../../../IHEALTH-NATIVE.md). No browser-native proprietary GATT codec or SDK binary is included.
+The selected BP3L,BP5S,HS2 and PO3 native SDK baseline is now implemented in the optional `health-codec/local/ihealth` entry. It supplies model-specific common getters,live waves/results/history/metadata,explicit platform side effects and bounded ownership/cleanup over a host-linked SDK. See [the full native guide](../../../docs/home-health/IHEALTH-NATIVE.md). No browser-native proprietary GATT codec or SDK binary is included.
 
 The current React Native v2 guide requires Android license authentication and native permissions/build setup;it says iOS does not require SDK license authentication. This package loads neither runtime implicitly. Other SDK models,broader concurrency and physical/platform acceptance remain explicit follow-ups.
 
 ## Sources and validation
 
-Reviewed 2026-10-28: [official public OpenAPI portal](https://developer.ihealthlabs.com/documentation), [vendor reference client linked by that portal](https://github.com/ihealth-webmaster/OpenAPI-V2), [current native SDK quickstart](https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/quickstart/), [current SDK repository](https://github.com/MyVitals/iHealth-rn-sdk), [BP native workflow](https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/blood_pressure/bp3l/), [scale native workflow](https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/scale/hs2/). Public documentation-bundle/reference hashes and exact coverage limits are in [ihealth-coverage.json](../../../ihealth-coverage.json). No vendor source,SDK,binary,example credentials or user tokens are redistributed.
+Reviewed 2026-10-28: [official public OpenAPI portal](https://developer.ihealthlabs.com/documentation), [vendor reference client linked by that portal](https://github.com/ihealth-webmaster/OpenAPI-V2), [current native SDK quickstart](https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/quickstart/), [current SDK repository](https://github.com/MyVitals/iHealth-rn-sdk), [BP native workflow](https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/blood_pressure/bp3l/), [scale native workflow](https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/scale/hs2/). Public documentation-bundle/reference hashes and exact coverage limits are in [ihealth-coverage.json](../../../evidence/coverage/ihealth-coverage.json). No vendor source,SDK,binary,example credentials or user tokens are redistributed.
 
-20 focused synthetic tests plus 21 relevant shared checks pass,with strict public consumer hints. Tests exercise all ten lists/profile,common/native use,authorization,SC/SV/grant snapshots,continuation bounds/retarget rejection,credential removal,provider errors,OAuth callbacks/refresh/unbinding and unverified notification shapes. No live account,cloud entitlement,real callback,physical hardware or mobile SDK was used. Account/device acceptance stays priority 1. [Integration folder](../../../src/integrations/ihealth/README.md), [route manifest](../../../src/integrations/ihealth/integration.json).
+20 focused synthetic tests plus 21 relevant shared checks pass,with strict public consumer hints. Tests exercise all ten lists/profile,common/native use,authorization,SC/SV/grant snapshots,continuation bounds/retarget rejection,credential removal,provider errors,OAuth callbacks/refresh/unbinding and unverified notification shapes. No live account,cloud entitlement,real callback,physical hardware or mobile SDK was used. Account/device acceptance stays priority 1. [Integration folder](README.md), [route manifest](integration.json).

@@ -1,4 +1,4 @@
-/** Fixed current Sensor Bio/Biostrap read routes; source/omissions: biostrap-coverage.json. */
+/** Fixed current Sensor Bio/Biostrap read routes; source/omissions: evidence/coverage/biostrap-coverage.json. */
 export declare const biostrapReads: Readonly<{
     readonly getActivities: {
         readonly path: "/v1/activities";

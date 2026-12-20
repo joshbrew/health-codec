@@ -3,7 +3,7 @@
   "id": "bme280",
   "name": "bme280",
   "kind": "integration",
-  "guide": "../../../DEVICE-PROFILES.md",
+  "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "routes": [
     {
       "kind": "codec",
@@ -26,6 +26,6 @@
   },
   "access": {
     "kind": "decoder",
-    "description": "Register/calibration decoder only; host firmware must supply actual I2C/SPI transport and acquisition."
+    "description": "Read the sensor in firmware and supply complete packets in the expected format. The decoder reads integer and fraction pairs from the firmware."
   }
 }

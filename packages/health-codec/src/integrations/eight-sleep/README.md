@@ -2,19 +2,25 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../GATED-INTEGRATIONS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/reference/GATED-INTEGRATIONS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Cloud access gate**
 
 Approved integration contract required. Adapter deferred.
 
+## Access requirements
+
+Cloud approval and its documented contract are required; no adapter or common handle is implied.
+
+[Requirements and supported operations](../../../docs/reference/GATED-INTEGRATIONS.md)
+
 <!-- end overview -->
 
-Integration ID: `eight-sleep`. [Full guide](../../../GATED-INTEGRATIONS.md). [Machine-readable routes](integration.json).
+Integration ID: `eight-sleep`. [Full guide](../../../docs/reference/GATED-INTEGRATIONS.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
-| cloud | approval-required | [GATED-INTEGRATIONS.md](../../../GATED-INTEGRATIONS.md) | Approval required |
+| cloud | approval-required | [GATED-INTEGRATIONS.md](../../../docs/reference/GATED-INTEGRATIONS.md) | Approval required |
 
 Cloud implementation requires approved access.
 

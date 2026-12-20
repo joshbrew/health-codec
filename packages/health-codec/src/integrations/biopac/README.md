@@ -2,23 +2,226 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../BIOPAC.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/BIOPAC.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **AcqKnowledge NDT XML-RPC and TCP/UDP feeds**
 
 32-method historical contract and mixed-rate socket/worker proofs. Licensed/current runtime and hardware acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/biofeedback/BIOPAC.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
 
 ~~~js
-import { biopacSnapshotDevice } from "health-codec/local/biopac"
-import { biopacStreamDevice } from "health-codec/local/biopac"
-import { biopacDevice } from "health-codec-node/biopac"
+import { createHealthApi } from 'health-codec/api';
+import { biopacSnapshotDevice } from 'health-codec/local/biopac';
+
+const sensor = biopacSnapshotDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `biopacSnapshotDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `close`, `stats`, `getMPUnitType`, `getEnabledChannels`, `getChannelScaling`, `getSamplingRate`, `getDownsamplingDivider`, `getDataConnectionMethod`, `getDataConnectionHostname`, `getTransportType`, `getUDPPacketSize`, `getUDPBroadcastEnabled`, `getSingleConnectionModePort`, `getDataDeliveryEnabled`, `getMostRecentSampleValueDeliveryEnabled`, `getDataConnectionPort`, `getDataType`, `getMostRecentSampleValue`, `getMostRecentSampleValueArray`, `getAcquisitionInProgress` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>biopacStreamDevice · health-codec/local/biopac</summary>
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/biofeedback/BIOPAC.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { biopacStreamDevice } from 'health-codec/local/biopac';
+
+const sensor = biopacStreamDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `biopacStreamDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>biopacDevice · health-codec-node/biopac</summary>
+
+**Node host** · `health-codec-node`.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `{ transport, streams, source, localAddress, remoteAddress }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { biopacDevice } from 'health-codec-node/biopac';
+
+const sensor = biopacDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `biopacDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `inspect`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Owned independent XML-RPC control client and common latest-value/waveform handles. [integration.json](integration.json) points to the exact source/protocol boundaries. [../../../BIOPAC.md](../../../BIOPAC.md) contains the complete32-method I/O table, setup, native error semantics, threading/server example and continuous-data receiver details.
+Owned independent XML-RPC control client and common latest-value/waveform handles. [integration.json](integration.json) points to the exact source/protocol boundaries. [../../../BIOPAC.md](../../../docs/biofeedback/BIOPAC.md) contains the complete32-method I/O table, setup, native error semantics, threading/server example and continuous-data receiver details.
 
 - `types.ts`: expected native arguments/results, raw typed XML tree and sanitized errors.
 - `xmlrpc.ts`: bounded source-preserving XML-RPC codec; canonical shared XML tokenizer.
@@ -204,7 +407,7 @@ HTTP(S) URL must explicitly end at `/RPC2`, with no URL credentials, query, frag
 
 ## Workers and your own HTTP/socket server
 
-Run the same client/device inside the existing explicit acquisition worker; HTTP callbacks, XML decoding and projection then stay off the application/UI thread. No BIOPAC-specific Node package or native process is required. [SERVER.md](../../../SERVER.md) documents the authenticated demo worker and request/response integration. [Trusted registration example](../../../../health-codec-node/examples/biopac-devices.mjs) reads `BIOPAC_NDT_URL` from host configuration and fixes the channel mapping and read-only policy in code.
+Run the same client/device inside the existing explicit acquisition worker; HTTP callbacks, XML decoding and projection then stay off the application/UI thread. No BIOPAC-specific Node package or native process is required. [SERVER.md](../../../docs/api/SERVER.md) documents the authenticated demo worker and request/response integration. [Trusted registration example](../../../../health-codec-node/examples/biopac-devices.mjs) reads `BIOPAC_NDT_URL` from host configuration and fixes the channel mapping and read-only policy in code.
 
 ```js
 import { startHealthDemoWorker } from 'health-codec-node/server';
@@ -332,7 +535,7 @@ Actual licensed/current AcqKnowledge, model/firmware/platform, multiple-mode UDP
 
 47 focused checks pass: 33 core XML-RPC/binary/projection checks, 12 actual TCP/UDP receiver-worker checks and 2 authenticated HTTP proofs. These cover every TCP split boundary, all six native format/endian combinations, mixed rates, short calibration retention, IEEE special values, UDP padding/gaps/late packets, bounded workspace reuse, byte/packet overflow, EOF, abort, ownership, peer rejection and failed-bind cleanup. Strict core/native positive/negative type consumers and an actual Edge 156 module worker also pass. No actual licensed AcqKnowledge instance or physical BIOPAC device was used. Full historical suite not rerun.
 
-The package has no runtime dependency or implicit backend installation. [biopac-coverage.json](../../../biopac-coverage.json) records methods, source hash, validation and remaining work; the owned folder is [src/integrations/biopac](../../../src/integrations/biopac/README.md).
+The package has no runtime dependency or implicit backend installation. [biopac-coverage.json](../../../evidence/coverage/biopac-coverage.json) records methods, source hash, validation and remaining work; the owned folder is [src/integrations/biopac](README.md).
 
 - [BIOPAC NDT license/product documentation](https://www.biopac.com/product/network-data-transfer-licenses/):current external-source/licensing context.
 - [BIOPAC-authored 2009 Network Data Transfer Reference, distributor mirror](https://jor.se/WP-PDF/BIOPAC/Network-Data-Transfer-Reference.pdf):29 pages; §§6.2.2–6.2.5 methods,§4 binary-delivery requirements. Audited SHA256 `2aa1f97f06d4fc699cff3ac2fb2a8395e7483388dbed057db5adfc3fcbd95c5e`. This source pin is not a guarantee of complete current-version API coverage.

@@ -3,7 +3,7 @@
   "id": "metawear",
   "name": "MbientLab MetaWear / MetaMotion",
   "kind": "integration",
-  "guide": "../../../METAWEAR.md",
+  "guide": "../../../docs/sensors/METAWEAR.md",
   "routes": [
     {
       "kind": "bluetooth",
@@ -49,7 +49,9 @@
     {
       "name": "metaWearDevice",
       "source": "device.ts",
-      "import": "health-codec/local/metawear"
+      "import": "health-codec/local/metawear",
+      "example": {"args": ["mapping", "input"], "start": "{}"},
+      "usage": {"inputs":{"mapping":"MetaWearMapping","input":"{ profile, source, expectedDeviceId }"},"streams":"selected","api":["connection","stats"],"connection":["next","metadata","readRegister","readTemperature","readBattery","writeRegister","readIdentity","stats","close"],"reads":"selected"}
     }
   ]
 }

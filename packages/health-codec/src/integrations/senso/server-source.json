@@ -6,7 +6,7 @@
   "factory": "sensoServerModule",
   "implementation": "../../../../health-codec-node/src/integrations/senso/server.mjs",
   "declarations": "../../../../health-codec-node/src/integrations/senso/server.d.ts",
-  "guide": "../../../SENSO-SERVER.md",
+  "guide": "../../../docs/haptics/SENSO-SERVER.md",
   "admission": "exact subject+target before native acquisition;existing service authorization before operation and egress",
   "permissions": "metadata and finite driver output require both host capability and explicit per-audience permission;native API host-only",
   "setup": "host JSON snapshot only;remote endpoint/source/policy/callback/module overrides never forwarded",

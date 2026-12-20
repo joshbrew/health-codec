@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = core) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("openlifu-audit.json"),
+const a = await read("evidence/audits/openlifu-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   s = await read("src/integrations/openlifu/source.json"),
   pkg = await read("package.json");
@@ -68,7 +68,7 @@ assert.equal(v.selectedBrowserBundle.deviceIo, false);
 assert.equal(v.physicalHardware, false);
 const w = b.openlifu_work;
 if (w.completedSteps === 1) assert.deepEqual(w, a);
-else assert.equal(w.sourceAudit, "packages/health-codec/openlifu-audit.json");
+else assert.equal(w.sourceAudit, "packages/health-codec/evidence/audits/openlifu-audit.json");
 for (const n of [
   "device-coverage-inventory",
   "device-api-progress",
@@ -80,14 +80,14 @@ const candidate = b.ultrasound_candidate_audit.candidates.find(
 );
 assert.equal(candidate.work_ref, "openlifu_work");
 assert.ok(
-  candidate.implementation_refs.includes("packages/health-codec/OPENLIFU.md"),
+  candidate.implementation_refs.includes("packages/health-codec/docs/imaging/OPENLIFU.md"),
 );
 assert.ok(pkg.exports["./local/openlifu"]);
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
 for (const p of [
-  "OPENLIFU.md",
-  "openlifu-audit.json",
+  "docs/imaging/OPENLIFU.md",
+  "evidence/audits/openlifu-audit.json",
   "src/integrations/openlifu/source.json",
   "src/integrations/openlifu/NOTICE.md",
 ])

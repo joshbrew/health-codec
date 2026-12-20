@@ -1,4 +1,4 @@
-/** Public partner wiki routes reviewed 2026-10-21. Conflicts and exclusions: trainingpeaks-coverage.json. */
+/** Public partner wiki routes reviewed 2026-10-21. Conflicts and exclusions: evidence/coverage/trainingpeaks-coverage.json. */
 const route=(path:string,scope:string,role:'athlete'|'coach'|'both',shape:'object'|'array'|'single'|'changes'|'optional',params:readonly string[]=[])=>Object.freeze({path,scope,role,shape,params:Object.freeze(params)});
 export const trainingPeaksReads=Object.freeze({
  version:route('/v1/info/version','','both','object'),

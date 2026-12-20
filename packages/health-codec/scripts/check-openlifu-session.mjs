@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, b = core) =>
     JSON.parse(await readFile(new URL(p, b), "utf8"));
-const a = await read("openlifu-step2-audit.json"),
+const a = await read("evidence/audits/openlifu-step2-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   m = await read("src/integrations/openlifu/integration.json"),
   pkg = await read("package.json");
@@ -83,7 +83,7 @@ if (w.completedSteps === 2) assert.deepEqual(w, a);
 else
   assert.ok(
     w.implementationRefs.includes(
-      "packages/health-codec/openlifu-step2-audit.json",
+      "packages/health-codec/evidence/audits/openlifu-step2-audit.json",
     ),
   );
 for (const n of [
@@ -101,13 +101,13 @@ assert.ok(
 assert.equal(
   m.guide,
   w.completedSteps === 2
-    ? "../../../OPENLIFU-SERIAL.md"
-    : "../../../OPENLIFU-AUDIT.md",
+    ? "../../../docs/imaging/OPENLIFU-SERIAL.md"
+    : "../../../docs/imaging/OPENLIFU-AUDIT.md",
 );
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
 for (const p of a.implementationRefs) await stat(new URL(p, root));
-for (const p of ["OPENLIFU-SERIAL.md", "openlifu-step2-audit.json"])
+for (const p of ["docs/imaging/OPENLIFU-SERIAL.md", "evidence/audits/openlifu-step2-audit.json"])
   assert.ok(pkg.files.includes(p));
 const target = b.priority_plan.priorities
   .find((p) => p.number === 9)

@@ -3,7 +3,7 @@
   "id": "pupil-core",
   "name": "Pupil Labs Core",
   "kind": "integration",
-  "guide": "../../../PUPIL-CORE.md",
+  "guide": "../../../docs/motion/PUPIL-CORE.md",
   "routes": [
     {
       "kind": "native",
@@ -41,7 +41,9 @@
     {
       "name": "pupilCoreDevice",
       "source": "device.ts",
-      "import": "health-codec/local/pupil-core"
+      "import": "health-codec/local/pupil-core",
+      "example": {"args": ["mapping", "input"], "start": "{}"},
+      "usage": {"inputs":{"input":"PupilCoreDeviceOptions { source }"},"streams":"selected","commands":["sendEvent(input)"],"api":["connection","bufferStats"],"connection":["start","stop","close"],"reads":"selected"}
     }
   ]
 }

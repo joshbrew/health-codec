@@ -3,7 +3,7 @@
   "id": "nonin",
   "name": "Nonin OEM III and7500-family serial",
   "kind": "integration",
-  "guide": "../../../NONIN.md",
+  "guide": "../../../docs/home-health/NONIN.md",
   "routes": [
     {
       "kind": "serial",
@@ -58,12 +58,16 @@
     {
       "name": "noninDevice",
       "source": "device.ts",
-      "import": "health-codec/local/nonin"
+      "import": "health-codec/local/nonin",
+      "example": {"args": ["format"], "start": "setup", "read": "getHeartRate()"},
+      "usage": {"inputs":{"format":"NoninFormat"},"reads":["getHeartRate()","getOxygenSaturation()"],"streams":["heartRate","oxygenSaturation"],"api":["connection","stats"],"connection":["read","stats","close"]}
     },
     {
       "name": "nonin7500Device",
       "source": "ascii7500.ts",
-      "import": "health-codec/local/nonin"
+      "import": "health-codec/local/nonin",
+      "example": {"args": ["selectedModel", "input"], "start": "{}", "read": "getHeartRate()"},
+      "usage": {"inputs":{"selectedModel":"Nonin7500Model","input":"{ source }"},"reads":["getHeartRate()","getOxygenSaturation()","getEvents()"],"streams":["heartRate","oxygenSaturation","events"],"api":["connection","stats"],"connection":["read","stats","close"]}
     }
   ]
 }

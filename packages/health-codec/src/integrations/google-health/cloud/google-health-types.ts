@@ -1,4 +1,4 @@
-// Protocol facts from Google Health data-type guide, reviewed 2026-10-21. See google-health-coverage.json.
+// Protocol facts from Google Health data-type guide, reviewed 2026-10-21. See evidence/coverage/google-health-coverage.json.
 export const googleHealthDataTypes = {
   "active-energy-burned": {
     "field": "activeEnergyBurned",

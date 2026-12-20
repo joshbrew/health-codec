@@ -184,6 +184,7 @@ type GetterOf<T, M extends HealthMetric> = (typeof healthGetters)[M] extends key
 export type HealthReadMethod<T, M extends HealthMetric> = (...args: Args<GetterOf<T, M>>) => Promise<[
     PayloadOf<GetterOf<T, M>>
 ] extends [never] ? HealthFailure : HealthReadResult<M, PayloadOf<GetterOf<T, M>>>>;
+type RuntimeReading<M extends HealthMetric> = M extends HealthMetric ? HealthReadResult<M, HealthPayload<unknown, unknown, unknown>> : never;
 type StreamOf<T, M extends HealthMetric> = T extends {
     readonly streams: infer S;
 } ? M extends keyof S ? S[M] : never : never;
@@ -288,12 +289,14 @@ export interface HealthDeviceHandle<T extends HealthDeviceDefinition> {
     /** Native annotations, event logs and source deletion markers. */ readonly getEvents: HealthReadMethod<T, 'events'>;
     /** Native account/profile context; this does not grant sharing or ownership. */ readonly getProfile: HealthReadMethod<T, 'profile'>;
     /** Native devices/status inventory; never fabricate physical serials from opaque IDs. */ readonly getDevices: HealthReadMethod<T, 'devices'>;
-    /** Pull one metric using the same source-specific request and payload types as its named getter. */
-    read<M extends HealthMetric>(metric: M, ...args: Args<GetterOf<T, M>>): ReturnType<HealthReadMethod<T, M>>;
+    /** Literal metrics use the named getter's request and result types.
+     * For a runtime selection from capabilities().read, validate the native query and payload in your app. */
+    read<M extends HealthMetric>(metric: M, ...args: HealthMetric extends M ? [request?: unknown] : Args<GetterOf<T, M>>): HealthMetric extends M ? Promise<RuntimeReading<M>> : ReturnType<HealthReadMethod<T, M>>;
     /** Read only the requested metrics, sequentially, and group typed native data as {sleep, ppg, ...} alongside unedited responses. */
     getData<M extends HealthMetric>(requests: HealthBatchRequests<T, M>): Promise<HealthBatchResult<T, M>>;
-    /** Backpressured native stream. One next() at a time, per-next deadline, source signal, and explicit iterator cleanup. */
-    stream<M extends HealthMetric>(metric: M, ...args: Args<StreamOf<T, M>>): ReturnType<HealthStreamMethod<T, M>>;
+    /** Pull one item at a time. For a name selected from capabilities().stream,
+     * check the request and payload against your active channel mapping. */
+    stream<M extends HealthMetric>(metric: M, ...args: HealthMetric extends M ? [request?: unknown] : Args<StreamOf<T, M>>): HealthMetric extends M ? AsyncGenerator<RuntimeReading<M>> : ReturnType<HealthStreamMethod<T, M>>;
     /** Start receiving decoded data. Pass a function or {onData, onError, onStop}.
      * The optional last argument is the same request you would pass to stream().
      * Call subscription.stop() to finish or return false from onData. */

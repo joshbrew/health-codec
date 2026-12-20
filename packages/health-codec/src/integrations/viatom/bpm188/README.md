@@ -2,7 +2,7 @@
 
 Independent selected SDK1.3.9 BPM-188 live/history data route. Public entry:`health-codec/local/viatom/bpm188`;aggregate:`health-codec/local/viatom`. It has a distinct18F0/2AF1/2AF0 GATT service and0240DD/XOR framing,not an A5 cuff alias.
 
-See [complete API,wire/data contracts and examples](../../../../VIATOM-BPM188.md),parent [integration.json](../integration.json) and [remaining queue](../../../../VIATOM-SUPPORT.md).
+See [complete API,wire/data contracts and examples](../../../../docs/home-health/viatom/blood-pressure/VIATOM-BPM188.md),parent [integration.json](../integration.json) and [remaining queue](../../../../docs/home-health/viatom/VIATOM-SUPPORT.md).
 
 - `types.ts`: complete native frame/INFO/record/state/error/history outputs,firmware-only identity,minute clocks,user-bank selection and bounded options.
 - `codec.ts`: readonly INFO/state/history request vectors,strict incremental XOR decoder and complete detached payload fields.

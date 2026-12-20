@@ -3,7 +3,7 @@
   "id": "actronika",
   "name": "Actronika supplied-host device,finite tools and authenticated server",
   "kind": "integration",
-  "guide": "../../../ACTRONIKA.md",
+  "guide": "../../../docs/haptics/ACTRONIKA.md",
   "routes": [
     {
       "kind": "codec",
@@ -26,7 +26,7 @@
       "status": "Stages1,2,4 and finite portion of3 implemented for an explicitly supplied host. Canonical profile/events/status,SDK-global log opt-in,bounded callbacks/checked cleanup,local finite tools and authenticated worker registry. Native SDK loader remains documentation-gated;no actual SDK/physical-output acceptance.",
       "sources": [
         "source.json",
-        "../../../ACTRONIKA.md",
+        "../../../docs/haptics/ACTRONIKA.md",
         "device.ts",
         "device-types.ts",
         "effects.ts",
@@ -64,7 +64,9 @@
     {
       "name": "actronikaDevice",
       "import": "health-codec/local/actronika",
-      "source": "device.ts"
+      "source": "device.ts",
+      "example": {"args": ["options"], "read": "getEvents()"},
+      "usage": {"inputs":{"options":"ActronikaDeviceOptions { host, sourceId, selection }"},"reads":["getEvents()","getProfile()"],"streams":["events"],"commands":["status"],"api":["connection","stats"],"connection":["close"]}
     }
   ]
 }

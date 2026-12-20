@@ -9,7 +9,7 @@ if (process.argv.includes('--tests')) {
   const evidence = { focusedTests: Number(r.stdout.match(/# tests (\d+)/)[1]), weartServerTests: 12, passed: true, simulator: true, httpAndOptionalSockets: true, authenticatedSourceAndPinnedSetup: true, commandAllowlistAndHostPolicyIndependent: true, reauthorizationBeforeEgress: true, crossSessionCleanupQuarantine: true, nativeRegistryAndMatchedRecovery: true, initializingOwnerCleanup: true, physicalOutput: false };
   if (process.env.HEALTH_CODEC_WEART_FINAL_TEST_EVIDENCE) await writeFile(process.env.HEALTH_CODEC_WEART_FINAL_TEST_EVIDENCE, JSON.stringify(evidence, null, 2) + '\n');console.log(JSON.stringify(evidence));
 } else {
-  const a = await read('packages/health-codec/weart-protocol-audit.json'), s = await read('packages/health-codec/src/integrations/weart/final-source.json');
+  const a = await read('packages/health-codec/evidence/audits/weart-protocol-audit.json'), s = await read('packages/health-codec/src/integrations/weart/final-source.json');
   assert.equal(a.deviceBaselineComplete, true);assert.equal(a.completedSteps, 4);assert.equal(s.status, 'source-implemented');
   assert.equal(s.nativeIds.length, 28);assert.equal(new Set(s.nativeIds).size, 28);
   const selected = await readFile(new URL('packages/health-codec-node/src/integrations/weart/selected.mjs', root), 'utf8'), known = [...selected.match(/const knownTypes = new Set\(\[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);

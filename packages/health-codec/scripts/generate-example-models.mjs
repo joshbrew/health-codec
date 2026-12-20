@@ -14,7 +14,7 @@ function fields(rows){const tree=object();for(const{path,type}of rows){const tok
  return tree;
 }
 function annotate(s,units={},path=''){if(!s||typeof s!=='object')return;if(s.properties)for(const[k,v]of Object.entries(s.properties)){v.nullable=true;if(units[k])v.description='Source units/context: '+units[k];if(/(^id$|_id$|Id$)/.test(k)&&v.type==='number')v.type='integer';annotate(v,units,path+'.'+k);}if(s.items)annotate(s.items,units,path+'[]');}
-for(const p of ['wahoo','concept2']){const audit=await read(p+'-coverage.json'),schemas={},paths={};
+for(const p of ['wahoo','concept2']){const audit=await read('evidence/coverage/'+p+'-coverage.json'),schemas={},paths={};
  for(const op of audit.operations.filter(o=>o.methodName?.startsWith('client.')&&o.sampleFieldInventory?.length)){const name=op.methodName.slice(7),schema=fields(op.sampleFieldInventory);annotate(schema,audit.units);schemas[name]=schema;paths['/'+name]={get:{operationId:name,responses:{200:{schema:{$ref:'#/definitions/'+name}}}}};}
  if(p==='wahoo'){
   // Collections and exact reads show different optional fields; merge both documented views.
@@ -40,7 +40,7 @@ for(const p of ['wahoo','concept2']){const audit=await read(p+'-coverage.json'),
  }
  await writeFile(new URL('.temp/'+p+'-example-models.json',root),JSON.stringify({definitions:schemas,paths}));
 }
-const audit=await read('trainingpeaks-coverage.json'),schemas={},samples=new Map(),bad=[];
+const audit=await read('evidence/coverage/trainingpeaks-coverage.json'),schemas={},samples=new Map(),bad=[];
 for(const file of (await readdir(new URL('.temp/trainingpeaks/wiki/',root))).filter(f=>f.endsWith('.md'))){const name=file.slice(0,-3),text=await readFile(new URL('.temp/trainingpeaks/wiki/'+file,root),'utf8');let schema={};
  for(const m of text.matchAll(/```(?:json)?\s*\n([\s\S]*?)```/g)){if(!/^\s*[\[{]/.test(m[1]))continue;try{schema=merge(schema,infer(JSON.parse(m[1])));}catch{
   // Some published samples contain ellipses, trailing commas and a surplus closing brace. Only inference adapts them; runtime JSON remains strict.

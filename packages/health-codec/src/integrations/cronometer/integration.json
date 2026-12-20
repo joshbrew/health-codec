@@ -3,7 +3,7 @@
   "id": "cronometer",
   "name": "cronometer",
   "kind": "integration",
-  "guide": "../../../CRONOMETER.md",
+  "guide": "../../../docs/health-services/CRONOMETER.md",
   "routes": [
     {
       "kind": "file",
@@ -20,7 +20,7 @@
       "kind": "cloud",
       "status": "approval-required",
       "sources": [
-        "../../../GATED-INTEGRATIONS.md"
+        "../../../docs/reference/GATED-INTEGRATIONS.md"
       ],
       "entrypoints": []
     }

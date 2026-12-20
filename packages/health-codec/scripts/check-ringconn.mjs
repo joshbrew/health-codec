@@ -6,7 +6,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, b = core) =>
     JSON.parse(await readFile(new URL(p, b), "utf8"));
-const a = await read("ringconn-audit.json"),
+const a = await read("evidence/audits/ringconn-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   pkg = await read("package.json");
 assert.equal(a.completedSteps, 3);
@@ -79,7 +79,7 @@ for (const name of [
     a,
   );
 assert.ok(pkg.exports["./local/ringconn"]);
-assert.ok(pkg.files.includes("ringconn-audit.json"));
+assert.ok(pkg.files.includes("evidence/audits/ringconn-audit.json"));
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
 assert.equal(

@@ -1,8 +1,8 @@
 # Pulsebit / HHM4 / recorded files
 
-[Native setup,identity,list/download,compact acquisition and receipts](../../../../VIATOM-PULSEBIT-NATIVE.md).
+[Native setup,identity,list/download,compact acquisition and receipts](../../../../docs/home-health/viatom/ecg/VIATOM-PULSEBIT-NATIVE.md).
 
-Public import: `health-codec/local/viatom/pulsebit`. [Complete setup, layouts, expected native/common I/O, clocks, source/display policies and remaining acquisition](../../../../VIATOM-PULSEBIT-FILES.md). Parent [integration.json](../integration.json).
+Public import: `health-codec/local/viatom/pulsebit`. [Complete setup, layouts, expected native/common I/O, clocks, source/display policies and remaining acquisition](../../../../docs/home-health/viatom/ecg/VIATOM-PULSEBIT-FILES.md). Parent [integration.json](../integration.json).
 
 - `types.ts`: exact Pulsebit9/HHM4 76 selectors, file policies, native index/header/diagnosis/raw sample types and concrete product hints.
 - `recording.ts`: strict17-byte index and44-byte body readers, independent finite ECG/HR cursors, original signed counts by default and explicit SDK2x display provenance. No native transport/backend.

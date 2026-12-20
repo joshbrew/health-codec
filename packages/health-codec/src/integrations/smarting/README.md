@@ -2,25 +2,258 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../SMARTING-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/SMARTING-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Observed numeric/marker LSL plus canonical BDF/XDF playback**
 
 Actual liblsl/worker proofs and standard synthetic recordings. Real vendor exports, publisher/quality schema and hardware pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/SMARTING-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/SMARTING-AUDIT.md) as `setup`.
+
+`input` uses `SmartingLslConfig { uid, sourceId, name, type, sampleRateHz, format, channels }`. `options` uses `SmartingLslOptions`.
 
 ~~~js
-import { smartingLslSourceDevice } from "health-codec/local/smarting"
-import { smartingLslDevice } from "health-codec-node/smarting"
-import { smartingLslMarkerSourceDevice } from "health-codec/local/smarting"
-import { smartingLslMarkerDevice } from "health-codec-node/smarting"
+import { createHealthApi } from 'health-codec/api';
+import { smartingLslSourceDevice } from 'health-codec/local/smarting';
+
+const sensor = smartingLslSourceDevice(input, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `smartingLslSourceDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Stream names | `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>smartingLslDevice · health-codec-node/smarting</summary>
+
+**Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
+
+Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/SMARTING-AUDIT.md) for the accepted values.
+
+`config` uses `SmartingLslConfig { uid, sourceId, name, type, sampleRateHz, format, channels }`. `options` uses `SmartingLslNativeOptions { source, libraryPath }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { smartingLslDevice } from 'health-codec-node/smarting';
+
+const sensor = smartingLslDevice(config, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `smartingLslDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Stream names | `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>smartingLslMarkerSourceDevice · health-codec/local/smarting</summary>
+
+Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/SMARTING-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/SMARTING-AUDIT.md) as `setup`.
+
+`input` uses `SmartingLslMarkerConfig { uid, sourceId, name, type, sampleRateHz, format, channels }`. `options` uses `SmartingLslMarkerOptions`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { smartingLslMarkerSourceDevice } from 'health-codec/local/smarting';
+
+const sensor = smartingLslMarkerSourceDevice(input, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `smartingLslMarkerSourceDevice` |
+| --- | --- |
+| Read once | `getEvents()` |
+| Stream names | `events` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>smartingLslMarkerDevice · health-codec-node/smarting</summary>
+
+**Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
+
+Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/SMARTING-AUDIT.md) for the accepted values.
+
+`config` uses `SmartingLslMarkerConfig { uid, sourceId, name, type, sampleRateHz, format, channels }`. `options` uses `SmartingLslMarkerNativeOptions { source, libraryPath }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { smartingLslMarkerDevice } from 'health-codec-node/smarting';
+
+const sensor = smartingLslMarkerDevice(config, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `smartingLslMarkerDevice` |
+| --- | --- |
+| Read once | `getEvents()` |
+| Stream names | `events` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
 [integration.json](integration.json) lists protocol and shared source pointers.
-[../../../SMARTING.md](../../../SMARTING.md) documents all expected I/O and limits.
+[../../../SMARTING.md](../../../docs/eeg/SMARTING.md) documents all expected I/O and limits.
 
 - `lsl/types.ts`: observed pins,selections and conditional Float32/Float64 data types.
 - `lsl/config.ts`: immutable host mapping and checked original descriptor/XML.
@@ -31,10 +264,10 @@ Host-pinned observed numeric LSL route,not a universal schema or hardware driver
 Selected baseline3/3 implemented. Shared backend remains optional.
 
 `lsl/markers.ts` in core and `smartingLslMarkerDevice` in Node add exact observed
-opaque string/int32 event handles. [Marker/recording contracts](../../../SMARTING-MARKERS-RECORDINGS.md) describe
+opaque string/int32 event handles. [Marker/recording contracts](../../../docs/eeg/SMARTING-MARKERS-RECORDINGS.md) describe
 canonical BDF/XDF reuse,raw clocks/codes and remaining SDK/radio/UDP/status gates.
 
-[Final selected scope audit](../../../SMARTING-AUDIT.md) records source/model/resource dispositions
+[Final selected scope audit](../../../docs/eeg/SMARTING-AUDIT.md) records source/model/resource dispositions
 and SDK/radio/status requirements. Native channel name fallback is checked;
 explicit label takes precedence. ProComp next;physical acceptance priority1,last.
 
@@ -60,8 +293,8 @@ remain requirements listed below; no hardware acceptance is implied.
 The two SMARTING factories share `health-codec/local/smarting`; the two Node
 factories share `health-codec-node/smarting`. The file routes use existing
 `health-codec/files/edf`, `files/edf-device` and `files/xdf` entries. All expected
-I/O types and examples are documented in [SMARTING.md](../../../SMARTING.md) and
-[markers/recordings](../../../SMARTING-MARKERS-RECORDINGS.md). Native tools stay under
+I/O types and examples are documented in [SMARTING.md](../../../docs/eeg/SMARTING.md) and
+[markers/recordings](../../../docs/eeg/SMARTING-MARKERS-RECORDINGS.md). Native tools stay under
 `.api.connection()` with the concrete supplied inlet type. No aliases or extra
 application wire format are introduced.
 

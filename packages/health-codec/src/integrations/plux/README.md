@@ -2,21 +2,93 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../PLUX.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/PLUX.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected SDK1.10 live/replay and operator-configured LSL**
 
 Isolated native/common/control/server path checked. Stimulation, OpenSignals TCP framing and physical/vendor runtime acceptance gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Node host** · `health-codec-node` requires Python 3.10+ and a matching PLUX SDK module.
+
+Supply `metrics`, `options` when creating the driver. See the [driver guide](../../../docs/biofeedback/PLUX.md) for the accepted values.
+
+`metrics` uses `PluxMetricMap`. `options` uses `PluxDeviceOptions { path, pythonPath, modulePath, source }`.
 
 ~~~js
-import { pluxDevice } from "health-codec-node/plux"
+import { createHealthApi } from 'health-codec/api';
+import { pluxDevice } from 'health-codec-node/plux';
+
+const sensor = pluxDevice(metrics, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getPpg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `pluxDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getPpg()`, `getNirs()`, `getAccelerometer()`, `getPressure()`, `getEda()`, `getTemperature()`, `getOxygenSaturation()`, `getRespiration()`, `getEvents()` |
+| Stream names | `eeg`, `emg`, `ecg`, `eog`, `ppg`, `nirs`, `accelerometer`, `pressure`, `eda`, `temperature`, `oxygenSaturation`, `respiration`, `events` |
+| Commands | `device.command('setDOut', input)`, `device.command('setTime', input)`, `device.command('addSchedule', input)`, `device.command('deleteSchedule', input)`, `device.command('deleteAllSchedules')`, `device.command('deleteAllSessions')`, `device.command('stopSessionAcq')`, `device.command('reset')`, `device.command('start')`, `device.command('stop')`, `device.command('read')`, `device.command('describe')`, `device.command('getBattery')` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `diagnostics`, `start`, `stop`, `startReplay`, `read`, `getProperties`, `getSensors`, `getBattery`, `getNumChannels`, `getTime`, `getSchedules`, `getSessions`, `getMemoryUsed`, `close`, `setDOut`, `setTime`, `addSchedule`, `deleteSchedule`, `deleteAllSchedules`, `deleteAllSessions`, `stopSessionAcq`, `reset` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ppg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Request `describe` through the shared command API.
+
+~~~js
+const response = await device.command('describe');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `plux`. [Full guide](../../../PLUX.md). [Machine-readable routes](integration.json).
+Integration ID: `plux`. [Full guide](../../../docs/biofeedback/PLUX.md). [Machine-readable routes](integration.json).
 
 - native: SDK1.10 isolated live/finite replay,eight explicit controls,typed native metadata,common terminal-reset lifecycle and authorized worker HTTP;parameter/stimulation/OpenSignals TCP and physical gates remain. Sources: [../../../../health-codec-node/src/integrations/plux/client.mjs](../../../../health-codec-node/src/integrations/plux/client.mjs), [../../../../health-codec-node/src/integrations/plux/bridge.py](../../../../health-codec-node/src/integrations/plux/bridge.py), [../../../../health-codec-node/src/integrations/plux/device.mjs](../../../../health-codec-node/src/integrations/plux/device.mjs), [../../../../health-codec-node/src/plux.d.ts](../../../../health-codec-node/src/plux.d.ts), [../../../../health-codec-node/src/transports/process/python/health_wire.py](../../../../health-codec-node/src/transports/process/python/health_wire.py), [../../../../health-codec-node/examples/plux-devices.mjs](../../../../health-codec-node/examples/plux-devices.mjs), [../../../../health-codec-node/src/integrations/plux/replay.py](../../../../health-codec-node/src/integrations/plux/replay.py), [../../../../health-codec-node/examples/plux-replay-devices.mjs](../../../../health-codec-node/examples/plux-replay-devices.mjs), [../../../../health-codec-node/src/integrations/plux/controls.mjs](../../../../health-codec-node/src/integrations/plux/controls.mjs), [../../../../health-codec-node/src/integrations/plux/controls.py](../../../../health-codec-node/src/integrations/plux/controls.py), [../../../../health-codec-node/examples/plux-control-devices.mjs](../../../../health-codec-node/examples/plux-control-devices.mjs). Imports: `health-codec-node/plux`, `health-codec-node/server`.
 - native: existing LSL gateway usable with operator-configured OpenSignals streams; physical validation pending. Sources: [../../../../health-codec-node/src/integrations/lsl/native.mjs](../../../../health-codec-node/src/integrations/lsl/native.mjs), [../../../../health-codec-node/src/integrations/lsl/device.mjs](../../../../health-codec-node/src/integrations/lsl/device.mjs). Imports: `health-codec-node/api`.
@@ -28,7 +100,7 @@ Canonical factory: `pluxDevice`,with mutually exclusive live `acquisition` or st
 
 ## PLUX / biosignalsplux / OpenSignals
 
-PLUX products use different transport and SDK contracts. `health-codec-node/plux` now adds selected live acquisition and native inspection through the host-supplied biosignalsplux Python SDK. [BITalino](../../../BITALINO.md) has a separate independent serial/RFCOMM/raw-byte client. The existing native LSL inlet can consume an explicitly enabled OpenSignals stream. OpenSignals TCP and vendor wearable APIs remain separate gated routes.
+PLUX products use different transport and SDK contracts. `health-codec-node/plux` now adds selected live acquisition and native inspection through the host-supplied biosignalsplux Python SDK. [BITalino](../../../docs/biofeedback/BITALINO.md) has a separate independent serial/RFCOMM/raw-byte client. The existing native LSL inlet can consume an explicitly enabled OpenSignals stream. OpenSignals TCP and vendor wearable APIs remain separate gated routes.
 
 | Route | Implemented access | Remaining requirement |
 | --- | --- | --- |
@@ -159,7 +231,7 @@ const written = await board.command('addSchedule', schedule);
 await board.command('start'); // same pinned acquisition
 ```
 
-`command('reset')` declares the shared [terminal command lifecycle](../../../API.md#terminal-native-commands):after fulfillment, the common handle disconnects and returns to `setup-required`, while retaining the reset/close receipt. The next common `start()` creates a fresh native owner. A rejected reset keeps a healthy common session available. If using `.api.connection().reset()` directly, also disconnect the common handle before starting it again.
+`command('reset')` declares the shared [terminal command lifecycle](../../../docs/api/API.md#terminal-native-commands):after fulfillment, the common handle disconnects and returns to `setup-required`, while retaining the reset/close receipt. The next common `start()` creates a fresh native owner. A rejected reset keeps a healthy common session available. If using `.api.connection().reset()` directly, also disconnect the common handle before starting it again.
 
 [The trusted control registration](../../../../health-codec-node/examples/plux-control-devices.mjs) opts into a selected command list. Existing read/replay examples do not suddenly expose writes. The example leaves bulk erasure and reset out of its allowlist; applications can expose the precise operations their host policy authorizes. The SDK owner and generic HTTP command receipts remain composable with application audit/persistence logic; no control log or health record is automatically uploaded or shared.
 
@@ -239,11 +311,11 @@ Selected MAC/BTH/BLE spellings share a process-local lease. COM/USB aliases do n
 
 ### Worker and HTTP hosting
 
-[Trusted registration](../../../../health-codec-node/examples/plux-devices.mjs) binds interpreter, SDK, native path, source and acquisition on the host. Start it with `startHealthDemoWorker({moduleUrl, ownerId, deviceIds:['sensor'], resourceKeys:{sensor:'physical-plux-1'}, sockets:false})` from `health-codec-node/server`. It composes the existing authenticated request/response interface and browser client with no new backend. Remote callers cannot supply executable paths or change sources. The registration explicitly allows `describe` and `getBattery`; arbitrary SDK execution/output controls are absent. Keep business persistence/consent in the host's existing `onReading` callback. See [server hosting](../../../../health-codec-node/README.md) and [BACKENDS.md](../../../BACKENDS.md).
+[Trusted registration](../../../../health-codec-node/examples/plux-devices.mjs) binds interpreter, SDK, native path, source and acquisition on the host. Start it with `startHealthDemoWorker({moduleUrl, ownerId, deviceIds:['sensor'], resourceKeys:{sensor:'physical-plux-1'}, sockets:false})` from `health-codec-node/server`. It composes the existing authenticated request/response interface and browser client with no new backend. Remote callers cannot supply executable paths or change sources. The registration explicitly allows `describe` and `getBattery`; arbitrary SDK execution/output controls are absent. Keep business persistence/consent in the host's existing `onReading` callback. See [server hosting](../../../../health-codec-node/README.md) and [BACKENDS.md](../../../docs/start/BACKENDS.md).
 
 ## OpenSignals through LSL
 
-Enable the intended OpenSignals LSL outlet explicitly. Use the existing `lslDevice(['ecg',...])` from `health-codec-node/api` in an isolated native process, or the browser gateway client backed by that process. [BRIDGES.md](../../../BRIDGES.md) describes native library discovery, precise source selectors, channel descriptors, clocks, process ownership and browser access; [LOCAL-API.md](../../../LOCAL-API.md) describes common start/getters/streams. No new decoder is needed when OpenSignals has already produced a supported LSL format.
+Enable the intended OpenSignals LSL outlet explicitly. Use the existing `lslDevice(['ecg',...])` from `health-codec-node/api` in an isolated native process, or the browser gateway client backed by that process. [BRIDGES.md](../../../docs/api/BRIDGES.md) describes native library discovery, precise source selectors, channel descriptors, clocks, process ownership and browser access; [LOCAL-API.md](../../../docs/api/LOCAL-API.md) describes common start/getters/streams. No new decoder is needed when OpenSignals has already produced a supported LSL format.
 
 Metric labels are host-declared: a stream name does not prove which physical sensor/channel is present. Select exactly one authorized outlet using its UID and expected source metadata; ambiguous discovery must fail. Inspect advertised count, labels, units, nominal rate and XML metadata. The inlet preserves native timestamps, receipt metadata, correction evidence and string/int64 formats. Do not replace a source clock with receipt time or infer alignment between independent outlets. Source publication, OpenSignals filtering, sensor calibration and native hardware acquisition remain operator/vendor behavior.
 
@@ -274,6 +346,6 @@ The current focused run passes **112 checks**:64 PLUX live/replay/control checks
 
 The actual pinned vendor SDK 1.10 Win64/CPython3.13 imports in an isolated Python3.13.5 runtime. Static control/replay/metadata declarations and inert Source/Schedule defaults, setters, fractional rate and Unicode text roundtrips were probed. No device was constructed, scanned, acquired or physically written by that probe. Acquisition/control/HTTP tests use an independent SDK-shaped fixture; they are not physical acceptance.
 
-Fresh offline archives pass 145 public imports and 11HTTP hosts, including control allowlists and terminal reset, with zero optional vendor backends installed. All six archives exclude vendor binaries, runtimes and caches; credential and 80icon hash checks pass. [Machine-readable evidence](../../../plux-coverage.json) records the source pins, limits and package checks. No full500+test-suite rerun was performed.
+Fresh offline archives pass 145 public imports and 11HTTP hosts, including control allowlists and terminal reset, with zero optional vendor backends installed. All six archives exclude vendor binaries, runtimes and caches; credential and 80icon hash checks pass. [Machine-readable evidence](../../../evidence/coverage/plux-coverage.json) records the source pins, limits and package checks. No full500+test-suite rerun was performed.
 
 The public [Python reference](https://www.downloads.plux.info/apis/PLUX-API-Python-Docs/index.html) identifies 1.8;[MemoryDev](https://www.downloads.plux.info/apis/PLUX-API-Python-Docs/classplux_1_1_memory_dev.html) documents the native memory/replay operations. Current field/method presence is cross-checked against the pinned [official examples and 1.10 binaries](https://github.com/pluxbiosignals/python-samples/tree/d31c8374400ae218454ec6f712080bb27d556cea). No vendor source, binary, companion DLL, interpreter or cache is redistributed. BITalino's independent 16-check/vector proof is separate. Physical PLUX devices, other SDK platforms, current parameter/stimulation contracts, gated wearable APIs and OpenSignals TCP remain unverified/deferred.

@@ -3,13 +3,13 @@
   "id": "eight-sleep",
   "name": "Eight Sleep",
   "kind": "integration",
-  "guide": "../../../GATED-INTEGRATIONS.md",
+  "guide": "../../../docs/reference/GATED-INTEGRATIONS.md",
   "routes": [
     {
       "kind": "cloud",
       "status": "approval-required",
       "sources": [
-        "../../../GATED-INTEGRATIONS.md"
+        "../../../docs/reference/GATED-INTEGRATIONS.md"
       ],
       "entrypoints": []
     }

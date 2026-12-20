@@ -3,7 +3,7 @@
   "id": "optitrack",
   "name": "OptiTrack NatNet4.2",
   "kind": "integration",
-  "guide": "../../../OPTITRACK.md",
+  "guide": "../../../docs/motion/OPTITRACK.md",
   "routes": [
     {
       "kind": "codec",
@@ -48,12 +48,16 @@
     {
       "name": "natNetDevice",
       "source": "device.ts",
-      "import": "health-codec/local/optitrack"
+      "import": "health-codec/local/optitrack",
+      "example": {"args": ["input"], "start": "{}"},
+      "usage": {"inputs":{"input":"{ profile, source }"},"streams":"selected","api":["connection","stats"],"connection":["read","write","stats","close"],"reads":"selected"}
     },
     {
       "name": "natNetUdpDevice",
       "source": "../../../../health-codec-node/src/integrations/optitrack/device.mjs",
-      "import": "health-codec-node/optitrack"
+      "import": "health-codec-node/optitrack",
+      "example": {"args": ["options"], "start": "{}"},
+      "usage": {"inputs":{"options":"{ udp, profile, source }"},"streams":"selected","api":["connection","stats","udp"],"connection":["read","write","stats","close"],"reads":"selected"}
     }
   ]
 }

@@ -11,4 +11,4 @@ Public entry: `health-codec/local/viatom/lem`.
 
 Shared engines: `../command-session.ts`, `../bounded-queue.ts`, common pull/RPC and opt-in acquisition-worker server. No new backend/runtime dependency or actuation setter.
 
-See [complete field/query/clock/bounds/evidence guide](../../../../VIATOM-LEM.md) and [current support audit](../../../../VIATOM-SUPPORT.md).
+See [complete field/query/clock/bounds/evidence guide](../../../../docs/home-health/viatom/VIATOM-LEM.md) and [current support audit](../../../../docs/home-health/viatom/VIATOM-SUPPORT.md).

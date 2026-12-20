@@ -1,6 +1,6 @@
 # Tekscan: selected baseline 3/3 complete
 
-Priority8 selected Tekscan work is complete; overall coverage remains partial/contract-gated. Active target: Bertec controls. Physical acceptance is priority1,last. The authoritative work state is the numbered backlog. [Final audit](../packages/health-codec/TEKSCAN-AUDIT.md), [machine-readable evidence](../packages/health-codec/tekscan-final-audit.json), [canonical workflow and I/O](../packages/health-codec/TEKSCAN.md). Historical source and route evidence remain packaged.
+Priority8 selected Tekscan work is complete; overall coverage remains partial/contract-gated. Active target: Bertec controls. Physical acceptance is priority1,last. The authoritative work state is the numbered backlog. [Final audit](../packages/health-codec/docs/motion/TEKSCAN-AUDIT.md), [machine-readable evidence](../packages/health-codec/evidence/audits/tekscan-final-audit.json), [canonical workflow and I/O](../packages/health-codec/docs/motion/TEKSCAN.md). Historical source and route evidence remain packaged.
 
 The original vendor-authored manual and pinned original-author reader/fixtures remain distinguished from direct SDK/DRT contracts. No R,vendor example,DLL,.NET runtime or research server was executed,installed or redistributed. Current exporter variants,.FSX,graph/table/composite and direct-radio formats remain separate. Sources,versions,commits and exact public fixture hashes are retained in the packaged audits.
 

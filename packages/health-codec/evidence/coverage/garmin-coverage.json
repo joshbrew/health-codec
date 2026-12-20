@@ -1,0 +1,188 @@
+{
+  "reviewedAt": "2026-10-21",
+  "requestedOrder": [
+    "personal",
+    "business"
+  ],
+  "status": "Personal data/FIT and public Business account controls implemented; Business sensor feeds remain approved-reference gated",
+  "implementedExports": [
+    "health-codec/files/fit",
+    "health-codec/files/fit/worker",
+    "health-codec/cloud/garmin/personal",
+    "health-codec/cloud/garmin/business"
+  ],
+  "cloudProviderImplemented": true,
+  "cloudOperationsImplemented": 27,
+  "access": [
+    {
+      "tier": "personal",
+      "products": [
+        "own activity JSON/FIT",
+        "own health JSON",
+        "own women’s health JSON"
+      ],
+      "delivery": "pull",
+      "gate": "Public guide/FAQ/Swagger verified; own-account key needed only for live requests"
+    },
+    {
+      "tier": "business-starter",
+      "products": [
+        "activity",
+        "health",
+        "women’s health",
+        "courses",
+        "training"
+      ],
+      "delivery": "push-only",
+      "history": false,
+      "users": "up to 1,000 connected users advertised",
+      "gate": "approved business application",
+      "implementation": "Public OAuth/account controls fixture-tested; data feeds/notifications not implemented"
+    },
+    {
+      "tier": "business-enterprise",
+      "products": [
+        "activity",
+        "health",
+        "women’s health",
+        "courses",
+        "training",
+        "golf"
+      ],
+      "delivery": "push or ping/pull",
+      "history": "publicly advertised 1 month+; actual entitlement required",
+      "users": "unlimited advertised",
+      "gate": "approved enterprise contract",
+      "implementation": "Public OAuth/account controls fixture-tested; data feeds/notifications not implemented"
+    },
+    {
+      "tier": "native-health-sdk",
+      "delivery": "separate Android/iOS Standard/Companion SDKs",
+      "gate": "licensed SDK/docs/binaries/device required",
+      "implemented": false
+    },
+    {
+      "tier": "connect-iq",
+      "delivery": "separate watch application and sensor permissions",
+      "implemented": false
+    }
+  ],
+  "fit": {
+    "protocolMajors": [
+      1,
+      2
+    ],
+    "baseTypes": 17,
+    "endianness": [
+      "little",
+      "big"
+    ],
+    "preserves": [
+      "unknown messages/field IDs/base types",
+      "raw field bytes and definitions",
+      "bigint values",
+      "invalid values and IEEE payloads",
+      "developer descriptions/raw fields",
+      "explicit and compressed FIT-second clocks",
+      "file chain/header/profile/CRC metadata"
+    ],
+    "defaults": {
+      "maxBytes": 16777216,
+      "maxRecords": 250000,
+      "maxFiles": 32,
+      "maxDeveloperFields": 1024,
+      "batchSize": 128,
+      "maxOutstandingBatches": 1,
+      "timeoutMs": 30000
+    },
+    "notImplemented": [
+      "Global FIT Profile semantic catalog",
+      "subfield/component/accumulator expansion",
+      "automatic standard units/scaling",
+      "HR merge/memo interpretation",
+      "file writer/repair",
+      "Garmin cloud transport",
+      "Garmin native SDK binding"
+    ],
+    "officialSample": {
+      "source": "https://raw.githubusercontent.com/garmin/fit-javascript-sdk/main/test/data/Activity.fit",
+      "sha256": "949a238e1bb75c3684479785f76fa9a16888bb394518844248f488171d591387",
+      "bytes": 94096,
+      "messages": 3611,
+      "fields": 32461,
+      "developerFields": 3602,
+      "activityMessages": 3601,
+      "crc": "valid",
+      "bundled": false,
+      "vendorSdkExecuted": false
+    },
+    "additionalOfficialSamples": [
+      {
+        "name": "HrmPluginTestActivity.fit",
+        "source": "https://raw.githubusercontent.com/garmin/fit-javascript-sdk/main/test/data/HrmPluginTestActivity.fit",
+        "sha256": "8f58b1449e9ca35496138da29a4050048e501d095b1202786bbae577ad131c8a",
+        "bytes": 19220,
+        "records": 0,
+        "fields": 0,
+        "developerFields": 0,
+        "counts": {},
+        "crc": "valid",
+        "rejected": {
+          "code": "header",
+          "offset": 0,
+          "protocolByte": 2,
+          "reason": "Header byte 0x02 has major nibble zero, outside the declared protocol-1/2 contract; preserved as an explicit compatibility gap, no header repair or version reinterpretation."
+        },
+        "vendorSdkExecuted": false,
+        "bundled": false
+      },
+      {
+        "name": "WithGearChangeData.fit",
+        "source": "https://raw.githubusercontent.com/garmin/fit-javascript-sdk/main/test/data/WithGearChangeData.fit",
+        "sha256": "7220d6a86e0bafcb1884070081757a2a65caa83d46afccc113ebbe17df60fa79",
+        "bytes": 74645,
+        "records": 0,
+        "fields": 0,
+        "developerFields": 0,
+        "counts": {},
+        "crc": "valid",
+        "rejected": {
+          "code": "header",
+          "offset": 0,
+          "protocolByte": 2,
+          "reason": "Header byte 0x02 has major nibble zero, outside the declared protocol-1/2 contract; preserved as an explicit compatibility gap, no header repair or version reinterpretation."
+        },
+        "vendorSdkExecuted": false,
+        "bundled": false
+      }
+    ]
+  },
+  "remainingPersonalEvidence": [
+    "full live metric/history/export compatibility",
+    "actual quota and entitlement behavior",
+    "live expiry/revocation and physical-device coverage"
+  ],
+  "sourceConflicts": [
+    "Older indexed business-only/no-fee FAQ/Health statements are not applied to the current tier overview; some old pages return 404. No blanket price or OAuth contract inferred."
+  ],
+  "sources": {
+    "overview": "https://developer.garmin.com/gc-developer-program/overview/",
+    "personalSetup": "https://connect.garmin.com/app/settings/personalApiToken",
+    "fitProtocol": "https://developer.garmin.com/fit/articles/fit-protocol/fit_protocol.html",
+    "nativeSdk": "https://developer.garmin.com/health-sdk/",
+    "connectIq": "https://developer.garmin.com/connect-iq/overview/",
+    "upstreamLicense": "https://github.com/garmin/fit-javascript-sdk/blob/main/LICENSE.txt"
+  },
+  "validation": "441 JavaScript tests passed: 23 Garmin Personal checks plus 418 existing. Strict zero-runtime-dependency ESM/declarations and public consumers passed. All 26 Swagger GETs plus token POST audited across 109 schemas; 23 polling branches tested with synthetic wire responses and actual encrypted SQLite workers. Live smoke made exactly 3 documented requests (token, settings, daily-summary identity), all HTTP200, numeric subject verified, no key/token/health payload persisted. Other live metrics/history/exports/renewal/quota behavior and Business/native Garmin remain unverified.",
+  "packaging": {
+    "files": 175,
+    "newPublicArtifactsIncluded": true,
+    "researchSamplesAndCredentialsExcluded": true,
+    "published": false
+  },
+  "personalAudit": "evidence/coverage/garmin-personal-coverage.json",
+  "businessAccountProviderImplemented": true,
+  "businessSensorProviderImplemented": false,
+  "businessAudit": "evidence/coverage/garmin-business-coverage.json",
+  "businessValidation": "461 JavaScript tests passed: 20 new Garmin Business account-control checks plus 441 existing. Strict dependency-free ESM/declarations/public consumers and synthetic SQLite example passed. Public OAuth PDF reviewed: six logical operations across five method/URL routes, PKCE/fixed scopes, numeric token/refresh lifetimes, rotation, opaque subject, user permissions and explicit registration deletion. Actual encrypted SQLite workers test tamper resistance and post-rotation verification/backoff. No live Business application/consent/credentials, feed callbacks, sensor history, exports or Business/native hardware validated. Personal test key was not used or embedded; actual package credential-prefix/exclusion check passed."
+}

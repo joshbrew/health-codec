@@ -3,7 +3,7 @@
   "id": "aranet",
   "name": "Aranet environmental sensors",
   "kind": "integration",
-  "guide": "../../../ARANET.md",
+  "guide": "../../../docs/environment/ARANET.md",
   "routes": [
     {
       "kind": "bluetooth",
@@ -41,7 +41,9 @@
     {
       "name": "aranetDevice",
       "source": "device.ts",
-      "import": "health-codec/local/aranet"
+      "import": "health-codec/local/aranet",
+      "example": {"args": ["model", "input"], "start": "setup", "inputType": "AranetSetup"},
+      "usage": {"inputs":{"model":"AranetModel","input":"{ targetUserId, connectionId }"},"streams":"selected","api":["connection","stats"],"connection":["current","information","history","logMetadata","settings","setBluetoothRange","setSmartHomeIntegration","close"],"reads":"selected"}
     }
   ]
 }

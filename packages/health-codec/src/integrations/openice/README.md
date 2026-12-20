@@ -2,22 +2,159 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../OPENICE.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/OPENICE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Pinned read-only DDS topics and optional RTI Connector process**
 
 IDL/source/queue and synthetic process/HTTP checks. Actual DDS/vendor/clinical-site acceptance and runtime selection required.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/clinical/OPENICE.md) for the accepted values. Pass the [connection or input settings](../../../docs/clinical/OPENICE.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `{ readers }`.
 
 ~~~js
-import { openIceDevice } from "health-codec/clinical/openice"
-import { openIceDevice } from "health-codec-node/openice"
+import { createHealthApi } from 'health-codec/api';
+import { openIceDevice } from 'health-codec/clinical/openice';
+
+const sensor = openIceDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `openIceDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>openIceDevice · health-codec-node/openice</summary>
+
+**Node host** · `health-codec-node` requires Python 3.11+ and RTI Connector 1.2.4.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/clinical/OPENICE.md) for the accepted values. Include `pythonPath`, `domainId`, `partitions`, `uniqueDeviceIdentifier` in `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `{ readers }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { openIceDevice } from 'health-codec-node/openice';
+
+const sensor = openIceDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `openIceDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+</details>
 
 <!-- end overview -->
 
-[integration.json](integration.json) maps the owned model/codec and optional isolated native backend. [OPENICE.md](../../../OPENICE.md) documents few-line setup,all13 topic types,per-reader metric filters,typed native methods,wire profiles,clocks,resource limits and acceptance boundaries.
+[integration.json](integration.json) maps the owned model/codec and optional isolated native backend. [OPENICE.md](../../../docs/clinical/OPENICE.md) documents few-line setup,all13 topic types,per-reader metric filters,typed native methods,wire profiles,clocks,resource limits and acceptance boundaries.
 
 Core imports have no SDK/runtime dependencies. Existing Python/RTI is selected only for the Node compatibility route;the SDK is deprecated upstream and remains external. No automatic installation,LAN discovery,publisher/control endpoint or patient/device association is provided.
 
@@ -192,16 +329,16 @@ The parent owns a private temporary reader-XML configuration and an isolated hid
 
 ## HTTP, workers and browser access
 
-Register `openIceDevice` on the existing [device server](../../../SERVER.md) with host-owned setup, then use the same typed remote `getHeartRate`, `getEcg`, `getDevices` or `stream` methods. The tested worker HTTP path keeps DDS and native calls out of the browser/UI thread. Setup selectors, Python paths and target users belong to trusted host registration, not remote arbitrary-code/path arguments. The server's existing authentication/ownership policy and 8 MiB encoded-result ceiling still apply; large raw batches may need smaller cache settings or an explicit bounded host transport. WebSocket transport remains an optional separate peer.
+Register `openIceDevice` on the existing [device server](../../../docs/api/SERVER.md) with host-owned setup, then use the same typed remote `getHeartRate`, `getEcg`, `getDevices` or `stream` methods. The tested worker HTTP path keeps DDS and native calls out of the browser/UI thread. Setup selectors, Python paths and target users belong to trusted host registration, not remote arbitrary-code/path arguments. The server's existing authentication/ownership policy and 8 MiB encoded-result ceiling still apply; large raw batches may need smaller cache settings or an explicit bounded host transport. WebSocket transport remains an optional separate peer.
 
-The Node [structural CLI example](../../../../health-codec-node/examples/openice-read.mjs) reads three bounded batches and prints only counts/topic names. It requires an actual approved sender/runtime; no credentials, patient identifiers or simulator are bundled. The [backend matrix](../../../BACKENDS.md) distinguishes selected runtimes from ordinary installs.
+The Node [structural CLI example](../../../../health-codec-node/examples/openice-read.mjs) reads three bounded batches and prints only counts/topic names. It requires an actual approved sender/runtime; no credentials, patient identifiers or simulator are bundled. The [backend matrix](../../../docs/start/BACKENDS.md) distinguishes selected runtimes from ordinary installs.
 
 ## Sources and acceptance evidence
 
 - [OpenICE IDL](https://github.com/mdpnp/mdpnp/blob/ea30b5d9ea91292353c36e87852dff84c32a3e23/data-types/x73-idl/src/main/idl/ice/ice.idl), [independent published XML](https://github.com/mdpnp/mdpnp/blob/ea30b5d9ea91292353c36e87852dff84c32a3e23/wis-docker/web_integration_service/ice.xml) and [source QoS profiles](https://github.com/mdpnp/mdpnp/blob/ea30b5d9ea91292353c36e87852dff84c32a3e23/data-types/x73-idl-rti-dds/src/main/resources/META-INF/ice_library.xml), pinned to `ea30b5d9ea91292353c36e87852dff84c32a3e23`.
-- Source model material: MD PnP Program,[BSD2-clause license](../../../src/integrations/openice/schema/LICENSE). The icon is original representative artwork,not an OpenICE/RTI logo.
+- Source model material: MD PnP Program,[BSD2-clause license](schema/LICENSE). The icon is original representative artwork,not an OpenICE/RTI logo.
 - [Released RTI Python1.2.4 package](https://pypi.org/project/rticonnextdds-connector/1.2.4/), [input/lifecycle reference](https://community.rti.com/static/documentation/connector/current/api/python/input.html), [feature limits](https://community.rti.com/static/documentation/connector/current/api/python/features.html) and [upstream deprecation statement](https://github.com/rticommunity/rticonnextdds-connector).
-- [Machine evidence](../../../openice-coverage.json) records source/implementation digests, independent XML checks, focused tests, native publisher/reader profiles and isolated package checks. `scripts/generate-openice.mjs --check` and `scripts/check-openice-xml.py` are offline development checks,not runtime dependencies.
+- [Machine evidence](../../../evidence/coverage/openice-coverage.json) records source/implementation digests, independent XML checks, focused tests, native publisher/reader profiles and isolated package checks. `scripts/generate-openice.mjs --check` and `scripts/check-openice-xml.py` are offline development checks,not runtime dependencies.
 
 Synthetic checks include all13 read topics, both timestamp profiles, explicit wrong-device/metric/instance exclusion, native timestamps beyond JavaScript's safe integer range, float32 NaN/Inf/-0/subnormals, Unicode identity/patient fields, icon bytes, disposed keys, waits, abort/close/deadline behavior and the complete native-process→worker-HTTP pipeline. They do not establish actual Java OpenICE simulator acceptance, physical Philips/Dräger/other device compatibility, a hospital/site authorization workflow, clinical correctness or support for every DDS implementation.
 

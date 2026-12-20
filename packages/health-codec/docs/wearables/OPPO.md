@@ -1,0 +1,123 @@
+# OPPO / OHealth / HeyTap Health
+
+Selected public software/source review **3/3 complete**, overall **partial/gated**. `oppoHealthDevice` reads actual publisher-scoped Health Connect or HealthKit records through the existing canonical native client/common coordinator. Selected international Wear OS watches use the existing optional foreground companion; documented OHealth→Strava workouts use the independent existing cloud adapter. No new private cloud/radio or archive format is invented.
+
+## Few-line phone-history setup
+
+```ts
+import { createHealthApi } from 'health-codec/api';
+import { oppoHealthDevice } from 'health-codec/local/oppo';
+
+// In a separately selected native host:
+import { createCapacitorHealthBridge } from 'health-codec-native';
+
+const watch = createHealthApi({
+  watch: oppoHealthDevice({
+    provider: 'health-connect', // use 'healthkit' for actually published Apple records
+    bridge: createCapacitorHealthBridge(),
+    targetUserId: authorizedLocalParticipantId,
+    deviceId: stableLogicalPhoneStoreId,
+    connectionId: crypto.randomUUID(),
+    originAppIds: observedOHealthOrHeyTapPublisherIds,
+    records: { steps: 'steps' },
+  }),
+}).device('watch');
+
+// Explicit user access flow; omit requestPermissions to check without prompting.
+await watch.start({ requestPermissions: true });
+const steps = await watch.getSteps({ fromTimeMs, toTimeMs });
+if (steps.status === 'ok') consume(steps.data.steps); // canonical native page
+await watch.disconnect();
+```
+
+The participant/store/publisher variables belong to your host; they are not hidden library helpers or defaults. Obtain source-app identifiers and record types from actual native store observations. An App Store/Play package name is not automatically a HealthKit/Health Connect publisher ID. The store belongs to its local owner: `targetUserId` is an authorized routing label, not a query for another person's watch or account. A publisher profile does not authenticate a physical watch serial/model; native source metadata stays optional/unverified.
+
+Setup checks platform availability, source-filter support and native read access. It prompts only on explicit request and reads no records, logs into no vendor account, starts no polling and downloads no SDK. OHealth pairing, enabling its sharing flow and granting your app native-store access are separate steps. An older bridge that cannot confirm source-app filtering returns setup guidance before prompting/reading. The [optional native plugin](../../../health-codec-native/README.md) is separately installed; any conforming host bridge can be used. Browser JS alone cannot access a phone health store.
+
+## Apple sharing has a direction
+
+The OPPO developer's [current iPhone OHealth listing](https://apps.apple.com/nz/app/ohealth/id1508479031) explicitly describes **steps written to Apple Health and calories read from Apple Health**. Its version history records the HeyTap Health→OHealth rename. Reading calories does not mean OHealth writes calorie records to the store, so selecting steps does not create an activity/calorie getter. The profile never merges unrelated native publishers to fill a missing category.
+
+The same listing's general sleep/HR/workout UI descriptions are not an exhaustive Apple export matrix. Configure another getter only after observing that native type from the selected publisher in your actual app/model/region. The profile permits explicit provider-compatible native mappings without asserting that every OPPO model publishes them. On iOS, read authorization remains `unknown`, including after a completed permission prompt; empty results are not proof of denial or absent health events. The Android/iOS JS contract is tested synthetically; no new Swift build or actual Apple publisher capture is claimed.
+
+Global Watch X-series Android/GMS requirements do not disappear because an iPhone OHealth app exists. Conversely, Watch S/Free/other devices' iOS pairing does not prove Google Wear Data Layer compatibility or complete Apple Health sharing. OnePlus and OPPO remain separate device profiles/model reviews even where a companion app or underlying hardware resembles another product.
+
+## Concrete getters, original native data
+
+Only keys configured in `records` generate common getters. Unknown/accessor-backed configuration, empty maps, credentials and provider-incompatible native kinds fail before IO. The exported `OppoHealthRecords<P>`, `OppoHealthOptions<P,R>`, `OppoHealthMetric<R>` and `OppoHealthProfile<P,R>` retain concrete editor hints through `createHealthApi().device()`.
+
+| Key / generated getter | Explicit observed native mapping | Native meaning retained |
+| --- | --- | --- |
+| `steps` / `getSteps` | `steps` | Count/interval, including zero; explicitly documented Apple write route |
+| `sleep` / `getSleep` | `sleep` | Session/stage intervals and original native stage codes |
+| `heartRate` / `getHeartRate` | `heartRate` or `restingHeartRate` | Native series versus scalar; no raw RR reconstruction |
+| `oxygenSaturation` / `getOxygenSaturation` | `bloodOxygen` | Percentage points, not a fractional saturation |
+| `activity` / `getActivity` | `exercise`, `activeEnergy`, `distance`; Android also `totalEnergy` | Explicit selected kind, not an automatic merged total or inferred vendor calorie write |
+| `weight` / `getWeight` | `bodyMass` | Native kg if actually published |
+| `bodyComposition` / `getBodyComposition` | `bodyFat` or `leanBodyMass` | Native percentage versus mass stays distinct |
+| `respiration` / `getRespiration` | `respiratoryRate` | Native breaths/min if actually published |
+| `hrv` / `getHrv` | Apple `hrvSdnn`; Android `hrvRmssd` | Distinct native statistic in ms; not an in-app stress score or raw IBI |
+| `temperature` / `getTemperature` | `bodyTemperature`, `basalBodyTemperature`; Android also `skinTemperature` | Scalar and skin-delta series remain different; missing baseline not fabricated |
+
+This is a selectable native-store vocabulary, not a list of promised OHealth outputs. In-app ECG, vascular/health scores, sleep-risk estimates, optical sensor counts and workout features are not source-native records simply because a device advertises them. Raw PPG/ECG/RR or other waveform getters are not generated.
+
+The common getter's metric data and raw value reference the same canonical `HealthHistoryPage<selected-native-type>`. Original IDs/types, units, intervals, supplied zone offsets, native stages, optional source metadata and update/deletion semantics survive. Irregular/repeated times and zeros remain unchanged; native series use their existing typed arrays. `.api` is the full source-scoped native client for exact history/change/cursor tools; Android `beginChanges` remains absent from Apple client types. `getProfile()` reports selected contracts without reading records.
+
+Existing native source filtering and version2 cursor scope prevent a cursor/page from broadening publishers. Out-of-scope native data fails the whole page without returning its cursor or partial content. Record/point/concurrency/byte/time bounds and acknowledged cancellation stay in the existing client. Disconnect closes it and fences late completions. No new vendor record format, timezone substitution, physiological conversion or per-brand store runtime is added. See [history](../health-services/HEALTH-HISTORY.md), [publisher ownership](../api/HEALTH-ORIGINS.md) and [native plugin](../../../health-codec-native/README.md) for platform declarations and limits. Any later backend/Google Drive sharing must apply host ownership/access policy to these pages; it cannot broaden local native ownership.
+
+## Existing live Wear OS path
+
+Selected documented international Watch X/X2/X2 Mini/X3 models can use the existing [Wear client/optional companion](WEAR.md), subject to actual runtime compatibility. Import `createWearClient` from `health-codec/local/wear` and `wearDevice` from the isolated `health-codec/local/wear/device`; install `health-codec-wear` only for that chosen native route. There is no `oppoWearDevice` alias or new native backend.
+
+Select a nearby node explicitly, inspect capabilities/grants, arm the foreground companion and choose only actual supported streams. The Android provider discovers accelerometer (including gravity), separate linear acceleration, gyro, magnetometer, pressure and HR estimates. Existing code chooses earlier/body versus API36/target36 granular HR permission, uses a HandlerThread and copies Android's reused event values once into bounded queues. Sensor availability/permission is not implied by a model name. The companion's actual minimum is Android API30; original Wear OS2-era pairing does not establish compatibility with this current companion.
+
+```ts
+import { createHealthApi, consumeHealthStream } from 'health-codec/api';
+import { wearDevice } from 'health-codec/local/wear/device';
+
+// native is your explicitly created Wear client; nodeId/capabilities were selected/checked.
+const live = createHealthApi({
+  live: wearDevice(native, {
+    accelerometer: ['android.accelerometer'],
+  }),
+}).device('live');
+await live.start({
+  nodeId,
+  streams: ['android.accelerometer'],
+  source: authorizedSource,
+});
+await consumeHealthStream(
+  live.stream('accelerometer', { signal }),
+  async (result) => {
+    if (result.status === 'ok')
+      await consumeNativeBatch(result.data.accelerometer);
+  },
+);
+await live.disconnect();
+```
+
+Use one native `.api.connection().read()` dispatcher when every batch of multiple streams must be retained. Common metric filtering consumes/skips unrelated batches and reports `.api.stats().ignored`; don't compete with another native reader. Awaited callbacks preserve demand/backpressure. Native bigint elapsed-realtime-nanosecond ticks, source channel units, validity/accuracy/extras, sequence/drop counters and original stop reports are retained; they are not HealthKit/Health Connect wall-clock intervals. Normal stream return does not automatically stop the native session; disconnect explicitly. Requested sample periods are not guaranteed hardware rates.
+
+No Samsung-only proprietary trackers, private optical/ECG/temperature/SpO2 SDK, RTOS/power-saver execution or background/reboot continuity is inferred. The existing generic Wear route is reused unchanged; no native backend rebuild or OPPO paired-watch acceptance occurred here. Existing native API36 permission/stream code and generic awaited-callback/stop proofs remain valid software evidence, separate from OPPO hardware.
+
+## Model/app/region matrix
+
+| Selected family | Documented route and boundary |
+| --- | --- |
+| International Watch X | OHealth Health Connect; Wear OS4+RTOS. Android8+/GMS23.45.23+, no iOS/Go. Actual source records and companion capabilities still required |
+| International Watch X2 | OHealth Health Connect/Strava; Wear OS5/ColorOSWatch7. Android9+/GMS23.45.23+, no iOS/Go. ECG/temperature features do not establish third-party raw data access |
+| International X2 Mini | Separate sensors/features; Health Connect/Strava and Wear OS+RTOS. Model/region note requires OHealth4.20.23+ for Health Connect; don't inherit larger-model sensor APIs |
+| International Watch X3 | Health Connect/Strava; Wear OS6/ColorOSWatch8. Current OS/target permission selection already exists; exact firmware/region/app data remains an acceptance step |
+| Watch S | Android9+/iOS14+pairing and dual-phone notification/call behavior documented separately. No inherited X-series Wear/HealthKit/raw-sensor compatibility |
+| Original Watch / Watch Free / Band / Band Style / Band2 | Separate old/current app, source, region and runtime contracts. Historical HeyTap/iOS or Google Wear pairing is not a current companion or full sharing matrix |
+| China Watch S/S2, X2/X3, Watch3/4Pro and other variants | China OPPO Health/ColorOS ecosystem is separate from international OHealth/GMS. Do not assume Google Data Layer, same publishers, Apple sharing or cloud entitlement |
+
+ECG feature availability/activation/certification varies by market; an old OTA schedule or in-app feature does not supply a callable raw-data API. Model-specific source notes are in [the matrix](../../src/integrations/oppo/source.json). No Bluetooth/node display name or publisher metadata authenticates a physical watch.
+
+## Cloud, private protocols and archives
+
+For models with documented OHealth→Strava workout sharing, the user may enable it and separately authorize `health-codec/cloud/strava`. Its existing cloud engine handles scoped owner/target/token/polling policy for Strava's own API. It is an indirect workout path, not all OHealth sleep/history/waveforms or verified OPPO model provenance. The phone profile imports none of that cloud client/scheduler.
+
+This review did not establish approved direct OHealth/HeyTap/China OPPO Health login/refresh/read/user-scoping/polling or authenticated notification contracts. No scraper, token harvest, guessed endpoint or unauthenticated ingest is supplied. Advertised BLE/SPP and optical sensor channel counts do not define an acquisition wire. Native/private history/PPG/RR/ECG/SpO2/temperature needs exact authorized model/protocol/SDK evidence. Account privacy/download rights don't define archive members/fields/units/clocks; no guessed CSV/JSON/FIT/TCX vendor parser is advertised. Existing standard codecs remain independently available for actual supported files.
+
+Core profile imports have zero third-party runtime dependency and force no Apple/Android/Capacitor/Wear SDK, cloud adapter, radio or other vendor. Optional native/history/Wear/server/persistence routes are selected independently. JS proofs use synthetic bridges, not simulated signals presented as hardware. No phone/Zepp simulator, proprietary SDK download, Swift/native build, live account or physical-device acceptance is claimed. Selected review closes partial/gated and advances to Aranet; physical/accounts remain priority1,last. [Audit](../../evidence/audits/oppo-audit.json).

@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-27",
+  "integration": "unisens",
+  "publicCore": "health-codec/files/unisens",
+  "publicNative": "health-codec-node/unisens",
+  "boundary": "Independent finite Unisens2.0 datasets;not live BLE,proprietary recorders,archive extraction or blanket physical exporter acceptance",
+  "sources": [
+    {
+      "url": "https://docs.movisens.com/Unisens/UnisensFileFormat/",
+      "role": "Published format,entry time bases,physical formula and calendar limitations"
+    },
+    {
+      "url": "https://github.com/Unisens/unisens4java",
+      "commit": "ffd4640a5db9dec236fd2eca82fe983456d923f4",
+      "license": "LGPL-3.0-or-later",
+      "role": "Four schemas,native binary/CSV/XML layouts and defaults;no Java implementation/runtime redistributed",
+      "files": [
+        {
+          "path": "src/main/resources/unisens.xsd",
+          "gitBlobSha": "f35afd7e5c508aeac98414b9d9962b84f096cb37"
+        },
+        {
+          "path": "src/main/resources/signal.xsd",
+          "gitBlobSha": "0697227926658b48bfa1ffa0d1ad75edf595a76f"
+        },
+        {
+          "path": "src/main/resources/events.xsd",
+          "gitBlobSha": "cf3c7494c0dc24ed802310a94d36eae8841f4df1"
+        },
+        {
+          "path": "src/main/resources/values.xsd",
+          "gitBlobSha": "a6539a8edb8d7435631c0cfc811a976d80c91cde"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/io/bin/EventBinReader.java",
+          "gitBlobSha": "3adf2b41f1bd7437792d7f89a4c09283200d3f10"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/io/bin/EventBinWriter.java",
+          "gitBlobSha": "32133d2beb90cf2c2cc187b6ef6e476c318a2a0a"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/io/bin/ValuesBinWriter.java",
+          "gitBlobSha": "ee037d6809311801187e081731e7c57c984ba7b9"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/io/bin/SignalBinWriter.java",
+          "gitBlobSha": "12965701a799ea3eb1581734f0d99944a39fa86d"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/io/xml/EventXmlWriter.java",
+          "gitBlobSha": "702639c705fa5032e5fd406a1d4c555008c519e6"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/io/xml/SignalXmlWriter.java",
+          "gitBlobSha": "1ab03e97361788d94ca7f9be89deb8634cbf3792"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/io/xml/ValuesXmlWriter.java",
+          "gitBlobSha": "48ecd917f93a35e4f7ba53ac04928a74c21f1c35"
+        },
+        {
+          "path": "documentation/xml-example/unisens.xml",
+          "gitBlobSha": "4a7ecf1ce093b3cb1b5a47fb642362c61433bf8d"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/CsvFileFormatImpl.java",
+          "gitBlobSha": "75e06e63e1202f1b1696898b286491cdfb14f73f"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/BinFileFormatImpl.java",
+          "gitBlobSha": "7f9bc3e758a6fc8725a9bf99cab2e89322baf489"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/MeasurementEntryImpl.java",
+          "gitBlobSha": "206c3c84ea266a9078c1129fec07dbaa613ccaf8"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/SignalEntryImpl.java",
+          "gitBlobSha": "195eb1386e62fe014607f79d14022cec2a5d234a"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/io/csv/EventCsvReader.java",
+          "gitBlobSha": "3868a9cb7953b2bfcaa99744c8675c8aa4b1bab0"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/io/csv/ValuesCsvWriter.java",
+          "gitBlobSha": "7662b95733476ab2dd5986ba5fe3524fec57b16a"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/io/csv/SignalCsvWriter.java",
+          "gitBlobSha": "5cbe95c8be1c7a87ec672496cce00b860d51a348"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/io/BufferedFileReader.java",
+          "gitBlobSha": "d6e0fb1b24ddea56034eb9038228069cdea97e43"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/EventEntryImpl.java",
+          "gitBlobSha": "5e44716d1230b368396a6dbdd9dfc8ee07c66618"
+        },
+        {
+          "path": "src/main/java/org/unisens/ri/config/Constants.java",
+          "gitBlobSha": "b000d326b40cb86cb944977c9773d9906365176c"
+        }
+      ]
+    }
+  ],
+  "contracts": {
+    "manifestVersion": "2.0",
+    "entryKinds": [
+      "signal",
+      "values",
+      "event",
+      "custom"
+    ],
+    "decodedStorage": [
+      "binary",
+      "csv",
+      "xml"
+    ],
+    "dataTypes": [
+      "int8",
+      "uint8",
+      "int16",
+      "uint16",
+      "int32",
+      "uint32",
+      "float",
+      "double",
+      "int64",
+      "uint64"
+    ],
+    "byteOrders": [
+      "LITTLE",
+      "BIG"
+    ],
+    "binarySampleStamps": "Signed64 bigint;values use BigInt64Array",
+    "textSampleStamps": "CSV exact signed64;XML double lexical semantics with original text and exact in-range integers",
+    "binaryEventEncoding": "Byte-preserved by default;explicit UTF8/trueLatin1 only",
+    "physical": "Opt-in Float64 alongside original data;both calibration fields required;unsafe64 narrowing rejected",
+    "metadata": "Raw manifest bytes,namespace-aware extension tree,groups/custom attributes/context references preserved;no external fetching",
+    "raw": "Exact binary range;CSV cells/line positions or XML row subtree;readRaw provides exact original file bytes",
+    "clock": "Independent entry sample rates and original calendar start;no UTC inference,deduplication,resampling or fabricated master timeline"
+  },
+  "lifecycle": {
+    "readers": "Exclusive per-entry cursors;bounded global native reads;overlapping iterator.next rejectsbusy",
+    "finite": "Final done=true block and explicit empty terminal getters afterEOF;no EOF polling",
+    "source": "Lazy header/entry resolution,owned snapshots/immutable descriptors and exact ranges",
+    "ownership": "One source lease,cancellable readiness,late-I/O fencing and close-once;unconfirmed cleanup stays reserved",
+    "node": "Selected absolute directory,basename/realpath checks,regular pinned handles,identity/size/mtime before-after reads and explicit open-handle limit;not atomic/adversarial filesystem sandbox",
+    "workers": "Existing acquisition/server worker and actual browser module worker;no per-file background worker or SDK"
+  },
+  "validation": {
+    "coreTests": 27,
+    "nodeTests": 5,
+    "focusedTests": 32,
+    "sharedXmlRegressions": 19,
+    "strictCorePublicTypes": true,
+    "strictNodePublicTypes": true,
+    "independentPythonVectors": {
+      "generator": "tests/fixtures/unisens-reference.py",
+      "binaryNumericProfiles": 40,
+      "binaryEventByteOrders": 2,
+      "textEntryFamilies": 3,
+      "syntheticEntries": 49
+    },
+    "browserProof": {
+      "actualModuleWorker": true,
+      "blobRangeInput": true,
+      "binaryProfiles": 40,
+      "allTenTypesBothEndian": true,
+      "exact64BitIntegers": true,
+      "finiteIndependentCursors": true,
+      "canonicalEvents": true,
+      "naiveCalendarPreserved": true,
+      "structuredClone": true,
+      "optionalBackends": 0,
+      "realSensorExport": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "physicalHardware": false,
+    "realSensorExport": false,
+    "fullSuiteRerun": false,
+    "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+    "isolatedImports": 166,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 33,
+    "unisensWorkerHttp": true,
+    "unisensNativeDirectory": true,
+    "unisensCanonicalEvents": true,
+    "optionalBackendsInstalledInConsumer": 0,
+    "implicitDownloads": 0,
+    "explicitMissingBackendChecks": 13,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 92
+  },
+  "optionalBackends": [],
+  "remaining": [
+    "Actual Movisens/current exporter/model/firmware recordings and source acquisition/calibration provenance",
+    "Sustained large-dataset/platform and adversarial filesystem race acceptance;no atomic multi-file snapshot guarantee",
+    "Proprietary/custom log decoding,archives/encryption,auxiliary context/schema data and live tailing require separate contracts",
+    "No dataset writing,clock repair/resampling,implicit UTC mapping or guessed legacy writer compatibility"
+  ]
+}

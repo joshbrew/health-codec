@@ -2,22 +2,89 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#optical-sensors-and-nirs) · [Guide](../../../NIRS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#optical-sensors-and-nirs) · [Guide](../../../docs/optical/NIRS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Explicit optical LSL source and browser gateway**
 
 Typed wavelengths/geometry/quality and isolated inlet implemented. Vendor publisher schema, clocks and physical acceptance required.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+The optional Node LSL inlet needs koffi@3.3.3, liblsl and a running publisher.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/optical/NIRS.md) for the accepted values. Pass the [connection or input settings](../../../docs/optical/NIRS.md) as `setup`.
+
+`input` uses `NirsConfig { uid, channels }`. `options` uses `NirsDeviceOptions`.
 
 ~~~js
-import { nirsDevice } from "health-codec/local/nirs"
+import { createHealthApi } from 'health-codec/api';
+import { nirsDevice } from 'health-codec/local/nirs';
+
+const sensor = nirsDevice(input, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getNirs();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `nirsDevice` |
+| --- | --- |
+| Read once | `getNirs()` |
+| Stream names | `nirs` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
 [integration.json](integration.json) records routes and public factories.
-See [../../../NIRS.md](../../../NIRS.md) for setup, quantities, limits and gates.
+See [../../../NIRS.md](../../../docs/optical/NIRS.md) for setup, quantities, limits and gates.
 [lsl.ts](lsl.ts) owns the typed semantic mapping and exact-source checks;
 [gateway.ts](gateway.ts) selects the existing browser worker transport.
 Optional `health-codec-node/nirs` owns liblsl in the existing isolated host.
@@ -27,7 +94,7 @@ Actual vendor/model and clinical validation remain pending.
 
 ## Near-infrared and fNIRS data
 
-[Muse S Athena raw optics](../../../MUSE-ATHENA.md) is available through a separate version-gated native profile. Sixteen canonical SDK optical rows do not supply verified wavelengths,optode geometry,active masks or hemoglobin conversion.
+[Muse S Athena raw optics](../../../docs/eeg/MUSE-ATHENA.md) is available through a separate version-gated native profile. Sixteen canonical SDK optical rows do not supply verified wavelengths,optode geometry,active masks or hemoglobin conversion.
 
 `health-codec/local/nirs` provides a typed `getNirs()` / `stream('nirs')`
 handle over an explicitly selected LSL source. `health-codec-node/nirs` supplies
@@ -145,7 +212,7 @@ await head.disconnect();
 The gateway host must register an LSL inlet selected by the same exact UID and
 enable `includeXml: true`. Restrict its allowed origins and stream operations;
 the host authorizes the participant and source identity. Publisher labels/XML
-never grant account access. See [BRIDGES.md](../../../BRIDGES.md) and the optional
+never grant account access. See [BRIDGES.md](../../../docs/api/BRIDGES.md) and the optional
 [Node gateway guide](../../../../health-codec-node/README.md) for installation and server
 ownership. Native UDP/liblsl and vendor applications run on that host, not in
 the browser. Existing binary transport and worker machinery are reused.
@@ -191,7 +258,7 @@ calibration. Standard pulse oximeters/PPG remain separate integrations.
 | --- | --- | --- |
 | NIRx NIRStar / Aurora | Vendor LSL output | Exact-UID adapter implemented; actual vendor stream/model acceptance pending |
 | Artinis OxySoft / Brite Connect | Vendor LSL output | Same typed adapter; actual vendor stream/model acceptance pending |
-| SNIRF ecosystem: NIRx, Artinis, Kernel, Cortivision, Gowerlabs, OBELAB and others | Standard recording exports where vendor offers them | [SNIRF reader](../../../SNIRF.md) implemented separately; vendor-file acceptance pending; no live route inferred from an export |
+| SNIRF ecosystem: NIRx, Artinis, Kernel, Cortivision, Gowerlabs, OBELAB and others | Standard recording exports where vendor offers them | [SNIRF reader](../../../docs/files/SNIRF.md) implemented separately; vendor-file acceptance pending; no live route inferred from an export |
 | Hamamatsu, Mendi, additional HEG/custom hardware | Model-specific SDK/export/protocol audit required | No invented proprietary BLE/HTTP or clinical-device compatibility claim |
 
 ## Validation and sources
@@ -203,7 +270,7 @@ data, original clocks, ownership, no prefetch, geometry, XML and cleanup.
 Strict main/Node consumer declarations pass. No physical NIRx/Artinis device,
 vendor-software session, calibration or clinical acceptance was tested.
 
-The machine-readable [coverage inventory](../../../nirs-coverage.json) distinguishes
+The machine-readable [coverage inventory](../../../evidence/coverage/nirs-coverage.json) distinguishes
 implemented routes and remaining gates. Primary references:
 
 - [NIRx file formats and LSL](https://nirx.net/file-formats)

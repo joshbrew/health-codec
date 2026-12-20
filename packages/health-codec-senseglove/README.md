@@ -1,6 +1,6 @@
 # Optional SenseGlove native source
 
-Transport-neutral original C++17 owner and actual SGCore binding. Source only: installing/packing this private package downloads or starts no SDK, SenseCom, SGConnect, binary, Node addon, HTTP server or driver. Obtain the matching platform SDK yourself. The full JS/common API guide is packages/health-codec/SENSEGLOVE.md in the repository.
+Transport-neutral original C++17 owner and actual SGCore binding. Source only: installing/packing this private package downloads or starts no SDK, SenseCom, SGConnect, binary, Node addon, HTTP server or driver. Obtain the matching platform SDK yourself. The full JS/common API guide is packages/health-codec/docs/haptics/SENSEGLOVE.md in the repository.
 
 ## Build
 

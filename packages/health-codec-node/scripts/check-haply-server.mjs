@@ -1,6 +1,6 @@
 import assert from'node:assert/strict';import{readFile,stat}from'node:fs/promises';import{createHash}from'node:crypto';
 const root=new URL('../../../',import.meta.url),read=async p=>JSON.parse(await readFile(new URL(p,root),'utf8'));
-const a=await read('packages/health-codec/haply-audit.json');assert.equal(a.completedSteps,4);assert.equal(a.deviceBaselineComplete,true);assert.equal(a.controlOutputImplemented,false);assert.equal(a.stage4.status,'implemented');
+const a=await read('packages/health-codec/evidence/audits/haply-audit.json');assert.equal(a.completedSteps,4);assert.equal(a.deviceBaselineComplete,true);assert.equal(a.controlOutputImplemented,false);assert.equal(a.stage4.status,'implemented');
 assert.equal(a.stage4.validation.focusedTests,102);assert.equal(a.stage4.validation.haplyServerTests,11);assert.equal(a.stage4.validation.sharedResourceTests,3);assert.equal(a.stage4.validation.browser.moduleWorker,true);assert.equal(a.stage4.validation.installed.optionalBackendsInstalled,false);
 assert.deepEqual(a.stage4.validation.installed.installedPackages,['health-codec','health-codec-node']);
 for(const[p,h]of Object.entries(a.runtimeContractHashes))assert.equal(createHash('sha256').update(await readFile(new URL(p,root))).digest('hex'),h,p);

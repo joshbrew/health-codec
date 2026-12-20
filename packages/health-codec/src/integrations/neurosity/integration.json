@@ -3,7 +3,7 @@
   "id": "neurosity",
   "name": "Neurosity Crown / Notion",
   "kind": "integration",
-  "guide": "../../../NEUROSITY.md",
+  "guide": "../../../docs/eeg/NEUROSITY.md",
   "routes": [
     {
       "kind": "native",
@@ -46,12 +46,16 @@
     {
       "name": "neurosityDevice",
       "source": "device.ts",
-      "import": "health-codec/local/neurosity"
+      "import": "health-codec/local/neurosity",
+      "example": {"args": ["options"], "start": "setup", "read": "getEeg()"},
+      "usage": {"reads":["getEeg()","getAccelerometer()","getEvents()"],"streams":["eeg","accelerometer","events"],"api":["connection","bufferStats"],"connection":["start","stop","close","stats"]}
     },
     {
       "name": "brainFlowProfileDevice",
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
-      "import": "health-codec-node/profiles"
+      "import": "health-codec-node/profiles",
+      "example": {"args": ["'neurosity-crown'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getEeg()"},
+      "usage": {"streams":["eeg"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     }
   ]
 }

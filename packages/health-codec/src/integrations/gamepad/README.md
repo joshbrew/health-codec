@@ -2,27 +2,71 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../GAMEPAD.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/GAMEPAD.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Explicit browser Gamepad dual/trigger rumble**
 
 Window/injected-actuator and native receipt checks. Availability and physical output depend on reported device capabilities.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/haptics/GAMEPAD.md) for the accepted values.
+
+`input` uses `GamepadHapticsOptions { index, targetUserId, connectionId }`.
 
 ~~~js
-import { gamepadHapticsDevice } from "health-codec/local/gamepad"
+import { createHealthApi } from 'health-codec/api';
+import { gamepadHapticsDevice } from 'health-codec/local/gamepad';
+
+const sensor = gamepadHapticsDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `gamepadHapticsDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('play', input)`, `device.command('stop')` |
+| `device.api` | `connection`, `discover` |
+| `device.api.connection()` | `profile`, `play`, `stop`, `close`, `stats` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[integration.json](integration.json) owns this optional browser-native route. [../../../GAMEPAD.md](../../../GAMEPAD.md) documents setup,effect/result shapes,limits,raw native access and cleanup. [source.json](source.json) pins contracts;[NOTICE](NOTICE) records attribution. Native acquisition is Window-scoped,not a worker or WebXR session. No SDK/backend or physical acceptance is implied by folder presence.
+[integration.json](integration.json) owns this optional browser-native route. [../../../GAMEPAD.md](../../../docs/haptics/GAMEPAD.md) documents setup,effect/result shapes,limits,raw native access and cleanup. [source.json](source.json) pins contracts;[NOTICE](NOTICE) records attribution. Native acquisition is Window-scoped,not a worker or WebXR session. No SDK/backend or physical acceptance is implied by folder presence.
 
 <!-- generated driver guide -->
 
 ## Browser gamepad haptics
 
-<img src="../../../assets/icons/gamepad.svg" width="24" height="24" alt="Gamepad"> Priority10/browser-mobile haptics: **ordinary Gamepad route implemented**. [WebXR](../../../WEBXR.md) is independently implemented;[Web Vibration](../../../WEB-VIBRATION.md) is independently implemented;[Capacitor Haptics](../../../CAPACITOR-HAPTICS.md) is independently implemented;Apple,Android/Wear,Windows and Meta/OpenXR remain pending. This is an explicitly selected browser output device,not a physiological sensor or universal haptic renderer.
+<img src="../../../assets/icons/gamepad.svg" width="24" height="24" alt="Gamepad"> Priority10/browser-mobile haptics: **ordinary Gamepad route implemented**. [WebXR](../../../docs/haptics/WEBXR.md) is independently implemented;[Web Vibration](../../../docs/haptics/WEB-VIBRATION.md) is independently implemented;[Capacitor Haptics](../../../docs/haptics/CAPACITOR-HAPTICS.md) is independently implemented;Apple,Android/Wear,Windows and Meta/OpenXR remain pending. This is an explicitly selected browser output device,not a physiological sensor or universal haptic renderer.
 
 ```ts
 import { createHealthApi } from 'health-codec/api';
@@ -107,10 +151,10 @@ Timers exist only around outstanding operations. Abort or deadline closes owned 
 
 `close()` is idempotent and publishes its promise before native reset can reenter. It removes owned listeners,cancels waiting calls and bounds reset settlement. Its `{forced,pendingRequests,reset}` receipt distinguishes complete,preempted,unsupported/failure/deadline and no reset needed. A complete reset receipt is browser evidence,not measurement. Unsettled native promises keep the slot/actuator reserved until they settle;this prevents a closed session's outstanding work overlapping a new library owner. A host promise that never settles can keep that reservation. Native application/browser output cannot be forcibly canceled by JavaScript,so a forced close is not labeled physical stop. `stats()` reports pending native work/waiters and conservative owned activity;it is not a physical-output sensor.
 
-The common handle's `command('play',...)` and `command('stop')` use the existing coordinator authorization,lifecycle,deadlines and request/response vocabulary. Applications decide who can actuate;device observation or incoming EEG/HRV does not authorize feedback. No remote server exposure or arbitrary native-object serialization is enabled by this browser entry. Failed reset retains the actuator/slot lease even after its promise settles;only acknowledged cleanup and settled work permit reuse. A late valid acknowledgement can release the lease without rewriting the original close receipt. See the completed [cross-platform workflow/server review](../../../HAPTICS.md).
+The common handle's `command('play',...)` and `command('stop')` use the existing coordinator authorization,lifecycle,deadlines and request/response vocabulary. Applications decide who can actuate;device observation or incoming EEG/HRV does not authorize feedback. No remote server exposure or arbitrary native-object serialization is enabled by this browser entry. Failed reset retains the actuator/slot lease even after its promise settles;only acknowledged cleanup and settled work permit reuse. A late valid acknowledgement can release the lease without rewriting the original close receipt. See the completed [cross-platform workflow/server review](../../../docs/haptics/HAPTICS.md).
 
 ## Packaging and evidence
 
-One optional core import,one owned integration folder,no runtime/optional dependency. Its private actuator ownership and effect-request validator are shared with [WebXR](../../../WEBXR.md);one lease pool prevents cross-route ownership. The selected graph has three modules (entry,canonical API helpers,private owner),without the XR driver. No plugin,Node,Python,SDK,cloud,device decoder or unrelated device backend is pulled. [Source manifest](../../../src/integrations/gamepad/source.json) pins the W3C contract and Chromium IDL;[audit](../../../gamepad-audit.json) records measured graph,focused tests,actual Window proof and offline installed declarations. The browser proof injects its actuator and performs real Window discovery without physical output. Real controller/browser/OS/visibility/latency behavior remains priority1,last.
+One optional core import,one owned integration folder,no runtime/optional dependency. Its private actuator ownership and effect-request validator are shared with [WebXR](../../../docs/haptics/WEBXR.md);one lease pool prevents cross-route ownership. The selected graph has three modules (entry,canonical API helpers,private owner),without the XR driver. No plugin,Node,Python,SDK,cloud,device decoder or unrelated device backend is pulled. [Source manifest](source.json) pins the W3C contract and Chromium IDL;[audit](../../../evidence/audits/gamepad-audit.json) records measured graph,focused tests,actual Window proof and offline installed declarations. The browser proof injects its actuator and performs real Window discovery without physical output. Real controller/browser/OS/visibility/latency behavior remains priority1,last.
 
-[Integration ownership](../../../src/integrations/gamepad/integration.json) · [Queue](../../../../../docs/health-codec-priority-queue.md)
+[Integration ownership](integration.json) · [Queue](../../../../../docs/health-codec-priority-queue.md)

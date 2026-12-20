@@ -2,21 +2,96 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../NEUROSKY.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/NEUROSKY.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **ThinkGear serial packets and Connector JSON service**
 
 Independent packets, explicit controls and native/common tools. Physical model/radio and earlier service/OS acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/eeg/NEUROSKY.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`protocol` uses `NeuroSkyProtocol`.
 
 ~~~js
-import { neuroskyDevice } from "health-codec/local/neurosky"
+import { createHealthApi } from 'health-codec/api';
+import { neuroskyDevice } from 'health-codec/local/neurosky';
+
+const sensor = neuroskyDevice(protocol, mapping);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `neuroskyDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `neurosky`. [Full guide](../../../NEUROSKY.md). [Machine-readable routes](integration.json).
+Integration ID: `neurosky`. [Full guide](../../../docs/eeg/NEUROSKY.md). [Machine-readable routes](integration.json).
 
 - serial: independent native packet/row decoder,firmware-specific controls and common handles implemented; physical models and serial/radio validation pending. Sources: [models.ts](models.ts), [codec.ts](codec.ts), [commands.ts](commands.ts), [serial.ts](serial.ts), [device.ts](device.ts), [signals.ts](signals.ts), [port-session.ts](port-session.ts), [shared Web Serial byte port](../../transports/serial/byte-port.ts). Imports: `health-codec/local/neurosky`.
 - native: typed JSON ThinkGear Connector authorization,telemetry and explicit recording/history/user commands implemented; actual earlier service/OS compatibility pending. Sources: [connector-contracts.ts](connector-contracts.ts), [connector.ts](connector.ts), [json.ts](json.ts), [../../../../health-codec-node/src/integrations/neurosky/connector.mjs](../../../../health-codec-node/src/integrations/neurosky/connector.mjs). Imports: `health-codec/local/neurosky`, `health-codec-node/neurosky`.
@@ -31,7 +106,7 @@ Imports are inert. See the guide for scope, clocks, permissions and validation l
 
 `health-codec/local/neurosky` implements the documented ThinkGear serial packet protocol and JSON ThinkGear Socket Protocol (TGSP). `neuroskyDevice` supplies common mapped getters with protocol-specific types; `.api.connection()` keeps the native serial controls or connector recording/history tools. The implementation is independent and imports no NeuroSky, device-decoder or other vendor runtime.
 
-These are **published protocols from earlier devices**, not proof that a current headset, connector installation or OS exposes them. Sources reviewed on 2026-10-22: [serial protocol](https://developer.neurosky.com/docs/doku.php?id=thinkgear_communications_protocol), [socket protocol](https://developer.neurosky.com/docs/doku.php?id=thinkgear_socket_protocol), [Connector development guide](https://developer.neurosky.com/docs/lib/exe/fetch.php?media=thinkgear_connector_development_guide.pdf), [SDK reference](https://developer.neurosky.com/docs/doku.php?id=thinkgear.net_sdk_dev_guide_and_api_reference), [ThinkGear product overview](https://developer.neurosky.com/docs/doku.php?id=what_is_thinkgear). Reviewed source hashes and exact implemented/gated coverage are in [neurosky-coverage.json](../../../neurosky-coverage.json).
+These are **published protocols from earlier devices**, not proof that a current headset, connector installation or OS exposes them. Sources reviewed on 2026-10-22: [serial protocol](https://developer.neurosky.com/docs/doku.php?id=thinkgear_communications_protocol), [socket protocol](https://developer.neurosky.com/docs/doku.php?id=thinkgear_socket_protocol), [Connector development guide](https://developer.neurosky.com/docs/lib/exe/fetch.php?media=thinkgear_connector_development_guide.pdf), [SDK reference](https://developer.neurosky.com/docs/doku.php?id=thinkgear.net_sdk_dev_guide_and_api_reference), [ThinkGear product overview](https://developer.neurosky.com/docs/doku.php?id=what_is_thinkgear). Reviewed source hashes and exact implemented/gated coverage are in [neurosky-coverage.json](../../../evidence/coverage/neurosky-coverage.json).
 
 ## A few-line local workflow
 
@@ -115,7 +190,7 @@ try {
 }
 ```
 
-The optional Node helper opens **loopback TCP**, default `127.0.0.1:13854`, with optional `::1` or an explicit local port. It reuses the existing bounded raw TCP transport and adds no dependency. The official Connector guide supplies that default endpoint. This is TCP, not WebSocket: a browser needs an authorized [HTTP/socket host](../../../SERVER.md), rather than pointing `WebSocket` at that port. The host pins the port factory, participant/device routing and permitted native commands. A browser caller cannot supply another host's native factory.
+The optional Node helper opens **loopback TCP**, default `127.0.0.1:13854`, with optional `::1` or an explicit local port. It reuses the existing bounded raw TCP transport and adds no dependency. The official Connector guide supplies that default endpoint. This is TCP, not WebSocket: a browser needs an authorized [HTTP/socket host](../../../docs/api/SERVER.md), rather than pointing `WebSocket` at that port. The host pins the port factory, participant/device routing and permitted native commands. A browser caller cannot supply another host's native factory.
 
 `appKey` is a stable 40-hex **application identifier**, not a cloud API key, OAuth token or cryptographic proof of wearer identity. Default setup sends authorization once, waits for `isAuthorized:true`, then explicitly requests `Json` or `EventListener` mode. A denial closes the link and gives common `setup()` an `action-required` native-permission result. `start()` throws `HealthStartError` with that action; approve the app and explicitly retry. There is no hidden retry/reconnect or fallback to unauthenticated acquisition.
 
@@ -211,7 +286,7 @@ History is returned by TGSP as one object, with no documented pagination. Config
 
 Neither route supplies a reliable per-sample acquisition clock or sequence counter. `receivedTimeMs` is transport receipt time; the raw index only counts received data. Sample rate remains undefined unless explicitly supplied. Model names, packet intervals, heartbeat rate and vendor estimates do not establish a common source clock. Complete packet loss may be invisible even when every received checksum passes.
 
-`neuroSkyBatchToSignalBlock(batch,{channels,startTimeMs,clockId,allowUnverifiedContinuity:true})` creates new Float64 buffers in native **counts**. It requires a host-declared nominal rate and explicit host clock/anchor. Serial selects only `raw16` or `raw8`, never mixtures of their scales; decoder fault history rejects projection. Connector selects `rawEeg` or explicit `ch1`..`ch8`; missing selected channels fail instead of filling/resampling. This is an explicitly approximated received-order timeline, not measured UTC/LSL time. Keep that provenance and reset filters at known discontinuities. Existing [processing tools](../../../RECIPES.md#streaming-signals) accept the new buffers.
+`neuroSkyBatchToSignalBlock(batch,{channels,startTimeMs,clockId,allowUnverifiedContinuity:true})` creates new Float64 buffers in native **counts**. It requires a host-declared nominal rate and explicit host clock/anchor. Serial selects only `raw16` or `raw8`, never mixtures of their scales; decoder fault history rejects projection. Connector selects `rawEeg` or explicit `ch1`..`ch8`; missing selected channels fail instead of filling/resampling. This is an explicitly approximated received-order timeline, not measured UTC/LSL time. Keep that provenance and reset filters at known discontinuities. Existing [processing tools](../../../docs/start/RECIPES.md#streaming-signals) accept the new buffers.
 
 Acquisition is pull-driven, with no background consumer or sample queue in the coordinator. Raw-only data defaults to 32 samples per batch; a telemetry/unknown/empty packet flushes immediately. Whole native packets/JSON objects are retained, so a packet may contribute more than the requested sample target. A batch also caps at 128 packets/messages and a configured byte budget (64KiB serial, 1MiB connector). One transport chunk is at most 64KiB. Whole-operation deadline defaults to 15s, close to 2s; fragmented slow input does not reset the overall deadline. Defaults are configurable within explicit bounds.
 

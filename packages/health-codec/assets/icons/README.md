@@ -12,13 +12,13 @@ official project logos. All icons are local static SVG without scripts, remote
 resources or tracking. README labels state implementation and validation limits;
 an icon is not a universal device-compatibility claim.
 
-`nonin.svg` is an original representative pulse-oximetry glyph,not an official Nonin logo. Its source note and SHA-256 are recorded in `source-manifest.json`. Exact model/protocol acceptance is documented in [NONIN.md](../../NONIN.md).
+`nonin.svg` is an original representative pulse-oximetry glyph,not an official Nonin logo. Its source note and SHA-256 are recorded in `source-manifest.json`. Exact model/protocol acceptance is documented in [NONIN.md](../../docs/home-health/NONIN.md).
 
-`astm.svg` is an original laboratory-data glyph,not an official ASTM/CLSI or Siemens logo. Source notes and SHA-256 are in `source-manifest.json`;[the protocol guide](../../ASTM.md) states validation limits.
+`astm.svg` is an original laboratory-data glyph,not an official ASTM/CLSI or Siemens logo. Source notes and SHA-256 are in `source-manifest.json`;[the protocol guide](../../docs/clinical/ASTM.md) states validation limits.
 
 - `gazepoint.svg`:original representative gaze/TCP glyph;not an official Gazepoint brand mark. Source,license and SHA256 in source-manifest.json.
 
-`philips-pap.svg` is an original representative PAP chunk-file glyph,not an official Philips logo. Source note and SHA256 are recorded in source-manifest.json;[PHILIPS-PAP.md](../../PHILIPS-PAP.md) distinguishes verified envelopes from future physiological/model support.
+`philips-pap.svg` is an original representative PAP chunk-file glyph,not an official Philips logo. Source note and SHA256 are recorded in source-manifest.json;[PHILIPS-PAP.md](../../docs/home-health/PHILIPS-PAP.md) distinguishes verified envelopes from future physiological/model support.
 
 `mqtt.svg` is the Simple Icons MQTT glyph (CC0),collected2026-11-02;only fill color changed. Source and checksum are recorded in `source-manifest.json`.
 

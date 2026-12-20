@@ -4,7 +4,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url);
 const read = async (p, base = root) =>
   JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("moticon-endpoint-final-audit.json", core),
+const a = await read("evidence/audits/moticon-endpoint-final-audit.json", core),
   v = a.validation;
 assert.equal(a.completedSteps, 3);
 assert.equal(a.totalSteps, 3);
@@ -110,8 +110,8 @@ for (const ref of [...a.implementationRefs, ...t.implementation_refs])
 const pkg = await read("package.json", core),
   node = await read("packages/health-codec-node/package.json");
 for (const f of [
-  "MOTICON-ENDPOINT-AUDIT.md",
-  "moticon-endpoint-final-audit.json",
+  "docs/motion/MOTICON-ENDPOINT-AUDIT.md",
+  "evidence/audits/moticon-endpoint-final-audit.json",
 ])
   assert.ok(pkg.files.includes(f));
 assert.ok(
@@ -121,11 +121,11 @@ assert.ok(
 );
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(node.dependencies ?? {}, {});
-const coverage = await read("moticon-coverage.json", core);
+const coverage = await read("evidence/coverage/moticon-coverage.json", core);
 assert.equal(coverage.endpointSelectedBaselineComplete, true);
 assert.equal(coverage.endpointOverallStatus, "partial_gated");
 const guide = await readFile(
-  new URL("MOTICON-ENDPOINT-AUDIT.md", core),
+  new URL("docs/motion/MOTICON-ENDPOINT-AUDIT.md", core),
   "utf8",
 );
 for (const s of [

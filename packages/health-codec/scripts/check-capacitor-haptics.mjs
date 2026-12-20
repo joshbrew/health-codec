@@ -8,8 +8,8 @@ const root = new URL("../../../", import.meta.url),
     createHash("sha256")
       .update(await readFile(new URL(p, root)))
       .digest("hex"),
-  a = await read("packages/health-codec/capacitor-haptics-audit.json"),
-  parent = await read("packages/health-codec/browser-haptics-audit.json");
+  a = await read("packages/health-codec/evidence/audits/capacitor-haptics-audit.json"),
+  parent = await read("packages/health-codec/evidence/audits/browser-haptics-audit.json");
 assert.equal(a.status, "implemented");
 assert.equal(a.selectedBaselineComplete, true);
 assert.equal(a.validation.focusedTests, 37);

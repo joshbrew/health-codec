@@ -1,6 +1,6 @@
 # OxySmart / Bluetooth AA55
 
-Public entry:`health-codec/local/viatom/oxysmart`;[complete setup/I/O/raw-data/clock/bounds guide](../../../../VIATOM-OXYSMART.md).
+Public entry:`health-codec/local/viatom/oxysmart`;[complete setup/I/O/raw-data/clock/bounds guide](../../../../docs/home-health/viatom/oximetry/VIATOM-OXYSMART.md).
 
 - `native.ts`:explicit SDK model14,NUS service,F0 serial+INFO policy and full device-specific reply pins. Own model/profile/family binding over the [canonical PC oximetry engine](../pc-oximetry/README.md).
 - `types.ts`:concrete `OxySmart`/`oxysmart-sdk139`/`oxysmart` option,metadata,frame,reading and native connection hints;all shared parameter/wave/status/optical/raw contracts. Native serial is required.

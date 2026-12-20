@@ -2,11 +2,25 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../CEPHASONICS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/CEPHASONICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Observed CHCAP12 payload decoder**
 
 Selected packed12 decoder checked. Direct CuSDK/US-Server ABI, connection and schema remain access-gated.
+
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Supply the bytes to decode
+
+Pure pinned SUPRA-observed64-channel CHCAP12 payload decode only. Direct CuSDK/US-Server connection requires exact approved SDK headers/server schema;no device lifecycle or network ABI is guessed.
+
+[Requirements and supported operations](../../../docs/imaging/CEPHASONICS.md)
 
 Entry points · `health-codec/local/cephasonics`
 
@@ -14,7 +28,7 @@ Entry points · `health-codec/local/cephasonics`
 
 <img src="../../../assets/icons/serial.svg" width="28" height="28" alt="Native packed capture protocol">
 
-[Guide and access boundaries](../../../CEPHASONICS.md) · [route manifest](integration.json) · [source pins](source.json) · [provenance](NOTICE.md).
+[Guide and access boundaries](../../../docs/imaging/CEPHASONICS.md) · [route manifest](integration.json) · [source pins](source.json) · [provenance](NOTICE.md).
 
 `types.ts` and `packed12.ts` own the independent SUPRA-observed64-channel CHCAP12 decoder. The selected public entry is `health-codec/local/cephasonics`. It does not connect to a system, assemble platforms/subframes, import CUDA/CuSDK/SUPRA or infer native headers/clock/units. It preserves owned raw bytes and supports explicit decoded-output reuse.
 
@@ -24,7 +38,7 @@ Direct CuSDK requires exact approved vendor C++ declarations/libraries and data 
 
 ## Cephasonics observed CHCAP12 and direct-access boundaries
 
-**Priority 9 / ultrasound / Cephasonics: source review, selected decoder and final audit complete; direct CuSDK/US-Server access remains gated.** `health-codec/local/cephasonics` independently decodes one specifically observed64-channel packed12-bit CHCAP payload. It is not a current CuSDK C++ ABI, a server client or brand-wide device support. No SDK, SUPRA, CUDA, Node/Python backend or other profile is loaded. [Owned folder](../../../src/integrations/cephasonics/README.md) · [source pins](../../../src/integrations/cephasonics/source.json) · [audit](../../../cephasonics-audit.json) · [ultrasound queue](../../../ULTRASOUND.md).
+**Priority 9 / ultrasound / Cephasonics: source review, selected decoder and final audit complete; direct CuSDK/US-Server access remains gated.** `health-codec/local/cephasonics` independently decodes one specifically observed64-channel packed12-bit CHCAP payload. It is not a current CuSDK C++ ABI, a server client or brand-wide device support. No SDK, SUPRA, CUDA, Node/Python backend or other profile is loaded. [Owned folder](README.md) · [source pins](source.json) · [audit](../../../evidence/audits/cephasonics-audit.json) · [ultrasound queue](../../../docs/imaging/ULTRASOUND.md).
 
 ```js
 import { decodeCephasonicsChcap12 } from 'health-codec/local/cephasonics';

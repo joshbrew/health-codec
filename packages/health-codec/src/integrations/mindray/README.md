@@ -2,15 +2,21 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../MINDRAY.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/MINDRAY.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **General bedside/CMS/eGateway/BeneLink access inventory**
 
 Approved model/release/transport/semantic/export contract required. General Mindray adapter deferred.
 
+## Access requirements
+
+Source audit plus shared exact HL7 ISO-8859-1 support. Matching deployed vendor/site schemas and native contracts remain required; no Mindray-specific device factory or waveform compatibility is implied.
+
+[Requirements and supported operations](../../../docs/clinical/MINDRAY.md)
+
 <!-- end overview -->
 
-Integration ID: `mindray`. [Source boundaries,charset support and setup requirements](../../../MINDRAY.md).
+Integration ID: `mindray`. [Source boundaries,charset support and setup requirements](../../../docs/clinical/MINDRAY.md).
 [Machine-readable routes](integration.json) track direct/gateway HL7,native
 monitor protocols,CMS file exports and BeneLink ingress separately.
 
@@ -19,7 +25,7 @@ The shared HL7/PCD codecs and optional Node link support explicit ISO-8859-1,
 but there is no bedside Mindray profile import or common device factory.
 
 Match the deployed model/software/profile and complete schema before decoding
-sensor outputs. [Anesthesia serial framing](../../../MINDRAY-A-SERIES.md) is a
+sensor outputs. [Anesthesia serial framing](../../../docs/clinical/MINDRAY-A-SERIES.md) is a
 separate selected foundation,not bedside-profile implementation. No SDK,binary,
 manufacturer manual,patient recording or optional backend is bundled here.
 
@@ -78,7 +84,7 @@ extensions, current direct HL7 output, CMS XML and anesthesia export must not be
 treated as interchangeable formats.
 
 Exact URLs, hashes, review scope and remaining requirements are recorded in
-[mindray-source-audit.json](../../../mindray-source-audit.json). No manufacturer manual,
+[mindray-source-audit.json](../../../evidence/audits/mindray-source-audit.json). No manufacturer manual,
 SDK, binary, recording, patient data or credential is packaged. The integration
 folder is an audit inventory with no Mindray-specific public device factory.
 
@@ -160,7 +166,7 @@ priority 1, last.
 The manufacturer-hosted
 [A-Series communication guide for SW V03.01.00 and later](https://www.mindray.com/content/dam/xpace/en_us/service-and-support/training-and-education/resource--library/technical--documents/operators-manuals-2/A-Series-Com-Protocol-Interface-Guide-%28SW-V03.01.00-and-above%29.pdf)
 was retrievable directly despite a web-reader error. The
-[pinned A-Series software baseline](../../../MINDRAY-A-SERIES.md) is now 3/3 complete under
+[pinned A-Series software baseline](../../../docs/clinical/MINDRAY-A-SERIES.md) is now 3/3 complete under
 separate imports. The guide body is pinned to 03.03.00; the broader download
 filename does not establish other firmware compatibility. Typed Ethernet R01/R40,
 source-owned opaque serial events and common/native device access remain separate

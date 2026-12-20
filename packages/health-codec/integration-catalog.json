@@ -2073,7 +2073,7 @@
         },
         {
           "kind": "codec",
-          "status": "Selected independent29-ID packet/file/passive-host baseline complete3/3 with owned BLE/USB and typed explicit control receipts. Final six-source-hash/model/runtime/resource/control audit,strict types,source vectors,actual worker/browser/HTTP/offline proofs passed. Raw counts/status/ticks preserved;no SDK/backend dependency. Model/firmware/physical acceptance and undeclared reduced-channel/time/marker/memory contracts remain explicit;see mentalab-native-audit.json.",
+          "status": "Selected independent29-ID packet/file/passive-host baseline complete3/3 with owned BLE/USB and typed explicit control receipts. Final six-source-hash/model/runtime/resource/control audit,strict types,source vectors,actual worker/browser/HTTP/offline proofs passed. Raw counts/status/ticks preserved;no SDK/backend dependency. Model/firmware/physical acceptance and undeclared reduced-channel/time/marker/memory contracts remain explicit;see evidence/audits/mentalab-native-audit.json.",
           "entrypoints": [
             "health-codec/local/mentalab/wire"
           ]

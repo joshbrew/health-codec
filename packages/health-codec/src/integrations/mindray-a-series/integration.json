@@ -3,7 +3,7 @@
   "id": "mindray-a-series",
   "name": "Mindray A-Series native observations,alerts and catalog",
   "kind": "integration",
-  "guide": "../../../MINDRAY-A-SERIES.md",
+  "guide": "../../../docs/clinical/MINDRAY-A-SERIES.md",
   "access": {
     "kind": "device",
     "description": "Selected03.03.00 software baseline3/3:bounded raw serial/common events and Ethernet R01/R40/native common metrics,typed native API,full cleanup receipts and isolated protocol bundles. Physical/site acceptance deferred;no optimized serial semantic or all-model claim."
@@ -33,7 +33,7 @@
       "status": "Source-owned read-only serial CRC feed/common events on canonical byte-session lease/deadlines/quarantine. Raw optimized payload retained;zero writes,no synthetic EOF or measurement getters.",
       "sources": [
         "serial.ts",
-        "../../../MINDRAY-A-SERIES.md",
+        "../../../docs/clinical/MINDRAY-A-SERIES.md",
         "serial-feed.ts",
         "feed-types.ts",
         "../../local/byte-session.ts"
@@ -48,7 +48,7 @@
       "sources": [
         "observations.ts",
         "observations-types.ts",
-        "../../../MINDRAY-A-SERIES.md",
+        "../../../docs/clinical/MINDRAY-A-SERIES.md",
         "message.ts",
         "alerts.ts",
         "alerts-types.ts",
@@ -99,17 +99,23 @@
     {
       "name": "mindrayAseriesDevice",
       "source": "device.ts",
-      "import": "health-codec/clinical/mindray-a-series"
+      "import": "health-codec/clinical/mindray-a-series",
+      "example": {"args": ["options"], "start": "setup", "read": "getEvents()"},
+      "usage": {"reads":["getEvents()","getRespiration()","getPressure()","getWeight()"],"streams":["events","respiration","pressure","weight"],"api":["connection","stats"],"connection":["read","close"]}
     },
     {
       "name": "mindrayAseriesDevice",
       "source": "../../../../health-codec-node/src/integrations/mindray-a-series/client.mjs",
-      "import": "health-codec-node/mindray-a-series"
+      "import": "health-codec-node/mindray-a-series",
+      "example": {"start": "setup", "fields": ["codec", "endpoint"], "inputType": "MindrayAseriesNodeOptions", "read": "getEvents()"},
+      "usage": {"reads":["getEvents()","getRespiration()","getPressure()","getWeight()"],"streams":["events","respiration","pressure","weight"],"api":["connection","stats"],"connection":["read","close"]}
     },
     {
       "name": "mindrayAseriesSerialDevice",
       "source": "serial-feed.ts",
-      "import": "health-codec/clinical/mindray-a-series"
+      "import": "health-codec/clinical/mindray-a-series",
+      "example": {"start": "setup", "fields": ["profile", "mode", "source", "openPort"], "inputType": "MindrayAseriesSerialFeedOptions", "read": "getEvents()"},
+      "usage": {"streams":["events"],"api":["connection","stats"],"connection":["read","stats","close"]}
     }
   ]
 }

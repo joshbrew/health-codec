@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 10,
+  "candidate": "ringconn",
+  "status": "implemented",
+  "selectedBaselineComplete": true,
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "scope": "Priority10 / RingConn:selected phone-store scope3/3 complete. One inert typed ringConnDevice over canonical Health Connect/HealthKit tools requires explicit observed publisher IDs and offers familiar sleep,heart-rate/resting,steps,weight,SpO2,activity,respiration/profile handles,plus Android-only skin temperature. New SDK1.1.0 SkinTemperatureRecord keeps optional zero/absent baseline,signed deltas,duplicate times,native measurement location/interval/offsets and typed owned arrays;feature checks precede permissions/reads and every delta counts toward whole-page budgets. Native .api,publisher-filtered pages,upserts/deletions and canonical scoped cursors remain intact;no brand-specific format,guessed app IDs,raw PPG,private vendor login/BLE or fabricated CSV schema.12 new JS+52 affected JS checks,2 new official-SDK synthetic emulator checks and3 actual Capacitor smoke checks pass,alongside strict per-device hints,browser-worker,authenticated worker HTTP and isolated offline core-only install. Selected42573-byte browser graph includes only RingConn,the shared coordinator,canonical store and common API;no optional backend/plugin is installed. iOS compilation,real RingConn4.5.0/model/region ingestion and physical acceptance remain priority1,last. Export/native-cloud/BLE contracts remain explicit gaps. Priority10 advances to Circular.",
+  "increments": [
+    {
+      "id": "source-access-and-route-audit",
+      "status": "implemented"
+    },
+    {
+      "id": "compact-shared-store-setup-and-types",
+      "status": "implemented"
+    },
+    {
+      "id": "focused-validation-and-remaining-gates",
+      "status": "implemented"
+    }
+  ],
+  "directBleImplemented": false,
+  "vendorCloudImplemented": false,
+  "csvImplemented": false,
+  "physicalRingAccepted": false,
+  "healthKitPlatformValidated": false,
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-01",
+    "scope": "Primary-source route statements and SDK shape;not physical/app-version acceptance.",
+    "sources": [
+      {
+        "url": "https://ringconn.com/blogs/guides/health-connect-sync",
+        "role": "Baseline sharing categories,setup chain and HRV limitation;older category list omits the newer4.5.0 additions."
+      },
+      {
+        "url": "https://ringconn.com/zh/blogs/%E6%B6%88%E6%81%AF/ringconn-v4-5-0-is-here",
+        "role": "2026-10-26 official4.5.0 release:respiratory rate to both platforms,skin temperature to Android only."
+      },
+      {
+        "url": "https://ringconn.com/blogs/guides/how-sync-health-and-sleep-tracker-data",
+        "role": "Shared-store setup;store data is a subset of app data,not a direct ring/cloud protocol."
+      },
+      {
+        "url": "https://ringconn.com/pages/ringconn-app-privacy-policy",
+        "role": "Authorized platform sharing/access/portability;not a published versioned CSV schema or developer API."
+      },
+      {
+        "url": "https://developer.android.com/health-and-fitness/health-connect/features/skin-temperature",
+        "role": "Feature gate and read permission;optional baseline,delta samples and measurement location are not core body temperature."
+      },
+      {
+        "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/SkinTemperatureRecord",
+        "role": "Exact native record shape;compiled against installed connect-client1.1.0."
+      }
+    ],
+    "directBleImplemented": false,
+    "vendorCloudImplemented": false,
+    "csvSchemaInvented": false,
+    "appMinimumForAdditions": "4.5.0",
+    "physicalValidation": false
+  },
+  "contract": {
+    "entry": "health-codec/local/ringconn",
+    "factory": "ringConnDevice",
+    "explicitPublisherSelection": true,
+    "canonicalScopedCursors": true,
+    "unalteredNativePage": true,
+    "concreteNativeApi": true,
+    "typedSkinDeltas": true,
+    "optionalBaseline": true,
+    "nativeSkinFeatureGate": true,
+    "wholePagePointBudget": true,
+    "inertConstruction": true,
+    "optInPermissions": true,
+    "noAutomaticPolling": true,
+    "defaultMetrics": [
+      "sleep",
+      "heartRate"
+    ],
+    "healthConnectRecordFamilies": 33,
+    "skinAsCoreTemperature": false,
+    "recordRetargetRejected": true,
+    "sharedSourceCoordinator": true
+  },
+  "validation": {
+    "newJsTests": 12,
+    "affectedJsTests": 52,
+    "totalJsTests": 64,
+    "nativeSdk": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "emulator": "Android17/API37",
+      "physicalRing": false,
+      "officialSdk": "connect-client1.1.0",
+      "syntheticDataOnly": true,
+      "fixtureSha256": "37c10008b096b37521e071dd26ce74e0b4b14d506c33fbeb18e0fb12c7dda722"
+    },
+    "appBridgeSmoke": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "emulator": "Android17/API37",
+      "physicalRing": false,
+      "healthPermissionPrompt": false,
+      "personalRecordsRead": false
+    },
+    "totalFocusedAndAffected": 69,
+    "strictBuildAndHints": true,
+    "browser": {
+      "commonSkinProfile": true,
+      "ownedTypedDeltas": true,
+      "noInventedBaseline": true,
+      "publisherScope": true,
+      "scopedChanges": true,
+      "inertSetup": true,
+      "cleanClose": true,
+      "physicalRing": false,
+      "nativePhoneStore": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58",
+      "physicalNeon": false
+    },
+    "http": {
+      "authenticatedWorkerHttp": true,
+      "unauthorizedRejected": true,
+      "typedSkinDeltas": true,
+      "nativePublisherScope": true,
+      "cleanClose": true,
+      "syntheticBridge": true,
+      "physicalRing": false
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "commonSkinProfile": true,
+        "ownedTypedDeltas": true,
+        "noInventedBaseline": true,
+        "publisherScope": true,
+        "scopedChanges": true,
+        "inertSetup": true,
+        "cleanClose": true,
+        "physicalRing": false,
+        "nativePhoneStore": false
+      }
+    },
+    "bundle": {
+      "bytes": 42573,
+      "modules": [
+        "dist/local/health/index.js",
+        "dist/api/index.js",
+        "dist/api/health-store-profile.js",
+        "dist/local/ringconn.js"
+      ],
+      "otherDeviceProfiles": false,
+      "nativeBackends": false,
+      "capacitorRuntime": false
+    }
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/local/ringconn.ts": "7c8caa7173e320074900a807bbbef6dbf7e51756e10191603010a3c66232ee63",
+    "packages/health-codec/src/integrations/ringconn/types.ts": "3f1f07a2ccaef5499fe60c017f1b393c25548ca17ac08531dbd523b4d59da6a2",
+    "packages/health-codec/src/integrations/ringconn/device.ts": "da540d4060a58dabf70aa59bcfef546485fc1890829ffc772586f3d9965bd390",
+    "packages/health-codec/src/local/health/types.ts": "b20c1db253820ab273084db7f8d93ebac7b4651153be54c5ccddc7ec68b6b777",
+    "packages/health-codec/src/local/health/catalog.ts": "9b9a266b8a5a0951ab40d42eca833a2c179c166add01ff7617e8faf8de0e9127",
+    "packages/health-codec/src/local/health/client.ts": "cc53a581db6d3e8dbcf5e373cbb23f6117f340fb4629e6c4c969b86b0a848da3",
+    "packages/health-codec/src/api/native-health.ts": "abcb5413c4f126fc935b61311658c0fc5e36bb8751c7f765cc231431ad98b6eb",
+    "packages/health-codec-native/android/src/main/java/org/healthcodec/nativebridge/HealthConnectRecords.kt": "be3ac12e8baff415d96bde0819d1c932849dbaafb8081df09de2eecb15b8805c",
+    "packages/health-codec-native/android/src/main/java/org/healthcodec/nativebridge/HealthCodecHealthPlugin.kt": "eac7053a652a2b354af97671287f8972d74b0dd0c4c391292f156bb7d97e26fd",
+    "packages/health-codec/src/api/health-store-profile.ts": "9a2db9326526f8a1aff2183585af7a8b1a89754a09a08197f6caf1b008e65239"
+  },
+  "implementationRefs": [
+    "packages/health-codec/docs/wearables/RINGCONN.md",
+    "packages/health-codec/evidence/audits/ringconn-audit.json",
+    "packages/health-codec/src/local/ringconn.ts",
+    "packages/health-codec/src/integrations/ringconn/types.ts",
+    "packages/health-codec/src/integrations/ringconn/device.ts",
+    "packages/health-codec/src/integrations/ringconn/source.json",
+    "packages/health-codec/src/integrations/ringconn/integration.json",
+    "packages/health-codec/src/local/health/types.ts",
+    "packages/health-codec/src/local/health/catalog.ts",
+    "packages/health-codec/src/local/health/client.ts",
+    "packages/health-codec/src/api/native-health.ts",
+    "packages/health-codec/tests/ringconn.test.mjs",
+    "packages/health-codec/tests/ringconn-fixture.mjs",
+    "packages/health-codec/tests/ringconn-proof.mjs",
+    "packages/health-codec/tests/consumer-ringconn.ts",
+    "packages/health-codec/tests/fixtures/android-health-skin-temperature.json",
+    "packages/health-codec/scripts/check-ringconn.mjs",
+    "packages/health-codec/scripts/check-ringconn-browser.mjs",
+    "packages/health-codec/scripts/check-ringconn-http.mjs",
+    "packages/health-codec/scripts/check-ringconn-installed.mjs",
+    "packages/health-codec/scripts/check-ringconn-bundle.mjs",
+    "packages/health-codec-node/tests/ringconn-server-fixture.mjs",
+    "packages/health-codec-native/android/src/main/java/org/healthcodec/nativebridge/HealthConnectRecords.kt",
+    "packages/health-codec-native/android/src/main/java/org/healthcodec/nativebridge/HealthCodecHealthPlugin.kt",
+    "packages/health-codec-native/android/src/androidTest/java/org/healthcodec/nativebridge/HealthConnectRecordsTest.kt",
+    "packages/health-codec/src/api/health-store-profile.ts",
+    "packages/health-codec/evidence/audits/circular-audit.json",
+    "packages/health-codec/evidence/audits/samsung-history-audit.json"
+  ],
+  "remaining": [
+    "Dedicated cloud/BLE access needs an approved usable endpoint or wire contract;no private calls or raw PPG are invented.",
+    "A faithful RingConn export importer needs documented/versioned CSV columns or an authorized representative sample.",
+    "HealthKit compilation and physical RingConn4.5.0+ writes,model/region behavior and live permissions remain priority1,last. The shared publisher is an app,not a ring serial."
+  ],
+  "next": "Priority10 / Circular source/access audit. Physical/accounts stay priority1,last.",
+  "sharedCoordinatorAudit": "packages/health-codec/evidence/audits/circular-audit.json",
+  "metricUnionNarrowingAudit": "packages/health-codec/evidence/audits/samsung-history-audit.json"
+}

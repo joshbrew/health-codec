@@ -2,24 +2,169 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../PROCOMP-BIOGRAPH.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/PROCOMP-BIOGRAPH.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected BioGraph text export and Node file host**
 
 Bounded selected reader/common/browser/HTTP baseline checked. Other/current exports and live COM/TCP remain gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/biofeedback/PROCOMP-BIOGRAPH.md) for the accepted values. Pass the [connection or input settings](../../../docs/biofeedback/PROCOMP-BIOGRAPH.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `BioGraphDeviceOptions { source, metric, unit, parser }`.
 
 ~~~js
-import { bioGraphDevice } from "health-codec/files/biograph"
-import { bioGraphFileDevice } from "health-codec-node/procomp/biograph"
+import { createHealthApi } from 'health-codec/api';
+import { bioGraphDevice } from 'health-codec/files/biograph';
+
+const sensor = bioGraphDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `bioGraphDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `headerBytes`, `readBytes`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>bioGraphFileDevice · health-codec-node/procomp/biograph</summary>
+
+**Node host** · `health-codec-node`.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/biofeedback/PROCOMP-BIOGRAPH.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `BioGraphFileOptions { source, parser, unit, metric, path }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { bioGraphFileDevice } from 'health-codec-node/procomp/biograph';
+
+const sensor = bioGraphFileDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `bioGraphFileDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `headerBytes`, `readBytes`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
 <img src="../../../assets/icons/recording-files.svg" width="24" height="24" alt="Recording-file protocol">
 
-Owned route pointers: [integration.json](integration.json). Public guide: [../../../PROCOMP-BIOGRAPH.md](../../../PROCOMP-BIOGRAPH.md); native access audit: [../../../PROCOMP.md](../../../PROCOMP.md).
+Owned route pointers: [integration.json](integration.json). Public guide: [../../../PROCOMP-BIOGRAPH.md](../../../docs/biofeedback/PROCOMP-BIOGRAPH.md); native access audit: [../../../PROCOMP.md](../../../docs/biofeedback/PROCOMP.md).
 
 `biograph/` owns the independent selected nine-line/two-column text export parser, complete expected types and finite common getter. Browser public entry: `health-codec/files/biograph`; Node entry: `health-codec-node/procomp/biograph`, whose implementation is in `packages/health-codec-node/src/integrations/procomp/biograph.mjs`. The Node route reuses the shared pinned async regular-file owner and existing authenticated worker/server. File/CSV ownership, error identity and common cursor are shared. No live COM/TCP/backend or physical acceptance is implied.
 
@@ -29,9 +174,9 @@ Owned route pointers: [integration.json](integration.json). Public guide: [../..
 
 <img src="../../../assets/icons/recording-files.svg" width="24" height="24" alt="Recording-file protocol">
 
-Priority6, ProComp **selected export baseline3/3 complete**: independent browser-compatible import, typed common handle, Node regular-file/worker gateway and final source/resource audit implemented. The overall ProComp target remains partial/access-gated for live SDK/TCP access; see [the final audit](../../../PROCOMP-AUDIT.md). The selected layout is BioGraph Infiniti's header-bearing nine-line, two-column channel/interval CSV export, as described by the pinned [PsPM importer](https://github.com/bachlab/PsPM/blob/1739a7472e3284f58680f4401f340bdd3724a9c1/src/pspm_get_biograph.m). This is an independently written format reader, with no MATLAB/PsPM code or runtime dependency. The local icon represents file acquisition, not a manufacturer logo or device certification.
+Priority6, ProComp **selected export baseline3/3 complete**: independent browser-compatible import, typed common handle, Node regular-file/worker gateway and final source/resource audit implemented. The overall ProComp target remains partial/access-gated for live SDK/TCP access; see [the final audit](../../../docs/biofeedback/PROCOMP-AUDIT.md). The selected layout is BioGraph Infiniti's header-bearing nine-line, two-column channel/interval CSV export, as described by the pinned [PsPM importer](https://github.com/bachlab/PsPM/blob/1739a7472e3284f58680f4401f340bdd3724a9c1/src/pspm_get_biograph.m). This is an independently written format reader, with no MATLAB/PsPM code or runtime dependency. The local icon represents file acquisition, not a manufacturer logo or device certification.
 
-This step does not establish physical ProComp acceptance, current BioGraph-version compatibility or live COM/TCP acquisition. The original PsPM tests name external `Biograph_SCR.txt` and `Biograph_HB.txt` fixtures; those recordings are not in the inspected repository tree and were not used here. Checks use an original synthetic layout vector. See [the native access audit](../../../PROCOMP.md) and [source/proof record](../../../procomp-step1-audit.json).
+This step does not establish physical ProComp acceptance, current BioGraph-version compatibility or live COM/TCP acquisition. The original PsPM tests name external `Biograph_SCR.txt` and `Biograph_HB.txt` fixtures; those recordings are not in the inspected repository tree and were not used here. Checks use an original synthetic layout vector. See [the native access audit](../../../docs/biofeedback/PROCOMP.md) and [source/proof record](../../../evidence/audits/procomp-step1-audit.json).
 
 ## Small common workflow
 
@@ -185,6 +330,6 @@ The packaged Node example `examples/procomp-biograph-devices.mjs` accepts an exp
 - Actual Edge module-worker proof imports the built browser entry, reads a `Blob` in one-byte ranges, verifies Unicode/raw cells/values, interval timestamps, mode refusal, finite completion and close ownership. No native backend is installed.
 - Source hashes and proof result are recorded in `procomp-step1-audit.json`; `scripts/check-procomp-audit.mjs` validates source/route/type/work-state pointers without downloading or executing third-party code.
 - Step2: six focused Node checks cover inert registration/configuration snapshots, invalid setup, original bytes/cells/restart/clock identity, file growth/same-size mutation, missing/directory/layout failures and an actual authenticated worker HTTP round trip. The HTTP proof includes both channel and interval files, duplicate timestamps, rejected native commands, original raw/header data and an awaited application hook with authenticated owner attribution.
-- An actual offline tarball install contains only `health-codec` and `health-codec-node`, with no workspace links or optional backends, and repeats the file/worker HTTP proof. Node strict consumer hints cover exact getters, raw tuple/rate types, empty setup and the typed server business hook. Current evidence: [procomp-step2-audit.json](../../../procomp-step2-audit.json); step1's proof counts remain historical.
+- An actual offline tarball install contains only `health-codec` and `health-codec-node`, with no workspace links or optional backends, and repeats the file/worker HTTP proof. Node strict consumer hints cover exact getters, raw tuple/rate types, empty setup and the typed server business hook. Current evidence: [procomp-step2-audit.json](../../../evidence/audits/procomp-step2-audit.json); step1's proof counts remain historical.
 
-Final step3 adds precision and bounded-demand regressions (17core checks total) and a complete historical declaration/source audit. The historical COM sources still need exact current runtime/architecture/version/permission and lifecycle evidence before a live binding can be claimed. See [final evidence](../../../procomp-final-audit.json). Physical/current export fixtures and live SDK/device tests remain priority1,last. Next priority6 target: HeartMath.
+Final step3 adds precision and bounded-demand regressions (17core checks total) and a complete historical declaration/source audit. The historical COM sources still need exact current runtime/architecture/version/permission and lifecycle evidence before a live binding can be claimed. See [final evidence](../../../evidence/audits/procomp-final-audit.json). Physical/current export fixtures and live SDK/device tests remain priority1,last. Next priority6 target: HeartMath.

@@ -3,7 +3,7 @@ import type { ViatomConnection, ViatomMetadata, ViatomClassicIdentity } from "..
 import type { ViatomOxyModel } from "../oxy-models/types.js";
 import type { viatomOxyModelProfiles } from "../oxy-models/profiles.js";
 import type { viatomFe60Gatt } from "./native.js";
-/** Explicit classic AA/55 FE60 route. The model label/UUID does not infer a shipping firmware's protocol edition. See VIATOM-OXY-FE60.md. */
+/** Explicit classic AA/55 FE60 route. The model label/UUID does not infer a shipping firmware's protocol edition. See docs/home-health/viatom/oximetry/VIATOM-OXY-FE60.md. */
 export interface ViatomFe60Options<M extends ViatomOxyModel = ViatomOxyModel> extends ViatomClassicBindingOptions {
     /** Fixes classic INFO14/parameters17/wave1B/raw-optical1C and files03..05 over FE60/61/62; no A5 or service fallback. */
     readonly profile: "oxy-classic-fe60-sdk139";

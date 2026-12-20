@@ -3,7 +3,7 @@
   "id": "tekscan",
   "name": "Tekscan observed MOVIE ASCII exports",
   "kind": "integration",
-  "guide": "../../../TEKSCAN-AUDIT.md",
+  "guide": "../../../docs/motion/TEKSCAN-AUDIT.md",
   "routes": [
     {
       "kind": "file",
@@ -45,12 +45,16 @@
     {
       "name": "tekscanMovieDevice",
       "source": "device.ts",
-      "import": "health-codec/files/tekscan"
+      "import": "health-codec/files/tekscan",
+      "example": {"args": ["mapping", "options"], "start": "setup"},
+      "usage": {"inputs":{"mapping":"TekscanMovieMapping","options":"TekscanMovieDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected"}
     },
     {
       "name": "tekscanMovieDevice",
       "source": "../../../../health-codec-node/src/integrations/tekscan/device.mjs",
-      "import": "health-codec-node/tekscan"
+      "import": "health-codec-node/tekscan",
+      "example": {"args": ["mapping", "options"], "start": "{}"},
+      "usage": {"inputs":{"mapping":"TekscanMovieMapping","options":"{ source, path, expected }"},"streams":"selected","api":["connection","stats"],"connection":["stats","close","metadata","read"],"reads":"selected"}
     }
   ]
 }

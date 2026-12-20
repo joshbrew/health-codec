@@ -3,7 +3,7 @@
   "id": "oura",
   "name": "oura",
   "kind": "integration",
-  "guide": "../../../OURA.md",
+  "guide": "../../../docs/wearables/OURA.md",
   "routes": [
     {
       "kind": "cloud",
@@ -23,7 +23,9 @@
     {
       "name": "ouraDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/oura",
+      "example": {"args": ["client"], "read": "getSleep()"},
+      "usage": {"reads":["getSleep()","getHeartRate()","getActivity()","getOxygenSaturation()","getProfile()","getDevices()"],"api":["list","get","latest","personalInfo"],"client":{"from":"health-codec/cloud/oura","make":"createOuraDataClient","fields":["request"]}}
     }
   ]
 }

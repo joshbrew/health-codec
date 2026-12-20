@@ -3,7 +3,7 @@
   "id": "emotiv",
   "name": "EMOTIV Cortex",
   "kind": "integration",
-  "guide": "../../../EMOTIV.md",
+  "guide": "../../../docs/eeg/EMOTIV.md",
   "routes": [
     {
       "kind": "native",
@@ -38,7 +38,9 @@
     {
       "name": "emotivDevice",
       "source": "device.ts",
-      "import": "health-codec/local/emotiv"
+      "import": "health-codec/local/emotiv",
+      "example": {"args": ["mapping"], "start": "setup"},
+      "usage": {"streams":"selected","api":["connection","bufferStats"],"connection":["stats","call","subscribe","unsubscribe","activate","refreshToken","close"],"reads":"selected"}
     }
   ]
 }

@@ -4,7 +4,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = core) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("sysmex-cs2500-final-audit.json"),
+const a = await read("evidence/audits/sysmex-cs2500-final-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   w = b.sysmex_cs2500_work,
   v = a.validation,
@@ -117,7 +117,7 @@ assert.equal(
 );
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
-assert.ok(pkg.files.includes("sysmex-cs2500-final-audit.json"));
+assert.ok(pkg.files.includes("evidence/audits/sysmex-cs2500-final-audit.json"));
 assert.equal(m.commonHandles[0].name, "sysmexCs2500Device");
 for (const ref of a.implementationRefs) await stat(new URL(ref, root));
 console.log(

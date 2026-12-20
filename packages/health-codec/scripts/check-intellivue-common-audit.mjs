@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("intellivue-step2-common-audit.json", core),
+const a = await read("evidence/audits/intellivue-step2-common-audit.json", core),
   v = a.validation;
 assert.equal(a.completedSteps, 1);
 assert.equal(a.currentStep, 2);
@@ -88,7 +88,7 @@ if (!w.liveControlImplemented) assert.equal(w.scope, a.scope);
 else
   assert.equal(
     w.commonAudit,
-    "packages/health-codec/intellivue-step2-common-audit.json",
+    "packages/health-codec/evidence/audits/intellivue-step2-common-audit.json",
   );
 if (!w.liveTransportImplemented) assert.deepEqual(w.step2Parts, a.step2Parts);
 if (!w.liveControlImplemented) assert.deepEqual(w.validation, v);
@@ -125,12 +125,12 @@ for (const p of [...a.implementationRefs, ...t.implementation_refs])
   await stat(new URL(p, root));
 const p = await read("package.json", core);
 assert.deepEqual(p.dependencies ?? {}, {});
-for (const f of ["INTELLIVUE-COMMON.md", "intellivue-step2-common-audit.json"])
+for (const f of ["docs/clinical/INTELLIVUE-COMMON.md", "evidence/audits/intellivue-step2-common-audit.json"])
   assert.ok(p.files.includes(f));
 const node = await read("packages/health-codec-node/package.json");
 assert.ok(node.scripts["test:intellivue"]);
 assert.deepEqual(node.dependencies ?? {}, {});
-const guide = await readFile(new URL("INTELLIVUE-COMMON.md", core), "utf8");
+const guide = await readFile(new URL("docs/clinical/INTELLIVUE-COMMON.md", core), "utf8");
 for (const s of [
   "13new",
   "1new",

@@ -2,22 +2,155 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../SDC.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/SDC.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **BICEPS/SDC SOAP records and optional sdc11073 process**
 
 Typed read/subscription/TLS and synthetic worker checks. Actual device/profile acceptance pending. Upstream clinical-use limitation applies.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/clinical/SDC.md) for the accepted values. Pass the [connection or input settings](../../../docs/clinical/SDC.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
 
 ~~~js
-import { sdcDevice } from "health-codec/clinical/sdc"
-import { sdcDevice } from "health-codec-node/sdc"
+import { createHealthApi } from 'health-codec/api';
+import { sdcDevice } from 'health-codec/clinical/sdc';
+
+const sensor = sdcDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `sdcDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>sdcDevice · health-codec-node/sdc</summary>
+
+**Node host** · `health-codec-node` requires Python 3.10–3.14 and sdc11073==3.0.0.
+
+Include `pythonPath`, `providerUrl` in `setup` (`SdcNodeOptions`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { sdcDevice } from 'health-codec-node/sdc';
+
+const sensor = sdcDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `sdcDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+</details>
 
 <!-- end overview -->
 
-[integration.json](integration.json) maps this integration's owned schema,generated native hints,dependency-free codec/version tracking and common device handle to its optional isolated runtime. [SDC.md](../../../SDC.md) documents expected I/O,exact native data,clock/reset semantics,backend installation,resource limits and acceptance.
+[integration.json](integration.json) maps this integration's owned schema,generated native hints,dependency-free codec/version tracking and common device handle to its optional isolated runtime. [SDC.md](../../../docs/clinical/SDC.md) documents expected I/O,exact native data,clock/reset semantics,backend installation,resource limits and acceptance.
 
 The source-derived model includes all255 type shapes,not a clinical rules engine or IHE SDPi conformance certification. The optional sdc11073 3.0.0 route is external and explicitly selected;its upstream excludes clinical routine/products/studies. No backend is bundled or downloaded.
 
@@ -115,7 +248,7 @@ There is one pending native request per connection. Await requests sequentially.
 
 ## Expected output and preservation
 
-The [bundled model](../../../src/integrations/sdc/model.ts) contains **255 generated type shapes: 204 complex and 51 simple**, including anonymous nested structures, plus **54 message roots** and the extension root. It derives from all 142 named participant types, 20 named message types and 54 anonymous message roots plus nested anonymous types in the release's three XSDs. Exact counts and hashes are in [sdc-coverage.json](../../../sdc-coverage.json). Type generation preserves inheritance, sequence order/cardinality, required/optional attributes, enum values, lists and source documentation in JSDoc. No arbitrary `Record<string,unknown>` substitutes for known device/state structures.
+The [bundled model](model.ts) contains **255 generated type shapes: 204 complex and 51 simple**, including anonymous nested structures, plus **54 message roots** and the extension root. It derives from all 142 named participant types, 20 named message types and 54 anonymous message roots plus nested anonymous types in the release's three XSDs. Exact counts and hashes are in [sdc-coverage.json](../../../evidence/coverage/sdc-coverage.json). Type generation preserves inheritance, sequence order/cardinality, required/optional attributes, enum values, lists and source documentation in JSDoc. No arbitrary `Record<string,unknown>` substitutes for known device/state structures.
 
 - `SdcMessageMap`, `SdcTypeMap`, `SdcStateType`, `SdcDescriptorType` expose specific expected shapes. `SdcDecoded` is a discriminated union:checking `name` narrows its message. State `type` similarly narrows native fields.
 - A complex value has `type`, `attributes`, and `elements`; simple-content objects also have `text`. Repeated elements are arrays, including empty optional repetitions; absent optional singletons/attributes stay absent. Implied defaults are not injected.
@@ -173,20 +306,20 @@ Install into an environment **you select**,only when using the Node SDC route:
 
 Release 3 supports Python >=3.10, <3.15 and brings lxml/aiohttp/ifaddr and their dependencies in that environment. The consumer package does not install them,load them during import,or modify PATH. The tested environment is Windows x64 / Python 3.11.0, sdc11073 3.0.0, lxml 6.1.3, aiohttp 3.14.5. Other releases/platforms require acceptance.
 
-- Hidden,shell-free,isolated `-I -B -u` owned process. SDK parsing/network threads stay outside the JS UI;the existing [worker HTTP server](../../../SERVER.md) can also host the JS codec/getters. No SDK ConsumerMdib state cache is constructed. A synchronous notification dispatcher replaces the SDK's extra 1000-entry deferred queue;the callback only enqueues raw byte references under a condition lock.
+- Hidden,shell-free,isolated `-I -B -u` owned process. SDK parsing/network threads stay outside the JS UI;the existing [worker HTTP server](../../../docs/api/SERVER.md) can also host the JS codec/getters. No SDK ConsumerMdib state cache is constructed. A synchronous notification dispatcher replaces the SDK's extra 1000-entry deferred queue;the callback only enqueues raw byte references under a condition lock.
 - Default message limit 8 MiB, max 16 MiB;default report queue 64, max 256;default queued bytes 16 MiB, max 64 MiB. Queue overflow marks failure and rejects/closes on the next request. No silent oldest/newest drop. A drained reply has at most 64 reports and at most the queue-byte ceiling. SDK HTTP transport buffers are allocated before the XML-reader limit;these limits are **not** a hostile-network preallocation guarantee for upstream sockets/HTTP/metadata/decompression. Select a trusted provider and host boundary;no network security certification is claimed.
 - Core default 100000 nodes, max 500000; depth 64, max 256; list 65536, max 262144. No DTD/entity resolution,XML schema execution,DOM/network or runtime dependencies. Decoder returns a compact typed projection plus one original byte copy;it does not repeat the entire XML tree at every typed node. Source annotations are kept in JSDoc/model.json,not the runtime schema table.
 - One request at a time;default deadline 35s, max 120s; wait 0..30000ms and below the deadline. Wait expiry yields an empty array. Bounds,abort,deadline,malformed backend frames,disconnect or failed SDK operations terminate the owned process. Close is idempotent;idle close attempts unsubscribe/cleanup before a 1s kill fallback. Active-read close kills/rejects promptly. Native logs/stderr do not enter results or framed stdout.
 - Direct provider URL only;no WS-Discovery multicast/LAN scan. The SDK follows hosted metadata/service endpoints supplied by that selected provider. HTTPS requires explicit absolute PEM key/cert/CA paths,mutual TLS and hostname verification;the upstream helper's disabled hostname check is restored. No verification bypass or HTTPS→HTTP fallback. HTTP requires explicit `allowInsecureDemo:true`.
 - Errors are value-free `SdcError` codes. SDK exceptions are not serialized with patient values or credential material. No arbitrary SDK command execution,public unauthenticated listener,device-control method or implicit authorization flow is exposed.
 
-For HTTP/socket apps,register `sdcDevice` and its setup in a trusted `createDevices()` module using the [server guide](../../../SERVER.md). Remote requests cannot choose Python executable paths or provider/TLS configuration. The existing authenticated request/response layer carries exact raw bytes,bigint versions and typed objects;its separate response-size limit can reject a large MDIB/report batch,so choose appropriate message/batch ceilings. `.api` remains local.
+For HTTP/socket apps,register `sdcDevice` and its setup in a trusted `createDevices()` module using the [server guide](../../../docs/api/SERVER.md). Remote requests cannot choose Python executable paths or provider/TLS configuration. The existing authenticated request/response layer carries exact raw bytes,bigint versions and typed objects;its separate response-size limit can reject a large MDIB/report batch,so choose appropriate message/batch ceilings. `.api` remains local.
 
 ## Validation and remaining acceptance
 
 Focused tests cover independent upstream MDIB XML,SOAP namespaces,all 32 upstream synthetic state instances plus a synthetic waveform descriptor,exact lexical values/64-bit versions,quality/annotations,extension rejection,malformed input/bounds/abort,version reset/stale/equal handling,common getters and strict TypeScript consumers. Actual synthetic sdc11073 provider/consumer tests cover state/description/context queries,metric/waveform/context/clock reports,queue overflow,busy/wait/read cancellation/process cleanup,mutual TLS/untrusted-CA rejection,and SDK→process→worker HTTP→browser-compatible client. The upstream synthetic sender limits emitted decimals to 18 digits;gateway assertions match actual wire values,while core fixtures independently verify longer lexemes unchanged.
 
-The core types include more message/report fields than this acceptance fixture emits. No physical monitor,surgical device,hospital network,vendor profile,SDCcc suite,SDPi plugfest/full conformance,certificate lifecycle,discovery,alarm delegation/control,automatic MDIB cache/recovery or clinical deployment has been accepted. These remain explicit follow-up work. The [evidence inventory](../../../sdc-coverage.json) separates source/type coverage from synthetic and physical acceptance.
+The core types include more message/report fields than this acceptance fixture emits. No physical monitor,surgical device,hospital network,vendor profile,SDCcc suite,SDPi plugfest/full conformance,certificate lifecycle,discovery,alarm delegation/control,automatic MDIB cache/recovery or clinical deployment has been accepted. These remain explicit follow-up work. The [evidence inventory](../../../evidence/coverage/sdc-coverage.json) separates source/type coverage from synthetic and physical acceptance.
 
 Reproduce targeted checks after building core:
 

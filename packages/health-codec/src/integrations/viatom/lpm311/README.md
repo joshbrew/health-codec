@@ -11,4 +11,4 @@ Public entry: `health-codec/local/viatom/lpm311`.
 
 Shared engines: `../command-session.ts`, `../bounded-queue.ts`, typed pull/RPC and optional acquisition-worker server. No vendor/runtime backend dependency.
 
-[Complete field/query/clock/limits/evidence guide](../../../../VIATOM-LPM311.md). [Current support audit](../../../../VIATOM-SUPPORT.md).
+[Complete field/query/clock/limits/evidence guide](../../../../docs/home-health/viatom/VIATOM-LPM311.md). [Current support audit](../../../../docs/home-health/viatom/VIATOM-SUPPORT.md).

@@ -3,7 +3,7 @@
   "id": "nirx",
   "name": "NIRx NIRStar / Aurora LSL",
   "kind": "integration",
-  "guide": "../../../NIRX-AUDIT.md",
+  "guide": "../../../docs/optical/NIRX-AUDIT.md",
   "routes": [
     {
       "kind": "native",
@@ -62,27 +62,37 @@
     {
       "name": "nirxDevice",
       "source": "device.ts",
-      "import": "health-codec/local/nirx"
+      "import": "health-codec/local/nirx",
+      "example": {"args": ["config", "options"], "start": "setup", "read": "getNirs()"},
+      "usage": {"inputs":{"config":"NirxConfig { channels, uid }","options":"NirsDeviceOptions"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","close"]}
     },
     {
       "name": "nirxGatewayDevice",
       "source": "gateway.ts",
-      "import": "health-codec/local/nirx"
+      "import": "health-codec/local/nirx",
+      "example": {"args": ["config", "input"], "start": "{}", "read": "getNirs()"},
+      "usage": {"inputs":{"config":"NirxConfig { channels, uid }","input":"PinnedNirsGatewayOptions { gateway }"},"streams":["nirs"],"api":["connection","stats"],"connection":["close","read","clockCorrection"]}
     },
     {
       "name": "nirxDevice",
       "source": "../../../../health-codec-node/src/integrations/nirx/device.mjs",
-      "import": "health-codec-node/nirx"
+      "import": "health-codec-node/nirx",
+      "example": {"args": ["config", "options"], "start": "{}", "read": "getNirs()"},
+      "usage": {"inputs":{"config":"NirxConfig { channels, uid }","options":"PinnedNirsDeviceOptions { native }"},"streams":["nirs"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     },
     {
       "name": "nirxSnirfDevice",
       "source": "snirf.ts",
-      "import": "health-codec/files/nirx"
+      "import": "health-codec/files/nirx",
+      "example": {"args": ["options"], "start": "setup", "read": "getNirs()"},
+      "usage": {"inputs":{"options":"NirxSnirfOptions { expected }"},"streams":["nirs"],"api":["connection"]}
     },
     {
       "name": "nirxSnirfDevice",
       "source": "../../../../health-codec-node/src/integrations/nirx/snirf.mjs",
-      "import": "health-codec-node/nirx/snirf"
+      "import": "health-codec-node/nirx/snirf",
+      "example": {"args": ["options"], "start": "{}", "read": "getNirs()"},
+      "usage": {"inputs":{"options":"NirxSnirfFileOptions { path, expected }"},"streams":["nirs"],"api":["connection"]}
     }
   ]
 }

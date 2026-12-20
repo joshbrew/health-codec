@@ -3,7 +3,7 @@
   "id": "fhir-bulk",
   "name": "Clinical FHIR Bulk Data / Epic Group Export",
   "kind": "integration",
-  "guide": "../../../BULK-DATA.md",
+  "guide": "../../../docs/clinical/BULK-DATA.md",
   "routes": [
     {
       "kind": "cloud",

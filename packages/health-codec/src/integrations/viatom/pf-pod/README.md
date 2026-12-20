@@ -1,6 +1,6 @@
 # Classic PF/POD / Bluetooth AA55
 
-Public entry: `health-codec/local/viatom/pf-pod`;[complete model/API/setup/raw-data/clock/bounds guide](../../../../VIATOM-PF-POD.md).
+Public entry: `health-codec/local/viatom/pf-pod`;[complete model/API/setup/raw-data/clock/bounds guide](../../../../docs/home-health/viatom/VIATOM-PF-POD.md).
 
 - `native.ts`:17 explicit SDK model IDs,shared NUS GATT,F0 serial+INFO pins and selected profile/family bindings. Models and complete device-specific expected replies are caller-selected,not inferred from advertising names.
 - `types.ts`:concrete17-model options,`pf-pod-sdk139` profile,`pf-pod` frame/reading/native metadata and shared complete parameter/wave/status/optical contracts. Serial is required.

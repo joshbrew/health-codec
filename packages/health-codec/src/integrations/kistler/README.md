@@ -2,23 +2,168 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../KISTLER.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/KISTLER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Observed single-device BioWare DAT files**
 
 Bounded selected reader/common/Node HTTP baseline checked. Other formats, vendor files and physical systems pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/motion/KISTLER.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`mapping` uses `KistlerDatMapping`. `options` uses `KistlerDatDeviceOptions`.
 
 ~~~js
-import { kistlerDatDevice } from "health-codec/files/kistler"
-import { kistlerDatDevice } from "health-codec-node/kistler"
+import { createHealthApi } from 'health-codec/api';
+import { kistlerDatDevice } from 'health-codec/files/kistler';
+
+const sensor = kistlerDatDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `kistlerDatDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>kistlerDatDevice · health-codec-node/kistler</summary>
+
+**Node host** · `health-codec-node`.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`mapping` uses `KistlerDatMapping`. `options` uses `{ profile, source, path }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { kistlerDatDevice } from 'health-codec-node/kistler';
+
+const sensor = kistlerDatDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `kistlerDatDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `stats`, `close`, `metadata`, `read` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
 [integration.json](integration.json) owns the selected file route and shared pointers.
-[../../../KISTLER.md](../../../KISTLER.md) covers exact native layout,I/O,source
+[../../../KISTLER.md](../../../docs/motion/KISTLER.md) covers exact native layout,I/O,source
 pins,limits and remaining acquisition/export contracts.
 
 `types.ts` owns native expected structures and sanitized errors;`options.ts`
@@ -28,16 +173,16 @@ finite bounded planar batches. Public entry:`health-codec/files/kistler`.
 No native SDK,backend,worker or dependency is loaded by importing it.
 
 `device.ts` supplies common profile/activity/explicit-unit channel views and
-concrete native .api over one cursor. [../../../KISTLER-ROUTES.md](../../../KISTLER-ROUTES.md)
+concrete native .api over one cursor. [../../../KISTLER-ROUTES.md](../../../docs/motion/KISTLER-ROUTES.md)
 covers optional Node ownership and server setup;selected step2/3 complete.
 
-[Selected baseline3/3 final audit](../../../KISTLER-AUDIT.md). Overall partial/gated;physical acceptance last.
+[Selected baseline3/3 final audit](../../../docs/motion/KISTLER-AUDIT.md). Overall partial/gated;physical acceptance last.
 
 <!-- generated driver guide -->
 
-Current selected baseline: **3/3 complete**. [Final audit](../../../KISTLER-AUDIT.md) and [38-test evidence](../../../kistler-final-audit.json). Earlier step1/step2 evidence below is historical. Overall vendor coverage remains partial/contract-gated.
+Current selected baseline: **3/3 complete**. [Final audit](../../../docs/motion/KISTLER-AUDIT.md) and [38-test evidence](../../../evidence/audits/kistler-final-audit.json). Earlier step1/step2 evidence below is historical. Overall vendor coverage remains partial/contract-gated.
 
-Current selected **step2/3**: [common/native and optional Node workflows](../../../KISTLER-ROUTES.md), [route evidence](../../../kistler-step2-audit.json). The step1 reader/source evidence below remains historical. Final audit is step3.
+Current selected **step2/3**: [common/native and optional Node workflows](../../../docs/motion/KISTLER-ROUTES.md), [route evidence](../../../evidence/audits/kistler-step2-audit.json). The step1 reader/source evidence below remains historical. Final audit is step3.
 
 # Kistler: selected step1/3
 
@@ -179,7 +324,7 @@ is development-only. Native strings/recordings and vendor manuals are not packag
 13 focused tests, strict TypeScript consumer, independent Python stdlib reference
 for every exposed header field /500 rows /4000 values /exact raw ranges, actual
 Edge Blob/module-worker proof, and isolated core-package installation substantiate
-the selected reader. [Machine-readable evidence](../../../kistler-step1-audit.json).
+the selected reader. [Machine-readable evidence](../../../evidence/audits/kistler-step1-audit.json).
 
 Next, step2/3: common activity/profile and explicit-unit channel projections,
 concrete native `.api`, optional readonly Node worker and canonical server hooks.

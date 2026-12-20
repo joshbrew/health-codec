@@ -3,7 +3,7 @@
   "id": "movesense",
   "name": "Movesense",
   "kind": "integration",
-  "guide": "../../../MOVESENSE.md",
+  "guide": "../../../docs/sensors/MOVESENSE.md",
   "routes": [
     {
       "kind": "bluetooth",
@@ -37,7 +37,9 @@
     {
       "name": "movesenseDevice",
       "source": "device.ts",
-      "import": "health-codec/local/movesense"
+      "import": "health-codec/local/movesense",
+      "example": {"args": ["mapping"], "start": "setup"},
+      "usage": {"streams":"selected","api":["connection","bufferStats"],"connection":["stats","subscribe","get","getRaw","fetchLog","clearLogbook","setLoggerConfig","setLoggerState","setUtcTime","setSystemMode","close"],"reads":"selected"}
     }
   ]
 }

@@ -1,6 +1,14 @@
 {
-  "schemaVersion":1,"id":"helio-strap","name":"Amazfit Helio Strap","kind":"integration","guide":"../../../HELIO-STRAP.md",
+  "schemaVersion":1,"id":"helio-strap","name":"Amazfit Helio Strap","kind":"integration","guide":"../../../docs/wearables/HELIO-STRAP.md",
   "routes":[{"kind":"bluetooth","status":"Documented standard heart-rate broadcast workflow implemented;actual Helio hardware/firmware acceptance pending. No private history/raw PPG protocol.","sources":["device.ts","source.json"],"entrypoints":["health-codec/local/helio-strap"]}],
   "shared":[{"path":"../../api/local.ts","label":"Canonical heart-rate common factory"},{"path":"../../local/bluetooth-heart-rate.ts","label":"Owned GATT transport/lifecycle"},{"path":"../../local/heart-rate.ts","label":"Bluetooth Heart Rate Measurement decoder"},{"path":"../../transports/bluetooth/capacitor.ts","label":"Optional injected Capacitor BleClient boundary"}],
-  "commonHandles":[{"name":"helioStrapDevice","source":"device.ts","import":"health-codec/local/helio-strap"}]
+  "commonHandles":[
+    {
+      "name": "helioStrapDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/helio-strap",
+      "example": {"start": "{ targetUserId, connectionId: crypto.randomUUID() }", "read": "getHeartRate()"},
+      "usage": {"streams":["heartRate"],"api":["connection","bufferStats"],"connection":["close"]}
+    }
+  ]
 }

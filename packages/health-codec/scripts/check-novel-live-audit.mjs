@@ -4,7 +4,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("novel-live-audit.json", core),
+const a = await read("evidence/audits/novel-live-audit.json", core),
   b = await read("docs/health-codec-integration-backlog.json"),
   v = a.validation,
   w = b.novel_live_work;
@@ -85,14 +85,14 @@ for (const ref of [...a.implementationRefs, ...t.implementation_refs])
   await stat(new URL(ref, root));
 const pkg = await read("package.json", core);
 assert.deepEqual(pkg.dependencies ?? {}, {});
-for (const f of ["NOVEL-LIVE.md", "novel-live-audit.json"])
+for (const f of ["docs/motion/NOVEL-LIVE.md", "evidence/audits/novel-live-audit.json"])
   assert.ok(pkg.files.includes(f));
 assert.ok(
   (await read("packages/health-codec-node/package.json")).scripts[
     "test:novel-embd"
   ],
 );
-const guide = await readFile(new URL("NOVEL-LIVE.md", core), "utf8");
+const guide = await readFile(new URL("docs/motion/NOVEL-LIVE.md", core), "utf8");
 for (const text of [
   "zero direct Novel digital",
   "5new recipe tests",

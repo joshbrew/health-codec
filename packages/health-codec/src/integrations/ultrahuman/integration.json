@@ -3,7 +3,7 @@
   "id": "ultrahuman",
   "name": "Ultrahuman",
   "kind": "integration",
-  "guide": "../../../ULTRAHUMAN.md",
+  "guide": "../../../docs/wearables/ULTRAHUMAN.md",
   "routes": [
     {
       "kind": "cloud",
@@ -25,7 +25,9 @@
     {
       "name": "ultrahumanDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/ultrahuman",
+      "example": {"args": ["client"], "read": "getSleep(request)"},
+      "usage": {"query":"UltrahumanDayQuery","reads":["getSleep(request)","getHeartRate(request)","getHrv(request)","getSteps(request)","getActivity(request)","getTemperature(request)","getGlucose(request)","getOxygenSaturation(request)","getPpg()"],"api":["daily","home","ppgRecordings","bloodReports","bloodReport"],"client":{"from":"health-codec/cloud/ultrahuman","make":"createUltrahumanPersonalClient","fields":["request","token"]}}
     }
   ]
 }

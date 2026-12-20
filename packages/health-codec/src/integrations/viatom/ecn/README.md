@@ -1,6 +1,6 @@
 # ECN110
 
-Protocol/source ownership: [integration.json](../integration.json). Full setup, expected I/O, limits, host integration and pinned evidence: [VIATOM-ECN.md](../../../../VIATOM-ECN.md).
+Protocol/source ownership: [integration.json](../integration.json). Full setup, expected I/O, limits, host integration and pinned evidence: [VIATOM-ECN.md](../../../../docs/home-health/viatom/VIATOM-ECN.md).
 
 - `types.ts`: selected demand/push options and explicit control receipts, state/raw byte waveform/JSON/file/native contracts.
 - `codec.ts`: pure ECN state, waveform, diagnosis and UTF-8 filename/list codecs.

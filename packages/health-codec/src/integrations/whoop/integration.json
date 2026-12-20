@@ -3,7 +3,7 @@
   "id": "whoop",
   "name": "whoop",
   "kind": "integration",
-  "guide": "../../../WHOOP.md",
+  "guide": "../../../docs/wearables/WHOOP.md",
   "routes": [
     {
       "kind": "cloud",
@@ -24,7 +24,9 @@
     {
       "name": "whoopDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/whoop",
+      "example": {"args": ["client"], "read": "getSleep()"},
+      "usage": {"reads":["getSleep()","getActivity()","getHeartRate()","getHrv()","getProfile()","getWeight()"],"api":["list","cycle","sleep","workout","sleepForCycle","recoveryForCycle","profile","bodyMeasurements","mapActivity"],"client":{"from":"health-codec/cloud/whoop","make":"createWhoopDataClient","fields":["request","accessToken"]}}
     }
   ]
 }

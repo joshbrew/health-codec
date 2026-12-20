@@ -15,7 +15,7 @@ if(process.argv.includes('--bundles')){
  }
  if(process.env.HEALTH_CODEC_HAPLY_BUNDLE_EVIDENCE)await writeFile(process.env.HEALTH_CODEC_HAPLY_BUNDLE_EVIDENCE,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
 }else{
- const a=await read('packages/health-codec/haply-audit.json'),s=await read('packages/health-codec/src/integrations/haply/source.json');
+ const a=await read('packages/health-codec/evidence/audits/haply-audit.json'),s=await read('packages/health-codec/src/integrations/haply/source.json');
  assert.equal(a.status,'selected-monitoring-baseline-complete');assert.equal(a.deviceBaselineComplete,true);assert.equal(a.controlOutputImplemented,false);assert.deepEqual(s.counts,{wsSchemas:45,httpSchemas:43,httpOperations:50});
  assert.equal(a.validation.focusedTests,20);assert.equal(a.validation.independentHttpVectors,50);assert.equal(a.validation.installed.optionalBackendsInstalled,false);
  assert.equal(a.validation.browser.moduleWorker,true);assert.equal(a.physicalOutput,false);

@@ -65,7 +65,7 @@ test("pinned Orbbec source facts distinguish wrapper/native versions,capsule poi
   assert.equal(legacy.facts.openniViaSdkV1Documented, true);
   assert.equal(legacy.facts.irDataSourceGetterBound, true);
   const audit = JSON.parse(
-    readFileSync(new URL("../orbbec-audit.json", import.meta.url)),
+    readFileSync(new URL("../evidence/audits/orbbec-audit.json", import.meta.url)),
   );
   assert.equal(audit.sdkV2AdvertisedModels.length, 27);
   assert.equal(audit.pythonDistribution.files.length, 28);

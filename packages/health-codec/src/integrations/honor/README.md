@@ -2,33 +2,75 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../HONOR.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/HONOR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected signed Health Kit cloud reads and notifications**
 
 Public-spec/software baseline checked. Enterprise/region grants, live account and native SDK remain gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `client` when creating the driver. See the [driver guide](../../../docs/wearables/HONOR.md) for the accepted values.
+
+Use `HonorTimeRange { fromMs, toMs }` for `request`.
 
 ~~~js
-import { honorDevice } from "health-codec/cloud/honor"
+import { createHealthApi } from 'health-codec/api';
+import { honorDevice } from 'health-codec/cloud/honor';
+
+const sensor = honorDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getHeartRate(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `honorDevice` |
+| --- | --- |
+| Read once | `getHeartRate(request)`, `getSleep(request)`, `getSteps(request)`, `getGlucose(request)`, `getBloodPressure(request)`, `getOxygenSaturation(request)`, `getWeight(request)`, `getBodyComposition(request)`, `getTemperature(request)`, `getActivity(request)` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `sampleSets`, `statistics`, `sampleRecords`, `statisticRecords`, `healthRecords`, `sportRecords` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[Owned routes and factory](integration.json) · [Usage, contracts and access limits](../../../HONOR.md) · [Primary-source review](source.json)
+[Owned routes and factory](integration.json) · [Usage, contracts and access limits](../../../docs/wearables/HONOR.md) · [Primary-source review](source.json)
 
 `health-codec/cloud/honor` exports the isolated host-only signed cloud client and `honorDevice`. Protocol: HONOR HTTPS JSON POST, not Huawei. The common handle exposes HR/sleep/steps/workouts and observed-collection glucose/BP/oxygen/weight/body-composition/temperature getters. `.api` exposes all four read routes and typed sample/statistic row tools. No native SDK, account connection, timer or other integration loads on import.
 
-Public documentation establishes row fields but not most top-level sample/statistic collection names or every app/platform entitlement. Those gaps stay explicit. The optional `health-codec/cloud/honor/account` entry supplies confidential OAuth and canonical CloudEngine polling; see [account setup](../../../HONOR-ACCOUNT.md). [Selected3/3 final review](../../../HONOR-FINAL.md) records the native SDK/mainland-China/enterprise,model,store,archive and notification gates; no native acquisition backend is claimed. Account/hardware acceptance stays last.
+Public documentation establishes row fields but not most top-level sample/statistic collection names or every app/platform entitlement. Those gaps stay explicit. The optional `health-codec/cloud/honor/account` entry supplies confidential OAuth and canonical CloudEngine polling; see [account setup](../../../docs/wearables/HONOR-ACCOUNT.md). [Selected3/3 final review](../../../docs/wearables/HONOR-FINAL.md) records the native SDK/mainland-China/enterprise,model,store,archive and notification gates; no native acquisition backend is claimed. Account/hardware acceptance stays last.
 
 <!-- generated driver guide -->
 
 ## HONOR Health Kit
 
-Selected public software review **3/3 complete**, overall partial/gated: four signed cloud reads, concrete public output types and a common handle, the separately selected [account login/refresh and polling pipeline](../../../HONOR-ACCOUNT.md), and [published row projections/model/access matrix](../../../HONOR-FINAL.md). Production entitlement, native acquisition and physical/account validation remain separate.
+Selected public software review **3/3 complete**, overall partial/gated: four signed cloud reads, concrete public output types and a common handle, the separately selected [account login/refresh and polling pipeline](../../../docs/wearables/HONOR-ACCOUNT.md), and [published row projections/model/access matrix](../../../docs/wearables/HONOR-FINAL.md). Production entitlement, native acquisition and physical/account validation remain separate.
 
-Import only `health-codec/cloud/honor`. It exports `createHonorClient`, `honorDevice`, request/response types and selector/scope tables. No Huawei package, HTTP server, database, scheduler, native SDK or other device is required or downloaded. The implementation lives in [its own folder](../../../src/integrations/honor/integration.json).
+Import only `health-codec/cloud/honor`. It exports `createHonorClient`, `honorDevice`, request/response types and selector/scope tables. No Huawei package, HTTP server, database, scheduler, native SDK or other device is required or downloaded. The implementation lives in [its own folder](integration.json).
 
 ## Minimal host use
 
@@ -55,7 +97,7 @@ if (result.status === 'ok') {
 await watch.disconnect();
 ```
 
-`authorizedHonorContext` above is your host function, not an exported utility. This entry is the low-level read client; select the [account adapter](../../../HONOR-ACCOUNT.md) for the existing engine's login/refresh/polling workflow. Direct reads use an already authorized OAuth2 credential and target `{providerId:'honor',providerUserId:openId,environment:'production'}`; its owner/user authorization belongs to the host. `environment:'sandbox'` selects the separately documented test host and requires a matching context. The context factory is called on each request, enabling host-managed token replacement without recreating a device. It receives the operation abort signal; link that signal into the real transport. An uncooperative callback cannot be forcibly stopped, but late aborted results are discarded.
+`authorizedHonorContext` above is your host function, not an exported utility. This entry is the low-level read client; select the [account adapter](../../../docs/wearables/HONOR-ACCOUNT.md) for the existing engine's login/refresh/polling workflow. Direct reads use an already authorized OAuth2 credential and target `{providerId:'honor',providerUserId:openId,environment:'production'}`; its owner/user authorization belongs to the host. `environment:'sandbox'` selects the separately documented test host and requires a matching context. The context factory is called on each request, enabling host-managed token replacement without recreating a device. It receives the operation abort signal; link that signal into the real transport. An uncooperative callback cannot be forcibly stopped, but late aborted results are discarded.
 
 The app signing secret **belongs on a trusted server/worker**, never a public page/mobile bundle, public metadata or request parameter. API keys alone do not grant user access. Requests use Base64 HMAC-SHA256 of the user's `openId` with the app's `secretId`, exactly as HONOR documents; this is not encryption of a whole request. The key is lazily imported once per client through WebCrypto. Factory/import/start do not perform IO or start timers. A browser module-worker proof establishes language/runtime portability only; it does not make browser-distributed app secrets acceptable.
 
@@ -70,7 +112,7 @@ All four endpoints are JSON `POST /health/data/bridge/open/<endpoint>` under pro
 | `healthRecords(q)` | `healthRecord`; `SLEEP`, `MENSTRUAL_CYCLE` | `getSleep(q)` | `sleepData[]` with durations, quality, segments and clocks; `menstrualCycleData[]` with status, flow and pain |
 | `sportRecords(q)` | `sportRecord`; five documented workout kinds below | `getActivity({...q,dataTypes})` | `sportRecord[]`, preview, summary, trace points, pace, sample batches, workout sections, extra metadata |
 
-Workout kinds are `RECORD_RUNNING_OUTDOOR`, `RECORD_RUNNING_INDOOR`, `RECORD_WALKING_OUTDOOR`, `RECORD_RIDING`, `RECORD_JUMP_ROPE`. Callers select kinds explicitly; no default silently excludes other kinds. Additional workout HR/location/speed/elevation/steps data requires the corresponding grants; requesting the workout scope alone does not imply every sensor field. [Typed row tools](../../../HONOR-FINAL.md) add published sample/statistic row hints without inventing top-level collection names. The common factory also provides glucose/BP/oxygen/weight/body-composition/temperature getters with explicit observed `field` inputs and canonical `{data,raw}` payloads.
+Workout kinds are `RECORD_RUNNING_OUTDOOR`, `RECORD_RUNNING_INDOOR`, `RECORD_WALKING_OUTDOOR`, `RECORD_RIDING`, `RECORD_JUMP_ROPE`. Callers select kinds explicitly; no default silently excludes other kinds. Additional workout HR/location/speed/elevation/steps data requires the corresponding grants; requesting the workout scope alone does not imply every sensor field. [Typed row tools](../../../docs/wearables/HONOR-FINAL.md) add published sample/statistic row hints without inventing top-level collection names. The common factory also provides glucose/BP/oxygen/weight/body-composition/temperature getters with explicit observed `field` inputs and canonical `{data,raw}` payloads.
 
 Native results retain `{data:{code:'200',message?,data:{scopes?,...}},headers}`; the common coordinator adds the familiar metric key without altering this body. Published fields have optional/nullable hints because permission-filtered or unavailable data is not a zero measurement. Unknown extensions survive. Only the response examples define structures; interfaces are documented projections, not a guarantee every record contains every field. Unsafe integer timestamp tokens remain strings through the host's `lossless-integers` transport. Source values, zero, null, missing, scope names and ordering remain unchanged. No new vendor data format or computed physiology is introduced.
 
@@ -88,6 +130,6 @@ Runtime checks validate the successful envelope and documented field/container k
 
 ## Sources and acceptance
 
-[Samples](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sampleData), [statistics](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-statisticdata), [health records](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-health-record), [workouts](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sports-record), [permissions](https://developer.honor.com/cn/docs/11005/guides/scope), [app availability](https://www.honor.com/uk/support/content/en-us15824237/), [cloud-sync settings](https://www.honor.com/uk/support/content/en-us15824238/). Review date: 2026-11-02; machine-readable notes are in [source.json](../../../src/integrations/honor/source.json).
+[Samples](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sampleData), [statistics](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-statisticdata), [health records](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-health-record), [workouts](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sports-record), [permissions](https://developer.honor.com/cn/docs/11005/guides/scope), [app availability](https://www.honor.com/uk/support/content/en-us15824237/), [cloud-sync settings](https://www.honor.com/uk/support/content/en-us15824238/). Review date: 2026-11-02; machine-readable notes are in [source.json](source.json).
 
-Focused synthetic tests cover requests/signatures, native response shapes, identity/scope/window gates, malformed payloads, budgets, cancellation, errors and common getters; strict positive/negative TypeScript consumers cover editor hints. Browser-worker, isolated install and selected bundle proofs do not claim a real account, model, phone app, GATT protocol or SDK build. [Account login/verification/refresh and scheduler integration](../../../HONOR-ACCOUNT.md) is implemented separately. [Final native/model/store/export/push review](../../../HONOR-FINAL.md) records enterprise/mainland-China/native SDK and other unresolved access contracts. Physical/live accounts remain priority1,last.
+Focused synthetic tests cover requests/signatures, native response shapes, identity/scope/window gates, malformed payloads, budgets, cancellation, errors and common getters; strict positive/negative TypeScript consumers cover editor hints. Browser-worker, isolated install and selected bundle proofs do not claim a real account, model, phone app, GATT protocol or SDK build. [Account login/verification/refresh and scheduler integration](../../../docs/wearables/HONOR-ACCOUNT.md) is implemented separately. [Final native/model/store/export/push review](../../../docs/wearables/HONOR-FINAL.md) records enterprise/mainland-China/native SDK and other unresolved access contracts. Physical/live accounts remain priority1,last.

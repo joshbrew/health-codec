@@ -2,22 +2,167 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#streams-and-recordings) · [Guide](../../../UNISENS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#streams-and-recordings) · [Guide](../../../docs/files/UNISENS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Unisens2.0 manifest/binary/CSV/XML and Node directory reader**
 
 Typed per-entry finite/common/worker and path checks. Actual exporter/model/calibration and throughput pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`mapping` uses `UnisensMapping`. `input` uses `UnisensDeviceOptions { source }`.
 
 ~~~js
-import { unisensDevice } from "health-codec/files/unisens"
-import { unisensDirectoryDevice } from "health-codec-node/unisens"
+import { createHealthApi } from 'health-codec/api';
+import { unisensDevice } from 'health-codec/files/unisens';
+
+const sensor = unisensDevice(mapping, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `unisensDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `metadata`, `blocks`, `readRaw`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>unisensDirectoryDevice · health-codec-node/unisens</summary>
+
+**Node host** · `health-codec-node`.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`mapping` uses `UnisensMapping`. `options` uses `UnisensDirectoryDeviceOptions { path, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { unisensDirectoryDevice } from 'health-codec-node/unisens';
+
+const sensor = unisensDirectoryDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `unisensDirectoryDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `metadata`, `blocks`, `readRaw`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-[integration.json](integration.json) records format, directory, ownership and shared-parser pointers. The [full guide](../../../UNISENS.md) lists exact metadata/block types, binary/CSV/XML layouts, source clocks, optional physical projection, resource limits and validation gates. The public format entry is `health-codec/files/unisens`; built-in Node filesystem access stays in `health-codec-node/unisens`.
+[integration.json](integration.json) records format, directory, ownership and shared-parser pointers. The [full guide](../../../docs/files/UNISENS.md) lists exact metadata/block types, binary/CSV/XML layouts, source clocks, optional physical projection, resource limits and validation gates. The public format entry is `health-codec/files/unisens`; built-in Node filesystem access stays in `health-codec-node/unisens`.
 
 <!-- generated driver guide -->
 
@@ -25,7 +170,7 @@ import { unisensDirectoryDevice } from "health-codec-node/unisens"
 
 Import `health-codec/files/unisens`; use `health-codec-node/unisens` for an explicitly selected local directory. This independent reader covers Unisens 2.0 manifests, continuous signals, timestamped values, events, binary/CSV/XML data and bounded raw access to declared custom files. It adds no Java, Python, native SDK, archive or database backend. A dataset's manifest remains the authority for data types, channel order, calibration and independent sample clocks.
 
-The [published format documentation](https://docs.movisens.com/Unisens/UnisensFileFormat/) and [reference source pinned at ffd4640a5db9dec236fd2eca82fe983456d923f4](https://github.com/Unisens/unisens4java/tree/ffd4640a5db9dec236fd2eca82fe983456d923f4) establish the contracts. The reference has LGPL-3.0-or-later licensing; no Java implementation/runtime or vendor sample recording is redistributed. New JavaScript code follows factual layouts/defaults, and development-only Python `struct` vectors independently exercise all ten declared numeric types. [Coverage evidence](../../../unisens-coverage.json) records audited source blobs and remaining exporter/hardware gates.
+The [published format documentation](https://docs.movisens.com/Unisens/UnisensFileFormat/) and [reference source pinned at ffd4640a5db9dec236fd2eca82fe983456d923f4](https://github.com/Unisens/unisens4java/tree/ffd4640a5db9dec236fd2eca82fe983456d923f4) establish the contracts. The reference has LGPL-3.0-or-later licensing; no Java implementation/runtime or vendor sample recording is redistributed. New JavaScript code follows factual layouts/defaults, and development-only Python `struct` vectors independently exercise all ten declared numeric types. [Coverage evidence](../../../evidence/coverage/unisens-coverage.json) records audited source blobs and remaining exporter/hardware gates.
 
 ## Minimal application use
 
@@ -194,10 +339,10 @@ const definition = unisensDirectoryDevice(
 
 `openUnisensDirectory({path,...parserOptions})` is the native convenience reader. The directory helper lazily opens read-only regular files, checks basename/real-path containment and pins file identity, size and mtime before/after each range read. Declared symlinks and changing files are rejected. `maxOpenFiles` includes the manifest handle, defaults to 64 and accepts 2–1024; exceeding it fails visibly. This is not an atomic filesystem snapshot or an operating-system capability sandbox against a malicious concurrent filesystem.
 
-The [trusted registration example](../../../../health-codec-node/examples/unisens-devices.mjs) uses existing acquisition-worker HTTP hosting and `context.source()` attribution. Remote setup cannot select the directory, manifest IDs, data types, range pins or source owner. Typed arrays, bigints, raw records and canonical events use the existing wire format. See [SERVER.md](../../../SERVER.md) and [BACKENDS.md](../../../BACKENDS.md). No backend downloads or separate file server are required.
+The [trusted registration example](../../../../health-codec-node/examples/unisens-devices.mjs) uses existing acquisition-worker HTTP hosting and `context.source()` attribution. Remote setup cannot select the directory, manifest IDs, data types, range pins or source owner. Typed arrays, bigints, raw records and canonical events use the existing wire format. See [SERVER.md](../../../docs/api/SERVER.md) and [BACKENDS.md](../../../docs/start/BACKENDS.md). No backend downloads or separate file server are required.
 
 ## Validation and remaining work
 
 32 focused checks cover 27 core tests, four actual filesystem tests and one authenticated acquisition-worker HTTP proof. Another 19 shared XML regressions pass. Independent Python fixtures cover forty binary signal/value profiles (ten types × two byte orders × two entry families), both binary event byte orders and all three text entry families. Strict core/Node consumer checks verify pinned array types, canonical events and absent getters. The actual browser worker validates all forty binary profiles from Blobs, exact integers, finite independent cursors, naive calendar preservation and structured cloning.
 
-Actual Movisens/current exporter recordings, device/firmware-specific acquisition/calibration provenance, sustained large-dataset/platform throughput and adversarial filesystem races remain acceptance work. No proprietary file formats, encrypted archives, archive extraction, automatic schema/context downloads, live tailing, dataset writing or UTC inference are claimed. [Movisens BLE](../../../MOVISENS.md) remains a separate live route; this shared recording API can read declared Unisens exports without adding a vendor-specific duplicate format or pairing backend.
+Actual Movisens/current exporter recordings, device/firmware-specific acquisition/calibration provenance, sustained large-dataset/platform throughput and adversarial filesystem races remain acceptance work. No proprietary file formats, encrypted archives, archive extraction, automatic schema/context downloads, live tailing, dataset writing or UTC inference are claimed. [Movisens BLE](../../../docs/biofeedback/MOVISENS.md) remains a separate live route; this shared recording API can read declared Unisens exports without adding a vendor-specific duplicate format or pairing backend.

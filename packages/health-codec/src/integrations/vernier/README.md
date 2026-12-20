@@ -2,21 +2,93 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [Guide](../../../VERNIER.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#bluetooth-and-sensor-boards) · [Guide](../../../docs/sensors/VERNIER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected Go Direct BLE or explicit browser/host HID**
 
 Independent commands/numeric layouts and synthetic transport checks. Physical model, HID reports and sensor timing acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`mapping` uses `GoDirectMapping`. `input` uses `{ source, expectedDeviceId, periodUs }`.
 
 ~~~js
-import { goDirectDevice } from "health-codec/local/vernier"
+import { createHealthApi } from 'health-codec/api';
+import { goDirectDevice } from 'health-codec/local/vernier';
+
+const sensor = goDirectDevice(mapping, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `goDirectDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `command`, `start`, `next`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[integration.json](integration.json) records the codec, Bluetooth and HID routes, public entry, owned implementation and shared mechanisms. The [complete guide](../../../VERNIER.md) lists native commands, exact expected fields, common handles, transport framing, cleanup and validation gates. USB uses WebHID; no SDK or Node native backend is bundled.
+[integration.json](integration.json) records the codec, Bluetooth and HID routes, public entry, owned implementation and shared mechanisms. The [complete guide](../../../docs/sensors/VERNIER.md) lists native commands, exact expected fields, common handles, transport framing, cleanup and validation gates. USB uses WebHID; no SDK or Node native backend is bundled.
 
 <!-- generated driver guide -->
 
@@ -28,7 +100,7 @@ This is a selected protocol implementation, not physical acceptance of every Go 
 
 ## Sources and implementation boundary
 
-The source contracts are [godirect-js 1.8.3 at the pinned revision](https://github.com/VernierST/godirect-js/tree/800400ad0beddc567ce3686db70db13e9afddad5), particularly `Device.js`, the two transport adapters, `Sensor.js`, `constants.js` and the chooser; and [godirect-py at the pinned revision](https://github.com/VernierST/godirect-py/tree/08752828a243984442c3ae6a545fd4d6e4f0b2b3), whose explicit binary metadata declarations establish complete firmware/build/manufacturing fields and the unsigned 64-bit maximum period. [Coverage evidence](../../../vernier-coverage.json) records each audited blob. The JavaScript reference has BSD-3-Clause licensing; the Python reference has GPL-3.0 licensing. No vendor implementation, SDK/runtime or asset is redistributed; the protocol constants and field layouts inform new code and independent Python `struct` reference vectors.
+The source contracts are [godirect-js 1.8.3 at the pinned revision](https://github.com/VernierST/godirect-js/tree/800400ad0beddc567ce3686db70db13e9afddad5), particularly `Device.js`, the two transport adapters, `Sensor.js`, `constants.js` and the chooser; and [godirect-py at the pinned revision](https://github.com/VernierST/godirect-py/tree/08752828a243984442c3ae6a545fd4d6e4f0b2b3), whose explicit binary metadata declarations establish complete firmware/build/manufacturing fields and the unsigned 64-bit maximum period. [Coverage evidence](../../../evidence/coverage/vernier-coverage.json) records each audited blob. The JavaScript reference has BSD-3-Clause licensing; the Python reference has GPL-3.0 licensing. No vendor implementation, SDK/runtime or asset is redistributed; the protocol constants and field layouts inform new code and independent Python `struct` reference vectors.
 
 The new session does not inherit the reference implementation's write polling interval, unbounded accumulated sensor values, omitted channel 31, unsafe JavaScript 64-bit period shift, or ignored timing/loss messages. It retains fields whose semantics are unknown rather than supplying an inferred interpretation. Device-specific calibration, configuration, logged recordings, high-level analysis and undocumented commands are not added by guessing.
 
@@ -183,7 +255,7 @@ Normal close attempts one bounded stop only for a session that may have started 
 
 The returned `GoDirectCloseReport` separates `acquisitionOutcome:'not-started'|'stopped'|'unknown'` from transport `forced` cleanup and an optional sanitized failure code. `partialFrame:Uint8Array` retains incomplete native bytes for debugging/loss provenance. `stats()` also exposes pending-frame bytes, queued packet/byte counts, collection state, received packet count and unsolicited reply count. Late results cannot reactivate the session. An unresolved open/native call or a host link still reporting open keeps ownership fenced until actual cleanup settles; arbitrary stalled host JavaScript cannot be forcibly killed by this API.
 
-The [trusted host example](../../../../health-codec-node/examples/vernier-devices.mjs) uses the existing worker/HTTP server and its `context.source()` owner attribution. A host-selected link module opens only during setup. HTTP/socket adapters use the existing canonical wire format for typed arrays, bigints, raw packets and events. No Node HID/Bluetooth implementation is downloaded or falsely advertised here; a native host can supply `GoDirectLink` from its explicitly installed transport. See [SERVER.md](../../../SERVER.md) and [BACKENDS.md](../../../BACKENDS.md).
+The [trusted host example](../../../../health-codec-node/examples/vernier-devices.mjs) uses the existing worker/HTTP server and its `context.source()` owner attribution. A host-selected link module opens only during setup. HTTP/socket adapters use the existing canonical wire format for typed arrays, bigints, raw packets and events. No Node HID/Bluetooth implementation is downloaded or falsely advertised here; a native host can supply `GoDirectLink` from its explicitly installed transport. See [SERVER.md](../../../docs/api/SERVER.md) and [BACKENDS.md](../../../docs/start/BACKENDS.md).
 
 ## Validation and remaining coverage
 

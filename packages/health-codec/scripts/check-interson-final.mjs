@@ -6,8 +6,8 @@ const core = new URL("../", import.meta.url),
   root = new URL("../../../", import.meta.url),
   read = async (p, base = core) =>
     JSON.parse(await readFile(new URL(p, base), "utf8")),
-  a = await read("interson-final-audit.json"),
-  old = await read("interson-step2-audit.json"),
+  a = await read("evidence/audits/interson-final-audit.json"),
+  old = await read("evidence/audits/interson-step2-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   pkg = await read("package.json"),
   npkg = await read("../health-codec-node/package.json");
@@ -115,7 +115,7 @@ assert.equal(
   "partial_gated",
 );
 assertPriorityReached(b.priority_plan, 9);
-assert.ok(pkg.files.includes("interson-final-audit.json"));
+assert.ok(pkg.files.includes("evidence/audits/interson-final-audit.json"));
 assert.ok(pkg.exports["./local/interson"] && npkg.exports["./interson"]);
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});

@@ -1,0 +1,2300 @@
+{
+  "reviewedAt": "2026-10-25",
+  "protocol": "GATT SensorData Protocol v1",
+  "guide": "docs/sensors/MOVESENSE.md",
+  "entry": "health-codec/local/movesense",
+  "factory": "movesenseDevice",
+  "sources": {
+    "deviceLibrary": {
+      "url": "https://bitbucket.org/movesense/movesense-device-lib",
+      "commit": "87254d2a34b9e3569817e9218fb1a059c9c7b3e2",
+      "version": "2.3.2"
+    },
+    "pythonTool": {
+      "url": "https://bitbucket.org/movesense/python-datalogger-tool",
+      "commit": "9bd91c119dd5adcee2bd5064b9aec9b6d646c247"
+    },
+    "specification": "https://www.movesense.com/docs/esw/gatt_sensordata_protocol/",
+    "api": "https://www.movesense.com/docs/esw/api_reference/",
+    "sbemTools": {
+      "url": "https://bitbucket.org/movesense/sbem-tools",
+      "commit": "0dad8d899debeabff7ebeac88ee47ebefacda6a9",
+      "version": "0.1.2"
+    },
+    "heatshrink": {
+      "url": "https://github.com/atomicobject/heatshrink",
+      "commit": "7d419e1fa4830d0b919b9b6a91fe2fb786cf3280"
+    }
+  },
+  "transport": {
+    "routes": [
+      "Web Bluetooth",
+      "existing structural Capacitor Bluetooth adapter",
+      "host-injected native notification-preserving GATT"
+    ],
+    "uuids": {
+      "service": "34802252-7185-4d5d-b431-630e7050e8f0",
+      "write": "34800001-7185-4d5d-b431-630e7050e8f0",
+      "notify": "34800002-7185-4d5d-b431-630e7050e8f0"
+    },
+    "defaultWriteValueBytes": 20,
+    "maxWriteValueBytes": 512,
+    "commandFragmentation": false,
+    "exactSerialHandshake": true,
+    "automaticReconnect": false,
+    "nativeMdsRuntimeBundled": false
+  },
+  "commands": [
+    {
+      "code": 0,
+      "name": "HELLO",
+      "implemented": true,
+      "automatic": "setup handshake only"
+    },
+    {
+      "code": 1,
+      "name": "SUBSCRIBE",
+      "implemented": true,
+      "automatic": false
+    },
+    {
+      "code": 2,
+      "name": "UNSUBSCRIBE",
+      "implemented": true,
+      "automatic": false
+    },
+    {
+      "code": 3,
+      "name": "FETCH_LOG",
+      "implemented": true,
+      "automatic": false
+    },
+    {
+      "code": 4,
+      "name": "GET",
+      "implemented": true,
+      "automatic": false
+    },
+    {
+      "code": 5,
+      "name": "CLEAR_LOGBOOK",
+      "implemented": true,
+      "automatic": false
+    },
+    {
+      "code": 6,
+      "name": "PUT_DATALOGGER_CONFIG",
+      "implemented": true,
+      "automatic": false
+    },
+    {
+      "code": 7,
+      "name": "PUT_SYSTEMMODE",
+      "implemented": true,
+      "automatic": false
+    },
+    {
+      "code": 8,
+      "name": "PUT_UTCTIME",
+      "implemented": true,
+      "automatic": false
+    },
+    {
+      "code": 9,
+      "name": "PUT_DATALOGGER_STATE",
+      "implemented": true,
+      "automatic": false
+    }
+  ],
+  "streams": {
+    "layouts": [
+      "ECG signed32 counts",
+      "ECG nativefloat32 mV",
+      "accelerometer",
+      "gyroscope",
+      "magnetometer",
+      "IMU6",
+      "IMU6m",
+      "IMU9",
+      "HR with explicit RR count",
+      "temperature"
+    ],
+    "frameContract": "Exact generated SBEM frame length required;DATA and DATA_PART2 only",
+    "raw": [
+      "all original notification bytes",
+      "complete generated SBEM value",
+      "exact native typed result",
+      "source/path/ref/frame index/receipt time",
+      "native clock and loss limitations"
+    ],
+    "loss": "No native sequence/checksum; complete frame loss can be invisible",
+    "clocks": "Retained unmodified; no reset/wrap/UTC/synchronization inference",
+    "variableFrames": "Not inferred. Use verified custom framing or standard HRS where exposed."
+  },
+  "nativeGet": {
+    "builtInNumericResources": 15,
+    "numericPrimitiveFormats": [
+      "u8",
+      "i8",
+      "u16",
+      "i16",
+      "u32",
+      "i32",
+      "u64",
+      "i64",
+      "f32",
+      "f64"
+    ],
+    "int64": "bigint",
+    "arrays": "uint8 element count,strict complete consumption",
+    "recordOrder": "Official resource YAML order,not generated SBEM order",
+    "custom": "Explicit numeric object-tree schema or owned firmware-specific resource decoder",
+    "unsupportedAssumptions": [
+      "string/nullable/optional encoding",
+      "generic GSP PUT/POST/DELETE",
+      "automatic GET pagination"
+    ]
+  },
+  "expectedTypes": {
+    "resourceFiles": 31,
+    "models": 122,
+    "publishedMethodPaths": 180,
+    "requestAndResponseMaps": true,
+    "jsdoc": true,
+    "unresolvedReferences": [],
+    "scope": "Broader native/Whiteboard expected contracts,not proof every operation works through GSP",
+    "operations": [
+      {
+        "path": "/Comm/1Wire/Subscription",
+        "method": "post",
+        "description": "Subscribe to reserve the 1-wire bus. If you need to send commands that are composed of many write-read pairs the bus must be reserved so that the bus is not powered down between commands.",
+        "source": "resources/movesense-api/comm/1wire.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "bigint"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/1Wire/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe to free the the 1-wire bus.",
+        "source": "resources/movesense-api/comm/1wire.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/1Wire/Peers",
+        "method": "get",
+        "description": "Read the list of connected 1-Wire devices",
+        "source": "resources/movesense-api/comm/1wire.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_comm_1wire_OWPeerList"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/1Wire/Peers/{ConnHandle}",
+        "method": "put",
+        "description": "Send a command to 1-wire device indicated by ConnHandle. Returns the data",
+        "source": "resources/movesense-api/comm/1wire.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_comm_1wire_OWCommandResult"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"ConnHandle\":number};readonly query: {/** 1Wire command to send to device */ readonly \"command\":MovesenseExpected_movesense_api_comm_1wire_OWCommand}}"
+      },
+      {
+        "path": "/Comm/Ble/Addr",
+        "method": "get",
+        "description": "Read the local BLE MAC address.",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_types_MacAddress48"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/Config",
+        "method": "get",
+        "description": "Read the device BLE configuration",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_comm_ble_BleConfig"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/Config",
+        "method": "put",
+        "description": "Set new BLE configuration",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "{readonly body: {/**  */ readonly \"newConfig\":MovesenseExpected_movesense_api_comm_ble_BleConfig}}"
+      },
+      {
+        "path": "/Comm/Ble/Adv",
+        "method": "post",
+        "description": "Start advertising.",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** Advertising targets (broadcast or directed) */ readonly \"data\"?:MovesenseExpected_movesense_api_comm_ble_AdvParams}}"
+      },
+      {
+        "path": "/Comm/Ble/Adv",
+        "method": "get",
+        "description": "Get the advertising state.",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_comm_ble_AdvState"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/Adv",
+        "method": "delete",
+        "description": "Stop advertising.",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/Adv/Settings",
+        "method": "get",
+        "description": "Read the current advertisement settings. MAY return the AdvSettings without the AdvPacket & ScanRespPacket properties.",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_comm_ble_AdvSettings"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/Adv/Settings",
+        "method": "put",
+        "description": "Define new advertisement settings. Can be changed while advertising which resets the timeout. Note: these settings are restored to default after reset Note: if AdvPacket or ScanRespPacket are not set, uses previously set or default",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "{readonly body: {/**  */ readonly \"newSettings\":MovesenseExpected_movesense_api_comm_ble_AdvSettings}}"
+      },
+      {
+        "path": "/Comm/Ble/ConnParams",
+        "method": "put",
+        "description": "Request a change in preferred connection parameters for any new connections",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "{readonly body: {/**  */ readonly \"params\":MovesenseExpected_movesense_api_comm_ble_ConnParams}}"
+      },
+      {
+        "path": "/Comm/Ble/Peers",
+        "method": "get",
+        "description": "Read the list of connected BLE peers",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_comm_ble_PeerList"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/Peers/Subscription",
+        "method": "post",
+        "description": "Subscribe to changes in the connected BLE peers.",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_comm_ble_PeerChange"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/Peers/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe from changes in the connected BLE peers.",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/Peers/{ConnHandle}",
+        "method": "delete",
+        "description": "Disconnect the connection specified by \"ConnHandle\"",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"ConnHandle\":number}}"
+      },
+      {
+        "path": "/Comm/Ble/Peers/{ConnHandle}/Params",
+        "method": "get",
+        "description": "Get the current connection parameters. Note: min & max_conn_interval will be the same value",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_comm_ble_ConnParams"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"ConnHandle\":number}}"
+      },
+      {
+        "path": "/Comm/Ble/Peers/{ConnHandle}/Params",
+        "method": "put",
+        "description": "Request a change in connection parameters. Actual parameters can be later checked with the GET",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"ConnHandle\":number};readonly body: {/**  */ readonly \"params\":MovesenseExpected_movesense_api_comm_ble_ConnParams}}"
+      },
+      {
+        "path": "/Comm/Ble/Peers/{ConnHandle}/Config",
+        "method": "get",
+        "description": "Get the current BLE configuration.",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_comm_ble_ConnConfig"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"ConnHandle\":number}}"
+      },
+      {
+        "path": "/Comm/Ble/Peers/{ConnHandle}/Config",
+        "method": "put",
+        "description": "Request a change in BLE configuration. Actual parameters can be later checked with the GET. If a value is not set, that configuration stays the same. Actual values may differ from those requested.",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"ConnHandle\":number};readonly body: {/**  */ readonly \"config\":MovesenseExpected_movesense_api_comm_ble_ConnConfig}}"
+      },
+      {
+        "path": "/Comm/Ble/Security/Bonds",
+        "method": "get",
+        "description": "Read the list of bonded BLE devices",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_comm_ble_BondList"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/Security/Bonds",
+        "method": "delete",
+        "description": "",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** MAC address of device to delete. */ readonly \"macAddr\"?:MovesenseExpected_movesense_api_types_MacAddress48}}"
+      },
+      {
+        "path": "/Comm/Ble/Security/Pin",
+        "method": "put",
+        "description": "Sets new pincode to authorise new bondings",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** 6 char of pincode (usually only digits) */ readonly \"pincode\":string}}"
+      },
+      {
+        "path": "/Comm/Ble/Security/Pin",
+        "method": "delete",
+        "description": "Turns of pin validation and enable just works pairing",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/Security/Settings",
+        "method": "put",
+        "description": "Request a change bonding policy",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "{readonly body: {/**  */ readonly \"newSettings\":MovesenseExpected_movesense_api_comm_ble_BondingSettings}}"
+      },
+      {
+        "path": "/Comm/Ble/Security/Settings",
+        "method": "get",
+        "description": "Read the current bonding settings",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_comm_ble_BondingSettings"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/Scan/Subscription",
+        "method": "post",
+        "description": "Subscribe to receive scan results",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_comm_ble_ScanResult"
+          }
+        ],
+        "request": "{readonly body: {/** Parameters for scan. If not provided, default scan is performed. For \"Movesense sensor\" the default values are active=true, interval=10000ms, window=500ms, timeout=0 */ readonly \"Params\"?:MovesenseExpected_movesense_api_comm_ble_ScanParams}}"
+      },
+      {
+        "path": "/Comm/Ble/Scan/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe from changes in the connected BLE peers.",
+        "source": "resources/movesense-api/comm/ble.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/GattSvc",
+        "method": "get",
+        "description": "Read the list of enabled GATT services.",
+        "source": "resources/movesense-api/comm/ble_gattsvc.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_comm_ble_gattsvc_GattSvcList"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/GattSvc",
+        "method": "post",
+        "description": "Add & enable a new GATT service",
+        "source": "resources/movesense-api/comm/ble_gattsvc.yaml",
+        "responses": [
+          {
+            "status": "201",
+            "type": "MovesenseExpected_movesense_api_comm_ble_gattsvc_GattSvcHandle"
+          }
+        ],
+        "request": "{readonly body: {/** GattService definition for the new service */ readonly \"data\":MovesenseExpected_movesense_api_comm_ble_gattsvc_GattSvc}}"
+      },
+      {
+        "path": "/Comm/Ble/GattSvc/{SvcHandle}",
+        "method": "get",
+        "description": "Get information of the gatt service",
+        "source": "resources/movesense-api/comm/ble_gattsvc.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_comm_ble_gattsvc_GattSvc"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"SvcHandle\":number}}"
+      },
+      {
+        "path": "/Comm/Ble/GattSvc/{SvcHandle}",
+        "method": "delete",
+        "description": "Remove given GATT service",
+        "source": "resources/movesense-api/comm/ble_gattsvc.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"SvcHandle\":number}}"
+      },
+      {
+        "path": "/Comm/Ble/GattSvc/{SvcHandle}/{CharHandle}",
+        "method": "get",
+        "description": "Get the current value of the characteristic.",
+        "source": "resources/movesense-api/comm/ble_gattsvc.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_comm_ble_gattsvc_Characteristic"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Comm/Ble/GattSvc/{SvcHandle}/{CharHandle}",
+        "method": "put",
+        "description": "Write a new value to characteristic.",
+        "source": "resources/movesense-api/comm/ble_gattsvc.yaml",
+        "responses": [],
+        "request": "{readonly query: {/** New characteristic value. */ readonly \"value\":MovesenseExpected_movesense_api_comm_ble_gattsvc_Characteristic}}"
+      },
+      {
+        "path": "/Comm/Ble/GattSvc/{SvcHandle}/{CharHandle}/Subscription",
+        "method": "post",
+        "description": "Subscribe to characteristic changes.",
+        "source": "resources/movesense-api/comm/ble_gattsvc.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_comm_ble_gattsvc_Characteristic"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"SvcHandle\":number;/**  */ readonly \"CharHandle\":number}}"
+      },
+      {
+        "path": "/Comm/Ble/GattSvc/{SvcHandle}/{CharHandle}/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe from characteristic changes.",
+        "source": "resources/movesense-api/comm/ble_gattsvc.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"SvcHandle\":number;/**  */ readonly \"CharHandle\":number}}"
+      },
+      {
+        "path": "/Component/DS24L65/Active",
+        "method": "get",
+        "description": "Returns the DS24L65 state.",
+        "source": "resources/movesense-api/component/ds24l65.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "boolean"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Component/DS24L65/Active",
+        "method": "put",
+        "description": "Activate / deactivate the DS24L65 chip.",
+        "source": "resources/movesense-api/component/ds24l65.yaml",
+        "responses": [],
+        "request": "{readonly query: {/**  */ readonly \"isActive\":boolean}}"
+      },
+      {
+        "path": "/Component/DS24L65/Scan",
+        "method": "get",
+        "description": "Perform scan on 1-Wire bus and return number of connected devices",
+        "source": "resources/movesense-api/component/ds24l65.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "number"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Component/DS24L65/ReadROM",
+        "method": "get",
+        "description": "Return ID of a single device",
+        "source": "resources/movesense-api/component/ds24l65.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "bigint"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Component/DS24L65/Command",
+        "method": "put",
+        "description": "Executes a command(s) on the DS24L65.",
+        "source": "resources/movesense-api/component/ds24l65.yaml",
+        "responses": [],
+        "request": "{readonly body: {/**  */ readonly \"body\":MovesenseExpected_movesense_api_component_ds24l65_CommandsObject}}"
+      },
+      {
+        "path": "/Component/DS24L65/Register",
+        "method": "get",
+        "description": "Returns the contents of the register.",
+        "source": "resources/movesense-api/component/ds24l65.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "number"
+          }
+        ],
+        "request": "{readonly query: {/**  */ readonly \"address\":number}}"
+      },
+      {
+        "path": "/Component/DS24L65/Register",
+        "method": "put",
+        "description": "Writes value to the defined register",
+        "source": "resources/movesense-api/component/ds24l65.yaml",
+        "responses": [],
+        "request": "{readonly query: {/**  */ readonly \"address\":number;/**  */ readonly \"value\":number}}"
+      },
+      {
+        "path": "/Component/DS24L65/UserMemory",
+        "method": "get",
+        "description": "Read user memory contents.",
+        "source": "resources/movesense-api/component/ds24l65.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_component_ds24l65_EEprom64ByteArray"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Component/DS24L65/UserMemory",
+        "method": "put",
+        "description": "Means to write data to non-volatile user memory (64 bytes).",
+        "source": "resources/movesense-api/component/ds24l65.yaml",
+        "responses": [],
+        "request": "{readonly body: {/**  */ readonly \"body\":MovesenseExpected_movesense_api_component_ds24l65_EEprom64ByteArray}}"
+      },
+      {
+        "path": "/Component/Eeprom/{EepromIndex}",
+        "method": "get",
+        "description": "Read data from the given EEPROM memory location",
+        "source": "resources/movesense-api/component/eeprom.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_component_eeprom_EepromData"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"EepromIndex\":number};readonly query: {/** Byte aligned address */ readonly \"Addr\":number;/** Number of bytes to be requested */ readonly \"Len\":number}}"
+      },
+      {
+        "path": "/Component/Eeprom/{EepromIndex}",
+        "method": "put",
+        "description": "Means to write to the selected EEPROM.",
+        "source": "resources/movesense-api/component/eeprom.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"EepromIndex\":number};readonly query: {/** Byte aligned start address */ readonly \"Addr\":number;/** Data array to be stored in the memory */ readonly \"Data\":MovesenseExpected_movesense_api_component_eeprom_EepromData}}"
+      },
+      {
+        "path": "/Component/Eeprom/{EepromIndex}/Info",
+        "method": "get",
+        "description": "Read the selected EEPROM chip information. EepromIndex is the # of the chip starting from 0.",
+        "source": "resources/movesense-api/component/eeprom.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_component_eeprom_EepromInfo"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"EepromIndex\":number}}"
+      },
+      {
+        "path": "/Component/Led",
+        "method": "put",
+        "description": "Means to change the state of the LED. TODO: DEPRECATE NOTE: Use /Component/Leds/{index} instead (has also color)",
+        "source": "resources/movesense-api/component/led.yaml",
+        "responses": [],
+        "request": "{readonly query: {/** New LED state */ readonly \"isOn\":boolean}}"
+      },
+      {
+        "path": "/Component/Leds",
+        "method": "get",
+        "description": "Get leds in the system and their state (on/off & possible color).",
+        "source": "resources/movesense-api/component/led.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_component_led_Leds"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Component/Leds/{LedIndex}",
+        "method": "get",
+        "description": "Get state of the specific led (on/off & possible color).",
+        "source": "resources/movesense-api/component/led.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_component_led_LedState"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"LedIndex\":number}}"
+      },
+      {
+        "path": "/Component/Leds/{LedIndex}",
+        "method": "put",
+        "description": "Write new state (on/off & color) for specific led.",
+        "source": "resources/movesense-api/component/led.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"LedIndex\":number};readonly body: {/** New state for the LED. */ readonly \"LedState\":MovesenseExpected_movesense_api_component_led_LedState}}"
+      },
+      {
+        "path": "/Component/LSM6DS3/WakeUp",
+        "method": "get",
+        "description": "Get the active wake-up trigger state",
+        "source": "resources/movesense-api/component/lsm6ds3.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_component_lsm6ds3_WakeUpState"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Component/LSM6DS3/WakeUp",
+        "method": "put",
+        "description": "",
+        "source": "resources/movesense-api/component/lsm6ds3.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** New trigger state */ readonly \"newState\":MovesenseExpected_movesense_api_component_lsm6ds3_WakeUpState}}"
+      },
+      {
+        "path": "/Component/LSM6DS3/TapParams",
+        "method": "get",
+        "description": "Get the current tap parameters",
+        "source": "resources/movesense-api/component/lsm6ds3.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_component_lsm6ds3_TapParams"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Component/LSM6DS3/TapParams",
+        "method": "put",
+        "description": "",
+        "source": "resources/movesense-api/component/lsm6ds3.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_component_lsm6ds3_TapParams"
+          }
+        ],
+        "request": "{readonly body: {/** New tap parameters */ readonly \"newParams\":MovesenseExpected_movesense_api_component_lsm6ds3_TapParams}}"
+      },
+      {
+        "path": "/Component/MAX3000x/HeartRateData",
+        "method": "put",
+        "description": "Setting to disable / re-enable /Meas/HR resource directly from MAX3000x chip. Used by ECGRR module that wants to override with better implementation",
+        "source": "resources/movesense-api/component/max3000x.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** MAX3000x provider provides /Meas/HR */ readonly \"enabled\":boolean}}"
+      },
+      {
+        "path": "/Component/MAX3000x/HeartRateData/Subscription",
+        "method": "post",
+        "description": "Subscription to inter-beat interval data (R-R).",
+        "source": "resources/movesense-api/component/max3000x.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_types_HRData"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Component/MAX3000x/HeartRateData/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe heartrate / R-R data stream",
+        "source": "resources/movesense-api/component/max3000x.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Component/MAX3000x/WakeUp",
+        "method": "get",
+        "description": "Get the active wake-up trigger state",
+        "source": "resources/movesense-api/component/max3000x.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "number"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Component/MAX3000x/WakeUp",
+        "method": "put",
+        "description": "",
+        "source": "resources/movesense-api/component/max3000x.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** New trigger state */ readonly \"newState\":number}}"
+      },
+      {
+        "path": "/Component/MAX3000x/Version",
+        "method": "get",
+        "description": "Get available versions of the MAX chip",
+        "source": "resources/movesense-api/component/max3000x.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_types_VersionInfoArray"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Component/MAX3000x/Register",
+        "method": "get",
+        "description": "Get the defined register value",
+        "source": "resources/movesense-api/component/max3000x.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "number"
+          }
+        ],
+        "request": "{readonly query: {/** 7 -bit register address */ readonly \"addr\":number}}"
+      },
+      {
+        "path": "/Component/MAX3000x/Register",
+        "method": "put",
+        "description": "Write to the defined register",
+        "source": "resources/movesense-api/component/max3000x.yaml",
+        "responses": [],
+        "request": "{readonly query: {/** 7 -bit register address */ readonly \"addr\":number;/**  */ readonly \"value\":number}}"
+      },
+      {
+        "path": "/Component/Nrf52/Test/TxPow",
+        "method": "put",
+        "description": "Sets the Tx power level. Needs to be done before the test.",
+        "source": "resources/movesense-api/component/nrf52.yaml",
+        "responses": [
+          {
+            "status": "400",
+            "type": "number"
+          }
+        ],
+        "request": "{readonly body: {/**  */ readonly \"Level\":MovesenseExpected_movesense_api_component_nrf52_TxPow}}"
+      },
+      {
+        "path": "/Component/Nrf52/Test/Mode",
+        "method": "get",
+        "description": "Get the currently active test mode",
+        "source": "resources/movesense-api/component/nrf52.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_component_nrf52_TestMode"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Component/Nrf52/Test/Mode",
+        "method": "put",
+        "description": "Sets the desired BLE test mode",
+        "source": "resources/movesense-api/component/nrf52.yaml",
+        "responses": [
+          {
+            "status": "400",
+            "type": "number"
+          }
+        ],
+        "request": "{readonly body: {/**  */ readonly \"mode\":MovesenseExpected_movesense_api_component_nrf52_TestMode}}"
+      },
+      {
+        "path": "/Info",
+        "method": "get",
+        "description": "Query for device information.",
+        "source": "resources/movesense-api/info.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_info_DeviceInfo"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Info/App",
+        "method": "get",
+        "description": "Query for app information.",
+        "source": "resources/movesense-api/info.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_info_AppInfo"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/Acc/Info",
+        "method": "get",
+        "description": "Get supported sample rates and ranges.",
+        "source": "resources/movesense-api/meas/acc.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_meas_acc_AccInfo"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/Acc/Config",
+        "method": "get",
+        "description": "Get current linear acceleration measurement configuration.",
+        "source": "resources/movesense-api/meas/acc.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_meas_acc_AccConfig"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/Acc/Config",
+        "method": "put",
+        "description": "Set linear acceleration measurement configuration.",
+        "source": "resources/movesense-api/meas/acc.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** New configurations for the accelerometer. */ readonly \"config\":MovesenseExpected_movesense_api_meas_acc_AccConfig}}"
+      },
+      {
+        "path": "/Meas/Acc/{SampleRate}/Subscription",
+        "method": "post",
+        "description": "Subscribe to periodic linear acceleration measurements.",
+        "source": "resources/movesense-api/meas/acc.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_meas_acc_AccData"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"SampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/Acc/{SampleRate}/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe from periodic linear acceleration values.",
+        "source": "resources/movesense-api/meas/acc.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"SampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/ECG/Info",
+        "method": "get",
+        "description": "Get the ECG measurement settings",
+        "source": "resources/movesense-api/meas/ecg.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_meas_ecg_ECGInfo"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/ECG/Config",
+        "method": "get",
+        "description": "Get current ECG configuration.",
+        "source": "resources/movesense-api/meas/ecg.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_meas_ecg_ECGConfig"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/ECG/Config",
+        "method": "put",
+        "description": "Set ECG configuration.",
+        "source": "resources/movesense-api/meas/ecg.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** New configurations for the ECG. */ readonly \"config\":MovesenseExpected_movesense_api_meas_ecg_ECGConfig}}"
+      },
+      {
+        "path": "/Meas/ECG/{RequiredSampleRate}/Subscription",
+        "method": "post",
+        "description": "Subscription to ECG data.",
+        "source": "resources/movesense-api/meas/ecg.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_meas_ecg_ECGData"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"RequiredSampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/ECG/{RequiredSampleRate}/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe ECG data stream",
+        "source": "resources/movesense-api/meas/ecg.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"RequiredSampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/ECG/{RequiredSampleRate}/mV/Subscription",
+        "method": "post",
+        "description": "Subscription to ECG data.",
+        "source": "resources/movesense-api/meas/ecg.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_meas_ecg_ECGDataVoltage"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"RequiredSampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/ECG/{RequiredSampleRate}/mV/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe ECG data stream",
+        "source": "resources/movesense-api/meas/ecg.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"RequiredSampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/Gyro/Info",
+        "method": "get",
+        "description": "Get supported sample rates and ranges.",
+        "source": "resources/movesense-api/meas/gyro.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_meas_gyro_GyroInfo"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/Gyro/Config",
+        "method": "get",
+        "description": "Get current gyroscope measurement configuration.",
+        "source": "resources/movesense-api/meas/gyro.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_meas_gyro_GyroConfig"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/Gyro/Config",
+        "method": "put",
+        "description": "Set current gyroscope measurement configuration.",
+        "source": "resources/movesense-api/meas/gyro.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** New configurations for gyroscope */ readonly \"config\":MovesenseExpected_movesense_api_meas_gyro_GyroConfig}}"
+      },
+      {
+        "path": "/Meas/Gyro/{SampleRate}/Subscription",
+        "method": "post",
+        "description": "Subscribe to periodic gyroscope measurements.",
+        "source": "resources/movesense-api/meas/gyro.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_meas_gyro_GyroData"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"SampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/Gyro/{SampleRate}/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe from periodic gyroscope values.",
+        "source": "resources/movesense-api/meas/gyro.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"SampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/HR/Info",
+        "method": "get",
+        "description": "Get the supported HR range and accuracy",
+        "source": "resources/movesense-api/meas/hr.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_meas_hr_HRInfo"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/HR/Subscription",
+        "method": "post",
+        "description": "Combined subscription to average HR and R-R data.",
+        "source": "resources/movesense-api/meas/hr.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_types_HRData"
+          },
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_types_HRData"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/HR/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe heartrate / R-R data stream",
+        "source": "resources/movesense-api/meas/hr.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/IMU/Info",
+        "method": "get",
+        "description": "Get supported sample rates and ranges.",
+        "source": "resources/movesense-api/meas/imu.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_meas_imu_IMUInfo"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/IMU/Config",
+        "method": "get",
+        "description": "Get current IMU measurement configuration. Note: There is no PUT, individual sensors have their own /Config PUT's (/Meas/Acc/Config, /Meas/Gyro/Config, /Meas/Magn/Config)",
+        "source": "resources/movesense-api/meas/imu.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_meas_imu_IMUConfig"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/IMU9/{SampleRate}/Subscription",
+        "method": "post",
+        "description": "Subscribe to periodic 9-axis IMU measurements.",
+        "source": "resources/movesense-api/meas/imu.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_meas_imu_IMU9Data"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"SampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/IMU9/{SampleRate}/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe from periodic 9-axis IMU values.",
+        "source": "resources/movesense-api/meas/imu.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"SampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/IMU6/{SampleRate}/Subscription",
+        "method": "post",
+        "description": "Subscribe to periodic 6-axis IMU measurements (Acc + Gyro).",
+        "source": "resources/movesense-api/meas/imu.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_meas_imu_IMU6Data"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"SampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/IMU6/{SampleRate}/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe from periodic 6-axis IMU values.",
+        "source": "resources/movesense-api/meas/imu.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"SampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/IMU6m/{SampleRate}/Subscription",
+        "method": "post",
+        "description": "Subscribe to periodic 6-axis (with magnetometer) IMU measurements.",
+        "source": "resources/movesense-api/meas/imu.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_meas_imu_IMU6MData"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"SampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/IMU6m/{SampleRate}/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe from periodic 6-axis (with magnetometer) values.",
+        "source": "resources/movesense-api/meas/imu.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"SampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/Magn/Info",
+        "method": "get",
+        "description": "Get info about the magnetometer.",
+        "source": "resources/movesense-api/meas/magn.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_meas_magn_MagnInfo"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/Magn/Config",
+        "method": "get",
+        "description": "Get magnetometer configuration.",
+        "source": "resources/movesense-api/meas/magn.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_meas_magn_MagnConfig"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/Magn/Config",
+        "method": "put",
+        "description": "Set magnetometer configuration.",
+        "source": "resources/movesense-api/meas/magn.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** New configurations for magnetometer */ readonly \"config\":MovesenseExpected_movesense_api_meas_magn_MagnConfig}}"
+      },
+      {
+        "path": "/Meas/Magn/{SampleRate}/Subscription",
+        "method": "post",
+        "description": "Subscribe to periodic magnetometer measurements.",
+        "source": "resources/movesense-api/meas/magn.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_meas_magn_MagnData"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"SampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/Magn/{SampleRate}/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe from periodic linear acceleration values.",
+        "source": "resources/movesense-api/meas/magn.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"SampleRate\":number}}"
+      },
+      {
+        "path": "/Meas/Temp/Info",
+        "method": "get",
+        "description": "Get the supported temperature range and accuracy",
+        "source": "resources/movesense-api/meas/temp.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_meas_temp_TempInfo"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/Temp",
+        "method": "get",
+        "description": "Get the current temperature value in Kelvins",
+        "source": "resources/movesense-api/meas/temp.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_meas_temp_TemperatureValue"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/Temp/Subscription",
+        "method": "post",
+        "description": "Subscribe to temperature readings. Notification is sent every time the temperature changes (maximally once per second).",
+        "source": "resources/movesense-api/meas/temp.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_meas_temp_TemperatureValue"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Meas/Temp/Subscription",
+        "method": "delete",
+        "description": "Cancel the subscription",
+        "source": "resources/movesense-api/meas/temp.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/DataLogger/Config",
+        "method": "get",
+        "description": "Reads config from DataLogger.",
+        "source": "resources/movesense-api/mem/datalogger.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_mem_datalogger_DataLoggerConfig"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/DataLogger/Config",
+        "method": "put",
+        "description": "Writes new DataLogger config to device.",
+        "source": "resources/movesense-api/mem/datalogger.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_mem_datalogger_DataLoggerConfig"
+          }
+        ],
+        "request": "{readonly body: {/** New configuration for DataLogger */ readonly \"config\":MovesenseExpected_movesense_api_mem_datalogger_DataLoggerConfig}}"
+      },
+      {
+        "path": "/Mem/DataLogger/State",
+        "method": "get",
+        "description": "Reads current DataLogger state.",
+        "source": "resources/movesense-api/mem/datalogger.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_mem_datalogger_DataLoggerState"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/DataLogger/State",
+        "method": "put",
+        "description": "Changes DataLogger to a new state.",
+        "source": "resources/movesense-api/mem/datalogger.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** New state for DataLogger */ readonly \"newState\":MovesenseExpected_movesense_api_mem_datalogger_DataLoggerState}}"
+      },
+      {
+        "path": "/Mem/DataLogger/State",
+        "method": "post",
+        "description": "Flush the DataLogger state (RAM-buffers etc.) to storage",
+        "source": "resources/movesense-api/mem/datalogger.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/Logbook/Logging",
+        "method": "get",
+        "description": "Returns number of current amount of subscribers.",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "number"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/Logbook/Logging/Subscription",
+        "method": "post",
+        "description": "Subscribes the client and opens new log file if client is the first subscriber.",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "number"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/Logbook/Logging/Subscription",
+        "method": "delete",
+        "description": "Unsubscribes the client and closes open log file if amount of subscribers is zero.",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/Logbook/IsOpen",
+        "method": "get",
+        "description": "Is log open (Note: Not implemented in all devices)",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "boolean"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/Logbook/IsOpen/Subscription",
+        "method": "post",
+        "description": "Is log open (Note: Not implemented in all devices)",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "boolean"
+          },
+          {
+            "status": "x-notification",
+            "type": "boolean"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/Logbook/IsOpen/Subscription",
+        "method": "delete",
+        "description": "Unsubscribes",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/Logbook/IsFull",
+        "method": "get",
+        "description": "Is periodic logging stopped because not enough log space left",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "boolean"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/Logbook/IsFull/Subscription",
+        "method": "post",
+        "description": "Is periodic logging stopped because not enough log space left",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "boolean"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/Logbook/IsFull/Subscription",
+        "method": "delete",
+        "description": "Unsubscribes",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/Logbook/Entries",
+        "method": "get",
+        "description": "List Log contents.",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [
+          {
+            "status": "100",
+            "type": "MovesenseExpected_movesense_api_mem_logbook_LogEntries"
+          },
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_mem_logbook_LogEntries"
+          }
+        ],
+        "request": "{readonly query: {/** Log ID after which the list of the items starts from. If the StartAfter is null or empty, the list of the items starts from beginning. */ readonly \"StartAfterId\"?:number}}"
+      },
+      {
+        "path": "/Mem/Logbook/Entries",
+        "method": "post",
+        "description": "Create a new log entry resource (increment log Id). Returns the new log Id Note: actual time that entry appears in /Logbook/Entries depends on the implementation (e.g. Movesense sensor it only happens when log has data)",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [
+          {
+            "status": "201",
+            "type": "number"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/Logbook/Entries",
+        "method": "delete",
+        "description": "Deletes the content of the whole Logbook.",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/Logbook/byId/{LogId}",
+        "method": "delete",
+        "description": "Deletes the individual log from the Logbook. (Note: Not implemented in all devices)",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Mem/Logbook/byId/{LogId}/Descriptors",
+        "method": "get",
+        "description": "Read training log descriptors and stream the descriptor file.",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [
+          {
+            "status": "100",
+            "type": "MovesenseExpected_whiteboard_builtinTypes_builtinTypes_ByteStream"
+          },
+          {
+            "status": "200",
+            "type": "MovesenseExpected_whiteboard_builtinTypes_builtinTypes_ByteStream"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"LogId\":number};readonly query: {/** The offset of the logbook data file where to continue reading. */ readonly \"offset\"?:number}}"
+      },
+      {
+        "path": "/Mem/Logbook/byId/{LogId}/Data",
+        "method": "get",
+        "description": "Read SBEM data from a log entry and stream it. The SBEM data may be either be uncompressed or compressed with Heatshrink. Uncompressed data can be detected by FOURCC 'SBEM' at beginning of data.",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [
+          {
+            "status": "100",
+            "type": "MovesenseExpected_whiteboard_builtinTypes_builtinTypes_ByteStream"
+          },
+          {
+            "status": "200",
+            "type": "MovesenseExpected_whiteboard_builtinTypes_builtinTypes_ByteStream"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"LogId\":number};readonly query: {/** The offset of the logbook data file where to continue reading. */ readonly \"offset\"?:number}}"
+      },
+      {
+        "path": "/Mem/Logbook/byId/{LogId}/Data/Subscription",
+        "method": "post",
+        "description": "Subscribe to flow of log data (improved speed). The end of log data is indicated with multiple notifications with empty array. Client SHOULD unsubscribe when empty packet is received or after small timeout without updates. If there is an error fetching the data packet, the last packet before empty datapacket contains offset 0xFFFFFFFF and error code in the first two bytes of the data (int16 little endian).",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_mem_logbook_LogDataNotification"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"LogId\":number}}"
+      },
+      {
+        "path": "/Mem/Logbook/byId/{LogId}/Data/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe from log data transfer.",
+        "source": "resources/movesense-api/mem/logbook.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"LogId\":number}}"
+      },
+      {
+        "path": "/Misc/Calibration/Mode",
+        "method": "put",
+        "description": "Set calibration mode",
+        "source": "resources/movesense-api/misc/calibration.yaml",
+        "responses": [],
+        "request": "{readonly query: {/** 0: no mode set, 1: PREDEFINED_TILT_SEQUENCE, 2: PREDEFINED_MAGNETIC_FIELD_SEQUENCE, 3: RANDOM_TILT_SEQUENCE (user) */ readonly \"mode\":number}}"
+      },
+      {
+        "path": "/Misc/Calibration/References",
+        "method": "put",
+        "description": "Set the local calibration references. Initial sequence start position is (0,0,1).",
+        "source": "resources/movesense-api/misc/calibration.yaml",
+        "responses": [],
+        "request": "{readonly query: {/** Reference gravity during the sequence. Sequence steps are relative to this. */ readonly \"gravity\":number;/** Reference magnetic field during the sequence. Sequence steps are relative to this. */ readonly \"magneticField\":number;/**  */ readonly \"aveSamplesAcceleration\":number;/**  */ readonly \"aveSamplesMagneticField\":number}}"
+      },
+      {
+        "path": "/Misc/Calibration/Sequence",
+        "method": "put",
+        "description": "Set the calibration sequence (tilt or magnetic field depending on the set mode)",
+        "source": "resources/movesense-api/misc/calibration.yaml",
+        "responses": [],
+        "request": "{readonly body: {/**  */ readonly \"sequence\":MovesenseExpected_movesense_api_misc_calibration_CalibrationSequence}}"
+      },
+      {
+        "path": "/Misc/Calibration/State",
+        "method": "put",
+        "description": "Set the calibration state. Used in modes 1 and 2 by the calibrator to tell the device. In mode 3 the device itself changes the state. Responses may take time (especially for the SEQUENCE_DONE) and hence the set timeouts may need tuning.",
+        "source": "resources/movesense-api/misc/calibration.yaml",
+        "responses": [],
+        "request": "{readonly query: {/** 0: IDLE, 1: SEQUENCE_ON, 2: STEP_ON, 3: STEP_DONE, 4: SEQUENCE_DONE */ readonly \"state\":number}}"
+      },
+      {
+        "path": "/Misc/Calibration/State",
+        "method": "get",
+        "description": "Get the current calibration state",
+        "source": "resources/movesense-api/misc/calibration.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "number"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Misc/Gear/Id",
+        "method": "get",
+        "description": "Get the ID associated to the physical gear (Movesense smart connector) which the Movesense device is connected to.",
+        "source": "resources/movesense-api/misc/gear.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_misc_gear_GearId"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Misc/Gear/Id/Subscription",
+        "method": "post",
+        "description": "Subscription to Gear ID. Notification triggered when Movesense device is connected to or disconnected from an extenal gear with unique ID. On disconnection GearID returned is 0.",
+        "source": "resources/movesense-api/misc/gear.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_misc_gear_GearId"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Misc/Gear/Id/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe to Gear ID",
+        "source": "resources/movesense-api/misc/gear.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Misc/Manufacturing/ProductData",
+        "method": "post",
+        "description": "Writing common product data into non-volatile memory. This can only be done once.",
+        "source": "resources/movesense-api/misc/manufacturing.yaml",
+        "responses": [],
+        "request": "{readonly body: {/**  */ readonly \"data\":MovesenseExpected_movesense_api_misc_manufacturing_ProductData}}"
+      },
+      {
+        "path": "/Misc/Manufacturing/ProductData",
+        "method": "get",
+        "description": "Read product related manufacturing data from the non-volatile memory.",
+        "source": "resources/movesense-api/misc/manufacturing.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_misc_manufacturing_ProductData"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Misc/Manufacturing/ProductData",
+        "method": "delete",
+        "description": "Delete the existing product data. Note: this can only be done in Factory Calibration Mode",
+        "source": "resources/movesense-api/misc/manufacturing.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Misc/Manufacturing/CalibrationData",
+        "method": "post",
+        "description": "Writing manufacturing time calculated calibration data. Note: this can be done in one or multiple steps (e.g. for each sensor). POST used because PATCH not yet supported. This is used in both cases: 1. Individual calibration (device measures & calculates & writes the data itself - see /Misc/Calibration ) 2. Patch calibration data (ready made data is written by the external calibrator)",
+        "source": "resources/movesense-api/misc/manufacturing.yaml",
+        "responses": [],
+        "request": "{readonly body: {/**  */ readonly \"data\":MovesenseExpected_movesense_api_misc_manufacturing_CalibrationData}}"
+      },
+      {
+        "path": "/Misc/Manufacturing/CalibrationData",
+        "method": "get",
+        "description": "Read manufacturing time created calibration data from the non-volatile memory.",
+        "source": "resources/movesense-api/misc/manufacturing.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_misc_manufacturing_CalibrationData"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Misc/Manufacturing/CalibrationData",
+        "method": "delete",
+        "description": "Delete the existing calibration data. Note: this can only be done in Factory Calibration Mode",
+        "source": "resources/movesense-api/misc/manufacturing.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Misc/Manufacturing/BatteryCorrection",
+        "method": "post",
+        "description": "Compensation data for the battery effect of the magnetometer.",
+        "source": "resources/movesense-api/misc/manufacturing.yaml",
+        "responses": [],
+        "request": "{readonly body: {/**  */ readonly \"data\":MovesenseExpected_movesense_api_misc_manufacturing_CalibrationMatrix}}"
+      },
+      {
+        "path": "/Misc/Manufacturing/BatteryCorrection",
+        "method": "get",
+        "description": "Read battery effect correction data.",
+        "source": "resources/movesense-api/misc/manufacturing.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_misc_manufacturing_CalibrationMatrix"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Misc/Manufacturing/BatteryCorrection",
+        "method": "delete",
+        "description": "Delete the existing battery effect correction data. Note: this can only be done in Factory Calibration Mode",
+        "source": "resources/movesense-api/misc/manufacturing.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Misc/Manufacturing/Step",
+        "method": "post",
+        "description": "Internally kept manufacturing process related steps / state.",
+        "source": "resources/movesense-api/misc/manufacturing.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** Manufacturing step enumeration that was performed. */ readonly \"step\":number}}"
+      },
+      {
+        "path": "/Misc/Manufacturing/Step",
+        "method": "get",
+        "description": "Get the manufacturing steps that are already carried out",
+        "source": "resources/movesense-api/misc/manufacturing.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_misc_manufacturing_StepsDone"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Misc/Manufacturing/Step",
+        "method": "delete",
+        "description": "Delete a specific step. This is needed in case certain step needs to be redo. Note: this can only be done in Factory Calibration Mode",
+        "source": "resources/movesense-api/misc/manufacturing.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** Step to be deleted */ readonly \"step\":number}}"
+      },
+      {
+        "path": "/System/ResetReason",
+        "method": "get",
+        "description": "Get the last reset reason.",
+        "source": "resources/movesense-api/system/debug.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_system_debug_ResetReason"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/System/LastFault",
+        "method": "get",
+        "description": "Get info on last system fault.",
+        "source": "resources/movesense-api/system/debug.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_system_debug_FaultInfo"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/System/Debug/Config",
+        "method": "get",
+        "description": "Get current messages configuration.",
+        "source": "resources/movesense-api/system/debug.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_system_debug_DebugMessageConfig"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/System/Debug/Config",
+        "method": "put",
+        "description": "Set message configuration.",
+        "source": "resources/movesense-api/system/debug.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** New configurations for the debug messages. */ readonly \"config\":MovesenseExpected_movesense_api_system_debug_DebugMessageConfig}}"
+      },
+      {
+        "path": "/System/Debug/{Level}/Subscription",
+        "method": "post",
+        "description": "Subscribe device's debug output stream.",
+        "source": "resources/movesense-api/system/debug.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_system_debug_DebugMessage"
+          }
+        ],
+        "request": "{readonly path: {/** Debug level */ readonly \"Level\":MovesenseExpected_movesense_api_system_debug_DebugLevel}}"
+      },
+      {
+        "path": "/System/Debug/{Level}/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe from device's debug output stream.",
+        "source": "resources/movesense-api/system/debug.yaml",
+        "responses": [],
+        "request": "{readonly path: {/** Debug level */ readonly \"Level\":MovesenseExpected_movesense_api_system_debug_DebugLevel}}"
+      },
+      {
+        "path": "/System/Debug/Log",
+        "method": "get",
+        "description": "Get debug messages from a non-volatile storage.",
+        "source": "resources/movesense-api/system/debug.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_system_debug_DebugLogResult"
+          }
+        ],
+        "request": "{readonly body: {/** Range of messages to be selected. */ readonly \"params\":MovesenseExpected_movesense_api_system_debug_DebugLogQuery}}"
+      },
+      {
+        "path": "/System/Debug/Log/Config",
+        "method": "get",
+        "description": "Get current log configuration.",
+        "source": "resources/movesense-api/system/debug.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_system_debug_DebugLogConfig"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/System/Debug/Log/Config",
+        "method": "put",
+        "description": "Set log configuration.",
+        "source": "resources/movesense-api/system/debug.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** New configurations for the debug logging. */ readonly \"config\":MovesenseExpected_movesense_api_system_debug_DebugLogConfig}}"
+      },
+      {
+        "path": "/System/Energy/Level",
+        "method": "get",
+        "description": "Get estimated battery charge level.",
+        "source": "resources/movesense-api/system/energy.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "number"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/System/Energy/Level/Subscription",
+        "method": "post",
+        "description": "Subscribe to energy charge level change notifications.",
+        "source": "resources/movesense-api/system/energy.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "number"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/System/Energy/Level/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe from energy level change notifications.",
+        "source": "resources/movesense-api/system/energy.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/System/Energy",
+        "method": "get",
+        "description": "Get energy level.",
+        "source": "resources/movesense-api/system/energy.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_system_energy_Energy"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/System/Memory/Heap",
+        "method": "get",
+        "description": "Get information about heap.",
+        "source": "resources/movesense-api/system/memory.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_system_memory_Memory"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/System/Mode",
+        "method": "get",
+        "description": "Get current and optional next system mode. Next mode will be reported if a mode change request is active.",
+        "source": "resources/movesense-api/system/mode.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_system_mode_SystemModeStatus"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/System/Mode",
+        "method": "put",
+        "description": "Request a system mode switch into the given mode. Mode switch (if any) will cause a controlled shutdown sequence to be run in the system before the final target mode is reached. Note that target modes cannot always be reached during the mode switch. In this case, the system will switch into the most suitable mode (which is likely to be SystemFailure).",
+        "source": "resources/movesense-api/system/mode.yaml",
+        "responses": [],
+        "request": "{readonly body: {/** Requested new system mode */ readonly \"NewState\":MovesenseExpected_movesense_api_system_mode_SystemMode}}"
+      },
+      {
+        "path": "/System/Settings/UartOn",
+        "method": "get",
+        "description": "Gets the UART state",
+        "source": "resources/movesense-api/system/settings.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "boolean"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/System/Settings/UartOn",
+        "method": "put",
+        "description": "Sets the UART state after reset",
+        "source": "resources/movesense-api/system/settings.yaml",
+        "responses": [],
+        "request": "{readonly query: {/**  */ readonly \"State\":boolean}}"
+      },
+      {
+        "path": "/System/Settings/PowerOffAfterReset",
+        "method": "put",
+        "description": "Orders the device to issue PowerOff after the next reset/boot-up. This setting automatically set to FALSE after the next reset/boot-up.",
+        "source": "resources/movesense-api/system/settings.yaml",
+        "responses": [],
+        "request": "{readonly query: {/**  */ readonly \"State\":boolean}}"
+      },
+      {
+        "path": "/System/States/{StateId}",
+        "method": "get",
+        "description": "Get the current state of specific system state.",
+        "source": "resources/movesense-api/system/states.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_system_states_State"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"StateId\":number}}"
+      },
+      {
+        "path": "/System/States/{StateId}/Subscription",
+        "method": "post",
+        "description": "Subscribe listening specific state changes. If 'StateId' is given as parameter, then only that specific state changes are listened. If no parameter is given, then all the system states and their changes are listened. NOTE! Device might not implement all the system states. Hence if given 'StateId' is not implemented by the device, 501 is returned.",
+        "source": "resources/movesense-api/system/states.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_system_states_StateChange"
+          },
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_system_states_StateChange"
+          }
+        ],
+        "request": "{readonly path: {/**  */ readonly \"StateId\":number}}"
+      },
+      {
+        "path": "/System/States/{StateId}/Subscription",
+        "method": "delete",
+        "description": "Unsubscribe listening system state(s).",
+        "source": "resources/movesense-api/system/states.yaml",
+        "responses": [],
+        "request": "{readonly path: {/**  */ readonly \"StateId\":number}}"
+      },
+      {
+        "path": "/Time",
+        "method": "get",
+        "description": "Gets current time in number of microseconds since epoch 1.1.1970 (UTC). If not explicitly set, contains time 2015-01-01 0:00 or earlier depending on the implementation.",
+        "source": "resources/movesense-api/time.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "bigint"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Time",
+        "method": "put",
+        "description": "Sets current time in number of microseconds since epoch 1.1.1970 (UTC).",
+        "source": "resources/movesense-api/time.yaml",
+        "responses": [],
+        "request": "{readonly query: {/** New time value. */ readonly \"value\":bigint}}"
+      },
+      {
+        "path": "/Time/Subscription",
+        "method": "post",
+        "description": "Subscription to the device time. Notifications are given every second.",
+        "source": "resources/movesense-api/time.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "bigint"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Time/Subscription",
+        "method": "delete",
+        "description": "Unsubscribes an active subscription.",
+        "source": "resources/movesense-api/time.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Time/Detailed",
+        "method": "get",
+        "description": "Gets all current time related info in one go. This enables knowledge of RelativeTime and UTC time at the same instance, which is needed in multisensor use cases.",
+        "source": "resources/movesense-api/time.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_time_DetailedTime"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Time/Detailed/Subscription",
+        "method": "post",
+        "description": "Subscription to the device and UTC time difference. Notifications are given when mapping changes (PUT /Time).",
+        "source": "resources/movesense-api/time.yaml",
+        "responses": [
+          {
+            "status": "x-notification",
+            "type": "MovesenseExpected_movesense_api_time_TimeSync"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Time/Detailed/Subscription",
+        "method": "delete",
+        "description": "Unsubscribes an active subscription.",
+        "source": "resources/movesense-api/time.yaml",
+        "responses": [],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Ui/Ind/Visual",
+        "method": "get",
+        "description": "Get the state of the visual indication",
+        "source": "resources/movesense-api/ui/ind.yaml",
+        "responses": [
+          {
+            "status": "200",
+            "type": "MovesenseExpected_movesense_api_ui_ind_VisualIndState"
+          }
+        ],
+        "request": "Readonly<Record<string, never>>"
+      },
+      {
+        "path": "/Ui/Ind/Visual",
+        "method": "put",
+        "description": "Set the state of the visual indication",
+        "source": "resources/movesense-api/ui/ind.yaml",
+        "responses": [],
+        "request": "{readonly body: {/**  */ readonly \"newState\":MovesenseExpected_movesense_api_ui_ind_VisualIndType}}"
+      }
+    ]
+  },
+  "logbook": {
+    "rawSbemDownload": true,
+    "retainsPackets": true,
+    "requiredContiguousOffsets": true,
+    "requiredExplicitEndMarker": true,
+    "optionalExactSizeBigint": true,
+    "errorSentinel": "offset0xFFFFFFFF,LEint16 native error preserved",
+    "defaultMaxFileBytes": 16777216,
+    "defaultTotalTimeoutMs": 60000,
+    "maxRetainedPackets": 65536,
+    "partialTimeoutSuccess": false,
+    "automaticDiskPersistence": false,
+    "compressionOrMissingDescriptors": "Explicit readMovesenseLog saved/matching descriptor files; decodeMovesenseHeatshrink requires actual firmware parameters and bounded output; no automatic MDS/descriptor fetch",
+    "reader": {
+      "entry": "health-codec/local/movesense",
+      "factory": "readMovesenseLog",
+      "versions": [
+        "SBEM0103",
+        "SBEM0112"
+      ],
+      "mode": "synchronous demand-driven native chunk iterator; caller-owned unchanged input; owned raw output",
+      "separateDescriptors": true,
+      "exact64BitIntegers": true,
+      "variableLengthGroups": true,
+      "rawNativePaths": true,
+      "arrayMarkers": true,
+      "modifierPolicy": "identity or one numeric x operation; unknown conversion stays raw; never eval; no imprecise64-bit scaling",
+      "nativeNullAndNonfinite": true,
+      "unknownIdsAndFormats": "explicit raw-only status",
+      "conflictingDefinitions": "reject",
+      "defaultCombinedInputBytes": 16777216,
+      "maximumCombinedInputBytes": 268435456,
+      "defaultChunkBytes": 1048576,
+      "defaultChunks": 1000000,
+      "defaultDescriptors": 4096,
+      "defaultDescriptorBytes": 2097152,
+      "defaultExpandedFields": 4096,
+      "maxDepth": 32,
+      "automaticClockMapping": false,
+      "clinicalValidityClaim": false
+    },
+    "heatshrink": {
+      "factory": "decodeMovesenseHeatshrink",
+      "windowBits": "explicit4..15",
+      "lookaheadBits": "explicit3..window-1",
+      "maxOutputBytes": "mandatory8..256MiB",
+      "expectedOutputBytes": "optional independent uncompressed size",
+      "automaticParameterDetection": false,
+      "zeroHistoryAndOverlappingCopies": true,
+      "containerHeaderRemoval": false,
+      "checksum": false,
+      "terminalPadding": "zero bits0..7; boundary truncation may be undetectable",
+      "vendorRuntimeBundled": false
+    }
+  },
+  "lifecycle": {
+    "pendingCommands": 1,
+    "maxSubscriptions": 4,
+    "references": "nonzero1..255,no reuse in one connection except unsubscribe",
+    "defaultPendingReadings": 4,
+    "defaultRawByteBudget": 1048576,
+    "defaultPartialFrameTimeoutMs": 2000,
+    "maxFrameBytes": 65536,
+    "defaultOperationTimeoutMs": 10000,
+    "lateWorkFenced": true,
+    "uncertainGattCleanupQuarantined": true,
+    "offlineRecordingStoppedOnDisconnect": false,
+    "callbackAndWorkerDecode": "bounded serial block queue,no per-sample timers"
+  },
+  "validation": {
+    "focusedTests": 39,
+    "independentNativeGetVectors": 15,
+    "actualNodeAcquisitionDspWorker": true,
+    "actualExistingCapacitorAdapterWithSyntheticPlugin": true,
+    "browserGattStructuralFixture": true,
+    "publicTypeConsumer": true,
+    "officialSbemGenerator": {
+      "executed": true,
+      "generatedSha256": "3b9a466453ca93e5d465912883cc3f603bd6de4a9a0e12e7efd7bde811c1d3a7",
+      "compiledNativeSensorSerializer": false,
+      "fieldOrderInspected": true
+    },
+    "fullSuiteRerun": false,
+    "physicalDevices": false,
+    "realBrowserOrPhoneRadio": false,
+    "sustainedThroughputOrBattery": false,
+    "realVendorLogs": false,
+    "logReader": {
+      "tests": 16,
+      "actualWorker": true,
+      "independentCEncoderVectors": 4,
+      "referenceEncoder": "heatshrink2 0.15.0",
+      "publicVendorTestFiles": 6,
+      "referenceAudit": {
+        "referenceCommit": "0dad8d899debeabff7ebeac88ee47ebefacda6a9",
+        "files": [
+          {
+            "file": "AlgoECGRR.sbem",
+            "sha256": "e0b642d92aef2101a3fe1c611a984f4cb1aef145cb334ea5c7b969a6e9ba73d0",
+            "records": 71,
+            "values": 280
+          },
+          {
+            "file": "IMU_measurement.sbem",
+            "sha256": "0a971cf41b9edb30a13354e8d39961a6322478b1828f2de9787c53b1b9deb70e",
+            "records": 1596,
+            "values": 58982
+          },
+          {
+            "file": "MeasECGmV.sbem",
+            "sha256": "27dda6d274f6fa3237cc066b1c5913cd3e312f321a95dcadc1e664c449d424a8",
+            "records": 109,
+            "values": 1838
+          },
+          {
+            "file": "MeasHR.sbem",
+            "sha256": "51bd72692fb9e10bcaa6edc40ff1e5c4908a2117f5ffc3c4eab9c7b6a5a48a43",
+            "records": 238,
+            "values": 476
+          },
+          {
+            "file": "test_1.sbem",
+            "sha256": "765242302cfb14e7246a9ae0ed4c40995dc25b861415e3f7e0b90a8661937d26",
+            "records": 45759,
+            "values": 1451303
+          },
+          {
+            "file": "test2_data.bin",
+            "sha256": "80e8b9731c5191ba6f2c2d3ae6c11532e952f15ede19d18b69722b6a2e2a423b",
+            "records": 454,
+            "values": 520
+          }
+        ],
+        "records": 48227,
+        "values": 1513399,
+        "physicalDevice": false
+      },
+      "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+      "physicalLogAcquisition": false,
+      "firmwareCompressionParametersVerified": false,
+      "fullSuiteRerun": false,
+      "isolatedPublicImports": 145,
+      "selectedInstalledPackages": 3,
+      "optionalBackendsInstalled": 0,
+      "httpHosts": 11,
+      "allSixArchivesClean": true,
+      "credentialScan": "passed",
+      "iconHashes": 80,
+      "fixtureRegeneration": "reproduced against pinned source and independent encoder"
+    }
+  },
+  "runtimeDependencies": 0
+}

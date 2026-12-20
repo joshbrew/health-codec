@@ -3,7 +3,7 @@
   "id": "novint-falcon",
   "name": "Novint Falcon selected monitoring4/4",
   "kind": "integration",
-  "guide": "../../../NOVINT-FALCON-SERVER.md",
+  "guide": "../../../docs/haptics/NOVINT-FALCON-SERVER.md",
   "routes": [
     {
       "kind": "codec",
@@ -59,7 +59,7 @@
         "../../../../health-codec-node/src/integrations/novint-falcon/device.mjs",
         "../../../../health-codec-node/src/novint-falcon-device.mjs",
         "../../../../health-codec-node/src/novint-falcon-device.d.ts",
-        "../../../NOVINT-FALCON-DEVICE.md"
+        "../../../docs/haptics/NOVINT-FALCON-DEVICE.md"
       ],
       "entrypoints": [
         "health-codec-node/novint-falcon/device"
@@ -73,7 +73,7 @@
         "../../../../health-codec-node/src/integrations/novint-falcon/server.mjs",
         "../../../../health-codec-node/src/integrations/novint-falcon/server.d.ts",
         "../../../../health-codec-node/src/server/resource-policy.mjs",
-        "../../../NOVINT-FALCON-SERVER.md"
+        "../../../docs/haptics/NOVINT-FALCON-SERVER.md"
       ],
       "entrypoints": [
         "health-codec-node/novint-falcon/server"
@@ -114,7 +114,9 @@
     {
       "name": "novintFalconDevice",
       "source": "../../../../health-codec-node/src/integrations/novint-falcon/device.mjs",
-      "import": "health-codec-node/novint-falcon/device"
+      "import": "health-codec-node/novint-falcon/device",
+      "example": {"args": ["options"], "start": "setup", "read": "getActivity()"},
+      "usage": {"inputs":{"options":"NovintFalconDeviceOptions { pythonExecutable, libraryPath, backend, firmware, selection, mode }"},"reads":["getActivity()","getProfile()"],"streams":["activity"],"commands":["status"],"api":["connection","stats"],"connection":["metadata","read","close","stats"]}
     }
   ]
 }

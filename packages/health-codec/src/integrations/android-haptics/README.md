@@ -2,41 +2,196 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../ANDROID-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/ANDROID-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Android/Wear UI feedback, Vibrator and VibratorManager hosts**
 
 Native source, ownership and framework checks completed. Device output and OEM behavior need acceptance.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+Build the Android host with health-codec-android-haptics or provide its bridge contract.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/ANDROID-HAPTICS.md) for the accepted values.
+
+`options` uses `AndroidViewFeedbackOptions { bridge }`.
 
 ~~~js
-import { androidViewFeedbackDevice } from "health-codec/local/android-view-feedback"
-import { androidVibratorDevice } from "health-codec/local/android-vibrator"
-import { androidVibratorManagerDevice } from "health-codec/local/android-vibrator-manager"
+import { createHealthApi } from 'health-codec/api';
+import {
+  androidViewFeedbackDevice,
+} from 'health-codec/local/android-view-feedback';
+
+const sensor = androidViewFeedbackDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `androidViewFeedbackDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('play', input)`, `device.command('snapshot')` |
+| `device.api` | `connection` |
+| `device.api.connection()` | `profile`, `play`, `snapshot`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Request `snapshot` through the shared command API.
+
+~~~js
+const response = await device.command('snapshot');
+console.log(response);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>androidVibratorDevice · health-codec/local/android-vibrator</summary>
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/ANDROID-HAPTICS.md) for the accepted values.
+
+`options` uses `AndroidVibratorOptions { bridge }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { androidVibratorDevice } from 'health-codec/local/android-vibrator';
+
+const sensor = androidVibratorDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `androidVibratorDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('frequencyProfile')`, `device.command('presetSupport', input)`, `device.command('play', input)`, `device.command('stop')`, `device.command('snapshot')`, `device.command('effectSupport', input)`, `device.command('primitiveSupport', input)`, `device.command('primitiveDurations', input)` |
+| `device.api` | `connection` |
+| `device.api.connection()` | `profile`, `play`, `stop`, `snapshot`, `getEffectSupport`, `getPrimitiveSupport`, `getPrimitiveDurations`, `close`, `getFrequencyProfile`, `getPresetSupport` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Request `snapshot` through the shared command API.
+
+~~~js
+const response = await device.command('snapshot');
+console.log(response);
+~~~
+
+</details>
+
+<details>
+<summary>androidVibratorManagerDevice · health-codec/local/android-vibrator-manager</summary>
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/ANDROID-HAPTICS.md) for the accepted values.
+
+`options` uses `AndroidVibratorManagerOptions { bridge }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  androidVibratorManagerDevice,
+} from 'health-codec/local/android-vibrator-manager';
+
+const sensor = androidVibratorManagerDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `androidVibratorManagerDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('frequencyProfile', input)`, `device.command('presetSupport', input)`, `device.command('play', input)`, `device.command('stop')`, `device.command('snapshot')`, `device.command('targetProfile', input)`, `device.command('effectSupport', input)`, `device.command('primitiveSupport', input)`, `device.command('primitiveDurations', input)` |
+| `device.api` | `connection` |
+| `device.api.connection()` | `profile`, `play`, `stop`, `snapshot`, `getVibratorProfile`, `getEffectSupport`, `getPrimitiveSupport`, `getPrimitiveDurations`, `close`, `getFrequencyProfile`, `getPresetSupport` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Request `snapshot` through the shared command API.
+
+~~~js
+const response = await device.command('snapshot');
+console.log(response);
+~~~
+
+</details>
 
 <!-- end overview -->
 
-Owned routes and shared-source pointers are in [integration.json](integration.json). The main guide is [../../../ANDROID-HAPTICS.md](../../../ANDROID-HAPTICS.md).
+Owned routes and shared-source pointers are in [integration.json](integration.json). The main guide is [../../../ANDROID-HAPTICS.md](../../../docs/haptics/ANDROID-HAPTICS.md).
 
 `health-codec/local/android-view-feedback` independently selects typed native View feedback and the common `androidViewFeedbackDevice` factory. `view-catalog.ts` owns the public constant metadata;the optional Java catalog is generated from it and checked against installed SDK signatures. Requests reuse the existing common/discrete-cue owner. The Java host lives in the separate `health-codec-android-haptics` source package;it is not a core dependency.
 
-`health-codec/local/android-vibrator` independently selects direct effects, attributes, support queries and cancellation through `androidVibratorDevice`. Its optional native worker and global direct-target lease are separate from View feedback. See [the direct actuator guide](../../../ANDROID-VIBRATOR.md) and `vibrator-source.json`; the stock View WebView channel is not yet an actuator channel.
+`health-codec/local/android-vibrator` independently selects direct effects, attributes, support queries and cancellation through `androidVibratorDevice`. Its optional native worker and global direct-target lease are separate from View feedback. See [the direct actuator guide](../../../docs/haptics/ANDROID-VIBRATOR.md) and `vibrator-source.json`; the stock View WebView channel is not yet an actuator channel.
 
-`health-codec/local/android-vibrator-manager` selects native all-motor/targeted parallel combinations,discovered per-target capabilities and support queries. It reuses the canonical effect DTO and native worker/actuator lease. See [manager guide](../../../ANDROID-VIBRATOR-MANAGER.md) and `manager-source.json`.
+`health-codec/local/android-vibrator-manager` selects native all-motor/targeted parallel combinations,discovered per-target capabilities and support queries. It reuses the canonical effect DTO and native worker/actuator lease. See [manager guide](../../../docs/haptics/ANDROID-VIBRATOR-MANAGER.md) and `manager-source.json`.
 
-SDK36 envelopes/frequency and SDK37.2 timeline/preset support extend the existing two actuator entries. See [envelope guide](../../../ANDROID-ENVELOPES.md) and `envelope-source.json`. Android6/6 selected source stages are complete,including the shared actuator transport and final source review. SDK/DEX compilation does not imply runtime or physical-output acceptance. See `source.json` for reviewed primary contracts and current limits.
+SDK36 envelopes/frequency and SDK37.2 timeline/preset support extend the existing two actuator entries. See [envelope guide](../../../docs/haptics/ANDROID-ENVELOPES.md) and `envelope-source.json`. Android6/6 selected source stages are complete,including the shared actuator transport and final source review. SDK/DEX compilation does not imply runtime or physical-output acceptance. See `source.json` for reviewed primary contracts and current limits.
 
-`view-port.ts` provides a bounded explicit MessagePort host and top-frame bootstrap. Native companion wiring/example is [ANDROID-WEBVIEW.md](../../../ANDROID-WEBVIEW.md);see `transport-source.json`.
+`view-port.ts` provides a bounded explicit MessagePort host and top-frame bootstrap. Native companion wiring/example is [ANDROID-WEBVIEW.md](../../../docs/haptics/ANDROID-WEBVIEW.md);see `transport-source.json`.
 
-Current source baseline:Android6/6 complete. [Shared actuator transport,worker/lifecycle limits and source demo](../../../ANDROID-FINAL.md). Injected transports remain supported;runtime/device acceptance stays priority1,last.
+Current source baseline:Android6/6 complete. [Shared actuator transport,worker/lifecycle limits and source demo](../../../docs/haptics/ANDROID-FINAL.md). Injected transports remain supported;runtime/device acceptance stays priority1,last.
 
 <!-- generated driver guide -->
 
 ## Android and Wear haptics
 
-Priority10,Android selected source route **complete (6/6 stages)**;platform6/8. UI/frame feedback,direct/manager effects,envelopes/frequency/timelines and the [final shared transport/resource review](../../../ANDROID-FINAL.md) are implemented. Native source and both app examples compile against SDK37.2/D8-min26. Gradle/AAR/APK,Android runtime and physical output remain priority1,last.
+Priority10,Android selected source route **complete (6/6 stages)**;platform6/8. UI/frame feedback,direct/manager effects,envelopes/frequency/timelines and the [final shared transport/resource review](../../../docs/haptics/ANDROID-FINAL.md) are implemented. Native source and both app examples compile against SDK37.2/D8-min26. Gradle/AAR/APK,Android runtime and physical output remain priority1,last.
 
 ```js
 import { createHealthApi } from 'health-codec/api';
@@ -69,17 +224,17 @@ Cues carry a receiver Unix-ms expiry derived from the request budget,and the hos
 
 JavaScript reuses the canonical bounded discrete-cue owner:one outstanding operation,finite setup/request/close budgets,abort handling,late-open cleanup,idempotent close receipts and quarantine while native work or release remains unconfirmed. A dispatched View cue has no public cancellation/completion handle. Disconnect releases session ownership and reports `outputStop:'unsupported'`;there is deliberately no `.stop()` or invented `getEeg()` on this UI-feedback handle. No polling,automatic retries,SDK,AndroidX,Play Services,Capacitor or native backend is downloaded by the core import.
 
-The optional [Java host guide](../../../../health-codec-android-haptics/README.md) shows native lifecycle and transport binding. An injected transport remains supported;the optional [stock WebView bootstrap](../../../ANDROID-WEBVIEW.md) now supplies concrete app/frame wiring. No unsafe all-frame `addJavascriptInterface` is automatically installed. Source/protocol/ownership evidence is in [android-haptics-audit.json](../../../android-haptics-audit.json) and [owned source metadata](../../../src/integrations/android-haptics/source.json).
+The optional [Java host guide](../../../../health-codec-android-haptics/README.md) shows native lifecycle and transport binding. An injected transport remains supported;the optional [stock WebView bootstrap](../../../docs/haptics/ANDROID-WEBVIEW.md) now supplies concrete app/frame wiring. No unsafe all-frame `addJavascriptInterface` is automatically installed. Source/protocol/ownership evidence is in [android-haptics-audit.json](../../../evidence/audits/android-haptics-audit.json) and [owned source metadata](source.json).
 
 Remaining Android/Wear queue:
 
 1. View feedback typed/native source and SDK compilation — implemented.
 2. Explicit frame-scoped native transport and bootstrap example — implemented;Android runtime acceptance pending.
-3. `Vibrator`:one-shot/waveform/predefined effects,primitive composition,capability/support queries,attributes and cancellation — implemented;see [direct actuator guide](../../../ANDROID-VIBRATOR.md).
-4. `VibratorManager`/`CombinedVibration`:reported vibrator IDs and synchronized targets — implemented;see [manager guide](../../../ANDROID-VIBRATOR-MANAGER.md).
-5. SDK36 envelopes/frequency and SDK37.2 timeline/preset APIs — implemented;see [envelope guide](../../../ANDROID-ENVELOPES.md).
-6. Android/Wear cross-route source/type/resource/package review and actuator frame transport — implemented;see [final contract](../../../ANDROID-FINAL.md).
+3. `Vibrator`:one-shot/waveform/predefined effects,primitive composition,capability/support queries,attributes and cancellation — implemented;see [direct actuator guide](../../../docs/haptics/ANDROID-VIBRATOR.md).
+4. `VibratorManager`/`CombinedVibration`:reported vibrator IDs and synchronized targets — implemented;see [manager guide](../../../docs/haptics/ANDROID-VIBRATOR-MANAGER.md).
+5. SDK36 envelopes/frequency and SDK37.2 timeline/preset APIs — implemented;see [envelope guide](../../../docs/haptics/ANDROID-ENVELOPES.md).
+6. Android/Wear cross-route source/type/resource/package review and actuator frame transport — implemented;see [final contract](../../../docs/haptics/ANDROID-FINAL.md).
 
 Primary references:[UI constants](https://developer.android.com/reference/android/view/HapticFeedbackConstants),[haptics API families](https://developer.android.com/develop/ui/views/haptics/haptics-apis),[Vibrator](https://developer.android.com/reference/android/os/Vibrator),[manager](https://developer.android.com/reference/android/os/VibratorManager),[effect APIs](https://developer.android.com/reference/android/os/VibrationEffect),[compile SDK/minor API configuration](https://developer.android.com/build). Follow each actuator route's own permission and background requirements when those routes are implemented;UI-feedback acceptance does not imply actuator/medical-device acceptance.
 
-Current native source requires compile SDK37.2. The existing entries also expose [envelope/frequency and timeline/preset APIs](../../../ANDROID-ENVELOPES.md);runtime gates remain explicit.
+Current native source requires compile SDK37.2. The existing entries also expose [envelope/frequency and timeline/preset APIs](../../../docs/haptics/ANDROID-ENVELOPES.md);runtime gates remain explicit.

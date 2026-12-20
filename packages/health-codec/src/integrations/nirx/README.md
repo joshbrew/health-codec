@@ -2,21 +2,304 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#optical-sensors-and-nirs) · [Guide](../../../NIRX-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#optical-sensors-and-nirs) · [Guide](../../../docs/optical/NIRX-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Observed NIRStar/Aurora LSL and scoped standard SNIRF**
 
 Actual native/browser proofs and selected baseline checked. Proprietary folders/.nirs, controls and current hardware remain limited/gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/optical/NIRX-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/optical/NIRX-AUDIT.md) as `setup`.
+
+`config` uses `NirxConfig { channels, uid }`. `options` uses `NirsDeviceOptions`.
 
 ~~~js
-import { nirxDevice } from "health-codec/local/nirx"
-import { nirxGatewayDevice } from "health-codec/local/nirx"
-import { nirxDevice } from "health-codec-node/nirx"
-import { nirxSnirfDevice } from "health-codec/files/nirx"
-import { nirxSnirfDevice } from "health-codec-node/nirx/snirf"
+import { createHealthApi } from 'health-codec/api';
+import { nirxDevice } from 'health-codec/local/nirx';
+
+const sensor = nirxDevice(config, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getNirs();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `nirxDevice` |
+| --- | --- |
+| Read once | `getNirs()` |
+| Stream names | `nirs` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>nirxGatewayDevice · health-codec/local/nirx</summary>
+
+Supply `config`, `input` when creating the driver. See the [driver guide](../../../docs/optical/NIRX-AUDIT.md) for the accepted values.
+
+`config` uses `NirxConfig { channels, uid }`. `input` uses `PinnedNirsGatewayOptions { gateway }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { nirxGatewayDevice } from 'health-codec/local/nirx';
+
+const sensor = nirxGatewayDevice(config, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getNirs();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `nirxGatewayDevice` |
+| --- | --- |
+| Read once | `getNirs()` |
+| Stream names | `nirs` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `close`, `read`, `clockCorrection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>nirxDevice · health-codec-node/nirx</summary>
+
+**Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
+
+Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/optical/NIRX-AUDIT.md) for the accepted values.
+
+`config` uses `NirxConfig { channels, uid }`. `options` uses `PinnedNirsDeviceOptions { native }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { nirxDevice } from 'health-codec-node/nirx';
+
+const sensor = nirxDevice(config, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getNirs();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `nirxDevice` |
+| --- | --- |
+| Read once | `getNirs()` |
+| Stream names | `nirs` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>nirxSnirfDevice · health-codec/files/nirx</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/optical/NIRX-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/optical/NIRX-AUDIT.md) as `setup`.
+
+`options` uses `NirxSnirfOptions { expected }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { nirxSnirfDevice } from 'health-codec/files/nirx';
+
+const sensor = nirxSnirfDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getNirs();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `nirxSnirfDevice` |
+| --- | --- |
+| Read once | `getNirs()` |
+| Stream names | `nirs` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+</details>
+
+<details>
+<summary>nirxSnirfDevice · health-codec-node/nirx/snirf</summary>
+
+**Node host** · `health-codec-node` requires h5wasm@0.10.3 and the selected SNIRF file.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/optical/NIRX-AUDIT.md) for the accepted values.
+
+`options` uses `NirxSnirfFileOptions { path, expected }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { nirxSnirfDevice } from 'health-codec-node/nirx/snirf';
+
+const sensor = nirxSnirfDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getNirs();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `nirxSnirfDevice` |
+| --- | --- |
+| Read once | `getNirs()` |
+| Stream names | `nirs` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+</details>
 
 <!-- end overview -->
 
@@ -24,8 +307,8 @@ import { nirxSnirfDevice } from "health-codec-node/nirx/snirf"
 standard SNIRF routes. [device.ts](device.ts), [gateway.ts](gateway.ts) and
 [snirf.ts](snirf.ts) are thin family facades over the shared owners listed there.
 
-[../../../NIRX-AUDIT.md](../../../NIRX-AUDIT.md) closes selected baseline3/3;
-[../../../NIRX.md](../../../NIRX.md) documents compact typed workflows. Full raw
+[../../../NIRX-AUDIT.md](../../../docs/optical/NIRX-AUDIT.md) closes selected baseline3/3;
+[../../../NIRX.md](../../../docs/optical/NIRX.md) documents compact typed workflows. Full raw
 accessory/status/clock data stays intact; optional backends remain lazy. Overall
 scope is partial/contract-gated. Public older-file implementation is separately
 queued; no native folder/.nirs parser,direct controls or physical acceptance is
@@ -35,7 +318,7 @@ claimed. Priority8 starts with Tekscan.
 
 ## NIRx: selected baseline 3/3
 
-The selected observed-LSL, host-pinned native/browser gateway and subject-scoped standard recording baseline is complete. **Overall NIRx remains partial/contract-gated**, with additional native-file implementation work explicitly tracked. [NIRX.md](../../../NIRX.md) contains the canonical workflows and expected I/O; [nirx-final-audit.json](../../../nirx-final-audit.json) records this audit. Current vendor recordings and physical/device/account acceptance remain priority 1, last.
+The selected observed-LSL, host-pinned native/browser gateway and subject-scoped standard recording baseline is complete. **Overall NIRx remains partial/contract-gated**, with additional native-file implementation work explicitly tracked. [NIRX.md](../../../docs/optical/NIRX.md) contains the canonical workflows and expected I/O; [nirx-final-audit.json](../../../evidence/audits/nirx-final-audit.json) records this audit. Current vendor recordings and physical/device/account acceptance remain priority 1, last.
 
 | Route or model context | Implemented boundary and remaining scope |
 | --- | --- |

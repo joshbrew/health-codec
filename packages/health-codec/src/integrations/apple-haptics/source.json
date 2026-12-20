@@ -919,6 +919,6 @@
     "selectedSourceBaselineComplete": true,
     "nativeCompiled": false,
     "physicalApple": false,
-    "guide": "../../../APPLE-FINAL.md"
+    "guide": "../../../docs/haptics/APPLE-FINAL.md"
   }
 }

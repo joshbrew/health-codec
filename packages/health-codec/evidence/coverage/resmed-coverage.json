@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-30",
+  "status": "partial_gated",
+  "implementedSubset": "Selected EDF/STR/Identification/card/session baseline complete,including SAD/SA2,TCV,expanded exact ASCII signals,bounded gzip provenance/integrity and opaque vendor sidecars;explicit source/recovery/physical gates remain",
+  "profiles": {
+    "BRP": [
+      "flow",
+      "maskPressure",
+      "respiratoryEventCodes"
+    ],
+    "TCV": [
+      "respiratoryEventCodes"
+    ],
+    "PLD": [
+      "maskPressure",
+      "nativePressure",
+      "leak",
+      "respiratoryRate",
+      "minuteVentilation",
+      "tidalVolume",
+      "inspiratoryExpiratoryRatio",
+      "snore",
+      "flowLimitation",
+      "inspiratoryTime",
+      "expiratoryTime",
+      "targetVentilation",
+      "inspiratoryPressure",
+      "expiratoryPressure",
+      "alveolarMinuteVentilation",
+      "spontaneousCycleRatio",
+      "spontaneousTriggerRatio"
+    ],
+    "SAD": [
+      "pulse",
+      "oxygenSaturation"
+    ],
+    "SA2": [
+      "pulse",
+      "oxygenSaturation"
+    ],
+    "EVE": [
+      "uninterpreted-native-annotations"
+    ],
+    "CSL": [
+      "uninterpreted-native-annotations"
+    ]
+  },
+  "publicEntry": "health-codec/files/resmed",
+  "canonicalReader": "health-codec/files/edf-device",
+  "nativeTools": ".api.connection().metadata()/read()/close()",
+  "preserved": [
+    "full EDF header",
+    "native units/prefilter/calibration",
+    "unequal native sample rates",
+    "signed digital counts",
+    "optional physical arrays",
+    "raw bytes",
+    "unknown channels",
+    "annotation text/duration",
+    "unresolved local calendar and relative onsets"
+  ],
+  "reference": {
+    "project": "OSCAR",
+    "commit": "58bfe121498d1e0059ac3b697a8c4c0698117110",
+    "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/resmed_loader.cpp",
+    "sha256": "4d2d4eb506cc8a2239648cc2b5f6696a780098f9e0a8027d2548691e10805465",
+    "sourceRedistributed": false,
+    "scope": "format/label facts only;independent implementation",
+    "identificationScope": "parseIdentFile,scanProductObject,parseIdentLine format facts:JSON exact object path/three fields,JSON precedence,TGT exact keys/space-delimited declarations;independent strict bounded parser,no Qt model rewriting or source redistribution",
+    "strScope": "ProcessSTR exact selected label/record facts and mode-specific/duplicate/settings limits;independent role projection on canonical EDF,without OSCAR day repairs,unit conversions,generation remapping or derived therapy values",
+    "sessionScope": "ProcessSTR daily/noon/raw mask-minute facts and ResMedEDFInfo recording SRN/start/duration facts;strict independent local evidence rules,no OSCAR source/Qt/timezone/header/noon repair copied",
+    "edfIdentity": {
+      "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/resmed_EDFinfo.cpp",
+      "sha256": "0c31902cb09bc2f98652d18443fa7ef68a4c7e7b34adbc6f9597d5c5e6a599cc",
+      "sourceRedistributed": false
+    },
+    "stockAs11Signals": {
+      "url": "https://github.com/m-kozlowski/airbreak-plus/blob/355090e03913bf8703b1936073ea242add60fb19/docs/as11/edf_signals.md",
+      "sha256": "c350fe2929b3ea3f1b82678eee86b6216c479ca2afe3e0bb0226485a6a9c8087",
+      "scope": "Stock TCV standalone sampled code export and exact PLD Ti.2s label;stock-vs-patched/superset provenance retained. No firmware tools,patched 134-row assumptions or numeric enum remapping imported"
+    },
+    "formatAudit": "evidence/audits/resmed-format-audit.json"
+  },
+  "remaining": [
+    "vendor-crc: Documented vendor algorithm/coverage and independent good/bad reference vectors for each selected firmware family",
+    "unstandard-headers: Exact encoding/layout and independently checked source files;one separate explicit audited parser/profile policy rather than silent normalization",
+    "unresolved-signal-semantics: Exact stock firmware/schema/units/clock definitions and independent vectors;primary patched rows are not stock-model evidence",
+    "session-recovery: Model-specific semantics or explicit host recovery policy with raw provenance and independently verified examples",
+    "archive-member-layout: Separate bounded archive/member parser contract;current path accepts only output whose aggregate matches the final gzip trailer",
+    "physical-platform: Real authorized cards/platform acceptance in priority1 after the implementation queue"
+  ],
+  "notClaimed": [
+    "full AirSense/AirCurve/S9/Lumis compatibility",
+    "cloud access",
+    "device controls",
+    "sleep stages",
+    "calculated AHI/clinical interpretation",
+    "treatment mode inference",
+    "UTC correction",
+    "PPG",
+    "clinical validity"
+  ],
+  "runtimeDependencies": [],
+  "validation": {
+    "syntheticOnly": true,
+    "physicalDevice": false,
+    "realCard": false,
+    "vendorBackendInstalled": false,
+    "focusedTests": 119,
+    "sharedRegressionTests": 42,
+    "strictPublicHints": true,
+    "cardFocusedTests": 17,
+    "priorIndividualFileTests": 11,
+    "identificationFocusedTests": 21,
+    "coreFocusedTests": 161,
+    "acquisitionWorkerHttpTests": 4,
+    "totalFocusedChecks": 165,
+    "strictFormatSpecificHints": true,
+    "pinnedPrimarySha256Verified": true,
+    "sharedOwnedInputLifecycle": true,
+    "synchronousOpenAbortLateCleanup": true,
+    "nativeForcedCloseReceiptHonored": true,
+    "fullSuiteRerun": false,
+    "strFocusedTests": 21,
+    "strSourceLabelsAudited": 157,
+    "strictStrHints": true,
+    "sessionFocusedTests": 24,
+    "strictSessionHints": true,
+    "pinnedSessionIdentitySha256Verified": true,
+    "absoluteProcessingDeadline": true,
+    "integrityFocusedTests": 25,
+    "strictContainerProfileHints": true,
+    "perFileSourceLabelsAudited": 60,
+    "independentPythonGzipFixtures": true,
+    "independentHeaderCrcFixtures": true,
+    "ownerReleasesDecodedState": true,
+    "primaryStockAs11Sha256Verified": true
+  },
+  "cardInventory": {
+    "implemented": true,
+    "entry": "createResmedCard",
+    "metadataOnlyAtIndexing": true,
+    "recognized": [
+      "root Identification.json/tgt/crc",
+      "root STR.edf or STR_YYYYMMDD.edf and exact EDF.gz counterparts;root STR.crc",
+      "STR_Backup/STR_YYYYMMDD.edf and exact EDF.gz counterparts",
+      "DATALOG optional one date folder:YYYYMMDD_HHMMSS_BRP/TCV/PLD/SAD/SA2/EVE/CSL/AEV.edf,EDF.gz and crc"
+    ],
+    "unknownAndEmptyPreserved": true,
+    "explicitRootPrefix": true,
+    "caseInsensitiveDuplicateFence": true,
+    "defaultMaxFiles": 10000,
+    "maximumMaxFiles": 100000,
+    "defaultMaxPathBytes": 512,
+    "defaultMaxFileBytes": 8589934592,
+    "defaultMaxTotalBytes": 68719476736,
+    "defaultHeaderRangeBytes": 131072,
+    "maximumHeaderRangeBytes": 1048576,
+    "grouping": "same-folder-and-filename-stamp-only",
+    "inspection": "sequential header-only native evidence;printed calendar comparison without UTC/repair",
+    "canonicalOwner": "Shared files/owned-input.ts lifecycle with EDF connectEdf parser/header connection",
+    "nativeCleanup": "per-index-file lease,late-open cleanup,forced-close quarantine",
+    "fileSources": "host-pinned owner/device and per-path connection identity",
+    "sessionReconstruction": true,
+    "identificationDecoded": true,
+    "strSettingsDecoded": true,
+    "sessionReconstructionScope": "closed STR-window local evidence and native annotation partitioning only;no waveform/sample merging,UTC or boundary repair",
+    "sessionMethods": [
+      "sessions",
+      "sessionsDevice"
+    ],
+    "checksumMetadata": "checksumCandidates only;actual filename-related companions preserved,no preferred copy or checksum coverage inferred",
+    "gzipPreparation": "bounded canonical EDF initialization;full expansion even for header inspection",
+    "aev": "inventory/header evidence only"
+  },
+  "identification": {
+    "implemented": true,
+    "formats": [
+      "json",
+      "tgt"
+    ],
+    "standalone": "readResmedIdentification",
+    "commonFactory": "resmedIdentificationDevice",
+    "cardMethods": [
+      "identification",
+      "identificationDevice"
+    ],
+    "metric": "profile",
+    "jsonProductPath": [
+      "FlowGenerator",
+      "IdentificationProfiles",
+      "Product"
+    ],
+    "jsonProjectedFields": [
+      "SerialNumber",
+      "ProductCode",
+      "ProductName"
+    ],
+    "tgtProjectedKeys": [
+      "SRN",
+      "PCD",
+      "PNA"
+    ],
+    "defaultSelection": "json-if-present-otherwise-tgt",
+    "malformedEmptyOrUnrecognizedJsonFallback": false,
+    "rawUnknownAndDuplicateDataPreserved": true,
+    "unsafeLexicalIntegers": "bigint",
+    "reportedIdentity": "not-authenticated-or-host-source-assignment",
+    "defaultMaxBytes": 1048576,
+    "hardMaxBytes": 16777216,
+    "defaultMaxValues": 16384,
+    "hardMaxValues": 131072,
+    "defaultMaxDepth": 32,
+    "hardMaxDepth": 128,
+    "defaultMaxLines": 16384,
+    "hardMaxLines": 131072,
+    "defaultMaxLineBytes": 65536,
+    "hardMaxLineBytes": 1048576,
+    "readinessRequiresUnforcedClose": true,
+    "sourceRightsAndDeviceOwnership": "host-supplied",
+    "familyModeAndSessionInference": false
+  },
+  "str": {
+    "implemented": true,
+    "scope": "selected exact English/ASCII standard EDF labels;not blanket model/firmware acceptance",
+    "nativeFactory": "connectResmedStr",
+    "commonFactory": "resmedStrDevice",
+    "cardMethod": "strDevice",
+    "metrics": [
+      "profile",
+      "respiration",
+      "pressure"
+    ],
+    "nativeTools": [
+      "metadata",
+      "schema",
+      "read",
+      "close"
+    ],
+    "groups": {
+      "mask": 4,
+      "respiration": 22,
+      "pressure": 9,
+      "settings": 82
+    },
+    "roles": 117,
+    "exactLabels": 157,
+    "duplicateOccurrences": "all matching channels in header order;no first/last/mode selection",
+    "missingFields": "absent",
+    "unknownChannels": "unmapped and complete original EdfReading",
+    "calibration": "complete EDF affine including offset;native units unchanged",
+    "maskCounts": "original signed counts/sentinels;no intervals/noon repairs/date synthesis",
+    "maskAlignment": [
+      "missing",
+      "ambiguous",
+      "different-sample-count",
+      "aligned"
+    ],
+    "clocks": "original printed local header plus record-relative annotation/nominal onset;no inferred day/century/UTC",
+    "reportedModeSettings": "native arrays/codes,no generation remapping/boolean coercion/EPR gating/derived IPAP or writes",
+    "reportedIndices": "native AHI/AI/HI/UAI/CAI/OAI/CSR only,not recalculated/diagnosed",
+    "recordRepresentation": "vendor-record-summary-not-waveform",
+    "emptyRange": "data:null,done:true",
+    "commonCursor": "one exclusive record cursor across all getters",
+    "headerIndexCompiledOnce": true,
+    "sampleArraysCopied": false,
+    "backgroundPrefetch": false,
+    "parserOwner": "canonical EDF/connectEdf/shared owned-input lifecycle",
+    "backupSelection": "explicit indexed path,no automatic newest selection/merge",
+    "workerHttp": true,
+    "physicalAcceptance": false
+  },
+  "sessions": {
+    "implemented": true,
+    "scope": "closed positive STR mask windows with explicit shared civil clock/full-date anchor and reported identity/calendar consistency;not blanket card/firmware/session recovery acceptance",
+    "cardMethods": [
+      "sessions",
+      "sessionsDevice"
+    ],
+    "commonFactory": "resmedSessionsDevice",
+    "commonMetric": "profile",
+    "format": "resmed-session-report",
+    "nativeTools": [
+      "metadata",
+      "reading",
+      "close"
+    ],
+    "clock": "host-declared shared local civil,seconds from explicit STR record0 noon;no UNIX/UTC/DST/century inference",
+    "strClockRequirements": [
+      "header date matches explicit full date modulo printed year",
+      "header12:00:00",
+      "86400seconds/record",
+      "not discontinuous",
+      "native record onset matches its daily ordinal"
+    ],
+    "maskEndpoints": "0<on<off<=1440 signed native minutes;zero/negative/reversed/out-of-range unresolved",
+    "reportedIdentity": "one nonempty standalone SRN token in each STR/detail header,exact agreement;Identification reported serial must also agree when loaded",
+    "identificationDefault": "JSON-if-present,otherwise TGT-if-present;no silent malformed fallback",
+    "numericDetails": "header-only decoded BRP/TCV/PLD/SAD/SA2 intervals;gzip expands complete wrapper first",
+    "annotations": "bounded native EVE/CSL TAL onset/duration and record/signal/annotation indices;partitionable across windows",
+    "conflicts": [
+      "calendar or serial mismatch",
+      "missing/duplicate/empty SRN",
+      "competing/overlapping STR windows",
+      "same-family numeric overlap",
+      "open noon/sentinel slots",
+      "discontinuous numeric timing",
+      "unacknowledged cleanup"
+    ],
+    "nativeData": "selected STR readings and demanded event records,full numeric headers/identity/raw arrays preserved;physical arrays omitted",
+    "ownership": "sequential canonical EDF/owned-input/card leases;forced close stops before next source;common readiness requires complete/clean receipts/source",
+    "defaultLimits": {
+      "files": 1024,
+      "strRecords": 366,
+      "maskSlots": 8192,
+      "eventRecords": 4096,
+      "nativeBytes": 16777216,
+      "segments": 65536,
+      "links": 65536,
+      "intervalChecks": 1000000,
+      "operationTimeoutMs": 30000
+    },
+    "hardLimits": {
+      "files": 10000,
+      "strRecords": 4096,
+      "maskSlots": 65536,
+      "eventRecords": 65536,
+      "nativeBytes": 134217728,
+      "segments": 1000000,
+      "links": 1000000,
+      "intervalChecks": 10000000,
+      "operationTimeoutMs": 300000
+    },
+    "nativeByteLimitIncludesJsHeapOrWire": false,
+    "intervalIndex": "sorted starts/prefix maximum ends plus bounded candidate checks",
+    "workerHttp": true,
+    "sampleMerging": false,
+    "settingsCopiedAsSessionMeasurements": false,
+    "noonRepairs": false,
+    "clockChangeRecovery": false,
+    "physicalAcceptance": false,
+    "wrappers": "complete original gzip once/source,small per-record metadata;expanded buffers charged against native budget"
+  },
+  "selectedBaselineComplete": true,
+  "formatAuditComplete": true,
+  "formatAudit": "evidence/audits/resmed-format-audit.json",
+  "gzip": {
+    "implemented": true,
+    "canonicalSource": "src/files/gzip.ts",
+    "owner": "src/files/owned-input.ts via files/edf-device.ts",
+    "platform": "DecompressionStream gzip;no addon/SDK/download",
+    "defaultLimits": {
+      "compressedBytes": 16777216,
+      "decodedBytes": 67108864,
+      "expansionRatio": 1024
+    },
+    "hardLimits": {
+      "compressedBytes": 134217728,
+      "decodedBytes": 268435456,
+      "expansionRatio": 8192
+    },
+    "combinedLimits": [
+      "parser.maxFileBytes",
+      "session.maxNativeBytes",
+      "owned operation deadline/abort/close"
+    ],
+    "integrity": "independently calculated decoded aggregate CRC32 and byte count must match final trailer;platform validates deflate/headers",
+    "perRecordMetadata": "EdfReading.container",
+    "nativeOriginalWrapper": ".api.connection().container().raw",
+    "inspectionAndSessionWrappers": "container per source,not duplicated in each record",
+    "memberSegmentation": "not inferred;general concatenated-member/archives outside selected scope",
+    "plainFileBehavior": "unchanged lazy ranges,plain metadata/raw:null",
+    "decompressionAtSetup": true,
+    "recordCalibrationAtDemand": true,
+    "decodedStateReleasedOnClose": true
+  },
+  "checksums": {
+    "implemented": "bounded opaque evidence reads,not vendor validation",
+    "cardMethod": "checksum",
+    "metadata": "checksumCandidates",
+    "formats": [
+      "root STR.crc",
+      "root Identification.crc",
+      "selected detail crc companions"
+    ],
+    "defaultMaxBytes": 65536,
+    "hardMaxBytes": 1048576,
+    "verification": "unverified-vendor-format",
+    "rawBytesPreserved": true,
+    "allFilenameCandidatesPreserved": true,
+    "algorithmOrEndianGuessed": false,
+    "vendorCrcVerified": false,
+    "crc16ChannelVerified": false,
+    "gzipCrc32IsSeparate": true,
+    "closeLeaseOwner": "canonical owned-input/card per-path lease"
+  }
+}

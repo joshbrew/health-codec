@@ -2,40 +2,215 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../POLAR.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/POLAR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected PMD BLE streams and AccessLink cloud**
 
 Independent local formats and synthetic cloud/polling/export checks. Actual models, firmware, OAuth and scopes acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/wearables/POLAR.md) for grants and query limits.
+
+Pass `request`, `accessToken`, `userId` in `clientOptions`. Supply the HTTP request function from your host.
 
 ~~~js
-import { polarAccessLinkDevice } from "health-codec/api/sources"
-import { polarDevice } from "health-codec/api/local-sources"
-import { polarPpiDevice } from "health-codec/api/local-sources"
+import { createHealthApi } from 'health-codec/api';
+import { polarAccessLinkDevice } from 'health-codec/api/sources/polar';
+import { createPolarAccessLinkClient } from 'health-codec/cloud/polar';
+
+const client = createPolarAccessLinkClient(clientOptions);
+const sensor = polarAccessLinkDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getSleep();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `polarAccessLinkDevice` |
+| --- | --- |
+| Read once | `getSleep()`, `getHeartRate(request)`, `getActivity()`, `getSteps()`, `getEcg()`, `getTemperature()`, `getOxygenSaturation()`, `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `user`, `register`, `unregister`, `physicalInfo`, `exercises`, `exercise`, `exportExercise`, `activities`, `activity`, `activitySamples`, `activitySamplesForDate`, `sleep`, `sleepForDate`, `availableSleep`, `nightlyRecharge`, `nightlyRechargeForDate`, `continuousHeartRate`, `continuousHeartRateForDate`, `cardioLoad`, `cardioLoadForDate`, `cardioLoadRange`, `cardioLoadDays`, `cardioLoadMonths`, `alertness`, `circadianBedtime`, `bodyTemperature`, `skinTemperature`, `skinContacts`, `ecg`, `spo2` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  sleep: undefined,
+  activity: undefined,
+});
+
+console.log(batch.results.sleep);
+console.log(batch.results.activity);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>polarDevice · health-codec/api/local/polar</summary>
+
+**Bluetooth** · Use Web Bluetooth on HTTPS or localhost from a button, or inject a compatible adapter.
+
+Use the settings advertised by the connected model. Include ppg in config for this example. Only the configured signals can stream. Include `targetUserId`, `connectionId` in `setup` (`PolarSetup`).
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { polarDevice } from 'health-codec/api/local/polar';
+
+const sensor = polarDevice(config);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getPpg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `polarDevice` |
+| --- | --- |
+| Read once | `getEcg()`, `getPpg()`, `getAccelerometer()`, `getGyroscope()`, `getMagnetometer()`, `getPressure()`, `getTemperature()` |
+| Stream names | `ecg`, `ppg`, `accelerometer`, `gyroscope`, `magnetometer`, `pressure`, `temperature` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `setSdkMode`, `settings`, `start`, `stop`, `startPpi`, `stopPpi`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ppg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>polarPpiDevice · health-codec/api/local/polar</summary>
+
+**Bluetooth** · Use Web Bluetooth on HTTPS or localhost from a button, or inject a compatible adapter.
+
+Use the signed-in wearer’s ID for `targetUserId`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { polarPpiDevice } from 'health-codec/api/local/polar';
+
+const sensor = polarPpiDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {
+    targetUserId,
+    connectionId: crypto.randomUUID(),
+  });
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `polarPpiDevice` |
+| --- | --- |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `setSdkMode`, `settings`, `start`, `stop`, `startPpi`, `stopPpi`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Integration ID: `polar`. [Full guide](../../../POLAR.md). [Machine-readable routes](integration.json).
+Integration ID: `polar`. [Full guide](../../../docs/wearables/POLAR.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [expected-polar-accesslink.ts](cloud/expected-polar-accesslink.ts), [polar-accesslink.ts](cloud/polar-accesslink.ts), [device.ts](device.ts) | `health-codec/cloud/polar` |
 | bluetooth | implemented | [client.ts](bluetooth/client.ts), [index.ts](bluetooth/index.ts), [protocol.ts](bluetooth/protocol.ts), [bluetooth-device.ts](bluetooth-device.ts) | `health-codec/local/polar` |
 
-Common handles: [polarAccessLinkDevice](device.ts) (`health-codec/api/sources`); [polarDevice](bluetooth-device.ts) (`health-codec/api/local-sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [polarAccessLinkDevice](device.ts) (`health-codec/api/sources/polar`); [polarDevice](bluetooth-device.ts) (`health-codec/api/local/polar`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
-[polarPpiDevice](bluetooth-device.ts) supplies native interval/BPM/quality output;[extended native format inventory](../../../polar-local-coverage.json) pins the source audit.
+[polarPpiDevice](bluetooth-device.ts) supplies native interval/BPM/quality output;[extended native format inventory](../../../evidence/coverage/polar-local-coverage.json) pins the source audit.
 
 <!-- generated driver guide -->
 
 ## Local Polar acquisition
 
-For Polar Flow cloud history, account polling and biosensing test records, use the separate [Polar AccessLink cloud guide](../../../POLAR-ACCESSLINK.md). This page describes local BLE PMD streaming.
+For Polar Flow cloud history, account polling and biosensing test records, use the separate [Polar AccessLink cloud guide](../../../docs/wearables/POLAR-ACCESSLINK.md). This page describes local BLE PMD streaming.
 
 `health-codec/local/polar` is an independent JavaScript implementation of selected Polar Measurement Data (PMD) live streams. It has no runtime dependency on Polar's SDK, device-decoder or a BLE wrapper. It uses Web Bluetooth directly or an explicitly supplied structural GATT implementation. The existing `createCapacitorBluetooth` transport can supply the same GATT boundary for an installed Capacitor BLE client; it is separate from the native HealthKit/Health Connect store plugin. Physical browser/mobile/firmware acceptance remains pending.
 
@@ -110,7 +285,7 @@ Response FACTOR is applied once to compressed values. Compressed acceleration ty
 
 Other PPG layouts,location,derived measurements,offline recording/files,device-clock writes and firmware updates are not implemented. The SDK source contains an unreachable raw PPG type10 helper; no raw type10 support is inferred from that helper. Unsupported active formats close acquisition explicitly. Standard BPM/RR remains available separately through `health-codec/local`; stored BPM is not substituted for raw ECG or beat intervals.
 
-The [extended format inventory](../../../polar-local-coverage.json) pins official source revision `18638ca1dcff594cd2d12de521da8b837b7ac531`. Float delta reconstruction adds signed deltas to IEEE bit patterns with32-bit wrap,then reads finite float32 values. Status/calibration code channels bypass physiological FACTOR scaling. Magnetometer type1 converts milliGauss to Gauss while retaining the separate raw calibration code. Metadata is not passed through the waveform clock or DSP as an optical sample. Runtime imports remain dependency-free.
+The [extended format inventory](../../../evidence/coverage/polar-local-coverage.json) pins official source revision `18638ca1dcff594cd2d12de521da8b837b7ac531`. Float delta reconstruction adds signed deltas to IEEE bit patterns with32-bit wrap,then reads finite float32 values. Status/calibration code channels bypass physiological FACTOR scaling. Magnetometer type1 converts milliGauss to Gauss while retaining the separate raw calibration code. Metadata is not passed through the waveform clock or DSP as an optical sample. Runtime imports remain dependency-free.
 
 ## Irregular PPI and metadata
 

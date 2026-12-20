@@ -3,7 +3,7 @@
   "id": "android-haptics",
   "name": "Android/Wear Haptics",
   "kind": "integration",
-  "guide": "../../../ANDROID-HAPTICS.md",
+  "guide": "../../../docs/haptics/ANDROID-HAPTICS.md",
   "routes": [
     {
       "kind": "native",
@@ -88,17 +88,23 @@
     {
       "name": "androidViewFeedbackDevice",
       "source": "view-device.ts",
-      "import": "health-codec/local/android-view-feedback"
+      "import": "health-codec/local/android-view-feedback",
+      "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"AndroidViewFeedbackOptions { bridge }"},"commands":["play(input)","snapshot"],"api":["connection"],"connection":["profile","play","snapshot","close"]}
     },
     {
       "name": "androidVibratorDevice",
       "source": "vibrator-device.ts",
-      "import": "health-codec/local/android-vibrator"
+      "import": "health-codec/local/android-vibrator",
+      "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"AndroidVibratorOptions { bridge }"},"commands":["frequencyProfile","presetSupport(input)","play(input)","stop","snapshot","effectSupport(input)","primitiveSupport(input)","primitiveDurations(input)"],"api":["connection"],"connection":["profile","play","stop","snapshot","getEffectSupport","getPrimitiveSupport","getPrimitiveDurations","close","getFrequencyProfile","getPresetSupport"]}
     },
     {
       "name": "androidVibratorManagerDevice",
       "source": "manager-device.ts",
-      "import": "health-codec/local/android-vibrator-manager"
+      "import": "health-codec/local/android-vibrator-manager",
+      "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"AndroidVibratorManagerOptions { bridge }"},"commands":["frequencyProfile(input)","presetSupport(input)","play(input)","stop","snapshot","targetProfile(input)","effectSupport(input)","primitiveSupport(input)","primitiveDurations(input)"],"api":["connection"],"connection":["profile","play","stop","snapshot","getVibratorProfile","getEffectSupport","getPrimitiveSupport","getPrimitiveDurations","close","getFrequencyProfile","getPresetSupport"]}
     }
   ]
 }

@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, b = core) =>
     JSON.parse(await readFile(new URL(p, b), "utf8"));
-const a = await read("clarius-final-audit.json"),
+const a = await read("evidence/audits/clarius-final-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   m = await read("src/integrations/clarius/integration.json");
 assert.equal(a.completedSteps, 3);
@@ -15,11 +15,11 @@ assert.equal(a.nativeHostBindingImplemented, true);
 assert.equal(a.castLiveImplemented, true);
 assert.equal(a.solumLiveImplemented, false);
 assert.ok(a.increments.every((i) => i.status === "implemented"));
-assert.equal(a.sourceAudit, "packages/health-codec/clarius-step1-audit.json");
-assert.equal(a.sidecarAudit, "packages/health-codec/clarius-step2-audit.json");
+assert.equal(a.sourceAudit, "packages/health-codec/evidence/audits/clarius-step1-audit.json");
+assert.equal(a.sidecarAudit, "packages/health-codec/evidence/audits/clarius-step2-audit.json");
 assert.equal(
   a.receiveAudit,
-  "packages/health-codec/clarius-cast-receive-audit.json",
+  "packages/health-codec/evidence/audits/clarius-cast-receive-audit.json",
 );
 const c = a.nativeContract;
 assert.equal(c.structs, 8);

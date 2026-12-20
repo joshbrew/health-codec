@@ -3,7 +3,7 @@
   "id": "polar",
   "name": "polar",
   "kind": "integration",
-  "guide": "../../../POLAR.md",
+  "guide": "../../../docs/wearables/POLAR.md",
   "routes": [
     {
       "kind": "cloud",
@@ -36,17 +36,23 @@
     {
       "name": "polarAccessLinkDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/polar",
+      "example": {"args": ["client"], "read": "getSleep()"},
+      "usage": {"reads":["getSleep()","getHeartRate(request)","getActivity()","getSteps()","getEcg()","getTemperature()","getOxygenSaturation()","getProfile()"],"api":["user","register","unregister","physicalInfo","exercises","exercise","exportExercise","activities","activity","activitySamples","activitySamplesForDate","sleep","sleepForDate","availableSleep","nightlyRecharge","nightlyRechargeForDate","continuousHeartRate","continuousHeartRateForDate","cardioLoad","cardioLoadForDate","cardioLoadRange","cardioLoadDays","cardioLoadMonths","alertness","circadianBedtime","bodyTemperature","skinTemperature","skinContacts","ecg","spo2"],"client":{"from":"health-codec/cloud/polar","make":"createPolarAccessLinkClient","fields":["request","accessToken","userId"]}}
     },
     {
       "name": "polarDevice",
       "source": "bluetooth-device.ts",
-      "import": "health-codec/api/local-sources"
+      "import": "health-codec/api/local/polar",
+      "example": {"args": ["config"], "start": "setup", "fields": ["targetUserId", "connectionId"], "inputType": "PolarSetup", "read": "getPpg()"},
+      "usage": {"reads":["getEcg()","getPpg()","getAccelerometer()","getGyroscope()","getMagnetometer()","getPressure()","getTemperature()"],"streams":["ecg","ppg","accelerometer","gyroscope","magnetometer","pressure","temperature"],"api":["connection","bufferStats"],"connection":["setSdkMode","settings","start","stop","startPpi","stopPpi","close"]}
     },
     {
       "name": "polarPpiDevice",
       "source": "bluetooth-device.ts",
-      "import": "health-codec/api/local-sources"
+      "import": "health-codec/api/local/polar",
+      "example": {"start": "{ targetUserId, connectionId: crypto.randomUUID() }", "read": "getHeartRate()"},
+      "usage": {"streams":["heartRate"],"api":["connection","bufferStats"],"connection":["setSdkMode","settings","start","stop","startPpi","stopPpi","close"]}
     }
   ]
 }

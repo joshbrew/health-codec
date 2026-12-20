@@ -1,4 +1,4 @@
-/** Independent reviewed APEX packed C declaration DTOs. See TMSI-APEX.md and tmsi-apex-native-audit.json. */
+/** Independent reviewed APEX packed C declaration DTOs. See docs/eeg/TMSI-APEX.md and evidence/audits/tmsi-apex-native-audit.json. */
 /** Original TMSiDevList,pack1. All fields remain native;fixed strings stay owned bytes. */
 export interface TMSiDevList {
   /** Unsigned16 native field. Original SDK value;no normalization or sentinel replacement. */

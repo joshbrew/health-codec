@@ -2,24 +2,266 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../RESMED.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/RESMED.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected SAD/SA2/TCV/EDF card files and session evidence**
 
 Source-backed containers/CRC/EOF/common/worker baseline checked. Unknown checksums, semantics, recovery and actual files remain limited.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `kind`, `channels`, `options` when creating the driver. See the [driver guide](../../../docs/home-health/RESMED.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/RESMED.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `ResmedEdfOptions { source }`.
 
 ~~~js
-import { resmedEdfDevice } from "health-codec/files/resmed"
-import { resmedIdentificationDevice } from "health-codec/files/resmed"
-import { resmedStrDevice } from "health-codec/files/resmed"
-import { resmedSessionsDevice } from "health-codec/files/resmed"
+import { createHealthApi } from 'health-codec/api';
+import { resmedEdfDevice } from 'health-codec/files/resmed';
+
+const sensor = resmedEdfDevice(kind, channels, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `resmedEdfDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `container`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>resmedIdentificationDevice · health-codec/files/resmed</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `kind`, `inputOptions` when creating the driver. See the [driver guide](../../../docs/home-health/RESMED.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/RESMED.md) as `setup`.
+
+`kind` uses `ResmedIdentificationKind`. `inputOptions` uses `ResmedIdentificationDeviceOptions { source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { resmedIdentificationDevice } from 'health-codec/files/resmed';
+
+const sensor = resmedIdentificationDevice(kind, inputOptions);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `resmedIdentificationDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Stream names | `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>resmedStrDevice · health-codec/files/resmed</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/home-health/RESMED.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/RESMED.md) as `setup`.
+
+`options` uses `ResmedStrOptions { source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { resmedStrDevice } from 'health-codec/files/resmed';
+
+const sensor = resmedStrDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `resmedStrDevice` |
+| --- | --- |
+| Read once | `getProfile()`, `getRespiration()`, `getPressure()` |
+| Stream names | `profile`, `respiration`, `pressure` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `container`, `schema`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>resmedSessionsDevice · health-codec/files/resmed</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/home-health/RESMED.md) for the accepted values.
+
+`options` uses `ResmedSessionsDeviceOptions { source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { resmedSessionsDevice } from 'health-codec/files/resmed';
+
+const sensor = resmedSessionsDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `resmedSessionsDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Stream names | `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Integration ID: `resmed`. [Guide](../../../RESMED.md). [Route inventory](integration.json). [Coverage](../../../resmed-coverage.json). [Completed format audit](../../../resmed-format-audit.json).
+Integration ID: `resmed`. [Guide](../../../docs/home-health/RESMED.md). [Route inventory](integration.json). [Coverage](../../../evidence/coverage/resmed-coverage.json). [Completed format audit](../../../evidence/audits/resmed-format-audit.json).
 
 `health-codec/files/resmed` owns [explicit numeric/annotation profiles](device.ts),[lazy card/header indexing](card.ts),[Identification JSON/TGT](identification.ts),[STR records](str.ts) with one [typed role registry](str-profile.ts),[session evidence](sessions.ts)/[contracts](session-types.ts) and [bounded opaque vendor sidecars](sidecar.ts). [Civil calendars](calendar.ts) have one shared owner. BRP/TCV/PLD/SAD/SA2/EVE/CSL selected profiles are implemented;AEV is header-only and unresolved fields remain native. The registry audits60 exact ASCII labels;STR retains117 roles/157 labels,duplicates,unknown channels and mode limits.
 
@@ -33,9 +275,9 @@ ResMed6/6 selected source-backed baseline steps are complete. Vendor CRC/undocum
 
 ## ResMed local EDF, STR summaries and metadata
 
-`health-codec/files/resmed` adds an independent,explicitly selected ResMed EDF profile over the canonical [EDF reader](../../../src/files/edf.ts) and [finite device handle](../../../src/files/edf-device.ts). [Coverage](../../../resmed-coverage.json). [Owned integration](../../../src/integrations/resmed/README.md).
+`health-codec/files/resmed` adds an independent,explicitly selected ResMed EDF profile over the canonical [EDF reader](../../files/edf.ts) and [finite device handle](../../files/edf-device.ts). [Coverage](../../../evidence/coverage/resmed-coverage.json). [Owned integration](README.md).
 
-Current coverage includes **individual standards-compliant BRP,TCV,PLD,SAD,SA2,EVE and CSL profiles**,plus a bounded,lazy SD/export index with filename groups and independent header inspection. It also decodes bounded JSON/TGT Identification metadata through native and finite getProfile handles. Selected STR summaries/settings are now organized into typed native fields with generic profile/respiration/pressure getters. Selected cross-file session evidence is now available for closed STR intervals on an explicitly shared civil clock. Noon repair,clock changes and unsupported/discontinuous layouts remain outside that baseline. The selected baseline is now audited across6/6 implementation steps;[the format audit](../../../resmed-format-audit.json) records exact unresolved contracts. It does not establish blanket AirSense/AirCurve/S9/Lumis or firmware compatibility. Host selection determines actual file/model provenance;labels are not hardware attestation.
+Current coverage includes **individual standards-compliant BRP,TCV,PLD,SAD,SA2,EVE and CSL profiles**,plus a bounded,lazy SD/export index with filename groups and independent header inspection. It also decodes bounded JSON/TGT Identification metadata through native and finite getProfile handles. Selected STR summaries/settings are now organized into typed native fields with generic profile/respiration/pressure getters. Selected cross-file session evidence is now available for closed STR intervals on an explicitly shared civil clock. Noon repair,clock changes and unsupported/discontinuous layouts remain outside that baseline. The selected baseline is now audited across6/6 implementation steps;[the format audit](../../../evidence/audits/resmed-format-audit.json) records exact unresolved contracts. It does not establish blanket AirSense/AirCurve/S9/Lumis or firmware compatibility. Host selection determines actual file/model provenance;labels are not hardware attestation.
 
 ## A few lines to read a file
 
@@ -254,7 +496,7 @@ Direct native usage is `connectResmedStr(input,options,signal)`:await `.ready`,t
 
 All three common methods share one exclusive cursor:calling profile then pressure reads different records. Use `getProfile()` once to correlate all fields within one record. `parser`, `fromRecord`, `toRecord`, `physical`, `timeoutMs` and `closeTimeoutMs` retain the canonical EDF limits/lifetime. A header-to-role index is compiled once per connection;projection makes one channel wrapper per native channel without copying waveform arrays. No background read,prefetch,resampling,SDK or backend is added. Per-path card leases and forced-close quarantine also apply to STR.
 
-The existing [worker/server registration](../../../SERVER.md) accepts `export function createDevices(){return {pap:{device:card.strDevice('STR.edf'),setup:undefined}}}` from a host-owned module. Clients use `await client.start('pap')` and the same getters;source and typed arrays survive the wire format. Hosts choose files,accounts/access and ownership;remote setup cannot supply arbitrary disk paths. There is no vendor cloud dependency.
+The existing [worker/server registration](../../../docs/api/SERVER.md) accepts `export function createDevices(){return {pap:{device:card.strDevice('STR.edf'),setup:undefined}}}` from a host-owned module. Clients use `await client.start('pap')` and the same getters;source and typed arrays survive the wire format. Hosts choose files,accounts/access and ownership;remote setup cannot supply arbitrary disk paths. There is no vendor cloud dependency.
 
 Only exact selected standard-EDF ASCII labels are projected,including source-listed ASCII locale spellings. Additional observed localized/model/firmware labels,nonstandard headers,CRC semantics and broader session/clock recovery remain explicit follow-up work. Synthetic test coverage does not establish compatibility with every machine or treatment mode.
 
@@ -355,7 +597,7 @@ EDF stores a local calendar without timezone. Header `startDate`/`startTime` and
 
 The original EDF handle supplies bounded header/record reads,explicit parser budgets,exclusive consumer access,per-operation deadline,abort,late-open cleanup and idempotent close. The options retain `parser`, `physical`, `fromRecord`, `toRecord`, `timeoutMs` and `closeTimeoutMs`. Setup opens/validates the header for plain EDF;explicit gzip preparation expands one complete bounded stream first. Numeric array/calibration work remains demand-driven. It does not scan disks or archives. Streams end after the checked final record and add no background prefetch or idle timers. `physical:false` avoids calibrated arrays when raw counts suffice. No second EDF implementation,worker,SDK or native backend is bundled.
 
-The host `open(input,signal)` callback pins file ownership and can return `{input,close}` to acknowledge cleanup of an actual file descriptor. Do not accept arbitrary browser-supplied filesystem paths;use a trusted host registry and the existing [worker/server](../../../SERVER.md) integration when remote access is needed. A shared server registration can expose the same common getters without a ResMed cloud login. This increment adds no cloud polling,device controls,card writes or account access.
+The host `open(input,signal)` callback pins file ownership and can return `{input,close}` to acknowledge cleanup of an actual file descriptor. Do not accept arbitrary browser-supplied filesystem paths;use a trusted host registry and the existing [worker/server](../../../docs/api/SERVER.md) integration when remote access is needed. A shared server registration can expose the same common getters without a ResMed cloud login. This increment adds no cloud polling,device controls,card writes or account access.
 
 ## Gzip exports, remaining profiles and checksum evidence
 
@@ -405,7 +647,7 @@ console.log(evidence.data.verification); // 'unverified-vendor-format'
 
 The sidecar owner shares the same file lease/lifetime. `maxBytes` defaults64KiB,hard1MiB;size budgets are checked before opening. Raw bytes of any admitted length remain unchanged;no integer/endian/polynomial is guessed. `checksumCandidates` is the sole candidate-path field. It can name both `.edf`/`.edf.gz` copies,or JSON/TGT for `Identification.crc`;`companions` contains actual matching indexed entries. These are filename relationships,not evidence of which bytes the vendor checksum covers. Forced cleanup returns `complete:false` and fences the path. `Crc16` channels remain unverified native header/count/raw data. The pinned loader copies sidecars and skips that channel;it supplies no validation algorithm.
 
-[The completed format audit](../../../resmed-format-audit.json) records source hashes,selected roles and explicit remaining contracts:vendor CRC parameters/coverage,nonstandard/localized header encodings,AEV/Va/blank or additional firmware semantics,noon/clock/discontinuous reconstruction,and general archive/member layouts. Public unknown data is retained where parseable;none of these limits is silently converted into a compatibility claim. Real card/model/firmware/platform acceptance remains priority1,last. The selected source-backed ResMed baseline has6/6 implementation steps complete;the next priority3 target is Philips DreamStation.
+[The completed format audit](../../../evidence/audits/resmed-format-audit.json) records source hashes,selected roles and explicit remaining contracts:vendor CRC parameters/coverage,nonstandard/localized header encodings,AEV/Va/blank or additional firmware semantics,noon/clock/discontinuous reconstruction,and general archive/member layouts. Public unknown data is retained where parseable;none of these limits is silently converted into a compatibility claim. Real card/model/firmware/platform acceptance remains priority1,last. The selected source-backed ResMed baseline has6/6 implementation steps complete;the next priority3 target is Philips DreamStation.
 
 ## Format research and remaining scope
 

@@ -51,7 +51,13 @@ await health.close();`;
   writeFileSync(join(cwd,'example.ts'),code);
   run(join(root,'packages/health-codec/node_modules/typescript/bin/tsc'),'--strict','--target','es2022','--module','nodenext','example.ts');
   run('example.js');
+  for (const demo of ['replay-eeg', 'sleep-report', 'compare-signals']) {
+    run(join(cwd, 'node_modules/health-codec/examples/apps', demo + '.mjs'));
+  }
   install('health-codec','health-codec-node','health-codec-zepp');
+  for (const example of ['lsl-eeg', 'brainflow-eeg', 'live-heart-rate']) {
+    run('--input-type=module','-e', "import './node_modules/health-codec/examples/apps/" + example + ".mjs'");
+  }
   const contracts = readFileSync(join(root, 'packages/health-codec-node/tests/generated/device-contracts.ts'));
   writeFileSync(join(cwd, 'contracts.ts'), contracts);
   run(join(root, 'packages/health-codec/node_modules/typescript/bin/tsc'),

@@ -4,7 +4,7 @@ const core = new URL("../", import.meta.url),
   root = new URL("../../../", import.meta.url),
   json = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await json("tekscan-step2-audit.json", core),
+const a = await json("evidence/audits/tekscan-step2-audit.json", core),
   b = await json("docs/health-codec-integration-backlog.json");
 assert.equal(a.completedSteps, 2);
 assert.equal(a.totalSteps, 3);
@@ -98,9 +98,9 @@ const pkg = await json("package.json", core),
   node = await json("packages/health-codec-node/package.json");
 assert.ok(pkg.exports["./files/tekscan"]);
 assert.ok(node.exports["./tekscan"]);
-assert.ok(pkg.files.includes("tekscan-step2-audit.json"));
+assert.ok(pkg.files.includes("evidence/audits/tekscan-step2-audit.json"));
 assert.deepEqual(pkg.dependencies ?? {}, {});
-const guide = await readFile(new URL("TEKSCAN.md", core), "utf8");
+const guide = await readFile(new URL("docs/motion/TEKSCAN.md", core), "utf8");
 for (const text of [
   "selected step 2/3",
   "health-codec-node/tekscan",

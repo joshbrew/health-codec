@@ -1,0 +1,1917 @@
+{
+  "schemaVersion": 1,
+  "integration": "smarting",
+  "reviewedAt": "2026-10-31",
+  "status": "implemented-selected-direct-baseline",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "publicCore": "health-codec/local/smarting",
+  "publicNative": "health-codec-node/smarting",
+  "sources": [
+    {
+      "url": "https://mbraintrain.com/download/",
+      "file": "source-0.html",
+      "bytes": 94172,
+      "sha256": "9b6e3693fa0f590d12b93d9c4155c37d690a20ab791a68b8a5001ccb300dfdf3",
+      "redistributed": false
+    },
+    {
+      "url": "https://support.mbraintrain.com/what-are-the-units-and-scale-of-smarting-data",
+      "file": "source-1.html",
+      "bytes": 103183,
+      "sha256": "d10c62f221a7c1c1efaa80d70df12f018d17b522e3e1ebbfcc3d614217747a23",
+      "redistributed": false
+    },
+    {
+      "url": "https://support.mbraintrain.com/what-is-the-sampling-rate-for-the-gyroscope-data",
+      "file": "source-2.html",
+      "bytes": 103901,
+      "sha256": "5dfab3602dac4b5e1ba70627c2e3063eaefdc11fbad8e3f4c23d16654b1a7c05",
+      "redistributed": false
+    },
+    {
+      "url": "https://support.mbraintrain.com/does-the-smarting-system-apply-any-filtering",
+      "file": "source-3.html",
+      "bytes": 104150,
+      "sha256": "d1aea53cb064a1d544c77c4147e69b3b18d753039a92f68166d482f416ee2374",
+      "redistributed": false
+    },
+    {
+      "url": "https://support.mbraintrain.com/faq/manual-triggering-in-mbt-software",
+      "file": "source-4.html",
+      "bytes": 105974,
+      "sha256": "eb9d9ea8f4380c1de39bd16cb196279f161a8bd03e65ecc88d210645267e604f",
+      "redistributed": false
+    }
+  ],
+  "contract": {
+    "scope": "Checked explicitly host-pinned observed numeric SMARTING outlet,not a universal manufacturer schema or direct hardware SDK/Bluetooth decoder",
+    "pins": "Exact observed UID/sourceId/name/type/rate/format and all ordered native rows checked against strict original XML;unknown extensions retained,not authenticated device/wearer identity",
+    "formats": [
+      "float32",
+      "double64"
+    ],
+    "common": "getProfile all rows;getEeg only explicit EEG row list;getGyroscope/getAccelerometer/getMagnetometer only explicit axes selections;one shared owned cursor",
+    "native": ".api.connection() retains concrete inlet tools,no guessed SDK/control methods",
+    "data": "Original native arrays/timestamps including NaN/Inf,repeats/regressions,unmapped rows/units/labels and queue evidence;no Float64 narrowing,calibration,resampling,ASR/filter reversal or measured loss inference",
+    "units": "Explicit host projection units,native unknown stays unknown;known unit contradictions and duplicated metric row roles fail before IO",
+    "clock": "Original LSL source seconds,not UTC;publisher-upsampled motion retains actual outlet rate,no100Hz reconstruction",
+    "ownership": "Canonical cross-profile single-use claim/shared snapshot/pull lifetime,abort/lateconnect/close receipts;no new queue/drain",
+    "bounds": {
+      "rowsMax": 256,
+      "samplesDefault": 4096,
+      "samplesMax": 65536,
+      "valuesDefault": 262144,
+      "valuesMax": 1048576,
+      "retainedBytesDefault": 8388608,
+      "retainedBytesMax": 67108864,
+      "xmlCharactersMax": 32768,
+      "backingAndOutputChargedSeparately": true,
+      "callerHistoryOsNativeQueuesBounded": false
+    },
+    "backend": "One optional existing isolated liblsl host per explicit started outlet;core browser/gateway no native import,no new backend/download/installhook/globalpoller/per-sample worker messages",
+    "wire": "Existing canonical health wire v1 and authenticated acquisition worker HTTP/socket"
+  },
+  "validation": {
+    "coreChecks": 28,
+    "nodeChecks": 4,
+    "actualNativeLiblslFormats": 4,
+    "browserModuleWorker": 1,
+    "offlineTwoPackageInstall": 1,
+    "sourceRouteScopeAudit": 1,
+    "totalFocusedChecks": 39,
+    "strictCoreAndNodeConsumerHints": "passed",
+    "packagePointers": "passed",
+    "credentialArtifactBoundary": "passed",
+    "vendorSdkLoaded": false,
+    "vendorCodeExecuted": false,
+    "optionalBackendsBundled": false,
+    "vendorRecordingUsed": false,
+    "physicalHardware": false,
+    "fullSuiteRerun": false,
+    "corePackageFiles": 2009,
+    "nodePackageFiles": 371,
+    "integrationFolders": 146,
+    "inertCoreImports": 203,
+    "hardwareSelectors": 23,
+    "nativeBoardProfiles": 42
+  },
+  "browserProof": {
+    "actualModuleWorker": true,
+    "results": {
+      "float32": {
+        "first": 16777216,
+        "float64": false,
+        "nativeRows": 12,
+        "eegOrder": [
+          "channel:1",
+          "channel:0"
+        ],
+        "timestamps": [
+          15.5,
+          15.25,
+          15.25
+        ],
+        "xml": true
+      },
+      "double64": {
+        "first": 16777217,
+        "float64": true,
+        "nativeRows": 12,
+        "eegOrder": [
+          "channel:1",
+          "channel:0"
+        ],
+        "timestamps": [
+          15.5,
+          15.25,
+          15.25
+        ],
+        "xml": true
+      }
+    },
+    "optionalBackendsInstalled": 0,
+    "physicalHardware": false,
+    "browserVersion": "156.0.4314.50"
+  },
+  "nativeLslProof": {
+    "actualLiblsl": "1.17.7",
+    "profiles": {
+      "float32": {
+        "originalFirst": 16777216,
+        "sampleCount": 3,
+        "nativeRows": 12,
+        "originalTimestamps": true,
+        "ownedCleanup": true
+      },
+      "double64": {
+        "originalFirst": 16777217,
+        "sampleCount": 3,
+        "nativeRows": 12,
+        "originalTimestamps": true,
+        "ownedCleanup": true
+      }
+    },
+    "physicalHardware": false,
+    "vendorSdkLoaded": false
+  },
+  "remaining": [
+    "native-sdk:Authorized exact versioned declarations/runtime and permitted use before optional isolated direct binding.",
+    "radio-frames:Exact selected model/radio frame/control/lifecycle schema and reference vectors.",
+    "udp-ttl-utc:Versioned usable command/payload/timing contracts with fixtures and explicit owned transport setup.",
+    "stored-vendor-status:Exact vendor version/schema/deidentified fixture before interpreting status/loss/clock fields.",
+    "vendor-management:Exact SDK/control schemas and accepted fixtures;no automatic storage formatting or hardware control.",
+    "loss-processing-clock:Preserve original values/times and require explicit source evidence for additional interpretation.",
+    "model-acceptance:Actual chosen model/firmware/runtime/OS/metadata/units/calibration/processing/clock/loss/sustained throughput checks priority1,last."
+  ],
+  "accessReview": {
+    "sdkDownload": "Public listing presents email form;not submitted,current headers/ABI/runtime unavailable for review",
+    "detailedGuides": "Email/account-role checks observed,no invented account or authenticated download",
+    "publisherSchema": "Public LSL support established;exact model-wide montage/format/processing schemas not supplied,numeric route uses explicit host-observed pins",
+    "noVendorCodeOrPagesBundled": true
+  },
+  "installedPackageProof": {
+    "offlineTarballInstall": "passed",
+    "installedPackages": [
+      "health-codec",
+      "health-codec-node"
+    ],
+    "optionalBackendsInstalled": false,
+    "workspaceLinks": false,
+    "proof": {
+      "authenticatedWorkerHttp": true,
+      "bothNativeFloatFormats": true,
+      "mixedMotionRows": true,
+      "allNativeRowsAndXml": true,
+      "originalTimestamps": true,
+      "canonicalWireOnly": true,
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false,
+      "authenticatedMarkerWorkerHttp": true,
+      "opaqueStringAndInt32": true,
+      "emptyZeroHeldUnicodeNulPreserved": true
+    }
+  },
+  "directWork": {
+    "status": "implemented",
+    "priority": 6,
+    "activeTarget": "smarting",
+    "selectedBaseline": "Explicitly host-pinned observed numeric LSL mixed EEG/motion/raw profile,exact markers/recordings and SDK/protocol scope audit,then final model/source/resource audit;no guessed universal vendor schema/native byte decoder",
+    "completedSteps": 3,
+    "totalSteps": 3,
+    "updatedAt": "2026-10-31",
+    "steps": [
+      {
+        "id": 1,
+        "name": "Checked observed numeric LSL mixed EEG/motion/raw profile,precise Float32/Float64 common/native hints and bounded existing owner",
+        "status": "implemented"
+      },
+      {
+        "id": 2,
+        "name": "Exact marker/recording routes and usable direct SDK/Bluetooth/protocol contract audit",
+        "status": "implemented",
+        "branches": [
+          {
+            "id": "opaque-lsl-marker-inlets",
+            "status": "implemented",
+            "scope": "Exact observed string/int32 profile,string vendor example,int32 opt-in interoperability"
+          },
+          {
+            "id": "standard-recording-compatibility",
+            "status": "implemented",
+            "scope": "Existing canonical BDF/XDF routes verified with standard synthetic fixtures;no duplicated brand parser or vendor status schema claimed"
+          },
+          {
+            "id": "direct-sdk-protocol-access-audit",
+            "status": "implemented",
+            "scope": "Exact headers/runtime/radio/UDP/status contracts remain access/specification requirements;no guessed binding"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Final cross-route/model/source/resource audit",
+        "status": "implemented",
+        "scope": "Final model/source/control/resource audit and row label/name validation correction;selected data baseline only,no SDK/radio/status/physical acceptance claim"
+      }
+    ],
+    "currentIncrement": "Priority6 SMARTING selected direct baseline complete3/3;priority6 now6/8,ProComp next,then HeartMath. Final audit reconciles4data route groups(host-pinned numeric LSL,opaque marker LSL,canonical BDF andXDF),4unique typed core imports/1Node import,6model-scope records,9explicit dispositions and6new hashed primary product/access pages. Found/fixed row-metadata gap:native LSL uses channel name when label absent,but prior SMARTING checked label only. Numeric/marker optional known XML fields now include name;name-only rows must match pinned descriptor label,contradictory/duplicate names fail before native pulls and close owned inlet. Explicit label wins when both present;original XML/unknown extensions/native data/clocks retained. Empty/malformed known declarations and strict namespace/attribute/entity ambiguities remain explicitly unsupported,not universal arbitrary XML. Actual S16/PRO32/PROX64,Smartfones11positions andSpectra16/platform-plus-PRO software claims reviewed as capabilities,not accepted schemas;wireless versus on-device rates and ExG/headgear/multiperson distinctions explicit,no model default width/montage/rate/units/orientation/processing/shared clock inferred. Exact SDK/CLI/callback/runtime ABI remains access-required;radioframes/CRC/control,UDP/TTL/UTC semantics andstored vendor status/loss/fill/clock contracts specification-required,no placeholders/guessed sender/storage-management commands. All native rows remain raw/profile-accessible even without extra ExG/impedance/battery interpretation. Existing canonical file parsers,profile claim/snapshot/pull/abort/late-ready/close owners,optional isolated liblsl and worker/HTTP/socket/healthwirev1 reused,no new backend/download/installhook/history/globalpoller/per-sample worker messages.39focused checks=28core including2new metadata regressions/2standard-file checks+4Node authenticated worker/inert checks+4actual liblsl1.17.7 Cformats with name-only channel XML explicitly verified+1actual browser all4formats/contradiction refusal+1actual offline core/Node-only install+1source/route/scope audit. Strict core/Node hints,catalog/package/credential scans pass;146folders/203inert imports/23selectors/42boards,core2009/Node371files. Historical step1(97)/step2(36)proof counts preserved. No vendor SDK/code/recording/physical headset used or bundled,no forms/accounts/private downloads. Actual exact model/runtime/OS/firmware/units/calibration/processing/clock/loss/sustained-throughput acceptance priority1,last.17ultrasound candidates remain priority9queued,none newly implemented.",
+    "implementationRefs": [
+      "packages/health-codec/docs/eeg/SMARTING.md",
+      "packages/health-codec/evidence/coverage/smarting-coverage.json",
+      "packages/health-codec/assets/icons/smarting.svg",
+      "packages/health-codec/src/integrations/smarting/integration.json",
+      "packages/health-codec/src/integrations/smarting/lsl/types.ts",
+      "packages/health-codec/src/integrations/smarting/lsl/config.ts",
+      "packages/health-codec/src/integrations/smarting/lsl/device.ts",
+      "packages/health-codec/src/local/smarting.ts",
+      "packages/health-codec/src/bridges/types.ts",
+      "packages/health-codec/src/bridges/lsl-profile.ts",
+      "packages/health-codec-node/src/smarting.mjs",
+      "packages/health-codec-node/src/smarting.d.ts",
+      "packages/health-codec-node/src/integrations/smarting/lsl.mjs",
+      "packages/health-codec/tests/smarting.test.mjs",
+      "packages/health-codec/tests/fixtures/smarting.mjs",
+      "packages/health-codec/tests/consumer-smarting.ts",
+      "packages/health-codec-node/tests/smarting.test.mjs",
+      "packages/health-codec-node/tests/smarting-http-proof.mjs",
+      "packages/health-codec-node/tests/smarting-types.ts",
+      "packages/health-codec-node/tests/smarting.native.integration.mjs",
+      "packages/health-codec-node/tests/fixtures/smarting-lsl-producer.mjs",
+      "packages/health-codec/scripts/check-smarting-browser.mjs",
+      "packages/health-codec-node/scripts/check-smarting.mjs",
+      "packages/health-codec/docs/eeg/SMARTING-MARKERS-RECORDINGS.md",
+      "packages/health-codec/evidence/audits/smarting-step2-audit.json",
+      "packages/health-codec/src/integrations/smarting/lsl/markers.ts",
+      "packages/health-codec/src/files/edf-device.ts",
+      "packages/health-codec/src/files/edf.ts",
+      "packages/health-codec/src/files/xdf.ts",
+      "packages/health-codec/tests/smarting-markers.test.mjs",
+      "packages/health-codec/tests/smarting-recording-interop.test.mjs",
+      "packages/health-codec-node/tests/smarting-markers.test.mjs",
+      "packages/health-codec-node/tests/smarting-markers-http-proof.mjs",
+      "packages/health-codec/scripts/check-smarting-markers-browser.mjs",
+      "packages/health-codec/docs/eeg/SMARTING-AUDIT.md",
+      "packages/health-codec/evidence/audits/smarting-final-audit.json",
+      "packages/health-codec/scripts/check-smarting-audit.mjs",
+      "packages/health-codec/scripts/check-smarting-final-browser.mjs"
+    ],
+    "validation": {
+      "coreChecks": 28,
+      "nodeChecks": 4,
+      "actualNativeLiblslFormats": 4,
+      "browserModuleWorker": 1,
+      "offlineTwoPackageInstall": 1,
+      "sourceRouteScopeAudit": 1,
+      "totalFocusedChecks": 39,
+      "strictCoreAndNodeConsumerHints": "passed",
+      "packagePointers": "passed",
+      "credentialArtifactBoundary": "passed",
+      "vendorSdkLoaded": false,
+      "vendorCodeExecuted": false,
+      "optionalBackendsBundled": false,
+      "vendorRecordingUsed": false,
+      "physicalHardware": false,
+      "fullSuiteRerun": false,
+      "corePackageFiles": 2009,
+      "nodePackageFiles": 371,
+      "integrationFolders": 146,
+      "inertCoreImports": 203,
+      "hardwareSelectors": 23,
+      "nativeBoardProfiles": 42
+    },
+    "remaining": [
+      "native-sdk:Authorized exact versioned declarations/runtime and permitted use before optional isolated direct binding.",
+      "radio-frames:Exact selected model/radio frame/control/lifecycle schema and reference vectors.",
+      "udp-ttl-utc:Versioned usable command/payload/timing contracts with fixtures and explicit owned transport setup.",
+      "stored-vendor-status:Exact vendor version/schema/deidentified fixture before interpreting status/loss/clock fields.",
+      "vendor-management:Exact SDK/control schemas and accepted fixtures;no automatic storage formatting or hardware control.",
+      "loss-processing-clock:Preserve original values/times and require explicit source evidence for additional interpretation.",
+      "model-acceptance:Actual chosen model/firmware/runtime/OS/metadata/units/calibration/processing/clock/loss/sustained throughput checks priority1,last."
+    ],
+    "sourceFacts": [
+      {
+        "url": "https://mbraintrain.com/download/",
+        "file": "source-0.html",
+        "bytes": 94172,
+        "sha256": "9b6e3693fa0f590d12b93d9c4155c37d690a20ab791a68b8a5001ccb300dfdf3",
+        "redistributed": false
+      },
+      {
+        "url": "https://support.mbraintrain.com/what-are-the-units-and-scale-of-smarting-data",
+        "file": "source-1.html",
+        "bytes": 103183,
+        "sha256": "d10c62f221a7c1c1efaa80d70df12f018d17b522e3e1ebbfcc3d614217747a23",
+        "redistributed": false
+      },
+      {
+        "url": "https://support.mbraintrain.com/what-is-the-sampling-rate-for-the-gyroscope-data",
+        "file": "source-2.html",
+        "bytes": 103901,
+        "sha256": "5dfab3602dac4b5e1ba70627c2e3063eaefdc11fbad8e3f4c23d16654b1a7c05",
+        "redistributed": false
+      },
+      {
+        "url": "https://support.mbraintrain.com/does-the-smarting-system-apply-any-filtering",
+        "file": "source-3.html",
+        "bytes": 104150,
+        "sha256": "d1aea53cb064a1d544c77c4147e69b3b18d753039a92f68166d482f416ee2374",
+        "redistributed": false
+      },
+      {
+        "url": "https://support.mbraintrain.com/faq/manual-triggering-in-mbt-software",
+        "file": "source-4.html",
+        "bytes": 105974,
+        "sha256": "eb9d9ea8f4380c1de39bd16cb196279f161a8bd03e65ecc88d210645267e604f",
+        "redistributed": false
+      },
+      {
+        "url": "https://support.mbraintrain.com/how-to-visualize-markers-in-the-smarting-streamer-sent-from-another-pc-via-lsl-protocol",
+        "file": "step2-0.html",
+        "bytes": 105226,
+        "sha256": "8b71edee7437449e3653dd79b93b9020232c2d2f3de7118a8c63e4afed7fe4fd",
+        "redistributed": false
+      },
+      {
+        "url": "https://support.mbraintrain.com/faq/file-format-data-storage",
+        "file": "step2-1.html",
+        "bytes": 104729,
+        "sha256": "2283c263906f849f873a47bc9e98e4bf44359c622ff9afd908b91e47caba19d2",
+        "redistributed": false
+      },
+      {
+        "url": "https://support.mbraintrain.com/faq/data-loss-monitoring",
+        "file": "step2-2.html",
+        "bytes": 107139,
+        "sha256": "00c03b0136776018cb54e9842bfec25da0b60df33fc43d5c54467027f5c48e08",
+        "redistributed": false
+      },
+      {
+        "url": "https://support.mbraintrain.com/can-xdf-or-bdf-files-be-converted-to-edf-format",
+        "file": "step2-3.html",
+        "bytes": 104942,
+        "sha256": "638e0066e1bf2aaae17bb13c2db9dafba4ab9f8df161856516b973ab6a55457b",
+        "redistributed": false
+      },
+      {
+        "url": "https://support.mbraintrain.com/what-type-of-triggers/markers-can-i-record-with-eeg-data-from-smarting",
+        "file": "step2-4.html",
+        "bytes": 104398,
+        "sha256": "df3a675df529fd96fbd29e51fc534f0cff47b7539847789d91bb93c012dcd9d8",
+        "redistributed": false
+      },
+      {
+        "url": "https://support.mbraintrain.com/how-tos/sd-card-data-transfer",
+        "file": "step2-5.html",
+        "bytes": 105846,
+        "sha256": "d4d04b24226294ee4e91c1305f61c1b5c38c50836da1d65086fb2544236f4b23",
+        "redistributed": false
+      },
+      {
+        "url": "https://mbraintrain.com/smarting-s/",
+        "file": "final-0.html",
+        "bytes": 71729,
+        "sha256": "cf451bd9415aecf0d855d29b951eb8019c1d0240b609a09ccbda38c5e17a7c45",
+        "redistributed": false
+      },
+      {
+        "url": "https://mbraintrain.com/smarting-pro-32/",
+        "file": "final-1.html",
+        "bytes": 89105,
+        "sha256": "a86169fee188a9570341fdf30fd7ca5d26a4cd89579890499729598c7357296b",
+        "redistributed": false
+      },
+      {
+        "url": "https://mbraintrain.com/smarting-pro-x/",
+        "file": "final-2.html",
+        "bytes": 74930,
+        "sha256": "4cb4ed70ad6d97deeb7c1c723b586d9833df8f9c4061f823c2e97ee0cbae6e6d",
+        "redistributed": false
+      },
+      {
+        "url": "https://mbraintrain.com/smartfones-eeg-headset/",
+        "file": "final-3.html",
+        "bytes": 65332,
+        "sha256": "97c0959e38cf9db3e4c83f7b0de99d69caca7698216d697039bc8ed8a212c97b",
+        "redistributed": false
+      },
+      {
+        "url": "https://mbraintrain.com/smarting-spectra-hyperscanning/",
+        "file": "final-4.html",
+        "bytes": 71363,
+        "sha256": "2d61054523d98fdb387887c922e5df51904932f830c6572ccec9734ff6683bc2",
+        "redistributed": false
+      },
+      {
+        "url": "https://mbraintrain.com/download/",
+        "file": "final-5.html",
+        "bytes": 94172,
+        "sha256": "6be48deb87a705e605d71129a0587cfcb3966d5e8b50cb0b90a15a1637c9d733",
+        "redistributed": false
+      }
+    ],
+    "accessReview": {
+      "sdkDownload": "Public listing presents email form;not submitted,current headers/ABI/runtime unavailable for review",
+      "detailedGuides": "Email/account-role checks observed,no invented account or authenticated download",
+      "publisherSchema": "Public LSL support established;exact model-wide montage/format/processing schemas not supplied,numeric route uses explicit host-observed pins",
+      "noVendorCodeOrPagesBundled": true
+    },
+    "vendorSdkImported": false,
+    "physicalHardware": false,
+    "nextImplementation": "Priority6 ProComp:review usable current Thought Technology SDK/protocol/export/streaming contracts and implement independently specified typed/raw/common bounded routes;HeartMath follows. SMARTING missing SDK/radio/UDP/status/physical contracts remain explicit follow-ups,physical/live-account acceptance priority1,last.",
+    "nativeLsl": {
+      "status": "implemented-host-pinned-numeric-subset",
+      "guide": "packages/health-codec/docs/eeg/SMARTING.md",
+      "audit": "packages/health-codec/evidence/coverage/smarting-coverage.json",
+      "contract": {
+        "scope": "Checked explicitly host-pinned observed numeric SMARTING outlet,not a universal manufacturer schema or direct hardware SDK/Bluetooth decoder",
+        "pins": "Exact observed UID/sourceId/name/type/rate/format and all ordered native rows checked against strict original XML;unknown extensions retained,not authenticated device/wearer identity",
+        "formats": [
+          "float32",
+          "double64"
+        ],
+        "common": "getProfile all rows;getEeg only explicit EEG row list;getGyroscope/getAccelerometer/getMagnetometer only explicit axes selections;one shared owned cursor",
+        "native": ".api.connection() retains concrete inlet tools,no guessed SDK/control methods",
+        "data": "Original native arrays/timestamps including NaN/Inf,repeats/regressions,unmapped rows/units/labels and queue evidence;no Float64 narrowing,calibration,resampling,ASR/filter reversal or measured loss inference",
+        "units": "Explicit host projection units,native unknown stays unknown;known unit contradictions and duplicated metric row roles fail before IO",
+        "clock": "Original LSL source seconds,not UTC;publisher-upsampled motion retains actual outlet rate,no100Hz reconstruction",
+        "ownership": "Canonical cross-profile single-use claim/shared snapshot/pull lifetime,abort/lateconnect/close receipts;no new queue/drain",
+        "bounds": {
+          "rowsMax": 256,
+          "samplesDefault": 4096,
+          "samplesMax": 65536,
+          "valuesDefault": 262144,
+          "valuesMax": 1048576,
+          "retainedBytesDefault": 8388608,
+          "retainedBytesMax": 67108864,
+          "xmlCharactersMax": 32768,
+          "backingAndOutputChargedSeparately": true,
+          "callerHistoryOsNativeQueuesBounded": false
+        },
+        "backend": "One optional existing isolated liblsl host per explicit started outlet;core browser/gateway no native import,no new backend/download/installhook/globalpoller/per-sample worker messages",
+        "wire": "Existing canonical health wire v1 and authenticated acquisition worker HTTP/socket"
+      },
+      "validation": {
+        "coreSmartingChecks": 13,
+        "affectedExistingProfileRegressions": 78,
+        "nodeWorkerHttpAndInertRegistration": 2,
+        "actualLiblslNativeFormats": 2,
+        "browserModuleWorker": 1,
+        "offlineTwoPackageInstall": 1,
+        "totalFocusedChecks": 97,
+        "strictCoreAndNodeConsumerHints": "passed",
+        "packagePointers": "passed",
+        "credentialArtifactBoundary": "passed",
+        "vendorSdkLoaded": false,
+        "vendorCodeExecuted": false,
+        "optionalBackendsBundled": false,
+        "physicalHardware": false,
+        "fullSuiteRerun": false,
+        "corePackageFiles": 2004,
+        "nodePackageFiles": 371,
+        "integrationFolders": 146,
+        "inertCoreImports": 203,
+        "hardwareSelectors": 23,
+        "nativeBoardProfiles": 42
+      },
+      "browserProof": {
+        "actualModuleWorker": true,
+        "results": {
+          "float32": {
+            "first": 16777216,
+            "float64": false,
+            "nativeRows": 12,
+            "eegOrder": [
+              "channel:1",
+              "channel:0"
+            ],
+            "timestamps": [
+              15.5,
+              15.25,
+              15.25
+            ],
+            "xml": true
+          },
+          "double64": {
+            "first": 16777217,
+            "float64": true,
+            "nativeRows": 12,
+            "eegOrder": [
+              "channel:1",
+              "channel:0"
+            ],
+            "timestamps": [
+              15.5,
+              15.25,
+              15.25
+            ],
+            "xml": true
+          }
+        },
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false,
+        "browserVersion": "156.0.4314.50"
+      },
+      "nativeProof": {
+        "actualLiblsl": "1.17.7",
+        "profiles": {
+          "float32": {
+            "originalFirst": 16777216,
+            "sampleCount": 3,
+            "nativeRows": 12,
+            "originalTimestamps": true,
+            "ownedCleanup": true
+          },
+          "double64": {
+            "originalFirst": 16777217,
+            "sampleCount": 3,
+            "nativeRows": 12,
+            "originalTimestamps": true,
+            "ownedCleanup": true
+          }
+        },
+        "physicalHardware": false,
+        "vendorSdkLoaded": false
+      },
+      "offlineProof": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "proof": {
+          "authenticatedWorkerHttp": true,
+          "bothNativeFloatFormats": true,
+          "mixedMotionRows": true,
+          "allNativeRowsAndXml": true,
+          "originalTimestamps": true,
+          "canonicalWireOnly": true,
+          "optionalBackendsInstalled": 0,
+          "physicalHardware": false
+        }
+      },
+      "finalScopeAudit": "packages/health-codec/evidence/audits/smarting-final-audit.json"
+    },
+    "increments": [
+      {
+        "step": 1,
+        "branch": "checked-host-pinned-numeric-lsl-and-shared-double64-snapshots",
+        "status": "implemented",
+        "summary": "Priority6 SMARTING selected direct step1 implemented,1/3;whole target remains in progress and priority6 stays5/8. New health-codec/local/smarting and health-codec-node/smarting expose a checked explicitly host-pinned observed numeric LSL outlet,not a manufacturer-wide schema or direct hardware SDK/Bluetooth decoder. Exact observed UID/sourceId/name/type/rate/float32-or-double64/full native rows checked against strict original XML. Explicit EEG row list and independent gyro/accelerometer/magnetometer axes generate only selected common getter hints;getProfile always includes every raw row. One shared cursor,original numeric arrays/timestamps/repeats/regressions/NaN/Inf/native queue evidence/unknown XML retained,unmapped rows never dropped. Float64 is never narrowed. Known native unit contradictions/duplicate rows or metric roles fail;native unknown units remain unknown beside separate host interpretation. No resampling,100Hz motion reconstruction,calibration,ASR/filter reversal,source synchronization or measured loss inference. Shared checked-profile helper extended only for exact owned double64 snapshots;existing float32/string/int32 contracts remain unchanged. Canonical cross-profile single-use lease/shared pull owner,backing/output/sample/value/XML budgets,abort/late-connect/close receipts and existing optional isolated liblsl host/worker HTTP/socket reused. No new queue/backend/global poller/download/installhook/per-sample worker messages or RPC format.97focused checks=13SMARTING core+78affected existing profile regressions+2Node inert/authenticated workerHTTP+2actual liblsl1.17.7 C synthetic numeric outlet/inlet formats+1actual browser module worker+1actual offline core/Node-only install. Strict core/Node hints,catalog/package/credential checks pass;146folders/203inert imports/23selectors/42boards,core2004/Node371files. Own integration icon added.5public vendor pages pinned/hashed;SDK download email form and detailed-guide account-role checks observed,no submission/account/authenticated download. No vendor SDK/code/recording used or bundled,no physical headset acceptance. Next step2 exact markers/recording routes and usable direct SDK/Bluetooth/protocol contract audit,then step3 final model/source/resource audit. Classic/S/PRO/PROX/Smartfones/Spectra labels are not automatic accepted profiles. Actual hardware/runtime/OS/firmware/calibration/processing/clock/throughput acceptance priority1,last.17ultrasound candidates remain priority9queued,none newly implemented.",
+        "validation": {
+          "coreSmartingChecks": 13,
+          "affectedExistingProfileRegressions": 78,
+          "nodeWorkerHttpAndInertRegistration": 2,
+          "actualLiblslNativeFormats": 2,
+          "browserModuleWorker": 1,
+          "offlineTwoPackageInstall": 1,
+          "totalFocusedChecks": 97,
+          "strictCoreAndNodeConsumerHints": "passed",
+          "packagePointers": "passed",
+          "credentialArtifactBoundary": "passed",
+          "vendorSdkLoaded": false,
+          "vendorCodeExecuted": false,
+          "optionalBackendsBundled": false,
+          "physicalHardware": false,
+          "fullSuiteRerun": false,
+          "corePackageFiles": 2004,
+          "nodePackageFiles": 371,
+          "integrationFolders": 146,
+          "inertCoreImports": 203,
+          "hardwareSelectors": 23,
+          "nativeBoardProfiles": 42
+        }
+      },
+      {
+        "step": 2,
+        "branch": "opaque-markers-canonical-recordings-and-direct-contract-audit",
+        "status": "implemented",
+        "summary": "Priority6 SMARTING selected direct step2 implemented,2/3;whole target remains in progress,priority6 stays5/8. Same health-codec/local/smarting and health-codec-node/smarting entries now expose smartingLslMarkerSourceDevice/smartingLslMarkerDevice,exact observed single-row irregular Markers string/int32 inlets with typed getEvents and concrete native .api.connection(). Functional vendor MATLAB example uses cf_string with arbitrary name despite differing prose;actual observed UID/source/name/type0Hz/format/row/XML pinned. Int32 is explicit interoperability,not assumed vendor-native encoding or acceptance. Canonical event per native sample preserves empty strings,whitespace,JSON-looking text,Unicode/embedded NUL,zero,held codes,signed extrema andFloat32-inexact integers. No trimming,parsing,translation,edge filtering,deduplication,clock correction or UTC invention. Original owned string/Int32 rows,Float64 source seconds/repeats/regressions,checked descriptor/full XML and native queue evidence retained;selected publisher is not assumed headset origin. Default4096/max65536events and existing sample/value/backing/output/XML caps fail before publication,no truncated replay. Shared native registration helper and canonical cross-profile claim/pull/abort/late-ready/close owner reused,no new backend/poller/queue/per-event worker messages/RPC format. Recordings explicitly reuse existing canonical BDF/EDF common owner and XDF typed reader,not a duplicate SMARTING parser or unverified vendor status decoder. Independent standard BDF signed24 extrema/all raw rows/unequal rates/header/finite EOF/close and XDF native formats/Int64/opaque strings/missing timestamp masks/clock observations/footers checked. Vendor format/loss/conversion pages pinned;Android repeated-last-sample behavior and app counters do not justify invented source-loss/fill masks. SDK email/guide role access and exact C/CLI/radio/UDP/status/clock contracts remain explicit;no form/authenticated download/vendor SDK/code/recording/hardware used.36focused checks=11marker+13numeric core+2canonical recording interoperability+4Node inert/authenticated workerHTTP+4actual liblsl1.17.7 C numeric/string/int32 outlet/inlet formats+1real browser marker module worker+1actual offline core/Node-only install. Strict core/Node hints,catalog/package/credential checks pass;146folders/203inert imports/23selectors/42boards,core2007/Node371files. Step1 historical97check evidence preserved. Next step3 final cross-route/model/source/resource audit;ProComp/HeartMath follow,physical/current model/runtime/OS/firmware/calibration/processing/clock/loss/throughput acceptance priority1,last.17ultrasound candidates remain priority9queued,none newly implemented.",
+        "validation": {
+          "coreMarkerChecks": 11,
+          "coreNumericRegressions": 13,
+          "existingCanonicalRecordingInterop": 2,
+          "nodeMarkerAndNumericWorkerChecks": 4,
+          "actualNativeLiblslFormats": 4,
+          "browserModuleWorker": 1,
+          "offlineTwoPackageInstall": 1,
+          "totalFocusedChecks": 36,
+          "strictCoreAndNodeConsumerHints": "passed",
+          "packagePointers": "passed",
+          "credentialArtifactBoundary": "passed",
+          "optionalBackendsBundled": false,
+          "vendorCodeExecuted": false,
+          "vendorSdkLoaded": false,
+          "physicalHardware": false,
+          "vendorRecordingUsed": false,
+          "fullSuiteRerun": false,
+          "corePackageFiles": 2007,
+          "nodePackageFiles": 371,
+          "integrationFolders": 146,
+          "inertCoreImports": 203,
+          "hardwareSelectors": 23,
+          "nativeBoardProfiles": 42
+        }
+      },
+      {
+        "step": 3,
+        "branch": "final-model-source-resource-audit-and-native-channel-name-validation",
+        "status": "implemented",
+        "summary": "Priority6 SMARTING selected direct baseline complete3/3;priority6 now6/8,ProComp next,then HeartMath. Final audit reconciles4data route groups(host-pinned numeric LSL,opaque marker LSL,canonical BDF andXDF),4unique typed core imports/1Node import,6model-scope records,9explicit dispositions and6new hashed primary product/access pages. Found/fixed row-metadata gap:native LSL uses channel name when label absent,but prior SMARTING checked label only. Numeric/marker optional known XML fields now include name;name-only rows must match pinned descriptor label,contradictory/duplicate names fail before native pulls and close owned inlet. Explicit label wins when both present;original XML/unknown extensions/native data/clocks retained. Empty/malformed known declarations and strict namespace/attribute/entity ambiguities remain explicitly unsupported,not universal arbitrary XML. Actual S16/PRO32/PROX64,Smartfones11positions andSpectra16/platform-plus-PRO software claims reviewed as capabilities,not accepted schemas;wireless versus on-device rates and ExG/headgear/multiperson distinctions explicit,no model default width/montage/rate/units/orientation/processing/shared clock inferred. Exact SDK/CLI/callback/runtime ABI remains access-required;radioframes/CRC/control,UDP/TTL/UTC semantics andstored vendor status/loss/fill/clock contracts specification-required,no placeholders/guessed sender/storage-management commands. All native rows remain raw/profile-accessible even without extra ExG/impedance/battery interpretation. Existing canonical file parsers,profile claim/snapshot/pull/abort/late-ready/close owners,optional isolated liblsl and worker/HTTP/socket/healthwirev1 reused,no new backend/download/installhook/history/globalpoller/per-sample worker messages.39focused checks=28core including2new metadata regressions/2standard-file checks+4Node authenticated worker/inert checks+4actual liblsl1.17.7 Cformats with name-only channel XML explicitly verified+1actual browser all4formats/contradiction refusal+1actual offline core/Node-only install+1source/route/scope audit. Strict core/Node hints,catalog/package/credential scans pass;146folders/203inert imports/23selectors/42boards,core2009/Node371files. Historical step1(97)/step2(36)proof counts preserved. No vendor SDK/code/recording/physical headset used or bundled,no forms/accounts/private downloads. Actual exact model/runtime/OS/firmware/units/calibration/processing/clock/loss/sustained-throughput acceptance priority1,last.17ultrasound candidates remain priority9queued,none newly implemented.",
+        "validation": {
+          "coreChecks": 28,
+          "nodeChecks": 4,
+          "actualNativeLiblslFormats": 4,
+          "browserModuleWorker": 1,
+          "offlineTwoPackageInstall": 1,
+          "sourceRouteScopeAudit": 1,
+          "totalFocusedChecks": 39,
+          "strictCoreAndNodeConsumerHints": "passed",
+          "packagePointers": "passed",
+          "credentialArtifactBoundary": "passed",
+          "vendorSdkLoaded": false,
+          "vendorCodeExecuted": false,
+          "optionalBackendsBundled": false,
+          "vendorRecordingUsed": false,
+          "physicalHardware": false,
+          "fullSuiteRerun": false,
+          "corePackageFiles": 2009,
+          "nodePackageFiles": 371,
+          "integrationFolders": 146,
+          "inertCoreImports": 203,
+          "hardwareSelectors": 23,
+          "nativeBoardProfiles": 42
+        }
+      }
+    ],
+    "nativeMarkers": {
+      "status": "implemented-host-pinned-opaque-marker-subset",
+      "guide": "packages/health-codec/docs/eeg/SMARTING-MARKERS-RECORDINGS.md",
+      "audit": "packages/health-codec/evidence/audits/smarting-step2-audit.json",
+      "contract": {
+        "coreEntry": "health-codec/local/smarting",
+        "nativeEntry": "health-codec-node/smarting",
+        "coreFactory": "smartingLslMarkerSourceDevice",
+        "nodeFactory": "smartingLslMarkerDevice",
+        "helper": "smartingLslEvents",
+        "pins": "Exact observed UID/sourceId/name/typeMarkers/0Hz/string-or-int32/singlechannel:0/native label/unit;strict original XML and optional native row metadata,not authenticated headset/wearer",
+        "vendorScope": "Classic functional MATLAB example specifies one irregular cf_string Markers stream with arbitrary name;prose differs,so actual observed pins authoritative. Int32 is explicit interoperability,not blanket vendor acceptance. Selected publisher may be experiment software.",
+        "events": "Canonical HealthEvent per native sample,precise string/number code hints,original source seconds/clockId,opaque codes:no trim/JSON/number parsing/translation/edge filtering/deduplication. Empty/zero/held/Unicode/NUL/all signed int32 codes retained.",
+        "raw": "Owned original string array or Int32Array,Float64 timestamps with repeats/regressions,full checked descriptor/XML and native queue evidence. No source UTC or measured loss invented.",
+        "capabilities": "Only getEvents/streams.events on marker handle;concrete native inlet tools remain .api.connection(). Numeric outlets retain separate clocks/cursors.",
+        "bounds": {
+          "maxEventsDefault": 4096,
+          "maxEventsMax": 65536,
+          "samplesDefault": 4096,
+          "samplesMax": 65536,
+          "valuesDefault": 262144,
+          "valuesMax": 1048576,
+          "retainedBytesDefault": 8388608,
+          "retainedBytesMax": 67108864,
+          "xmlCharactersMax": 32768,
+          "backingAndOutputChargedSeparately": true,
+          "overflow": "Failure before publication;native pull may already consume batch,no truncation or automatic replay",
+          "nativeUtf8Budget": "Existing liblsl1MiB batch limit remains independent of JS UTF16 snapshot cap",
+          "callerHistoryOsNativeQueuesBounded": false
+        },
+        "ownership": "Existing canonical cross-profile claim/shared pull owner,abort/late-ready/close receipts and optional existing isolated liblsl host;no new backend/queue/globalpoller/per-event worker messages",
+        "node": "Numeric/marker definitions share one inert native registration helper;host-fixed UID/source/options,empty remote setup,no DSP or hardware commands",
+        "wire": "Existing canonical health wire v1,authenticated acquisition worker HTTP/socket;no new application format"
+      },
+      "validation": {
+        "coreMarkerChecks": 11,
+        "coreNumericRegressions": 13,
+        "existingCanonicalRecordingInterop": 2,
+        "nodeMarkerAndNumericWorkerChecks": 4,
+        "actualNativeLiblslFormats": 4,
+        "browserModuleWorker": 1,
+        "offlineTwoPackageInstall": 1,
+        "totalFocusedChecks": 36,
+        "strictCoreAndNodeConsumerHints": "passed",
+        "packagePointers": "passed",
+        "credentialArtifactBoundary": "passed",
+        "optionalBackendsBundled": false,
+        "vendorCodeExecuted": false,
+        "vendorSdkLoaded": false,
+        "physicalHardware": false,
+        "vendorRecordingUsed": false,
+        "fullSuiteRerun": false,
+        "corePackageFiles": 2007,
+        "nodePackageFiles": 371,
+        "integrationFolders": 146,
+        "inertCoreImports": 203,
+        "hardwareSelectors": 23,
+        "nativeBoardProfiles": 42
+      },
+      "browserProof": {
+        "actualModuleWorker": true,
+        "outputs": {
+          "string": {
+            "codes": [
+              "",
+              "0",
+              "0",
+              " 01 ",
+              "\u03b1\u0000\ud83d\ude42",
+              "{\"x\":1}"
+            ],
+            "timestamps": [
+              15.5,
+              15.25,
+              15.25,
+              14,
+              14,
+              14
+            ],
+            "rawType": true,
+            "xml": true
+          },
+          "int32": {
+            "codes": [
+              0,
+              16777217,
+              -2147483648,
+              2147483647,
+              9,
+              9
+            ],
+            "timestamps": [
+              15.5,
+              15.25,
+              15.25,
+              14,
+              14,
+              14
+            ],
+            "rawType": true,
+            "xml": true
+          }
+        },
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false,
+        "browserVersion": "156.0.4314.50"
+      },
+      "nativeProof": {
+        "actualLiblsl": "1.17.7",
+        "profiles": {
+          "float32": {
+            "originalFirst": 16777216,
+            "sampleCount": 3,
+            "nativeRows": 12,
+            "originalTimestamps": true,
+            "ownedCleanup": true
+          },
+          "double64": {
+            "originalFirst": 16777217,
+            "sampleCount": 3,
+            "nativeRows": 12,
+            "originalTimestamps": true,
+            "ownedCleanup": true
+          },
+          "string": {
+            "originalFirst": "",
+            "sampleCount": 6,
+            "nativeRows": 1,
+            "originalTimestamps": true,
+            "ownedCleanup": true
+          },
+          "int32": {
+            "originalFirst": 0,
+            "sampleCount": 6,
+            "nativeRows": 1,
+            "originalTimestamps": true,
+            "ownedCleanup": true
+          }
+        },
+        "physicalHardware": false,
+        "vendorSdkLoaded": false
+      },
+      "offlineProof": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "proof": {
+          "authenticatedWorkerHttp": true,
+          "bothNativeFloatFormats": true,
+          "mixedMotionRows": true,
+          "allNativeRowsAndXml": true,
+          "originalTimestamps": true,
+          "canonicalWireOnly": true,
+          "optionalBackendsInstalled": 0,
+          "physicalHardware": false,
+          "authenticatedMarkerWorkerHttp": true,
+          "opaqueStringAndInt32": true,
+          "emptyZeroHeldUnicodeNulPreserved": true
+        }
+      },
+      "finalScopeAudit": "packages/health-codec/evidence/audits/smarting-final-audit.json"
+    },
+    "recordings": {
+      "status": "existing-canonical-standard-routes-interop-verified",
+      "audit": "packages/health-codec/evidence/audits/smarting-step2-audit.json",
+      "contracts": {
+        "implementation": "Existing canonical health-codec/files/edf-device,files/edf andfiles/xdf;no new SMARTING-specific parser/file format",
+        "bdf": {
+          "common": "edfDevice with format:bdf and explicit signalIndex/label mapping;finite shared record cursor and typed generic getters",
+          "raw": "Original signed24 digital counts/all record rows/header bytes,unequal rates and native prefilter/calibration/record-time/TAL declarations. Optional physical values use only explicit file affine calibration.",
+          "markers": "Standard TAL text when actually present;ordinary status words remain native rawdata,no guessed SMARTING status masks or trigger width",
+          "validation": "Original generic reference BDF fixture,counts extrema/rates/rawheader/finite EOF/owned close checked;not vendor recording acceptance"
+        },
+        "xdf": {
+          "reader": "readXdf with explicit budgets/requireFooters policy,existing recording worker available",
+          "raw": "Typed heterogeneous native stream samples/string arrays/int64 bigint,original header/footer XML/unknown chunks/clock-offset observations and EOF completeness",
+          "clock": "Original source seconds;missing stamps remain NaN with timestampPresent0,no interpolation/dejitter/correction/UTC/remapping/stream dropping",
+          "validation": "Original generic reference XDF fixture,all native formats/clock observations/missing timestamp mask/completeness checked;not vendor recording acceptance"
+        },
+        "source": "https://support.mbraintrain.com/faq/file-format-data-storage",
+        "conversion": "EDF conversion can reduce precision and alter marker representation/timing;no new converter or lossless claim",
+        "conversionSource": "https://support.mbraintrain.com/can-xdf-or-bdf-files-be-converted-to-edf-format"
+      },
+      "vendorRecordingAcceptance": false
+    },
+    "directContracts": {
+      "nativeSdk": {
+        "status": "access_required",
+        "source": "https://mbraintrain.com/download/",
+        "reason": "Existing public download email form/detailed-guide role checks observed. Exact current C/CLI/architecture/callback/lifetime/error ABI and runtime unavailable;no form submitted or SDK stub claimed."
+      },
+      "radioAndCommands": {
+        "status": "specification_required",
+        "reason": "Reviewed public COM/Bluetooth setup guidance does not supply exact serial/BLE frames,CRC,counters/control commands or callback/lifecycle semantics. No native decoder/commands guessed."
+      },
+      "udpMarkers": {
+        "status": "specification_required",
+        "source": "https://support.mbraintrain.com/what-type-of-triggers/markers-can-i-record-with-eeg-data-from-smarting",
+        "reason": "Vendor identifies UDP use but reviewed source does not supply complete payload/port/endianness/ack schema;no guessed sender/default endpoint."
+      },
+      "storedVendorStatus": {
+        "status": "specification_required",
+        "source": "https://support.mbraintrain.com/faq/file-format-data-storage",
+        "reason": "Containers specified,but actual model/version status bits,loss counters,fill provenance and capture-clock semantics not independently specified. Standard readers retain all raw rows/chunks."
+      },
+      "lossInterpretation": {
+        "status": "explicit_limit",
+        "source": "https://support.mbraintrain.com/faq/data-loss-monitoring",
+        "reason": "Vendor describes Android repeated-last-sample filling and app counters. Duplicated values/flatlines alone do not establish lost count or validity mask;all repeats retained,not inferred as loss."
+      }
+    },
+    "completedAt": "2026-10-31",
+    "finalAudit": {
+      "status": "implemented-selected-direct-baseline",
+      "guide": "packages/health-codec/docs/eeg/SMARTING-AUDIT.md",
+      "audit": "packages/health-codec/evidence/audits/smarting-final-audit.json",
+      "routes": [
+        {
+          "id": "numeric-lsl",
+          "coreEntries": [
+            "health-codec/local/smarting"
+          ],
+          "nodeEntries": [
+            "health-codec-node/smarting"
+          ],
+          "access": [
+            "smartingLslSourceDevice",
+            "smartingLslDevice",
+            "getProfile",
+            "conditional getEeg/getGyroscope/getAccelerometer/getMagnetometer",
+            ".api.connection()"
+          ],
+          "data": "Host-observed full native row pins,Float32/Float64 arrays,explicit role/unit/axes mapping and all unmapped raw/profile rows;unknown native units retained",
+          "clock": "Original source Float64 seconds including repeats/regressions;no UTC/clock correction/100Hz reconstruction",
+          "resourceOwner": "Existing checked-profile single-use claim,shared snapshots/pull cursor and optional isolated liblsl host"
+        },
+        {
+          "id": "marker-lsl",
+          "coreEntries": [
+            "health-codec/local/smarting"
+          ],
+          "nodeEntries": [
+            "health-codec-node/smarting"
+          ],
+          "access": [
+            "smartingLslMarkerSourceDevice",
+            "smartingLslMarkerDevice",
+            "getEvents",
+            "smartingLslEvents",
+            ".api.connection()"
+          ],
+          "data": "One explicitly pinned irregular Markers row,string vendor example or opt-in int32 interoperability;all empty/zero/held/Unicode/NUL/signed-extreme codes and native XML preserved,precise code/raw types",
+          "clock": "Original independent marker source seconds;selected publisher is not assumed headset origin or EEG clock",
+          "resourceOwner": "Same canonical cross-profile/pull/native owner,event cap fails visibly,no truncation/replay/extra queue"
+        },
+        {
+          "id": "bdf",
+          "coreEntries": [
+            "health-codec/files/edf",
+            "health-codec/files/edf-device"
+          ],
+          "nodeEntries": [],
+          "access": [
+            "openEdf",
+            "edfDevice format:bdf",
+            "explicit index/label common mapping",
+            "standard TAL events if present"
+          ],
+          "data": "Existing canonical reader,original signed24 counts/all raw rows/header declarations,unequal rates and optional file affine calibration;not a SMARTING status-bit parser",
+          "clock": "Original local date/time claims and record/TAL sample timing;no guessed timezone/source clock",
+          "resourceOwner": "Existing bounded lazy EDF/BDF reader and finite owned-file common lifetime"
+        },
+        {
+          "id": "xdf",
+          "coreEntries": [
+            "health-codec/files/xdf"
+          ],
+          "nodeEntries": [],
+          "access": [
+            "readXdf",
+            "existing recording worker"
+          ],
+          "data": "Existing canonical typed native stream chunks/XML/opaque strings/Int64/unknown chunks and footer completeness;no duplicate brand parser",
+          "clock": "Original stream clocks,missing timestamp masks and clock-offset observations;no interpolation/dejitter/automatic synchronization",
+          "resourceOwner": "Existing bounded lazy chunk parser/recording worker with caller-selected budgets and footer policy"
+        }
+      ],
+      "models": [
+        {
+          "id": "classic",
+          "source": "https://mbraintrain.com/download/",
+          "advertised": "Separate classic streamer/SDK listings;legacy support descriptions",
+          "boundary": "No current SDK/radio ABI,montage or global publisher format inferred",
+          "acceptance": "not-physically-accepted"
+        },
+        {
+          "id": "s",
+          "source": "https://mbraintrain.com/smarting-s/",
+          "advertised": "16EEG,250/500Hz,accelerometer,PC workflow",
+          "boundary": "Product width/Bluetooth generation not used as packet or outlet schema",
+          "acceptance": "not-physically-accepted"
+        },
+        {
+          "id": "pro",
+          "source": "https://mbraintrain.com/smarting-pro-32/",
+          "advertised": "32channel line,up to1000Hz wireless and2000Hz on-device,motion and configurable modes",
+          "boundary": "Actual rows/ExG/rate/source processing explicitly pinned,not inferred from advertised maxima",
+          "acceptance": "not-physically-accepted"
+        },
+        {
+          "id": "prox",
+          "source": "https://mbraintrain.com/smarting-pro-x/",
+          "advertised": "64channel line,up to1000Hz wireless and4000Hz on-device,configurable bipolar rows/motion",
+          "boundary": "No extra8channels added to advertised total,no assumption of raw/cleaned identical outlets",
+          "acceptance": "not-physically-accepted"
+        },
+        {
+          "id": "smartfones",
+          "source": "https://mbraintrain.com/smartfones-eeg-headset/",
+          "advertised": "11positions with compatible S/PRO/PROX amplifiers",
+          "boundary": "Headgear not independent Bluetooth/SDK endpoint or automatic11row outlet",
+          "acceptance": "not-physically-accepted"
+        },
+        {
+          "id": "spectra",
+          "source": "https://mbraintrain.com/smarting-spectra-hyperscanning/",
+          "advertised": "Multi-person16channel platform plus software path with PRO/PROX",
+          "boundary": "One product name does not select a width/shared clock/automatic synchronization",
+          "acceptance": "not-physically-accepted"
+        }
+      ],
+      "dispositions": [
+        {
+          "id": "selected-data",
+          "status": "implemented",
+          "reason": "Host-pinned numeric/marker LSL and standard BDF/XDF container paths implemented with concrete typed raw/common access;not universal device schemas.",
+          "nextRequirement": "Physical exact model/runtime/processing/calibration/clock/throughput acceptance priority1,last.",
+          "sources": [
+            "https://mbraintrain.com/download/",
+            "https://support.mbraintrain.com/faq/file-format-data-storage"
+          ]
+        },
+        {
+          "id": "native-sdk",
+          "status": "access_required",
+          "reason": "Current listing has SDK email form and detailed-guide role checks;exact C/CLI/architecture/callback/error/lifetime ABI and runtime unavailable for review,no placeholder binding.",
+          "nextRequirement": "Authorized exact versioned declarations/runtime and permitted use before optional isolated direct binding.",
+          "sources": [
+            "https://mbraintrain.com/download/"
+          ]
+        },
+        {
+          "id": "radio-frames",
+          "status": "specification_required",
+          "reason": "Pairing/Bluetooth/COM product descriptions do not define packets,CRC,counters,sensor layout or hardware commands.",
+          "nextRequirement": "Exact selected model/radio frame/control/lifecycle schema and reference vectors.",
+          "sources": [
+            "https://mbraintrain.com/smarting-s/",
+            "https://mbraintrain.com/smarting-pro-x/",
+            "https://mbraintrain.com/download/"
+          ]
+        },
+        {
+          "id": "udp-ttl-utc",
+          "status": "specification_required",
+          "reason": "Vendor capability names do not provide complete UDP payload/port/endianness/acknowledgement,TTL bit semantics or UTC API;no guessed sender.",
+          "nextRequirement": "Versioned usable command/payload/timing contracts with fixtures and explicit owned transport setup.",
+          "sources": [
+            "https://support.mbraintrain.com/faq/types-of-triggers"
+          ]
+        },
+        {
+          "id": "stored-vendor-status",
+          "status": "specification_required",
+          "reason": "Container standards known,but model/version-specific stored status/loss/fill/capture-clock fields are not independently specified. Raw rows/chunks remain accessible.",
+          "nextRequirement": "Exact vendor version/schema/deidentified fixture before interpreting status/loss/clock fields.",
+          "sources": [
+            "https://support.mbraintrain.com/faq/file-format-data-storage",
+            "https://support.mbraintrain.com/faq/data-loss-monitoring"
+          ]
+        },
+        {
+          "id": "vendor-management",
+          "status": "specification_required",
+          "reason": "Battery/impedance/configuration/acquisition/storage/transfer/log APIs lack reviewed native methods/output/lifetime contracts;raw profile rows are not interpreted by guess.",
+          "nextRequirement": "Exact SDK/control schemas and accepted fixtures;no automatic storage formatting or hardware control.",
+          "sources": [
+            "https://mbraintrain.com/download/"
+          ]
+        },
+        {
+          "id": "standard-files",
+          "status": "separate_existing_route",
+          "reason": "Existing EDF/BDF/XDF standards have one canonical implementation,explicit mapping and all raw native data retained. Synthetic standard fixtures are not vendor recording acceptance.",
+          "nextRequirement": "Validate actual vendor/model/version exports in priority1;maintain native counts/metadata/masks.",
+          "sources": [
+            "https://support.mbraintrain.com/faq/file-format-data-storage"
+          ]
+        },
+        {
+          "id": "loss-processing-clock",
+          "status": "explicit_limit",
+          "reason": "Vendor repeated-last-sample behavior/app counters and ASR capabilities do not justify inferred filled-sample masks,loss counts,source-processing reversal or clock correction.",
+          "nextRequirement": "Preserve original values/times and require explicit source evidence for additional interpretation.",
+          "sources": [
+            "https://support.mbraintrain.com/faq/data-loss-monitoring",
+            "https://mbraintrain.com/smarting-pro-32/",
+            "https://mbraintrain.com/smarting-pro-x/"
+          ]
+        },
+        {
+          "id": "model-acceptance",
+          "status": "explicit_limit",
+          "reason": "Classic/S/PRO/PROX/Smartfones/Spectra names and advertised capabilities are not observed outlet maps or physical compatibility proof.",
+          "nextRequirement": "Actual chosen model/firmware/runtime/OS/metadata/units/calibration/processing/clock/loss/sustained throughput checks priority1,last.",
+          "sources": [
+            "https://mbraintrain.com/smarting-s/",
+            "https://mbraintrain.com/smarting-pro-32/",
+            "https://mbraintrain.com/smarting-pro-x/",
+            "https://mbraintrain.com/smartfones-eeg-headset/",
+            "https://mbraintrain.com/smarting-spectra-hyperscanning/"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mbraintrain.com/smarting-s/",
+          "file": "final-0.html",
+          "bytes": 71729,
+          "sha256": "cf451bd9415aecf0d855d29b951eb8019c1d0240b609a09ccbda38c5e17a7c45",
+          "redistributed": false
+        },
+        {
+          "url": "https://mbraintrain.com/smarting-pro-32/",
+          "file": "final-1.html",
+          "bytes": 89105,
+          "sha256": "a86169fee188a9570341fdf30fd7ca5d26a4cd89579890499729598c7357296b",
+          "redistributed": false
+        },
+        {
+          "url": "https://mbraintrain.com/smarting-pro-x/",
+          "file": "final-2.html",
+          "bytes": 74930,
+          "sha256": "4cb4ed70ad6d97deeb7c1c723b586d9833df8f9c4061f823c2e97ee0cbae6e6d",
+          "redistributed": false
+        },
+        {
+          "url": "https://mbraintrain.com/smartfones-eeg-headset/",
+          "file": "final-3.html",
+          "bytes": 65332,
+          "sha256": "97c0959e38cf9db3e4c83f7b0de99d69caca7698216d697039bc8ed8a212c97b",
+          "redistributed": false
+        },
+        {
+          "url": "https://mbraintrain.com/smarting-spectra-hyperscanning/",
+          "file": "final-4.html",
+          "bytes": 71363,
+          "sha256": "2d61054523d98fdb387887c922e5df51904932f830c6572ccec9734ff6683bc2",
+          "redistributed": false
+        },
+        {
+          "url": "https://mbraintrain.com/download/",
+          "file": "final-5.html",
+          "bytes": 94172,
+          "sha256": "6be48deb87a705e605d71129a0587cfcb3966d5e8b50cb0b90a15a1637c9d733",
+          "redistributed": false
+        }
+      ],
+      "metadataFix": {
+        "issue": "Native reader uses channel name when label absent,but SMARTING checked label only;contradictory gateway name metadata could escape the row/XML cross-check.",
+        "implemented": "Numeric and marker optional known fields now include name;when label absent,name must match pinned descriptor label. Duplicate known names fail;explicit label wins when both present,original XML retained.",
+        "limits": "Empty/malformed known labels and strict namespace/attribute/entity ambiguities remain rejected,not a universal arbitrary-XML profile.",
+        "proof": "Two new core adversarial/readiness/close regressions,all4actual native Cformats use name-only channel XML with explicit assertion,and real browser checks all4formats plus contradictory name refusal."
+      },
+      "validation": {
+        "coreChecks": 28,
+        "nodeChecks": 4,
+        "actualNativeLiblslFormats": 4,
+        "browserModuleWorker": 1,
+        "offlineTwoPackageInstall": 1,
+        "sourceRouteScopeAudit": 1,
+        "totalFocusedChecks": 39,
+        "strictCoreAndNodeConsumerHints": "passed",
+        "packagePointers": "passed",
+        "credentialArtifactBoundary": "passed",
+        "vendorSdkLoaded": false,
+        "vendorCodeExecuted": false,
+        "optionalBackendsBundled": false,
+        "vendorRecordingUsed": false,
+        "physicalHardware": false,
+        "fullSuiteRerun": false,
+        "corePackageFiles": 2009,
+        "nodePackageFiles": 371,
+        "integrationFolders": 146,
+        "inertCoreImports": 203,
+        "hardwareSelectors": 23,
+        "nativeBoardProfiles": 42
+      },
+      "browserProof": {
+        "actualModuleWorker": true,
+        "outputs": {
+          "float32": {
+            "first": 16777216,
+            "rows": 12,
+            "nameMetadata": true,
+            "originalClock": true,
+            "float64": false
+          },
+          "double64": {
+            "first": 16777217,
+            "rows": 12,
+            "nameMetadata": true,
+            "originalClock": true,
+            "float64": true
+          },
+          "string": {
+            "first": "",
+            "rows": 1,
+            "nameMetadata": true,
+            "originalClock": true,
+            "codes": [
+              "",
+              "0",
+              "0",
+              " 01 ",
+              "\u03b1\u0000\ud83d\ude42",
+              "{\"x\":1}"
+            ]
+          },
+          "int32": {
+            "first": 0,
+            "rows": 1,
+            "nameMetadata": true,
+            "originalClock": true,
+            "codes": [
+              0,
+              16777217,
+              -2147483648,
+              2147483647,
+              9,
+              9
+            ]
+          }
+        },
+        "contradictoryNameRejected": true,
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false,
+        "browserVersion": "156.0.4314.50"
+      },
+      "nativeProof": {
+        "actualLiblsl": "1.17.7",
+        "profiles": {
+          "float32": {
+            "originalFirst": 16777216,
+            "sampleCount": 3,
+            "nativeRows": 12,
+            "originalTimestamps": true,
+            "ownedCleanup": true,
+            "nativeChannelNameVerified": true
+          },
+          "double64": {
+            "originalFirst": 16777217,
+            "sampleCount": 3,
+            "nativeRows": 12,
+            "originalTimestamps": true,
+            "ownedCleanup": true,
+            "nativeChannelNameVerified": true
+          },
+          "string": {
+            "originalFirst": "",
+            "sampleCount": 6,
+            "nativeRows": 1,
+            "originalTimestamps": true,
+            "ownedCleanup": true,
+            "nativeChannelNameVerified": true
+          },
+          "int32": {
+            "originalFirst": 0,
+            "sampleCount": 6,
+            "nativeRows": 1,
+            "originalTimestamps": true,
+            "ownedCleanup": true,
+            "nativeChannelNameVerified": true
+          }
+        },
+        "physicalHardware": false,
+        "vendorSdkLoaded": false
+      },
+      "offlineProof": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "proof": {
+          "authenticatedWorkerHttp": true,
+          "bothNativeFloatFormats": true,
+          "mixedMotionRows": true,
+          "allNativeRowsAndXml": true,
+          "originalTimestamps": true,
+          "canonicalWireOnly": true,
+          "optionalBackendsInstalled": 0,
+          "physicalHardware": false,
+          "authenticatedMarkerWorkerHttp": true,
+          "opaqueStringAndInt32": true,
+          "emptyZeroHeldUnicodeNulPreserved": true
+        }
+      }
+    }
+  },
+  "markersAndRecordings": {
+    "audit": "evidence/audits/smarting-step2-audit.json",
+    "guide": "docs/eeg/SMARTING-MARKERS-RECORDINGS.md",
+    "contract": {
+      "coreEntry": "health-codec/local/smarting",
+      "nativeEntry": "health-codec-node/smarting",
+      "coreFactory": "smartingLslMarkerSourceDevice",
+      "nodeFactory": "smartingLslMarkerDevice",
+      "helper": "smartingLslEvents",
+      "pins": "Exact observed UID/sourceId/name/typeMarkers/0Hz/string-or-int32/singlechannel:0/native label/unit;strict original XML and optional native row metadata,not authenticated headset/wearer",
+      "vendorScope": "Classic functional MATLAB example specifies one irregular cf_string Markers stream with arbitrary name;prose differs,so actual observed pins authoritative. Int32 is explicit interoperability,not blanket vendor acceptance. Selected publisher may be experiment software.",
+      "events": "Canonical HealthEvent per native sample,precise string/number code hints,original source seconds/clockId,opaque codes:no trim/JSON/number parsing/translation/edge filtering/deduplication. Empty/zero/held/Unicode/NUL/all signed int32 codes retained.",
+      "raw": "Owned original string array or Int32Array,Float64 timestamps with repeats/regressions,full checked descriptor/XML and native queue evidence. No source UTC or measured loss invented.",
+      "capabilities": "Only getEvents/streams.events on marker handle;concrete native inlet tools remain .api.connection(). Numeric outlets retain separate clocks/cursors.",
+      "bounds": {
+        "maxEventsDefault": 4096,
+        "maxEventsMax": 65536,
+        "samplesDefault": 4096,
+        "samplesMax": 65536,
+        "valuesDefault": 262144,
+        "valuesMax": 1048576,
+        "retainedBytesDefault": 8388608,
+        "retainedBytesMax": 67108864,
+        "xmlCharactersMax": 32768,
+        "backingAndOutputChargedSeparately": true,
+        "overflow": "Failure before publication;native pull may already consume batch,no truncation or automatic replay",
+        "nativeUtf8Budget": "Existing liblsl1MiB batch limit remains independent of JS UTF16 snapshot cap",
+        "callerHistoryOsNativeQueuesBounded": false
+      },
+      "ownership": "Existing canonical cross-profile claim/shared pull owner,abort/late-ready/close receipts and optional existing isolated liblsl host;no new backend/queue/globalpoller/per-event worker messages",
+      "node": "Numeric/marker definitions share one inert native registration helper;host-fixed UID/source/options,empty remote setup,no DSP or hardware commands",
+      "wire": "Existing canonical health wire v1,authenticated acquisition worker HTTP/socket;no new application format"
+    },
+    "recordings": {
+      "implementation": "Existing canonical health-codec/files/edf-device,files/edf andfiles/xdf;no new SMARTING-specific parser/file format",
+      "bdf": {
+        "common": "edfDevice with format:bdf and explicit signalIndex/label mapping;finite shared record cursor and typed generic getters",
+        "raw": "Original signed24 digital counts/all record rows/header bytes,unequal rates and native prefilter/calibration/record-time/TAL declarations. Optional physical values use only explicit file affine calibration.",
+        "markers": "Standard TAL text when actually present;ordinary status words remain native rawdata,no guessed SMARTING status masks or trigger width",
+        "validation": "Original generic reference BDF fixture,counts extrema/rates/rawheader/finite EOF/owned close checked;not vendor recording acceptance"
+      },
+      "xdf": {
+        "reader": "readXdf with explicit budgets/requireFooters policy,existing recording worker available",
+        "raw": "Typed heterogeneous native stream samples/string arrays/int64 bigint,original header/footer XML/unknown chunks/clock-offset observations and EOF completeness",
+        "clock": "Original source seconds;missing stamps remain NaN with timestampPresent0,no interpolation/dejitter/correction/UTC/remapping/stream dropping",
+        "validation": "Original generic reference XDF fixture,all native formats/clock observations/missing timestamp mask/completeness checked;not vendor recording acceptance"
+      },
+      "source": "https://support.mbraintrain.com/faq/file-format-data-storage",
+      "conversion": "EDF conversion can reduce precision and alter marker representation/timing;no new converter or lossless claim",
+      "conversionSource": "https://support.mbraintrain.com/can-xdf-or-bdf-files-be-converted-to-edf-format"
+    },
+    "directContracts": {
+      "nativeSdk": {
+        "status": "access_required",
+        "source": "https://mbraintrain.com/download/",
+        "reason": "Existing public download email form/detailed-guide role checks observed. Exact current C/CLI/architecture/callback/lifetime/error ABI and runtime unavailable;no form submitted or SDK stub claimed."
+      },
+      "radioAndCommands": {
+        "status": "specification_required",
+        "reason": "Reviewed public COM/Bluetooth setup guidance does not supply exact serial/BLE frames,CRC,counters/control commands or callback/lifecycle semantics. No native decoder/commands guessed."
+      },
+      "udpMarkers": {
+        "status": "specification_required",
+        "source": "https://support.mbraintrain.com/what-type-of-triggers/markers-can-i-record-with-eeg-data-from-smarting",
+        "reason": "Vendor identifies UDP use but reviewed source does not supply complete payload/port/endianness/ack schema;no guessed sender/default endpoint."
+      },
+      "storedVendorStatus": {
+        "status": "specification_required",
+        "source": "https://support.mbraintrain.com/faq/file-format-data-storage",
+        "reason": "Containers specified,but actual model/version status bits,loss counters,fill provenance and capture-clock semantics not independently specified. Standard readers retain all raw rows/chunks."
+      },
+      "lossInterpretation": {
+        "status": "explicit_limit",
+        "source": "https://support.mbraintrain.com/faq/data-loss-monitoring",
+        "reason": "Vendor describes Android repeated-last-sample filling and app counters. Duplicated values/flatlines alone do not establish lost count or validity mask;all repeats retained,not inferred as loss."
+      }
+    },
+    "validation": {
+      "coreMarkerChecks": 11,
+      "coreNumericRegressions": 13,
+      "existingCanonicalRecordingInterop": 2,
+      "nodeMarkerAndNumericWorkerChecks": 4,
+      "actualNativeLiblslFormats": 4,
+      "browserModuleWorker": 1,
+      "offlineTwoPackageInstall": 1,
+      "totalFocusedChecks": 36,
+      "strictCoreAndNodeConsumerHints": "passed",
+      "packagePointers": "passed",
+      "credentialArtifactBoundary": "passed",
+      "optionalBackendsBundled": false,
+      "vendorCodeExecuted": false,
+      "vendorSdkLoaded": false,
+      "physicalHardware": false,
+      "vendorRecordingUsed": false,
+      "fullSuiteRerun": false,
+      "corePackageFiles": 2007,
+      "nodePackageFiles": 371,
+      "integrationFolders": 146,
+      "inertCoreImports": 203,
+      "hardwareSelectors": 23,
+      "nativeBoardProfiles": 42
+    },
+    "browserProof": {
+      "actualModuleWorker": true,
+      "outputs": {
+        "string": {
+          "codes": [
+            "",
+            "0",
+            "0",
+            " 01 ",
+            "\u03b1\u0000\ud83d\ude42",
+            "{\"x\":1}"
+          ],
+          "timestamps": [
+            15.5,
+            15.25,
+            15.25,
+            14,
+            14,
+            14
+          ],
+          "rawType": true,
+          "xml": true
+        },
+        "int32": {
+          "codes": [
+            0,
+            16777217,
+            -2147483648,
+            2147483647,
+            9,
+            9
+          ],
+          "timestamps": [
+            15.5,
+            15.25,
+            15.25,
+            14,
+            14,
+            14
+          ],
+          "rawType": true,
+          "xml": true
+        }
+      },
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.50"
+    },
+    "nativeLslProof": {
+      "actualLiblsl": "1.17.7",
+      "profiles": {
+        "float32": {
+          "originalFirst": 16777216,
+          "sampleCount": 3,
+          "nativeRows": 12,
+          "originalTimestamps": true,
+          "ownedCleanup": true
+        },
+        "double64": {
+          "originalFirst": 16777217,
+          "sampleCount": 3,
+          "nativeRows": 12,
+          "originalTimestamps": true,
+          "ownedCleanup": true
+        },
+        "string": {
+          "originalFirst": "",
+          "sampleCount": 6,
+          "nativeRows": 1,
+          "originalTimestamps": true,
+          "ownedCleanup": true
+        },
+        "int32": {
+          "originalFirst": 0,
+          "sampleCount": 6,
+          "nativeRows": 1,
+          "originalTimestamps": true,
+          "ownedCleanup": true
+        }
+      },
+      "physicalHardware": false,
+      "vendorSdkLoaded": false
+    },
+    "installedPackageProof": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "authenticatedWorkerHttp": true,
+        "bothNativeFloatFormats": true,
+        "mixedMotionRows": true,
+        "allNativeRowsAndXml": true,
+        "originalTimestamps": true,
+        "canonicalWireOnly": true,
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false,
+        "authenticatedMarkerWorkerHttp": true,
+        "opaqueStringAndInt32": true,
+        "emptyZeroHeldUnicodeNulPreserved": true
+      }
+    }
+  },
+  "historicalNumericStep1Validation": {
+    "coreSmartingChecks": 13,
+    "affectedExistingProfileRegressions": 78,
+    "nodeWorkerHttpAndInertRegistration": 2,
+    "actualLiblslNativeFormats": 2,
+    "browserModuleWorker": 1,
+    "offlineTwoPackageInstall": 1,
+    "totalFocusedChecks": 97,
+    "strictCoreAndNodeConsumerHints": "passed",
+    "packagePointers": "passed",
+    "credentialArtifactBoundary": "passed",
+    "vendorSdkLoaded": false,
+    "vendorCodeExecuted": false,
+    "optionalBackendsBundled": false,
+    "physicalHardware": false,
+    "fullSuiteRerun": false,
+    "corePackageFiles": 2004,
+    "nodePackageFiles": 371,
+    "integrationFolders": 146,
+    "inertCoreImports": 203,
+    "hardwareSelectors": 23,
+    "nativeBoardProfiles": 42
+  },
+  "currentAudit": "evidence/audits/smarting-final-audit.json",
+  "evidenceScopes": "Top-level numeric contract/browserProof/nativeLslProof retain numeric step1 scope;markersAndRecordings retains step2. currentAudit/finalAudit and installedPackageProof are final selected baseline evidence. Historical numeric/marker proof counts stay in directWork increments.",
+  "finalAudit": {
+    "status": "implemented-selected-direct-baseline",
+    "guide": "packages/health-codec/docs/eeg/SMARTING-AUDIT.md",
+    "audit": "packages/health-codec/evidence/audits/smarting-final-audit.json",
+    "routes": [
+      {
+        "id": "numeric-lsl",
+        "coreEntries": [
+          "health-codec/local/smarting"
+        ],
+        "nodeEntries": [
+          "health-codec-node/smarting"
+        ],
+        "access": [
+          "smartingLslSourceDevice",
+          "smartingLslDevice",
+          "getProfile",
+          "conditional getEeg/getGyroscope/getAccelerometer/getMagnetometer",
+          ".api.connection()"
+        ],
+        "data": "Host-observed full native row pins,Float32/Float64 arrays,explicit role/unit/axes mapping and all unmapped raw/profile rows;unknown native units retained",
+        "clock": "Original source Float64 seconds including repeats/regressions;no UTC/clock correction/100Hz reconstruction",
+        "resourceOwner": "Existing checked-profile single-use claim,shared snapshots/pull cursor and optional isolated liblsl host"
+      },
+      {
+        "id": "marker-lsl",
+        "coreEntries": [
+          "health-codec/local/smarting"
+        ],
+        "nodeEntries": [
+          "health-codec-node/smarting"
+        ],
+        "access": [
+          "smartingLslMarkerSourceDevice",
+          "smartingLslMarkerDevice",
+          "getEvents",
+          "smartingLslEvents",
+          ".api.connection()"
+        ],
+        "data": "One explicitly pinned irregular Markers row,string vendor example or opt-in int32 interoperability;all empty/zero/held/Unicode/NUL/signed-extreme codes and native XML preserved,precise code/raw types",
+        "clock": "Original independent marker source seconds;selected publisher is not assumed headset origin or EEG clock",
+        "resourceOwner": "Same canonical cross-profile/pull/native owner,event cap fails visibly,no truncation/replay/extra queue"
+      },
+      {
+        "id": "bdf",
+        "coreEntries": [
+          "health-codec/files/edf",
+          "health-codec/files/edf-device"
+        ],
+        "nodeEntries": [],
+        "access": [
+          "openEdf",
+          "edfDevice format:bdf",
+          "explicit index/label common mapping",
+          "standard TAL events if present"
+        ],
+        "data": "Existing canonical reader,original signed24 counts/all raw rows/header declarations,unequal rates and optional file affine calibration;not a SMARTING status-bit parser",
+        "clock": "Original local date/time claims and record/TAL sample timing;no guessed timezone/source clock",
+        "resourceOwner": "Existing bounded lazy EDF/BDF reader and finite owned-file common lifetime"
+      },
+      {
+        "id": "xdf",
+        "coreEntries": [
+          "health-codec/files/xdf"
+        ],
+        "nodeEntries": [],
+        "access": [
+          "readXdf",
+          "existing recording worker"
+        ],
+        "data": "Existing canonical typed native stream chunks/XML/opaque strings/Int64/unknown chunks and footer completeness;no duplicate brand parser",
+        "clock": "Original stream clocks,missing timestamp masks and clock-offset observations;no interpolation/dejitter/automatic synchronization",
+        "resourceOwner": "Existing bounded lazy chunk parser/recording worker with caller-selected budgets and footer policy"
+      }
+    ],
+    "models": [
+      {
+        "id": "classic",
+        "source": "https://mbraintrain.com/download/",
+        "advertised": "Separate classic streamer/SDK listings;legacy support descriptions",
+        "boundary": "No current SDK/radio ABI,montage or global publisher format inferred",
+        "acceptance": "not-physically-accepted"
+      },
+      {
+        "id": "s",
+        "source": "https://mbraintrain.com/smarting-s/",
+        "advertised": "16EEG,250/500Hz,accelerometer,PC workflow",
+        "boundary": "Product width/Bluetooth generation not used as packet or outlet schema",
+        "acceptance": "not-physically-accepted"
+      },
+      {
+        "id": "pro",
+        "source": "https://mbraintrain.com/smarting-pro-32/",
+        "advertised": "32channel line,up to1000Hz wireless and2000Hz on-device,motion and configurable modes",
+        "boundary": "Actual rows/ExG/rate/source processing explicitly pinned,not inferred from advertised maxima",
+        "acceptance": "not-physically-accepted"
+      },
+      {
+        "id": "prox",
+        "source": "https://mbraintrain.com/smarting-pro-x/",
+        "advertised": "64channel line,up to1000Hz wireless and4000Hz on-device,configurable bipolar rows/motion",
+        "boundary": "No extra8channels added to advertised total,no assumption of raw/cleaned identical outlets",
+        "acceptance": "not-physically-accepted"
+      },
+      {
+        "id": "smartfones",
+        "source": "https://mbraintrain.com/smartfones-eeg-headset/",
+        "advertised": "11positions with compatible S/PRO/PROX amplifiers",
+        "boundary": "Headgear not independent Bluetooth/SDK endpoint or automatic11row outlet",
+        "acceptance": "not-physically-accepted"
+      },
+      {
+        "id": "spectra",
+        "source": "https://mbraintrain.com/smarting-spectra-hyperscanning/",
+        "advertised": "Multi-person16channel platform plus software path with PRO/PROX",
+        "boundary": "One product name does not select a width/shared clock/automatic synchronization",
+        "acceptance": "not-physically-accepted"
+      }
+    ],
+    "dispositions": [
+      {
+        "id": "selected-data",
+        "status": "implemented",
+        "reason": "Host-pinned numeric/marker LSL and standard BDF/XDF container paths implemented with concrete typed raw/common access;not universal device schemas.",
+        "nextRequirement": "Physical exact model/runtime/processing/calibration/clock/throughput acceptance priority1,last.",
+        "sources": [
+          "https://mbraintrain.com/download/",
+          "https://support.mbraintrain.com/faq/file-format-data-storage"
+        ]
+      },
+      {
+        "id": "native-sdk",
+        "status": "access_required",
+        "reason": "Current listing has SDK email form and detailed-guide role checks;exact C/CLI/architecture/callback/error/lifetime ABI and runtime unavailable for review,no placeholder binding.",
+        "nextRequirement": "Authorized exact versioned declarations/runtime and permitted use before optional isolated direct binding.",
+        "sources": [
+          "https://mbraintrain.com/download/"
+        ]
+      },
+      {
+        "id": "radio-frames",
+        "status": "specification_required",
+        "reason": "Pairing/Bluetooth/COM product descriptions do not define packets,CRC,counters,sensor layout or hardware commands.",
+        "nextRequirement": "Exact selected model/radio frame/control/lifecycle schema and reference vectors.",
+        "sources": [
+          "https://mbraintrain.com/smarting-s/",
+          "https://mbraintrain.com/smarting-pro-x/",
+          "https://mbraintrain.com/download/"
+        ]
+      },
+      {
+        "id": "udp-ttl-utc",
+        "status": "specification_required",
+        "reason": "Vendor capability names do not provide complete UDP payload/port/endianness/acknowledgement,TTL bit semantics or UTC API;no guessed sender.",
+        "nextRequirement": "Versioned usable command/payload/timing contracts with fixtures and explicit owned transport setup.",
+        "sources": [
+          "https://support.mbraintrain.com/faq/types-of-triggers"
+        ]
+      },
+      {
+        "id": "stored-vendor-status",
+        "status": "specification_required",
+        "reason": "Container standards known,but model/version-specific stored status/loss/fill/capture-clock fields are not independently specified. Raw rows/chunks remain accessible.",
+        "nextRequirement": "Exact vendor version/schema/deidentified fixture before interpreting status/loss/clock fields.",
+        "sources": [
+          "https://support.mbraintrain.com/faq/file-format-data-storage",
+          "https://support.mbraintrain.com/faq/data-loss-monitoring"
+        ]
+      },
+      {
+        "id": "vendor-management",
+        "status": "specification_required",
+        "reason": "Battery/impedance/configuration/acquisition/storage/transfer/log APIs lack reviewed native methods/output/lifetime contracts;raw profile rows are not interpreted by guess.",
+        "nextRequirement": "Exact SDK/control schemas and accepted fixtures;no automatic storage formatting or hardware control.",
+        "sources": [
+          "https://mbraintrain.com/download/"
+        ]
+      },
+      {
+        "id": "standard-files",
+        "status": "separate_existing_route",
+        "reason": "Existing EDF/BDF/XDF standards have one canonical implementation,explicit mapping and all raw native data retained. Synthetic standard fixtures are not vendor recording acceptance.",
+        "nextRequirement": "Validate actual vendor/model/version exports in priority1;maintain native counts/metadata/masks.",
+        "sources": [
+          "https://support.mbraintrain.com/faq/file-format-data-storage"
+        ]
+      },
+      {
+        "id": "loss-processing-clock",
+        "status": "explicit_limit",
+        "reason": "Vendor repeated-last-sample behavior/app counters and ASR capabilities do not justify inferred filled-sample masks,loss counts,source-processing reversal or clock correction.",
+        "nextRequirement": "Preserve original values/times and require explicit source evidence for additional interpretation.",
+        "sources": [
+          "https://support.mbraintrain.com/faq/data-loss-monitoring",
+          "https://mbraintrain.com/smarting-pro-32/",
+          "https://mbraintrain.com/smarting-pro-x/"
+        ]
+      },
+      {
+        "id": "model-acceptance",
+        "status": "explicit_limit",
+        "reason": "Classic/S/PRO/PROX/Smartfones/Spectra names and advertised capabilities are not observed outlet maps or physical compatibility proof.",
+        "nextRequirement": "Actual chosen model/firmware/runtime/OS/metadata/units/calibration/processing/clock/loss/sustained throughput checks priority1,last.",
+        "sources": [
+          "https://mbraintrain.com/smarting-s/",
+          "https://mbraintrain.com/smarting-pro-32/",
+          "https://mbraintrain.com/smarting-pro-x/",
+          "https://mbraintrain.com/smartfones-eeg-headset/",
+          "https://mbraintrain.com/smarting-spectra-hyperscanning/"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://mbraintrain.com/smarting-s/",
+        "file": "final-0.html",
+        "bytes": 71729,
+        "sha256": "cf451bd9415aecf0d855d29b951eb8019c1d0240b609a09ccbda38c5e17a7c45",
+        "redistributed": false
+      },
+      {
+        "url": "https://mbraintrain.com/smarting-pro-32/",
+        "file": "final-1.html",
+        "bytes": 89105,
+        "sha256": "a86169fee188a9570341fdf30fd7ca5d26a4cd89579890499729598c7357296b",
+        "redistributed": false
+      },
+      {
+        "url": "https://mbraintrain.com/smarting-pro-x/",
+        "file": "final-2.html",
+        "bytes": 74930,
+        "sha256": "4cb4ed70ad6d97deeb7c1c723b586d9833df8f9c4061f823c2e97ee0cbae6e6d",
+        "redistributed": false
+      },
+      {
+        "url": "https://mbraintrain.com/smartfones-eeg-headset/",
+        "file": "final-3.html",
+        "bytes": 65332,
+        "sha256": "97c0959e38cf9db3e4c83f7b0de99d69caca7698216d697039bc8ed8a212c97b",
+        "redistributed": false
+      },
+      {
+        "url": "https://mbraintrain.com/smarting-spectra-hyperscanning/",
+        "file": "final-4.html",
+        "bytes": 71363,
+        "sha256": "2d61054523d98fdb387887c922e5df51904932f830c6572ccec9734ff6683bc2",
+        "redistributed": false
+      },
+      {
+        "url": "https://mbraintrain.com/download/",
+        "file": "final-5.html",
+        "bytes": 94172,
+        "sha256": "6be48deb87a705e605d71129a0587cfcb3966d5e8b50cb0b90a15a1637c9d733",
+        "redistributed": false
+      }
+    ],
+    "metadataFix": {
+      "issue": "Native reader uses channel name when label absent,but SMARTING checked label only;contradictory gateway name metadata could escape the row/XML cross-check.",
+      "implemented": "Numeric and marker optional known fields now include name;when label absent,name must match pinned descriptor label. Duplicate known names fail;explicit label wins when both present,original XML retained.",
+      "limits": "Empty/malformed known labels and strict namespace/attribute/entity ambiguities remain rejected,not a universal arbitrary-XML profile.",
+      "proof": "Two new core adversarial/readiness/close regressions,all4actual native Cformats use name-only channel XML with explicit assertion,and real browser checks all4formats plus contradictory name refusal."
+    },
+    "validation": {
+      "coreChecks": 28,
+      "nodeChecks": 4,
+      "actualNativeLiblslFormats": 4,
+      "browserModuleWorker": 1,
+      "offlineTwoPackageInstall": 1,
+      "sourceRouteScopeAudit": 1,
+      "totalFocusedChecks": 39,
+      "strictCoreAndNodeConsumerHints": "passed",
+      "packagePointers": "passed",
+      "credentialArtifactBoundary": "passed",
+      "vendorSdkLoaded": false,
+      "vendorCodeExecuted": false,
+      "optionalBackendsBundled": false,
+      "vendorRecordingUsed": false,
+      "physicalHardware": false,
+      "fullSuiteRerun": false,
+      "corePackageFiles": 2009,
+      "nodePackageFiles": 371,
+      "integrationFolders": 146,
+      "inertCoreImports": 203,
+      "hardwareSelectors": 23,
+      "nativeBoardProfiles": 42
+    },
+    "browserProof": {
+      "actualModuleWorker": true,
+      "outputs": {
+        "float32": {
+          "first": 16777216,
+          "rows": 12,
+          "nameMetadata": true,
+          "originalClock": true,
+          "float64": false
+        },
+        "double64": {
+          "first": 16777217,
+          "rows": 12,
+          "nameMetadata": true,
+          "originalClock": true,
+          "float64": true
+        },
+        "string": {
+          "first": "",
+          "rows": 1,
+          "nameMetadata": true,
+          "originalClock": true,
+          "codes": [
+            "",
+            "0",
+            "0",
+            " 01 ",
+            "\u03b1\u0000\ud83d\ude42",
+            "{\"x\":1}"
+          ]
+        },
+        "int32": {
+          "first": 0,
+          "rows": 1,
+          "nameMetadata": true,
+          "originalClock": true,
+          "codes": [
+            0,
+            16777217,
+            -2147483648,
+            2147483647,
+            9,
+            9
+          ]
+        }
+      },
+      "contradictoryNameRejected": true,
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.50"
+    },
+    "nativeProof": {
+      "actualLiblsl": "1.17.7",
+      "profiles": {
+        "float32": {
+          "originalFirst": 16777216,
+          "sampleCount": 3,
+          "nativeRows": 12,
+          "originalTimestamps": true,
+          "ownedCleanup": true,
+          "nativeChannelNameVerified": true
+        },
+        "double64": {
+          "originalFirst": 16777217,
+          "sampleCount": 3,
+          "nativeRows": 12,
+          "originalTimestamps": true,
+          "ownedCleanup": true,
+          "nativeChannelNameVerified": true
+        },
+        "string": {
+          "originalFirst": "",
+          "sampleCount": 6,
+          "nativeRows": 1,
+          "originalTimestamps": true,
+          "ownedCleanup": true,
+          "nativeChannelNameVerified": true
+        },
+        "int32": {
+          "originalFirst": 0,
+          "sampleCount": 6,
+          "nativeRows": 1,
+          "originalTimestamps": true,
+          "ownedCleanup": true,
+          "nativeChannelNameVerified": true
+        }
+      },
+      "physicalHardware": false,
+      "vendorSdkLoaded": false
+    },
+    "offlineProof": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "authenticatedWorkerHttp": true,
+        "bothNativeFloatFormats": true,
+        "mixedMotionRows": true,
+        "allNativeRowsAndXml": true,
+        "originalTimestamps": true,
+        "canonicalWireOnly": true,
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false,
+        "authenticatedMarkerWorkerHttp": true,
+        "opaqueStringAndInt32": true,
+        "emptyZeroHeldUnicodeNulPreserved": true
+      }
+    }
+  }
+}

@@ -2,21 +2,88 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../HAPTX.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/HAPTX.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected public research ROS2 messages and optional process/server**
 
 Synthetic ROS clients and worker/server checks. Real ROS/driver/glove pending. Proprietary SDK/pneumatic output gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+For the Node ROS 2 host install rclnodejs@2.2.0, source ROS 2 and generate the matching haptx_interfaces.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/HAPTX.md) for the accepted values.
+
+`options` uses `HaptxRosDeviceOptions { host, sourceId, bindings }`.
 
 ~~~js
-import { haptxRosDevice } from "health-codec/local/haptx"
+import { createHealthApi } from 'health-codec/api';
+import { haptxRosDevice } from 'health-codec/local/haptx';
+
+const sensor = haptxRosDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `haptxRosDevice` |
+| --- | --- |
+| Read once | `getEvents()`, `getActivity()`, `getProfile()` |
+| Stream names | `events`, `activity` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[Coverage,ROS records,setup,remote host and remaining access gates](../../../HAPTX.md).
+[Coverage,ROS records,setup,remote host and remaining access gates](../../../docs/haptics/HAPTX.md).
 
 integration.json owns codec/native route and common-handle pointers. ros/types.ts,ros/schema.ts and ros/reader.ts own the pinned research ROS2 boundary;ros/device.ts and ros/device-types.ts own the canonical haptxRosDevice passive common handle. health-codec/local/haptx imports no ROS,SDK,process,network or output backend.
 
@@ -51,7 +118,7 @@ One bounded snapshot owns the full input tree. `data` is its checked typed view 
 
 ## Exact published data
 
-The research package is pinned to [commit7b75c2d4a8bb7d4b0161f771124d390bf11e2731](https://github.com/NU-Haptics-Lab/haptx_interfaces/tree/7b75c2d4a8bb7d4b0161f771124d390bf11e2731). Its six `.msg` files,one `.srv`,and six standard ROS dependencies produce14 record shapes and38 fields. [source.json](../../../src/integrations/haptx/source.json) records source paths,Git blob IDs,reference-text hashes and the standard ROS commits. Builds/checks do not download these sources.
+The research package is pinned to [commit7b75c2d4a8bb7d4b0161f771124d390bf11e2731](https://github.com/NU-Haptics-Lab/haptx_interfaces/tree/7b75c2d4a8bb7d4b0161f771124d390bf11e2731). Its six `.msg` files,one `.srv`,and six standard ROS dependencies produce14 record shapes and38 fields. [source.json](source.json) records source paths,Git blob IDs,reference-text hashes and the standard ROS commits. Builds/checks do not download these sources.
 
 | Record | Expected native fields and limits |
 | --- | --- |
@@ -84,7 +151,7 @@ HaptX's [G1 Rev1.4 feature sheet](https://docs.haptx.com/docs/files/HaptX_Glove_
 
 Before a native binding or actuator publisher can be implemented,we need the authorized SDK/header/version/license contract,actual G1/DK2 compatibility,driver/topic/service inventory,coordinate/time conventions,finite output limits,zero/stop acknowledgment and source-loss behavior. A ROS publish result alone does not confirm device application. JavaScript timers cannot supply native pneumatic stop ownership when a browser/process/network disappears. No generic output function is exposed at this stage.
 
-The research package's `package.xml` leaves its license declaration as TODO. This implementation supplies independent functional types/validation;it redistributes no third-party package implementation,original comments,images or vendor SDK. The standard ROS layouts are independently typed from pinned source definitions. See [NOTICE](../../../src/integrations/haptx/NOTICE).
+The research package's `package.xml` leaves its license declaration as TODO. This implementation supplies independent functional types/validation;it redistributes no third-party package implementation,original comments,images or vendor SDK. The standard ROS layouts are independently typed from pinned source definitions. See [NOTICE](NOTICE).
 
 1. ✅ Public ROS contract audit and pure typed codec.
 2. ✅ Passive common acquisition host with source/topic/frame identity and awaited callbacks.

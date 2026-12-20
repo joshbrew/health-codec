@@ -3,7 +3,7 @@
   "id": "samsung",
   "name": "Samsung Health",
   "kind": "integration",
-  "guide": "../../../SAMSUNG-HISTORY.md",
+  "guide": "../../../docs/wearables/SAMSUNG-HISTORY.md",
   "routes": [
     {
       "kind": "native-history",
@@ -12,7 +12,7 @@
         "history.ts",
         "history-types.ts",
         "source.json",
-        "../../../SAMSUNG-SOURCE.md"
+        "../../../docs/wearables/SAMSUNG-SOURCE.md"
       ],
       "entrypoints": [
         "health-codec/local/samsung"
@@ -24,10 +24,10 @@
       "sources": [
         "../../../../health-codec-wear/core/src/main/java/org/healthcodec/wear/SamsungSensors.kt",
         "live-source.json",
-        "../../../SAMSUNG-LIVE.md",
+        "../../../docs/wearables/SAMSUNG-LIVE.md",
         "running.ts",
         "final-source.json",
-        "../../../SAMSUNG-RUNNING.md"
+        "../../../docs/wearables/SAMSUNG-RUNNING.md"
       ],
       "entrypoints": [
         "health-codec/local/wear",
@@ -38,7 +38,7 @@
       "kind": "native-history",
       "status": "approval-required",
       "sources": [
-        "../../../SAMSUNG-HISTORY.md"
+        "../../../docs/wearables/SAMSUNG-HISTORY.md"
       ],
       "entrypoints": []
     }
@@ -61,12 +61,16 @@
     {
       "name": "samsungHealthDevice",
       "source": "history.ts",
-      "import": "health-codec/local/samsung"
+      "import": "health-codec/local/samsung",
+      "example": {"args": ["input"], "start": "setup", "read": "getSleep(request)"},
+      "usage": {"inputs":{"input":"SamsungHealthOptions { targetUserId, connectionId, bridge, deviceId, originAppIds }"},"query":"{ fromTimeMs, toTimeMs }","reads":["getSleep(request)","getHeartRate(request)","getSteps(request)","getOxygenSaturation(request)","getBloodPressure(request)","getGlucose(request)","getWeight(request)","getNutrition(request)","getBodyComposition(request)","getPower(request)","getSpeed(request)","getActivity(request)","getProfile()"],"api":["close","availability","readAccess","requestReadAccess","historyPage","changesPage","history","changes","beginChanges"]}
     },
     {
       "name": "samsungRunningDevice",
       "source": "running.ts",
-      "import": "health-codec/local/samsung/running"
+      "import": "health-codec/local/samsung/running",
+      "example": {"args": ["client"], "start": "setup", "fields": ["nodeId", "source", "samsungUserProfile"], "inputType": "SamsungRunningSetup", "read": "getActivity()"},
+      "usage": {"streams":["activity"],"commands":["beginRunning","feedCadence(input)","finishRunning","retryExercise"],"api":["connection","stats"],"connection":["stop","read","close"]}
     }
   ]
 }

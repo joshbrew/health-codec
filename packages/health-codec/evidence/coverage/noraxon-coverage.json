@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-26",
+  "integration": "noraxon",
+  "publicCore": "health-codec/local/noraxon",
+  "boundary": "Published MR HTTP v1 direct JS acquisition;licensed/current source,physical hardware and source buffer/CORS/timing/throughput acceptance pending",
+  "source": {
+    "repository": "Noraxon/Noraxon-LSL",
+    "commit": "73823d54fe220bc18f158dced203cc6d6369c99a",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "mr_stream_client.py",
+        "gitBlobSha": "8bf1cbc686ec83d0e126839495a8d8c78ccffe4a",
+        "redistributed": false
+      },
+      {
+        "path": "sample_parse.py",
+        "gitBlobSha": "6efc37ecf6fc182925992283cc495640c769723d",
+        "redistributed": false
+      },
+      {
+        "path": "stream_worker.py",
+        "gitBlobSha": "a4da0f44c4814211bd9822d88648a120984f2ead",
+        "redistributed": false
+      },
+      {
+        "path": "timestamps.py",
+        "gitBlobSha": "81e1097b6889361bbeaa7b2310eb29cbe28fa0f7",
+        "redistributed": false
+      },
+      {
+        "path": "pc_clock.py",
+        "gitBlobSha": "953f24d9f21cac25ee3381a21172ef2c38ef35c1",
+        "redistributed": false
+      },
+      {
+        "path": "lsl_outlets.py",
+        "gitBlobSha": "f204e1f14d0207b4ac82ba8732b5ae002dcac95b",
+        "redistributed": false
+      },
+      {
+        "path": "version.py",
+        "gitBlobSha": "3e91bbd7c282b5d7fe539bab4e969ec04faf24e5",
+        "redistributed": false
+      }
+    ],
+    "unityCandidate": {
+      "repository": "Noraxon/Noraxon-Unity-Plugin",
+      "commit": "97089e5e7878d7e897c8816947778281be130803",
+      "implemented": false,
+      "reason": "Example does not establish full packet schema;minimum prefix,derived quaternion w,coordinate transforms and placeholder frame count"
+    }
+  },
+  "methods": {
+    "getHeaders": "GET /headers",
+    "getSamples": "GET /samples",
+    "enableAll": "GET /enable/all;explicit global control only",
+    "disableAll": "GET /disable/all;explicit global control only;never automatic cleanup"
+  },
+  "data": {
+    "versions": [
+      1,
+      "1"
+    ],
+    "knownLayouts": [
+      "real.*:1 component",
+      "vector3.*:3 components interleaved XYZ"
+    ],
+    "unknownLayouts": "Opaque numeric native reads;no dimension/sample count guess",
+    "numeric": "Float64 owned values;original JSON object plus exact UTF-8 text",
+    "timing": "Native MR host QPC t0/ppm/period model;no UTC/local/LSL conversion or smoothing",
+    "continuity": [
+      "first",
+      "contiguous",
+      "gap",
+      "backward",
+      "unknown"
+    ],
+    "identity": "Explicit authorized source tuple;required mapping index/id/type pins;refreshed schema changes terminal",
+    "events": "Native switch/other channel data retained;no fabricated canonical events"
+  },
+  "controls": {
+    "constructionInert": true,
+    "callerDrivenPolling": true,
+    "automaticEnable": "Only channelControl:enable-all",
+    "automaticDisable": false,
+    "automaticMeasurementControl": false,
+    "retry": false,
+    "unknownOutcomeOnDispatchedFailure": true
+  },
+  "limits": {
+    "timeoutMs": 5000,
+    "closeTimeoutMs": 2000,
+    "maxBytes": 4194304,
+    "maxNodes": 262144,
+    "maxDepth": 32,
+    "maxHeaders": 1024,
+    "maxBlocks": 4096,
+    "refreshHeadersMs": 2000,
+    "sampleIntervalMs": 8
+  },
+  "optionalBackends": {
+    "http": [],
+    "lsl": "Existing explicit host LSL backend and vendor bridge only when selected;not imported/installed",
+    "worker": "Existing health-codec-node/server,Node built-in HTTP;no extra Noraxon package/backend"
+  },
+  "validation": {
+    "focusedTests": 19,
+    "coreTests": 18,
+    "workerHttpTests": 1,
+    "strictPublicTypes": "passed",
+    "browserEvidence": ".temp/noraxon-browser-evidence.json",
+    "physicalHardware": false,
+    "licensedMR": false,
+    "fullSuiteRerun": false,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "actualBrowserFetch": true,
+      "scalarVector": true,
+      "exactResponseText": true,
+      "nativeQpcModel": true,
+      "structuredClone": true,
+      "noImplicitControls": true,
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "strictCorePublicTypes": true,
+    "canonicalWireV1": true,
+    "noImplicitBackend": true,
+    "nativeCommonReadLease": true,
+    "boundedNestingScratch": true,
+    "precomputedSelectionSets": true,
+    "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+    "isolatedImports": 159,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 29,
+    "noraxonWorkerHttp": true,
+    "noraxonNativeHttp": true,
+    "optionalBackendsInstalledInConsumer": 0,
+    "implicitDownloads": 0,
+    "explicitMissingBackendChecks": 13,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 88
+  },
+  "remaining": [
+    "Physical/licensed MR,current firmware,actual CORS/local-network policy,clock/source-buffer/sustained-throughput acceptance",
+    "Legacy/unversioned and future HTTP versions;additional per-channel controls need native specification",
+    "Complete UDP/landmark/frame/counter format;Acquire SDK/direct USB/radio routes",
+    "Native MR/C3D/CSV imports,offline recovery and dedicated Noraxon LSL metadata/profile acceptance"
+  ]
+}

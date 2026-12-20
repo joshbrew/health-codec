@@ -3,7 +3,7 @@
   "id": "heartmath",
   "name": "HeartMath emWave selected DB9 native session records",
   "kind": "integration",
-  "guide": "../../../HEARTMATH-EMDB.md",
+  "guide": "../../../docs/biofeedback/HEARTMATH-EMDB.md",
   "routes": [
     {
       "kind": "codec",
@@ -65,12 +65,16 @@
     {
       "name": "emWaveSessionDevice",
       "source": "emdb/device.ts",
-      "import": "health-codec/files/heartmath-emdb"
+      "import": "health-codec/files/heartmath-emdb",
+      "example": {"args": ["options"], "start": "setup", "read": "getHrv()"},
+      "usage": {"inputs":{"options":"EmWaveDeviceOptions { source, parser, ibiUnit, sampledIbiRateHz }"},"streams":["hrv"],"api":["connection","stats"],"connection":["metadata","read","readBytes","close"]}
     },
     {
       "name": "emWaveDatabaseDevice",
       "source": "../../../../health-codec-node/src/integrations/heartmath/emdb.mjs",
-      "import": "health-codec-node/heartmath/emdb"
+      "import": "health-codec-node/heartmath/emdb",
+      "example": {"args": ["options"], "start": "{}"},
+      "usage": {"inputs":{"options":"EmWaveDatabaseOptions { source, parser, ibiUnit, sampledIbiRateHz, path, pythonExecutable }"},"streams":"selected","api":["connection","stats","database"],"connection":["metadata","read","readBytes","close"],"reads":"selected"}
     }
   ]
 }

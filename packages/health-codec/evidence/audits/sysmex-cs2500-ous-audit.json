@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "analyzers",
+  "selectedProfile": "sysmex-cs2500-ous-3.02-e1394-97",
+  "status": "implemented",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "currentStep": 3,
+  "selectedBaselineComplete": true,
+  "scope": "Priority9/analyzers: selected CS-2500 OUS3.02 E1394-97 receive-only software baseline3/3 complete. Explicit profile selection reuses the canonical US/common ASTM receiver,125named field mappings and concrete native-port hints. Six OUS field docs,11platelet evaluations,29default code/name references and2raw PNG reference labels preserve native masks,padding,units,unknowns and measurement/calculation/image clocks without grouping or conversion.117core+24Node=141focused checks,strict hints,actual browser worker,OUS accepted-TCP worker HTTP,fresh offline core-only/core+Node installs and independent PDF-coordinate reference proof pass.4,097reports/73,746frames/257host reads verify bounded storage and post-close release. No runtime dependency,SDK download,physical/site/current-firmware or all-model claim. CN9.03 is next;physical acceptance stays priority1,last.",
+  "increments": [
+    {
+      "id": "source-and-typed-application-codec",
+      "name": "OUS source,explicit profile and native output hints",
+      "status": "implemented"
+    },
+    {
+      "id": "owned-native-common-feed",
+      "name": "Shared canonical feed,platelet views and worker HTTP",
+      "status": "implemented"
+    },
+    {
+      "id": "final-model-resource-audit",
+      "name": "OUS source/resource/package and long-window audit",
+      "status": "implemented"
+    }
+  ],
+  "source": {
+    "manufacturer": "Sysmex Corporation",
+    "title": "CS-2500 ASTM Host Interface Specifications for out of US",
+    "revision": "3.02",
+    "bodyDate": "2020-11-18",
+    "url": "https://doclib.siemens-healthineers.com/rest/v1/view?document-id=777341",
+    "sha256": "3045e208db72661c96ea6a236d294e213482355016dbdbb4c9def3ef049b08b0",
+    "pages": 74,
+    "bytes": 1078699,
+    "redistributed": false,
+    "fieldMappings": 125,
+    "recordVariants": 10,
+    "resultHintOverrides": 6,
+    "fieldPositionsSharedWithUs": true,
+    "independentCoordinateProof": {
+      "sha256": "3045e208db72661c96ea6a236d294e213482355016dbdbb4c9def3ef049b08b0",
+      "pages": 74,
+      "coordinateMatchedMaximumRows": 29,
+      "coordinateMatchedEvaluationUnits": 11,
+      "manufacturerPdfRedistributed": false,
+      "vendorRuntimeExecuted": false
+    }
+  },
+  "contract": {
+    "explicitProfileRequired": true,
+    "defaultProfile": "sysmex-cs2500-us-3.01-e1394-97",
+    "headerDetectsRegion": false,
+    "headerDetectsFirmware": false,
+    "canonicalCommonFactory": "sysmexCs2500Device",
+    "canonicalNativeFactory": "connectSysmexCs2500",
+    "commonMetric": "events",
+    "nativePort": "api.connection().api.port()",
+    "oneCursor": true,
+    "typedConcretePort": true,
+    "plateletEvaluations": 11,
+    "defaultMaximumReferences": 29,
+    "rawCurveReferenceLabels": 2,
+    "unknownResultsPreserved": true,
+    "codeLessLevels": true,
+    "repeatedIdentifiersMerged": false,
+    "nativeUnitsConverted": false,
+    "nativeClocksConverted": false,
+    "referenceUnitsReplaceNative": false,
+    "automaticFileAccess": false,
+    "automaticWrites": false,
+    "backgroundReads": false,
+    "allModelAssurance": false
+  },
+  "validation": {
+    "newCoreTests": 13,
+    "newNodeTests": 1,
+    "coreTests": 117,
+    "nodeTests": 24,
+    "totalFocusedTests": 141,
+    "skipped": 0,
+    "strictPublicCoreAndNodeHints": true,
+    "workerAuthenticatedHttp": true,
+    "ousStopAndWaitFrameCount": 18,
+    "ousAckCount": 19,
+    "longWindow": {
+      "reports": 4097,
+      "nativeFrames": 73746,
+      "hostReads": 257,
+      "lastHostWireEventIndex": 81938,
+      "wireScratchCapacityBytes": 135,
+      "recordScratchCapacityBytes": 128,
+      "closedScratchCapacityBytes": 0,
+      "unreadFinalEotBytes": 1,
+      "historyCache": false,
+      "extraRead": false,
+      "rawSourceWrites": 0
+    },
+    "selectedBrowserBundle": {
+      "bytes": 15098,
+      "contributingModules": 2,
+      "unusedTransportsRemoved": true,
+      "otherDeviceProfiles": false,
+      "optionalBackends": 0
+    },
+    "actualBrowserWorker": {
+      "typedNative": true,
+      "rawBytes": true,
+      "partialMaskedQc": true,
+      "exactIsoOctets": true,
+      "calibrationAndRepeatedLots": true,
+      "ous": {
+        "explicitProfile": true,
+        "codeLessLevels": true,
+        "rawCurveReferences": true,
+        "commonDevice": true
+      },
+      "common": {
+        "singleCursor": true,
+        "noPrefetch": true,
+        "nativePortRetained": true,
+        "awaitedCallback": true,
+        "zeroWrites": true,
+        "confirmedCleanup": true,
+        "scratchReleased": true,
+        "startupCancellation": true
+      },
+      "deviceOpened": false,
+      "optionalBackendsInstalled": 0,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58",
+      "physicalNeon": false
+    },
+    "isolatedCoreInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "typedNative": true,
+        "rawBytes": true,
+        "partialMaskedQc": true,
+        "exactIsoOctets": true,
+        "calibrationAndRepeatedLots": true,
+        "ous": {
+          "explicitProfile": true,
+          "codeLessLevels": true,
+          "rawCurveReferences": true,
+          "commonDevice": true
+        },
+        "common": {
+          "singleCursor": true,
+          "noPrefetch": true,
+          "nativePortRetained": true,
+          "awaitedCallback": true,
+          "zeroWrites": true,
+          "confirmedCleanup": true,
+          "scratchReleased": true,
+          "startupCancellation": true
+        },
+        "deviceOpened": false,
+        "optionalBackendsInstalled": 0
+      }
+    },
+    "isolatedCoreNodeInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "typedNative": true,
+        "rawBytes": true,
+        "partialMaskedQc": true,
+        "exactIsoOctets": true,
+        "calibrationAndRepeatedLots": true,
+        "ous": {
+          "explicitProfile": true,
+          "codeLessLevels": true,
+          "rawCurveReferences": true,
+          "commonDevice": true
+        },
+        "common": {
+          "singleCursor": true,
+          "noPrefetch": true,
+          "nativePortRetained": true,
+          "awaitedCallback": true,
+          "zeroWrites": true,
+          "confirmedCleanup": true,
+          "scratchReleased": true,
+          "startupCancellation": true
+        },
+        "deviceOpened": false,
+        "optionalBackendsInstalled": 0,
+        "actualAcceptedTcp": true,
+        "correctIpuClientTopology": true,
+        "nativeSocketRetained": true
+      }
+    },
+    "physicalHardware": false,
+    "optionalBackendsInstalled": 0,
+    "newRuntimeDependencies": 0
+  },
+  "implementationRefs": [
+    "packages/health-codec/docs/clinical/SYSMEX-CS2500-OUS.md",
+    "packages/health-codec/evidence/audits/sysmex-cs2500-ous-audit.json",
+    "packages/health-codec/src/integrations/sysmex-cs2500/profiles.ts",
+    "packages/health-codec/src/integrations/sysmex-cs2500/profiles/ous302.json",
+    "packages/health-codec/src/integrations/sysmex-cs2500/platelets.ts",
+    "packages/health-codec/src/integrations/sysmex-cs2500/ous-reference.ts",
+    "packages/health-codec/src/integrations/sysmex-cs2500/models.ts",
+    "packages/health-codec/src/integrations/sysmex-cs2500/parser.ts",
+    "packages/health-codec/src/integrations/sysmex-cs2500/client.ts",
+    "packages/health-codec/src/integrations/sysmex-cs2500/device.ts",
+    "packages/health-codec/scripts/generate-sysmex-cs2500-types.mjs",
+    "packages/health-codec/scripts/reference-cs2500-ous.py",
+    "packages/health-codec/scripts/check-sysmex-cs2500-ous.mjs",
+    "packages/health-codec/tests/sysmex-cs2500-ous.test.mjs",
+    "packages/health-codec/tests/consumer-sysmex-cs2500-ous.ts",
+    "packages/health-codec/tests/fixtures/cs2500-ous.mjs",
+    "packages/health-codec/tests/sysmex-cs2500-proof.mjs",
+    "packages/health-codec-node/tests/sysmex-cs2500-server.test.mjs",
+    "packages/health-codec-node/tests/sysmex-cs2500-server-fixture.mjs"
+  ],
+  "remaining": [
+    "CN9.03,legacy95,no-CR,other encodings and unspecified revisions remain separate contracts.",
+    "Physical matching firmware,UART/cable/network configuration and site acceptance remain priority1,last.",
+    "No host ordering,IPU settings changes,clinical interpretation,attachment acquisition,curve samples or native acquisition-stop acknowledgment."
+  ],
+  "next": "Priority9/analyzers: independently audit and implement CN-3000/CN-6000/CN-3500/CN-6500 Rev9.03. CS-2500 US3.01 and OUS3.02 selected software contracts are complete3/3;physical/site acceptance remains priority1,last."
+}

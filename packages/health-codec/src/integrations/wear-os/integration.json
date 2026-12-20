@@ -3,7 +3,7 @@
   "id": "wear-os",
   "name": "Wear OS",
   "kind": "integration",
-  "guide": "../../../WEAR.md",
+  "guide": "../../../docs/wearables/WEAR.md",
   "routes": [
     {
       "kind": "native",
@@ -24,7 +24,9 @@
     {
       "name": "wearDevice",
       "source": "device.ts",
-      "import": "health-codec/local/wear/device"
+      "import": "health-codec/local/wear/device",
+      "example": {"args": ["client", "mapping"], "start": "setup", "fields": ["nodeId", "source", "streams"], "inputType": "WearStartOptions"},
+      "usage": {"streams":"selected","api":["connection","stats"],"connection":["stop","read","close"],"reads":"selected"}
     }
   ]
 }

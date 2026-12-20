@@ -7,14 +7,14 @@ const core = new URL("../", import.meta.url),
   workspace = new URL("../../", core),
   read = async (base, path) =>
     JSON.parse(await readFile(new URL(path, base), "utf8"));
-const audit = await read(core, "heartmath-source-audit.json"),
+const audit = await read(core, "evidence/audits/heartmath-source-audit.json"),
   pkg = await read(core, "package.json");
 assert.equal(audit.adapterImplemented, false);
 assert.deepEqual(audit.publicEntries, []);
 assert.equal(audit.sources.length, 3);
 assert.equal(audit.manufacturerSources.length, 5);
 await stat(new URL(audit.guide, core));
-assert.ok(pkg.files.includes("heartmath-source-audit.json"));
+assert.ok(pkg.files.includes("evidence/audits/heartmath-source-audit.json"));
 assert.ok(pkg.files.includes(audit.guide));
 let hashed = 0;
 if (process.argv.includes("--sources")) {

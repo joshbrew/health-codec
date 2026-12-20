@@ -42,7 +42,7 @@
       ],
       "implementation": {
         "status": "implemented with synthetic/SQLite/signature validation; authenticated project/user/data/production approval pending",
-        "guide": "packages/health-codec/GOOGLE-HEALTH.md",
+        "guide": "packages/health-codec/docs/health-services/GOOGLE-HEALTH.md",
         "entry": "health-codec/cloud/google-health",
         "stableReadTypes": 39,
         "betaOptInReadTypes": 1,
@@ -62,9 +62,9 @@
         "garmin"
       ],
       "implementation": "Personal implemented with all public operations/fields and 23 polling branches; live token/settings/subject check passed. Other live data/export/quotas and separate Business access pending.",
-      "docs": "packages/health-codec/GARMIN-PERSONAL.md",
+      "docs": "packages/health-codec/docs/wearables/GARMIN-PERSONAL.md",
       "business_implementation": "Public OAuth/account controls fixture-tested (20 checks). Sensor data/notifications remain approved-reference gated; no live Business credentials used.",
-      "business_docs": "packages/health-codec/GARMIN-BUSINESS.md"
+      "business_docs": "packages/health-codec/docs/wearables/GARMIN-BUSINESS.md"
     },
     {
       "id": "whoop",
@@ -97,7 +97,7 @@
         "status": "local structural export readers implemented;partner cloud contract and actual export layouts/native nutrition pending",
         "entry": "health-codec/files/cronometer",
         "worker": "health-codec/files/cronometer-worker",
-        "guide": "packages/health-codec/CRONOMETER.md",
+        "guide": "packages/health-codec/docs/health-services/CRONOMETER.md",
         "csvCategories": 8,
         "recipeJson": true,
         "implementedRemoteOperations": 0,
@@ -116,7 +116,7 @@
         "myfitnesspal_auth"
       ],
       "implementation": {
-        "guide": "packages/health-codec/MYFITNESSPAL.md",
+        "guide": "packages/health-codec/docs/health-services/MYFITNESSPAL.md",
         "entry": "health-codec/cloud/myfitnesspal",
         "reads": 9,
         "branches": 5,
@@ -138,7 +138,7 @@
       "sync_plan": "Hourly default; dataRange upload watermark with overlap for old backfills, full passes, seven-day alert overlap, bounded complete nominal-day manifests. No real-time/private Share API or unpublished callback assumed.",
       "implementation": {
         "status": "implemented with synthetic/actual SQLite/TLS validation; real registered/approved OAuth,regional devices/latency/quotas pending",
-        "guide": "packages/health-codec/DEXCOM.md",
+        "guide": "packages/health-codec/docs/home-health/DEXCOM.md",
         "entry": "health-codec/cloud/dexcom",
         "dataReads": 6,
         "pollingBranches": 6,
@@ -167,7 +167,7 @@
         "strava"
       ],
       "implementation": "20 of26 public GETs, with6 social/tier/write-grant reads and5 writes excluded; all31 schema operations and public models audited. OAuth/refresh/revoke, subscriptions and raw signed webhook verification fixture-tested.",
-      "docs": "packages/health-codec/STRAVA.md"
+      "docs": "packages/health-codec/docs/health-services/STRAVA.md"
     },
     {
       "id": "withings",
@@ -220,7 +220,7 @@
       "sync_plan": "14 current polling branches with explicit IANA timezone,UTC-day paginated slices/local snapshots,strict checkpoints and completion manifests. Default six hours,conservative local quotas;HTTP2 required. Retired continuous series default off. Raw waveform export deprecated EVO-only;new-device raw/API/native validation remains vendor-specific.",
       "implementation": {
         "status": "implemented with44focused checks; current vendor credentials/app/device validation pending",
-        "guide": "packages/health-codec/BIOSTRAP.md",
+        "guide": "packages/health-codec/docs/wearables/BIOSTRAP.md",
         "entries": [
           "health-codec/cloud/biostrap",
           "health-codec/cloud/biostrap-admin",
@@ -278,7 +278,7 @@
       ],
       "implementation": {
         "status": "implemented;34 synthetic/SQLite/HMAC checks;live partner/keys/device acceptance pending",
-        "guide": "packages/health-codec/SUUNTO.md",
+        "guide": "packages/health-codec/docs/wearables/SUUNTO.md",
         "entry": "health-codec/cloud/suunto",
         "dataReads": 20,
         "extensionSelectors": 37,
@@ -300,7 +300,7 @@
         "wahoo"
       ],
       "implementation": "11 data GETs, six polling branches, OAuth/PKCE verifier retention, modern token rotation/subject re-verification and explicit deauthorization/files. All28 REST operations and142 unique sample field paths audited. Thirty synthetic/purge tests; live app/entitlement/CDN/device validation pending.",
-      "docs": "packages/health-codec/WAHOO.md"
+      "docs": "packages/health-codec/docs/health-services/WAHOO.md"
     },
     {
       "id": "concept2",
@@ -313,7 +313,7 @@
         "concept2"
       ],
       "implementation": "11 data GETs, four polling branches and all23 operations audited across170 unique sample field paths.32 synthetic/SQLite object-queue checks and six live public catalog URLs. CSV/FIT/TCX exports explicit; private tokens/OAuth/exports/PM hardware unverified.",
-      "docs": "packages/health-codec/CONCEPT2.md"
+      "docs": "packages/health-codec/docs/health-services/CONCEPT2.md"
     },
     {
       "id": "intervals",
@@ -326,7 +326,7 @@
       ],
       "sync_plan": "Fourteen default branches plus opt-in raw recorded streams; bounded overlapping date windows with saturation splitting, weekly full reconciliation and authenticated exact rechecks. Conservative paired quota gates; body-shared-secret webhook hints are not trusted mutations.",
       "implementation": "70 read operations,149 schema operations/111 schemas/2310 field entries audited;37 focused SQLite/synthetic checks. Raw streams, wellness/HRV, calendar/library/settings/analysis and explicit files. No live credentials or hardware validated.",
-      "docs": "packages/health-codec/INTERVALS.md"
+      "docs": "packages/health-codec/docs/health-services/INTERVALS.md"
     },
     {
       "id": "ridewithgps",
@@ -339,7 +339,7 @@
       ],
       "sync_plan": "Server rwgps_datetime watermark with overlap, paginated baseline plus immediate follow-up sync, archived passes, pending exact IDs and periodic full scans. Pins retain authorship/membership and never imply original deletion. Signed callbacks are hints without documented freshness; fixed HTTPS v1 URLs only.",
       "implementation": "24 read operations/8 exports;61 schema operations/41 schemas/405 fields audited.6 default and2 opt-in organization polling branches;29 focused encrypted-SQLite/synthetic checks and offline example. Raw trip points/route cues,task diagnostics,collections/events and explicit org content. Oversized tracks/backlogs fail visibly; no live auth/hardware validation.",
-      "docs": "packages/health-codec/RIDEWITHGPS.md"
+      "docs": "packages/health-codec/docs/health-services/RIDEWITHGPS.md"
     },
     {
       "id": "trainingpeaks",
@@ -354,7 +354,7 @@
       "sync_plan": "Bounded UTC change-feed/exact reads and calendar-window manifests; 6-hour default minimum. Explicit subscription administrator; no public signed-delivery/replay contract, so no built-in webhook verifier.",
       "implementation": {
         "status": "implemented with focused synthetic/real encrypted SQLite validation; authenticated partner/live access pending",
-        "guide": "packages/health-codec/TRAININGPEAKS.md",
+        "guide": "packages/health-codec/docs/health-services/TRAININGPEAKS.md",
         "entry": "health-codec/cloud/trainingpeaks",
         "jsonReads": 35,
         "additionalUploadLogReads": 2,
@@ -377,7 +377,7 @@
         "status": "implemented; synthetic API/SQLite plus actual optional Socket.IO loopback; real server/uploader/CGM validation pending",
         "entry": "health-codec/cloud/nightscout",
         "liveEntry": "health-codec/cloud/nightscout-storage",
-        "guide": "packages/health-codec/NIGHTSCOUT.md",
+        "guide": "packages/health-codec/docs/home-health/NIGHTSCOUT.md",
         "collections": 5,
         "concreteV3Reads": 23,
         "legacyReads": 10,
@@ -595,13 +595,13 @@
     ],
     "status": "implementation requires approval;deferred by user",
     "reason": "Owner has no approved developer materials and authorized exclusions or skeletons.",
-    "guide": "packages/health-codec/GATED-INTEGRATIONS.md"
+    "guide": "packages/health-codec/docs/reference/GATED-INTEGRATIONS.md"
   },
   "remaining_work_ref": "docs/health-codec-integration-backlog.json",
   "huawei": {
     "status": "implemented against current public contracts;live approval/account/device acceptance pending",
-    "guide": "packages/health-codec/HUAWEI.md",
-    "coverage": "packages/health-codec/huawei-coverage.json",
+    "guide": "packages/health-codec/docs/wearables/HUAWEI.md",
+    "coverage": "packages/health-codec/evidence/coverage/huawei-coverage.json",
     "readOperations": 23,
     "dataTypes": 104,
     "fields": 454,

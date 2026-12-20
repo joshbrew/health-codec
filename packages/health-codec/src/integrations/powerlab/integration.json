@@ -1,9 +1,24 @@
 {
- "schemaVersion":1,"id":"powerlab","name":"ADInstruments PowerLab / LabChart8 COM","kind":"integration","guide":"../../../POWERLAB.md",
+ "schemaVersion":1,"id":"powerlab","name":"ADInstruments PowerLab / LabChart8 COM","kind":"integration","guide":"../../../docs/biofeedback/POWERLAB.md",
  "routes":[
   {"kind":"codec","status":"Typed read-only document/range/native callback contract,explicit host metric mapping and exact waveform/event raw types;browser gateway projection;no direct PowerLab USB or Lightning acquisition claim","sources":["types.ts","device.ts"],"entrypoints":["health-codec/local/powerlab"]},
   {"kind":"native","status":"Explicit existing Windows Python3.10–3.15/pywin32==312/LabChart8;owned STA helper,existing-app attachment,pinned document/record,finite/follow reads and optional bounded callbacks;synthetic process/worker HTTP and real unavailable-COM gate;licensed/physical acceptance pending","sources":["../../../../health-codec-node/src/integrations/powerlab/client.mjs","../../../../health-codec-node/src/integrations/powerlab/bridge.py","../../../../health-codec-node/src/powerlab.d.ts"],"entrypoints":["health-codec-node/powerlab"]}
  ],
  "shared":[{"path":"../../api/pull.ts","description":"Canonical exclusive source cursor,backoff and lifecycle"},{"path":"../../../../health-codec-node/src/transports/process/python/health_wire.py","description":"Existing canonical wire v1 Python boundary"},{"path":"../../rpc/wire.ts","description":"Existing source-preserving typed arrays/numbers graph representation"}],
- "commonHandles":[{"name":"labChartSourceDevice","source":"device.ts","import":"health-codec/local/powerlab"},{"name":"labChartDevice","source":"../../../../health-codec-node/src/integrations/powerlab/client.mjs","import":"health-codec-node/powerlab"}]
+ "commonHandles":[
+    {
+      "name": "labChartSourceDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/powerlab",
+      "example": {"args": ["mapping", "options"], "start": "setup"},
+      "usage": {"streams":"selected","api":["connection","stats"],"connection":["read","getEvents","inspect","getRecordLength","getRecordSecsPerTick","getChannelData","close"],"reads":"selected"}
+    },
+    {
+      "name": "labChartDevice",
+      "source": "../../../../health-codec-node/src/integrations/powerlab/client.mjs",
+      "import": "health-codec-node/powerlab",
+      "example": {"args": ["mapping", "options"], "start": "{}"},
+      "usage": {"inputs":{"options":"{ source, pythonExecutable, documentFullName, recordNumber }"},"streams":"selected","api":["connection","stats"],"connection":["stats","close","read","getEvents","inspect","getRecordLength","getRecordSecsPerTick","getChannelData"],"reads":"selected"}
+    }
+  ]
 }

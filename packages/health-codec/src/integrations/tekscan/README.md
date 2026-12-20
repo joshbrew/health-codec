@@ -2,25 +2,170 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../TEKSCAN-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/TEKSCAN-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected movie-file exports and readonly Node worker/HTTP**
 
 Typed matrices, native metadata and selected finite/common recording baseline checked. Direct SDK/COM/live hardware and other vendor editions remain contract-gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/motion/TEKSCAN-AUDIT.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`mapping` uses `TekscanMovieMapping`. `options` uses `TekscanMovieDeviceOptions`.
 
 ~~~js
-import { tekscanMovieDevice } from "health-codec/files/tekscan"
-import { tekscanMovieDevice } from "health-codec-node/tekscan"
+import { createHealthApi } from 'health-codec/api';
+import { tekscanMovieDevice } from 'health-codec/files/tekscan';
+
+const sensor = tekscanMovieDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `tekscanMovieDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>tekscanMovieDevice · health-codec-node/tekscan</summary>
+
+**Node host** · `health-codec-node`.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`mapping` uses `TekscanMovieMapping`. `options` uses `{ source, path, expected }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { tekscanMovieDevice } from 'health-codec-node/tekscan';
+
+const sensor = tekscanMovieDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `tekscanMovieDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `stats`, `close`, `metadata`, `read` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
 [integration.json](integration.json) records the observed movie-export/common/
-readonly worker route. [../../../TEKSCAN-AUDIT.md](../../../TEKSCAN-AUDIT.md)
+readonly worker route. [../../../TEKSCAN-AUDIT.md](../../../docs/motion/TEKSCAN-AUDIT.md)
 records the final selected baseline3/3 and remaining model/contract gates.
-[../../../TEKSCAN.md](../../../TEKSCAN.md) documents expected I/O,native
+[../../../TEKSCAN.md](../../../docs/motion/TEKSCAN.md) documents expected I/O,native
 preservation and resource limits.
 
 [movie.ts](movie.ts) is the canonical native reader; [options.ts](options.ts)
@@ -41,9 +186,9 @@ common handles and an optional readonly Node file worker. This is not full
 Tekscan product coverage. Priority8 now continues with Bertec controls;
 physical/live-account acceptance stays priority1, last.
 
-[Usage and full I/O](../../../TEKSCAN.md) · [machine-readable evidence](../../../tekscan-final-audit.json)
-· [historical parser audit](../../../tekscan-step1-audit.json)
-· [historical route audit](../../../tekscan-step2-audit.json).
+[Usage and full I/O](../../../docs/motion/TEKSCAN.md) · [machine-readable evidence](../../../evidence/audits/tekscan-final-audit.json)
+· [historical parser audit](../../../evidence/audits/tekscan-step1-audit.json)
+· [historical route audit](../../../evidence/audits/tekscan-step2-audit.json).
 
 ## Implemented routes
 

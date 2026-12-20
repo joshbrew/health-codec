@@ -3,7 +3,7 @@
   "id": "omron",
   "name": "Omron US Partner API",
   "kind": "integration",
-  "guide": "../../../OMRON.md",
+  "guide": "../../../docs/home-health/OMRON.md",
   "routes": [{
     "kind": "cloud",
     "status": "implemented",
@@ -11,5 +11,13 @@
     "entrypoints": ["health-codec/cloud/omron"]
   }],
   "shared": [],
-  "commonHandles": [{"name": "omronUsDevice", "source": "device.ts", "import": "health-codec/api/sources"}]
+  "commonHandles": [
+    {
+      "name": "omronUsDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources/omron",
+      "example": {"args": ["client"], "read": "getBloodPressure(request)"},
+      "usage": {"reads":["getBloodPressure()","getActivity()","getWeight()"],"api":["measurements","pages"],"client":{"from":"health-codec/cloud/omron","make":"createOmronUsDataClient","fields":["environment","request","accessToken","providerUserId","authorizeRead"]}}
+    }
+  ]
 }

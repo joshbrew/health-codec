@@ -2,32 +2,444 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../TMSI.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/TMSI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **SAGA/APEX LSL, supplied SampleData, raw C acquisition/controls/cards**
 
 Actual liblsl, synthetic C descriptors and worker proofs. SDK/platform, physical models, stored layouts and device acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
 
-<details>
-<summary>Show all 7 factory imports</summary>
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/TMSI.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/TMSI.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `TmsiConfig { uid, sourceId }`. `options` uses `TmsiDeviceOptions`.
 
 ~~~js
-import { tmsiLslDevice } from "health-codec/local/tmsi"
-import { tmsiDevice } from "health-codec-node/tmsi"
-import { tmsiSdkSourceDevice } from "health-codec/local/tmsi/sdk"
-import { tmsiSagaSourceDevice } from "health-codec/local/tmsi/saga"
-import { tmsiSagaDevice } from "health-codec-node/tmsi/saga"
-import { tmsiApexSourceDevice } from "health-codec/local/tmsi/apex"
-import { tmsiApexDevice } from "health-codec-node/tmsi/apex"
+import { createHealthApi } from 'health-codec/api';
+import { tmsiLslDevice } from 'health-codec/local/tmsi';
+
+const sensor = tmsiLslDevice(input, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `tmsiLslDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>tmsiDevice · health-codec-node/tmsi</summary>
+
+**Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
+
+Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/TMSI.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`config` uses `TmsiConfig { uid, sourceId }`. `options` uses `TmsiNativeOptions { source, libraryPath }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { tmsiDevice } from 'health-codec-node/tmsi';
+
+const sensor = tmsiDevice(config, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `tmsiDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>tmsiSdkSourceDevice · health-codec/local/tmsi/sdk</summary>
+
+Supply `selection`, `input` when creating the driver. See the [driver guide](../../../docs/eeg/TMSI.md) for the accepted values.
+
+`selection` uses `TmsiSdkSelection`. `input` uses `TmsiSdkSourceOptions { source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { tmsiSdkSourceDevice } from 'health-codec/local/tmsi/sdk';
+
+const sensor = tmsiSdkSourceDevice(selection, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `tmsiSdkSourceDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
+| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>tmsiSagaSourceDevice · health-codec/local/tmsi/saga</summary>
+
+Supply `selection`, `input` when creating the driver. See the [driver guide](../../../docs/eeg/TMSI.md) for the accepted values.
+
+`selection` uses `TmsiSdkSelection`. `input` uses `TmsiSagaSourceOptions { source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { tmsiSagaSourceDevice } from 'health-codec/local/tmsi/saga';
+
+const sensor = tmsiSagaSourceDevice(selection, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `tmsiSagaSourceDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
+| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>tmsiSagaDevice · health-codec-node/tmsi/saga</summary>
+
+**Node host** · `health-codec-node` requires Python and the matching TMSi SAGA SDK.
+
+Supply `selection`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/TMSI.md) for the accepted values.
+
+`selection` uses `TmsiSdkSelection`. `options` uses `{ source, expectedSerial, libraryPath, deviceId, pythonExecutable, librarySha256, expectedDockSerial }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { tmsiSagaDevice } from 'health-codec-node/tmsi/saga';
+
+const sensor = tmsiSagaDevice(selection, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `tmsiSagaDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
+| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `metadata`, `runtime`, `getConfiguration`, `getStatus`, `getFullStatus`, `getSensors`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>tmsiApexSourceDevice · health-codec/local/tmsi/apex</summary>
+
+Supply `selection`, `input` when creating the driver. See the [driver guide](../../../docs/eeg/TMSI.md) for the accepted values.
+
+`selection` uses `TmsiSdkSelection`. `input` uses `TmsiApexSourceOptions { source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { tmsiApexSourceDevice } from 'health-codec/local/tmsi/apex';
+
+const sensor = tmsiApexSourceDevice(selection, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `tmsiApexSourceDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
+| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>tmsiApexDevice · health-codec-node/tmsi/apex</summary>
+
+**Node host** · `health-codec-node` requires Python and the matching TMSi APEX SDK.
+
+Supply `selection`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/TMSI.md) for the accepted values.
+
+`selection` uses `TmsiSdkSelection`. `options` uses `{ source, expectedSerial, libraryPath, deviceId, pythonExecutable, librarySha256 }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { tmsiApexDevice } from 'health-codec-node/tmsi/apex';
+
+const sensor = tmsiApexDevice(selection, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `tmsiApexDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
+| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `getImpedance`, `metadata`, `runtime`, `getConfiguration`, `getStatus`, `getPowerStatus`, `getInterfaceStatus`, `getClock`, `getCardStatus`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
 
 </details>
 
 <!-- end overview -->
 
-Owned TMSi Python5.3 LSL publisher profile. [integration.json](integration.json) records protocol/source pointers; [../../../TMSI.md](../../../TMSI.md) documents source pins, exact typed I/O and remaining direct-device/physical gates.
+Owned TMSi Python5.3 LSL publisher profile. [integration.json](integration.json) records protocol/source pointers; [../../../TMSI.md](../../../docs/eeg/TMSI.md) documents source pins, exact typed I/O and remaining direct-device/physical gates.
 
 - `metadata.ts`: immutable explicit physiology mapping and bounded native XML/profile validation.
 - `types.ts`: full native channel/status/counter/synchronization metadata and concrete signal outputs.
@@ -37,22 +449,22 @@ Owned TMSi Python5.3 LSL publisher profile. [integration.json](integration.json)
 
 This folder does not contain or install the vendor SDK, publisher, driver or liblsl. Direct amplifier controls, impedance/status interpretation and file formats remain separate contracts.
 
-[SAGA direct C guide](../../../TMSI-SAGA.md): [raw types](saga/types.ts),[packed declaration types](saga/abi-types.ts),[declaration table](saga/abi-schema.ts),[word-exact snapshots](saga/snapshot.ts) and [common source factory](saga/device.ts) at `health-codec/local/tmsi/saga`. Optional `health-codec-node/tmsi/saga` owns its independent stdlib-Python child and explicit hash-pinned C library. SAGA/APEX acquisition and explicit management/card access are implemented;the [final audit](../../../TMSI-AUDIT.md) completes3/3 selected steps. Physical acceptance remains priority1,last.
+[SAGA direct C guide](../../../docs/eeg/TMSI-SAGA.md): [raw types](saga/types.ts),[packed declaration types](saga/abi-types.ts),[declaration table](saga/abi-schema.ts),[word-exact snapshots](saga/snapshot.ts) and [common source factory](saga/device.ts) at `health-codec/local/tmsi/saga`. Optional `health-codec-node/tmsi/saga` owns its independent stdlib-Python child and explicit hash-pinned C library. SAGA/APEX acquisition and explicit management/card access are implemented;the [final audit](../../../docs/eeg/TMSI-AUDIT.md) completes3/3 selected steps. Physical acceptance remains priority1,last.
 
-[SDK SampleData guide](../../../TMSI-SDK.md): independent [types](sdk/types.ts),[checked snapshots](sdk/snapshot.ts) and [common source factory](sdk/device.ts) at `health-codec/local/tmsi/sdk`. This separate source contract preserves converted Float64 precision,all emitted rows and channel rates,plus SAGA scalar/APEX complex impedance. This is the host-provided SampleData stage;the separate raw C acquisition/controls/card routes and [final audit](../../../TMSI-AUDIT.md) complete3/3 selected steps without altering the LSL profile.
+[SDK SampleData guide](../../../docs/eeg/TMSI-SDK.md): independent [types](sdk/types.ts),[checked snapshots](sdk/snapshot.ts) and [common source factory](sdk/device.ts) at `health-codec/local/tmsi/sdk`. This separate source contract preserves converted Float64 precision,all emitted rows and channel rates,plus SAGA scalar/APEX complex impedance. This is the host-provided SampleData stage;the separate raw C acquisition/controls/card routes and [final audit](../../../docs/eeg/TMSI-AUDIT.md) complete3/3 selected steps without altering the LSL profile.
 
-APEX raw C acquisition is now implemented alongside SAGA. See [TMSI-APEX.md](../../../TMSI-APEX.md) for full raw/typed API,USB/Bluetooth selection and acceptance limits.
+APEX raw C acquisition is now implemented alongside SAGA. See [TMSI-APEX.md](../../../docs/eeg/TMSI-APEX.md) for full raw/typed API,USB/Bluetooth selection and acceptance limits.
 
 <!-- generated driver guide -->
 
 ## TMSi SAGA / APEX through LSL
 
-The [SAGA](../../../TMSI-SAGA.md) and [APEX](../../../TMSI-APEX.md) direct C routes supply
+The [SAGA](../../../docs/eeg/TMSI-SAGA.md) and [APEX](../../../docs/eeg/TMSI-APEX.md) direct C routes supply
 isolated native acquisition and read-only diagnostics separately from this LSL
 publisher profile. The selected public SDK baseline is complete,3/3 steps;
-see the [final audit](../../../TMSI-AUDIT.md) for exact coverage and physical gates.
+see the [final audit](../../../docs/eeg/TMSI-AUDIT.md) for exact coverage and physical gates.
 
-The separate [SDK SampleData route](../../../TMSI-SDK.md) adds owned Float64 data,
+The separate [SDK SampleData route](../../../docs/eeg/TMSI-SDK.md) adds owned Float64 data,
 complete channel-rate metadata and scalar/complex impedance from an explicit
 host provider. Direct C acquisition,explicit controls and native card access
 are also implemented. This guide describes the LSL route.
@@ -95,7 +507,7 @@ await board.disconnect();
 
 Use the **observed** exact UID, source ID, row keys, labels and units for the publisher you selected. The values above illustrate the original synthetic test profile, not a default SAGA/APEX montage. Source ID is `tmsi-` plus the advertised serial-number string; it is a publisher claim, not an authenticated device or wearer identity. Application ownership comes from the trusted host registration and server authorization.
 
-Find observed descriptors with the existing explicit `resolveLslStreams` workflow in [BRIDGES.md](../../../BRIDGES.md). Metadata is fully fetched and verified at setup. The native wrapper pins the exact UID, enables full XML and rejects receiver DSP; setup/request bodies do not override these choices or the host's source/runtime. SDK/vendor applications and platform drivers stay externally managed. Disconnect closes the owned inlet only; it does not stop the amplifier or publisher.
+Find observed descriptors with the existing explicit `resolveLslStreams` workflow in [BRIDGES.md](../../../docs/api/BRIDGES.md). Metadata is fully fetched and verified at setup. The native wrapper pins the exact UID, enables full XML and rejects receiver DSP; setup/request bodies do not override these choices or the host's source/runtime. SDK/vendor applications and platform drivers stay externally managed. Disconnect closes the owned inlet only; it does not stop the amplifier or publisher.
 
 ## Familiar getters and precise hints
 
@@ -146,17 +558,17 @@ Core profile: maximum 256 total source rows, default 4,096/max 65,536 samples pe
 
 The metadata parser rejects duplicate known scalars, shifted/duplicate/missing indexed channel fields, namespaces, DTD/entities, nested scalar tricks and mismatched UID/source/rate/unit/count declarations. Unknown XML extensions remain in the original XML without executing or interpreting them. Bounds fail visibly; no rows are dropped to fit. Each data pull checks host ownership, full row layout, float32 dtype, source rate/clock, finite timestamps, increasing host sequence and queue evidence before one owned copy. Signal projections share the owned arrays rather than copying a second time.
 
-TMSi and DSI use one internal [LSL profile batch/ownership implementation](../../../src/bridges/lsl-profile.ts), with a single connection-claim registry across the compiled public entries. Borrowing or reopening a previously used inlet fails before it can close another handle's source. The existing common pull lifecycle handles exclusive reads, abort, failed readiness, late startup and bounded native cleanup. There is no new FFI binding or native thread pool. Host-supplied pending I/O must honor its AbortSignal; arbitrary host promises cannot be forcibly cancelled.
+TMSi and DSI use one internal [LSL profile batch/ownership implementation](../../bridges/lsl-profile.ts), with a single connection-claim registry across the compiled public entries. Borrowing or reopening a previously used inlet fails before it can close another handle's source. The existing common pull lifecycle handles exclusive reads, abort, failed readiness, late startup and bounded native cleanup. There is no new FFI binding or native thread pool. Host-supplied pending I/O must honor its AbortSignal; arbitrary host promises cannot be forcibly cancelled.
 
 ## Workers and servers
 
-Place `tmsiDevice(...)` in a host-owned `createDevices()` module and use the existing `startHealthDemoWorker` HTTP/socket server described in [SERVER.md](../../../SERVER.md). Supply trusted UID/source/runtime options in that module; clients receive only the authorized common methods. The existing acquisition worker and isolated native process keep blocking SDK/FFI work outside the request/UI thread. Raw arrays, metadata and clocks travel through the existing wire v1 without a new transport schema.
+Place `tmsiDevice(...)` in a host-owned `createDevices()` module and use the existing `startHealthDemoWorker` HTTP/socket server described in [SERVER.md](../../../docs/api/SERVER.md). Supply trusted UID/source/runtime options in that module; clients receive only the authorized common methods. The existing acquisition worker and isolated native process keep blocking SDK/FFI work outside the request/UI thread. Raw arrays, metadata and clocks travel through the existing wire v1 without a new transport schema.
 
 The browser core can validate/project batches from a selected host gateway in its existing module worker. That does not provide browser-native liblsl or direct browser USB/Bluetooth support for a TMSi amplifier. Only the selected native Node route loads optional Koffi/liblsl. No Python, driver, TMSi SDK, publisher executable or native library is downloaded or bundled.
 
 ## Sources, checks and remaining work
 
-Primary source: TMSi Python Interface release 5.3.0.0, commit[`a681b36e4ba7eb8c64a78453f740fad654dc1627`](https://gitlab.com/tmsi/tmsi-python-interface/-/tree/a681b36e4ba7eb8c64a78453f740fad654dc1627), specifically `TMSiFileFormats/file_formats/lsl_stream_writer.py` and `TMSiSDK/device/tmsi_channel.py`. Vendor context: [Python interface](https://www.tmsi.artinis.com/tmsi-python-library), [SAGA examples](https://artinis-medical-systems-b-v.github.io/TMSi-Documentation-Python-Interface/getting_started/examples_saga.html), [APEX examples](https://artinis-medical-systems-b-v.github.io/TMSi-Documentation-Python-Interface/getting_started/examples_apex.html). Source hashes and exact implementation boundaries are recorded in [tmsi-coverage.json](../../../tmsi-coverage.json). Vendor code/assets are not redistributed.
+Primary source: TMSi Python Interface release 5.3.0.0, commit[`a681b36e4ba7eb8c64a78453f740fad654dc1627`](https://gitlab.com/tmsi/tmsi-python-interface/-/tree/a681b36e4ba7eb8c64a78453f740fad654dc1627), specifically `TMSiFileFormats/file_formats/lsl_stream_writer.py` and `TMSiSDK/device/tmsi_channel.py`. Vendor context: [Python interface](https://www.tmsi.artinis.com/tmsi-python-library), [SAGA examples](https://artinis-medical-systems-b-v.github.io/TMSi-Documentation-Python-Interface/getting_started/examples_saga.html), [APEX examples](https://artinis-medical-systems-b-v.github.io/TMSi-Documentation-Python-Interface/getting_started/examples_apex.html). Source hashes and exact implementation boundaries are recorded in [tmsi-coverage.json](../../../evidence/coverage/tmsi-coverage.json). Vendor code/assets are not redistributed.
 
 Validation includes 17 TMSi-focused checks plus 19 DSI regressions, strict core/native consumers, original synthetic source data, actual liblsl chunk-end timestamp reconstruction, real browser module workers and acquisition-worker/authenticated HTTP. Physical SAGA/APEX and actual current vendor publisher/firmware/platform acceptance remain pending. Direct SDK controls, impedance, channel-divider/filter/configuration logs, SD workflows, precise native status/trigger interpretation and Poly5/XDF export readers are separate routes; the LSL profile does not claim them. Sustained throughput and end-to-end timing also need physical acceptance.
 
@@ -166,11 +578,11 @@ Run the focused core tests with `npm run test:tmsi` after building the core pack
 
 TMSi is complete,3/3 selected implementation steps. The SampleData source,
 SAGA/APEX raw acquisition,explicit management/card access and
-[final cross-model audit](../../../TMSI-AUDIT.md) are implemented.
+[final cross-model audit](../../../docs/eeg/TMSI-AUDIT.md) are implemented.
 
-- [SAGA acquisition](../../../TMSI-SAGA.md) and [APEX acquisition](../../../TMSI-APEX.md) preserve raw C data separately from converted Python SampleData.
-- [SAGA management](../../../TMSI-SAGA-MANAGEMENT.md) exposes explicit idle controls and stored downloads requiring a trusted saved layout.
-- [APEX management](../../../TMSI-APEX-MANAGEMENT.md) exposes explicit pairing/idle controls,driver-global events and downloads using native stored metadata.
+- [SAGA acquisition](../../../docs/eeg/TMSI-SAGA.md) and [APEX acquisition](../../../docs/eeg/TMSI-APEX.md) preserve raw C data separately from converted Python SampleData.
+- [SAGA management](../../../docs/eeg/TMSI-SAGA-MANAGEMENT.md) exposes explicit idle controls and stored downloads requiring a trusted saved layout.
+- [APEX management](../../../docs/eeg/TMSI-APEX-MANAGEMENT.md) exposes explicit pairing/idle controls,driver-global events and downloads using native stored metadata.
 
 Native hosts require Python3.11+ and an explicitly supplied trusted library.
 Browser/source codecs require no Python or native backend. Actual installed

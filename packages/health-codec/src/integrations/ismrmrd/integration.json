@@ -3,7 +3,7 @@
   "id": "ismrmrd",
   "name": "ISMRMRD raw MRI and physiology streams",
   "kind": "integration",
-  "guide": "../../../ISMRMRD.md",
+  "guide": "../../../docs/imaging/ISMRMRD.md",
   "routes": [
     {
       "kind": "codec",
@@ -84,22 +84,30 @@
     {
       "name": "ismrmrdDevice",
       "source": "device.ts",
-      "import": "health-codec/clinical/ismrmrd"
+      "import": "health-codec/clinical/ismrmrd",
+      "example": {"args": ["options"], "start": "setup", "read": "getImaging()"},
+      "usage": {"inputs":{"options":"IsmrmrdDeviceOptions"},"streams":["imaging"],"api":["connection"]}
     },
     {
       "name": "ismrmrdFileDevice",
       "source": "../../../../health-codec-node/src/integrations/ismrmrd/device.mjs",
-      "import": "health-codec-node/ismrmrd"
+      "import": "health-codec-node/ismrmrd",
+      "example": {"start": "setup", "fields": ["path"], "inputType": "IsmrmrdFileOptions", "read": "getImaging()"},
+      "usage": {"streams":["imaging"],"api":["connection"]}
     },
     {
       "name": "ismrmrdTcpDevice",
       "source": "../../../../health-codec-node/src/integrations/ismrmrd/device.mjs",
-      "import": "health-codec-node/ismrmrd"
+      "import": "health-codec-node/ismrmrd",
+      "example": {"start": "setup", "fields": ["host", "port"], "inputType": "IsmrmrdTcpOptions", "read": "getImaging()"},
+      "usage": {"streams":["imaging"],"api":["connection"]}
     },
     {
       "name": "ismrmrdHdf5Device",
       "source": "hdf5-device.ts",
-      "import": "health-codec/files/ismrmrd-hdf5"
+      "import": "health-codec/files/ismrmrd-hdf5",
+      "example": {"args": ["options"], "start": "setup", "read": "getImaging(request)"},
+      "usage": {"inputs":{"options":"IsmrmrdHdf5DeviceOptions"},"query":"IsmrmrdHdf5Read { kind }","streams":["imaging"],"needsRequest":true,"api":["connection"]}
     }
   ]
 }

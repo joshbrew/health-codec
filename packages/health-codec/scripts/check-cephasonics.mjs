@@ -6,7 +6,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, b = core) =>
     JSON.parse(await readFile(new URL(p, b), "utf8"));
-const a = await read("cephasonics-audit.json"),
+const a = await read("evidence/audits/cephasonics-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   s = await read("src/integrations/cephasonics/source.json"),
   m = await read("src/integrations/cephasonics/integration.json"),

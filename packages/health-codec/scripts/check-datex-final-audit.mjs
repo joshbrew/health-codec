@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("datex-final-audit.json", core),
+const a = await read("evidence/audits/datex-final-audit.json", core),
   b = await read("docs/health-codec-integration-backlog.json"),
   w = b.ge_bedside_work,
   v = a.validation,
@@ -121,7 +121,7 @@ assert.equal(w.next, a.next);
 assert.deepEqual(w.remaining, a.remaining);
 for (const p of a.implementationRefs) await stat(new URL(p, root));
 const pkg = await read("package.json", core);
-for (const f of ["DATEX-AUDIT.md", "datex-final-audit.json"])
+for (const f of ["docs/clinical/DATEX-AUDIT.md", "evidence/audits/datex-final-audit.json"])
   assert.ok(pkg.files.includes(f));
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});

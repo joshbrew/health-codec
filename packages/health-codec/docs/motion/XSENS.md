@@ -1,0 +1,130 @@
+# Xsens MVN network streaming
+
+The independent `health-codec/local/xsens` parser and device handle receive MVN Analyze/Animate network output. The optional `health-codec-node/xsens` entry supplies passive UDP with Node built-ins. No Xsens SDK, ROS, native library, Python or socket package is installed or downloaded by either route. The sender application and its device/license remain host supplied. This is MVN network coverage; XME direct suit controls, MTi serial and DOT BLE are separate integrations.
+
+<img src="../../assets/icons/xsens.svg" width="28" height="28" alt="Body motion stream">
+
+## Minimal setup
+
+```js
+import { createHealthApi } from 'health-codec/api';
+import { mvnUdpDevice } from 'health-codec-node/xsens';
+
+const suit = createHealthApi({
+  suit: mvnUdpDevice({
+    profile: 'mvn2019-cpp68',
+    characterId: 0,
+    source: {
+      targetUserId: 'owner',
+      connectionId: 'session',
+      deviceId: 'selected-mvn',
+      transport: 'udp',
+    },
+    udp: {
+      localAddress: '127.0.0.1',
+      localPort: 9763,
+      remote: { address: '127.0.0.1' },
+    },
+    metrics: [
+      'activity',
+      'accelerometer',
+      'gyroscope',
+      'magnetometer',
+      'profile',
+      'events',
+    ],
+  }),
+}).device('suit');
+await suit.start({});
+const r = await suit.getActivity();
+if (r.status === 'ok' && r.data.activity.kind === 'quaternion') {
+  consume(r.data.activity.segments, r.raw.packet.raw);
+}
+await suit.disconnect();
+```
+
+Configure the authorized MVN Network Streamer separately to send its selected datagrams to this listener. Choose the actual sender IP and optional exact sender port; use the network interface address for a remote sender. Port0 requests an OS-assigned local port, accessible at `suit.api.udp().address()` after setup. No network discovery, multicast, sender configuration, calibration or recording command runs automatically. The source identity and character selection are host declarations, not authenticated hardware/patient identity. Native MVN metadata may contain participant/device labels; it remains in the explicit raw/profile payload.
+
+Registration opens nothing. Setup binds one exclusive selected socket and starts receiving; it does not wait for a pose, infer a model, or prove live acquisition. MVN can stream playback and live capture. The listener cannot distinguish those modes from these datagrams. An idle source has no protocol polling, sender keepalive or background decoder. UDP already received by the socket is retained in a bounded ring until read or disconnect.
+
+## Common getters and native data
+
+Only the explicitly selected getters appear in completion/capabilities. Every result has the common `{data:{metric:...},raw}` envelope. The concrete source shapes remain typed:
+
+| Getter | Data |
+| --- | --- |
+| `getActivity()` | Discriminated native Euler/quaternion/Unity pose, points, joints, linear/angular/tracker kinematics or center-of-mass fragment |
+| `getAccelerometer()` | Native type21 segment-global acceleration or type23 sensor-local acceleration, with segment IDs and explicit frame |
+| `getGyroscope()` | Native type22 segment-global angular velocity or type23 sensor-local angular velocity |
+| `getMagnetometer()` | Native type23 sensor-local magnetic field |
+| `getProfile()` | One metadata tag update or one scaling/null-pose subset; no automatic cache/merge |
+| `getEvents()` | Canonical `HealthEventBatch` for native type25 time-code strings, with device-millisecond clocks and original reading |
+
+Motion batches retain time code, sample counter, fragment index/final flag and `completeness:'datagram-only'`. Each vector retains XYZ order, segment ID, `finite` flag, `unit:'native-unspecified'` and sensor-local versus segment-global frame. These are different measurements: segment-global acceleration is not automatically equated to local sensor acceleration or free acceleration. The entire tracker data, including free acceleration and orientation, remains accessible in `raw.packet.data` and activity.
+
+Native quaternions retain real,i,j,k order and original magnitudes/signs. No quaternion normalization, radian/degree conversion, coordinate rotation, parent/child transform, skeleton solving, anthropometric calibration or Unity retargeting is performed. The older protocol PDF and newer manual disagree on position units and some record layouts. This boundary leaves physical units unspecified and preserves the exact source values. Header body/prop/finger counts are retained as declarations; no segment name, prop/finger mapping or anatomical topology is inferred from them. Unity's relative positions/order/handedness remain separate from ordinary quaternion pose.
+
+Native nonfinite float values and signed zero survive with `finite:false` on their affected record. They are not replaced with zero, interpolated or hidden. Native raw bytes preserve IEEE32 payload bits even when JavaScript represents several native NaN encodings as NaN. Parsed headers, records, vectors and containers are frozen. `raw.packet.raw` is a newly owned byte snapshot, including reserved/unknown bytes; callers should treat that byte array as read-only when sharing it.
+
+Metadata text retains duplicate/unknown tags, additional colons, blank values and malformed lines in order. Scaling packets retain named segment origins, point IDs, flags and point positions. A point-only update does not become a complete skeleton. Time-code strings are not converted to UTC, dates or recording identity. The event wrapper uses the same authoritative `HealthEventBatch` shape as other integrations: `data.events.data.events`, `data.events.raw` and `done:false`.
+
+## Explicit wire profile and native tools
+
+The single checked input profile is `mvn2019-cpp68`: modern24-byte MXTP headers with exact payload length, the documented fixed layouts, length-prefixed UTF8 strings, and the vendor C++68-byte tracker layout. There is no size-based layout guess or pre-2019 fallback. Unknown two-character hex type codes retain their entire datagram as `kind:'unknown'`; known types with malformed/unsupported lengths fail visibly.
+
+| Type | Native layout | Bytes per item / payload |
+| --- | --- | --- |
+|01|Segment ID,position XYZ,Euler XYZ|28/item|
+|02|Segment ID,position XYZ,quaternion real/i/j/k|32/item|
+|03|Point ID,position XYZ|16/item|
+|05|Unity segment ID,position XYZ,quaternion|32/item|
+|12|Signed32 byte length followed by UTF8 tag text|Variable|
+|13|Segment count,names/origins,point count,IDs/names/flags/positions|Variable|
+|20|Parent/child point IDs,joint XYZ rotations|20/item|
+|21|Segment ID,position,velocity,acceleration XYZ|40/item|
+|22|Segment ID,quaternion,angular velocity/acceleration XYZ|44/item|
+|23|Segment ID,quaternion,free/local acceleration,local gyro,local magnetic XYZ|68/item|
+|24|Center-of-mass position XYZ|12/payload|
+|25|Signed32 byte length and `HH:MM:SS.mmm` string|16/payload|
+
+The PDF's older44-byte type23 and the pinned C++68-byte type23 are incompatible. The selected profile implements the latter, with no automatic fallback. Type13 follows the PDF's full segment-count/point-count structure; undocumented signed sentinel/omitted-count variants fail rather than being guessed. Type24 accepts only the audited12-byte form; newer extended payloads need their own verified contract. Raw type05 IDs remain original; no ordinary-pose segment map is reused. These limitations are tracked in [coverage](../../evidence/coverage/xsens-coverage.json).
+
+```js
+import { decodeMvnDatagram, connectMvn } from 'health-codec/local/xsens';
+
+const packet = decodeMvnDatagram(selectedBytes, {
+  profile: 'mvn2019-cpp68',
+});
+
+// Browser/worker/custom bridge: the host explicitly supplies its owned feed.
+const connection = await connectMvn({
+  profile: 'mvn2019-cpp68',
+  characterId: 0,
+  source,
+  openDatagrams: (signal) => openSelectedHostDatagramFeed(signal),
+});
+const native = await connection.read(); // every character,unknown code and partial datagram
+const report = await connection.close();
+```
+
+Native tools use only `.api`: common handles expose `suit.api.connection().read()`, `.stats()` and `.api.lastCloseResult`; Node adds `.api.udp().address()`/`.stats()`. Do not read through native tools while a common getter/stream owns the cursor. Common getters skip other characters and unrelated kinds, with the shared bounded skip budget. Native `read()` retains all characters without silently dropping them. A common `.stream('activity')` reads successive native fragments with consumer credit; stopping a reader releases its lease but leaves the socket/ring active until disconnect. There is no acquisition queue outside the selected socket ring and no prefetch in the common/parser layer.
+
+## Clocks, fragments and resource bounds
+
+Header time codes remain unsigned32 elapsed recording milliseconds, tagged `mvn-recording-milliseconds-no-utc`. A clock ID includes the explicit host connection/device and native character. Repeated,backwards,wrapped/reset time codes and sample counters remain original. The sample counter is not a sample time or proof of missing network data: the sender may deliberately skip frames. Host receipt time remains separate. No UTC/drift/transport-delay correction, inferred sample rate or reset epoch is added.
+
+The datagram-counter high bit is the final-fragment flag; the lower7bits are the index. Each decoded reading is **one datagram**. Receiving a final fragment does not prove earlier fragments arrived. There is no implicit frame assembly,deduplication,reordering,loss interpolation or cross-type synchronization. Do not treat successive getter results as a simultaneous pose/IMU sample; use a native packet's complete fields for measurements it actually contains.
+
+Defaults: one datagram65,507bytes maximum; string8,192bytes; scaling4,096items; native whole-open/read deadline15seconds (maximum300seconds); close deadline2seconds (maximum30seconds). Limits are validated before acquisition. Packet size/count,UTF8,field boundaries and exact payload consumption are checked. Strings/counts cannot trigger unbounded allocation. The shared feed owns one reader, tracks pending native operations, closes late arrivals after cancellation, and fences an unsettled transport from reuse.
+
+The Node receiver defaults to a256-datagram/1MiB fixed-capacity ring (max4,096/16MiB). Enqueue/dequeue are constant time and released slots lose their payload references. A selected-peer oversized packet or ring overflow closes visibly, clears retained bytes and returns a capacity failure. No silent eviction or network backpressure claim is made. UDP kernel/network loss remains outside this application bound. Unrelated peers are counted and filtered before parsing. Disconnect clears read deadlines,rings and the owned socket; its report separates socket acknowledgment from upstream acquisition. `nativeAcquisitionStopped:false` remains explicit because closing a passive listener cannot stop the suit/application.
+
+RPC/HTTP/socket applications reuse the existing [server](../api/SERVER.md), request handlers and authorization/source ownership. Register `mvnUdpDevice` in a host device-module and use `startHealthDemoWorker`; UDP receipt,decoding and common reads then run in that acquisition worker. Browsers have no native UDP socket in this implementation; use an explicitly supplied host feed or the existing authenticated browser client. No parallel gateway or MVN-specific HTTP server is shipped.
+
+## Sources and validation
+
+Primary references: [MV0305P Revision N protocol specification](https://www.xsens.com/hubfs/Downloads/Manuals/MVN_real-time_network_streaming_protocol_specification.pdf), [2025 vendor manual](https://www.movella.com/hubfs/User_Manual_Xsens%202025.pdf), and [vendor-owned ROS2 SDK source](https://github.com/xsens/xsens_mvn_ros2/tree/eaddae59d4a37a9e6a4dc4788bfd9336af2637b4/src/deps/xsens_mvn_sdk). Exact source blobs are listed in the coverage report. The implementation is original; no vendor SDK,PDF,ROS implementation or binary is redistributed. In particular,the parser preserves quaternion floats rather than adopting the reference parser's degree-conversion step.
+
+The28 new focused tests cover all12 layouts,38 independently generated Python struct vectors,ownership across the EmotiBit/MVN boundary,malformed/truncated/oversized packets,raw float bits,metadata,partial counters,late opening/forced cleanup and the selected common types. Actual loopback UDP,ring wrapping/overflow and authenticated worker HTTP are exercised,including NaN payload bits,signed zero,infinity and partial fragments through the wire codec. An actual browser module worker decodes all38 vectors and runs the common getters. Public consumer type checks and dependency-isolated installed-package proofs cover both imports and cross-vendor feed ownership. Another79 existing EmotiBit native/OSC/UDP/Wi-Fi/server checks pass after the lifecycle/transport extraction;the full suite was not rerun.
+
+Physical suits,current sender versions/network configurations,licensed live/playback behavior and sustained acquisition acceptance remain untested. Direct XME/MTi/DOT access,TCP framing,MVNX/MVNB exports,complete skeleton assembly and additional control/log formats need separate verified implementations.

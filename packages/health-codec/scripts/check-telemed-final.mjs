@@ -10,8 +10,8 @@ const core = new URL("../", import.meta.url),
     createHash("sha256")
       .update(await readFile(new URL(p, core)))
       .digest("hex");
-const a = await read("telemed-final-audit.json"),
-  old = await read("telemed-rf-audit.json"),
+const a = await read("evidence/audits/telemed-final-audit.json"),
+  old = await read("evidence/audits/telemed-rf-audit.json"),
   s = await read("src/integrations/telemed/native-source.json"),
   contract = await read(
     "../health-codec-node/src/integrations/telemed/wrapper-contract.json",

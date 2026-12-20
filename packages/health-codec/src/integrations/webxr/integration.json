@@ -3,7 +3,7 @@
   "id": "webxr",
   "name": "WebXR input haptics",
   "kind": "integration",
-  "guide": "../../../WEBXR.md",
+  "guide": "../../../docs/haptics/WEBXR.md",
   "routes": [
     {
       "kind": "native",
@@ -40,7 +40,9 @@
     {
       "name": "webXrHapticsDevice",
       "source": "device.ts",
-      "import": "health-codec/local/webxr"
+      "import": "health-codec/local/webxr",
+      "example": {"args": ["kind", "input"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"kind":"WebXrHapticsKind","input":"WebXrHapticsOptions { session, inputSource, targetUserId, connectionId }"},"commands":["play(input)","stop"],"api":["connection","discover"],"connection":["profile","play","stop","close","stats"]}
     }
   ]
 }

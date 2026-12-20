@@ -7,8 +7,8 @@ const core = new URL("../", import.meta.url),
   workspace = new URL("../../", core),
   read = async (base, p) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read(core, "obelab-step2-audit.json"),
-  first = await read(core, "obelab-step1-audit.json"),
+const a = await read(core, "evidence/audits/obelab-step2-audit.json"),
+  first = await read(core, "evidence/audits/obelab-step1-audit.json"),
   pkg = await read(core, "package.json"),
   np = await read(new URL("../health-codec-node/", core), "package.json"),
   m = await read(core, "src/integrations/obelab/integration.json"),
@@ -58,7 +58,7 @@ assert.ok(
 assert.equal(Object.keys(pkg.dependencies ?? {}).length, 0);
 for (const f of a.implementationRefs)
   assert.ok((await stat(new URL(f, workspace))).isFile(), f);
-for (const f of ["OBELAB-SNIRF.md", "obelab-step2-audit.json"])
+for (const f of ["docs/optical/OBELAB-SNIRF.md", "evidence/audits/obelab-step2-audit.json"])
   assert.ok(pkg.files.includes(f));
 const proof = a.installedPackageProof;
 assert.equal(proof.offlineTarballInstall, "passed");
@@ -103,7 +103,7 @@ if (process.argv.includes("--work-state")) {
     w.completedSteps === 3 ? "partial_gated" : "in_progress",
   );
   const current =
-    w.completedSteps === 3 ? await read(core, "obelab-final-audit.json") : a;
+    w.completedSteps === 3 ? await read(core, "evidence/audits/obelab-final-audit.json") : a;
   assert.deepEqual(w.validation, current.validation);
   assert.deepEqual(w.installedPackageProof, current.installedPackageProof);
   for (const d of docs) assert.deepEqual(d.obelab_direct_work, w);

@@ -3,14 +3,14 @@
   "id": "alivecor",
   "name": "AliveCor / Kardia access inventory",
   "kind": "integration",
-  "guide": "../../../ALIVECOR.md",
+  "guide": "../../../docs/home-health/ALIVECOR.md",
   "routes": [
     {
       "kind": "cloud",
       "status": "access-gated;public capabilities only,no request/response/auth/webhook contract or adapter",
       "sources": [
-        "../../../ALIVECOR.md",
-        "../../../alivecor-coverage.json"
+        "../../../docs/home-health/ALIVECOR.md",
+        "../../../evidence/coverage/alivecor-coverage.json"
       ],
       "entrypoints": []
     },
@@ -18,8 +18,8 @@
       "kind": "native",
       "status": "SDK and file contracts required;no proprietary recording/radio/native adapter implemented",
       "sources": [
-        "../../../ALIVECOR.md",
-        "../../../alivecor-coverage.json"
+        "../../../docs/home-health/ALIVECOR.md",
+        "../../../evidence/coverage/alivecor-coverage.json"
       ],
       "entrypoints": []
     }

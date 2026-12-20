@@ -1,5 +1,5 @@
 // src/integrations/wear-os/device.ts
-import { pullDevice } from "../../api/local.js";
+import { pullDevice } from "../../api/pull.js";
 
 // src/api/types.ts
 var healthGetters = {

@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-23",
+  "guide": "docs/imaging/ISMRMRD.md",
+  "entrypoints": [
+    "health-codec/clinical/ismrmrd",
+    "health-codec-node/ismrmrd"
+  ],
+  "formatIdentity": "Established ISMRMRD fixed-layout protocol;not HDF5 containers or newer Yardl MRD",
+  "headerVersions": {
+    "acquisition": [
+      1
+    ],
+    "image": [
+      1
+    ],
+    "waveform": [
+      1
+    ],
+    "ndarray": [
+      0,
+      1
+    ]
+  },
+  "headerBytes": {
+    "acquisition": 340,
+    "image": 198,
+    "waveform": 40
+  },
+  "messageIds": {
+    "configFile": 1,
+    "configText": 2,
+    "header": 3,
+    "close": 4,
+    "text": 5,
+    "acquisition": 1008,
+    "image": 1022,
+    "waveform": 1026,
+    "ndarray": 1030
+  },
+  "imageAndArrayDatatypes": {
+    "1": "uint16",
+    "2": "int16",
+    "3": "uint32",
+    "4": "int32",
+    "5": "float32",
+    "6": "float64",
+    "7": "complex64",
+    "8": "complex128"
+  },
+  "byteOrder": [
+    "explicit little/default",
+    "explicit big"
+  ],
+  "ndarraySizeTBytes": [
+    4,
+    8
+  ],
+  "nativePreservation": [
+    "all acquisition/image/waveform header fields",
+    "64-bit flags and channel masks",
+    "native producer clocks and sample_time_us",
+    "encoding counters/discard/center/geometry without application",
+    "complex samples/trajectories/color-independent image data",
+    "waveform padding and raw uint32 samples",
+    "ordered mixed config/XML/text/array records",
+    "original text terminators,unknown/private XML attributes and exact metadata bytes"
+  ],
+  "functions": [
+    "parseIsmrmrdAcquisitionHeader",
+    "parseIsmrmrdImageHeader",
+    "parseIsmrmrdWaveformHeader",
+    "decodeIsmrmrdMessage",
+    "openIsmrmrd",
+    "ismrmrdBlobSource",
+    "ismrmrdValues",
+    "ismrmrdTrajectory",
+    "ismrmrdText",
+    "ismrmrdFlag",
+    "ismrmrdDevice",
+    "openIsmrmrdFile",
+    "connectIsmrmrd",
+    "ismrmrdFileDevice",
+    "ismrmrdTcpDevice"
+  ],
+  "common": {
+    "getter": "getImaging",
+    "stream": "imaging",
+    "native": ".api.connection()",
+    "filtering": false,
+    "prefetch": false,
+    "readOnlyWorkers": true
+  },
+  "limits": {
+    "maxMessageBytes": {
+      "default": 67108864,
+      "max": 268435456
+    },
+    "maxMetadataBytes": {
+      "default": 1048576,
+      "max": 16777216
+    },
+    "maxChunkBytes": {
+      "default": 65536,
+      "max": 16777216
+    },
+    "maxDimensions": {
+      "default": 16,
+      "max": 64
+    },
+    "maxFileBytes": {
+      "default": 34359738368,
+      "max": 1099511627776
+    },
+    "timeoutMs": {
+      "default": 30000,
+      "max": 120000,
+      "scope": "whole complete-message active wait,not consumer pause"
+    },
+    "connectTimeoutMs": {
+      "default": 10000,
+      "max": 120000
+    },
+    "maxBufferedBytes": {
+      "default": 1048576,
+      "min": 65536,
+      "max": 16777216
+    },
+    "pendingReads": 1
+  },
+  "sourceAudit": {
+    "pins": {
+      "legacy": "98dfbbf43e6d8d9d689effc54a451690e1d832b9",
+      "python": "e09d2e1285affa948f826a63caccdad86232c52b",
+      "current": "5ca61525e776a2b374c0350ac4a5f2fd46ccb827"
+    },
+    "nativeLibraryVersion": "1.15.0",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/include/ismrmrd/ismrmrd.h",
+        "sha256": "58093fa39dd5133aa1d0367c78b9bb0a35b10ecbda52b8b77bc6be7d02f1ae7b",
+        "bytes": 40399
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/include/ismrmrd/waveform.h",
+        "sha256": "7ad216f0cc10d2fc706dcbc70ca11755cdd44b06db15f410857b0c6fa432e0e1",
+        "bytes": 4385
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/libsrc/serialization.cpp",
+        "sha256": "8dc4207d3fe6f929ef8fdcf88a4d1577de23972a0cffb96dfc2587e7c366f8db",
+        "bytes": 18584
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/include/ismrmrd/serialization.h",
+        "sha256": "c99de7acaafcd4b3cf9e51597e46c63dc4a377450a08c52a71fc238546e0802a",
+        "bytes": 4638
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/libsrc/dataset.cpp",
+        "sha256": "4b91a4526c44f6e5bd8f21c425e681f585208e7313e4c4b14d80be3ef0ec6986",
+        "bytes": 8029
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/libsrc/ismrmrd.cpp",
+        "sha256": "1156a134c75b1854f8968054543d03f8b85dd6a7b24deec63fd0aab31ef55b01",
+        "bytes": 36246
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/libsrc/ismrmrd.c",
+        "sha256": "b5c13bc694526281f8229861bc9ee2609ca4904321f16c676ebfcb70607c35d5",
+        "bytes": 23224
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/schema/ismrmrd.xsd",
+        "sha256": "4959ef96d60d674ccc53e39a795b0422c2ac1ea646a96460d83f8639fe6c9366",
+        "bytes": 17972
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/CMakeLists.txt",
+        "sha256": "b2401ba8ce142016dbc43ff08f69607219798d7322a319600c6ead51ab7ef4ef",
+        "bytes": 14181
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd-python/e09d2e1285affa948f826a63caccdad86232c52b/ismrmrd/serialization.py",
+        "sha256": "84518b105d52b75f736ba6d20fcfe25d671fd902ea531a4d027982cecc072e16",
+        "bytes": 12143
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd-python/e09d2e1285affa948f826a63caccdad86232c52b/ismrmrd/acquisition.py",
+        "sha256": "ea7573f2a6a1def750e337e7f603d15061bdd501c388696d5f5cd1d973eddb6a",
+        "bytes": 8371
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd-python/e09d2e1285affa948f826a63caccdad86232c52b/ismrmrd/image.py",
+        "sha256": "dd6d9cdd11e23788f13376a9655ef15375fa46252f1650857799e8a854c20ce5",
+        "bytes": 12210
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd-python/e09d2e1285affa948f826a63caccdad86232c52b/ismrmrd/waveform.py",
+        "sha256": "38c094f4a55d9c6bd50853908b44572f9383256428015a6a59472511a0736baa",
+        "bytes": 4325
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/mrd/5ca61525e776a2b374c0350ac4a5f2fd46ccb827/model/_package.yml",
+        "sha256": "0a1820f026ce4e0e8d7d9e789f5a58149f4431c0cc29ef8df92687f2910984f7",
+        "bytes": 125
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/mrd/5ca61525e776a2b374c0350ac4a5f2fd46ccb827/model/mrd_protocol.yml",
+        "sha256": "294dd5d08683ce6448ffcb894cc1ac1eddcc294b5b7cb841600e9f37f2b17922",
+        "bytes": 1065
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/mrd/5ca61525e776a2b374c0350ac4a5f2fd46ccb827/model/mrd_acquisition.yml",
+        "sha256": "64cf673c68299b31e4ff1a38b514425a31ec5baac37bdca81256f7c9b5b5590d",
+        "bytes": 4369
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/mrd/5ca61525e776a2b374c0350ac4a5f2fd46ccb827/model/mrd_header.yml",
+        "sha256": "be8fc28df8bc0eead227d086d1ec2f9b7f2ffb54b6640f5b75357a6477f66a2b",
+        "bytes": 6179
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/mrd/5ca61525e776a2b374c0350ac4a5f2fd46ccb827/model/mrd_image.yml",
+        "sha256": "9ea48fa683b23ec308d54377193207de36e7c58521073e8f30abf0966d905094",
+        "bytes": 3075
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/mrd/5ca61525e776a2b374c0350ac4a5f2fd46ccb827/model/mrd_waveform.yml",
+        "sha256": "420bf2eb183398873d7e96a7b5eb01d66fbccd3a40e1a2165b5ffff02108edd9",
+        "bytes": 703
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/mrd/5ca61525e776a2b374c0350ac4a5f2fd46ccb827/model/mrd_intermediate.yml",
+        "sha256": "cdb79b3c6a4267f53cdf81b8f384e47cbec5a333f6be362c0b95eaacacb8b371",
+        "bytes": 1901
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/mrd/5ca61525e776a2b374c0350ac4a5f2fd46ccb827/model/mrd_pulseq.yml",
+        "sha256": "1389687681fef70ecdbb9fc30ad759d876f014e6a3b571d6aa03ff0eaccecef2",
+        "bytes": 5365
+      }
+    ],
+    "notes": [
+      "Independent implementation with native API layouts;no C++/Python runtime copied or loaded",
+      "Waveform40-byte alignment differs from packed acquisition/image headers",
+      "C++ emits NDArray major1 while Python serializer emits0;both audited envelopes retained",
+      "Image uint64 stream metadata length validated against header uint32 length before allocation",
+      "C++ host-native endian/size_t differs from Python explicitLE/Q envelope;explicit profile,never guessed",
+      "Bigint products avoid native C integer overflow;nativeNDArray dimensions/bytes not transposed or given an inferred axis convention",
+      "Experiment XML and newer MRD schemas audited for coverage only;semantic projection/serialization not implemented",
+      "Compression-flagged acquisitions require a separate profile and are not mislabeled ordinary complexfloat data"
+    ]
+  },
+  "newerMrdAudit": {
+    "implemented": false,
+    "source": "https://ismrmrd.github.io/mrd/reference/format.html",
+    "commit": "5ca61525e776a2b374c0350ac4a5f2fd46ccb827",
+    "formats": [
+      "Yardl binary",
+      "NDJSON"
+    ],
+    "schemaMembers": [
+      "header",
+      "acquisition",
+      "acquisitionPrototype",
+      "waveformUint32",
+      "8 image scalar/complex variants",
+      "acquisitionBucket",
+      "reconData",
+      "arrayComplexFloat",
+      "imageArray",
+      "Pulseq definitions/blocks/RF/gradient/ADC/shapes"
+    ],
+    "clockBoundary": "New nanosecond fields are not interpreted with legacy uint32 tick assumptions"
+  },
+  "validation": {
+    "independentPythonPackets": 98,
+    "coreChecks": 19,
+    "nodeChecks": 11,
+    "strictPublicTypes": "passed",
+    "actualWorkers": true,
+    "actualTcp": true,
+    "noOutboundCommands": true,
+    "physicalScanner": false,
+    "realPatientData": false,
+    "focusedTotal": 80,
+    "affectedChecks": 50,
+    "sourceAndIconDigests": "passed",
+    "guidePointers": "passed",
+    "packageArtifactAndCredentialScan": "passed",
+    "isolatedOfflineInstall": {
+      "imports": 122,
+      "installedPackages": 3,
+      "optionalBackends": 0,
+      "httpHosts": 2,
+      "isolatedNativeDrivers": 2,
+      "explicitMissingBackendChecks": 5,
+      "niftiFileWorkers": 2,
+      "ismrmrdFileWorkers": 1,
+      "ismrmrdTcpWorkers": 1,
+      "implicitDownloads": 0,
+      "evidence": ".temp/ismrmrd-isolated-install.txt"
+    }
+  },
+  "implementationFiles": [
+    {
+      "path": "src/integrations/ismrmrd/types.ts",
+      "sha256": "4bd7f65a0b549c9bab3ceaf52b174d9ee480bac081b0cc455801be4bbb97c93c"
+    },
+    {
+      "path": "src/integrations/ismrmrd/constants.ts",
+      "sha256": "60f074b3892c2dd956f8b8299896772fdca9df90a47a8a102925a97e47902551"
+    },
+    {
+      "path": "src/integrations/ismrmrd/codec.ts",
+      "sha256": "fa863f900b944ccfcdf09791c7f21a35399c53fa1da76e3d99558b6150c39bee"
+    },
+    {
+      "path": "src/integrations/ismrmrd/stream.ts",
+      "sha256": "3266e7aba7dbb6feb10d70ccf0e3745b7f69cc5ee7f7deb71af4ad8657ec9f67"
+    },
+    {
+      "path": "src/integrations/ismrmrd/device.ts",
+      "sha256": "6f03c6777fbba3e240bb394adb00d77b2b666c84ae8b82e641702a12f4dda300"
+    },
+    {
+      "path": "src/clinical/ismrmrd.ts",
+      "sha256": "0942e735a82c358484af5ba0bd7527bc68a7607235ef2e6da31d4eaaf787cd21"
+    },
+    {
+      "path": "../health-codec-node/src/ismrmrd.mjs",
+      "sha256": "1d5a63b2a88d4823bff0a22a70d27d086ce20c1f5195f5dd9c3e43fa58f252b2"
+    },
+    {
+      "path": "../health-codec-node/src/ismrmrd.d.ts",
+      "sha256": "6cd0543a4a1678836500fb4a621c18e796bdb0e3c9bd928722d65ab8866b8036"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/ismrmrd/client.mjs",
+      "sha256": "686c915fddb21b9e54c7014d10e2aa76b1ee6c17a5978cc2a64236b63857db15"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/ismrmrd/worker.mjs",
+      "sha256": "4089033f18c92e94cf4f5b25ee6712f44cbd99e034b031edd9d093ccd10b5b4c"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/ismrmrd/device.mjs",
+      "sha256": "a3bcce110ab3f679be8754367aeaf5f9c5990eeebde4e712b2aa4f67bcf94d13"
+    },
+    {
+      "path": "../health-codec-node/examples/ismrmrd-read.mjs",
+      "sha256": "06dd4b854a735b3ac37749abd42c7ec2b754e7da4745b14d70d6356d4fdd27c5"
+    }
+  ],
+  "remaining": [
+    "HDF5 route now implemented separately;Windows synthetic native/process acceptance only",
+    "Physical scanner/exporter/reconstruction host interoperability and vendor approval",
+    "Explicit reconstruction jobs and source-specific network/TLS workflow",
+    "Browser-worker/platform acceptance and sustained acquisition-rate profiling"
+  ],
+  "relatedXmlEvidence": "evidence/coverage/ismrmrd-xml-coverage.json",
+  "relatedMrdEvidence": "evidence/coverage/mrd-coverage.json"
+}

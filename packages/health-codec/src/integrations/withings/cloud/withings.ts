@@ -107,7 +107,7 @@ const categories: Readonly<Record<number, { scope: string; log: string; metrics:
 });
 export const withingsNotificationCategories = Object.freeze(Object.fromEntries(Object.entries(categories).map(([key, value]) => [key, Object.freeze({ ...value, metrics: Object.freeze([...value.metrics]) })])));
 
-/** Independent Withings 2.0 adapter; no network/timers on construction. See WITHINGS.md. */
+/** Independent Withings 2.0 adapter; no network/timers on construction. See docs/health-services/WITHINGS.md. */
 export function createWithingsProvider(options: WithingsOptions): CloudTypedProvider<WithingsRecordOutputs> {
   const clientId = string(options.clientId), clientSecret = string(options.clientSecret, 16384), providerId = string(options.id ?? 'withings', 128);
   if (!/^[A-Za-z0-9][A-Za-z0-9._:@-]*$/.test(providerId)) throw new CloudError('invalid-input');

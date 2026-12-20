@@ -3,7 +3,7 @@
   "id": "strava",
   "name": "strava",
   "kind": "integration",
-  "guide": "../../../STRAVA.md",
+  "guide": "../../../docs/health-services/STRAVA.md",
   "routes": [
     {
       "kind": "cloud",
@@ -23,7 +23,9 @@
     {
       "name": "stravaDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/strava",
+      "example": {"args": ["client"], "read": "getActivity()"},
+      "usage": {"reads":["getActivity()","getProfile()"],"api":["athlete","stats","zones","activities","activity","laps","activityZones","activityStreams","starredSegments","segment","segmentStreams","segmentEfforts","segmentEffort","segmentEffortStreams","gear","routes","route","routeStreams","routeGPX","routeTCX","close"],"client":{"from":"health-codec/cloud/strava","make":"createStravaClient","fields":["request","credential"]}}
     }
   ]
 }

@@ -2,19 +2,194 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../MINDRAY-A-SERIES.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/MINDRAY-A-SERIES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected A-Series R01/R40 serial and TCP/TLS observations**
 
 Readonly source/common/worker and resource audit checked. Physical model, firmware and clinical/site acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/clinical/MINDRAY-A-SERIES.md) for the accepted values. Pass the [connection or input settings](../../../docs/clinical/MINDRAY-A-SERIES.md) as `setup`.
 
 ~~~js
-import { mindrayAseriesDevice } from "health-codec/clinical/mindray-a-series"
-import { mindrayAseriesDevice } from "health-codec-node/mindray-a-series"
-import { mindrayAseriesSerialDevice } from "health-codec/clinical/mindray-a-series"
+import { createHealthApi } from 'health-codec/api';
+import {
+  mindrayAseriesDevice,
+} from 'health-codec/clinical/mindray-a-series';
+
+const sensor = mindrayAseriesDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `mindrayAseriesDevice` |
+| --- | --- |
+| Read once | `getEvents()`, `getRespiration()`, `getPressure()`, `getWeight()` |
+| Stream names | `events`, `respiration`, `pressure`, `weight` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>mindrayAseriesDevice · health-codec-node/mindray-a-series</summary>
+
+**Node host** · `health-codec-node`.
+
+Include `codec`, `endpoint` in `setup` (`MindrayAseriesNodeOptions`).
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { mindrayAseriesDevice } from 'health-codec-node/mindray-a-series';
+
+const sensor = mindrayAseriesDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `mindrayAseriesDevice` |
+| --- | --- |
+| Read once | `getEvents()`, `getRespiration()`, `getPressure()`, `getWeight()` |
+| Stream names | `events`, `respiration`, `pressure`, `weight` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>mindrayAseriesSerialDevice · health-codec/clinical/mindray-a-series</summary>
+
+Include `profile`, `mode`, `source`, `openPort` in `setup` (`MindrayAseriesSerialFeedOptions`).
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  mindrayAseriesSerialDevice,
+} from 'health-codec/clinical/mindray-a-series';
+
+const sensor = mindrayAseriesSerialDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `mindrayAseriesSerialDevice` |
+| --- | --- |
+| Read once | `getEvents()` |
+| Stream names | `events` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
@@ -23,7 +198,7 @@ remains priority 1,last;other firmware/models do not inherit support.
 
 Public imports: `health-codec/clinical/mindray-a-series` and the optional
 `health-codec-node/mindray-a-series` Ethernet adapter.
-[Setup,expected types,bounds and audit](../../../MINDRAY-A-SERIES.md).
+[Setup,expected types,bounds and audit](../../../docs/clinical/MINDRAY-A-SERIES.md).
 [Protocol and shared-runtime pointers](integration.json).
 
 - Serial:exact CRC framing,source-owned read-only acquisition and common events.
@@ -393,7 +568,7 @@ Node exports `connectMindrayAseries`,`adoptMindrayAseriesSocket`,
 `mindrayAseriesConnection` and `mindrayAseriesDevice`. They reuse the existing
 bounded HL7 TCP/verified TLS transport,with one paused-mode socket cursor and no
 extra queue. Native read/frame/write/close deadlines and buffering limits are
-documented in [HL7-V2.md](../../../HL7-V2.md). `codec` is required and validated before
+documented in [HL7-V2.md](../../../docs/clinical/HL7-V2.md). `codec` is required and validated before
 network acquisition. Its byte/encoding/segment/field ceilings are forwarded to
 the transport;an independent conflicting `parse` configuration is rejected.
 `mindrayAseriesConnection(existingHl7Connection,codec)` claims an already owned
@@ -616,11 +791,11 @@ other firmware/model exports and physical/site acceptance are not inferred.
 Network ACK policy stays explicit;no patient/therapy/time configuration writes
 are implemented. Physical/live-account acceptance remains priority1,last.
 
-Evidence: [mindray-a-series-step1-audit.json](../../../mindray-a-series-step1-audit.json).
-Current observation increment: [mindray-a-series-observations-audit.json](../../../mindray-a-series-observations-audit.json).
-Current alert/catalog increment: [mindray-a-series-alerts-audit.json](../../../mindray-a-series-alerts-audit.json).
-Current Ethernet feed increment: [mindray-a-series-feed-audit.json](../../../mindray-a-series-feed-audit.json).
-Current raw serial feed increment: [mindray-a-series-serial-feed-audit.json](../../../mindray-a-series-serial-feed-audit.json).
-Final selected-profile audit: [mindray-a-series-final-audit.json](../../../mindray-a-series-final-audit.json).
+Evidence: [mindray-a-series-step1-audit.json](../../../evidence/audits/mindray-a-series-step1-audit.json).
+Current observation increment: [mindray-a-series-observations-audit.json](../../../evidence/audits/mindray-a-series-observations-audit.json).
+Current alert/catalog increment: [mindray-a-series-alerts-audit.json](../../../evidence/audits/mindray-a-series-alerts-audit.json).
+Current Ethernet feed increment: [mindray-a-series-feed-audit.json](../../../evidence/audits/mindray-a-series-feed-audit.json).
+Current raw serial feed increment: [mindray-a-series-serial-feed-audit.json](../../../evidence/audits/mindray-a-series-serial-feed-audit.json).
+Final selected-profile audit: [mindray-a-series-final-audit.json](../../../evidence/audits/mindray-a-series-final-audit.json).
 Bedside Mindray/PDS/CMS interfaces remain separately documented in
-[MINDRAY.md](../../../MINDRAY.md); this selected anesthesia export does not close those gaps.
+[MINDRAY.md](../../../docs/clinical/MINDRAY.md); this selected anesthesia export does not close those gaps.

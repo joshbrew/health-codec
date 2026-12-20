@@ -3,7 +3,7 @@
   "id": "artinis",
   "name": "Artinis OxySoft / Brite Connect LSL",
   "kind": "integration",
-  "guide": "../../../ARTINIS-AUDIT.md",
+  "guide": "../../../docs/optical/ARTINIS-AUDIT.md",
   "routes": [
     {
       "kind": "native",
@@ -62,27 +62,37 @@
     {
       "name": "artinisDevice",
       "source": "device.ts",
-      "import": "health-codec/local/artinis"
+      "import": "health-codec/local/artinis",
+      "example": {"args": ["config", "options"], "start": "setup", "read": "getNirs()"},
+      "usage": {"inputs":{"config":"ArtinisConfig { channels, uid }","options":"NirsDeviceOptions"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","close"]}
     },
     {
       "name": "artinisGatewayDevice",
       "source": "gateway.ts",
-      "import": "health-codec/local/artinis"
+      "import": "health-codec/local/artinis",
+      "example": {"args": ["config", "input"], "start": "{}", "read": "getNirs()"},
+      "usage": {"inputs":{"config":"ArtinisConfig { channels, uid }","input":"PinnedNirsGatewayOptions { gateway }"},"streams":["nirs"],"api":["connection","stats"],"connection":["close","read","clockCorrection"]}
     },
     {
       "name": "artinisDevice",
       "source": "../../../../health-codec-node/src/integrations/artinis/device.mjs",
-      "import": "health-codec-node/artinis"
+      "import": "health-codec-node/artinis",
+      "example": {"args": ["config", "options"], "start": "{}", "read": "getNirs()"},
+      "usage": {"inputs":{"config":"ArtinisConfig { channels, uid }","options":"PinnedNirsDeviceOptions { native }"},"streams":["nirs"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     },
     {
       "name": "artinisSnirfDevice",
       "source": "snirf.ts",
-      "import": "health-codec/files/artinis"
+      "import": "health-codec/files/artinis",
+      "example": {"args": ["options"], "start": "setup", "read": "getNirs()"},
+      "usage": {"inputs":{"options":"ArtinisSnirfOptions { expected }"},"streams":["nirs"],"api":["connection"]}
     },
     {
       "name": "artinisSnirfDevice",
       "source": "../../../../health-codec-node/src/integrations/artinis/snirf.mjs",
-      "import": "health-codec-node/artinis/snirf"
+      "import": "health-codec-node/artinis/snirf",
+      "example": {"args": ["options"], "start": "{}", "read": "getNirs()"},
+      "usage": {"inputs":{"options":"ArtinisSnirfFileOptions { path, expected }"},"streams":["nirs"],"api":["connection"]}
     }
   ]
 }

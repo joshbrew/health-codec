@@ -1,6 +1,6 @@
 # PLUX native SDK
 
-Public import: `health-codec-node/plux`. [Full acquisition,clocks,metadata,memory and ownership guide](../../../../health-codec/PLUX.md). [Public declarations](../../plux.d.ts),[trusted server registration](../../../examples/plux-devices.mjs).
+Public import: `health-codec-node/plux`. [Full acquisition,clocks,metadata,memory and ownership guide](../../../../health-codec/docs/biofeedback/PLUX.md). [Public declarations](../../plux.d.ts),[trusted server registration](../../../examples/plux-devices.mjs).
 
 - [client.mjs](client.mjs): explicit Python/module/device paths,source layout,one pending request,deadlines,selected-path lease and bounded process cleanup.
 - [bridge.py](bridge.py): one SDK owner thread,preallocated callback ring,separate native event queue,demand-driven batches and read-only SDK inspection. The stdin thread queues commands only.

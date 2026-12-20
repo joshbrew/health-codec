@@ -2,23 +2,95 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [Guide](../../../METAWEAR.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#bluetooth-and-sensor-boards) · [Guide](../../../docs/sensors/METAWEAR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected MetaWear/MetaMotion GATT and fusion/logger codecs**
 
 Independent motion/sensor decoding and browser/Capacitor workflow. Physical modules, firmware and logging acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`mapping` uses `MetaWearMapping`. `input` uses `{ profile, source, expectedDeviceId }`.
 
 ~~~js
-import { metaWearDevice } from "health-codec/local/metawear"
+import { createHealthApi } from 'health-codec/api';
+import { metaWearDevice } from 'health-codec/local/metawear';
+
+const sensor = metaWearDevice(mapping, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `metaWearDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `next`, `metadata`, `readRegister`, `readTemperature`, `readBattery`, `writeRegister`, `readIdentity`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
 Canonical implementation folder;public entry:`health-codec/local/metawear`.
 
-See [guide](../../../METAWEAR.md) and [integration.json](integration.json) for route scope and shared-code pointers. `types.ts` owns expected I/O,`codec.ts` native packets,`plan.ts` verified configuration sequences,`client.ts` the session/chooser,and `device.ts` common handles. Bluetooth uses the shared `transports/bluetooth/command-gatt.ts` transport;Capacitor uses the existing structural adapter. Host-injected links and the existing server worker add no radio backend dependency.
+See [guide](../../../docs/sensors/METAWEAR.md) and [integration.json](integration.json) for route scope and shared-code pointers. `types.ts` owns expected I/O,`codec.ts` native packets,`plan.ts` verified configuration sequences,`client.ts` the session/chooser,and `device.ts` common handles. Bluetooth uses the shared `transports/bluetooth/command-gatt.ts` transport;Capacitor uses the existing structural adapter. Host-injected links and the existing server worker add no radio backend dependency.
 
 <!-- generated driver guide -->
 
@@ -160,7 +232,7 @@ Register `metaWearDevice` in the existing `health-codec-node/server` `createDevi
 
 ## Evidence and remaining depth
 
-See [machine-readable coverage](../../../metawear-coverage.json) and [owned folder](../../../src/integrations/metawear/README.md). Focused checks cover30 Python-struct vectors,both IMU variants,all fusion plans,exact floats/log ticks,common getters,Capacitor/GATT,ownership,abort/deadline/overflow,real browser module-worker use and the installed worker HTTP path. Existing Go Direct tests cover the extracted shared GATT transport.
+See [machine-readable coverage](../../../evidence/coverage/metawear-coverage.json) and [owned folder](README.md). Focused checks cover30 Python-struct vectors,both IMU variants,all fusion plans,exact floats/log ticks,common getters,Capacitor/GATT,ownership,abort/deadline/overflow,real browser module-worker use and the installed worker HTTP path. Existing Go Direct tests cover the extracted shared GATT transport.
 
 Remaining work:physical/firmware/platform acceptance;complete managed logger/download/durability workflow;typed on-board data processors,GPIO/events/timers/macros,serial passthrough and motion-feature configuration;automatic barometer/light setup;MMS USB;other historical module variants. Raw register access is not a claim of full vendor-SDK parity.
 

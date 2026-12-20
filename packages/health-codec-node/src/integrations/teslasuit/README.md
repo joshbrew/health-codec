@@ -127,7 +127,7 @@ The loader binds every expected export or rejects the load. Concurrent/repeated 
 - Registering a callback requires a native trampoline, retained registration/context and a verified unregister/drain lifetime. The independently selected stream entry below now implements registered sensor callbacks and bounded copies,with deliberately retained trampolines because vendor quiescence remains unverified. Raw API calls stay synchronous;the stream entry uses internal asynchronous registration/start/stop to keep the callback event loop available. A pointer's numeric range does not establish valid memory or lifetime.
 - Full raw haptic/force-feedback symbols remain present in `.api`. The separate optional output entry now adds finite named profiles;the raw loader itself performs no setup,calibration or actuation. Its owner and controller are explicit independent selections below.
 
-The existing core [`teslasuitDevice`](../../../../health-codec/TESLASUIT.md) takes a nine-family host. The independently selected `createTeslasuitHost` below now supplies that host,including estimated SDK/device/global-event ownership. The raw loader stays inert and the stream entry remains usable independently over a borrowed handle.
+The existing core [`teslasuitDevice`](../../../../health-codec/docs/haptics/TESLASUIT.md) takes a nine-family host. The independently selected `createTeslasuitHost` below now supplies that host,including estimated SDK/device/global-event ownership. The raw loader stays inert and the stream entry remains usable independently over a borrowed handle.
 
 ## SDK owner and common device handle
 

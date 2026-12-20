@@ -3,7 +3,7 @@
   "id": "biolistener",
   "name": "BioListener8",
   "kind": "integration",
-  "guide": "../../../BIOLISTENER.md",
+  "guide": "../../../docs/biofeedback/BIOLISTENER.md",
   "routes": [
     {
       "kind": "native",
@@ -31,7 +31,9 @@
     {
       "name": "brainFlowProfileDevice",
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
-      "import": "health-codec-node/profiles"
+      "import": "health-codec-node/profiles",
+      "example": {"args": ["'biolistener'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getEeg()"},
+      "usage": {"reads":["getEeg()","getEmg()","getEcg()","getEog()","getAccelerometer()","getGyroscope()","getTemperature()"],"streams":["eeg","emg","ecg","eog","accelerometer","gyroscope","temperature"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     }
   ]
 }

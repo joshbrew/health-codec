@@ -2,24 +2,150 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../OPENLIFU-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/OPENLIFU-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected Openwater UART readonly queries and native JSON exports**
 
 Pinned CRC/response layouts, typed finite/common/worker baseline checked. Physical hardware, encrypted variants and actuation remain outside accepted scope.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `{ source, component }`. `mapping` uses `OpenLifuMapping`.
 
 ~~~js
-import { openLifuDevice } from "health-codec/local/openlifu"
-import { openLifuExportDevice } from "health-codec/files/openlifu"
+import { createHealthApi } from 'health-codec/api';
+import { openLifuDevice } from 'health-codec/local/openlifu';
+
+const sensor = openLifuDevice(input, mapping);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `openLifuDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `query`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>openLifuExportDevice · health-codec/files/openlifu</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `kind` when creating the driver. See the [driver guide](../../../docs/imaging/OPENLIFU-AUDIT.md) for the accepted values. Include `text` in `setup`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { openLifuExportDevice } from 'health-codec/files/openlifu';
+
+const sensor = openLifuExportDevice(kind);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `openLifuExportDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Stream names | `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
 <img src="../../../assets/icons/serial.svg" width="28" height="28" alt="Native serial packet protocol">
 
-Owned [route manifest](integration.json) · [final scope](../../../OPENLIFU-AUDIT.md) · [setup/query guide](../../../OPENLIFU-SERIAL.md) · [native exports](../../../OPENLIFU-EXPORTS.md) · [packet/field guide](../../../OPENLIFU.md) · [source pin](source.json) · [provenance](NOTICE.md).
+Owned [route manifest](integration.json) · [final scope](../../../docs/imaging/OPENLIFU-AUDIT.md) · [setup/query guide](../../../docs/imaging/OPENLIFU-SERIAL.md) · [native exports](../../../docs/imaging/OPENLIFU-EXPORTS.md) · [packet/field guide](../../../docs/imaging/OPENLIFU.md) · [source pin](source.json) · [provenance](NOTICE.md).
 
 **Selected observational baseline 3/3 complete.** Independent native UART/CRC and typed observations work in browsers, workers or Node without Python/SDKs. `codec.ts` owns framing; `telemetry.ts` owns response views; `queries.ts` owns the reviewed read-only command table/encoder; `client.ts` owns demand/correlation/callbacks; `device.ts` binds familiar common getters to the same native session. `types.ts` and the session/query interfaces expose native shapes. Unknown/request/unsolicited bytes remain native. Component selection is explicit, not detected from an address.
 
@@ -33,7 +159,7 @@ Native exports are implemented in `exports.ts` / `export-types.ts` / `export-dev
 
 <img src="../../../assets/icons/serial.svg" width="28" height="28" alt="Open-LIFU serial protocol">
 
-**Priority 9 / ultrasound / Open-LIFU: 3/3 selected software increments complete.** This is observational device access and native metadata/log import. Physical hardware acceptance remains priority 1,last. Other ultrasound candidates remain separately tracked in [the ultrasound queue](../../../ULTRASOUND.md).
+**Priority 9 / ultrasound / Open-LIFU: 3/3 selected software increments complete.** This is observational device access and native metadata/log import. Physical hardware acceptance remains priority 1,last. Other ultrasound candidates remain separately tracked in [the ultrasound queue](../../../docs/imaging/ULTRASOUND.md).
 
 | Increment | Implemented scope |
 | --- | --- |
@@ -41,11 +167,11 @@ Native exports are implemented in `exports.ts` / `export-types.ts` / `export-dev
 | 2. Serial/common access | 23 component/query combinations,explicit port setup,read-only queries,getters,awaited callbacks,correlation/deadlines/cleanup and optional worker/gateway composition |
 | 3. Exports/final review | Ten native JSON kinds,19 model field sets/146 typed fields,ten index keys,opaque operational text logs,explicit binary references and final type/package/resource review |
 
-Use the [serial guide](../../../OPENLIFU-SERIAL.md),[packet guide](../../../OPENLIFU.md) and [exports guide](../../../OPENLIFU-EXPORTS.md). The [owned folder](../../../src/integrations/openlifu/README.md) and [manifest](../../../src/integrations/openlifu/integration.json) point to each protocol route and common factory. [Machine-readable final receipt](../../../openlifu-final-audit.json).
+Use the [serial guide](../../../docs/imaging/OPENLIFU-SERIAL.md),[packet guide](../../../docs/imaging/OPENLIFU.md) and [exports guide](../../../docs/imaging/OPENLIFU-EXPORTS.md). The [owned folder](README.md) and [manifest](integration.json) point to each protocol route and common factory. [Machine-readable final receipt](../../../evidence/audits/openlifu-final-audit.json).
 
 ## Source and implementation boundary
 
-Hardware layouts/requests use [openlifu-sdk commit 85240fce](https://github.com/OpenwaterHealth/openlifu-sdk/tree/85240fce9d9712a5510423ceca77741481758295). Metadata uses [openlifu-python commit b3440921](https://github.com/OpenwaterHealth/openlifu-python/tree/b344092119936e8daa2f14e37f52ea02477637bd). Both pinned repository licenses declare Apache-2.0. The SDK and planning runtime have separate Python/dependency requirements; neither is needed,downloaded or initialized by these public entries. Original factual protocol/schema implementations live in health-codec; no upstream firmware,SDK,planning source or reference recordings are distributed. See [provenance](../../../src/integrations/openlifu/NOTICE.md),[UART source pin](../../../src/integrations/openlifu/source.json) and [export source pin](../../../src/integrations/openlifu/exports-source.json).
+Hardware layouts/requests use [openlifu-sdk commit 85240fce](https://github.com/OpenwaterHealth/openlifu-sdk/tree/85240fce9d9712a5510423ceca77741481758295). Metadata uses [openlifu-python commit b3440921](https://github.com/OpenwaterHealth/openlifu-python/tree/b344092119936e8daa2f14e37f52ea02477637bd). Both pinned repository licenses declare Apache-2.0. The SDK and planning runtime have separate Python/dependency requirements; neither is needed,downloaded or initialized by these public entries. Original factual protocol/schema implementations live in health-codec; no upstream firmware,SDK,planning source or reference recordings are distributed. See [provenance](NOTICE.md),[UART source pin](source.json) and [export source pin](exports-source.json).
 
 The selected contract has two explicit components,not inferred hardware models or firmware versions. Read queries do not enable acquisition,arm/transmit,change power/presets,calibrate,reset or flash firmware. Other configuration/register/control APIs are unimplemented,not hidden behind a generic arbitrary-command sender. Unsolicited/unknown packets and native errors remain visible. Planning method records are metadata,not executable plugins. NetCDF/HDF5,volumes and geometry remain unparsed references; no RF/IQ/image acquisition or acoustic reconstruction is claimed.
 

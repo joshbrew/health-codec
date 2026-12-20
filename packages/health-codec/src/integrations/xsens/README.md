@@ -2,22 +2,165 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../XSENS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/XSENS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected MVN MXTP12 UDP stream**
 
 Independent fragments, native clocks and passive worker/HTTP proof. Actual MVN/runtime/hardware acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/motion/XSENS.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `{ profile, source, characterId }`.
 
 ~~~js
-import { mvnDevice } from "health-codec/local/xsens"
-import { mvnUdpDevice } from "health-codec-node/xsens"
+import { createHealthApi } from 'health-codec/api';
+import { mvnDevice } from 'health-codec/local/xsens';
+
+const sensor = mvnDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `mvnDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `write`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>mvnUdpDevice · health-codec-node/xsens</summary>
+
+**Node host** · `health-codec-node`.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/motion/XSENS.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `{ udp, profile, source, characterId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { mvnUdpDevice } from 'health-codec-node/xsens';
+
+const sensor = mvnUdpDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `mvnUdpDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats`, `udp` |
+| `device.api.connection()` | `read`, `write`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Integration ID: `xsens`. [Full guide](../../../XSENS.md). [Machine-readable routes](integration.json).
+Integration ID: `xsens`. [Full guide](../../../docs/motion/XSENS.md). [Machine-readable routes](integration.json).
 
 Owned [native types](types.ts), [bounded codec](codec.ts), [feed projection](client.ts), [common factory](device.ts). Public import: `health-codec/local/xsens`; optional passive UDP: `health-codec-node/xsens`. Canonical native tools use `.api`.
 
@@ -114,7 +257,7 @@ The single checked input profile is `mvn2019-cpp68`: modern24-byte MXTP headers 
 |24|Center-of-mass position XYZ|12/payload|
 |25|Signed32 byte length and `HH:MM:SS.mmm` string|16/payload|
 
-The PDF's older44-byte type23 and the pinned C++68-byte type23 are incompatible. The selected profile implements the latter, with no automatic fallback. Type13 follows the PDF's full segment-count/point-count structure; undocumented signed sentinel/omitted-count variants fail rather than being guessed. Type24 accepts only the audited12-byte form; newer extended payloads need their own verified contract. Raw type05 IDs remain original; no ordinary-pose segment map is reused. These limitations are tracked in [coverage](../../../xsens-coverage.json).
+The PDF's older44-byte type23 and the pinned C++68-byte type23 are incompatible. The selected profile implements the latter, with no automatic fallback. Type13 follows the PDF's full segment-count/point-count structure; undocumented signed sentinel/omitted-count variants fail rather than being guessed. Type24 accepts only the audited12-byte form; newer extended payloads need their own verified contract. Raw type05 IDs remain original; no ordinary-pose segment map is reused. These limitations are tracked in [coverage](../../../evidence/coverage/xsens-coverage.json).
 
 ```js
 import { decodeMvnDatagram, connectMvn } from 'health-codec/local/xsens';
@@ -146,7 +289,7 @@ Defaults: one datagram65,507bytes maximum; string8,192bytes; scaling4,096items; 
 
 The Node receiver defaults to a256-datagram/1MiB fixed-capacity ring (max4,096/16MiB). Enqueue/dequeue are constant time and released slots lose their payload references. A selected-peer oversized packet or ring overflow closes visibly, clears retained bytes and returns a capacity failure. No silent eviction or network backpressure claim is made. UDP kernel/network loss remains outside this application bound. Unrelated peers are counted and filtered before parsing. Disconnect clears read deadlines,rings and the owned socket; its report separates socket acknowledgment from upstream acquisition. `nativeAcquisitionStopped:false` remains explicit because closing a passive listener cannot stop the suit/application.
 
-RPC/HTTP/socket applications reuse the existing [server](../../../SERVER.md), request handlers and authorization/source ownership. Register `mvnUdpDevice` in a host device-module and use `startHealthDemoWorker`; UDP receipt,decoding and common reads then run in that acquisition worker. Browsers have no native UDP socket in this implementation; use an explicitly supplied host feed or the existing authenticated browser client. No parallel gateway or MVN-specific HTTP server is shipped.
+RPC/HTTP/socket applications reuse the existing [server](../../../docs/api/SERVER.md), request handlers and authorization/source ownership. Register `mvnUdpDevice` in a host device-module and use `startHealthDemoWorker`; UDP receipt,decoding and common reads then run in that acquisition worker. Browsers have no native UDP socket in this implementation; use an explicitly supplied host feed or the existing authenticated browser client. No parallel gateway or MVN-specific HTTP server is shipped.
 
 ## Sources and validation
 

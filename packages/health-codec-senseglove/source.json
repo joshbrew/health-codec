@@ -10,7 +10,7 @@
   "missingModelContract": [
     "R1/Rembrandt"
   ],
-  "coreGuide": "health-codec/SENSEGLOVE.md",
+  "coreGuide": "health-codec/docs/haptics/SENSEGLOVE.md",
   "vendorSdkIncluded": false,
   "physicalOutput": false
 }

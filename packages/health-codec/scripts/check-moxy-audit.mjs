@@ -3,7 +3,7 @@ import { readFile, stat } from "node:fs/promises";
 const workspace = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url);
 const json = async (url) => JSON.parse(await readFile(url, "utf8"));
-const a = await json(new URL("moxy-step1-audit.json", core));
+const a = await json(new URL("evidence/audits/moxy-step1-audit.json", core));
 assert.equal(a.completedSteps, 1);
 assert.equal(a.adapterImplemented, false);
 assert.equal(a.resources.partialBufferBytes, 20);
@@ -31,7 +31,7 @@ for (const path of [...a.implementationRefs, ...t.implementation_refs])
 const pkg = await json(new URL("package.json", core));
 assert.ok(pkg.exports["./local/moxy"]);
 assert.deepEqual(pkg.dependencies ?? {}, {});
-const guide = await readFile(new URL("MOXY.md", core), "utf8");
+const guide = await readFile(new URL("docs/optical/MOXY.md", core), "utf8");
 for (const token of [
   "selected baseline 1/3",
   "low nibble first",

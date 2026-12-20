@@ -1,9 +1,9 @@
 # NIRx: selected baseline 3/3
 
 Priority 7 selected NIRx baseline is complete; overall scope remains partial/gated.
-[Canonical workflows](../packages/health-codec/NIRX.md),
-[final model/source/resource/access audit](../packages/health-codec/NIRX-AUDIT.md),
-[final evidence](../packages/health-codec/nirx-final-audit.json).
+[Canonical workflows](../packages/health-codec/docs/optical/NIRX.md),
+[final model/source/resource/access audit](../packages/health-codec/docs/optical/NIRX-AUDIT.md),
+[final evidence](../packages/health-codec/evidence/audits/nirx-final-audit.json).
 Physical/current vendor acceptance remains priority 1, last; priority 8 starts with Tekscan.
 
 The observed profile, native/browser gateway and subject-scoped standard SNIRF routes preserve original optical/auxiliary/status/matrix/time/probe/measurement/event/extension data with lazy optional backends. Participant authorization remains a host policy, independent of metadata pins. No universal vendor layout, calibration, geometry or clinical interpretation is inferred.

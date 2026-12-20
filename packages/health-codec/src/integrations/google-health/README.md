@@ -2,27 +2,89 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../GOOGLE-HEALTH.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../docs/health-services/GOOGLE-HEALTH.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Google Health v4 and explicit v4beta selection**
 
 Typed reads, OAuth, polling and webhook hints fixture-checked. Live project/user/approval and actual device data pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/health-services/GOOGLE-HEALTH.md) for grants and query limits.
+
+Pass `request`, `accessToken`, `scopes` in `clientOptions`. Supply the HTTP request function from your host.
 
 ~~~js
-import { googleHealthDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { googleHealthDevice } from 'health-codec/api/sources/google-health';
+import {
+  createGoogleHealthDataClient,
+} from 'health-codec/cloud/google-health';
+
+const client = createGoogleHealthDataClient(clientOptions);
+const sensor = googleHealthDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getSleep();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `googleHealthDevice` |
+| --- | --- |
+| Read once | `getSleep()`, `getHeartRate()`, `getHrv()`, `getSteps()`, `getActivity()`, `getGlucose()`, `getWeight()`, `getNutrition()`, `getHydration()`, `getProfile()`, `getDevices()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `identity`, `profile`, `settings`, `irnProfile`, `list`, `reconcile`, `get`, `rollUp`, `dailyRollUp` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  sleep: undefined,
+  heartRate: undefined,
+});
+
+console.log(batch.results.sleep);
+console.log(batch.results.heartRate);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `google-health`. [Full guide](../../../GOOGLE-HEALTH.md). [Machine-readable routes](integration.json).
+Integration ID: `google-health`. [Full guide](../../../docs/health-services/GOOGLE-HEALTH.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [expected-google-health-beta.ts](cloud/expected-google-health-beta.ts), [expected-google-health.ts](cloud/expected-google-health.ts), [google-health-admin.ts](cloud/google-health-admin.ts), [google-health-types.ts](cloud/google-health-types.ts), [google-health-webhooks.ts](cloud/google-health-webhooks.ts), [google-health.ts](cloud/google-health.ts), [device.ts](device.ts) | `health-codec/cloud/google-health` |
 
-Common handles: [googleHealthDevice](device.ts) (`health-codec/api/sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [googleHealthDevice](device.ts) (`health-codec/api/sources/google-health`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
@@ -80,7 +142,7 @@ Choose only needed scopes/types. ECG needs its separate `ecg.readonly` grant. Th
 
 ## Audited coverage and validation
 
-Reviewed **2026-10-21**, Discovery revision **20261020**. The [machine audit](../../../google-health-coverage.json) accounts for all **27 v4 methods**, **151 schemas / 601 declared property entries**, all 44 guide-listed data types and the beta differences (**154 schemas**). It includes factual field types, enum values, resource/query/body shapes, operation decisions, source hashes, guide/schema discrepancies and exclusions. Documentation prose/examples are omitted from the machine inventory; source attribution is included. The current read client implements all **12 own-account read method templates**, including the two POST rollup reads and explicit TCX bytes, plus **eight** separately imported project-admin methods.
+Reviewed **2026-10-21**, Discovery revision **20261020**. The [machine audit](../../../evidence/coverage/google-health-coverage.json) accounts for all **27 v4 methods**, **151 schemas / 601 declared property entries**, all 44 guide-listed data types and the beta differences (**154 schemas**). It includes factual field types, enum values, resource/query/body shapes, operation decisions, source hashes, guide/schema discrepancies and exclusions. Documentation prose/examples are omitted from the machine inventory; source attribution is included. The current read client implements all **12 own-account read method templates**, including the two POST rollup reads and explicit TCX bytes, plus **eight** separately imported project-admin methods.
 
 Validation is synthetic HTTP plus the real encrypted SQLite coordinator/store and independent Node-generated ECDSA signatures. Google's actual published five-key public signing keyset was fetched anonymously and successfully imported by this verifier. No real Google Health user, OAuth client/consent, token rotation, source data, beta sensor, TCX file, subscriber handshake/delivery or actual Google notification signature has been validated. No credentials are needed for the fixture example/tests. There is no claim that every device produces every documented type.
 

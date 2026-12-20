@@ -2,17 +2,36 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../HL7-V2.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/HL7-V2.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **ER7/MLLP with selected encodings and explicit ACK over TCP/TLS**
 
 Independent bounded codecs and socket/worker proof. Vendor/site profiles and semantic conformance require acceptance.
 
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Open the protocol session
+
+Use native messages and explicit ACK/site policies; IHE PCD supplies observation-specific common handles.
+
+[Requirements and supported operations](../../../docs/clinical/HL7-V2.md)
+
 Entry points · `health-codec/clinical/hl7-v2` · `health-codec-node/hl7-v2`
 
 <!-- end overview -->
 
-See [the guide](../../../HL7-V2.md) and [route manifest](integration.json). `codec.ts` owns bounded lossless structural parsing, literal fields and explicit escape tokens; `mllp.ts` owns incremental byte framing; `ack.ts` owns explicit policy, audited v2.5.1/v2.6 general ACK generation and native MSA/ERR correlation. Public import: `health-codec/clinical/hl7-v2`. The separate [Node route](../../../../health-codec-node/src/integrations/hl7-v2/README.md) owns TCP/verified TLS and socket adoption without optional backend dependencies.
+See [the guide](../../../docs/clinical/HL7-V2.md) and [route manifest](integration.json). `codec.ts` owns bounded lossless structural parsing, literal fields and explicit escape tokens; `mllp.ts` owns incremental byte framing; `ack.ts` owns explicit policy, audited v2.5.1/v2.6 general ACK generation and native MSA/ERR correlation. Public import: `health-codec/clinical/hl7-v2`. The separate [Node route](../../../../health-codec-node/src/integrations/hl7-v2/README.md) owns TCP/verified TLS and socket adoption without optional backend dependencies.
 
 The core imports open no transport or listener. No patient mapping, EHR write, automatic ACK or hospital deployment is implied. Host interface validation, peer/clinical authorization, actual durability and replay policy remain explicit. The guide and machine coverage file record default limits, ownership, real synthetic socket/worker validation and per-interface work remaining.
 
@@ -73,7 +92,7 @@ The parser accepts one MSH-led v2.x message with **CR** segment terminators and 
 
 ASCII is strict by default. For UTF-8, explicitly pass `{ encoding: 'utf-8' }`; MSH-18 must be blank or exactly `UNICODE UTF-8`. Default ASCII accepts blank or `ASCII`. Explicit `{ encoding: 'iso-8859-1' }` accepts blank, `8859/1`, or `ISO8859_1`, preserving the native declaration. This is exact byte-to-codepoint ISO-8859-1, including C1 values; it does not use the WHATWG Windows-1252 substitution. Invalid UTF-8, a BOM, unsupported/repeated or conflicting charsets reject. UTF-16/32, other ISO-8859 sets, GB2312 and charset-switch escapes remain unsupported. Choose the setting from the agreed sender configuration; no silent retry or automatic detection occurs.
 
-The canonical public `Hl7Encoding` type is shared by messages and parser options. The separate Node link and IHE PCD configuration accept the same explicit encoding. Supported general ACK generation preserves it and rejects characters that cannot be represented in the selected single-byte encoding. ACK version/policy support is unchanged; successful parsing still sends no reply. [Mindray's source audit](../../../MINDRAY.md) documents why transport/charset support must remain separate from a vendor-specific device profile.
+The canonical public `Hl7Encoding` type is shared by messages and parser options. The separate Node link and IHE PCD configuration accept the same explicit encoding. Supported general ACK generation preserves it and rejects characters that cannot be represented in the selected single-byte encoding. ACK version/policy support is unchanged; successful parsing still sends no reply. [Mindray's source audit](../../../docs/clinical/MINDRAY.md) documents why transport/charset support must remain separate from a vendor-specific device profile.
 
 `hl7EscapeTokens(value, message.delimiters)` preserves exact text/escape tokens. Known `F/S/R/T/E` tokens expose their declared delimiter as an explicit `delimiter` property. Hex, formatting, local and unknown escapes retain their native code and raw bytes-as-text; they are not executed, guessed or decoded. Reconstruction by joining token `raw` strings is exact. Escape-aware nested splitting leaves raw fields untouched.
 
@@ -171,7 +190,7 @@ if (
 
 Existing authorized servers use `adoptHl7V2Socket(socket, {security:'plain'|'tls', ...limits})` after their own peer authorization. It claims one connected binary socket with no existing `data`/`readable` consumers, retains its exact concrete type on `.api.socket`, and rejects second ownership. TLS adoption requires native `encrypted === true` and `authorized === true`; a server therefore needs its actual authenticated-client TLS policy. Network/TLS authentication alone does not establish a clinical patient or authorized data owner. The host controls listen address, connection limits, subject authorization and per-session routing.
 
-The connection exposes one owned `messages` async cursor, `send`, `stats`, `closed`, `close` and native `.api.socket`. Each reading has separately owned parsed message bytes and its complete native MLLP `frame`. `readTimeMs` is host time when the final bytes were read from Node's buffer, not device measurement time or first network arrival. Raw Node reads, data listeners, writes or encoding changes through `.api.socket` can invalidate managed guarantees. Generic `getHeartRate`/`getSleep` mappings are not inferred from arbitrary clinical messages; approved host profile mappings can feed the existing [common device server](../../../SERVER.md).
+The connection exposes one owned `messages` async cursor, `send`, `stats`, `closed`, `close` and native `.api.socket`. Each reading has separately owned parsed message bytes and its complete native MLLP `frame`. `readTimeMs` is host time when the final bytes were read from Node's buffer, not device measurement time or first network arrival. Raw Node reads, data listeners, writes or encoding changes through `.api.socket` can invalidate managed guarantees. Generic `getHeartRate`/`getSleep` mappings are not inferred from arbitrary clinical messages; approved host profile mappings can feed the existing [common device server](../../../docs/api/SERVER.md).
 
 ## Transport bounds, cancellation and delivery
 
@@ -204,6 +223,6 @@ Full version/message/profile/terminology validation; application-specific respon
 
 The existing16 codec checks and11 new ACK checks cover raw/header preservation, original/enhanced condition combinations, explicit positive responsibility, suppression, native ERR retention, correlation, custom encodings and injection/ACK-loop rejection. The separate19 Node checks exercise actual TCP/TLS/mutual TLS, peer trust rejection, cancellation of pending/buffered results, ownership, active deadlines, bounded native buffering, explicit writes/unknown delivery and transferable worker results. Strict core/Node declaration consumers use `skipLibCheck: false`; the finite worker-hosted demo also passes. No real patient data, hospital connection, proprietary message dictionary or native SDK was used.
 
-Reviewed 2026-10-23 against [HL7 v2.5.1 chapter2](https://hl7.eu/HL7v2x/v251/std251/ch02.html) sections2.9.2/2.9.3 and tables0008/0155, [Node22.18 TLS](https://nodejs.org/download/release/v22.18.0/docs/api/tls.html) / [net](https://nodejs.org/download/release/v22.18.0/docs/api/net.html), [HAPI's MLLP reference](https://hapifhir.github.io/hapi-hl7v2/xref/ca/uhn/hl7v2/llp/MinLowerLayerProtocol.html), [HL7 over HTTP background](https://hapifhir.github.io/hapi-hl7v2/hapi-hl7overhttp/specification.html), and public HL7 Germany [v2.4 chapter7](https://www.hl7.eu/HL7v2x/v24/std24/ch07.htm) / [v2.5.1 OBX reference](https://www.hl7.eu/HL7v2x/v251/hl7v251segmOBX.htm). These are references, not bundled conformance dictionaries or a claim to implement every v2 edition/profile. No HAPI runtime/source implementation was copied. [Machine evidence](../../../hl7-v2-coverage.json), [source manifest](../../../src/integrations/hl7-v2/integration.json) and [clinical inventory](../../../CLINICAL.md) identify current boundaries and subsequent work.
+Reviewed 2026-10-23 against [HL7 v2.5.1 chapter2](https://hl7.eu/HL7v2x/v251/std251/ch02.html) sections2.9.2/2.9.3 and tables0008/0155, [Node22.18 TLS](https://nodejs.org/download/release/v22.18.0/docs/api/tls.html) / [net](https://nodejs.org/download/release/v22.18.0/docs/api/net.html), [HAPI's MLLP reference](https://hapifhir.github.io/hapi-hl7v2/xref/ca/uhn/hl7v2/llp/MinLowerLayerProtocol.html), [HL7 over HTTP background](https://hapifhir.github.io/hapi-hl7v2/hapi-hl7overhttp/specification.html), and public HL7 Germany [v2.4 chapter7](https://www.hl7.eu/HL7v2x/v24/std24/ch07.htm) / [v2.5.1 OBX reference](https://www.hl7.eu/HL7v2x/v251/hl7v251segmOBX.htm). These are references, not bundled conformance dictionaries or a claim to implement every v2 edition/profile. No HAPI runtime/source implementation was copied. [Machine evidence](../../../evidence/coverage/hl7-v2-coverage.json), [source manifest](integration.json) and [clinical inventory](../../../docs/clinical/CLINICAL.md) identify current boundaries and subsequent work.
 
-The [IHE PCD/WCM decoder](../../../IHE-PCD.md) adds explicit device/channel grouping and waveform metadata on this transport. General ACK generation now also accepts literal version2.6,source-audited against DEV TF10 Appendices B.1–B.3/G.1 and synthetically tested;application acceptance/durability and site-specific ERR/choreography remain explicit.
+The [IHE PCD/WCM decoder](../../../docs/clinical/IHE-PCD.md) adds explicit device/channel grouping and waveform metadata on this transport. General ACK generation now also accepts literal version2.6,source-audited against DEV TF10 Appendices B.1–B.3/G.1 and synthetically tested;application acceptance/durability and site-specific ERR/choreography remain explicit.

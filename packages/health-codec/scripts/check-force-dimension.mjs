@@ -14,7 +14,7 @@ if(process.argv.includes('--bundles')){
  }
  if(process.env.HEALTH_CODEC_FORCE_DIMENSION_BUNDLE_EVIDENCE)fs.writeFileSync(process.env.HEALTH_CODEC_FORCE_DIMENSION_BUNDLE_EVIDENCE,JSON.stringify(bundles,null,2)+'\n');console.log(JSON.stringify(bundles));
 }else{
- const a=read('packages/health-codec/force-dimension-audit.json');assert.equal(a.completedSteps,4);assert.equal(a.deviceBaselineComplete,true);assert.equal(a.validation.focusedTests,31);assert.equal(a.validation.browser.moduleWorker,true);assert.equal(a.validation.installed.optionalBackendsInstalled,false);assert.equal(a.validation.installed.strictInstalledDeclarations,true);
+ const a=read('packages/health-codec/evidence/audits/force-dimension-audit.json');assert.equal(a.completedSteps,4);assert.equal(a.deviceBaselineComplete,true);assert.equal(a.validation.focusedTests,31);assert.equal(a.validation.browser.moduleWorker,true);assert.equal(a.validation.installed.optionalBackendsInstalled,false);assert.equal(a.validation.installed.strictInstalledDeclarations,true);
  for(const [p,h] of Object.entries(a.runtimeContractHashes))assert.equal(createHash('sha256').update(fs.readFileSync(new URL(p,root))).digest('hex'),h,p);
  for(const n of ['health-codec-integration-backlog','device-coverage-inventory','device-api-progress','health-codec-typed-unified-progress'])assert.deepEqual(read('docs/'+n+'.json').force_feedback_work.forceDimension,a);
  console.log(JSON.stringify({priority:10,candidate:'force-dimension',stage:'4/4',component:'pure-core-contracts',nativeSymbols:233,selectedReads:23,focusedTests:31,vendorSdkLoaded:false,optionalNativeBackendImplemented:true}));

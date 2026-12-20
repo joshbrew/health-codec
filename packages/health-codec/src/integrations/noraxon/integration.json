@@ -1,6 +1,14 @@
 {
- "schemaVersion":1,"id":"noraxon","name":"Noraxon MR HTTP v1","kind":"integration","guide":"../../../NORAXON.md",
+ "schemaVersion":1,"id":"noraxon","name":"Noraxon MR HTTP v1","kind":"integration","guide":"../../../docs/motion/NORAXON.md",
  "routes":[{"kind":"codec","status":"Independent exact v1 HTTP tools and host-mapped common getters;native JSON/text,scalar/vector samples,QPC model and continuity diagnostics;browser/worker HTTP verified with fixtures;licensed/physical acceptance pending","sources":["types.ts","codec.ts","client.ts","device.ts"],"entrypoints":["health-codec/local/noraxon"]}],
  "shared":[{"path":"../../api/pull.ts","description":"Existing exclusive common cursor,backoff,lifecycle and getters"},{"path":"../../rpc/wire.ts","description":"One canonical typed-array/raw graph transport"},{"path":"../../../../health-codec-node/src/server.mjs","description":"Existing optional host HTTP/acquisition-worker integration;no Noraxon backend required"}],
- "commonHandles":[{"name":"noraxonDevice","source":"device.ts","import":"health-codec/local/noraxon"}]
+ "commonHandles":[
+    {
+      "name": "noraxonDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/noraxon",
+      "example": {"args": ["mapping", "options"], "start": "{}"},
+      "usage": {"inputs":{"options":"NoraxonOpenOptions { source, channelControl, url }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected"}
+    }
+  ]
 }

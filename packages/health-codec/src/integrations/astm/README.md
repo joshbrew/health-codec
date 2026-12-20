@@ -2,17 +2,36 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../ASTM.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/ASTM.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **ASTM frames and H/L records over serial/TCP**
 
 Protocol toolbox and synthetic ACK/NAK/worker proof. Analyzer/site profile must be selected explicitly.
 
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Open the protocol session
+
+Use the typed link/application session for reports and ACK/NAK; bind a selected analyzer profile such as Atellica/cobas for common getters.
+
+[Requirements and supported operations](../../../docs/clinical/ASTM.md)
+
 Entry points · `health-codec/clinical/astm` · `health-codec/local/serial-port` · `health-codec-node/ports`
 
 <!-- end overview -->
 
-Owned protocol implementation and explicit byte-source adapter. [integration.json](integration.json) lists codec/serial/native routes; [the full guide](../../../ASTM.md) covers framing, application boundaries, receiver policy, raw data, clocks, budgets and acceptance limits.
+Owned protocol implementation and explicit byte-source adapter. [integration.json](integration.json) lists codec/serial/native routes; [the full guide](../../../docs/clinical/ASTM.md) covers framing, application boundaries, receiver policy, raw data, clocks, budgets and acceptance limits.
 
 - `types.ts`: source-native frames, controls, fields, records and message/receiver types.
 - `codec.ts`: independent frame encoder/decoder, bounded wire framer and receive-side stop-and-wait state.
@@ -26,7 +45,7 @@ The [Atellica folder](../atellica/README.md),[c311 folder](../cobas-c311/README.
 
 ## Laboratory ASTM boundary codecs
 
-<img src="../../../assets/icons/astm.svg" width="28" height="28" alt="Laboratory data"> Independent byte framing, receive-side state, application-record parsing and optional owned-port acquisition. Public import: `health-codec/clinical/astm`. [Atellica's source-specific fields and familiar device handle](../../../ATELLICA.md) build on this same runtime. [Scope and source pins](../../../astm-coverage.json).
+<img src="../../../assets/icons/astm.svg" width="28" height="28" alt="Laboratory data"> Independent byte framing, receive-side state, application-record parsing and optional owned-port acquisition. Public import: `health-codec/clinical/astm`. [Atellica's source-specific fields and familiar device handle](../../../docs/clinical/ATELLICA.md) build on this same runtime. [Scope and source pins](../../../evidence/coverage/astm-coverage.json).
 
 The audited vendor reference is Siemens **Atellica Solution LIS Interface Guide, 11312743 Rev.12, 2024-11**, particularly pages 21, 32–49 and 55–56. [Manufacturer document](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1086358). This is a protocol foundation based on published wire facts, not a claim of universal ASTM/LIS01/LIS02 conformance or compatibility with every laboratory analyzer. Normative standards, the vendor PDF and reference software are not redistributed.
 
@@ -136,7 +155,7 @@ Application assembly defaults: 64KiB per record, 4MiB wire bytes per message, 81
 
 Abort/deadline/fault closes the owned link. Close defaults to a 2s cleanup budget (maximum 30s), reports `forced`, `portClosed`, `partialBytes`, `nativeAcquisitionStopped: false`, and releases only settled clean ownership. Forced or unsettled native closes quarantine the object. Late-opening owned ports are closed on arrival. Incomplete buffers and previous-frame copies are released/cleared on close; previously returned messages are untouched. Closing sends no analyzer stop command.
 
-The core import is dependency-free and DOM/Node-free. For TCP and HTTP, select `health-codec-node/ports` and `health-codec-node/server`; both use built-ins for this route. [Atellica's example](../../../ATELLICA.md) runs acquisition/parsing in a module worker and uses the existing common HTTP/socket client. No vendor, Python, FFI or serial SDK is installed or imported by these modules.
+The core import is dependency-free and DOM/Node-free. For TCP and HTTP, select `health-codec-node/ports` and `health-codec-node/server`; both use built-ins for this route. [Atellica's example](../../../docs/clinical/ATELLICA.md) runs acquisition/parsing in a module worker and uses the existing common HTTP/socket client. No vendor, Python, FFI or serial SDK is installed or imported by these modules.
 
 ## Validation boundary
 
@@ -146,4 +165,4 @@ Focused tests cover full split boundaries, corruption, case-equivalent hex check
 
 ## Shared complete-message acquisition
 
-`connectAstmMessages(options)` reads one bounded H-through-L application report and retains exact native frames,source and receipt diagnostics. It owns the same port lease and acceptance policy as `connectAstmStream`,with a whole-message deadline that intermediate frames cannot reset,explicit retained-frame/byte budgets and no background reads. Returned full frames have independent byte copies so consumers cannot alter an unread suffix. [Atellica](../../../ATELLICA.md) and [cobas c311](../../../COBAS-C311.md) use this single lifecycle and keep their vendor field projections in their own folders.
+`connectAstmMessages(options)` reads one bounded H-through-L application report and retains exact native frames,source and receipt diagnostics. It owns the same port lease and acceptance policy as `connectAstmStream`,with a whole-message deadline that intermediate frames cannot reset,explicit retained-frame/byte budgets and no background reads. Returned full frames have independent byte copies so consumers cannot alter an unread suffix. [Atellica](../../../docs/clinical/ATELLICA.md) and [cobas c311](../../../docs/clinical/COBAS-C311.md) use this single lifecycle and keep their vendor field projections in their own folders.

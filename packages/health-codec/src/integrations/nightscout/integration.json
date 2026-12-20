@@ -3,7 +3,7 @@
   "id": "nightscout",
   "name": "nightscout",
   "kind": "integration",
-  "guide": "../../../NIGHTSCOUT.md",
+  "guide": "../../../docs/home-health/NIGHTSCOUT.md",
   "routes": [
     {
       "kind": "cloud",
@@ -25,7 +25,9 @@
     {
       "name": "nightscoutDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/nightscout",
+      "example": {"args": ["client"], "read": "getGlucose()"},
+      "usage": {"reads":["getGlucose()","getEvents()","getProfile()","getDevices()"],"api":["search","get","history","historySinceHeader","version","status","lastModified"],"client":{"from":"health-codec/cloud/nightscout","make":"createNightscoutDataClient","fields":["request","session"]}}
     }
   ]
 }

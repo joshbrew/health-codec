@@ -2,26 +2,161 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../HEARTMATH-EMDB.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/HEARTMATH-EMDB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected historical emWave DB9 session database**
 
 Readonly SQLite/source/browser/common/HTTP baseline checked. Current database variants, live hardware and cloud remain gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/biofeedback/HEARTMATH-EMDB.md) for the accepted values. Pass the [connection or input settings](../../../docs/biofeedback/HEARTMATH-EMDB.md) as `setup`.
+
+`options` uses `EmWaveDeviceOptions { source, parser, ibiUnit, sampledIbiRateHz }`.
 
 ~~~js
-import { emWaveSessionDevice } from "health-codec/files/heartmath-emdb"
-import { emWaveDatabaseDevice } from "health-codec-node/heartmath/emdb"
+import { createHealthApi } from 'health-codec/api';
+import { emWaveSessionDevice } from 'health-codec/files/heartmath-emdb';
+
+const sensor = emWaveSessionDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getHrv();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `emWaveSessionDevice` |
+| --- | --- |
+| Read once | `getHrv()` |
+| Stream names | `hrv` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `readBytes`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('hrv', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>emWaveDatabaseDevice · health-codec-node/heartmath/emdb</summary>
+
+**Node host** · `health-codec-node` requires Python and the selected emWave database.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/biofeedback/HEARTMATH-EMDB.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `EmWaveDatabaseOptions { source, parser, ibiUnit, sampledIbiRateHz, path, pythonExecutable }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { emWaveDatabaseDevice } from 'health-codec-node/heartmath/emdb';
+
+const sensor = emWaveDatabaseDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `emWaveDatabaseDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats`, `database` |
+| `device.api.connection()` | `metadata`, `read`, `readBytes`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
 <img src="../../../assets/icons/recording-files.svg" width="24" height="24" alt="Native recording-data protocol">
 
-Route pointers: [integration.json](integration.json). Guide: [../../../HEARTMATH-EMDB.md](../../../HEARTMATH-EMDB.md).
+Route pointers: [integration.json](integration.json). Guide: [../../../HEARTMATH-EMDB.md](../../../docs/biofeedback/HEARTMATH-EMDB.md).
 
-Selected DB9 baseline3/3 complete. [Final audit](../../../HEARTMATH-AUDIT.md) records resource/format/access limits and current manufacturer references;overall target partial/access-gated for live/current-export/processing contracts.
+Selected DB9 baseline3/3 complete. [Final audit](../../../docs/biofeedback/HEARTMATH-AUDIT.md) records resource/format/access limits and current manufacturer references;overall target partial/access-gated for live/current-export/processing contracts.
 
 `emdb/` owns the selected historical version9native record schema,all expected types,bounded byte-order-aware decoder and finite common getter. Core entry: `health-codec/files/heartmath-emdb`. Node entry: `health-codec-node/heartmath/emdb`,implemented in its own Node integration folder with a lazy stdlib incremental SQLite helper and existing process/worker gateway. The core has no database engine;the Node route requires an explicit host Python with checked signed64 BLOB support. No live sensor driver or backend download is added.
 
@@ -33,9 +168,9 @@ The shared binary helpers,pull coordinator and generic owned-input implementatio
 
 <img src="../../../assets/icons/recording-files.svg" width="24" height="24" alt="Native recording-data protocol">
 
-Priority6, HeartMath **3/3 selected steps complete** after [the final source/resource audit](../../../HEARTMATH-AUDIT.md): independent browser-compatible decoder/common handle and optional read-only Node database extraction for the selected historical database-version9 `PrimaryData` contract. Overall HeartMath remains partial/access-gated for live hardware,current exports and proprietary processing. Core entry: `health-codec/files/heartmath-emdb`;Node entry: `health-codec-node/heartmath/emdb`. No SQLite engine or SDK is required by the core entry.
+Priority6, HeartMath **3/3 selected steps complete** after [the final source/resource audit](../../../docs/biofeedback/HEARTMATH-AUDIT.md): independent browser-compatible decoder/common handle and optional read-only Node database extraction for the selected historical database-version9 `PrimaryData` contract. Overall HeartMath remains partial/access-gated for live hardware,current exports and proprietary processing. Core entry: `health-codec/files/heartmath-emdb`;Node entry: `health-codec-node/heartmath/emdb`. No SQLite engine or SDK is required by the core entry.
 
-The core host supplies an observed version,one selected native record and its BLOBs/range sources. The Node route now opens an actual host-selected `.emdb` database and checks its version/schema/session/owner before streaming. Neither route parses current manufacturer JSON/XML/CSV/RR exports. Source evidence is pinned in [the source audit](../../../HEARTMATH-SOURCE-AUDIT.md);[step1 evidence](../../../heartmath-step1-audit.json) records the core proofs and [step2 evidence](../../../heartmath-step2-audit.json) records actual synthetic SQLite/worker/offline checks. No real vendor database,physical sensor,current emWave-version compatibility or live hardware access is claimed.
+The core host supplies an observed version,one selected native record and its BLOBs/range sources. The Node route now opens an actual host-selected `.emdb` database and checks its version/schema/session/owner before streaming. Neither route parses current manufacturer JSON/XML/CSV/RR exports. Source evidence is pinned in [the source audit](../../../docs/biofeedback/HEARTMATH-SOURCE-AUDIT.md);[step1 evidence](../../../evidence/audits/heartmath-step1-audit.json) records the core proofs and [step2 evidence](../../../evidence/audits/heartmath-step2-audit.json) records actual synthetic SQLite/worker/offline checks. No real vendor database,physical sensor,current emWave-version compatibility or live hardware access is claimed.
 
 ## Small common workflow
 

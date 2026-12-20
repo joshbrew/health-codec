@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-28",
+  "integration": "omron",
+  "scope": "US server-to-server Partner API only",
+  "implementationStage": "typed-notification-driven-client-and-common-handle",
+  "selectedRouteComplete": true,
+  "vendorWideCoverage": false,
+  "publicImports": [
+    "health-codec/cloud/omron",
+    "health-codec/api/sources"
+  ],
+  "commonHandles": [
+    "omronUsDevice"
+  ],
+  "implemented": [
+    "Typed native blood-pressure/activity/weight measurement pages with raw envelope",
+    "Explicit bounded scalar-key pagination independent of truncated:false",
+    "Common getBloodPressure/getActivity/getWeight and native .api methods",
+    "Fixed staging/production endpoints and immutable verified-account binding",
+    "Required host notification/authorization gate before every page",
+    "Server-side OAuth authorization/code exchange/refresh/revocation functions",
+    "Notification hint parser without identity/authentication claims"
+  ],
+  "sourceUrls": [
+    "https://omron-connect-create.readme.io/docs/omron-partner-api",
+    "https://omronhealthcare-ohi.atlassian.net/wiki/spaces/API/pages/2480308225/Omron%2BPartner%2BAPI%2Bfor%2BUS",
+    "https://www.digitalhealth.omronconnect.com/omron-connect-create"
+  ],
+  "validation": {
+    "focusedTests": 13,
+    "strictPublicTypes": true,
+    "syntheticOnly": true,
+    "liveAccount": false,
+    "physicalDevice": false
+  },
+  "accessGates": [
+    {
+      "route": "US live account",
+      "requires": "Omron staging application registration,assigned credentials,user consent;production separately approved",
+      "acceptancePriority": 1
+    },
+    {
+      "route": "Direct Connectivity SDK / Data Sharing Platform",
+      "requires": "Approved commercial/native SDK contract and distribution permission",
+      "implemented": false
+    }
+  ],
+  "followups": [
+    {
+      "route": "Europe temperature/oxygen and regional API differences",
+      "state": "not-implemented",
+      "note": "Public regional contract separate from this US client"
+    }
+  ],
+  "hostResponsibilities": [
+    "Bounded HTTP/JSON transport with lossless integer parsing and abort/deadline",
+    "Credential vault,refresh serialization and verified token subject",
+    "Registered callback,state/nonce verification and ID-token validation",
+    "Notification sender/replay/authorization policy and account-bound job",
+    "Quota/retry policy and durable upserts for mutable daily activity"
+  ],
+  "runtimeDependencies": 0,
+  "implicitDownloads": 0,
+  "implicitTimers": 0,
+  "guide": "docs/home-health/OMRON.md"
+}

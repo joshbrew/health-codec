@@ -1,0 +1,287 @@
+# Garmin Connect Personal API
+
+Independent implementation of Garmin's public Personal API 1.0.0. Direct import:
+`health-codec/cloud/garmin/personal`. No Garmin Python package, old decoder or
+unofficial Connect password/session library is used at runtime.
+
+The public [Personal guide](https://developer.garmin.com/gc-developer-program/personal/personal-api),
+[FAQ](https://developer.garmin.com/gc-developer-program/personal/personal-faq/)
+and [Swagger reference](https://developer.garmin.com/gc-developer-program/personal/swagger-docs/)
+are available without signing in. The `/personal/` landing page redirects in
+client-side JavaScript; its initial HTML does not contain these instructions.
+Business portal documentation has separate access checks.
+
+## Authentication and ownership
+
+Create a key through [Garmin Connect settings](https://connect.garmin.com/app/settings/personalApiToken).
+Keep it in the host's secret store or environment, never browser storage, source,
+URLs, command arguments, diagnostic logs or chat. The key is shown once. The FAQ
+offers key lifetimes of 30/90/180 days or one year. Deleting a key invalidates it
+and its associated access tokens.
+
+The key is not itself a bearer token. The documented flow is:
+
+1. `POST https://personal.connectapi.garmin.com/personalapitoken-service/personal-api/personal-api-key/token`
+   with `Authorization: ApiKey <key>` and no username/password/session cookie.
+2. The response is **plain-text JWT**, not an OAuth JSON token object.
+3. Data GETs use `Authorization: Bearer <temporary-token>` on the same origin.
+   Tokens last at most 24 hours or the key's remaining lifetime. There is no
+   refresh-token grant; obtain another bearer from the key when needed.
+
+`exchangeGarminPersonalKey({ apiKey, request, nowMs })` exposes that exchange for
+an explicit controlled host request function. It returns `accessToken` and
+`expiresAtMs`. JWT `exp` only shortens the memory cache lifetime, capped at 24h;
+the decoded payload is not used as verified account identity. Do not log its
+return value.
+
+The provider accepts an engine credential with `kind: 'api-key'`. Its
+`accessToken` field holds the **Personal key**, despite the generic engine field
+name. SQLite encrypts that credential using the host-owned encryption key. The
+Garmin bearer is cached only in a bounded provider-local memory map, keyed by
+account ID and a hash of the Personal key. Default capacity is 32, configurable
+with `maxTokenCacheEntries` (1–1,024). Expiry/restart/eviction obtains a new
+bearer and rechecks account identity; no disk bearer cache is created.
+
+An unexpected bearer HTTP401 invalidates the cached bearer and requires explicit
+reauthorization/relinking. It does not repeatedly retry the key or fall back to
+password login. Expiration detected before a request renews automatically. A
+deleted/expired Personal key must be replaced through Garmin settings.
+
+Verification reads settings for the account's timezone and a current daily
+summary for the upstream numeric `userProfileId`. An optional expected
+`providerUserId` must match. No identity is derived from the key suffix, display
+name, supplied participant ID or unsigned JWT claims. If the stable numeric ID
+or timezone cannot be obtained, linking fails explicitly. Use
+`calendarTimeZone` to supply a deliberate valid IANA timezone override if the
+upstream setting is unavailable/unsupported. Declared subject IDs returned in
+history responses must also agree with the linked subject.
+
+`garminPersonalReadScope` is the **local engine capability label**
+`garmin.personal.read`; it is not a scope claimed to have been granted by Garmin.
+Garmin's public Personal reference does not advertise granular OAuth grants or
+quota headers. Host authorization still controls every selected metric and
+participant, including reproductive/nutrition data. An accepted key does not
+establish availability of every data set on that account/device.
+
+Personal access is for the user's own data. Mapping that account to an app's
+`targetUserId` does not turn it into a commercial multi-user API. Business follows
+through its separate approved program; see [GARMIN.md](GARMIN.md).
+
+## Host setup and polling
+
+```js
+import { createCloudEngine } from 'health-codec/cloud';
+import { createNodeCloudStore } from 'health-codec/cloud/node';
+import {
+  createGarminPersonalProvider,
+  garminPersonalReadScope,
+} from 'health-codec/cloud/garmin/personal';
+
+const store = await createNodeCloudStore({
+  path: './private-health.sqlite',
+  encryptionKey: await applicationSecrets.getHealthStoreKey(),
+});
+const provider = createGarminPersonalProvider({
+  historyStartDate: '2026-10-01', // deliberate user-local start date
+  windowDays: 7,
+  reconcileDays: 7,
+});
+const engine = createCloudEngine({
+  providers: [provider],
+  store,
+  authorize: applicationHealthPolicy, // required; check owner/subject/action/metric
+});
+await engine.link({
+  principalId: ownerId,
+  target: {
+    id: 'my-garmin',
+    providerId: 'garmin-personal',
+    ownerId,
+    targetUserId: myParticipantId,
+    environment: 'production',
+  },
+  credential: {
+    kind: 'api-key',
+    accessToken: await applicationSecrets.getGarminPersonalKey(),
+    scopes: [garminPersonalReadScope],
+  },
+});
+await engine.schedule({
+  principalId: ownerId,
+  accountId: 'my-garmin',
+  metric: 'heart-rate',
+  everyMs: 15 * 60 * 1000,
+});
+engine.start(); // explicit opt-in; construction/linking do not start collection
+// await engine.schedule({ ..., everyMs: null }); // remove that schedule
+// await engine.disconnect({ principalId: ownerId, accountId: 'my-garmin' });
+// await engine.stop(); await store.close();
+```
+
+Use the [cloud host/storage contract](../api/CLOUD.md) for application authorization,
+durable encryption-key handling, service lifecycle, diagnostics, response budgets
+and retention. To import once, `engine.enqueue` then `engine.runDue` replaces the
+schedule/start calls. No application UI or Google Drive sharing automatically
+enables this integration. No desktop reminder/automation is created.
+
+Default minimum metric interval is 15 minutes; configurable `pollIntervalMs` is
+60 seconds to 365 days. The default **local conservative request budget** is
+60/minute and 2,000/day shared by the provider, concurrency one. These are not
+advertised Garmin limits. Override `rate` only for the actual account/app policy;
+HTTP429/Retry-After goes through the engine's shared backoff. A date window is
+one request per day/range, not per sample. Tokens are reused until expiry.
+
+## Complete read surface
+
+`createGarminPersonalClient({ request, accessToken, requestBytes?, maxExportBytes? })`
+offers `read(operation, pathParameters?, query?)` for all 25 documented JSON GETs.
+It performs no background work. `request` must enforce host permission, origin,
+timeouts, byte limits and shared quotas, just like the cloud engine's request
+hook. All original JSON properties, including undocumented future fields, are
+retained. Large integer tokens use the engine's lossless-integer mode.
+
+| Operation / polling metric | Data / parameters |
+| --- | --- |
+| `settings` | Preferences, timezone, display units and training days; current snapshot |
+| `heart-rate-zones` | Current zone configuration by sport; optional `generateDefaults` query is explicit, not used by polling |
+| `activities` | Paginated summaries/metadata and complete returned activity fields; every documented search filter, repeated `excludedActivitySubType`/`requiredField` arrays |
+| `activity` (explicit read) | Detailed summary, measurements, split summaries and metadata; path `activityId` |
+| `activity-workouts` (explicit read) | Performed workout/step data; path `activityId` |
+| `fitness-age` | A target local day's fitness-age/components; `calendarDate`, optional `fullHistoryScan` |
+| `weight-goals` | Effective goal ranges; `startDate`, `endDate` |
+| `hrv` | Daily HRV summary/readings/baseline/status and original clocks; `calendarDate` |
+| `hrv-summaries` | Date-range summaries; `fromDate`, `toDate` |
+| `nutrition` | Daily food/nutrient logs/goals/meals/media references; path `date`, explicit optional include flags/`mealId` |
+| `menstrual-summary` | Cycle summary; `calendarDate` |
+| `menstrual-day` | Daily symptoms, logged flow/mood, analysis and pregnancy/goal fields when returned; `calendarDate`, optional `todayDate`, `reducedResponse`, `skipbm`, `includeAnalysis` |
+| `sleep` | Complete daily sleep/nap/score/need/respiration and returned sensor series; query `date` |
+| `sleep-summaries` | Date range, maximum 31 inclusive dates |
+| `hydration` | Daily hydration/goals, maximum 31 inclusive dates |
+| `steps` | Daily steps, maximum 28 inclusive dates |
+| `stress` | Daily stress statistics, maximum 28 inclusive dates |
+| `daily-summary` | Steps/calories/intensity, stress, HR, Body Battery, respiration, oxygen, hydration and all returned wellness fields; query `calendarDate` |
+| `daily-summaries` | V2 nested movement/calories/HR/stress/Body Battery/respiration/oxygen/hydration/chronology; `startDate`, `endDate`, bounded to 365 inclusive dates here |
+| `weight-entries` | Original dated weight/body-composition entries; `startDate`, `endDate` |
+| `weight-summaries` | Range averages/adjacent/daily weights; `startDate`, `endDate`, optional `includeAll` |
+| `body-battery` | Range reports, events and returned sample arrays; `startDate`, `endDate`, optional `chunks`; maximum 31 inclusive dates |
+| `spo2` | Daily oxygen/acclimation and sample descriptors; `calendarDate` |
+| `heart-rate` | Daily HR, descriptors, original timed samples/abnormal flags and thresholds; query `date` |
+| `wellness-activities` | Detected activity summaries; inclusive `fromDate`, `untilDate` |
+
+Activity search also accepts distance/duration/elevation/depth/location/power,
+activity subtype/event, favorites, child-exclusion, sorting and dive filters.
+Names/types are validated against the public reference; unknown keys/routes and
+extra path keys fail before requests. Strings are encoded as parameter values,
+never interpreted as URLs. Signed elevation values are allowed. Activity IDs
+accept exact decimal strings or safe integers, never rounded large numbers.
+Partial date filters are allowed for explicit activity search.
+
+The provider exposes **23 scheduled metrics**: all rows except the two explicit
+activity-ID reads. It does not automatically fetch details/workouts/downloads for
+every discovered activity. Use the explicit client when those are needed under
+the same host policy. This avoids hidden request amplification.
+
+Examples:
+
+```js
+const data = createGarminPersonalClient({
+  request: controlledRequest,
+  accessToken,
+});
+await data.read('heart-rate', {}, { date: '2026-10-21' });
+await data.read('activity', { activityId: '9007199254740998' });
+await data.read(
+  'activities',
+  {},
+  {
+    start: 0,
+    limit: 99,
+    startDate: '2026-10-01',
+    endDate: '2026-10-21',
+    requiredField: ['averageHR', 'averagePower'],
+    excludedActivitySubType: ['indoor_cycling'],
+  },
+);
+```
+
+## Cursors, corrections and data shape
+
+`historyStartDate` is a validated local calendar date. Date arithmetic operates
+on date labels, so DST changes do not turn a day into an assumed 24-hour sample
+block. The current local date uses the verified settings/override timezone.
+No raw GMT/local clock strings are rewritten or silently parsed as host time.
+No record `observedTimeMs` is fabricated from a range's start date.
+
+Daily metrics request one date at a time. Range metrics use contiguous inclusive
+windows of `windowDays` (default 7, range 1–28). After completion, the last
+`reconcileDays` dates (default 7, maximum 365) are reread for late data/corrections.
+Cursors bind the subject, metric, timezone, start/window/page configuration and
+fixed horizon. They are not usable across accounts/configuration changes.
+
+Date/day reads store a provider-preserving snapshot:
+`{ startDate, endDate, response: originalJson }`, keyed by its date/range.
+Repeated reads of the same range replace that snapshot. These are not flattened
+individual samples; overlapping reconciliation ranges remain distinct snapshots.
+Consumers selecting timeseries should choose the freshest applicable snapshot
+and retain its original source/clock/descriptor fields.
+
+Activities retain each full summary keyed by exact `activityId`. Pagination uses
+the documented offset, explicit dates, ascending order and no child exclusion.
+Default `activityPageSize` is 99 (range 1–99); maximum pages per window defaults
+to 100 (`maxActivityPagesPerWindow`, range 1–10,000). A repeated page or exhausted
+page budget fails visibly without advancing past the window. Offset pagination
+is not an immutable upstream snapshot; concurrent edits may shift rows. Recent
+window reconciliation reduces that risk, and full history can be deliberately
+reimported. No undocumented server cursor or deletion event is invented.
+
+404, empty snapshots, gaps, null quality or zero readings do not synthesize
+tombstones, sample values or device capabilities. Original errors/status and
+source identity remain available through the engine's data/job diagnostics.
+Host request/page/record-size limits may need deliberate adjustment for dense
+daily samples; oversized responses fail rather than truncate.
+
+## Activity files
+
+`downloadActivity(activityId)` covers the remaining documented GET. It requires
+an explicit `requestBytes` callback enforcing the same policy, allowed origin,
+no redirects, credential protection, timeout, streaming byte ceiling and quota.
+There is no unrestricted raw-fetch fallback. Default export ceiling is 8 MiB,
+configurable to 32 MiB; returned bytes are owned copies, including Node Buffers.
+
+Garmin returns the activity's original format. This can be a ZIP containing FIT,
+not necessarily bare FIT bytes. The client preserves content type and bytes;
+it does not automatically unzip, interpret headers as filenames, or parse
+unbounded archives. After host-controlled bounded extraction, use the independent
+[FIT reader](../files/FIT.md). Live downloads, archive contents and all device/file formats
+remain unverified.
+
+## Validation and reproducibility
+
+The public Swagger embeds 26 GET operations and 109 schemas; the separate
+documented token POST brings the surface to 27 operations. The machine audit
+[garmin-personal-coverage.json](../../evidence/coverage/garmin-personal-coverage.json) inventories every
+operation/parameter and schema field. No fields are allowlisted out of responses.
+The extractor `scripts/audit-garmin.py` reads the JSON string in the public
+documentation bundle without running that JavaScript or importing a vendor SDK.
+
+23 dedicated tests use synthetic HTTP responses and real encrypted SQLite workers:
+all 23 metrics/25 JSON routes, exact subject/IDs/fields, token exchange/renewal,
+cache eviction, calendar boundaries/cursors, pagination/repetition limits,
+authorization, quotas/errors, binary ownership/limits and recurring schedules.
+Strict ESM/declarations and public consumer compilation pass.
+
+Live smoke validation on 2026-10-21 made exactly three requests: token exchange,
+settings and the daily-summary identity probe; all returned HTTP200 and a numeric
+subject was verified. No key, token, subject value or health payload was printed
+or persisted. This validates that account's basic authentication only, not every
+metric/history/export/expiry/quota behavior or Business access.
+
+Run `node examples/garmin-personal.mjs` for a synthetic SQLite example.
+`node examples/garmin-personal-live.mjs` is an explicit three-request live check
+using the host environment's `GARMIN_PERSONAL_API_KEY`; `--stdin-key` supports a
+non-echoed TTY input. It never enables recurring collection or saves credentials.
+No live account check is part of the ordinary test suite.
+
+Raw optical/electrical signals and model-specific features not returned by these
+APIs are not inferred from HR/HRV summaries. Native Garmin sensor SDKs, Connect IQ
+and Business APIs remain separate coverage items.

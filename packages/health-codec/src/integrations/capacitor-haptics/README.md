@@ -2,21 +2,69 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../CAPACITOR-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/CAPACITOR-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Explicit Capacitor plugin → six audited native APIs**
 
 Published SDK/type and synthetic lifecycle checks. Host native build and physical output pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+Connect the Capacitor Haptics plugin in the native app and supply the plugin instance.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/haptics/CAPACITOR-HAPTICS.md) for the accepted values. Pass the [connection or input settings](../../../docs/haptics/CAPACITOR-HAPTICS.md) as `setup` (`CapacitorHapticsSetup`).
+
+`input` uses `CapacitorHapticsOptions { targetUserId, connectionId }`.
 
 ~~~js
-import { capacitorHapticsDevice } from "health-codec/local/capacitor-haptics"
+import { createHealthApi } from 'health-codec/api';
+import {
+  capacitorHapticsDevice,
+} from 'health-codec/local/capacitor-haptics';
+
+const sensor = capacitorHapticsDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `capacitorHapticsDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('play', input)`, `device.command('selectionStart')`, `device.command('selectionChanged')`, `device.command('selectionEnd')` |
+| `device.api` | `connection` |
+| `device.api.connection()` | `profile`, `play`, `selectionStart`, `selectionChanged`, `selectionEnd`, `close`, `stats` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[integration.json](integration.json) owns this optional SDK route. [../../../CAPACITOR-HAPTICS.md](../../../CAPACITOR-HAPTICS.md) documents module-box loading,all six native methods,acknowledgements,selection cleanup and the lack of physical stop. [source.json](source.json) pins package/core/platform contracts;[NOTICE](NOTICE) records attribution. No SDK or native runtime is installed by registration or bundled with this entry.
+[integration.json](integration.json) owns this optional SDK route. [../../../CAPACITOR-HAPTICS.md](../../../docs/haptics/CAPACITOR-HAPTICS.md) documents module-box loading,all six native methods,acknowledgements,selection cleanup and the lack of physical stop. [source.json](source.json) pins package/core/platform contracts;[NOTICE](NOTICE) records attribution. No SDK or native runtime is installed by registration or bundled with this entry.
 
 <!-- generated driver guide -->
 
@@ -83,9 +131,9 @@ SDK typings declare void. Native bridge paths can deliver empty acknowledgement 
 
 The plugin has **no physical-stop API**. There is no owned `.stop()` or common `command('stop')` alias. Selection end is a resource/control operation,not cancellation of impact,notification or vibration. Closing an adapter fences future library commands and cleans owned selection;it does not claim to stop output already requested.
 
-Never use `vibrate({duration:0})` as cancellation through this plugin. The pinned web code uses `duration || 300`,so zero requests300ms. Android's one-shot API requires a positive duration;the iOS implementation may fall back to system vibration. The actual published web proof records the300ms request under interception. For browser-native cancellation with different semantics,use the separately selected [Web Vibration route](../../../WEB-VIBRATION.md).
+Never use `vibrate({duration:0})` as cancellation through this plugin. The pinned web code uses `duration || 300`,so zero requests300ms. Android's one-shot API requires a positive duration;the iOS implementation may fall back to system vibration. The actual published web proof records the300ms request under interception. For browser-native cancellation with different semantics,use the separately selected [Web Vibration route](../../../docs/haptics/WEB-VIBRATION.md).
 
-The pinned web mappings are impact LIGHT20/MEDIUM43/HEAVY61ms;notification SUCCESS[35,65,21],WARNING[30,40,30,50,60],ERROR[27,45,50];selectionChanged[70] only while selection is started. These are implementation requests,not measured output or a cross-platform stimulus definition. The iOS/Android native implementations render through their platform primitives and can have different timing/fallbacks. Source links are in [source.json](../../../src/integrations/capacitor-haptics/source.json).
+The pinned web mappings are impact LIGHT20/MEDIUM43/HEAVY61ms;notification SUCCESS[35,65,21],WARNING[30,40,30,50,60],ERROR[27,45,50];selectionChanged[70] only while selection is started. These are implementation requests,not measured output or a cross-platform stimulus definition. The iOS/Android native implementations render through their platform primitives and can have different timing/fallbacks. Source links are in [source.json](source.json).
 
 The pinned iOS custom-duration path creates a Core Haptics engine for each vibration call. The adapter adds no loop,engine,worker or replay queue. Use the native UI/selection primitives for UI feedback and configure host pacing if appropriate. Direct Apple engine ownership/reuse is separate queued work,not an undocumented change to this plugin.
 
@@ -97,7 +145,7 @@ All owned native calls are serialized with busy rejection and no queue. Selectio
 
 Available Window/document visibility and pagehide events close ownership by default. A host `lifecycle` can supply its own event targets. On mobile,also forward app-state loss using a host AbortController,for example from the independently chosen Capacitor App plugin's app-state callback. That plugin is not pulled in here. No positive output or probing pulse is used for readiness.
 
-Close publishes one idempotent promise,removes listeners and rejects waiting wrappers. It waits for in-flight native acknowledgements before ending owned selection. A late selectionStart therefore cannot be followed by an earlier selectionEnd that already finished. If the budget expires,the plugin lease remains quarantined through late acknowledgement and selection cleanup. Failed selectionEnd or listener cleanup also retains the lease,even after its promise settles;there is no automatic retry loop. See [the shared cleanup review](../../../HAPTICS.md).
+Close publishes one idempotent promise,removes listeners and rejects waiting wrappers. It waits for in-flight native acknowledgements before ending owned selection. A late selectionStart therefore cannot be followed by an earlier selectionEnd that already finished. If the budget expires,the plugin lease remains quarantined through late acknowledgement and selection cleanup. Failed selectionEnd or listener cleanup also retains the lease,even after its promise settles;there is no automatic retry loop. See [the shared cleanup review](../../../docs/haptics/HAPTICS.md).
 
 `{forced,pendingRequests,selectionEnd,selectionEndRaw,outputStop}` distinguishes software cleanup and native output. `outputStop` is `unsupported` after output was requested,otherwise `not-requested`;it never says stopped. A non-forced software close still does not cancel physical output. Native/UI queues remain owned by the SDK;draining JS acknowledgements is not a native scheduling barrier. The immutable close receipt records the deadline snapshot. `stats()` exposes live selection-end status/raw acknowledgement and lease release if cleanup finishes later. Common `.api.lastCloseResult` retains the original receipt.
 
@@ -105,8 +153,8 @@ Direct `.api.plugin` calls bypass the adapter's lifecycle,selection bookkeeping,
 
 ## Verification and remaining acceptance
 
-37 focused Capacitor checks plus93 affected Gamepad/WebXR/Web Vibration regressions pass,including module boxing,all six methods,raw acknowledgements,zero rejection,serialization,late selection cleanup,quarantine,visibility/abort and authorization. Strict consumers include the actual published SDK declarations. An actual browser runs published haptics8.0.2/core8.0.0 with every vibration intercepted;native boolean false remains SDK void,and zero's300ms behavior is reproduced. Offline core-only installation verifies operation/types without an installed SDK. [Audit](../../../capacitor-haptics-audit.json) records proof outputs and source/runtime hashes.
+37 focused Capacitor checks plus93 affected Gamepad/WebXR/Web Vibration regressions pass,including module boxing,all six methods,raw acknowledgements,zero rejection,serialization,late selection cleanup,quarantine,visibility/abort and authorization. Strict consumers include the actual published SDK declarations. An actual browser runs published haptics8.0.2/core8.0.0 with every vibration intercepted;native boolean false remains SDK void,and zero's300ms behavior is reproduced. Offline core-only installation verifies operation/types without an installed SDK. [Audit](../../../evidence/audits/capacitor-haptics-audit.json) records proof outputs and source/runtime hashes.
 
 No phone simulator,Android/iOS native build,hardware output or physical cancellation is verified by these software tests. Native build,app-state,device/platform settings,latency and output behavior remain priority1,last. Apple,Android/Wear,Windows and Meta/OpenXR remain separately queued routes.
 
-[Integration ownership](../../../src/integrations/capacitor-haptics/integration.json) · [Queue](../../../../../docs/health-codec-priority-queue.md)
+[Integration ownership](integration.json) · [Queue](../../../../../docs/health-codec-priority-queue.md)

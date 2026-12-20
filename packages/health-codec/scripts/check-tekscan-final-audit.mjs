@@ -4,7 +4,7 @@ const core = new URL("../", import.meta.url),
   root = new URL("../../../", import.meta.url);
 const json = async (p, base = root) =>
   JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await json("tekscan-final-audit.json", core),
+const a = await json("evidence/audits/tekscan-final-audit.json", core),
   b = await json("docs/health-codec-integration-backlog.json");
 assert.equal(a.priority, 8);
 assert.equal(a.target, "tekscan");
@@ -109,9 +109,9 @@ for (const p of [...a.implementationRefs, ...t.implementation_refs])
   await stat(new URL(p, root));
 const pkg = await json("package.json", core),
   manifest = await json("src/integrations/tekscan/integration.json", core);
-for (const p of ["TEKSCAN-AUDIT.md", "tekscan-final-audit.json"])
+for (const p of ["docs/motion/TEKSCAN-AUDIT.md", "evidence/audits/tekscan-final-audit.json"])
   assert.ok(pkg.files.includes(p));
-assert.equal(manifest.guide, "../../../TEKSCAN-AUDIT.md");
+assert.equal(manifest.guide, "../../../docs/motion/TEKSCAN-AUDIT.md");
 assert.equal(manifest.routes[0].status, a.scope);
 assert.ok(pkg.scripts["test:tekscan"].includes("tekscan-final.test.mjs"));
 assert.ok(
@@ -120,7 +120,7 @@ assert.ok(
   ),
 );
 assert.deepEqual(pkg.dependencies ?? {}, {});
-const guide = await readFile(new URL("TEKSCAN-AUDIT.md", core), "utf8");
+const guide = await readFile(new URL("docs/motion/TEKSCAN-AUDIT.md", core), "utf8");
 for (const text of [
   "3/3",
   "partial/contract-gated",

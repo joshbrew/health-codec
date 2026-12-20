@@ -2,32 +2,455 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../NEUROELECTRICS-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Enobio/Starstim EASY/NEDF, selected NIC TCP and LSL**
 
 Vendor recording references, actual C-outlet/inlet and browser/HTTP proofs. Physical/current NIC and vendor runtime acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
 
-<details>
-<summary>Show all 7 factory imports</summary>
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `layout`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) as `setup`.
+
+`layout` uses `NeuroelectricsLayout { eeg }`.
 
 ~~~js
-import { neuroelectricsDevice } from "health-codec/local/neuroelectrics"
-import { neuroelectricsTcpSourceDevice } from "health-codec/local/neuroelectrics/tcp"
-import { neuroelectricsTcpDevice } from "health-codec-node/neuroelectrics/tcp"
-import { neuroelectricsLslSourceDevice } from "health-codec/local/neuroelectrics/lsl"
-import { neuroelectricsLslDevice } from "health-codec-node/neuroelectrics/lsl"
-import { neuroelectricsNedfDevice } from "health-codec/files/neuroelectrics-nedf"
-import { neuroelectricsNedfFileDevice } from "health-codec-node/neuroelectrics/nedf"
+import { createHealthApi } from 'health-codec/api';
+import { neuroelectricsDevice } from 'health-codec/local/neuroelectrics';
+
+const sensor = neuroelectricsDevice(layout, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `neuroelectricsDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEvents()` |
+| Stream names | `eeg`, `events` |
+| `device.api` | `readEasy`, `readInfo`, `eeg`, `motion`, `events` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>neuroelectricsTcpSourceDevice · health-codec/local/neuroelectrics/tcp</summary>
+
+Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) as `setup`.
+
+`input` uses `NeuroelectricsTcpLayout { eeg, markers, sampleRateHz }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  neuroelectricsTcpSourceDevice,
+} from 'health-codec/local/neuroelectrics/tcp';
+
+const sensor = neuroelectricsTcpSourceDevice(input, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `neuroelectricsTcpSourceDevice` |
+| --- | --- |
+| Read once | `getEeg()` |
+| Stream names | `eeg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>neuroelectricsTcpDevice · health-codec-node/neuroelectrics/tcp</summary>
+
+**Node host** · `health-codec-node`.
+
+Supply `layout`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values.
+
+`layout` uses `NeuroelectricsTcpLayout { eeg, markers, sampleRateHz }`. `options` uses `NeuroelectricsTcpNativeOptions { host, port, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  neuroelectricsTcpDevice,
+} from 'health-codec-node/neuroelectrics/tcp';
+
+const sensor = neuroelectricsTcpDevice(layout, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `neuroelectricsTcpDevice` |
+| --- | --- |
+| Read once | `getEeg()` |
+| Stream names | `eeg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>neuroelectricsLslSourceDevice · health-codec/local/neuroelectrics/lsl</summary>
+
+Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `NeuroelectricsLslConfig { uid, sourceId, channels, kind, unit }`. `options` uses `NeuroelectricsLslOptions`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  neuroelectricsLslSourceDevice,
+} from 'health-codec/local/neuroelectrics/lsl';
+
+const sensor = neuroelectricsLslSourceDevice(input, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `neuroelectricsLslSourceDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>neuroelectricsLslDevice · health-codec-node/neuroelectrics/lsl</summary>
+
+**Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
+
+Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`config` uses `NeuroelectricsLslConfig { uid, sourceId, channels, kind, unit }`. `options` uses `NeuroelectricsLslNativeOptions { source, libraryPath }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  neuroelectricsLslDevice,
+} from 'health-codec-node/neuroelectrics/lsl';
+
+const sensor = neuroelectricsLslDevice(config, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `neuroelectricsLslDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>neuroelectricsNedfDevice · health-codec/files/neuroelectrics-nedf</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `settings` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) as `setup`.
+
+`settings` uses `{ source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  neuroelectricsNedfDevice,
+} from 'health-codec/files/neuroelectrics-nedf';
+
+const sensor = neuroelectricsNedfDevice(settings);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `neuroelectricsNedfDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEvents()` |
+| Stream names | `eeg`, `events` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `headerBytes`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>neuroelectricsNedfFileDevice · health-codec-node/neuroelectrics/nedf</summary>
+
+**Node host** · `health-codec-node`.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) for the accepted values.
+
+`options` uses `NeuroelectricsNedfFileOptions { source, path }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  neuroelectricsNedfFileDevice,
+} from 'health-codec-node/neuroelectrics/nedf';
+
+const sensor = neuroelectricsNedfFileDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `neuroelectricsNedfFileDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEvents()` |
+| Stream names | `eeg`, `events` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `headerBytes`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
 
 </details>
 
 <!-- end overview -->
 
-Owned ASCII EASY/INFO file route. [integration.json](integration.json) lists protocol/source/shared pointers. [../../../NEUROELECTRICS.md](../../../NEUROELECTRICS.md) documents the exact typed workflow, source pins and remaining gates.
+Owned ASCII EASY/INFO file route. [integration.json](integration.json) lists protocol/source/shared pointers. [../../../NEUROELECTRICS.md](../../../docs/eeg/NEUROELECTRICS.md) documents the exact typed workflow, source pins and remaining gates.
 
 - `types.ts`: native batches, metadata, layout, common projected I/O and private diagnostics.
 - `info.ts`: bounded companion metadata parser.
@@ -41,24 +464,24 @@ Live NIC TCP is a separate `tcp` folder with exact protocol/types,incremental
 codec,shared byte-session owner and common continuous EEG/optional events.
 Public core:`health-codec/local/neuroelectrics/tcp`;optional native socket:
 `health-codec-node/neuroelectrics/tcp`.
-[../../../NEUROELECTRICS-TCP.md](../../../NEUROELECTRICS-TCP.md) documents all I/O,
+[../../../NEUROELECTRICS-TCP.md](../../../docs/eeg/NEUROELECTRICS-TCP.md) documents all I/O,
 granted marker writes,sample-count clock and bounds. Selected direct baseline3/3 complete;
 LSL,selected NEDF and final SDK/control/resource audit are implemented.
 
 The `lsl` folder owns exact historical NIC EEG/accelerometer/int32-event/quality
 profiles,metadata/types and common handles. Core:`health-codec/local/neuroelectrics/lsl`;
 optional host:`health-codec-node/neuroelectrics/lsl`.
-[../../../NEUROELECTRICS-LSL.md](../../../NEUROELECTRICS-LSL.md) documents expected
+[../../../NEUROELECTRICS-LSL.md](../../../docs/eeg/NEUROELECTRICS-LSL.md) documents expected
 I/O,independent clocks/units,ownership and bounds. Step2 LSL branch implemented;
 selected NEDF reader and final scope audit implemented.
 
 Native NEDF recording contracts live in `nedf`:header/types,bounded reader and
 finite common device. Core:`health-codec/files/neuroelectrics-nedf`;Node:
 `health-codec-node/neuroelectrics/nedf`.
-[../../../NEUROELECTRICS-NEDF.md](../../../NEUROELECTRICS-NEDF.md) documents native
+[../../../NEUROELECTRICS-NEDF.md](../../../docs/eeg/NEUROELECTRICS-NEDF.md) documents native
 word/header/clock/calibration and ownership bounds. Selected direct baseline3/3 complete.
 
-[Final selected baseline audit](../../../NEUROELECTRICS-AUDIT.md) records exact route/model/resource scope,
+[Final selected baseline audit](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) records exact route/model/resource scope,
 SDK/MatNIC/SDEEG requirements and explicit native-mode exclusions. SMARTING next.
 
 <!-- generated driver guide -->
@@ -89,8 +512,8 @@ Host-selected endpoints, paths, source identities, layout and calibration remain
 host configuration. Remote setup does not choose arbitrary targets or load an SDK.
 
 See the complete expected I/O, examples and limits in
-[EASY/INFO](../../../NEUROELECTRICS.md), [TCP](../../../NEUROELECTRICS-TCP.md),
-[LSL](../../../NEUROELECTRICS-LSL.md) and [NEDF](../../../NEUROELECTRICS-NEDF.md).
+[EASY/INFO](../../../docs/eeg/NEUROELECTRICS.md), [TCP](../../../docs/eeg/NEUROELECTRICS-TCP.md),
+[LSL](../../../docs/eeg/NEUROELECTRICS-LSL.md) and [NEDF](../../../docs/eeg/NEUROELECTRICS-NEDF.md).
 
 ## Control and SDK scope
 
@@ -145,8 +568,8 @@ claims. No inverse filtering, regained bit depth or raw-data equivalence is clai
 | NIC EDF output | Separate generic EDF reader; preserve preprocessing/calibration/precision metadata. |
 | Vendor protocol/template/log/export automation | Specification-required for control schemas. No vendor-native writer or automatic NIC conversion is claimed. Applications can persist existing canonical raw/common responses through the existing wire. |
 
-The [pinned format audit](../../../neuroelectrics-format-audit.json) and
-[NEDF audit](../../../neuroelectrics-nedf-audit.json) retain source hashes and byte facts.
+The [pinned format audit](../../../evidence/audits/neuroelectrics-format-audit.json) and
+[NEDF audit](../../../evidence/audits/neuroelectrics-nedf-audit.json) retain source hashes and byte facts.
 No vendor code, recording or manual is redistributed in the package.
 
 ## Models, clocks and resources

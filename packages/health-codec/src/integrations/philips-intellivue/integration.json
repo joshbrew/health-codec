@@ -3,7 +3,7 @@
   "id": "philips-intellivue",
   "name": "Philips IntelliVue read-only Data Export sessions",
   "kind": "integration",
-  "guide": "../../../INTELLIVUE.md",
+  "guide": "../../../docs/clinical/INTELLIVUE.md",
   "routes": [
     {
       "kind": "codec",
@@ -63,12 +63,16 @@
     {
       "name": "intellivueDevice",
       "source": "device.ts",
-      "import": "health-codec/clinical/intellivue"
+      "import": "health-codec/clinical/intellivue",
+      "example": {"args": ["mapping", "input"], "start": "setup"},
+      "usage": {"inputs":{"mapping":"IntellivueMapping","input":"IntellivueDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","stats","close"],"reads":"selected"}
     },
     {
       "name": "intellivueUdpDevice",
       "source": "../../../../health-codec-node/src/integrations/philips-intellivue/device.mjs",
-      "import": "health-codec-node/intellivue"
+      "import": "health-codec-node/intellivue",
+      "example": {"args": ["mapping", "options"], "start": "{}"},
+      "usage": {"inputs":{"mapping":"IntellivueMapping","options":"IntellivueUdpOptions { source, mode, association, polls, resultClock, udp }"},"streams":"selected","api":["connection","stats","udp"],"connection":["association","mds","initialCreate","lastControl","lastRemoteError","stats","close","metadata","read"],"reads":"selected"}
     }
   ]
 }

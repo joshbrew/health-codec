@@ -3,7 +3,7 @@
   "id": "wahoo",
   "name": "wahoo",
   "kind": "integration",
-  "guide": "../../../WAHOO.md",
+  "guide": "../../../docs/health-services/WAHOO.md",
   "routes": [
     {
       "kind": "cloud",
@@ -23,7 +23,9 @@
     {
       "name": "wahooDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/wahoo",
+      "example": {"args": ["client"], "read": "getActivity(request)"},
+      "usage": {"reads":["getActivity()","getProfile()"],"api":["user","workouts","workout","workoutSummary","plans","plan","plansForWorkout","routes","route","powerZones","powerZone"],"client":{"from":"health-codec/cloud/wahoo","make":"createWahooDataClient","fields":["request","accessToken"]}}
     }
   ]
 }

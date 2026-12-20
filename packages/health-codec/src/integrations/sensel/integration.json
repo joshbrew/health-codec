@@ -3,7 +3,7 @@
   "id": "sensel",
   "name": "Sensel Morph independent USB CDC",
   "kind": "integration",
-  "guide": "../../../SENSEL.md",
+  "guide": "../../../docs/motion/SENSEL.md",
   "routes": [
     {
       "kind": "serial",
@@ -48,7 +48,9 @@
     {
       "name": "senselDevice",
       "source": "device.ts",
-      "import": "health-codec/local/sensel"
+      "import": "health-codec/local/sensel",
+      "example": {"args": ["mapping", "input"], "start": "{}"},
+      "usage": {"inputs":{"mapping":"SenselMapping","input":"{ profile, source, detail, contentMask, contactMask }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","readRegister","stats","close"],"reads":"selected"}
     }
   ]
 }

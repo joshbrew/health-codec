@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 8,
+  "target": "novel-live",
+  "status": "partial_gated",
+  "selectedCompletedSteps": 3,
+  "totalSelectedSteps": 3,
+  "directNovelProtocolsImplemented": 0,
+  "analogRecipeImplemented": true,
+  "newPublicFactories": 0,
+  "newPublicImports": 0,
+  "scope": "Selected Novel live source/composition review3/3 complete,overall partial/contract-gated. No direct Novel digital protocol added. Current pedar/plidar,pedar-x,loadsol standard/Pro/IMU,loadapp output and embd analog boundaries audited. Real-time support link resolves to analog kit,not a documented digital socket API;original research example is a file converter. Added a tested canonical-server embd/Phidget VoltageInput recipe with required explicit host calibration,inert optional SDK loader,bounded native ring,raw volts/receipt-time preservation and acknowledged cleanup.5new recipe tests+53related regressions,strict types,actual browser HTTP with synthetic SDK and isolated core+Node proof. Recorded adapters unchanged;digital SDK/radio/current exports/control definitions remain named gates. Physical acceptance stays priority1,last;priority8/Moticon direct audit next.",
+  "sources": [
+    {
+      "url": "https://novel.de/support/pedar-support/",
+      "kind": "manufacturer workflow",
+      "boundary": "Current plidar preview/stored/configuration/geometry export distinctions and pedar-x outgoing COM context;not a complete acquisition schema."
+    },
+    {
+      "url": "https://novel.de/products/pedar/",
+      "kind": "manufacturer model context",
+      "boundary": "Current Wi-Fi acquisition/storage context,not direct endpoint/framing definitions."
+    },
+    {
+      "url": "https://novel.de/products/loadsol/",
+      "kind": "manufacturer model context",
+      "boundary": "Bluetooth/USB,network collection and embedded analog candidate routes;not a complete GATT/SDK/network contract."
+    },
+    {
+      "url": "https://novel.de/support/loadsol-loadpad-support/",
+      "kind": "manufacturer workflow",
+      "boundary": "Standard/Pro,storage and IMU activation including frames-per-packet11;does not establish byte layout or license entitlement."
+    },
+    {
+      "url": "https://novel.de/software/loadapp/signaloutput/",
+      "kind": "manufacturer analog output",
+      "boundary": "Support real-time link resolves to embd analog kit. Published0..2.5V/up to3zones/200Hz capability;no verified TCP/UDP/WebSocket output schema. Recipe requires explicit host calibration,no inferred default."
+    },
+    {
+      "url": "https://novel.de/service/drivers/",
+      "kind": "manufacturer driver catalog",
+      "boundary": "FOC/HASP/emed driver availability,not callable live SDK or permission to redistribute. No driver installed."
+    },
+    {
+      "url": "https://github.com/UASensorLab/LoadSol/blob/e55ba5af4616f7504df14c63ea4a4f58544321a8/txt_to_csv.py",
+      "kind": "original research source",
+      "commit": "e55ba5af4616f7504df14c63ea4a4f58544321a8",
+      "gitBlob": "394dadf0b494464fd016a603d6c76bd68b713c07",
+      "bytes": 1613,
+      "executed": false,
+      "packaged": false,
+      "boundary": "Original text-to-CSV converter inspected only;not a live acquisition API or packet definition."
+    }
+  ],
+  "composition": {
+    "publicFactory": "phidgetDevice",
+    "publicImport": "health-codec/local/phidgets",
+    "adcKind": "VoltageInput",
+    "voltageSensorType": 0,
+    "changeTrigger": 0,
+    "calibrationRequired": true,
+    "automaticPhysicalCalibration": false,
+    "rawVoltsPreserved": true,
+    "clock": "unspecified",
+    "hostReceiptTimesPreserved": true,
+    "rangeClipping": false,
+    "quantization": false,
+    "defaultQueuedEvents": 64,
+    "hardQueuedEvents": 4096,
+    "defaultBatchEvents": 32,
+    "hardBatchEvents": 256,
+    "sourceAddressAndCalibrationHostPinned": true,
+    "nativeCommandsAutomaticallyGranted": false,
+    "ownsNovelTransport": false,
+    "configuresNovelSensor": false,
+    "sdkLoadedAtRegistration": false,
+    "optionalSdk": "phidget22-net@3.26.1",
+    "newRuntimeDependencies": 0,
+    "newNativeBackend": 0
+  },
+  "validation": {
+    "newRecipeTests": 5,
+    "relatedCorePhidgetNovelTests": 52,
+    "relatedRecordedWorkerHttpTests": 1,
+    "totalFocusedTests": 58,
+    "strictCoreAndNodeHints": true,
+    "actualBrowserHttp": {
+      "actualBrowserHttp": true,
+      "hostAddressPinned": true,
+      "hostCalibrationPinned": true,
+      "rawVolts": true,
+      "negativeZero": true,
+      "rangeExcursionsPreserved": true,
+      "nonfinitePreserved": true,
+      "clockUnspecified": true,
+      "hostReceiptTimes": true,
+      "sourcePinned": true,
+      "ungrantedCommandBlocked": true,
+      "syntheticSdk": true,
+      "physicalHardware": false,
+      "optionalBackendsInstalled": 0,
+      "browserVersion": "156.0.4314.50"
+    },
+    "isolatedCoreNodeInstall": true,
+    "optionalBackendsInstalled": 0,
+    "workspaceLinks": false,
+    "syntheticSdk": true,
+    "vendorSdkExecuted": false,
+    "physicalHardware": false,
+    "fullSuiteRerun": false
+  },
+  "remaining": [
+    "pedar/plidar Wi-Fi and pedar-x Bluetooth/COM/FOC need exact original discovery/authentication/framing/control/status/clock/loss/configuration contracts and vectors.",
+    "loadsol/loadpad standard/Pro BLE/USB/IMU/storage need exact per-model SDK or GATT schemas,sequence/timestamps/units,ownership and bounded completion/cleanup.",
+    "loadapp digital network acquisition needs a real transport/schema/lifecycle definition;product network claims and the analog output link do not establish TCP/UDP/WebSocket support.",
+    "Current Studio/loadapp binary/new text exports,geometry/calibration/zero/start/stop/control wires require their own versioned I/O and original vectors.",
+    "Physical selected embd/ADC wiring,calibration,sample timing/platform and sustained acceptance remains priority1,last;no real Novel sensor/Phidget hardware or vendor SDK was exercised."
+  ],
+  "implementationRefs": [
+    "packages/health-codec/docs/motion/NOVEL-LIVE.md",
+    "packages/health-codec/evidence/audits/novel-live-audit.json",
+    "docs/health-codec-novel-live-source-audit.md",
+    "packages/health-codec/src/integrations/novel/integration.json",
+    "packages/health-codec/src/integrations/phidgets/device.ts",
+    "packages/health-codec/src/integrations/phidgets/client.ts",
+    "packages/health-codec/src/integrations/phidgets/types.ts",
+    "packages/health-codec/tests/consumer-novel-embd.ts",
+    "packages/health-codec/scripts/check-novel-live-audit.mjs",
+    "packages/health-codec-node/examples/loadsol-embd-devices.mjs",
+    "packages/health-codec-node/tests/novel-embd.test.mjs",
+    "packages/health-codec-node/tests/novel-embd-server-fixture.mjs",
+    "packages/health-codec-node/tests/novel-embd-installed-proof.mjs",
+    "packages/health-codec-node/scripts/check-novel-embd-browser.mjs",
+    "packages/health-codec-node/scripts/check-novel-embd-installed.mjs"
+  ]
+}

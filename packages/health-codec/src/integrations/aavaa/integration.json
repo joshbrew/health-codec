@@ -3,7 +3,7 @@
   "id": "aavaa",
   "name": "AAVAA V3 raw notifications",
   "kind": "integration",
-  "guide": "../../../AAVAA.md",
+  "guide": "../../../docs/eeg/AAVAA.md",
   "routes": [
     {
       "kind": "codec",
@@ -31,7 +31,9 @@
     {
       "name": "aavaaV3Device",
       "source": "device.ts",
-      "import": "health-codec/local/aavaa"
+      "import": "health-codec/local/aavaa",
+      "example": {"args": ["metric", "options"], "start": "setup", "read": "getEvents()"},
+      "usage": {"inputs":{"metric":"AavaaV3Metric","options":"{ floatByteOrder, tickByteOrder }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getEvents()"],"streams":["eeg","emg","ecg","eog","events"],"api":["connection","bufferStats"],"connection":["start","stop","close"]}
     }
   ]
 }

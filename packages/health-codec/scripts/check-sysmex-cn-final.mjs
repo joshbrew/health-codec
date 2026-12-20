@@ -4,7 +4,7 @@ const core = new URL("../", import.meta.url),
   root = new URL("../../../", import.meta.url),
   read = async (p, base = core) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("sysmex-cn-final-audit.json"),
+const a = await read("evidence/audits/sysmex-cn-final-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   w = b.sysmex_cn_work,
   c = a.contract,
@@ -108,8 +108,8 @@ assert.equal(
   3,
 );
 const pkg = await read("package.json");
-assert.ok(pkg.files.includes("SYSMEX-CN-AUDIT.md"));
-assert.ok(pkg.files.includes("sysmex-cn-final-audit.json"));
+assert.ok(pkg.files.includes("docs/clinical/SYSMEX-CN-AUDIT.md"));
+assert.ok(pkg.files.includes("evidence/audits/sysmex-cn-final-audit.json"));
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
 for (const ref of a.implementationRefs) await stat(new URL(ref, root));

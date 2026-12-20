@@ -2,33 +2,316 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#optical-sensors-and-nirs) · [Guide](../../../OBELAB.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#optical-sensors-and-nirs) · [Guide](../../../docs/optical/OBELAB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Observed NIRSIT LSL, Lite reference and scoped standard SNIRF**
 
 Typed common/gateway and selected file baseline checked. Proprietary DB/MAT/CSV formats, current vendor and physical acceptance gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/optical/OBELAB.md) for the accepted values. Pass the [connection or input settings](../../../docs/optical/OBELAB.md) as `setup`.
+
+`config` uses `NirsitConfig { model, channels, uid }`. `options` uses `NirsDeviceOptions`.
 
 ~~~js
-import { nirsitDevice } from "health-codec/local/obelab"
-import { nirsitGatewayDevice } from "health-codec/local/obelab"
-import { nirsitDevice } from "health-codec-node/obelab"
-import { nirsitSnirfDevice } from "health-codec/files/obelab"
-import { nirsitSnirfDevice } from "health-codec-node/obelab/snirf"
+import { createHealthApi } from 'health-codec/api';
+import { nirsitDevice } from 'health-codec/local/obelab';
+
+const sensor = nirsitDevice(config, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getNirs();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `nirsitDevice` |
+| --- | --- |
+| Read once | `getNirs()` |
+| Stream names | `nirs` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>nirsitGatewayDevice · health-codec/local/obelab</summary>
+
+Supply `config` when creating the driver. See the [driver guide](../../../docs/optical/OBELAB.md) for the accepted values. Include `url`, `token`, `streamId` in `setup` (`BrowserGatewaySetup`).
+
+`config` uses `NirsitConfig { model, channels, uid }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { nirsitGatewayDevice } from 'health-codec/local/obelab';
+
+const sensor = nirsitGatewayDevice(config);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getNirs();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `nirsitGatewayDevice` |
+| --- | --- |
+| Read once | `getNirs()` |
+| Stream names | `nirs` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `readWithRaw`, `clockCorrection`, `clock`, `hasConsumers`, `push`, `insertMarker`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>nirsitDevice · health-codec-node/obelab</summary>
+
+**Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
+
+Supply `config` when creating the driver. See the [driver guide](../../../docs/optical/OBELAB.md) for the accepted values. Include `source`, `libraryPath` in `setup` (`NirsSetup`).
+
+`config` uses `NirsitConfig { model, channels, uid }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { nirsitDevice } from 'health-codec-node/obelab';
+
+const sensor = nirsitDevice(config);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getNirs();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `nirsitDevice` |
+| --- | --- |
+| Read once | `getNirs()` |
+| Stream names | `nirs` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>nirsitSnirfDevice · health-codec/files/obelab</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/optical/OBELAB.md) for the accepted values. Pass the [connection or input settings](../../../docs/optical/OBELAB.md) as `setup`.
+
+`options` uses `NirsitSnirfOptions { expected }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { nirsitSnirfDevice } from 'health-codec/files/obelab';
+
+const sensor = nirsitSnirfDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getNirs();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `nirsitSnirfDevice` |
+| --- | --- |
+| Read once | `getNirs()` |
+| Stream names | `nirs` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+</details>
+
+<details>
+<summary>nirsitSnirfDevice · health-codec-node/obelab/snirf</summary>
+
+**Node host** · `health-codec-node` requires h5wasm@0.10.3 and the selected SNIRF file.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/optical/OBELAB.md) for the accepted values.
+
+`options` uses `NirsitSnirfFileOptions { path, expected }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { nirsitSnirfDevice } from 'health-codec-node/obelab/snirf';
+
+const sensor = nirsitSnirfDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getNirs();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `nirsitSnirfDevice` |
+| --- | --- |
+| Read once | `getNirs()` |
+| Stream names | `nirs` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+</details>
 
 <!-- end overview -->
 
 <img src="../../../assets/icons/obelab.svg" width="24" height="24" alt="Optical source integration">
 
-Route pointers: [integration.json](integration.json). Guide: [../../../OBELAB.md](../../../OBELAB.md).
+Route pointers: [integration.json](integration.json). Guide: [../../../OBELAB.md](../../../docs/optical/OBELAB.md).
 
-This folder owns the observed LSL/common profile and the selected 2022 Lite Adult/Kids channel reference. `topology.ts` is the single reference table; `lsl.ts` adds explicit provenance/mapping through the shared NIRS owner. `gateway.ts` reuses the existing browser worker/gateway. `snirf.ts` adds the separately imported [scoped standard recording route](../../../OBELAB-SNIRF.md) with exact native subject/tag pins and full scoped native data access. The optional Node entries live in their own integration folder and reuse the existing isolated LSL or HDF5 owners. No direct BLE/serial or proprietary file decoder is claimed.
+This folder owns the observed LSL/common profile and the selected 2022 Lite Adult/Kids channel reference. `topology.ts` is the single reference table; `lsl.ts` adds explicit provenance/mapping through the shared NIRS owner. `gateway.ts` reuses the existing browser worker/gateway. `snirf.ts` adds the separately imported [scoped standard recording route](../../../docs/optical/OBELAB-SNIRF.md) with exact native subject/tag pins and full scoped native data access. The optional Node entries live in their own integration folder and reuse the existing isolated LSL or HDF5 owners. No direct BLE/serial or proprietary file decoder is claimed.
 
 Raw precision,units,timestamps,XML,auxiliary/quality/marker channels and native runtime tools remain available. Quantities and exact stream keys come from the host's observed source. The helper never selects the first discovered stream,assumes a universal channel order or derives hemoglobin from intensity.
 
-Selected baseline3/3 complete; overall partial/access-gated. `markers.ts` owns the pure numeric Byte encoder; the existing optional Node TCP port can send explicit external task events. It is not a sensor wire decoder or recording acknowledgment. [Final source/model/resource evidence](../../../OBELAB-AUDIT.md). Priority7 continues with Hamamatsu.
+Selected baseline3/3 complete; overall partial/access-gated. `markers.ts` owns the pure numeric Byte encoder; the existing optional Node TCP port can send explicit external task events. It is not a sensor wire decoder or recording acknowledgment. [Final source/model/resource evidence](../../../docs/optical/OBELAB-AUDIT.md). Priority7 continues with Hamamatsu.
 
 <!-- generated driver guide -->
 
@@ -36,7 +319,7 @@ Selected baseline3/3 complete; overall partial/access-gated. `markers.ts` owns t
 
 <img src="../../../assets/icons/obelab.svg" width="28" height="28" alt="Optical source integration">
 
-Priority 7, OBELAB **3/3 selected steps complete; overall partial/access-gated**: the observed LSL/common profile described here plus the separately imported [scoped standard recording route](../../../OBELAB-SNIRF.md). This guide covers host-declared NIRSIT provenance and the historical Lite Adult/Kids channel reference. Core entry: `health-codec/local/obelab`. Optional Node entry: `health-codec-node/obelab`. This is not a proprietary radio driver or a guarantee that every vendor software/version publishes LSL. The [final audit](../../../OBELAB-AUDIT.md) documents numeric task markers, resource proofs and remaining proprietary contracts. Priority7 continues with Hamamatsu.
+Priority 7, OBELAB **3/3 selected steps complete; overall partial/access-gated**: the observed LSL/common profile described here plus the separately imported [scoped standard recording route](../../../docs/optical/OBELAB-SNIRF.md). This guide covers host-declared NIRSIT provenance and the historical Lite Adult/Kids channel reference. Core entry: `health-codec/local/obelab`. Optional Node entry: `health-codec-node/obelab`. This is not a proprietary radio driver or a guarantee that every vendor software/version publishes LSL. The [final audit](../../../docs/optical/OBELAB-AUDIT.md) documents numeric task markers, resource proofs and remaining proprietary contracts. Priority7 continues with Hamamatsu.
 
 ## Minimal Node workflow
 
@@ -77,7 +360,7 @@ try {
 
 The example's key, unit, wavelength and physical-channel association are illustrative host assertions, not a default publisher schema. Use the existing `resolveLslStreams` to inspect exact UID, labels, units, format, clock and publisher XML. Rediscover/create a new definition if the UID changes. No fallback to first stream, name match, nearest device or automatic reconnect occurs.
 
-The optional Node route reuses one isolated existing LSL session. liblsl/native bridge dependencies are needed only when starting that route and remain separately installed; no OBELAB SDK, analysis tool, MATLAB runtime or vendor database is loaded or bundled. Core imports do not start I/O. Units and source permissions remain explicit in the shared NIRS/LSL workflow;see [NIRS](../../../NIRS.md) and [native bridges](../../../BRIDGES.md).
+The optional Node route reuses one isolated existing LSL session. liblsl/native bridge dependencies are needed only when starting that route and remain separately installed; no OBELAB SDK, analysis tool, MATLAB runtime or vendor database is loaded or bundled. Core imports do not start I/O. Units and source permissions remain explicit in the shared NIRS/LSL workflow;see [NIRS](../../../docs/optical/NIRS.md) and [native bridges](../../../docs/api/BRIDGES.md).
 
 ## Browser and custom hosts
 
@@ -115,7 +398,7 @@ The [user manual3.5](https://obelab.com/upload_file/down/%5BOBELAB%5DNIRSIT_Lite
 
 An [original research LSL example](https://github.com/CognitiveAutonomy/Site_Visit_2024_ITSDemo/blob/f90538bdb883fde5cd9473ecd53f16b4e8d39c46/QuadrotorEnv/lsl_demo_code.py) provides evidence of a particular observed source, not a vendor-wide schema. It selects the first stream, extracts a subset, rebases timestamps and accumulates an unbounded history;none of those behaviors are ingestion defaults here. The complete schema and unspecified values are not guessed from its array indexes. Source was inspected only, not executed or packaged.
 
-The [SNIRF standard project](https://github.com/fNIRS/snirf) lists OBELAB among exporters. Exact model/software/SNIRF-version/time/measurement/probe/aux/event compatibility and authorized vectors remain to be checked against our existing [SNIRF reader](../../../SNIRF.md). Generic standard support is not recorded as confirmed vendor-file acceptance. Direct BLE/serial/SDK acquisition and other proprietary file formats remain unimplemented pending their actual contracts.
+The [SNIRF standard project](https://github.com/fNIRS/snirf) lists OBELAB among exporters. Exact model/software/SNIRF-version/time/measurement/probe/aux/event compatibility and authorized vectors remain to be checked against our existing [SNIRF reader](../../../docs/files/SNIRF.md). Generic standard support is not recorded as confirmed vendor-file acceptance. Direct BLE/serial/SDK acquisition and other proprietary file formats remain unimplemented pending their actual contracts.
 
 ## Focused validation
 

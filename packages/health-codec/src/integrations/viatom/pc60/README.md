@@ -2,7 +2,7 @@
 
 Selected SDK1.3.9 plaintext PC60 model/GATT/INFO policies and typed public bindings. Entry:`health-codec/local/viatom/pc60`;aggregate:`health-codec/local/viatom`.
 
-See [complete API and data guide](../../../../VIATOM-PC60.md),parent [integration.json](../integration.json),[shared engine](../pc-oximetry/README.md) and [remaining model queue](../../../../VIATOM-SUPPORT.md).
+See [complete API and data guide](../../../../docs/home-health/viatom/oximetry/VIATOM-PC60.md),parent [integration.json](../integration.json),[shared engine](../pc-oximetry/README.md) and [remaining model queue](../../../../docs/home-health/viatom/VIATOM-SUPPORT.md).
 
 - `types.ts`: concrete PC60 names point to the single shared expected data contracts;model-specific INFO/serial requirements remain explicit.
 - `codec.ts`: PC60 family bindings into canonical strict AA55 and complete data readers.

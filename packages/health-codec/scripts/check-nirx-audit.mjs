@@ -3,7 +3,7 @@ import { readFile, stat } from "node:fs/promises";
 const core = new URL("../", import.meta.url),
   workspace = new URL("../../../", import.meta.url),
   json = async (u) => JSON.parse(await readFile(u, "utf8"));
-const a = await json(new URL("nirx-step1-audit.json", core)),
+const a = await json(new URL("evidence/audits/nirx-step1-audit.json", core)),
   b = await json(
     new URL("docs/health-codec-integration-backlog.json", workspace),
   );
@@ -44,10 +44,10 @@ for (const path of [...a.implementationRefs, ...t.implementation_refs])
   await stat(new URL(path, workspace));
 const pkg = await json(new URL("package.json", core));
 assert.ok(pkg.exports["./local/nirx"]);
-assert.ok(pkg.files.includes("NIRX.md"));
-assert.ok(pkg.files.includes("nirx-step1-audit.json"));
+assert.ok(pkg.files.includes("docs/optical/NIRX.md"));
+assert.ok(pkg.files.includes("evidence/audits/nirx-step1-audit.json"));
 assert.deepEqual(pkg.dependencies ?? {}, {});
-const guide = await readFile(new URL("NIRX.md", core), "utf8");
+const guide = await readFile(new URL("docs/optical/NIRX.md", core), "utf8");
 for (const text of [
   "selected baseline 1/3",
   "nirxConfig",

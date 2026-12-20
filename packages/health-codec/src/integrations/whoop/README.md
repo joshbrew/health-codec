@@ -2,27 +2,87 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../WHOOP.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/WHOOP.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Consumer OAuth/REST and separate contracted partner reads**
 
 Typed read/event/storage fixtures checked. Approved app, account, partner scope and hardware acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/wearables/WHOOP.md) for grants and query limits.
+
+Pass `request`, `accessToken` in `clientOptions`. Supply the HTTP request function from your host.
 
 ~~~js
-import { whoopDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { whoopDevice } from 'health-codec/api/sources/whoop';
+import { createWhoopDataClient } from 'health-codec/cloud/whoop';
+
+const client = createWhoopDataClient(clientOptions);
+const sensor = whoopDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getSleep();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `whoopDevice` |
+| --- | --- |
+| Read once | `getSleep()`, `getActivity()`, `getHeartRate()`, `getHrv()`, `getProfile()`, `getWeight()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `list`, `cycle`, `sleep`, `workout`, `sleepForCycle`, `recoveryForCycle`, `profile`, `bodyMeasurements`, `mapActivity` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  sleep: undefined,
+  activity: undefined,
+});
+
+console.log(batch.results.sleep);
+console.log(batch.results.activity);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `whoop`. [Full guide](../../../WHOOP.md). [Machine-readable routes](integration.json).
+Integration ID: `whoop`. [Full guide](../../../docs/wearables/WHOOP.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [expected-whoop.ts](cloud/expected-whoop.ts), [whoop-partner.ts](cloud/whoop-partner.ts), [whoop.ts](cloud/whoop.ts), [device.ts](device.ts) | `health-codec/cloud/whoop` |
 
-Common handles: [whoopDevice](device.ts) (`health-codec/api/sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [whoopDevice](device.ts) (`health-codec/api/sources/whoop`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
@@ -33,7 +93,7 @@ Imports remain inert. Real account access, hardware support and validation limit
 Independent WHOOP V2 consumer adapter and a separate contracted healthcare-partner
 read client. Audited **2026-10-21** against WHOOP's current official OpenAPI.
 Zero third-party runtime dependencies; no old Fitbit/device-decoder implementation
-is imported. [Current overall coverage](../../../COVERAGE.md).
+is imported. [Current overall coverage](../../../docs/reference/COVERAGE.md).
 
 ```js
 import {
@@ -49,7 +109,7 @@ import {
 } from 'health-codec/cloud/whoop/partner';
 ```
 
-The [22-operation audit](../../../whoop-coverage.json) accounts for every schema operation:
+The [22-operation audit](../../../evidence/coverage/whoop-coverage.json) accounts for every schema operation:
 all **13 consumer/migration/read/revoke operations** and **5 partner token/read
 operations** are implemented. Four partner workflow mutations are explicitly
 excluded from this read-focused API: two status changes, diagnostic-result upload,

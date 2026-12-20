@@ -3,7 +3,7 @@
   "id": "lsl",
   "name": "Lab Streaming Layer (LSL)",
   "kind": "integration",
-  "guide": "../../../BRIDGES.md",
+  "guide": "../../../docs/api/BRIDGES.md",
   "routes": [
     {
       "kind": "native",
@@ -25,7 +25,9 @@
     {
       "name": "lslDevice",
       "source": "../../../../health-codec-node/src/integrations/lsl/device.mjs",
-      "import": "health-codec-node/lsl"
+      "import": "health-codec-node/lsl",
+      "example": {"args": ["['eeg']"], "start": "setup", "fields": ["selector", "libraryPath", "source"], "inputType": "LslOptions", "read": "getEeg()"},
+      "usage": {"streams":["eeg"],"commands":["describe","clockCorrection"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     }
   ]
 }

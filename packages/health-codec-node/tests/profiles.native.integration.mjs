@@ -11,7 +11,7 @@ const { BoardShim, DataFilter } = require('brainflow');
 const libraryPath = join(dirname(require.resolve('brainflow/package.json')), 'brainflow/lib', process.platform === 'win32' ? 'BoardController.dll' : process.platform === 'darwin' ? 'libBoardController.dylib' : 'libBoardController.so');
 const source = { targetUserId: 'synthetic-only', connectionId: 'profile-playback', deviceId: 'synthetic-file', transport: 'file' };
 test('all 11 profile audits match the installed native library without preparing devices', async () => {
-  const audit = JSON.parse(await readFile(new URL('../../health-codec/brainflow-profiles-coverage.json', import.meta.url), 'utf8'));
+  const audit = JSON.parse(await readFile(new URL('../../health-codec/evidence/coverage/brainflow-profiles-coverage.json', import.meta.url), 'utf8'));
   assert.equal(BoardShim.getVersion(), audit.libraryVersion);
   for (const model of audit.models) for (const expected of model.descriptors) {
     const { preset, ...descriptor } = expected;assert.deepEqual(BoardShim.getBoardDescr(model.boardId, preset), descriptor);

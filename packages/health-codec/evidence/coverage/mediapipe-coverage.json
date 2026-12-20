@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "id": "mediapipe",
+  "status": "implemented",
+  "reviewedAt": "2026-10-31",
+  "sdkSourceFacts": {
+    "schemaVersion": 1,
+    "sdkContract": "@mediapipe/tasks-vision@1.2.0",
+    "package": {
+      "name": "@mediapipe/tasks-vision",
+      "version": "1.2.0",
+      "integrity": "sha512-7+dr9GbGyTtcuLh11wE5TOn4dNFRncIT9oAWs72620WX99KW5FfzF6rFJ/ChTgXG9vJ6dCiE9FrEEY4CnwPWKQ==",
+      "tarball": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.2.0.tgz",
+      "unpackedBytes": 44247137,
+      "runtimeDependencies": {}
+    },
+    "typesSha256": "7f5d542f4cc581b5770cea813f5558e47e0e938c321c1ce5748334722a1547d9",
+    "runtimeModuleSha256": "870da5cfc43bfcf2a8b0f14e8152dae8c7e701722e1191b0e592b94b81b4127a",
+    "tasks": {
+      "pose": {
+        "sdkClass": "PoseLandmarker",
+        "nativeResultFields": [
+          "landmarks",
+          "worldLandmarks",
+          "segmentationMasks"
+        ],
+        "imageMethod": "detect",
+        "videoMethod": "detectForVideo",
+        "callbackSnapshot": true
+      },
+      "hand": {
+        "sdkClass": "HandLandmarker",
+        "nativeResultFields": [
+          "landmarks",
+          "worldLandmarks",
+          "handednesses",
+          "handedness"
+        ],
+        "imageMethod": "detect",
+        "videoMethod": "detectForVideo",
+        "callbackSnapshot": false
+      },
+      "face": {
+        "sdkClass": "FaceLandmarker",
+        "nativeResultFields": [
+          "faceLandmarks",
+          "faceBlendshapes",
+          "facialTransformationMatrixes"
+        ],
+        "imageMethod": "detect",
+        "videoMethod": "detectForVideo",
+        "callbackSnapshot": false
+      },
+      "holistic": {
+        "sdkClass": "HolisticLandmarker",
+        "nativeResultFields": [
+          "faceLandmarks",
+          "faceBlendshapes",
+          "poseLandmarks",
+          "poseWorldLandmarks",
+          "poseSegmentationMasks",
+          "leftHandLandmarks",
+          "leftHandWorldLandmarks",
+          "rightHandLandmarks",
+          "rightHandWorldLandmarks"
+        ],
+        "imageMethod": "detect",
+        "videoMethod": "detectForVideo",
+        "callbackSnapshot": true
+      },
+      "gesture": {
+        "sdkClass": "GestureRecognizer",
+        "nativeResultFields": [
+          "landmarks",
+          "worldLandmarks",
+          "handedness",
+          "handednesses",
+          "gestures"
+        ],
+        "imageMethod": "recognize",
+        "videoMethod": "recognizeForVideo",
+        "callbackSnapshot": false
+      }
+    },
+    "moduleWorkerFileset": {
+      "forVisionTasksHasModuleFlag": true,
+      "simdAssumedForModuleLoader": false
+    },
+    "maskContract": {
+      "declaredPublicInterpolateValues": true,
+      "observedPublicInterpolateValues": "undefined on the actual1.2.0 masks exercised;typed snapshot emits null,no private-field inspection",
+      "callbackLifetimeDocumented": true,
+      "ownership": "Copy native getAsFloat32Array inside the synchronous callback;transfer that owned buffer. Borrowed MPMask objects are never returned or retained."
+    },
+    "modelAndImageTestAssets": [
+      {
+        "file": "pose.task",
+        "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+        "bytes": 5777746,
+        "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a"
+      },
+      {
+        "file": "hand.task",
+        "url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+        "bytes": 7819105,
+        "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+      },
+      {
+        "file": "face.task",
+        "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+        "bytes": 3758596,
+        "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+      },
+      {
+        "file": "gesture.task",
+        "url": "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task",
+        "bytes": 8373440,
+        "sha256": "97952348cf6a6a4915c2ea1496b4b37ebabc50cbbf80571435643c455f2b0482"
+      },
+      {
+        "file": "holistic.task",
+        "url": "https://storage.googleapis.com/mediapipe-models/holistic_landmarker/holistic_landmarker/float16/1/holistic_landmarker.task",
+        "bytes": 13683609,
+        "sha256": "e2dab61191e2dcd0a15f943d8e3ed1dce13c82dfa597b9dd39f562975a50c3f8"
+      },
+      {
+        "file": "pose.jpg",
+        "url": "https://storage.googleapis.com/mediapipe-assets/pose.jpg",
+        "bytes": 44100,
+        "sha256": "c8a830ed683c0276d713dd5aeda28f415f10cd6291972084a40d0d8b934ed62b"
+      },
+      {
+        "file": "portrait.jpg",
+        "url": "https://storage.googleapis.com/mediapipe-assets/portrait.jpg",
+        "bytes": 176561,
+        "sha256": "a6f11efaa834706db23f275b6115058fa87fc7f14362681e6abe14e82749de3e"
+      },
+      {
+        "file": "right_hands.jpg",
+        "url": "https://storage.googleapis.com/mediapipe-assets/right_hands.jpg",
+        "bytes": 54887,
+        "sha256": "4b5134daa4cb60465535239535f9f74c2842aba3aa5fd30bf04ef5678f93d87f"
+      },
+      {
+        "file": "woman_hands.jpg",
+        "url": "https://storage.googleapis.com/mediapipe-assets/woman_hands.jpg",
+        "bytes": 67719,
+        "sha256": "70cbeb38e198c9862202e0979c21a99b40ca980d3e7b250176c85b1636a40f12"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://registry.npmjs.org/@mediapipe/tasks-vision/1.2.0",
+        "purpose": "Exact public package/API/type contract;no dependency in health-codec."
+      },
+      {
+        "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js",
+        "purpose": "Synchronous inference/worker use and input timestamps."
+      },
+      {
+        "url": "https://ai.google.dev/edge/api/mediapipe/js/tasks-vision",
+        "purpose": "Native output/mask/matrix/landmark/options APIs."
+      }
+    ],
+    "sdkBodyRedistributed": false
+  },
+  "entrypoints": [
+    "health-codec/local/mediapipe",
+    "health-codec/workers/mediapipe-browser"
+  ],
+  "selectedScope": "Browser module-worker Tasks Vision1.2.0 pose/hand/face/holistic/gesture,IMAGE/VIDEO,explicit CPU/GPU,owned bitmap/VideoFrame/RGBA inputs,native expected result values and optional callback mask snapshots;demand-only camera/video/custom frame sources and common handles.",
+  "runtimePolicy": {
+    "backendBundled": false,
+    "backendDownloadedOnImportOrRegistration": false,
+    "requiredBrowserFeatures": [
+      "module Worker",
+      "OffscreenCanvas",
+      "WebAssembly SIMD",
+      "ImageBitmap or transferable VideoFrame or owned RGBA data"
+    ],
+    "cameraAdditionalFeatures": [
+      "secure context/permission",
+      "getUserMedia",
+      "HTMLVideoElement.requestVideoFrameCallback",
+      "createImageBitmap"
+    ],
+    "observedSdkVersion": null,
+    "contractVersionIsNotRuntimeAuthentication": true,
+    "delegate": "CPU by default;explicit GPU without silent fallback",
+    "nodeNativeInference": "Not provided by this browser route;Node may consume owned results through existing application transport.",
+    "wasmAndNativeProcessHeapBound": false
+  },
+  "limits": {
+    "pendingFrames": 1,
+    "queuedFrames": 0,
+    "defaultInputPixels": 2073600,
+    "hardInputPixels": 16777216,
+    "maxDimension": 8192,
+    "defaultResultBytes": 16777216,
+    "hardResultBytes": 67108864,
+    "subjects": 16,
+    "landmarksPerGroup": 2048,
+    "landmarksTotal": 32768,
+    "categoriesTotal": 4096,
+    "masks": 16,
+    "maskPixels": 16777216,
+    "defaultRequestMs": 30000,
+    "hardRequestMs": 120000,
+    "defaultCloseGraceMs": 1000,
+    "hardCloseGraceMs": 5000
+  },
+  "validation": {
+    "focusedTests": 12,
+    "realBrowserScenarios": 9,
+    "offlineCoreOnlyInstall": 1,
+    "physicalCameraUsed": false,
+    "browser": "Windows x64 headless Edge156,real1.2.0 models;GPU case uses SwiftShader software WebGL",
+    "strictCoreBuildAndAllConsumerHints": "passed",
+    "runtimeDependencies": 0,
+    "mediaPipeFocusedChecks": 22,
+    "totalFocusedChecks": 24,
+    "affectedNativeOfflineRegressions": 2,
+    "corePackageFiles": 1881,
+    "nodePackageFiles": 308,
+    "sourceFactsReproduced": "passed",
+    "package": "passed:core-only offline install,no workspace links/optional backends,model/WASM/test assets absent from API package",
+    "inertCoreImports": 191,
+    "integrationFolders": 144
+  },
+  "remaining": [
+    "Physical camera/permissions,phone/mobile Safari/other browser/GPU/CPU capability and sustained application-throughput acceptance remains priority1,last.",
+    "Other MediaPipe task families(image classification/detection/segmentation/audio/text),arbitrary framework graphs/custom calculators,native mobile/Python,live setOptions and ROI are outside this selected browser motion scope."
+  ],
+  "implementation": "Priority5 MediaPipe selected browser motion baseline3/3 implemented:explicit optional Tasks Vision1.2.0 pose/hand/face/holistic/gesture in one owned module worker per session,IMAGE/VIDEO and explicit CPU/GPU,host-selected module/WASM/model assets. Typed native task fields/scalars/confidence/matrices/handedness and SDK legacy data fields retain source milliseconds and inferred provenance;heterogeneous task readings discriminate exact result types. Familiar demand-only activity/profile and literal opted-in imaging get native tools through .api.connection();no gaze/IMU/HR or stable person identity invented. One transfer-admitted bitmap/VideoFrame/exact RGBA span in flight,no queue/background inference,strict raw-value/buffer bounds,shared native/common reader lease,abort/deadline/late-frame cleanup and explicit SDK close acknowledgment vs worker termination invocation. Pose/holistic masks copied inside synchronous SDK callbacks then transferred/reused by common data. Actual1.2.0 masks lack declared public interpolation:nullable field preserved,no private minified-field guess. Camera/video/custom readers open only on start;copied constraints,audio false,owned callback/late permission/track cleanup and unchanged host-owned video/track policy. Worker boot side effects are explicitly marked for bundlers.12unit lifecycle/ownership checks+9real headless Edge156/model scenarios+1actual offline core-only install=22MediaPipe checks,plus2affected Orbbec/RealSense offline proofs=24focused checks pass. Positive33pose/21hand/478face landmarks,holistic/gesture,masks surviving next inference,IMAGE/RGBA/VideoFrame,common/raw identity,synthetic camera cleanup and GPU via software SwiftShader validated;no physical camera used. Exact NPM integrity/type/module hashes and official model/image metadata reproduce. No SDK/WASM/model/test images/runtime dependencies bundled or fetched on import/registration. Strict core/all consumer hints,pointers/credential/artifact checks pass:144folders/191inert core imports/23hardware/42native model profiles;core1881/Node308 package files. Guide/icon/native format/options/limits/ownership/asset/bundler docs complete. Priority5 now3/4 targets implemented,next WebGazer. Physical/mobile/other-browser/GPU/sustained acceptance remains priority1,last.",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "implementationRefs": [
+    "packages/health-codec/docs/motion/MEDIAPIPE.md",
+    "packages/health-codec/evidence/coverage/mediapipe-coverage.json",
+    "packages/health-codec/evidence/reports/mediapipe-browser-validation.json",
+    "packages/health-codec/src/integrations/mediapipe/integration.json",
+    "packages/health-codec/src/integrations/mediapipe/types.ts",
+    "packages/health-codec/src/integrations/mediapipe/codec.ts",
+    "packages/health-codec/src/integrations/mediapipe/client.ts",
+    "packages/health-codec/src/integrations/mediapipe/worker.ts",
+    "packages/health-codec/src/integrations/mediapipe/camera.ts",
+    "packages/health-codec/src/integrations/mediapipe/device.ts",
+    "packages/health-codec/src/local/mediapipe.ts",
+    "packages/health-codec/src/workers/mediapipe-browser.ts",
+    "packages/health-codec/tests/mediapipe.test.mjs",
+    "packages/health-codec/tests/fixtures/mediapipe.mjs",
+    "packages/health-codec/tests/consumer-mediapipe.ts",
+    "packages/health-codec/tests/mediapipe-browser-proof.mjs",
+    "packages/health-codec/scripts/check-mediapipe-browser.mjs",
+    "packages/health-codec/scripts/audit-mediapipe-sdk.py",
+    "packages/health-codec-node/scripts/installed-package-proof.mjs",
+    "packages/health-codec/assets/integrations/mediapipe.svg"
+  ]
+}

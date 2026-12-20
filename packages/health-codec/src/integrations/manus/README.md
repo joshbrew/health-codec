@@ -2,33 +2,100 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../MANUS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/MANUS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected SDK3.2.1 supplied/native host and process/server**
 
 Typed callbacks, finite controls and synthetic SDK/worker proof. Vendor runtime, gloves, licensing and hardware pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+Use the MANUS runtime and a configured host. The companion package is health-codec-manus.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/MANUS.md) for the accepted values. Include `gloves` in `setup` (`ManusSelection`).
+
+`options` uses `ManusDeviceOptions { host, expectedSdkVersion }`.
 
 ~~~js
-import { manusDevice } from "health-codec/local/manus"
+import { createHealthApi } from 'health-codec/api';
+import { manusDevice } from 'health-codec/local/manus';
+
+const sensor = manusDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `manusDevice` |
+| --- | --- |
+| Read once | `getProfile()`, `getDevices()`, `getActivity()` |
+| Stream names | `activity` |
+| Commands | `device.command('output', input)`, `device.command('stop', input)`, `device.command('outputStatus')` |
+| `device.api` | `connection`, `readNative`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('activity', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[Data contracts,limits and remaining stages](../../../MANUS.md). [Native setup and callback ownership](../../../MANUS-NATIVE.md).
+[Data contracts,limits and remaining stages](../../../docs/haptics/MANUS.md). [Native setup and callback ownership](../../../docs/haptics/MANUS-NATIVE.md).
 
 integration.json owns the routes and access classification. source.json pins public SDK3.2.1 header hashes. types.ts scopes all native names in ManusSdk;constants.ts retains numeric enums/capacities;schema.ts and reader.ts validate caller-owned named-field DTOs. native-types.ts describes native callback/connection/close envelopes. catalog.ts is a separate inert declaration reference. Core public leaves are health-codec/local/manus and health-codec/local/manus/catalog.
 
-Stage2 adds the independent optional health-codec-manus C++17 source package with one SDK-control worker,explicit startup/connection policy,all11 callback families and bounded canonical wire output. Core does not depend on it. The application supplies its own SDK headers/library;no vendor SDK,implementation,binary or license key is shipped. The [common JavaScript data handle](../../../MANUS-DEVICE.md) is implemented in stage3,including all11 native envelope readers and four selected glove activity projections. The [native finite controls and typed receipts](../../../MANUS-HAPTICS.md) are implemented;the [JavaScript output/stop/status bridge](../../../MANUS-COMMANDS.md) is implemented and the stock native gateway is implemented;final stage4 source/server/package review is complete. Real SDK/model acceptance remains pending.
+Stage2 adds the independent optional health-codec-manus C++17 source package with one SDK-control worker,explicit startup/connection policy,all11 callback families and bounded canonical wire output. Core does not depend on it. The application supplies its own SDK headers/library;no vendor SDK,implementation,binary or license key is shipped. The [common JavaScript data handle](../../../docs/haptics/MANUS-DEVICE.md) is implemented in stage3,including all11 native envelope readers and four selected glove activity projections. The [native finite controls and typed receipts](../../../docs/haptics/MANUS-HAPTICS.md) are implemented;the [JavaScript output/stop/status bridge](../../../docs/haptics/MANUS-COMMANDS.md) is implemented and the stock native gateway is implemented;final stage4 source/server/package review is complete. Real SDK/model acceptance remains pending.
 
-The [stock native gateway](../../../MANUS-GATEWAY.md) is implemented as stage3:select health-codec-node/manus explicitly and provide the separately built executable/authorized SDK. Final stage4 source review is complete.
+The [stock native gateway](../../../docs/haptics/MANUS-GATEWAY.md) is implemented as stage3:select health-codec-node/manus explicitly and provide the separately built executable/authorized SDK. Final stage4 source review is complete.
 
 <!-- generated driver guide -->
 
 ## MANUS glove SDK data contracts
 
-Priority10,MANUS source stages1–4/4 implemented. `health-codec/local/manus` provides inert SDK3.2.1 named-field DTO types,validated snapshots,numeric enums/capacities and pure five-finger power validation. All103 structs,410 fields,41 enums/346 members,54 numeric limits,135 native function declarations and11 callbacks are inventoried. `health-codec/local/manus/catalog` is a separate optional declaration reference. The separate source-only [native owner](../../../MANUS-NATIVE.md) provides C++ acquisition and all11 callback families without adding a core dependency. The [common selected JavaScript data bridge](../../../MANUS-DEVICE.md) is implemented as part of stage3. The [native finite haptic owner](../../../MANUS-HAPTICS.md) is implemented;its [JavaScript command bridge](../../../MANUS-COMMANDS.md) is implemented and the [stock native gateway](../../../MANUS-GATEWAY.md) is implemented;this is not a proprietary hardware packet decoder.
+Priority10,MANUS source stages1–4/4 implemented. `health-codec/local/manus` provides inert SDK3.2.1 named-field DTO types,validated snapshots,numeric enums/capacities and pure five-finger power validation. All103 structs,410 fields,41 enums/346 members,54 numeric limits,135 native function declarations and11 callbacks are inventoried. `health-codec/local/manus/catalog` is a separate optional declaration reference. The separate source-only [native owner](../../../docs/haptics/MANUS-NATIVE.md) provides C++ acquisition and all11 callback families without adding a core dependency. The [common selected JavaScript data bridge](../../../docs/haptics/MANUS-DEVICE.md) is implemented as part of stage3. The [native finite haptic owner](../../../docs/haptics/MANUS-HAPTICS.md) is implemented;its [JavaScript command bridge](../../../docs/haptics/MANUS-COMMANDS.md) is implemented and the [stock native gateway](../../../docs/haptics/MANUS-GATEWAY.md) is implemented;this is not a proprietary hardware packet decoder.
 
 ## Use the data tools
 
@@ -92,7 +159,7 @@ All options are positive safe integers. Text/byte input length and logical retai
 
 [MANUS Getting Started](https://docs.manus-meta.com/3.2.0/Plugins/SDK/getting%20started/) distinguishes Remote and Integrated SDK modes. Remote mode uses MANUS Core;Integrated mode talks to hardware and makes calibration,pairing and tracker management the application's responsibility. Windows and Linux support and feature access depend on the supplied SDK/runtime/license. A browser cannot load this native C++ SDK directly. No Bluetooth/serial protocol is inferred from a model name or from a host-discovery port.
 
-The [optional native owner](../../../MANUS-NATIVE.md) initializes one explicitly selected SDK mode,registers only needed data callbacks before connection,and configures an explicit coordinate system. `CoreSdk_LookForHosts` is blocking and belongs off the UI/HTTP thread. Discovery is an intentional setup step,not permission to connect to the first network host. A host must pin its selected endpoint and exact glove/family/side identity. Separate SDK session/glove IDs,user IDs and patient attribution must remain distinct.
+The [optional native owner](../../../docs/haptics/MANUS-NATIVE.md) initializes one explicitly selected SDK mode,registers only needed data callbacks before connection,and configures an explicit coordinate system. `CoreSdk_LookForHosts` is blocking and belongs off the UI/HTTP thread. Discovery is an intentional setup step,not permission to connect to the first network host. A host must pin its selected endpoint and exact glove/family/side identity. Separate SDK session/glove IDs,user IDs and patient attribution must remain distinct.
 
 The SDK callback pointers are temporary. The owner copies required records and callback-local indexed getter results before returning;application callbacks run outside native callback threads. Gesture data can require multiple64-item chunks. Schema/runtime/family/version changes must be observable. The common handle uses start/setup,getters/stream/commands/disconnect and canonical `.api`,with typed native access alongside generic data projections.
 

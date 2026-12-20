@@ -3,7 +3,7 @@
   "id": "blueberry",
   "name": "blueberry",
   "kind": "integration",
-  "guide": "../../../DEVICE-PROFILES.md",
+  "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "routes": [
     {
       "kind": "bluetooth",
@@ -51,7 +51,9 @@
     {
       "name": "profileBleDevice",
       "source": "../../api/local-profile-ble.ts",
-      "import": "health-codec/api/local/profile-ble"
+      "import": "health-codec/api/local/profile-ble",
+      "example": {"args":["'blueberry'","{ ppg: ['data'] }"],"start":"{ targetUserId, connectionId: crypto.randomUUID(), streams: ['data'] }","fields":["targetUserId","connectionId","streams"],"inputType":"ProfileBleSetup","read":"getPpg()"},
+      "usage": {"streams":["ppg"],"api":["connection","bufferStats"],"connection":["write","read","start","stop","close"]}
     }
   ]
 }

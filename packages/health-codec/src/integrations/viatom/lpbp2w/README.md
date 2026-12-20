@@ -2,7 +2,7 @@
 
 The selected plaintext SDK1.3.9 LP-BP2W route is independent of BP2W's file/user policy. Public import: `health-codec/local/viatom/lpbp2w`; aggregate re-export: `health-codec/local/viatom`.
 
-See [complete contracts and examples](../../../../VIATOM-LP-BP2W.md) and parent [integration.json](../integration.json) for transport/source pointers. This folder owns typed native responses, live/common selection, user/BP/ECG indexes, LP56 ECG recordings and finite acquisition. No vendor SDK executes or is required.
+See [complete contracts and examples](../../../../docs/home-health/viatom/blood-pressure/VIATOM-LP-BP2W.md) and parent [integration.json](../integration.json) for transport/source pointers. This folder owns typed native responses, live/common selection, user/BP/ECG indexes, LP56 ECG recordings and finite acquisition. No vendor SDK executes or is required.
 
 - `types.ts`: complete expected input/output, explicit file/UID pins, raw fields, clock/unit notes.
 - `codec.ts`: strict model selection, reviewed shared realtime/status/config fields, bounded ten-byte index containers and LP56/125Hz waveform reader.

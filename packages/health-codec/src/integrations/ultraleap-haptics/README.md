@@ -2,31 +2,108 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../ULTRALEAP-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/ULTRALEAP-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected HDK-REC192 SDK4.1.1 nonemitting monitoring**
 
 Synthetic ABI/native/common/HTTP/socket proofs. Real SDK/device and physical output pending. STRATOS SDK2 gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Node host** · `health-codec-node` requires Python and the matching Ultraleap library.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/ULTRALEAP-HAPTICS.md) for the accepted values. Pass the [connection or input settings](../../../docs/haptics/ULTRALEAP-HAPTICS.md) as `setup`.
+
+`options` uses `UltraleapHapticsDeviceOptions { pythonExecutable, libraryPath, profile, selection, mode, historyMode }`.
 
 ~~~js
-import { ultraleapHapticsDevice } from "health-codec-node/ultraleap-haptics/device"
+import { createHealthApi } from 'health-codec/api';
+import {
+  ultraleapHapticsDevice,
+} from 'health-codec-node/ultraleap-haptics/device';
+
+const sensor = ultraleapHapticsDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getActivity();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `ultraleapHapticsDevice` |
+| --- | --- |
+| Read once | `getActivity()`, `getProfile()` |
+| Stream names | `activity` |
+| Commands | `device.command('status')` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('activity', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Request `status` through the shared command API.
+
+~~~js
+const response = await device.command('status');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Owned declaration/decoder folder. [integration.json](integration.json) lists public/protocol/source pointers;see [the SDK/model,layout and ownership guide](../../../ULTRALEAP-HAPTICS.md).
+Owned declaration/decoder folder. [integration.json](integration.json) lists public/protocol/source pointers;see [the SDK/model,layout and ownership guide](../../../docs/haptics/ULTRALEAP-HAPTICS.md).
 
 `contract.ts` contains facts from the pinned public SDK4.1.1 C headers:54 declarations,48 constants,capability/model boundaries and operation effects. `codec.ts` independently decodes copied little-endian packed control-point/history and firmware structures. These are native memory snapshots,not a raw USB/HID packet decoder. `source.json` pins the archive and18 inspected files. `NOTICE` records external vendor boundaries.
 
-Public entry:`health-codec/local/ultraleap-haptics`. It imports no native library,Node/backend,worker or hardware. The [separate optional native owner](../../../../health-codec-node/ULTRALEAP-HAPTICS.md) completes stage2/4. The [common workflow](../../../ULTRALEAP-HAPTICS-DEVICE.md) completes stage 3/4. The [server workflow](../../../ULTRALEAP-HAPTICS-SERVER.md) completes stage 4/4. STRATOS Explore/Inspire require separately approved/pinned SDK2 material;the public SDK4.1.1 artifact supports HDK-REC192 only. No upstream header,implementation,firmware,driver or binary is shipped.
+Public entry:`health-codec/local/ultraleap-haptics`. It imports no native library,Node/backend,worker or hardware. The [separate optional native owner](../../../../health-codec-node/ULTRALEAP-HAPTICS.md) completes stage2/4. The [common workflow](../../../docs/haptics/ULTRALEAP-HAPTICS-DEVICE.md) completes stage 3/4. The [server workflow](../../../docs/haptics/ULTRALEAP-HAPTICS-SERVER.md) completes stage 4/4. STRATOS Explore/Inspire require separately approved/pinned SDK2 material;the public SDK4.1.1 artifact supports HDK-REC192 only. No upstream header,implementation,firmware,driver or binary is shipped.
 
 <!-- generated driver guide -->
 
 ## Ultraleap mid-air haptics: pinned contract tools
 
-Stage1/4 implements independent packed-data decoders and a complete declaration catalog from the public Ultraleap Haptics SDK4.1.1 Windows-x64 artifact. It loads no SDK,opens no device and emits no ultrasound. The separate [optional native owner](../../../../health-codec-node/ULTRALEAP-HAPTICS.md) now completes stage2/4;the [common workflow](../../../ULTRALEAP-HAPTICS-DEVICE.md) now completes stage3/4;the [authenticated server workflow](../../../ULTRALEAP-HAPTICS-SERVER.md) completes stage 4/4. This is haptic rendering telemetry,not ultrasound imaging,acoustic pressure measurement or physiological sensing.
+Stage1/4 implements independent packed-data decoders and a complete declaration catalog from the public Ultraleap Haptics SDK4.1.1 Windows-x64 artifact. It loads no SDK,opens no device and emits no ultrasound. The separate [optional native owner](../../../../health-codec-node/ULTRALEAP-HAPTICS.md) now completes stage2/4;the [common workflow](../../../docs/haptics/ULTRALEAP-HAPTICS-DEVICE.md) now completes stage3/4;the [authenticated server workflow](../../../docs/haptics/ULTRALEAP-HAPTICS-SERVER.md) completes stage 4/4. This is haptic rendering telemetry,not ultrasound imaging,acoustic pressure measurement or physiological sensing.
 
 ```js
 import {
@@ -63,7 +140,7 @@ The [current vendor download page](https://www.ultraleap.com/downloads/haptics-d
 
 The vendor's archived [haptic-textures repository](https://github.com/ultraleap/ultraleap-labs-haptictextures/tree/5e18f7d16b4fc985e7ecbbaf1da7857e636e6a2a) references SDK2.6.5 with STRATOS. That README is useful compatibility evidence,not a pinned SDK2 ABI or permission to reuse its implementation. The current public artifact cannot fill that gap. LeapC/Hyperion hand tracking is a separate interface and does not provide a haptic emitter. Approved SDK2 headers/docs/library would be required before implementing its native route.
 
-The owned [source manifest](../../../src/integrations/ultraleap-haptics/source.json) pins the official archive SHA256 and18 inspected files. The [vendor EULA](https://www.ultraleap.com/legal/haptics-eula/) and download terms remain external;this library grants no vendor software,commercial deployment or redistribution rights. The artifact was downloaded for source evaluation;no installer or vendor DLL was run. No SDK,firmware,driver,hand-tracking package or native library is bundled or installed by import.
+The owned [source manifest](source.json) pins the official archive SHA256 and18 inspected files. The [vendor EULA](https://www.ultraleap.com/legal/haptics-eula/) and download terms remain external;this library grants no vendor software,commercial deployment or redistribution rights. The artifact was downloaded for source evaluation;no installer or vendor DLL was run. No SDK,firmware,driver,hand-tracking package or native library is bundled or installed by import.
 
 ## Exact packed input/output
 

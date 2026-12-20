@@ -1,0 +1,1184 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-31",
+  "integration": "neuroelectrics",
+  "publicCore": "health-codec/local/neuroelectrics",
+  "route": "Selected direct baseline3/3:EASY/INFO,NIC TCP,exact historical NIC LSL profiles and selected NEDF;final source/control/export/model/resource audit completed;SDK/MatNIC/SDEEG/native variant/physical follow-ups explicit",
+  "source": {
+    "repository": "https://github.com/Neuroelectrics-Barcelona-SLU/ne-mcp-eeg",
+    "commit": "2247448fad44ce5b7723b178cd786834d8c41696",
+    "files": [
+      {
+        "file": "src/ne_eeg_server/readers/easy.py",
+        "sha256": "460e8378910307280353222849f72db857ad101c884932dbe35f11c3765040de",
+        "redistributed": false
+      },
+      {
+        "file": "reference_scripts/load_easy_file.py",
+        "sha256": "a679fc344132108d4e885439bafbc5bfcf3fe63a962039b7806e5e5ffc72bedf",
+        "redistributed": false
+      },
+      {
+        "file": "reference_scripts/sample_data/demo_recording.info",
+        "sha256": "edb0dd5ffe5476d73e56389391effcd3179f54e9666b04063121192254ac8533",
+        "redistributed": false
+      },
+      {
+        "file": "reference_scripts/sample_data/demo_recording.easy",
+        "sha256": "1d58b85fbb1b8a838feb50ee7bdceb7a43c8371f9d21706b9f83b141125fd18e",
+        "redistributed": false
+      }
+    ],
+    "formatDocumentation": "https://supportne.freshdesk.com/support/solutions/articles/35000320316-data-processing-with-matlab",
+    "currentOverview": "https://supportne.freshdesk.com/support/solutions/articles/35000294937-nic-data-formats",
+    "vendorCodeOrDataRedistributed": false
+  },
+  "implemented": [
+    "Explicit ordered EEG/[XYZ]/[AddSensor]/marker/Unix-ms layout;all columns and decoded numeric lexemes retained",
+    "Bounded incremental ASCII TSV and UTF-8 companion metadata with raw text/unknown fields plus typed native facts",
+    "Owned Float64 signal arrays and native nV/explicit motion units;no waveform conversion/filtering/referencing",
+    "Canonical nonzero native markers including held values,signed/unsigned32 words and source Unix clocks",
+    "Finite replayable typed common getters/streams,one operation at a time,cancellation and canonical .api tools",
+    "Actual browser module worker and existing acquisition worker/authenticated HTTP;no new backend",
+    "Independent live NIC TCP signed-int32be EEG/nV and optional signed marker words,owned exact frame bytes/count-only clock,typed continuous common/native workflow,explicit marker write grant,bounded canonical byte/TCP owner,authenticated worker and offline two-package proof. See directWork for current limits/evidence.",
+    "Exact historical NIC EEG/motion/int32-markers/native-quality LSL contracts with typed conditional getters,original native data/clocks/XML and canonical bounded ownership;actual liblsl4profiles/browser/worker HTTP/offline evidence. Native NEDF reader implemented separately;see directWork.nativeNedf.",
+    "Selected independent NEDF1.2/1.4 EEG500Hz/native motion/combined stimulation/unsigned marker finite reader and typed common/Node-file workflow,original header/raw words/count clocks,optional explicit additional calibration and bounded canonical ownership;28focused checks plus strict hints/catalog/credential/package evidence. See directWork.nativeNedf.",
+    "Final selected direct baseline3/3:4data route groups,4typed core+3Node entries,11explicit scope dispositions and TCP source-scoped clock correction;81focused checks and strict type/package evidence. Missing SDK/MatNIC/SDEEG/native variants remain explicit;no vendor-wide/physical acceptance claim. See finalAudit."
+  ],
+  "validation": {
+    "focusedTests": 18,
+    "coreTests": 17,
+    "nodeWorkerHttpTests": 1,
+    "strictCoreConsumers": true,
+    "actualWorkerHttp": true,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "ownedFloat64": true,
+      "fullNativeColumns": 8,
+      "originalCompanionText": true,
+      "exactNumericLexemes": true,
+      "sourceUnixClocks": true,
+      "separateMotionRate": true,
+      "finiteEof": true,
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "independentPython": {
+      "standardLibraryOnly": true,
+      "vendorDemoRows": 5000,
+      "columns": 13,
+      "comparedValues": 65000,
+      "allValuesMatch": true,
+      "nonzeroMarkers": 3
+    },
+    "optionalBackendsInstalled": 0,
+    "physicalHardware": false,
+    "currentNicVariants": false,
+    "fullSuiteRerun": false,
+    "lateOpenCleanup": true,
+    "preReadSourceCleanup": true,
+    "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+    "isolatedImports": 150,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 23,
+    "neuroelectricsWorkerHttp": true,
+    "explicitMissingBackendChecks": 10,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 83
+  },
+  "notImplemented": [
+    "native-sdk:Authorized exact header/library version/architecture,callback/ownership/error/cleanup documentation and permitted runtime for explicit optional isolated binding.",
+    "matnic-wire:Versioned usable wire specification and fixtures or authorized exact MATLAB toolkit sources;separate data/control port,explicit capabilities and honest observed-state/acknowledgement contracts before admission.",
+    "sdk-logs-and-management:Exact named methods/output schemas and error/cleanup semantics from authorized SDK or versioned public control contract.",
+    "nedf-stimulation-only:Review independent non-EEG capability/group clock contract and add exact original word/layout/mode fixtures before extending reader.",
+    "nedf-other-variants:Exact variant byte contract and fixtures followed by typed parser/lifecycle/reference validation.",
+    "sdeeg:Versioned SDEEG byte schema and fixtures or authorized exact decoder/SDK.",
+    "native-writers-and-conversion:Exact writer/export/control contracts and accepted fixtures;no new application wire or renamed native format.",
+    "model-and-runtime-acceptance:Exact authorized product/runtime/layout/OS/firmware and physical sustained-device/calibration/clock checks in priority1,last."
+  ],
+  "runtimeDependencies": [],
+  "implicitDownloads": 0,
+  "directWork": {
+    "status": "implemented",
+    "priority": 6,
+    "activeTarget": "neuroelectrics",
+    "selectedBaseline": "Independent documented NIC TCP stream/markers,exact NIC LSL profile and native-format/source contracts plus final SDK/control/model/resource audit;no guessed stimulation commands or access-gated SDK ABI.",
+    "completedSteps": 3,
+    "totalSteps": 3,
+    "updatedAt": "2026-10-31",
+    "steps": [
+      {
+        "id": 1,
+        "name": "NIC TCP int32be acquisition/explicit markers,typed common/native handles,bounded ownership and worker HTTP",
+        "status": "implemented"
+      },
+      {
+        "id": 2,
+        "name": "NIC LSL data offerings and exact native recording-format contracts,implemented where independently specified",
+        "status": "implemented",
+        "branches": [
+          {
+            "id": "lsl-data-offerings",
+            "status": "implemented"
+          },
+          {
+            "id": "native-recording-formats",
+            "status": "implemented",
+            "scope": "Selected NEDF1.2/1.4 EEG500Hz with optional1.4motion/combined stimulation tracks;SDEEG specification-required and other variants explicit in step3 final scope audit"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Remaining SDK/NIC control/export scope and final cross-route/source/model/resource audit",
+        "status": "implemented",
+        "scope": "Final source/control/export/model/resource audit with11explicit implemented,separate-existing-route,access-required,specification-required and excluded-selected-baseline dispositions;does not claim gated SDK/control methods implemented."
+      }
+    ],
+    "currentIncrement": "Priority6 Neuroelectrics selected direct baseline complete3/3;priority6 now5/8,SMARTING next,then ProComp and HeartMath. Final source/control/export/model/resource audit records4implemented data-route groups(EASY/INFO,NIC TCP,four exact historical NIC LSL profiles,selected NEDF1.2/1.4 EEG500Hz with optional motion/combined recorded stimulation),4typed core entries and3typed Node entries,11explicit scope dispositions,and8primary source records with7locally hashed current vendor pages plus indexed2021MatNIC manual404. Found and fixed NIC TCP clock-ID collision:full target-user/connection/device JSON tuple instead of connection name alone;bounded escaped/max-length identities accepted,source count/units/raw words unchanged,no synchronization inferred. Fresh host connectionId required for restarted acquisition. SDK exact C/CLI/callback/platform ABI remains access-required;current SDK page has conflicting platform descriptions. MatNIC Free/Pro/OCS MATLAB workflow documentation is public,but complete wire/handshake/response/deviceSettings schema not reviewed;no invented opcodes/status parser/SDK stub/stimulation/recording-control/log/impedance/export calls. SDEEG schema required. STIM-only public NEPy mode explicitly excluded from selected EEG baseline,not falsely access-blocked;NEDF1.3/additional-sensor/rate/encoding variants remain explicit exclusions. EDF uses existing generic reader,preserving NIC16bit/0.1Hz high-pass/clipping boundary;compression explicit host container only. All raw/source clocks remain separate,canonical health wire v1 and existing worker/HTTP/socket owners reused,no new backend/global poller/per-sample messaging.81focused checks=66core+13Node/actual authenticated worker routes+1actual offline core/Node-only TCP install+1source/route/disposition audit. Strict core/Node hints and catalog/package/credential checks pass;145folders/202inert imports/23selectors/42boards,core1997/Node367files. Prior TCP71/LSL86/NEDF28check evidence preserved as historical increments,not newly claimed hardware tests. No optional backend/vendor SDK/source/binary bundled,no vendor code executed,no physical device used. Actual current NIC/model/OS/firmware/calibration/clock/throughput/device acceptance remains priority1,last.17ultrasound candidates remain priority9queued,none newly implemented.",
+    "implementationRefs": [
+      "packages/health-codec/docs/eeg/NEUROELECTRICS-TCP.md",
+      "packages/health-codec/evidence/audits/neuroelectrics-tcp-audit.json",
+      "packages/health-codec/src/integrations/neuroelectrics/tcp/types.ts",
+      "packages/health-codec/src/integrations/neuroelectrics/tcp/codec.ts",
+      "packages/health-codec/src/integrations/neuroelectrics/tcp/client.ts",
+      "packages/health-codec/src/integrations/neuroelectrics/tcp/device.ts",
+      "packages/health-codec/src/local/neuroelectrics-tcp.ts",
+      "packages/health-codec-node/src/integrations/neuroelectrics/tcp.mjs",
+      "packages/health-codec-node/src/neuroelectrics-tcp.mjs",
+      "packages/health-codec-node/src/neuroelectrics-tcp.d.ts",
+      "packages/health-codec/tests/neuroelectrics-tcp.test.mjs",
+      "packages/health-codec/tests/consumer-neuroelectrics-tcp.ts",
+      "packages/health-codec-node/tests/neuroelectrics-tcp.test.mjs",
+      "packages/health-codec-node/tests/neuroelectrics-tcp-types.ts",
+      "packages/health-codec-node/tests/neuroelectrics-tcp-http.test.mjs",
+      "packages/health-codec-node/scripts/check-neuroelectrics-tcp.mjs",
+      "packages/health-codec/docs/eeg/NEUROELECTRICS-LSL.md",
+      "packages/health-codec/evidence/audits/neuroelectrics-lsl-audit.json",
+      "packages/health-codec/evidence/audits/neuroelectrics-format-audit.json",
+      "packages/health-codec/src/integrations/neuroelectrics/lsl/types.ts",
+      "packages/health-codec/src/integrations/neuroelectrics/lsl/metadata.ts",
+      "packages/health-codec/src/integrations/neuroelectrics/lsl/device.ts",
+      "packages/health-codec/src/local/neuroelectrics-lsl.ts",
+      "packages/health-codec/src/bridges/types.ts",
+      "packages/health-codec/src/bridges/lsl-profile.ts",
+      "packages/health-codec-node/src/integrations/neuroelectrics/lsl.mjs",
+      "packages/health-codec-node/src/neuroelectrics-lsl.d.ts",
+      "packages/health-codec/tests/neuroelectrics-lsl.test.mjs",
+      "packages/health-codec/tests/consumer-neuroelectrics-lsl.ts",
+      "packages/health-codec-node/tests/neuroelectrics-lsl.test.mjs",
+      "packages/health-codec-node/tests/neuroelectrics-lsl.native.integration.mjs",
+      "packages/health-codec-node/tests/neuroelectrics-lsl-types.ts",
+      "packages/health-codec/scripts/check-neuroelectrics-lsl-browser.mjs",
+      "packages/health-codec-node/scripts/check-neuroelectrics-lsl.mjs",
+      "packages/health-codec/docs/eeg/NEUROELECTRICS-NEDF.md",
+      "packages/health-codec/evidence/audits/neuroelectrics-nedf-audit.json",
+      "packages/health-codec/src/files/neuroelectrics-nedf.ts",
+      "packages/health-codec/src/integrations/neuroelectrics/nedf/types.ts",
+      "packages/health-codec/src/integrations/neuroelectrics/nedf/header.ts",
+      "packages/health-codec/src/integrations/neuroelectrics/nedf/reader.ts",
+      "packages/health-codec/src/integrations/neuroelectrics/nedf/device.ts",
+      "packages/health-codec-node/src/neuroelectrics-nedf.mjs",
+      "packages/health-codec-node/src/neuroelectrics-nedf.d.ts",
+      "packages/health-codec-node/src/integrations/neuroelectrics/nedf.mjs",
+      "packages/health-codec-node/src/transports/files/binary-file.mjs",
+      "packages/health-codec-node/src/integrations/nexus/file.mjs",
+      "packages/health-codec/tests/neuroelectrics-nedf.test.mjs",
+      "packages/health-codec/tests/fixtures/neuroelectrics-nedf.mjs",
+      "packages/health-codec/tests/consumer-neuroelectrics-nedf.ts",
+      "packages/health-codec-node/tests/neuroelectrics-nedf.test.mjs",
+      "packages/health-codec-node/tests/neuroelectrics-nedf-types.ts",
+      "packages/health-codec-node/tests/neuroelectrics-nedf-http-proof.mjs",
+      "packages/health-codec-node/tests/neuroelectrics-nedf-server-fixture.mjs",
+      "packages/health-codec/scripts/reference-neuroelectrics-nedf.py",
+      "packages/health-codec/scripts/check-neuroelectrics-nedf-browser.mjs",
+      "packages/health-codec-node/scripts/check-neuroelectrics-nedf.mjs",
+      "packages/health-codec/docs/eeg/NEUROELECTRICS-AUDIT.md",
+      "packages/health-codec/evidence/audits/neuroelectrics-final-audit.json",
+      "packages/health-codec/scripts/check-neuroelectrics-audit.mjs",
+      "packages/health-codec-node/tests/neuroelectrics-tcp-http-proof.mjs"
+    ],
+    "validation": {
+      "coreChecks": 66,
+      "nodeChecks": 13,
+      "offlineTwoPackageInstall": 1,
+      "sourceRouteDispositionAudit": 1,
+      "totalFocusedChecks": 81,
+      "strictCoreAndNodeConsumerHints": "passed",
+      "packagePointers": "passed",
+      "credentialArtifactBoundary": "passed",
+      "vendorSdkLoaded": false,
+      "optionalBackendsBundled": false,
+      "physicalHardware": false,
+      "fullSuiteRerun": false,
+      "corePackageFiles": 1997,
+      "nodePackageFiles": 367,
+      "integrationFolders": 145,
+      "inertCoreImports": 202,
+      "hardwareSelectors": 23,
+      "nativeBoardProfiles": 42
+    },
+    "remaining": [
+      "native-sdk:Authorized exact header/library version/architecture,callback/ownership/error/cleanup documentation and permitted runtime for explicit optional isolated binding.",
+      "matnic-wire:Versioned usable wire specification and fixtures or authorized exact MATLAB toolkit sources;separate data/control port,explicit capabilities and honest observed-state/acknowledgement contracts before admission.",
+      "sdk-logs-and-management:Exact named methods/output schemas and error/cleanup semantics from authorized SDK or versioned public control contract.",
+      "nedf-stimulation-only:Review independent non-EEG capability/group clock contract and add exact original word/layout/mode fixtures before extending reader.",
+      "nedf-other-variants:Exact variant byte contract and fixtures followed by typed parser/lifecycle/reference validation.",
+      "sdeeg:Versioned SDEEG byte schema and fixtures or authorized exact decoder/SDK.",
+      "native-writers-and-conversion:Exact writer/export/control contracts and accepted fixtures;no new application wire or renamed native format.",
+      "model-and-runtime-acceptance:Exact authorized product/runtime/layout/OS/firmware and physical sustained-device/calibration/clock checks in priority1,last."
+    ],
+    "increments": [
+      {
+        "step": 1,
+        "branch": "independent-nic-tcp-raw-common-marker-worker",
+        "summary": "Priority6 Neuroelectrics direct step1/3 complete;target remains in progress and priority6 remains4/8. Independent historical NIC TCP channel-ordered signed-int32be EEG/nV and optional trailing signed markers implemented at health-codec/local/neuroelectrics/tcp and health-codec-node/neuroelectrics/tcp. Explicit host layout/order/nominal rate/marker setting/IP/port/source identity;no discovery/default endpoint/metadata handshake/source timestamp/source counter/checksum. Owned exact frame bytes and Int32 rows preserve every word,including signed extremes,float32-inexact values,sentinels/unknown markers and held levels;no clipping/filtering/conversion. Native clock is connection-local counted sample index with declared nominal rate,receipt time separate,sourceLoss:not-observable,no invented UTC or physical loss counts. One continuous common EEG/events cursor;literal marker config and explicit markerWrites grant control getter/native hints. Canonical sample-index events and synchronized raw helper;writeMarker sends exact uppercase trigger tag in documented nonzero range,returns original bytes and local transportWritten:true/nicAcknowledged:false,no control/stimulation/recording command or retry. Shared canonical byte-session owner and paused-mode TCP transport,one bounded bulk workspace,no prefetch sample queue/background poller/per-sample worker message. Default128/max4096frame blocks,raw+decoded4MiB cap,workspace2MiB cap,default64KiB/max1MiB pending source chunk,shared1MiBdefault/64MiBmax socket buffer,one read/one write,bounded deadlines/abort/close and borrowed-object ownership. Idle abort/read/write failure frees decoder storage;normal busy input leaves first reader live;unconsumed bytes and nativeAcquisitionStopped:false retained at close.32channel4096frame resource case:540672bytes exact input,540672decoded words,540672workspace,one emitted block,zero workspace after finish.71focused checks=16TCPcore+17EASYcore+22shared-byte-owner regressions+5actual TCPsocket+1TCPworkerHTTP+1EASYworkerHTTP+8sharedTCP regressions+1actual offline two-package install. Strict core/Node hints,catalog/package/credential boundaries pass,145folders/200inert core imports/23selectors/42boards,core1979/Node360files. No optional SDK/backend/vendor code/binary installed,loaded or bundled;original synthetic source only. Protocol archive SHA256 pinned;original vendor wiki URL404,current overview confirmsintegration categories only,currentNIC2/model/firmware/platform/real timing/throughput acceptance remains priority1,last. Next step2:NIC LSL EEG/accelerometer/markers/quality and exact NEDF/SDEEG/native-format contracts,then remaining SDK/MatNIC/control/log/export and final source/model/resource audit.17ultrasound candidates stay queued under priority9,no implementation claimed.",
+        "validation": {
+          "coreTcpChecks": 16,
+          "coreEasyRegressions": 17,
+          "coreSharedByteOwnerRegressions": 22,
+          "nodeTcpChecks": 5,
+          "nodeTcpWorkerHttp": 1,
+          "nodeEasyWorkerHttpRegression": 1,
+          "nodeSharedTcpRegressions": 8,
+          "offlineTwoPackageInstall": 1,
+          "totalFocusedChecks": 71,
+          "strictCoreAndNodeConsumerHints": "passed",
+          "packagePointers": "passed",
+          "credentialArtifactBoundary": "passed",
+          "vendorSdkLoaded": false,
+          "optionalBackendsBundled": false,
+          "physicalHardware": false,
+          "fullSuiteRerun": false,
+          "corePackageFiles": 1979,
+          "nodePackageFiles": 360,
+          "integrationFolders": 145,
+          "inertCoreImports": 200,
+          "hardwareSelectors": 23,
+          "nativeBoardProfiles": 42
+        }
+      },
+      {
+        "step": 2,
+        "branch": "exact-lsl-data-offerings-and-native-format-source-audit",
+        "status": "lsl-branch-implemented-native-formats-in-progress",
+        "summary": "Priority6 Neuroelectrics step2 LSL branch implemented;whole direct steps remain1/3,step2 in progress with independent NEDF reader next. New health-codec/local/neuroelectrics/lsl and health-codec-node/neuroelectrics/lsl expose exact historical NIC EEG500Hz/8,20,32float32 rows,100Hz/3float32 accelerometer rows with explicit unit/XYZkeys,irregular0Hz/1int32 marker row,and1Hz/8,20,32float32 native quality. Kind-specific typed getEeg/getAccelerometer/getEvents/getProfile and concrete .api.connection() native inlet tools. Exact observed UID/source_id/type/rate/format/count/full native row map and bounded original XML checked;absent or optional label/unit channel metadata supported without inventing fields,declared contradictions/partial/duplicate/entity schemas fail. Shared canonical profile helper extended with precise Int32 snapshots and optional channel fields;all previous float32/string profile requirements remain unchanged. Original Float32/Int32 words,NaN/Inf,Float64 source timestamps/repeats/regressions,sequence gaps and native queue evidence retained;raw/common arrays share owned snapshots. One canonical event per irregular marker sample,including0,int32 extrema,float32-inexact codes and held values;unlike TCP/EASY idle-zero columns,irregular samples are not dropped. Host interpretation units separate from native unknown-unit strings;no inferred acceleration unit/axis order,quality-to-impedance thresholds,conversion,filtering/rereferencing or timestamp correction. One existing optional isolated process per explicitly started outlet,unused definitions inert;separate rates/clocks/cursors never merged. Canonical cross-profile single-use claim/lifecycle/budgets,no new sample queue/keepalive/native backend or RPCformat.86focused checks=14newcore+64affected float32/string profile regressions+1authenticated workerHTTP+1inert native registration+4actual liblsl1.17.7 C outlet/inlet profiles+1real browser module worker+1actual offline core/Node-only install. Strict core/Node hints,catalog/package/credential boundaries pass;145folders/201inert core imports/23selectors/42boards,core1987/Node363files. Optional liblsl/FFI loaded only for explicit native proof;no Neuroelectrics SDK/source/binary installed,executed or bundled,no physical device/NIC use. Vendor NEPy e0353f9102404a0cf1eef652a887bc0126c10521 and ne-mcp-eeg2247448fad44ce5b7723b178cd786834d8c41696 source facts/hashes pinned for native recording audit:10240byte XML header,signed24EEG/optional signed16XYZ every5EEG,optional2stim24records perEEG and unsigned marker words;raw/calibration/clock differences explicit. NEDF implementation remains pending,not access-blocked. SDEEG needs exact byte contract/fixtures;recognizing extension is not decoding. Existing generic EDF stays separate from vendor preprocessed16bit export. SDK/MatNIC/control/final audit step3,physical/currentNIC/model/OS/firmware/calibration/timing/throughput acceptance priority1,last. Priority6 stays4/8 and active Neuroelectrics;17ultrasound candidates remain priority9queued,no implementation claimed.",
+        "validation": {
+          "coreNicLsl": 14,
+          "sharedFloat32StringProfileRegressions": 64,
+          "nodeWorkerHttp": 1,
+          "nodeInertRegistration": 1,
+          "actualLiblslProfiles": 4,
+          "browserModuleWorker": 1,
+          "offlineTwoPackageInstall": 1,
+          "totalFocusedChecks": 86,
+          "actualLiblslVersion": "1.17.7",
+          "strictCoreAndNodeConsumerHints": "passed",
+          "packagePointers": "passed",
+          "credentialArtifactBoundary": "passed",
+          "vendorNeuroelectricsSdkLoaded": false,
+          "optionalLiblslLoadedOnlyForExplicitNativeProof": true,
+          "optionalBackendsBundled": false,
+          "physicalHardware": false,
+          "fullSuiteRerun": false,
+          "corePackageFiles": 1987,
+          "nodePackageFiles": 363,
+          "integrationFolders": 145,
+          "inertCoreImports": 201,
+          "hardwareSelectors": 23,
+          "nativeBoardProfiles": 42
+        }
+      },
+      {
+        "step": 2,
+        "branch": "independent-native-nedf-reader-and-common-node-file-workflow",
+        "status": "implemented",
+        "summary": "Priority6 Neuroelectrics selected direct step2 complete,2/3 whole steps;priority6 remains4/8. Independent NEDF1.2/1.4 EEG500Hz finite reader and common/Node-file handles retain original10240-byte padded header,strict XML/unknown metadata,typed device/filter/loss/unit/duration/trigger declarations,signed24EEG and optional combined stimulation tracks,signed16motion every5EEG samples,and unsigned32marker bits. Original ADC counts and counted source-scoped clocks remain distinct from optional host-calibrated Float64 projections;no guessed UTC/units/gain/filtering/control commands. Exact file size/range/source identity and EOF,owned non-reused arrays,explicit bounds,cancellation/cooperative CPU yields,late-I/O/close-once receipts,single finite shared getter cursor and immutable-memory replay. Shared asynchronous Node regular-file owner extracted from Nexus without duplicate implementation. Browser worker,actual Node file/authenticated acquisition-worker HTTP and offline two-package install preserve native typed arrays/bigint/XML through canonical health wire v1.28focused checks:18core NEDF,4Node NEDF,3affected Nexus regressions,1independent Python stdlib oracle matching2115words across5layouts,1actual browser module worker,1offline core/Node-only install. Strict core/Node consumers,catalog/package/credential scans pass;145folders/202inert imports/23selectors/42boards,core1995/Node367files. No optional SDK/backend/vendor source/binary/install script bundled,no vendor code executed,no physical device used. Selected NEDF1.3/stimulation-only/additional-sensor/rate/encoding variants remain explicitly unsupported,not falsely access-blocked;SDEEG exact contract required,compression explicit host container only. Step3 SDK/MatNIC/NIC-control/log/export and final cross-route/source/model/resource audit next;physical/current NIC/model/OS/firmware/calibration/clock/throughput acceptance priority1,last.17ultrasound candidates remain priority9queued,none newly implemented.",
+        "validation": {
+          "coreNedfChecks": 18,
+          "nodeNedfFileWorkerHttpChecks": 4,
+          "nodeNexusSharedFileRegressions": 3,
+          "independentPythonOracle": 1,
+          "browserModuleWorker": 1,
+          "offlineTwoPackageInstall": 1,
+          "totalFocusedChecks": 28,
+          "strictCoreAndNodeConsumerHints": "passed",
+          "packagePointers": "passed",
+          "credentialArtifactBoundary": "passed",
+          "vendorCodeExecuted": false,
+          "vendorSdkLoaded": false,
+          "optionalBackendsBundled": false,
+          "physicalHardware": false,
+          "fullSuiteRerun": false,
+          "corePackageFiles": 1995,
+          "nodePackageFiles": 367,
+          "integrationFolders": 145,
+          "inertCoreImports": 202,
+          "hardwareSelectors": 23,
+          "nativeBoardProfiles": 42
+        }
+      },
+      {
+        "step": 3,
+        "branch": "final-source-control-export-model-resource-audit-and-tcp-clock-isolation",
+        "status": "implemented",
+        "summary": "Priority6 Neuroelectrics selected direct baseline complete3/3;priority6 now5/8,SMARTING next,then ProComp and HeartMath. Final source/control/export/model/resource audit records4implemented data-route groups(EASY/INFO,NIC TCP,four exact historical NIC LSL profiles,selected NEDF1.2/1.4 EEG500Hz with optional motion/combined recorded stimulation),4typed core entries and3typed Node entries,11explicit scope dispositions,and8primary source records with7locally hashed current vendor pages plus indexed2021MatNIC manual404. Found and fixed NIC TCP clock-ID collision:full target-user/connection/device JSON tuple instead of connection name alone;bounded escaped/max-length identities accepted,source count/units/raw words unchanged,no synchronization inferred. Fresh host connectionId required for restarted acquisition. SDK exact C/CLI/callback/platform ABI remains access-required;current SDK page has conflicting platform descriptions. MatNIC Free/Pro/OCS MATLAB workflow documentation is public,but complete wire/handshake/response/deviceSettings schema not reviewed;no invented opcodes/status parser/SDK stub/stimulation/recording-control/log/impedance/export calls. SDEEG schema required. STIM-only public NEPy mode explicitly excluded from selected EEG baseline,not falsely access-blocked;NEDF1.3/additional-sensor/rate/encoding variants remain explicit exclusions. EDF uses existing generic reader,preserving NIC16bit/0.1Hz high-pass/clipping boundary;compression explicit host container only. All raw/source clocks remain separate,canonical health wire v1 and existing worker/HTTP/socket owners reused,no new backend/global poller/per-sample messaging.81focused checks=66core+13Node/actual authenticated worker routes+1actual offline core/Node-only TCP install+1source/route/disposition audit. Strict core/Node hints and catalog/package/credential checks pass;145folders/202inert imports/23selectors/42boards,core1997/Node367files. Prior TCP71/LSL86/NEDF28check evidence preserved as historical increments,not newly claimed hardware tests. No optional backend/vendor SDK/source/binary bundled,no vendor code executed,no physical device used. Actual current NIC/model/OS/firmware/calibration/clock/throughput/device acceptance remains priority1,last.17ultrasound candidates remain priority9queued,none newly implemented.",
+        "validation": {
+          "coreChecks": 66,
+          "nodeChecks": 13,
+          "offlineTwoPackageInstall": 1,
+          "sourceRouteDispositionAudit": 1,
+          "totalFocusedChecks": 81,
+          "strictCoreAndNodeConsumerHints": "passed",
+          "packagePointers": "passed",
+          "credentialArtifactBoundary": "passed",
+          "vendorSdkLoaded": false,
+          "optionalBackendsBundled": false,
+          "physicalHardware": false,
+          "fullSuiteRerun": false,
+          "corePackageFiles": 1997,
+          "nodePackageFiles": 367,
+          "integrationFolders": 145,
+          "inertCoreImports": 202,
+          "hardwareSelectors": 23,
+          "nativeBoardProfiles": 42
+        }
+      }
+    ],
+    "vendorSdkImported": false,
+    "physicalHardware": false,
+    "nextImplementation": "Priority6 SMARTING:review current public vendor SDK/protocol/LSL and native recording contracts,then implement exact usable typed/data/lifecycle routes;ProComp and HeartMath follow. Neuroelectrics SDK/MatNIC/SDEEG/native variants remain explicit follow-ups,physical/live-account acceptance priority1,last.",
+    "sourceFacts": {
+      "protocolArchive": "https://ne-wiki.netlify.app/index.php/interacting_with_nic",
+      "retrievedAt": "2026-10-31",
+      "originalVendorUrl": "https://www.neuroelectrics.com/wiki/index.php/Interacting_with_NIC",
+      "originalVendorUrlCurrentStatus": "404 during review;archive contract remains explicitly historical",
+      "htmlSha256": "8526777932b6791ce68921edf9dda39ac232b19fd1777996beec14ca6d611151",
+      "currentVendorOverview": "https://www.neuroelectrics.com/products/research/software-integrations",
+      "sourceCodeOrPageRedistributed": false,
+      "facts": {
+        "eeg": "channel-ordered signed32 two-complement big-endian,nanovolts",
+        "markerWord": "optional4-byte trailing native integer;exact int32 bits preserved",
+        "framing": "repeating configured-width frames,no header/clock/counter/checksum described",
+        "outboundMarker": "ASCII uppercase TRIGGER tag,nonzero range[-2147483647,2147483647],no acknowledgement described",
+        "nominalRate": "operator supplied;public NIC EEG example500Hz",
+        "versionScope": "historical vendor NIC interaction page;mentions LSL outlet changes at1.3.12,not proof of current NIC2 binary compatibility"
+      }
+    },
+    "nativeTcp": {
+      "status": "implemented",
+      "guide": "packages/health-codec/docs/eeg/NEUROELECTRICS-TCP.md",
+      "audit": "packages/health-codec/evidence/audits/neuroelectrics-tcp-audit.json",
+      "contract": {
+        "coreEntry": "health-codec/local/neuroelectrics/tcp",
+        "nativeEntry": "health-codec-node/neuroelectrics/tcp",
+        "common": "neuroelectricsTcpDevice / neuroelectricsTcpSourceDevice",
+        "native": "createNeuroelectricsTcp / openNeuroelectricsTcp",
+        "raw": "owned complete Int32be frame bytes,full signed Int32 channel/marker arrays,explicit layout,host source/receipt/diagnostics",
+        "clock": "500Hz example is nominal host setting,no native clock/counter/loss observation;clockId includes user/connection/device tuple without delimiter ambiguity,fresh connectionId required on restart",
+        "readiness": "explicit transport open only,no device identity/layout handshake or start/control write",
+        "ownership": "shared canonical byte-session port-object lease,read/write fences,actual settled close,aborts/deadlines,one continuous shared common cursor;injected sources use canonical openPort/decoder owner",
+        "writes": "absent unless markerWrites:true,one explicit encodedmarker at a time,only local transport receipt,no NIC acknowledgement/recording/timing assertion",
+        "resources": {
+          "batchDefault": 128,
+          "batchMaximum": 4096,
+          "eegColumnsMax": 256,
+          "rawPlusDecodedOutputMax": 4194304,
+          "workspaceMax": 2097152,
+          "chunkDefault": 65536,
+          "chunkMaximum": 1048576,
+          "socketBufferDefault": 1048576,
+          "socketBufferMax": 67108864,
+          "deadlineDefaultMs": 15000,
+          "deadlineMaxMs": 300000,
+          "closeDefaultMs": 2000,
+          "closeMaxMs": 30000,
+          "callerHistoryAndNativeNetworkBuffersBounded": false
+        },
+        "threading": "synchronous bulk decoder and asynchronous socket I/O run in existing acquisition worker;no new thread/backend/global poller or per-sample messages",
+        "server": "existing authenticated worker HTTP/socket,host-fixed IP/port/source/layout,empty remote setup,explicit native command allowlist,canonical health wire v1",
+        "recording": "existing EASY/INFO route unchanged;TCP has no verified finite recording EOF or source stop receipt",
+        "physicalHardware": false
+      },
+      "validation": {
+        "coreTcpChecks": 16,
+        "coreEasyRegressions": 17,
+        "coreSharedByteOwnerRegressions": 22,
+        "nodeTcpChecks": 5,
+        "nodeTcpWorkerHttp": 1,
+        "nodeEasyWorkerHttpRegression": 1,
+        "nodeSharedTcpRegressions": 8,
+        "offlineTwoPackageInstall": 1,
+        "totalFocusedChecks": 71,
+        "strictCoreAndNodeConsumerHints": "passed",
+        "packagePointers": "passed",
+        "credentialArtifactBoundary": "passed",
+        "vendorSdkLoaded": false,
+        "optionalBackendsBundled": false,
+        "physicalHardware": false,
+        "fullSuiteRerun": false,
+        "corePackageFiles": 1979,
+        "nodePackageFiles": 360,
+        "integrationFolders": 145,
+        "inertCoreImports": 200,
+        "hardwareSelectors": 23,
+        "nativeBoardProfiles": 42
+      },
+      "offlineProof": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "proof": {
+          "actualTcpSocket": true,
+          "authenticatedWorkerHttp": true,
+          "originalInt32AndFrameBytes": true,
+          "explicitMarkerAllowlist": true,
+          "noSourceClockInvented": true,
+          "canonicalWireOnly": true,
+          "optionalBackends": 0,
+          "physicalHardware": false
+        }
+      },
+      "finalScopeAudit": "packages/health-codec/evidence/audits/neuroelectrics-final-audit.json"
+    },
+    "nativeLsl": {
+      "status": "implemented",
+      "guide": "packages/health-codec/docs/eeg/NEUROELECTRICS-LSL.md",
+      "audit": "packages/health-codec/evidence/audits/neuroelectrics-lsl-audit.json",
+      "contract": {
+        "coreEntry": "health-codec/local/neuroelectrics/lsl",
+        "nativeEntry": "health-codec-node/neuroelectrics/lsl",
+        "common": "neuroelectricsLslSourceDevice / neuroelectricsLslDevice",
+        "profiles": {
+          "eeg": {
+            "type": "EEG",
+            "format": "float32",
+            "rate": 500,
+            "channels": [
+              8,
+              20,
+              32
+            ],
+            "getter": "getEeg"
+          },
+          "accelerometer": {
+            "type": "Accelerometer",
+            "format": "float32",
+            "rate": 100,
+            "channels": [
+              3
+            ],
+            "getter": "getAccelerometer",
+            "unitAxes": "mandatory explicit host unit and XYZ keys,no assumption"
+          },
+          "events": {
+            "type": "Markers",
+            "format": "int32",
+            "rate": 0,
+            "channels": [
+              1
+            ],
+            "getter": "getEvents",
+            "semantics": "one canonical event per irregular sample,including0,signed extrema/held codes,original LSLseconds"
+          },
+          "quality": {
+            "type": "Quality",
+            "format": "float32",
+            "rate": 1,
+            "channels": [
+              8,
+              20,
+              32
+            ],
+            "getter": "getProfile",
+            "semantics": "original native quality scalars,no impedance/grade/threshold conversion"
+          }
+        },
+        "metadata": "Exact UID/source_id/type/format/rate/count and explicit full native channel map;optional absent/label-only/full channel XML,any declared field must agree,unknown XML extensions retained;bounded non-network XML,no DTD/entities/namespace/attributes",
+        "data": "Full owned Float32/Int32 rows and Float64 timestamps,NaN/Inf and equal/backward timestamps retained;increasing sequences with gaps visible;shared raw/common arrays;native source clock correction exposed without timestamp rewriting",
+        "units": "Host-selected profile interpretation kept separate from original native unit strings;unknown remains unknown in raw;EEG physical unit declaration cannot conflict,accelerometer unit/axis order never inferred",
+        "ownership": "Canonical cross-profile claim registry,one single-use inlet/cursor,normal reader return retains owner,abort/fault/disconnect closes owned source;no extra prefetch/sample queue or automatic keepalive",
+        "topology": "One existing isolated process per explicitly started native inlet;each definition is inert until start,other outlet clocks/rates/cursors never merged automatically",
+        "resources": {
+          "maxSamplesDefault": 4096,
+          "maxSamplesMax": 65536,
+          "maxValuesDefault": 262144,
+          "maxValuesMax": 1048576,
+          "retainedInputAndOwnedOutputBytesEachDefault": 8388608,
+          "retainedInputAndOwnedOutputBytesEachMax": 67108864,
+          "xmlCharsMax": 32768,
+          "xmlUtf8BytesMax": 65536,
+          "xmlDepthMax": 16,
+          "xmlEventsMax": 8192,
+          "nativeBatchDefault": 128,
+          "nativeBatchMax": 2048,
+          "nativeChannelValueMax": 65536,
+          "nativeCapacityDefault": 4096,
+          "nativeCapacityMax": 65536,
+          "nativeRequestDeadlineDefaultMs": 10000,
+          "nativeRequestDeadlineMaxMs": 120000,
+          "nativeIdleLeaseDefaultMs": 10000,
+          "nativeIdleLeaseMaxMs": 60000,
+          "callerHistoryNativeLibraryHeapAndOsBuffersBounded": false
+        },
+        "wire": "Existing canonical health wire v1,exact int32 preserved across browser/worker/HTTP,no alternate format",
+        "nativeBackend": "Existing optional liblsl/FFI,explicit host library,no vendor Neuroelectrics SDK/Python/runtime download or binary redistribution",
+        "server": "Host-only runtime/UID/profile/source identity,empty remote setup,native inlet methods remain .api.connection(),no default remote command allowlist"
+      },
+      "validation": {
+        "coreNicLsl": 14,
+        "sharedFloat32StringProfileRegressions": 64,
+        "nodeWorkerHttp": 1,
+        "nodeInertRegistration": 1,
+        "actualLiblslProfiles": 4,
+        "browserModuleWorker": 1,
+        "offlineTwoPackageInstall": 1,
+        "totalFocusedChecks": 86,
+        "actualLiblslVersion": "1.17.7",
+        "strictCoreAndNodeConsumerHints": "passed",
+        "packagePointers": "passed",
+        "credentialArtifactBoundary": "passed",
+        "vendorNeuroelectricsSdkLoaded": false,
+        "optionalLiblslLoadedOnlyForExplicitNativeProof": true,
+        "optionalBackendsBundled": false,
+        "physicalHardware": false,
+        "fullSuiteRerun": false,
+        "corePackageFiles": 1987,
+        "nodePackageFiles": 363,
+        "integrationFolders": 145,
+        "inertCoreImports": 201,
+        "hardwareSelectors": 23,
+        "nativeBoardProfiles": 42
+      },
+      "browserProof": {
+        "actualModuleWorker": true,
+        "outputs": {
+          "eeg": {
+            "timestamps": [
+              12.5,
+              12.4,
+              12.4
+            ],
+            "int32": false,
+            "float32": true,
+            "xml": true
+          },
+          "accelerometer": {
+            "timestamps": [
+              12.5,
+              12.4,
+              12.4
+            ],
+            "int32": false,
+            "float32": true,
+            "xml": true
+          },
+          "events": {
+            "timestamps": [
+              12.5,
+              12.4,
+              12.4
+            ],
+            "int32": true,
+            "float32": false,
+            "xml": true,
+            "codes": [
+              16777217,
+              0,
+              -2147483648
+            ]
+          },
+          "quality": {
+            "timestamps": [
+              12.5,
+              12.4,
+              12.4
+            ],
+            "int32": false,
+            "float32": true,
+            "xml": true
+          }
+        },
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false,
+        "browserVersion": "156.0.4314.50"
+      },
+      "offlineProof": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "proof": {
+          "workerHttp": true,
+          "allFourProfiles": true,
+          "exactInt32Events": true,
+          "originalFloat32AndXml": true,
+          "originalLslTimestamps": true,
+          "canonicalWireOnly": true,
+          "optionalBackendsInstalled": 0,
+          "physicalHardware": false
+        }
+      },
+      "finalScopeAudit": "packages/health-codec/evidence/audits/neuroelectrics-final-audit.json"
+    },
+    "nativeFormats": {
+      "status": "selected-native-formats-and-final-scope-audited",
+      "audit": "packages/health-codec/evidence/audits/neuroelectrics-format-audit.json",
+      "sources": [
+        {
+          "repository": "Neuroelectrics/NEPy",
+          "commit": "e0353f9102404a0cf1eef652a887bc0126c10521",
+          "treeFiles": 35,
+          "candidates": [
+            "LICENSE",
+            "nepy/frida/frida.py",
+            "nepy/readers/nedfReader.py",
+            "nepy/tests/test_frida.py",
+            "nepy/tests/test_nedfReader.py"
+          ],
+          "downloaded": [
+            {
+              "file": "LICENSE",
+              "local": "Neuroelectrics__NEPy__LICENSE",
+              "sha256": "d9b9bdb8569b419dd891bfd269253fb946c08f6fa1b5ce96250992ffae6a0f4d",
+              "redistributed": false
+            },
+            {
+              "file": "nepy/frida/frida.py",
+              "local": "Neuroelectrics__NEPy__nepy__frida__frida.py",
+              "sha256": "942a9aa8ff6ba5d5b4b83f25777dcd0f668aa994839b4757e3406ddd795606df",
+              "redistributed": false
+            },
+            {
+              "file": "nepy/readers/nedfReader.py",
+              "local": "Neuroelectrics__NEPy__nepy__readers__nedfReader.py",
+              "sha256": "c76b48bf4e6da94a0cd475dbbfe79420256fc052f974d709487f9348ac2d632a",
+              "redistributed": false
+            },
+            {
+              "file": "nepy/tests/test_frida.py",
+              "local": "Neuroelectrics__NEPy__nepy__tests__test_frida.py",
+              "sha256": "1b9ab322afba7b20241f761753679dafa42948ff027e5ad8f3e777402fb262d1",
+              "redistributed": false
+            },
+            {
+              "file": "nepy/tests/test_nedfReader.py",
+              "local": "Neuroelectrics__NEPy__nepy__tests__test_nedfReader.py",
+              "sha256": "1eb08b804b77f6172d8199268059f98ea396bb05c371aa5a98915ac100a66f5e",
+              "redistributed": false
+            }
+          ]
+        },
+        {
+          "repository": "Neuroelectrics-Barcelona-SLU/ne-mcp-eeg",
+          "commit": "2247448fad44ce5b7723b178cd786834d8c41696",
+          "treeFiles": 51,
+          "candidates": [
+            "LICENSE",
+            "src/ne_eeg_server/readers/nedf.py"
+          ],
+          "downloaded": [
+            {
+              "file": "LICENSE",
+              "local": "Neuroelectrics-Barcelona-SLU__ne-mcp-eeg__LICENSE",
+              "sha256": "c769a171f8bb0912c005b35fb6d3975ee26f2b70a807b6c6bb1e56cf1149b76e",
+              "redistributed": false
+            },
+            {
+              "file": "src/ne_eeg_server/readers/nedf.py",
+              "local": "Neuroelectrics-Barcelona-SLU__ne-mcp-eeg__src__ne_eeg_server__readers__nedf.py",
+              "sha256": "e587b1ab651b74df201819410a6b77b47717ec6264da7fb9f8b58053b373976b",
+              "redistributed": false
+            }
+          ]
+        }
+      ],
+      "formats": {
+        "easyInfo": {
+          "implementation": "existing bounded finite core reader;unchanged",
+          "guide": "docs/eeg/NEUROELECTRICS.md"
+        },
+        "nedf": {
+          "implementation": "Independent bounded1.2/1.4 EEG500Hz reader/common/Node file routes implemented,1.4 motion and combined EEG/stimulation tracks retained",
+          "publicContractAvailable": true,
+          "selectedVendorReaderVersions": [
+            "1.2(flat EEG header)",
+            "1.4(nested EEG/STIM/StepDetails header)"
+          ],
+          "header": "10240original bytes containing XML;retain original bytes/text/unknown metadata;strict UTF8/XML,no vendor repair/default-version fallback",
+          "data": "EEG signed24be words;optional signed16be XYZ group once per5EEG samples;optional two signed24be stimulation records perEEG sample;4byte unsigned marker word pervendor readers",
+          "provenance": "500Hz EEG/100Hz motion/1000Hz stimulation are vendor-reader assumptions;validate exact header before choosing frame schedule",
+          "clock": "No stored per-sample timestamp in selected byte loop;preserve header start declaration and counted sample positions without inventing original UTC arrays",
+          "plannedData": "Implemented original header bytes/XML/fields,typed native metadata/trigger descriptions,signed ADC/motion/stimulation words,unsigned marker bits,counted sample clocks and optional explicit added Float64 calibration",
+          "sourceConflicts": "Vendor sources preserve unsigned marker accumulation/signed motion while generic readers may use signed markers/unsigned motion;retain original bits and name interpretation explicitly. Avoid float32/relative-time conversion and hardcoded calibration during raw decoding.",
+          "gates": [
+            "NEDF1.3,stimulation-only,additional-sensor or undocumented rate/encoding variants not implemented;separate mode/fixtures remain part of final scope audit,not claimed access-blocked",
+            "Compressed inputs require explicit bounded host container decoding;no extension-based guessing or implicit decompression",
+            "Real model/firmware/physical calibration/clock/throughput acceptance priority1,last"
+          ],
+          "guide": "docs/eeg/NEUROELECTRICS-NEDF.md",
+          "audit": "evidence/audits/neuroelectrics-nedf-audit.json"
+        },
+        "sdeeg": {
+          "implementation": "not implemented,specification-required",
+          "reason": "Current vendor overview/manual identify SD/Holter binary recording and NIC offline conversion,but inspected primary repositories provide no usable SDEEG byte decoder/schema. A file-extension recognizer is not a decoder.",
+          "nextRequirement": "Versioned vendor byte contract and fixtures or approved usable decoder/SDK;do not infer NEDF framing from extension",
+          "source": "https://supportne.freshdesk.com/support/solutions/articles/35000294937-nic-data-formats"
+        },
+        "edf": {
+          "implementation": "existing generic health-codec/files/edf reader,separate from lossless NEDF/EASY routes",
+          "boundary": "Vendor current documentation describes16bit EDF export with EEG high-pass preprocessing;do not relabel it unprocessed/raw24bit or undo source filtering. Exact model/export acceptance remains fixture-dependent",
+          "source": "https://supportne.freshdesk.com/support/solutions/articles/35000294937-nic-data-formats"
+        },
+        "sdkMatnic": {
+          "implementation": "Final scope audited,specification/access-required;no ABI/opcode guesses",
+          "source": "https://www.neuroelectrics.com/product-page-1/sdk",
+          "boundary": "SDK exact headers/runtime supplied by request;MatNIC current MATLAB calls public but complete wire/response contract not reviewed. Indexed2021manual URL404;see final audit for separate access versus specification dispositions."
+        }
+      },
+      "finalAudit": "packages/health-codec/evidence/audits/neuroelectrics-final-audit.json"
+    },
+    "nativeNedf": {
+      "status": "implemented-selected-native-recording-baseline",
+      "guide": "packages/health-codec/docs/eeg/NEUROELECTRICS-NEDF.md",
+      "audit": "packages/health-codec/evidence/audits/neuroelectrics-nedf-audit.json",
+      "contract": {
+        "coreEntry": "health-codec/files/neuroelectrics-nedf",
+        "nativeEntry": "health-codec-node/neuroelectrics/nedf",
+        "reader": "openNeuroelectricsNedf / readNeuroelectricsNedfHeader",
+        "common": "neuroelectricsNedfDevice / neuroelectricsNedfFileDevice",
+        "supported": "NEDF1.2 flat EEG and1.4 EEGSettings/StepDetails,500Hz EEG with1.4 optional signed16motion triplet every5EEG and2signed24stimulation records perEEG;unsigned32marker word perEEG",
+        "nativeWords": "Owned complete original payload blocks,signed24ADC/stimulation in Int32,signed16motion in Int16,unsigned32marker bits in Uint32,all extrema and held/unknown codes preserved,no float32 conversion",
+        "header": "10240original padded bytes through on-demand owned headerBytes copy;strict UTF8/XML prefix,version/count/montage/flags,typed device/filter/loss/unit/duration/trigger declarations plus every ordered decoded leaf and original XML/unknown attributes",
+        "clock": "EEG-counted sample positions with host-owned source-scoped clock,targetUserId/connectionId/deviceId. Header start bigint/null retained without UTC expansion. Motion uses EEG first/stride5;stimulation indices count1000Hzrecords separately. No measured clock/loss inferred",
+        "physical": "Original ADC counts always retained. Optional host calibration adds Float64 physical channels under physical with explicit unit/scale/offset;extra storage charged and nonfinite results rejected,no assumed reference/gain or current calibration",
+        "fileValidation": "Exact declared file size checked at readiness;required ranges,backing budgets,source size and final iterator exhaustion checked before done;trailing/truncated/short/changing data fails,empty recordings have no fabricated samples",
+        "ownership": "Canonical owned-file deadline/abort/late-open/close-once owner,single finite shared cursor,no prefetch/history. Borrowed mutable sources/owned handles rejected without closing original;fresh immutable-memory openers can replay. Ignored late I/O cannot publish;unconfirmed close stays forced,without duplicate retries",
+        "resources": {
+          "fileDefault": 268435456,
+          "fileMax": 8589934592,
+          "samplesDefault": 1000000,
+          "samplesMax": 1000000000,
+          "memoryBackingDefault": 67108864,
+          "memoryBackingMax": 268435456,
+          "blockDefault": 8388608,
+          "blockMax": 67108864,
+          "blockBudget": "raw+all decoded native arrays together;physical arrays charged additionally to same cap,source backing buffers charged separately",
+          "batchDefault": 1000,
+          "batchMax": 65535,
+          "batchAlignment": 5,
+          "sourceChannelsMax": 256,
+          "eventsDefault": 4096,
+          "eventsMax": 65535,
+          "xmlHeaderBytes": 10240,
+          "xmlDepthMax": 16,
+          "xmlEventsMax": 4096,
+          "xmlAttributesMax": 16,
+          "requestDeadlineDefaultMs": 5000,
+          "requestDeadlineMaxMs": 300000,
+          "closeWaitDefaultMs": 2000,
+          "closeWaitMaxMs": 30000,
+          "cpuYieldIntervalSamples": 4096,
+          "callerHistorySourceCallbacksAndOsCachesBounded": false
+        },
+        "nodeFile": "Shared protocol-neutral openOwnedBinaryFile extracted from Nexus without behavior duplication;one pinned regular-file handle,identity/size/mtime checked before/after bounded async read,no paths in diagnostics,no construction IO",
+        "server": "Existing acquisition worker/authenticated HTTP/socket,host-fixed path/parser/calibration/source identity,empty trusted setup,no commands granted,unchanged canonical health wire v1",
+        "backend": "Pure core Blob/range/memory reader and optional Node built-in filesystem only;no SDK/NumPy/vendor source/binary/install/download",
+        "unsupported": "NEDF1.3,STIM-only,additional-channel/rate/encoding variants and implicit compression;SDEEG exact schema required,SDK/NIC/control/final audit next"
+      },
+      "validation": {
+        "coreNedfChecks": 18,
+        "nodeNedfFileWorkerHttpChecks": 4,
+        "nodeNexusSharedFileRegressions": 3,
+        "independentPythonOracle": 1,
+        "browserModuleWorker": 1,
+        "offlineTwoPackageInstall": 1,
+        "totalFocusedChecks": 28,
+        "strictCoreAndNodeConsumerHints": "passed",
+        "packagePointers": "passed",
+        "credentialArtifactBoundary": "passed",
+        "vendorCodeExecuted": false,
+        "vendorSdkLoaded": false,
+        "optionalBackendsBundled": false,
+        "physicalHardware": false,
+        "fullSuiteRerun": false,
+        "corePackageFiles": 1995,
+        "nodePackageFiles": 367,
+        "integrationFolders": 145,
+        "inertCoreImports": 202,
+        "hardwareSelectors": 23,
+        "nativeBoardProfiles": 42
+      },
+      "independentPython": {
+        "independentPythonStdlib": true,
+        "fixtures": 5,
+        "comparedWords": 2115,
+        "allWordsMatch": true,
+        "allFiveVersionTrackLayouts": true,
+        "vendorCodeExecuted": false,
+        "physicalHardware": false
+      },
+      "browserProof": {
+        "actualModuleWorker": true,
+        "samples": 12,
+        "words": [
+          -8388608,
+          8388607,
+          -1,
+          0,
+          1,
+          -1234567,
+          456789,
+          -8388608,
+          8388607,
+          -1,
+          0,
+          1
+        ],
+        "expected": [
+          -8388608,
+          8388607,
+          -1,
+          0,
+          1,
+          -1234567,
+          456789,
+          -8388608,
+          8388607,
+          -1,
+          0,
+          1
+        ],
+        "int32": true,
+        "int16": true,
+        "uint32": true,
+        "start": "1724760000000",
+        "headerBytes": 10240,
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false,
+        "browserVersion": "156.0.4314.50"
+      },
+      "offlineProof": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "proof": {
+          "actualNodeFile": true,
+          "authenticatedWorkerHttp": true,
+          "exactNativeWords": true,
+          "fullRawTracks": true,
+          "headerBigintAndXml": true,
+          "countedClockOnly": true,
+          "finiteEof": true,
+          "canonicalWireOnly": true,
+          "optionalBackendsInstalled": 0,
+          "physicalHardware": false
+        }
+      },
+      "finalScopeAudit": "packages/health-codec/evidence/audits/neuroelectrics-final-audit.json"
+    },
+    "completedAt": "2026-10-31",
+    "finalAudit": {
+      "status": "implemented-selected-direct-baseline",
+      "guide": "packages/health-codec/docs/eeg/NEUROELECTRICS-AUDIT.md",
+      "audit": "packages/health-codec/evidence/audits/neuroelectrics-final-audit.json",
+      "validation": {
+        "coreChecks": 66,
+        "nodeChecks": 13,
+        "offlineTwoPackageInstall": 1,
+        "sourceRouteDispositionAudit": 1,
+        "totalFocusedChecks": 81,
+        "strictCoreAndNodeConsumerHints": "passed",
+        "packagePointers": "passed",
+        "credentialArtifactBoundary": "passed",
+        "vendorSdkLoaded": false,
+        "optionalBackendsBundled": false,
+        "physicalHardware": false,
+        "fullSuiteRerun": false,
+        "corePackageFiles": 1997,
+        "nodePackageFiles": 367,
+        "integrationFolders": 145,
+        "inertCoreImports": 202,
+        "hardwareSelectors": 23,
+        "nativeBoardProfiles": 42
+      },
+      "routes": [
+        {
+          "id": "easy-info",
+          "coreEntries": [
+            "health-codec/local/neuroelectrics"
+          ],
+          "nodeEntries": [],
+          "common": [
+            "getEeg",
+            "getEvents",
+            "getAccelerometer when configured"
+          ],
+          "data": "Original Float64 cells,ASCII numeric lexemes,all native columns/INFO fields and explicit units;pure .api reader/projections",
+          "clock": "Original source Unix-ms claims including repeats/regressions",
+          "resourceOwner": "Canonical bounded incremental TSV+finite replay owner;getters reopen first batch,streams replay EOF"
+        },
+        {
+          "id": "nic-tcp",
+          "coreEntries": [
+            "health-codec/local/neuroelectrics/tcp"
+          ],
+          "nodeEntries": [
+            "health-codec-node/neuroelectrics/tcp"
+          ],
+          "common": [
+            "getEeg",
+            "getEvents when markers configured",
+            ".api.connection().writeMarker only with explicit grant"
+          ],
+          "data": "Owned exact signedInt32 nV samples/markers and frame bytes,host-fixed ordered layout;local marker transport receipt only",
+          "clock": "500Hz example is nominal host setting,no native clock/counter/loss observation;clockId includes user/connection/device tuple without delimiter ambiguity,fresh connectionId required on restart",
+          "resourceOwner": "Canonical byte owner/TCP port,bulk decoder,one shared continuous cursor,bounded decoder/chunk/output storage and explicit close receipts"
+        },
+        {
+          "id": "nic-lsl",
+          "coreEntries": [
+            "health-codec/local/neuroelectrics/lsl"
+          ],
+          "nodeEntries": [
+            "health-codec-node/neuroelectrics/lsl"
+          ],
+          "common": [
+            "getEeg for eeg",
+            "getAccelerometer for accelerometer",
+            "getEvents for irregular int32 events",
+            "getProfile for native quality",
+            ".api.connection()"
+          ],
+          "data": "Exact historical500Hz EEG8/20/32float32,100Hz motion3float32,irregular marker1int32,1Hz quality8/20/32float32;native descriptor and bounded XML retained",
+          "clock": "Original uncorrected Float64 source timestamps;distinct outlets not merged or synchronized",
+          "resourceOwner": "Canonical checked profile/inlet and optional existing isolated liblsl host,one process per explicitly started outlet,no mandatory dependency"
+        },
+        {
+          "id": "nedf",
+          "coreEntries": [
+            "health-codec/files/neuroelectrics-nedf"
+          ],
+          "nodeEntries": [
+            "health-codec-node/neuroelectrics/nedf"
+          ],
+          "common": [
+            "getEeg",
+            "getEvents",
+            "getAccelerometer only with explicit capability",
+            ".api.connection() native header/raw recorded stimulation"
+          ],
+          "data": "Selected1.2/1.4 EEG500Hz;Int32ADC/combined stimulation,Int16motion,Uint32markers;original10240header/raw blocks,typed metadata/unknown declarations,optional separate explicit Float64 calibration",
+          "clock": "Counted EEG500Hz positions/header bigint/null;motion stride5/stimulation1000Hz track positions;no generated source UTC",
+          "resourceOwner": "Canonical owned-file deadline/late-open/close-once owner,one finite cursor,exact lazy ranges,shared pinned asynchronous Node regular-file handle"
+        }
+      ],
+      "dispositions": [
+        {
+          "id": "data-and-markers",
+          "status": "implemented",
+          "reason": "Selected documented EASY/INFO,NIC TCP,four historical NIC LSL profiles and NEDF EEG modes have concrete typed independent implementations. Marker writes use the data-port contract only.",
+          "nextRequirement": "Actual NIC/model/OS/firmware/calibration/clock/throughput acceptance priority1,last.",
+          "sources": [
+            "https://www.neuroelectrics.com/lsl-tcp-integration",
+            "https://ne-wiki.netlify.app/index.php/interacting_with_nic"
+          ]
+        },
+        {
+          "id": "native-sdk",
+          "status": "access_required",
+          "reason": "Current page supplies Enobio WiFi SDK by request,not usable C declarations/CLI schemas/callback ABI. Platform prose and compatibility list conflict;no architecture/platform inferred. No vendor library loaded or wrapper stub claimed.",
+          "nextRequirement": "Authorized exact header/library version/architecture,callback/ownership/error/cleanup documentation and permitted runtime for explicit optional isolated binding.",
+          "sources": [
+            "https://www.neuroelectrics.com/product-page-1/sdk"
+          ]
+        },
+        {
+          "id": "matnic-wire",
+          "status": "specification_required",
+          "reason": "Current MatNIC Free/Pro and OCS pages describe MATLAB calls only,no reviewed full socket byte framing/opcodes/response schemas/handshake/deviceSettings shape. Search-indexed2021manual URL returns404. Function names/status excerpts are insufficient;not every MatNIC document is private.",
+          "nextRequirement": "Versioned usable wire specification and fixtures or authorized exact MATLAB toolkit sources;separate data/control port,explicit capabilities and honest observed-state/acknowledgement contracts before admission.",
+          "sources": [
+            "https://www.neuroelectrics.com/matnic2",
+            "https://supportne.freshdesk.com/support/solutions/articles/35000319273-online-change-of-stimulation-ocs-for-tacs-using-matnic-pro",
+            "https://www.neuroelectrics.com/api/downloads/MatNIC_User_Manual_1_3_website_2021.pdf"
+          ]
+        },
+        {
+          "id": "sdk-logs-and-management",
+          "status": "specification_required",
+          "reason": "No reviewed exact SDK/control I/O for battery,impedance,logs,recording controls or export automation;LSL quality is not substituted for impedance.",
+          "nextRequirement": "Exact named methods/output schemas and error/cleanup semantics from authorized SDK or versioned public control contract.",
+          "sources": [
+            "https://www.neuroelectrics.com/product-page-1/sdk",
+            "https://www.neuroelectrics.com/matnic2"
+          ]
+        },
+        {
+          "id": "nedf-stimulation-only",
+          "status": "excluded_selected_baseline",
+          "reason": "Explicitly present in pinned public NEPy reader but not in the selected EEG500Hz common capability baseline;not access-blocked and not labeled implemented.",
+          "nextRequirement": "Review independent non-EEG capability/group clock contract and add exact original word/layout/mode fixtures before extending reader.",
+          "sources": [
+            "https://github.com/Neuroelectrics/NEPy/blob/e0353f9102404a0cf1eef652a887bc0126c10521/nepy/readers/nedfReader.py"
+          ]
+        },
+        {
+          "id": "nedf-other-variants",
+          "status": "excluded_selected_baseline",
+          "reason": "NEDF1.3,additional-sensor/other-rate/encoding variants lack reviewed layout/fixtures in selected implementation;declared headers are not enough to infer bytes.",
+          "nextRequirement": "Exact variant byte contract and fixtures followed by typed parser/lifecycle/reference validation.",
+          "sources": [
+            "https://supportne.freshdesk.com/support/solutions/articles/35000294937-nic2-data-formats"
+          ]
+        },
+        {
+          "id": "explicit-container",
+          "status": "separate_existing_route",
+          "reason": "Existing bounded host container decoder may supply bytes;NEDF import does not guess/decompress by extension.",
+          "nextRequirement": "Host explicitly selects decoder and bounds decompressed size;no implicit mode claim.",
+          "sources": [
+            "https://supportne.freshdesk.com/support/solutions/articles/35000294937-nic2-data-formats"
+          ]
+        },
+        {
+          "id": "sdeeg",
+          "status": "specification_required",
+          "reason": "Vendor format overview identifies Holter/SD binary but reviewed sources provide no usable exact byte schema/decoder;not a NEDF alias.",
+          "nextRequirement": "Versioned SDEEG byte schema and fixtures or authorized exact decoder/SDK.",
+          "sources": [
+            "https://supportne.freshdesk.com/support/solutions/articles/35000294937-nic2-data-formats"
+          ]
+        },
+        {
+          "id": "edf-export",
+          "status": "separate_existing_route",
+          "reason": "Generic EDF reader remains available;NIC16bit export applies EEG0.1Hz high-pass and can clip. It is not unprocessed24bit NEDF,does not restore lost bits/DC.",
+          "nextRequirement": "Retain actual header calibration/prefilter/precision and verify actual model/export file in priority1.",
+          "sources": [
+            "https://supportne.freshdesk.com/support/solutions/articles/35000294937-nic2-data-formats"
+          ]
+        },
+        {
+          "id": "native-writers-and-conversion",
+          "status": "specification_required",
+          "reason": "No vendor protocol/template/log writer or NIC conversion endpoint schema is reviewed. Existing canonical health wire v1 persistence is separate from vendor-native file generation.",
+          "nextRequirement": "Exact writer/export/control contracts and accepted fixtures;no new application wire or renamed native format.",
+          "sources": [
+            "https://supportne.freshdesk.com/support/solutions/articles/35000294937-nic2-data-formats",
+            "https://www.neuroelectrics.com/matnic2"
+          ]
+        },
+        {
+          "id": "model-and-runtime-acceptance",
+          "status": "excluded_selected_baseline",
+          "reason": "Synthetic route checks do not prove every Enobio8/20/32,Starstim8/20/32/tES,clinicalDx/Eos,Home,EEG-fNIRS,current NIC/runtime variant or physical calibration. Product names are not measured descriptors.",
+          "nextRequirement": "Exact authorized product/runtime/layout/OS/firmware and physical sustained-device/calibration/clock checks in priority1,last.",
+          "sources": [
+            "https://www.neuroelectrics.com/products/research/user-manuals",
+            "https://www.neuroelectrics.com/products/research/software-integrations"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.neuroelectrics.com/api/downloads/MatNIC_User_Manual_1_3_website_2021.pdf",
+          "file": null,
+          "httpStatus": 404,
+          "redistributed": false
+        },
+        {
+          "url": "https://www.neuroelectrics.com/product-page-1/sdk",
+          "file": "sdk.html",
+          "bytes": 2905505,
+          "sha256": "96bd5f6d7a66b5c9c44d2c246a7adad97e6ab4011c6bd979613f65721916d697",
+          "redistributed": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.neuroelectrics.com/matnic2",
+          "file": "matnic2.html",
+          "bytes": 2384823,
+          "sha256": "b8e8fa469c588a8b293cbcb4129fda5cbd617d1b8f95403c5f7753e35194f5ce",
+          "redistributed": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.neuroelectrics.com/products/research/software-integrations",
+          "file": "integrations.html",
+          "bytes": 2423842,
+          "sha256": "43610b11eee0141e58c15c08d86f0d34f690c8ba9eb93e011bb74937535f14e7",
+          "redistributed": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.neuroelectrics.com/lsl-tcp-integration",
+          "file": "streaming.html",
+          "bytes": 2372955,
+          "sha256": "cf05032586810e11bd9f9d088bb5449123618a95fb39d04b71457fd5b5626c13",
+          "redistributed": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://supportne.freshdesk.com/support/solutions/articles/35000294937-nic2-data-formats",
+          "file": "formats.html",
+          "bytes": 169171,
+          "sha256": "5ad3a51d6f8cfd6fb1932f3ab4421f940624d64e47eea8b00ad9318a33eb16fb",
+          "redistributed": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://supportne.freshdesk.com/support/solutions/articles/35000319273-online-change-of-stimulation-ocs-for-tacs-using-matnic-pro",
+          "file": "ocs.html",
+          "bytes": 175567,
+          "sha256": "6bfb240d3f90dc29d7fceeafce964b8283e576d3eedc7b21c4acc5953bd29ba0",
+          "redistributed": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.neuroelectrics.com/products/research/user-manuals",
+          "file": "manuals.html",
+          "bytes": 2354779,
+          "sha256": "3705be1d3196007e4f52be15ca142c9ccf530365dbf5f8e23e1f491ba828d90e",
+          "redistributed": false,
+          "httpStatus": 200
+        }
+      ],
+      "offlineProof": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "proof": {
+          "actualTcpSocket": true,
+          "authenticatedWorkerHttp": true,
+          "originalInt32AndFrameBytes": true,
+          "explicitMarkerAllowlist": true,
+          "noSourceClockInvented": true,
+          "sourceScopedClock": true,
+          "canonicalWireOnly": true,
+          "optionalBackends": 0,
+          "physicalHardware": false
+        }
+      }
+    }
+  },
+  "publicNative": "health-codec-node/neuroelectrics/tcp",
+  "finalAudit": "evidence/audits/neuroelectrics-final-audit.json"
+}

@@ -3,7 +3,7 @@
   "id": "cephasonics",
   "name": "Cephasonics observed CHCAP12 decoder; CuSDK/US-Server access gated",
   "kind": "integration",
-  "guide": "../../../CEPHASONICS.md",
+  "guide": "../../../docs/imaging/CEPHASONICS.md",
   "access": {
     "kind": "decoder",
     "description": "Pure pinned SUPRA-observed64-channel CHCAP12 payload decode only. Direct CuSDK/US-Server connection requires exact approved SDK headers/server schema;no device lifecycle or network ABI is guessed."

@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-27",
+  "integration": "vernier",
+  "publicCore": "health-codec/local/vernier",
+  "boundary": "Independent Go Direct source-profile codec and live Web/Capacitor BLE or WebHID/host-link session;not spectrometers,LabQuest or blanket model/clinical acceptance",
+  "sources": [
+    {
+      "url": "https://github.com/VernierST/godirect-js",
+      "commit": "800400ad0beddc567ce3686db70db13e9afddad5",
+      "license": "BSD-3-Clause",
+      "role": "Native requests,framing,measurement forms and browser selection",
+      "files": [
+        {
+          "path": "src/Device.js",
+          "gitBlobSha": "02742cf455c7cca075c06d3de31e7558e85a63cc"
+        },
+        {
+          "path": "src/Sensor.js",
+          "gitBlobSha": "d2423027f6e358b3e28570bf27ff65ab8617daf2"
+        },
+        {
+          "path": "src/WebBluetoothDeviceAdapter.js",
+          "gitBlobSha": "18b7623033250d1fcb91cb5f06123178eed2dd4f"
+        },
+        {
+          "path": "src/WebUsbDeviceAdapter.js",
+          "gitBlobSha": "5084928c95afd883675fe9abee5ada2c2e8e2157"
+        },
+        {
+          "path": "src/constants.js",
+          "gitBlobSha": "818e4f16089d46f9002bc7481275faa5a952694e"
+        },
+        {
+          "path": "src/godirect.js",
+          "gitBlobSha": "55c9ae49418258a0473c2d2c3546fddc447df45d"
+        },
+        {
+          "path": "src/utils.js",
+          "gitBlobSha": "5c826d9b693291b1ca976d352daaf9b13795b0f6"
+        },
+        {
+          "path": "package.json",
+          "gitBlobSha": "f9c3731d286284abd40f3f32bb838f27324c1e5d"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/VernierST/godirect-py",
+      "commit": "08752828a243984442c3ae6a545fd4d6e4f0b2b3",
+      "license": "GPL-3.0",
+      "role": "Complete struct metadata declarations and transport cross-check;no Python implementation redistributed",
+      "files": [
+        {
+          "path": "godirect/device.py",
+          "gitBlobSha": "98410c7025c91244969d5afe2417830f4423cbca"
+        },
+        {
+          "path": "godirect/device_usb.py",
+          "gitBlobSha": "7f2c2fbca926498c90e15763494c79e200b2c447"
+        },
+        {
+          "path": "godirect/device_bleak.py",
+          "gitBlobSha": "8e0d8e0efff70e6619271ac369c8b573fcb1e6e0"
+        },
+        {
+          "path": "godirect/sensor.py",
+          "gitBlobSha": "f760fa2cacdddc47c9fb2e2116353382f89450da"
+        }
+      ]
+    },
+    {
+      "url": "https://www.vernier.com/engineering/javascript/",
+      "role": "Official public coding route and spectrometer exclusion"
+    }
+  ],
+  "contracts": {
+    "nativeCommands": 10,
+    "numericMeasurementForms": 6,
+    "opaqueKnownNoticeForms": 3,
+    "channels": 32,
+    "maximumNativeFrameBytes": 255,
+    "bleWriteBytes": 20,
+    "hidNativeFragmentBytes": 63,
+    "deviceInfoPayloadBytes": 152,
+    "sensorInfoPayloadBytes": 148,
+    "statusPayloadBytes": 12,
+    "maskPayloadBytes": 4,
+    "incomingChecksum": "Header retained;verification semantics not established by audited sources",
+    "acknowledgments": "Start/stop status prefix only;initialize/period/disconnect remain opaque",
+    "metadata": "Exact native fields;unsigned64 maximum period bigint;all original replies retained",
+    "samples": "Float32Array or Int32Array discriminated by native type;raw IEEE bytes retained;no resampling or ADC precision claim",
+    "clocks": "Unspecified acquisition clock;requested microseconds/local sequence/host receipt never become sample timestamps",
+    "events": "Raw start-time/dropped/period/unknown notices and unsolicited replies;empty canonical clock-bearing events"
+  },
+  "lifecycle": {
+    "setup": "Native initialize/status/info/masks and every available channel;acquisition only explicit",
+    "selection": "One exact union and positive uint32 period;no default substitution,clamping or hidden channel removal",
+    "queue": "Event-driven one waiter,no empty/read/write polling;bounded packet and estimated-byte count",
+    "assembly": "Linear fixed255-byte scratch,no growing-stream concatenation;partial native bytes retained on close",
+    "commands": "Single-flight matching command/counter;8-bit wrapping native counter is not authentication/replay protection;no retries",
+    "close": "One bounded STOP when safe,then owned transport close;separate acquisition outcome,forced cleanup,partial frame and failure",
+    "ownership": "Physical GATT/HID and host link leases;late/open/I/O and unconfirmed cleanup fenced",
+    "workers": "Existing acquisition/server worker and actual browser module-worker codec/common proof;does not imply chooser permission inside a worker"
+  },
+  "validation": {
+    "coreTests": 30,
+    "nodeTests": 1,
+    "focusedTests": 31,
+    "strictCorePublicTypes": true,
+    "independentPythonVectors": {
+      "commands": 10,
+      "measurementForms": 6,
+      "metadataPayloads": 5,
+      "uint64AboveSafeInteger": true,
+      "generator": "tests/fixtures/vernier-reference.py"
+    },
+    "browserProof": {
+      "actualModuleWorker": true,
+      "eventDrivenSession": true,
+      "sixMeasurementForms": true,
+      "fragmentAssembly": true,
+      "typedNativeChannels": true,
+      "bigintMetadata": true,
+      "structuredClone": true,
+      "confirmedStop": true,
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "structuralCapacitor": true,
+    "structuralBle": true,
+    "structuralHid": true,
+    "physicalHardware": false,
+    "actualPairing": false,
+    "realUsbDescriptor": false,
+    "fullSuiteRerun": false,
+    "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+    "isolatedImports": 164,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 32,
+    "vernierWorkerHttp": true,
+    "vernierNativeMetadata": true,
+    "optionalBackendsInstalledInConsumer": 0,
+    "implicitDownloads": 0,
+    "explicitMissingBackendChecks": 13,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 91
+  },
+  "optionalBackends": [],
+  "remaining": [
+    "Actual model/firmware/transport/platform,real USB descriptors,phone/radio pairing and sustained throughput acceptance",
+    "Verified complete start-time/dropped/period contracts,effective sampling intervals and packet/clock continuity",
+    "Incoming integrity/checksum semantics,current firmware metadata/status extensions and native replay ambiguity",
+    "Additional logs,calibration/configuration/recording operations and physical raw acquisition provenance",
+    "Separately selected native Node HID/BLE backends and verified model/channel presets;no implicit download",
+    "Spectrometers,LabQuest and other Vernier protocols remain separate routes"
+  ]
+}

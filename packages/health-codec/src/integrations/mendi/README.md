@@ -2,23 +2,86 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#optical-sensors-and-nirs) · [Guide](../../../MENDI-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#optical-sensors-and-nirs) · [Guide](../../../docs/optical/MENDI-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected Mendi V4 BLE optical/IMU/status feed**
 
 Six-message source/Capacitor/common/server baseline checked. Community firmware, physical model and optical calibration pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/optical/MENDI-AUDIT.md) for the accepted values.
+
+`options` uses `{ device, source, expected }`.
 
 ~~~js
-import { mendiDevice } from "health-codec/local/mendi"
+import { createHealthApi } from 'health-codec/api';
+import { mendiDevice } from 'health-codec/local/mendi';
+
+const sensor = mendiDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `mendiDevice` |
+| --- | --- |
+| Read once | `getPpg()`, `getNirs()`, `getAccelerometer()`, `getGyroscope()`, `getTemperature()`, `getPower()`, `getEvents()` |
+| Stream names | `ppg`, `nirs`, `accelerometer`, `gyroscope`, `temperature`, `power`, `events` |
+| Commands | `device.command('readMessage', input)`, `device.command('setOpticalEnabled', input)`, `device.command('sensor', input)`, `device.command('imu', input)`, `device.command('calibration', input)` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `start`, `stop`, `close`, `readMessage`, `sensor`, `imu`, `calibration`, `setOpticalEnabled`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
 <img src="../../../assets/icons/mendi.svg" width="24" height="24" alt="Optical sensor protocol">
 
-Route pointers: [integration.json](integration.json). Guide: [../../../MENDI-AUDIT.md](../../../MENDI-AUDIT.md). [BLE/common/native](../../../MENDI-BLE.md), [codec](../../../MENDI.md).
+Route pointers: [integration.json](integration.json). Guide: [../../../MENDI-AUDIT.md](../../../docs/optical/MENDI-AUDIT.md). [BLE/common/native](../../../docs/optical/MENDI-BLE.md), [codec](../../../docs/optical/MENDI.md).
 
 `types.ts` owns all six native message shapes and packet/error types. `codec.ts` owns one bounded protobuf decoder. `protocol.ts` owns the explicit V4 vendor-base UUID metadata. The public entry is `health-codec/local/mendi`; no top-level backend import is added.
 
@@ -30,7 +93,7 @@ Selected3/3 complete,overall partial/access-gated for official research API/SDK/
 
 The selected V4 baseline is **3/3 complete**: six-message codec, pinned BLE/common/native workflow and final source/model/resource audit. Overall Mendi remains **partial/access-gated** for the manufacturer's Neurosight API/SDK and approved research JSON export contracts. Priority7 continues with Moxy. Physical headband/phone/current firmware acceptance stays priority1,last.
 
-Use the existing [codec guide](../../../MENDI.md) and [BLE/common/native guide](../../../MENDI-BLE.md). Public entry remains `health-codec/local/mendi`. No alternate API/format, alias, provider dependency, generated protobuf runtime or per-value worker was added. [Final evidence](../../../mendi-final-audit.json) keeps earlier audits and proof counts separate.
+Use the existing [codec guide](../../../docs/optical/MENDI.md) and [BLE/common/native guide](../../../docs/optical/MENDI-BLE.md). Public entry remains `health-codec/local/mendi`. No alternate API/format, alias, provider dependency, generated protobuf runtime or per-value worker was added. [Final evidence](../../../evidence/audits/mendi-final-audit.json) keeps earlier audits and proof counts separate.
 
 ## Implemented scope
 

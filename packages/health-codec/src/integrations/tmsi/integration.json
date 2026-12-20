@@ -3,7 +3,7 @@
   "id": "tmsi",
   "name": "TMSi SAGA / APEX",
   "kind": "integration",
-  "guide": "../../../TMSI.md",
+  "guide": "../../../docs/eeg/TMSI.md",
   "routes": [
     {
       "kind": "codec",
@@ -144,37 +144,51 @@
     {
       "name": "tmsiLslDevice",
       "source": "device.ts",
-      "import": "health-codec/local/tmsi"
+      "import": "health-codec/local/tmsi",
+      "example": {"args": ["input", "options"], "start": "setup"},
+      "usage": {"inputs":{"input":"TmsiConfig { uid, sourceId }","options":"TmsiDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["read","close"],"reads":"selected"}
     },
     {
       "name": "tmsiDevice",
       "source": "../../../../health-codec-node/src/integrations/tmsi/device.mjs",
-      "import": "health-codec-node/tmsi"
+      "import": "health-codec-node/tmsi",
+      "example": {"args": ["config", "options"], "start": "{}"},
+      "usage": {"inputs":{"config":"TmsiConfig { uid, sourceId }","options":"TmsiNativeOptions { source, libraryPath }"},"streams":"selected","api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"reads":"selected"}
     },
     {
       "name": "tmsiSdkSourceDevice",
       "source": "sdk/device.ts",
-      "import": "health-codec/local/tmsi/sdk"
+      "import": "health-codec/local/tmsi/sdk",
+      "example": {"args": ["selection", "input"], "start": "{}", "read": "getEcg()"},
+      "usage": {"inputs":{"selection":"TmsiSdkSelection","input":"TmsiSdkSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"]}
     },
     {
       "name": "tmsiSagaSourceDevice",
       "source": "saga/device.ts",
-      "import": "health-codec/local/tmsi/saga"
+      "import": "health-codec/local/tmsi/saga",
+      "example": {"args": ["selection", "input"], "start": "{}", "read": "getEcg()"},
+      "usage": {"inputs":{"selection":"TmsiSdkSelection","input":"TmsiSagaSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"]}
     },
     {
       "name": "tmsiSagaDevice",
       "source": "../../../../health-codec-node/src/integrations/tmsi/saga/client.mjs",
-      "import": "health-codec-node/tmsi/saga"
+      "import": "health-codec-node/tmsi/saga",
+      "example": {"args": ["selection", "options"], "start": "{}", "read": "getEcg()"},
+      "usage": {"inputs":{"selection":"TmsiSdkSelection","options":"{ source, expectedSerial, libraryPath, deviceId, pythonExecutable, librarySha256, expectedDockSerial }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","metadata","runtime","getConfiguration","getStatus","getFullStatus","getSensors","stats","close"]}
     },
     {
       "name": "tmsiApexSourceDevice",
       "source": "apex/device.ts",
-      "import": "health-codec/local/tmsi/apex"
+      "import": "health-codec/local/tmsi/apex",
+      "example": {"args": ["selection", "input"], "start": "{}", "read": "getEcg()"},
+      "usage": {"inputs":{"selection":"TmsiSdkSelection","input":"TmsiApexSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"]}
     },
     {
       "name": "tmsiApexDevice",
       "source": "../../../../health-codec-node/src/integrations/tmsi/apex/client.mjs",
-      "import": "health-codec-node/tmsi/apex"
+      "import": "health-codec-node/tmsi/apex",
+      "example": {"args": ["selection", "options"], "start": "{}", "read": "getEcg()"},
+      "usage": {"inputs":{"selection":"TmsiSdkSelection","options":"{ source, expectedSerial, libraryPath, deviceId, pythonExecutable, librarySha256 }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","getImpedance","metadata","runtime","getConfiguration","getStatus","getPowerStatus","getInterfaceStatus","getClock","getCardStatus","stats","close"]}
     }
   ]
 }

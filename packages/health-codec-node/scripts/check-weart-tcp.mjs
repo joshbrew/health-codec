@@ -24,7 +24,7 @@ if (process.argv.includes('--tests')) {
   if (process.env.HEALTH_CODEC_WEART_TCP_IMPORT_EVIDENCE) await writeFile(process.env.HEALTH_CODEC_WEART_TCP_IMPORT_EVIDENCE, JSON.stringify(evidence, null, 2) + '\n');
   console.log(JSON.stringify(evidence));
 } else {
-  const a = JSON.parse(await readFile(new URL('packages/health-codec/weart-protocol-audit.json', root), 'utf8'));
+  const a = JSON.parse(await readFile(new URL('packages/health-codec/evidence/audits/weart-protocol-audit.json', root), 'utf8'));
   assert.ok(a.completedSteps >= 2);
   assert.equal(a.deviceBaselineComplete, true);
   assert.equal(a.validation.transport.tests.focusedTests, 23);

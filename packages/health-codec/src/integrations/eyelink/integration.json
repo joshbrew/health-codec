@@ -3,7 +3,7 @@
   "id": "eyelink",
   "name": "SR Research EyeLink snapshots and optional owned link",
   "kind": "integration",
-  "guide": "../../../EYELINK.md",
+  "guide": "../../../docs/motion/EYELINK.md",
   "routes": [
     {
       "kind": "codec",
@@ -55,12 +55,16 @@
     {
       "name": "eyeLinkSourceDevice",
       "source": "device.ts",
-      "import": "health-codec/local/eyelink"
+      "import": "health-codec/local/eyelink",
+      "example": {"args": ["options"], "start": "{}", "read": "getGaze()"},
+      "usage": {"inputs":{"options":"EyeLinkSourceOptions { source, address }"},"reads":["getGaze()","getPupil()","getEvents()","getProfile()"],"streams":["gaze","pupil","events","profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
     },
     {
       "name": "eyeLinkDevice",
       "source": "../../../../health-codec-node/src/integrations/eyelink/client.mjs",
-      "import": "health-codec-node/eyelink"
+      "import": "health-codec-node/eyelink",
+      "example": {"args": ["options"], "start": "{}", "read": "getGaze()"},
+      "usage": {"inputs":{"options":"{ source, pythonExecutable, address, recording }"},"reads":["getGaze()","getPupil()","getEvents()","getProfile()"],"streams":["gaze","pupil","events","profile"],"api":["connection","stats"],"connection":["status","configure","message","startRecording","stopRecording","calibrate","driftCorrect","openDataFile","closeDataFile","transferDataFile","read","stats","close","metadata"]}
     }
   ]
 }

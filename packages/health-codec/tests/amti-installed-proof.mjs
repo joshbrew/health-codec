@@ -20,7 +20,7 @@ await assert.rejects(
 );
 const entry = import.meta.resolve("health-codec/files/amti"),
   a = JSON.parse(
-    await readFile(new URL("../../amti-step1-audit.json", entry), "utf8"),
+    await readFile(new URL("../../evidence/audits/amti-step1-audit.json", entry), "utf8"),
   );
 assert.equal(a.completedSteps, 1);
 console.log(

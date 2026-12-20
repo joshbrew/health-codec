@@ -1,10 +1,10 @@
 # Optional Bertec native host
 
-Public entry:`health-codec-node/bertec`. See [core guide](../../../../health-codec/BERTEC.md).
+Public entry:`health-codec-node/bertec`. See [core guide](../../../../health-codec/docs/motion/BERTEC.md).
 
-[Control expansion](../../../../health-codec/BERTEC-CONTROLS.md) documents the
+[Control expansion](../../../../health-codec/docs/motion/BERTEC-CONTROLS.md) documents the
 selected startup modes/filter policies and four readonly native diagnostics.
-[Final audit](../../../../health-codec/BERTEC-AUDIT.md) records baseline3/3,
+[Final audit](../../../../health-codec/docs/motion/BERTEC-AUDIT.md) records baseline3/3,
 the actual-exit cleanup owner and explicit remaining contracts.
 `options.mjs` snapshots data-only host choices before process/native access.
 The adapter waits for actual child exit before close and serial-lease release.

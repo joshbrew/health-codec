@@ -3,7 +3,7 @@
   "id": "cobas-c311",
   "name": "Roche/Hitachi cobas c 311 New Mode v1.3 ASTM reports",
   "kind": "integration",
-  "guide": "../../../COBAS-C311.md",
+  "guide": "../../../docs/clinical/COBAS-C311.md",
   "routes": [
     {
       "kind": "codec",
@@ -49,7 +49,9 @@
     {
       "name": "cobasC311Device",
       "source": "device.ts",
-      "import": "health-codec/clinical/cobas-c311"
+      "import": "health-codec/clinical/cobas-c311",
+      "example": {"args": ["input"], "start": "{}", "read": "getEvents()"},
+      "usage": {"inputs":{"input":"CobasC311DeviceOptions { source, mode }"},"streams":["events"],"api":["connection","stats"],"connection":["read","close","stats"]}
     }
   ]
 }

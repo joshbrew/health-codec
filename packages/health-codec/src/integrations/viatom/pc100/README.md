@@ -2,7 +2,7 @@
 
 Protocol:local plaintext BLE FFF0/FFF2/FFF1,AA55/reflectedCRC8. Selected SDK model17;PC102 is a source namespace,not an extra accepted model.
 
-- [Complete guide/I-O/controls/clock/resource/source scope](../../../../VIATOM-PC100.md).
+- [Complete guide/I-O/controls/clock/resource/source scope](../../../../docs/home-health/viatom/monitors/VIATOM-PC100.md).
 - `types.ts`:native BP/oximetry/identity/auxiliary reports,full raw words/flags and typed common/native limits.
 - `codec.ts`:canonical shared framing/hex/byte-wave primitives with PC100 command/parameter semantics and finite request vocabulary.
 - `native.ts`:three pinned native identity/info reads,explicit cuff controls/read-only unit,bounded queue and shared command ownership/lifetime.

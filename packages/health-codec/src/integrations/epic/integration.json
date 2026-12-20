@@ -3,7 +3,7 @@
   "id": "epic",
   "name": "Epic standards-facing FHIR R4 route",
   "kind": "integration",
-  "guide": "../../../EPIC.md",
+  "guide": "../../../docs/clinical/EPIC.md",
   "routes": [
     {
       "kind": "cloud",

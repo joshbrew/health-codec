@@ -2,21 +2,94 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../ACTRONIKA.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/ACTRONIKA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Supplied Skinetic host → common handle and worker server**
 
 Simulated-host lifecycle and finite tools checked. Native loader contract and physical output remain gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/ACTRONIKA.md) for the accepted values.
+
+`options` uses `ActronikaDeviceOptions { host, sourceId, selection }`.
 
 ~~~js
-import { actronikaDevice } from "health-codec/local/actronika"
+import { createHealthApi } from 'health-codec/api';
+import { actronikaDevice } from 'health-codec/local/actronika';
+
+const sensor = actronikaDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `actronikaDevice` |
+| --- | --- |
+| Read once | `getEvents()`, `getProfile()` |
+| Stream names | `events` |
+| Commands | `device.command('status')` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Request `status` through the shared command API.
+
+~~~js
+const response = await device.command('status');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[Full setup,records/effects,status,server ownership and remaining native gate](../../../ACTRONIKA.md).
+[Full setup,records/effects,status,server ownership and remaining native gate](../../../docs/haptics/ACTRONIKA.md).
 
 integration.json owns protocol/common-handle pointers. types.ts/schema.ts/catalog.ts/reader.ts own SDK1.6.1 declarations and copied records. device-types.ts/device.ts own the canonical passive host/profile/events and reserved read-only status command. effect-types.ts/effects.ts own finite controls over six supplied synchronous tools. native-source.json records the independent native ABI/lifetime gate. Optional server code lives in health-codec-node/src/integrations/actronika and reuses the generic authenticated worker service and canonical wire.
 
@@ -84,7 +157,7 @@ Native integer return statuses remain separate from pointer/count/ref outputs. T
 
 ## Source/version and setup boundaries
 
-The primary reference is the vendor's public [Mod Template wrapper at128ecff0](https://gitlab.com/skinetic/examples/mod-template/-/blob/128ecff0e2437643dcf7293338ac7d73970f402e/Skinetic/SkineticSDK.cs). Its [README](https://gitlab.com/skinetic/examples/mod-template/-/blob/128ecff0e2437643dcf7293338ac7d73970f402e/Readme.md) selects SDK1.6.1. [source.json](../../../src/integrations/actronika/source.json) pins the commit and fetched file hashes;no build downloads those references. The example is a Windows/MelonLoader wrapper,not validation of every SDK platform.
+The primary reference is the vendor's public [Mod Template wrapper at128ecff0](https://gitlab.com/skinetic/examples/mod-template/-/blob/128ecff0e2437643dcf7293338ac7d73970f402e/Skinetic/SkineticSDK.cs). Its [README](https://gitlab.com/skinetic/examples/mod-template/-/blob/128ecff0e2437643dcf7293338ac7d73970f402e/Readme.md) selects SDK1.6.1. [source.json](source.json) pins the commit and fetched file hashes;no build downloads those references. The example is a Windows/MelonLoader wrapper,not validation of every SDK platform.
 
 Search-indexed [SDK1.6.0 setup documentation](https://unitouch.actronika.com/SDK/intro/) also describes Linux USB rules,Windows VC++ runtime,macOS Bluetooth tooling,Android packaging and experimental audio limitations. Direct DNS resolution of that documentation host failed during this audit,so it is supplementary indexed material rather than fetched1.6.1 header evidence. Its firmware guidance and the pinned README differ:the README says Vest1.2.1+,while the indexed setup says the default backend requires firmware1.3.0+ and older/HSD devices need an explicit experimental backend. No automatic backend or firmware choice is made here.
 
@@ -92,7 +165,7 @@ The source distinguishes Skinetic Vest and HSD mk.II device enums;experimental a
 
 Three interop structs declare Pack8 and both native callback delegates specify Cdecl;most imported functions leave the calling convention unspecified. Actual vendor headers/runtime are still required to establish pointer/boolean widths,encoding,memory ownership,structure offsets,callback threading/quiescence and cross-platform ABI behavior. Managed text uses LPStr/PtrToStringAnsi while comments discuss UTF-8;this layer accepts copied strings and makes no native encoding assumption. The SDK binary was not downloaded or executed.
 
-The vendor example is LGPL3;the SDK itself has separate commercial/non-commercial terms. This package independently represents functional field/signature contracts and redistributes no vendor wrapper implementation,comments,SDK binary,pattern assets or license PDF. A native host must obtain and use its SDK under the applicable vendor terms. See [NOTICE](../../../src/integrations/actronika/NOTICE).
+The vendor example is LGPL3;the SDK itself has separate commercial/non-commercial terms. This package independently represents functional field/signature contracts and redistributes no vendor wrapper implementation,comments,SDK binary,pattern assets or license PDF. A native host must obtain and use its SDK under the applicable vendor terms. See [NOTICE](NOTICE).
 
 ## Playback and next steps
 
@@ -278,7 +351,7 @@ The28 focused effect tests exercise finite output,strict native I/O,identity dri
 
 ## Native loader gate and next stage
 
-[native-source.json](../../../src/integrations/actronika/native-source.json) records stage3 as partial-gated:finite controls are implemented,while a native SDK loader needs matching1.6.1 headers/platform SDK and documented ABI/string/pointer/callback-release requirements. The reviewed managed declarations alone do not establish those contracts. The separately indexed [vendor setup page](https://unitouch.actronika.com/SDK/intro/) describes1.6.0 platform and firmware prerequisites;it cannot validate1.6.1 native lifetime behavior. No SDK binary or original wrapper implementation is redistributed.
+[native-source.json](native-source.json) records stage3 as partial-gated:finite controls are implemented,while a native SDK loader needs matching1.6.1 headers/platform SDK and documented ABI/string/pointer/callback-release requirements. The reviewed managed declarations alone do not establish those contracts. The separately indexed [vendor setup page](https://unitouch.actronika.com/SDK/intro/) describes1.6.0 platform and firmware prerequisites;it cannot validate1.6.1 native lifetime behavior. No SDK binary or original wrapper implementation is redistributed.
 
 Stage4's selected source/worker/server review is implemented below. Native loading/physical output remain unavailable through this package until the explicit native contracts are supplied;hardware/runtime acceptance remains priority1,last. The next wearable candidate is Teslasuit;this native loader gate stays open independently.
 

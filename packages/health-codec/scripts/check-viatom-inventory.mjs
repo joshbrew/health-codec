@@ -8,7 +8,7 @@ import * as api from "../dist/local/viatom.js";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = async (name) =>
   JSON.parse(await readFile(resolve(root, name), "utf8"));
-const coverage = await read("viatom-coverage.json"),
+const coverage = await read("evidence/coverage/viatom-coverage.json"),
   audit = coverage.supportAudit,
   inventory = audit.inventory,
   rows = audit.models,
@@ -160,7 +160,7 @@ const route = (row) =>
 const intro = [
   "# Wellue/Viatom original model inventory",
   "",
-  "Generated from `viatom-coverage.json#supportAudit.models`; this is a report, not a second label/route owner. Run `node scripts/check-viatom-inventory.mjs --write` after updating the ledger; run without `--write` to check it.",
+  "Generated from `evidence/coverage/viatom-coverage.json#supportAudit.models`; this is a report, not a second label/route owner. Run `node scripts/check-viatom-inventory.mjs --write` after updating the ledger; run without `--write` to check it.",
   "",
   `All **127 original manufacturer labels** are accounted for: **${counts["implemented-selection"] ?? 0} named selections**, **${counts["implemented-profile"] ?? 0} explicit shared-profile routes**, **${counts["separate-scope"] ?? 0} separate-scope labels**, **${counts.remaining ?? 0} remaining implementations**. **${extra.length} additional existing SDK selections** are listed separately. These are conditional code/protocol routes, not 127 independently accepted devices, firmware versions or clinical claims.`,
   "",
@@ -190,7 +190,7 @@ const intro = [
     ),
   "",
   inventory.remainingLabels.includes("BBSM BS1")
-    ? "BBSM BS1/185 is distinct from BBSM S1/64 in the common Oxy model table. Its live/native INFO/configuration/battery/respiration/posture/temperature baseline and F1/F2/F3/F4 directory/download/source FileContent/native-saved finite handles are implemented ([guide](VIATOM-BBSM-BS1.md)). The source FileContent is uninterpreted bytes, with no supplied stored sensor/clock schema; no decoder is invented. Final session/access/inventory reconciliation remains under original-inventory-closure. It remains an incomplete target, not an approval gate or a completed Oxy alias. Wellue stays in progress."
+    ? "BBSM BS1/185 is distinct from BBSM S1/64 in the common Oxy model table. Its live/native INFO/configuration/battery/respiration/posture/temperature baseline and F1/F2/F3/F4 directory/download/source FileContent/native-saved finite handles are implemented ([guide](docs/home-health/viatom/VIATOM-BBSM-BS1.md)). The source FileContent is uninterpreted bytes, with no supplied stored sensor/clock schema; no decoder is invented. Final session/access/inventory reconciliation remains under original-inventory-closure. It remains an incomplete target, not an approval gate or a completed Oxy alias. Wellue stays in progress."
     : "Every original human label now has an explicit selected binding:126 human source labels plus1 separate veterinary label;38 additional SDK selections remain separately counted. BS1 live/native/stored-source/access audits are complete for its selected plaintext baseline. BS1 and ventilator native encrypted sessions remain requires-session-contract,not implemented;BS1 stored content remains uninterpreted. All15 selected Wellue model groups are reconciled;this is not all-firmware/device/physical acceptance. Next actionable priority:3 Sleep/PAP,ResMed.",
   "",
   "## Original127 source labels",
@@ -224,7 +224,7 @@ const intro = [
   "",
   "The default JavaScript checker needs only the repository/build. It validates all dispositions, concrete exports/selectors/profiles/source pointers, manifest handles, original source/registry digests, non-overlapping additional selections and this generated guide. Full native/device tests remain separate focused checks; this inventory audit is not a hardware test.",
   "",
-  "[Selected route overview](VIATOM-SUPPORT.md) · [Main Viatom guide](VIATOM.md)",
+  "[Selected route overview](docs/home-health/viatom/VIATOM-SUPPORT.md) · [Main Viatom guide](docs/home-health/viatom/VIATOM.md)",
   "",
 ];
 const report = intro.join("\n");

@@ -3,7 +3,7 @@
   "id": "unicorn",
   "name": "g.tec Unicorn",
   "kind": "integration",
-  "guide": "../../../BRAINFLOW-PROFILES.md",
+  "guide": "../../../docs/eeg/BRAINFLOW-PROFILES.md",
   "routes": [
     {
       "kind": "native",
@@ -23,7 +23,9 @@
     {
       "name": "brainFlowProfileDevice",
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
-      "import": "health-codec-node/profiles"
+      "import": "health-codec-node/profiles",
+      "example": {"args": ["'unicorn'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getEeg()"},
+      "usage": {"reads":["getEeg()","getAccelerometer()","getGyroscope()"],"streams":["eeg","accelerometer","gyroscope"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     }
   ]
 }

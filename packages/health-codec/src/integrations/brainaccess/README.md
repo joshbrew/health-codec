@@ -2,24 +2,259 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../BRAINACCESS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/BRAINACCESS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Mobile/Kotlin LSL plus selected C3.6.1 SDK host**
 
 Actual liblsl and synthetic native acquisition/control/worker proofs. Vendor runtime and physical/current models pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/BRAINACCESS.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/BRAINACCESS.md) as `setup`.
+
+`input` uses `BrainAccessConfig { uid, sourceId, eeg }`. `options` uses `BrainAccessDeviceOptions`.
 
 ~~~js
-import { brainAccessLslDevice } from "health-codec/local/brainaccess"
-import { brainAccessDevice } from "health-codec-node/brainaccess"
-import { brainAccessSdkSourceDevice } from "health-codec/local/brainaccess/sdk"
-import { brainAccessSdkDevice } from "health-codec-node/brainaccess/sdk"
+import { createHealthApi } from 'health-codec/api';
+import { brainAccessLslDevice } from 'health-codec/local/brainaccess';
+
+const sensor = brainAccessLslDevice(input, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `brainAccessLslDevice` |
+| --- | --- |
+| Read once | `getEeg()` |
+| Stream names | `eeg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>brainAccessDevice · health-codec-node/brainaccess</summary>
+
+**Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
+
+Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/BRAINACCESS.md) for the accepted values.
+
+`config` uses `BrainAccessConfig { uid, sourceId, eeg }`. `options` uses `BrainAccessNativeOptions { source, libraryPath }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { brainAccessDevice } from 'health-codec-node/brainaccess';
+
+const sensor = brainAccessDevice(config, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `brainAccessDevice` |
+| --- | --- |
+| Read once | `getEeg()` |
+| Stream names | `eeg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>brainAccessSdkSourceDevice · health-codec/local/brainaccess/sdk</summary>
+
+Supply `selection`, `input` when creating the driver. See the [driver guide](../../../docs/eeg/BRAINACCESS.md) for the accepted values.
+
+`selection` uses `BrainAccessSdkSelection`. `input` uses `BrainAccessSdkSourceOptions { source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  brainAccessSdkSourceDevice,
+} from 'health-codec/local/brainaccess/sdk';
+
+const sensor = brainAccessSdkSourceDevice(selection, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `brainAccessSdkSourceDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
+| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>brainAccessSdkDevice · health-codec-node/brainaccess/sdk</summary>
+
+**Node host** · `health-codec-node` requires Python and the matching BrainAccess SDK library.
+
+Supply `selection`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/BRAINACCESS.md) for the accepted values.
+
+`selection` uses `BrainAccessSdkSelection`. `options` uses `{ source, expectedSerial, channels, libraryPath, pythonExecutable, deviceName }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { brainAccessSdkDevice } from 'health-codec-node/brainaccess/sdk';
+
+const sensor = brainAccessSdkDevice(selection, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `brainAccessSdkDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
+| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `metadata`, `runtime`, `getCapturePlan`, `getChargingSettings`, `getStatus`, `getBattery`, `getCoreConfig`, `getAnnotations`, `readLog`, `stats`, `close`, `annotate`, `clearAnnotations`, `setChargingSettings`, `pause`, `resume` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Owned Mobile1.0/Kotlin2.2 LSL profile. [integration.json](integration.json) records source/protocol pointers. [../../../BRAINACCESS.md](../../../BRAINACCESS.md) documents typed EEG/contact/motion I/O, mode checks, source hashes and remaining direct BLE/SDK/physical gates.
+Owned Mobile1.0/Kotlin2.2 LSL profile. [integration.json](integration.json) records source/protocol pointers. [../../../BRAINACCESS.md](../../../docs/eeg/BRAINACCESS.md) documents typed EEG/contact/motion I/O, mode checks, source hashes and remaining direct BLE/SDK/physical gates.
 
 - `types.ts`: concrete float32 raw/projected shapes and precise normal/test-signal mode types.
 - `metadata.ts`: immutable explicit layout and published row/type/unit/mode/rate semantics.
@@ -29,19 +264,19 @@ Owned Mobile1.0/Kotlin2.2 LSL profile. [integration.json](integration.json) reco
 
 No vendor SDK, native library, driver, Android dependency or device-control transport is bundled or installed.
 
-[SDK callback/source guide](../../../BRAINACCESS-SDK.md): independent3.6.1 [types](sdk/types.ts),[checked metadata/owned callback snapshots](sdk/snapshot.ts),and [common factory](sdk/device.ts) at `health-codec/local/brainaccess/sdk`. All four original callback dtypes,exact size_t words and contact/digital/streaming/unknown rows survive. Selected direct baseline3/3 complete;the isolated C acquisition/control route is linked below,with header reconciliation and bounded-lifetime proofs. The public SDK source contract is now available;direct BLE still needs its byte-level contract. No vendor source bodies/runtime/assets are bundled.
+[SDK callback/source guide](../../../docs/eeg/BRAINACCESS-SDK.md): independent3.6.1 [types](sdk/types.ts),[checked metadata/owned callback snapshots](sdk/snapshot.ts),and [common factory](sdk/device.ts) at `health-codec/local/brainaccess/sdk`. All four original callback dtypes,exact size_t words and contact/digital/streaming/unknown rows survive. Selected direct baseline3/3 complete;the isolated C acquisition/control route is linked below,with header reconciliation and bounded-lifetime proofs. The public SDK source contract is now available;direct BLE still needs its byte-level contract. No vendor source bodies/runtime/assets are bundled.
 
-[Native C guide](../../../BRAINACCESS-NATIVE.md): `health-codec-node/brainaccess/sdk` owns [Node client](../../../../health-codec-node/src/integrations/brainaccess/sdk-client.mjs),[C ABI](../../../../health-codec-node/src/integrations/brainaccess/abi.py),[runtime](../../../../health-codec-node/src/integrations/brainaccess/runtime.py) and [canonical process boundary](../../../../health-codec-node/src/integrations/brainaccess/bridge.py). Native binaries/Python are explicit host dependencies;no SDK import/download on registration.
+[Native C guide](../../../docs/eeg/BRAINACCESS-NATIVE.md): `health-codec-node/brainaccess/sdk` owns [Node client](../../../../health-codec-node/src/integrations/brainaccess/sdk-client.mjs),[C ABI](../../../../health-codec-node/src/integrations/brainaccess/abi.py),[runtime](../../../../health-codec-node/src/integrations/brainaccess/runtime.py) and [canonical process boundary](../../../../health-codec-node/src/integrations/brainaccess/bridge.py). Native binaries/Python are explicit host dependencies;no SDK import/download on registration.
 
 <!-- generated driver guide -->
 
 ## BrainAccess EEG, contact and motion through LSL
 
 **Active priority6 / BrainAccess direct baseline3/3:** the separate
-[SDK callback/source API](../../../BRAINACCESS-SDK.md) now preserves all four public3.6.1
+[SDK callback/source API](../../../docs/eeg/BRAINACCESS-SDK.md) now preserves all four public3.6.1
 callback types,exact size_t counters,native contact/digital/streaming rows and
 typed common getters. Public Python/C SDK contracts are available;the old blanket
-SDK-access gate has been superseded by that source audit. [Isolated native acquisition and read-only SDK tools](../../../BRAINACCESS-NATIVE.md) are
+SDK-access gate has been superseded by that source audit. [Isolated native acquisition and read-only SDK tools](../../../docs/eeg/BRAINACCESS-NATIVE.md) are
 implemented with explicit controls/configuration and final C/Python ABI/resource audit (selected baseline3/3). This guide describes the LSL route.
 
 `health-codec/local/brainaccess` implements the documented **Mobile1.0 / Kotlin2.2 outlet layout**. `health-codec-node/brainaccess` registers it on the existing isolated native inlet. The core profile and HTTP/browser consumers have zero third-party runtime dependencies. Native acquisition selects the host's existing liblsl/Koffi installation only on setup. No BrainAccess SDK, Android runtime, driver or publisher is installed or started.
@@ -81,7 +316,7 @@ if (r.status === 'ok') consume(r.data.eeg, r.raw);
 await board.disconnect();
 ```
 
-These labels/layout are an original two-channel example, not a default montage. Use the observed exact UID/source ID and actual active labels. Mobile's source ID is random and lasts until the app closes; it is not a serial number, MAC or authenticated wearer identity. Use the existing explicit `resolveLslStreams` workflow in [BRIDGES.md](../../../BRIDGES.md). The native wrapper pins UID/full XML/source ownership; setup bodies cannot choose a different runtime, patient/source or output mode.
+These labels/layout are an original two-channel example, not a default montage. Use the observed exact UID/source ID and actual active labels. Mobile's source ID is random and lasts until the app closes; it is not a serial number, MAC or authenticated wearer identity. Use the existing explicit `resolveLslStreams` workflow in [BRIDGES.md](../../../docs/api/BRIDGES.md). The native wrapper pins UID/full XML/source ownership; setup bodies cannot choose a different runtime, patient/source or output mode.
 
 For a host-owned inlet/gateway, including an existing browser module worker:
 
@@ -135,14 +370,14 @@ One shared XML/envelope/float32/ownership implementation serves BrainAccess, DSI
 
 The existing common pull lifecycle owns exclusive reads, empty-read backoff, cancellation, failed readiness and close. A connection cannot be borrowed/reopened across checked profiles. Disconnect closes only the owned inlet, not the external headset/app. Host I/O must honor its AbortSignal; arbitrary host promises cannot be forcibly cancelled. Native blocking calls stay inside the existing isolated process; use the existing acquisition worker to keep decoding/request work off the UI/server thread.
 
-Put `brainAccessDevice(...)` in a host-owned `createDevices()` module and use the authenticated HTTP/socket server from [SERVER.md](../../../SERVER.md). Device lists, source identity, UID, mode and runtime belong to that trusted module. The existing wire v1 carries float32 arrays/raw metadata without another application data format. Browser module workers can validate/project selected gateway batches; this does not implement browser-native liblsl or direct BrainAccess BLE.
+Put `brainAccessDevice(...)` in a host-owned `createDevices()` module and use the authenticated HTTP/socket server from [SERVER.md](../../../docs/api/SERVER.md). Device lists, source identity, UID, mode and runtime belong to that trusted module. The existing wire v1 carries float32 arrays/raw metadata without another application data format. Browser module workers can validate/project selected gateway batches; this does not implement browser-native liblsl or direct BrainAccess BLE.
 
 ## Sources, checks and work left
 
-Primary references: [Mobile1.0 LSL contract](https://www.brainaccess.ai/documentation/mobile-app-docs/1.0.0/lsl.html), [Kotlin2.2 outlet API](https://www.brainaccess.ai/documentation/kotlin-sdk/2.2.0/_static/dokka/lsl/com.neurotec.brainaccess.lsl/-brain-access-lsl-outlet/), [SDK installation](https://www.brainaccess.ai/documentation/kotlin-sdk/2.2.0/installation.html) and [vendor download/access page](https://www.brainaccess.ai/download/). Snapshot hashes and coverage boundaries are in [brainaccess-coverage.json](../../../brainaccess-coverage.json); no vendor SDK/code/assets are redistributed.
+Primary references: [Mobile1.0 LSL contract](https://www.brainaccess.ai/documentation/mobile-app-docs/1.0.0/lsl.html), [Kotlin2.2 outlet API](https://www.brainaccess.ai/documentation/kotlin-sdk/2.2.0/_static/dokka/lsl/com.neurotec.brainaccess.lsl/-brain-access-lsl-outlet/), [SDK installation](https://www.brainaccess.ai/documentation/kotlin-sdk/2.2.0/installation.html) and [vendor download/access page](https://www.brainaccess.ai/download/). Snapshot hashes and coverage boundaries are in [brainaccess-coverage.json](../../../evidence/coverage/brainaccess-coverage.json); no vendor SDK/code/assets are redistributed.
 
 Validation: 18 new BrainAccess checks plus 36 DSI/TMSi regressions, strict core/native type consumers, original synthetic sources, actual liblsl implicit chunk-push timing, acquisition-worker/authenticated HTTP and real browser module workers. These do not validate physical headsets or an actual current vendor app. Physical model/firmware/mobile/platform, sustained throughput and timing acceptance remain pending.
 
-Direct BLE packet/config/state/OTA behavior is **not implemented**. The public packet API refers to PROTOCOL.md and golden vectors in the customer SDK;the byte-level contract/artifacts remain unavailable. The public Python3.6.1 source and shipped C headers are audited;the [typed callback data/source adapter](../../../BRAINACCESS-SDK.md) accepts an explicit host provider,and the [isolated C route](../../../BRAINACCESS-NATIVE.md) supplies one with native acquisition,read-only tools,grant-scoped controls and fixed configuration. Selected baseline3/3 is complete with explicit model/ABI/resource limits. No SDK/native runtime is bundled or imported implicitly. Other desktop outlet schemas,computed impedance,OTA policy and recording contracts remain separate.
+Direct BLE packet/config/state/OTA behavior is **not implemented**. The public packet API refers to PROTOCOL.md and golden vectors in the customer SDK;the byte-level contract/artifacts remain unavailable. The public Python3.6.1 source and shipped C headers are audited;the [typed callback data/source adapter](../../../docs/eeg/BRAINACCESS-SDK.md) accepts an explicit host provider,and the [isolated C route](../../../docs/eeg/BRAINACCESS-NATIVE.md) supplies one with native acquisition,read-only tools,grant-scoped controls and fixed configuration. Selected baseline3/3 is complete with explicit model/ABI/resource limits. No SDK/native runtime is bundled or imported implicitly. Other desktop outlet schemas,computed impedance,OTA policy and recording contracts remain separate.
 
 Focused checks: build the core, then `npm run test:brainaccess`. Node checks: `node --test packages/health-codec-node/tests/brainaccess.test.mjs packages/health-codec-node/tests/brainaccess.native.integration.mjs`; native acceptance requires the explicitly installed liblsl/Koffi runtime. The full test suite is not needed for this increment.

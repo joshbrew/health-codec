@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "priority": 10,
+  "candidate": "honor",
+  "status": "partial_gated",
+  "selectedBaselineComplete": true,
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "scope": "Priority10 / HONOR selected public software review3/3 complete;overall partial/gated. Seventeen separately documented web sample/statistic row contracts now have concrete selector-dependent types and bounded canonical projections;exact host-observed top-level collection names are required where HONOR omits them. Native .api gains sampleRecords/statisticRecords plus pure existing-response projectors;the same honorDevice adds glucose/BP/oxygen/weight/body-composition/temperature getters (ten total). Source arrays/rows and original response/headers retain identity;zero/null/missing,long integer-text clocks,unit/category codes and unknown extensions stay exact,no range clipping or invented collections/new vendor format. Native SDK audit records version-page1.1.0.300 versus older download-page1.0.0.302,app17.5.0.302+,Android8+phone/tablet classes,mainland-China scope,enterprise approval/signed-app/configuration and realtime register/unregister/sample/atomic fields. No native acquisition backend is claimed;scope URN/URL,private-map/getter,clock/rate/tuple-unregister ownership and lifecycle requirements remain explicit. Current/legacy watch/band/scale/partner candidates,unestablished phone-store/archive contracts and unauthenticated workout-push gaps are separate gates.94 focused checks pass (12 new+82 affected),strict consumers/build,actual encrypted workers/scheduler and refreshed browser module-worker/offline core-only proofs pass. Read selection19540bytes/three modules;account32678bytes/three modules,no native/store/HTTP backend or other device forced. Existing auth/poller implementation/source hashes remain unchanged;final audit explicitly supersedes only the three expanded read/getter public files while preserving historical evidence. Advance to OnePlus;physical/live-account/native approval acceptance remains priority1,last.",
+  "increments": [
+    {
+      "id": "honor-cloud-reads",
+      "name": "Signed native cloud reads, concrete public outputs and common handle",
+      "status": "implemented"
+    },
+    {
+      "id": "honor-auth-polling",
+      "name": "Account authorization, token verification/refresh and owner-bound polling",
+      "status": "implemented"
+    },
+    {
+      "id": "honor-access-closeout",
+      "name": "Native realtime/model/store/export and modularity/access closeout",
+      "status": "implemented"
+    }
+  ],
+  "previous": "packages/health-codec/evidence/audits/honor-step2-audit.json",
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "honor",
+    "scope": "Selected review3/3 complete;overall partial/gated. Seventeen published cloud row types/explicit observed-collection projections,ten common getters and native/model/store/export/push boundary review;no native SDK acquisition backend or live acceptance.",
+    "sources": [
+      {
+        "role": "Glucose row:measureValue mmol/L,timeRange,measureTime ms",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-blood-glucose"
+      },
+      {
+        "role": "Oxygen row:bloodOxygen percent",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-blood-oxygen"
+      },
+      {
+        "role": "BP row:highPressure/lowPressure mmHg,pulse/min",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-blood-pressure"
+      },
+      {
+        "role": "Height row:height cm,no specified endTime",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-height"
+      },
+      {
+        "role": "Weight row:weightKilo,bmiAverage,bodyFatRate percent;no specified endTime",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-weight"
+      },
+      {
+        "role": "Stress row:score,grade,measureType",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-stress"
+      },
+      {
+        "role": "VO2 row:maxVO2;web units unspecified",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-oxygen-max"
+      },
+      {
+        "role": "Temperature row:value,unit,measurement,body/ear codes",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-temperature"
+      },
+      {
+        "role": "Daily strength durations,seconds",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-strength-statistic"
+      },
+      {
+        "role": "Daily run/walk/climb/other distances,meters",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-distance-statistic"
+      },
+      {
+        "role": "Daily calories,kcal;native calorieExcise spelling",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-calories-statistic"
+      },
+      {
+        "role": "Daily altitudeValue,decimeters",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-altitude-statistic"
+      },
+      {
+        "role": "Daily HR/resting native max/min/mean",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-heart-rate-statistic"
+      },
+      {
+        "role": "Daily stress native max/min/mean",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-stress-statistic"
+      },
+      {
+        "role": "Daily oxygen native max/min/mean",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-blood-oxygen-statistic"
+      },
+      {
+        "role": "Realtime register/unregister,Task acknowledgement,URN permission mismatch",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/android/realtimedata"
+      },
+      {
+        "role": "Exact native no-listener unregister signature;tuple ownership requirement",
+        "url": "https://developer.honor.com/cn/docs/11005/reference/com.hihonor.mcs.fitness.health.realtimedata/Interface/RealTimeDataClient"
+      },
+      {
+        "role": "Native onResult(SampleData)/onFail(int,String) callbacks",
+        "url": "https://developer.honor.com/cn/docs/11005/reference/com.hihonor.mcs.fitness.health.realtimedata/Interface/RealTimeDataListener"
+      },
+      {
+        "role": "Native SampleData getter/private-map discrepancy",
+        "url": "https://developer.honor.com/cn/docs/11005/reference/com.hihonor.mcs.fitness.health.data/Class/SampleData"
+      },
+      {
+        "role": "Boxed atomic Integer/Long/Float/Double methods",
+        "url": "https://developer.honor.com/cn/docs/11005/reference/com.hihonor.mcs.fitness.health.data/Class/AtomicPointValue"
+      },
+      {
+        "role": "Java-long source intervals;realtime clock units unspecified",
+        "url": "https://developer.honor.com/cn/docs/11005/reference/com.hihonor.mcs.fitness.health.data/Class/HealthData"
+      },
+      {
+        "role": "Native realtime selectors21/23/26;history HR4 distinct",
+        "url": "https://developer.honor.com/cn/docs/11005/reference/com.hihonor.mcs.fitness.health.constants/Class/DataType"
+      },
+      {
+        "role": "Version page current1.1.0.300/SHA256,Health app17.5.0.302+;download page still names1.0.0.302",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/version-history"
+      },
+      {
+        "role": "Enterprise app/scope/fingerprint review",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/permission-apply"
+      },
+      {
+        "role": "Registered signed app,mcs-services.json,Maven/asplugin setup",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/intergrate"
+      },
+      {
+        "role": "Separate enterprise agreements,not signed by the library",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/agreement-sign"
+      },
+      {
+        "role": "Supported SDK device classes are Android8+ phones/tablets,not a watch matrix",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/support-devices"
+      },
+      {
+        "role": "Published Health Kit support scope lists mainland China only",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/support-regions"
+      },
+      {
+        "role": "SDK/public permission scope inconsistency",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/scope"
+      },
+      {
+        "role": "App/user consent intersection and Health-app authorization",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/android/request-permission"
+      },
+      {
+        "role": "Current/legacy watch,band,scale candidates;marketing is not API compatibility",
+        "url": "https://www.honor.com/global/wearables/"
+      },
+      {
+        "role": "Workout notification fields/ack only;authenticity/replay/registration/removal contract absent",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/order-sport-record"
+      }
+    ],
+    "rowCoverage": {
+      "samples": 9,
+      "statistics": 8,
+      "knownEndpointCollectionNames": [
+        "heartRateData",
+        "stepData"
+      ],
+      "otherCollectionNamesInferred": false
+    },
+    "native": {
+      "sdk": "com.hihonor.mcs:fitness-health:1.1.0.300",
+      "publishedSha256": "9755bfdb089aff737d84332b27b51bef42d36222aaf28bec6d60a6b5c759f0b7",
+      "minimumMatchingApp": "17.5.0.302",
+      "minimumAndroid": 8,
+      "documentedRegions": [
+        "Chinese mainland"
+      ],
+      "realtimeSelectors": {
+        "heartRate": 21,
+        "heartRateAndSteps": 23,
+        "steps": 26
+      },
+      "binaryDownloaded": false,
+      "binaryHashVerified": false,
+      "nativeBackendImplemented": false,
+      "registeredEnterpriseAppAvailable": false
+    },
+    "boundaries": [
+      {
+        "id": "cloud-reads",
+        "status": "implemented",
+        "scope": "Four signed native read routes;ten common getters including six typed observed-collection projections,no payload conversion."
+      },
+      {
+        "id": "cloud-account",
+        "status": "implemented",
+        "scope": "Exact confidential OAuth,cached verification/refresh/revoke and canonical owner-bound polling;production approval remains separate."
+      },
+      {
+        "id": "published-rows",
+        "status": "implemented",
+        "scope": "Nine sample/eight statistic row contracts;unknown top-level collection names require host observation,no guesses."
+      },
+      {
+        "id": "android-sdk",
+        "status": "access_gated",
+        "scope": "Native acquisition backend not shipped;enterprise approval,registered signed app/config,matching binary/app and exact clock/scope/lifecycle resolution required."
+      },
+      {
+        "id": "model-region",
+        "status": "partial_gated",
+        "scope": "Current/legacy catalogued watch/band/scale/partner candidates reviewed separately;SDK phone/tablet and mainland-China scope do not establish per-model/global compatibility."
+      },
+      {
+        "id": "phone-stores",
+        "status": "partial_gated",
+        "scope": "No authoritative publisher/native-type sync matrix established;canonical stores may read actually present authorized records,no dedicated unsupported HONOR profile."
+      },
+      {
+        "id": "account-exports",
+        "status": "access_gated",
+        "scope": "No versioned account archive member/field/unit/clock contract;no invented CSV/JSON parser."
+      },
+      {
+        "id": "authenticated-push",
+        "status": "access_gated",
+        "scope": "Public workout callback page lacks authenticity/freshness/replay/registration/removal contract;no unauthenticated targeted-user enqueue."
+      },
+      {
+        "id": "private-radio-waveforms",
+        "status": "access_gated",
+        "scope": "No native BLE/history/raw PPG/RR/ECG protocol or all-model inheritance from Huawei inferred."
+      }
+    ]
+  },
+  "modelGroups": [
+    {
+      "id": "cloud-reads",
+      "status": "implemented",
+      "scope": "Four signed native read routes;ten common getters including six typed observed-collection projections,no payload conversion.",
+      "name": "Signed reads and ten common getters",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/HONOR-FINAL.md",
+        "packages/health-codec/src/integrations/honor/final-source.json"
+      ]
+    },
+    {
+      "id": "cloud-account",
+      "status": "implemented",
+      "scope": "Exact confidential OAuth,cached verification/refresh/revoke and canonical owner-bound polling;production approval remains separate.",
+      "name": "Confidential account and canonical polling",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/HONOR-FINAL.md",
+        "packages/health-codec/src/integrations/honor/final-source.json"
+      ]
+    },
+    {
+      "id": "published-rows",
+      "status": "implemented",
+      "scope": "Nine sample/eight statistic row contracts;unknown top-level collection names require host observation,no guesses.",
+      "name": "Seventeen published cloud row contracts",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/HONOR-FINAL.md",
+        "packages/health-codec/src/integrations/honor/final-source.json"
+      ]
+    },
+    {
+      "id": "android-sdk",
+      "status": "access_gated",
+      "scope": "Native acquisition backend not shipped;enterprise approval,registered signed app/config,matching binary/app and exact clock/scope/lifecycle resolution required.",
+      "name": "Native Android SDK acquisition",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/HONOR-FINAL.md",
+        "packages/health-codec/src/integrations/honor/final-source.json"
+      ]
+    },
+    {
+      "id": "model-region",
+      "status": "partial_gated",
+      "scope": "Current/legacy catalogued watch/band/scale/partner candidates reviewed separately;SDK phone/tablet and mainland-China scope do not establish per-model/global compatibility.",
+      "name": "Actual model/region access",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/HONOR-FINAL.md",
+        "packages/health-codec/src/integrations/honor/final-source.json"
+      ]
+    },
+    {
+      "id": "phone-stores",
+      "status": "partial_gated",
+      "scope": "No authoritative publisher/native-type sync matrix established;canonical stores may read actually present authorized records,no dedicated unsupported HONOR profile.",
+      "name": "Phone-store sharing and provenance",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/HONOR-FINAL.md",
+        "packages/health-codec/src/integrations/honor/final-source.json"
+      ]
+    },
+    {
+      "id": "account-exports",
+      "status": "access_gated",
+      "scope": "No versioned account archive member/field/unit/clock contract;no invented CSV/JSON parser.",
+      "name": "Account archive grammar",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/HONOR-FINAL.md",
+        "packages/health-codec/src/integrations/honor/final-source.json"
+      ]
+    },
+    {
+      "id": "authenticated-push",
+      "status": "access_gated",
+      "scope": "Public workout callback page lacks authenticity/freshness/replay/registration/removal contract;no unauthenticated targeted-user enqueue.",
+      "name": "Authenticated workout notifications",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/HONOR-FINAL.md",
+        "packages/health-codec/src/integrations/honor/final-source.json"
+      ]
+    },
+    {
+      "id": "private-radio-waveforms",
+      "status": "access_gated",
+      "scope": "No native BLE/history/raw PPG/RR/ECG protocol or all-model inheritance from Huawei inferred.",
+      "name": "Private radio and waveforms",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/HONOR-FINAL.md",
+        "packages/health-codec/src/integrations/honor/final-source.json"
+      ]
+    }
+  ],
+  "priorReadContractHashes": {
+    "packages/health-codec/src/integrations/honor/cloud/client.ts": "f1e248dd4d1070bfa5070cd03e7496dc7a31ddf187ea1c00e3d171e61f6030ac",
+    "packages/health-codec/src/integrations/honor/cloud/models.ts": "482a89534c9965c6f2e9c60c562de3cbd5b69062c2f4872018b3fe30dd514f93",
+    "packages/health-codec/src/integrations/honor/device.ts": "eb54087a9962ac0d041018acd3699823bdd3f857b4c54a6c1a3240f8ea0f044f",
+    "packages/health-codec/src/cloud/honor.ts": "a9ba24f38cae8fce96f979d5e1e0e04b93833fb8a453a06ef1826b60febc3433",
+    "packages/health-codec/src/integrations/honor/source.json": "6c06b0ce3364e6e1ba2ff754c65971658cf53d253eeebf096027338fe571a2fe"
+  },
+  "preservedAccountContractHashes": {
+    "packages/health-codec/src/integrations/honor/cloud/auth.ts": "6400938e660a008d54bf43ec645c1a33ff655e5e5dc33ca0f794f000e231b375",
+    "packages/health-codec/src/integrations/honor/cloud/provider.ts": "4924f5178ce56023b55b9e9573c3d62acd086a2335b77c1473fd59b430dfa131",
+    "packages/health-codec/src/cloud/honor-account.ts": "112c64c74a3f12cc4ec9bcf773a99b722c0be1ef8810d380ea08df22959fb541",
+    "packages/health-codec/src/cloud/engine.ts": "09712d05030c498cb3b6746a6fcee45e0750f9af2669c1cb6760420a823e860c",
+    "packages/health-codec/src/integrations/honor/account-source.json": "655deadeea9fa0cf472662193727fe0e75a0c54fb7f42da3aa32b368ca37e9b7"
+  },
+  "contract": {
+    "publishedSampleRows": 9,
+    "publishedStatisticRows": 8,
+    "commonGetters": 10,
+    "observedCollectionRequired": true,
+    "selectorDependentTypes": true,
+    "boundedRows": true,
+    "pureExistingResponseProjection": true,
+    "arrayAndRowIdentity": true,
+    "nativeResponseIdentity": true,
+    "zeroNullMissingPreserved": true,
+    "sourceClockUnitsPreserved": true,
+    "singleCanonicalDevice": true,
+    "accountPipelineStillOptional": true,
+    "nativeModelAccessReviewed": true,
+    "nativeSdkBackendImplemented": false,
+    "sdkBinaryDownloaded": false,
+    "sdkBinaryHashVerified": false,
+    "inferredCollectionNames": false,
+    "newVendorFormat": false,
+    "clinicalConversion": false,
+    "allModelsAccepted": false,
+    "universalStoreProfile": false,
+    "guessedArchiveParser": false,
+    "unauthenticatedWebhook": false,
+    "physicalValidation": false,
+    "actualAccount": false
+  },
+  "validation": {
+    "newTests": 12,
+    "affectedTests": 82,
+    "totalTests": 94,
+    "failures": 0,
+    "skipped": 0,
+    "strictConsumerHints": true,
+    "coreBuild": true,
+    "actualEncryptedStoreAndScheduler": true,
+    "browser": {
+      "publicEntry": "health-codec/cloud/honor",
+      "signedNativeRead": true,
+      "commonGetter": true,
+      "nativeIdentity": true,
+      "zeroNullExtensions": true,
+      "sourceClockPreserved": true,
+      "inertSetup": true,
+      "typedRowProjection": true,
+      "additionalCommonGetter": true,
+      "actualAccount": false,
+      "actualDevice": false,
+      "backendLoaded": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "accountBrowser": {
+      "publicEntry": "health-codec/cloud/honor/account",
+      "confidentialExchange": true,
+      "cachedIntrospection": true,
+      "signedNativePoll": true,
+      "ownerBoundCursor": true,
+      "nativeJsonPreserved": true,
+      "inertConstruction": true,
+      "backendLoaded": false,
+      "actualAccount": false,
+      "physicalDevice": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "publicEntry": "health-codec/cloud/honor",
+        "signedNativeRead": true,
+        "commonGetter": true,
+        "nativeIdentity": true,
+        "zeroNullExtensions": true,
+        "sourceClockPreserved": true,
+        "inertSetup": true,
+        "typedRowProjection": true,
+        "additionalCommonGetter": true,
+        "actualAccount": false,
+        "actualDevice": false,
+        "backendLoaded": false
+      }
+    },
+    "accountInstalled": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "publicEntry": "health-codec/cloud/honor/account",
+        "confidentialExchange": true,
+        "cachedIntrospection": true,
+        "signedNativePoll": true,
+        "ownerBoundCursor": true,
+        "nativeJsonPreserved": true,
+        "inertConstruction": true,
+        "backendLoaded": false,
+        "actualAccount": false,
+        "physicalDevice": false
+      }
+    },
+    "readBundle": {
+      "bytes": 19540,
+      "modules": [
+        "dist/cloud/index.js",
+        "dist/api/index.js",
+        "dist/cloud/honor.js"
+      ],
+      "otherDeviceProfiles": false,
+      "nativeSdk": false,
+      "httpBackend": false,
+      "cloudStoreBackend": false,
+      "forcedDependency": false
+    },
+    "accountBundle": {
+      "bytes": 32678,
+      "modules": [
+        "dist/cloud/index.js",
+        "dist/cloud/honor.js",
+        "dist/cloud/honor-account.js"
+      ],
+      "nativeSdk": false,
+      "nodeStoreBackend": false,
+      "httpGateway": false,
+      "otherDeviceProfiles": false,
+      "forcedDependency": false
+    },
+    "actualVendorCapture": false,
+    "nativeSdkCompiled": false
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/integrations/honor/cloud/client.ts": "6a8737b4fe97adfbbe82539549a8c7e8c8b6b090c146fef274447e062ac66ad0",
+    "packages/health-codec/src/integrations/honor/cloud/records.ts": "861fb1bef27861f0d263ba6f80b99558fddee811188c47cdc25e7365c9827267",
+    "packages/health-codec/src/integrations/honor/device.ts": "b7595040426b5d802112258a9e476ba7827a46c3e15ddb07173d48bfb9ad914e",
+    "packages/health-codec/src/cloud/honor.ts": "027d77751d6bfa293f50e07d412f2d3ec5144c4a2f9cc73b1dac901debe9ee83",
+    "packages/health-codec/src/integrations/honor/cloud/auth.ts": "6400938e660a008d54bf43ec645c1a33ff655e5e5dc33ca0f794f000e231b375",
+    "packages/health-codec/src/integrations/honor/cloud/provider.ts": "4924f5178ce56023b55b9e9573c3d62acd086a2335b77c1473fd59b430dfa131",
+    "packages/health-codec/src/cloud/honor-account.ts": "112c64c74a3f12cc4ec9bcf773a99b722c0be1ef8810d380ea08df22959fb541",
+    "packages/health-codec/src/cloud/engine.ts": "09712d05030c498cb3b6746a6fcee45e0750f9af2669c1cb6760420a823e860c",
+    "packages/health-codec/src/integrations/honor/account-source.json": "655deadeea9fa0cf472662193727fe0e75a0c54fb7f42da3aa32b368ca37e9b7"
+  },
+  "sourceManifestHashes": {
+    "packages/health-codec/src/integrations/honor/final-source.json": "c4d93a0ec11f3836148473937e8029778ee6c4e0f80a725d52e28b88ad26fc77",
+    "packages/health-codec/src/integrations/honor/integration.json": "b7b4f3ed1c1297383e00732960a8a0f2ba98f738393e9a362ed432d8847c91b9"
+  },
+  "implementationRefs": [
+    "packages/health-codec/src/integrations/honor/cloud/client.ts",
+    "packages/health-codec/src/integrations/honor/cloud/models.ts",
+    "packages/health-codec/src/integrations/honor/device.ts",
+    "packages/health-codec/src/integrations/honor/integration.json",
+    "packages/health-codec/src/integrations/honor/source.json",
+    "packages/health-codec/src/integrations/honor/README.md",
+    "packages/health-codec/src/cloud/honor.ts",
+    "packages/health-codec/docs/wearables/HONOR.md",
+    "packages/health-codec/evidence/audits/honor-step1-audit.json",
+    "packages/health-codec/tests/honor.test.mjs",
+    "packages/health-codec/tests/consumer-honor.ts",
+    "packages/health-codec/tests/honor-proof.mjs",
+    "packages/health-codec/tests/honor-installed.mjs",
+    "packages/health-codec/scripts/check-honor-step1.mjs",
+    "packages/health-codec/scripts/check-honor-browser.mjs",
+    "packages/health-codec/scripts/check-honor-installed.mjs",
+    "packages/health-codec/scripts/check-honor-bundle.mjs",
+    "packages/health-codec/src/integrations/honor/cloud/auth.ts",
+    "packages/health-codec/src/integrations/honor/cloud/provider.ts",
+    "packages/health-codec/src/integrations/honor/account-source.json",
+    "packages/health-codec/src/cloud/honor-account.ts",
+    "packages/health-codec/src/cloud/engine.ts",
+    "packages/health-codec/docs/wearables/HONOR-ACCOUNT.md",
+    "packages/health-codec/evidence/audits/honor-step2-audit.json",
+    "packages/health-codec/tests/honor-account.test.mjs",
+    "packages/health-codec/tests/consumer-honor-account.ts",
+    "packages/health-codec/tests/honor-account-proof.mjs",
+    "packages/health-codec/tests/honor-account-installed.mjs",
+    "packages/health-codec/scripts/check-honor-step2.mjs",
+    "packages/health-codec/scripts/check-honor-account-browser.mjs",
+    "packages/health-codec/scripts/check-honor-account-installed.mjs",
+    "packages/health-codec/scripts/check-honor-account-bundle.mjs",
+    "packages/health-codec/src/integrations/honor/cloud/records.ts",
+    "packages/health-codec/docs/wearables/HONOR-FINAL.md",
+    "packages/health-codec/evidence/audits/honor-final-audit.json",
+    "packages/health-codec/src/integrations/honor/final-source.json",
+    "packages/health-codec/tests/honor-records.test.mjs",
+    "packages/health-codec/tests/consumer-honor-records.ts",
+    "packages/health-codec/scripts/assert-honor-contract.mjs",
+    "packages/health-codec/scripts/check-honor-final.mjs"
+  ],
+  "remaining": [
+    "Registered enterprise native app/agreements/approved scopes/configuration and exact SDK/runtime validation are required before a real native acquisition backend;SDK/scope/clock/tuple-cleanup discrepancies stay explicit.",
+    "Production cloud approval and real account/phone/watch/model/firmware/region data must be accepted separately;public global hardware marketing is not a mainland-China Health Kit API entitlement.",
+    "Other top-level sample/statistic collection names must be observed in approved responses;all published row contracts are typed,not guessed JSON collection names.",
+    "No authoritative universal HONOR HealthKit/Health Connect publisher/type matrix or versioned account archive member/field/unit/clock schema established;no unsupported brand profile/parser.",
+    "Workout push needs an approved authenticity/freshness/replay/registration/removal contract before targeted-user enqueue;existing authorized polling remains available.",
+    "Private BLE/history/raw PPG/RR/ECG/other waveform protocols,partner/legacy/Huawei app generations and actual data provenance need their own exact contracts/captures."
+  ],
+  "next": "Priority10 / OnePlus:current OHealth/watch/native/store/export/model access review."
+}

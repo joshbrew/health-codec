@@ -2,22 +2,143 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#streams-and-recordings) · [Guide](../../../WFDB.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#streams-and-recordings) · [Guide](../../../docs/files/WFDB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Headers, waveform/annotation files, optional Node/FLAC backend**
 
 Independent encodings/annotation/source/reference and worker checks. Select FLAC explicitly. Actual dataset/producer acceptance remains.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+For FLAC records supply Python with SoundFile, NumPy and libFLAC.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/files/WFDB.md) for the accepted values. Pass the [connection or input settings](../../../docs/files/WFDB.md) as `setup`.
+
+Use `WfdbRead { frameCount }` for `request`.
 
 ~~~js
-import { wfdbDevice } from "health-codec/files/wfdb"
-import { wfdbDevice } from "health-codec-node/wfdb"
+import { createHealthApi } from 'health-codec/api';
+import { wfdbDevice } from 'health-codec/files/wfdb';
+
+const sensor = wfdbDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `wfdbDevice` |
+| --- | --- |
+| Read once | `getEvents(request)` |
+| Stream names | `events` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>wfdbDevice · health-codec-node/wfdb</summary>
+
+**Node host** · `health-codec-node`.
+
+Include `headerPath` in `setup` (`WfdbFilesOptions`).
+
+Use `WfdbRead { frameCount }` for `request`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { wfdbDevice } from 'health-codec-node/wfdb';
+
+const sensor = wfdbDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `wfdbDevice` |
+| --- | --- |
+| Read once | `getEvents(request)` |
+| Stream names | `events` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+</details>
 
 <!-- end overview -->
 
-See [integration.json](integration.json) for file/codec/native route pointers and [the guide](../../../WFDB.md) for setup, expected outputs, timing, calibration, annotation and acceptance boundaries.
+See [integration.json](integration.json) for file/codec/native route pointers and [the guide](../../../docs/files/WFDB.md) for setup, expected outputs, timing, calibration, annotation and acceptance boundaries.
 
 This folder owns the independent header parser, all uncompressed native sample layouts, compact/AHA annotation decoders,FLAC metadata/explicit decoder seam, range/segment coordinator and common events definition. The optional Node package owns an explicit file-map worker and opt-in SoundFile process. No mandatory WFDB/Python library, automatic dataset fetch or scanner/device control is included.
 
@@ -290,11 +411,11 @@ The optional Node route runs parsing, sample decoding, replay and checksum work 
 
 Core defaults: 1 MiB/header,4 KiB/line,512 signals,1024 segments,8 MiB per signal-read budget including raw/digital/mask/temporary decode costs,32 GiB/source,30-second active initialization/read deadline. Configurable hard ceilings are documented in `WfdbLimits`; aggregate header input is bounded to16 times the per-header budget and at most64 MiB. No timer runs during consumer idle time. Annotation defaults are 10 million records and64 KiB/record; Node batches additionally use a conservative output-memory estimate and its shared read budget. A single output exceeding its configured budget fails rather than bypassing the ceiling.
 
-Register `wfdbDevice()` and the explicit setup object in a trusted module's `createDevices()` to reuse the [authenticated worker HTTP service](../../../SERVER.md). Raw bytes, bigint indices and typed arrays survive the shared browser-compatible wire codec. Remote callers cannot supply native paths or arbitrary native annotation/file commands through this registration. A host can expose native `readAnnotations`/checksum operations through its own approved request/response routing. The generic recording importer for single EDF/XDF files is separate; it does not infer a WFDB multi-file bundle from one dropped file.
+Register `wfdbDevice()` and the explicit setup object in a trusted module's `createDevices()` to reuse the [authenticated worker HTTP service](../../../docs/api/SERVER.md). Raw bytes, bigint indices and typed arrays survive the shared browser-compatible wire codec. Remote callers cannot supply native paths or arbitrary native annotation/file commands through this registration. A host can expose native `readAnnotations`/checksum operations through its own approved request/response routing. The generic recording importer for single EDF/XDF files is separate; it does not infer a WFDB multi-file bundle from one dropped file.
 
 ## Validation and remaining coverage
 
-Reviewed 2026-10-24. Source pins and original synthetic fixtures are listed in [wfdb-coverage.json](../../../wfdb-coverage.json). Header/signal grammar was checked against the pinned public WFDB specification draft; annotation wire behavior and signal edge cases were checked against the original C source and annotation manpage, alongside the Python reference. No upstream implementation code is bundled as a runtime dependency.
+Reviewed 2026-10-24. Source pins and original synthetic fixtures are listed in [wfdb-coverage.json](../../../evidence/coverage/wfdb-coverage.json). Header/signal grammar was checked against the pinned public WFDB specification draft; annotation wire behavior and signal edge cases were checked against the original C source and annotation manpage, alongside the Python reference. No upstream implementation code is bundled as a runtime dependency.
 
 **126 focused checks pass**, including strict core/Node declarations, all ten stored formats plus null signals, minimal final packing groups, unequal rates, differential state/replay limits, raw/skew/calibration/missing values, checksum failures, fixed/variable/repeated/gap segments, exact annotation metadata/long clocks, cancellation and source budgets. Actual Node workers and the worker HTTP→browser-compatible path were exercised. Independent WFDB 4.3.1 wrote five synthetic signal formats; five additional original struct fixtures were accepted by its reader. All ten agree with both core and Node readers. Its annotation writer/reader independently confirmed source-frequency/custom-label metadata and five annotated events with long time jumps. That reference environment is temporary development tooling, not a shipped dependency. No clinical/patient dataset was downloaded.
 
@@ -306,6 +427,6 @@ Canonical model validation covers the common getter envelope,event projection,so
 
 Annotation writing/export validation adds compact/AHA round-trips,byte-exact original copies,owned chunks,SKIP amplification guards,existing/racing destination protection,publication only after completion,source-factory cancellation and late iterator fencing. An independent WFDB reader verifies five rewritten annotated events and their original metadata.
 
-Final package verification: a fresh offline archive install exercised **138 public imports**, the installed WFDB file worker,explicit checksum verification,native annotations,structured annotation export,byte-exact copying and no-overwrite publication,and canonical event batches. Only three selected packages were installed, with zero optional backends or implicit downloads. All six package archive audits were clean. [Evidence inventory](../../../wfdb-coverage.json).
+Final package verification: a fresh offline archive install exercised **138 public imports**, the installed WFDB file worker,explicit checksum verification,native annotations,structured annotation export,byte-exact copying and no-overwrite publication,and canonical event batches. Only three selected packages were installed, with zero optional backends or implicit downloads. All six package archive audits were clean. [Evidence inventory](../../../evidence/coverage/wfdb-coverage.json).
 
 Source details for this increment: [FLAC RFC9639 section8.2](https://www.rfc-editor.org/rfc/rfc9639.html#section-8.2),[pinned WFDB FLAC implementation](https://github.com/bemoody/wfdb/blob/de6b1d3981d69060e6a4d1b4e86375fb0d3ed2d1/lib/signal.c),[pinned AHA mapping](https://github.com/bemoody/wfdb/blob/de6b1d3981d69060e6a4d1b4e86375fb0d3ed2d1/lib/ecgmap.h),[pinned annotation layout](https://github.com/bemoody/wfdb/blob/de6b1d3981d69060e6a4d1b4e86375fb0d3ed2d1/doc/wag-src/annot.5),and [SoundFile documentation](https://python-soundfile.readthedocs.io/en/latest/). Pinned WFDB source hashes and implementation digests are in the evidence inventory.

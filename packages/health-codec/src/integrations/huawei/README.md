@@ -2,21 +2,81 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../HUAWEI.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/HUAWEI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Health Service Kit REST, OAuth and subscriptions**
 
 Public-spec read/poll implementation. Vendor approval, scopes, region and live-account acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/wearables/HUAWEI.md) for grants and query limits.
+
+Pass `request`, `accessToken`, `clientId`, `appVersion` in `clientOptions`. Supply the HTTP request function from your host. Use `HuaweiTimeRange { fromMs, toMs }` for `request`.
 
 ~~~js
-import { huaweiDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { huaweiDevice } from 'health-codec/api/sources/huawei';
+import { createHuaweiClient } from 'health-codec/cloud/huawei';
+
+const client = createHuaweiClient(clientOptions);
+const sensor = huaweiDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getSleep(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `huaweiDevice` |
+| --- | --- |
+| Read once | `getSleep(request)`, `getHeartRate(request)`, `getHrv(request)`, `getSteps(request)`, `getGlucose(request)`, `getWeight(request)`, `getBloodPressure(request)`, `getOxygenSaturation(request)`, `getTemperature(request)`, `getEcg(request)`, `getRespiration(request)`, `getActivity(request)`, `getProfile()`, `getDevices()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `goals` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  profile: undefined,
+  devices: undefined,
+});
+
+console.log(batch.results.profile);
+console.log(batch.results.devices);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-See [HUAWEI.md](../../../HUAWEI.md) for public cloud reads, expected native schemas, scoped OAuth/polling, enterprise subscription controls and validation gates. [integration.json](integration.json) gives canonical source/protocol pointers.
+See [HUAWEI.md](../../../docs/wearables/HUAWEI.md) for public cloud reads, expected native schemas, scoped OAuth/polling, enterprise subscription controls and validation gates. [integration.json](integration.json) gives canonical source/protocol pointers.
 
 Cloud implementation lives in `cloud/`; the common handle is [device.ts](device.ts). There is no direct native HarmonyOS, proprietary watch BLE or live raw-PPG adapter in this folder. Access approval, region, account and model validation remain explicit.
 
@@ -26,13 +86,13 @@ Cloud implementation lives in `cloud/`; the common handle is [device.ts](device.
 
 `health-codec/cloud/huawei` is an independent implementation of the public **v2 cloud** contracts reviewed on 2026-10-23. It supplies 23 typed reads, confidential OAuth, owner-bound polling snapshots, enterprise subscription lifecycle helpers, and notification verification. No Huawei SDK, older health-codec package, vendor credential, or automatic timer is bundled.
 
-The [coverage inventory](../../../huawei-coverage.json) records the reviewed endpoints, schema evidence, known ambiguities, bounds and acceptance gates. This is an implemented public-spec adapter, **not live approval or physical Watch/Band certification**. Native HarmonyOS/Android sensor APIs, direct Huawei BLE and raw watch PPG streaming are separate unimplemented routes. HONOR devices are not assumed to use Huawei's API.
+The [coverage inventory](../../../evidence/coverage/huawei-coverage.json) records the reviewed endpoints, schema evidence, known ambiguities, bounds and acceptance gates. This is an implemented public-spec adapter, **not live approval or physical Watch/Band certification**. Native HarmonyOS/Android sensor APIs, direct Huawei BLE and raw watch PPG streaming are separate unimplemented routes. HONOR devices are not assumed to use Huawei's API.
 
 ## A familiar handle
 
 ```js
 import { createHuaweiClient } from 'health-codec/cloud/huawei';
-import { huaweiDevice } from 'health-codec/api/sources';
+import { huaweiDevice } from 'health-codec/api/sources/huawei';
 import { createHealthApi } from 'health-codec/api';
 
 // Run on your authenticated backend. The host owns the token and bounded transport.
@@ -59,7 +119,7 @@ try {
 }
 ```
 
-Application functions, credentials, identities and time ranges above are supplied by the host. `boundedHostRequest` implements the [CloudContext request contract](../../../src/cloud/types.ts): fixed approved origins, deadlines, response-byte limits, redirects/cookies disabled, lower-case response headers, quota accounting, cancellation, and `lossless-integers` JSON parsing. The existing cloud engine supplies this transport within provider operations. Never proxy arbitrary URLs or put the client secret in browser code. The [offline example](../../../examples/huawei.mjs) runs without an account.
+Application functions, credentials, identities and time ranges above are supplied by the host. `boundedHostRequest` implements the [CloudContext request contract](../../cloud/types.ts): fixed approved origins, deadlines, response-byte limits, redirects/cookies disabled, lower-case response headers, quota accounting, cancellation, and `lossless-integers` JSON parsing. The existing cloud engine supplies this transport within provider operations. Never proxy arbitrary URLs or put the client secret in browser code. The [offline example](../../../examples/huawei.mjs) runs without an account.
 
 Common getters are `getSleep`, `getHeartRate`, `getHrv`, `getSteps`, `getGlucose`, `getWeight`, `getBloodPressure`, `getOxygenSaturation`, `getTemperature`, `getEcg`, `getRespiration`, `getActivity`, `getProfile` and `getDevices`. They retain the **native body and response headers** in `data`/`raw`. Setup activates an already configured client; it does not silently sign in or grant scopes. `getDevices` returns data collectors, which can represent a phone, app or derived source rather than one physical sensor. `getSleep` requests the sleep record and related sleep-state detail. Other sample getters use Huawei's native convergence query; they do not claim untouched hardware samples.
 
@@ -99,7 +159,7 @@ The native latest-point reference lists heart rate, BP, SpO2, glucose, weight, h
 
 Activity and convergence-query windows use **milliseconds**. Collector sample sets and health-record windows use **19-digit nanoseconds**. `huaweiNanoseconds(ms)` performs exact BigInt conversion, and native nanosecond inputs accept string/BigInt only. Do not multiply milliseconds as a floating-point Number. The transport preserves unsafe JSON integers as decimal strings; already rounded numbers in native long fields are rejected. No epoch, time-zone, physiological-unit or sampling-rate inference occurs.
 
-The adapter declares 50 shared native models and 104 public data types with 454 named fields. [Runtime metadata](../../../src/integrations/huawei/cloud/data-types.ts) contains native field types, units, guide links and documented read-scope candidates. These metadata scopes are **not** an inferred AND grant rule. `HuaweiFieldName<Type>` narrows field names, and `samples.latest([...])` plus `healthRecords.list({dataType: ...})` narrow known native value names while preserving numeric slots and custom-type access. Other record/summary/deletion shapes retain their concrete declared fields and unknown extensions.
+The adapter declares 50 shared native models and 104 public data types with 454 named fields. [Runtime metadata](cloud/data-types.ts) contains native field types, units, guide links and documented read-scope candidates. These metadata scopes are **not** an inferred AND grant rule. `HuaweiFieldName<Type>` narrows field names, and `samples.latest([...])` plus `healthRecords.list({dataType: ...})` narrow known native value names while preserving numeric slots and custom-type access. Other record/summary/deletion shapes retain their concrete declared fields and unknown extensions.
 
 Examples include RMSSD HRV, finger-prick/continuous glucose, BP, SpO2, ECG details/records, body versus skin temperature, sleep breathing, menstrual/reproductive records, exercise kinetics and source metadata. Availability is conditional on approved scopes, user grants, app/version, region and exact model. The catalog contains no model certification or permission entitlement.
 
@@ -139,7 +199,7 @@ const login = await cloud.beginAuthorization({ principalId, target });
 // Send login.authorizationUrl to the user; complete the one-use authenticated callback.
 ```
 
-Use the existing [cloud engine workflow](../../../CLOUD.md) to finish authorization, schedule selected metrics, read records and stop the engine/store. Store and authorization policy are host-owned. Engine HTTP/storage can use the existing workers and server routes; no worker/timer is created per participant or per API call.
+Use the existing [cloud engine workflow](../../../docs/api/CLOUD.md) to finish authorization, schedule selected metrics, read records and stop the engine/store. Store and authorization policy are host-owned. Engine HTTP/storage can use the existing workers and server routes; no worker/timer is created per participant or per API call.
 
 `createHuaweiOAuth` supplies the same confidential exchange/refresh flow for custom hosts. Authorization requests include `openid` and `access_type=offline`. Token forms use the official login endpoint. Token-info requests authenticate the app ID and app-scoped OpenID, rather than trusting an arbitrary target user or decoding an unverified ID token. Granted scopes cannot exceed the requested ceiling. A rotating refresh result reaches durable engine storage **before** the next token-info request, after which identity and scope are reverified. The public confidential reference does not document S256, so the provider declares that limitation explicitly rather than retrying an undocumented browser flow. This adapter does not implement carrier-specific server discovery or login-free native SDK authorization.
 

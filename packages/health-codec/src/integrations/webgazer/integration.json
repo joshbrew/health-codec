@@ -3,7 +3,7 @@
   "id": "webgazer",
   "name": "WebGazer browser webcam gaze estimation",
   "kind": "integration",
-  "guide": "../../../WEBGAZER.md",
+  "guide": "../../../docs/motion/WEBGAZER.md",
   "routes": [
     {
       "kind": "native",
@@ -40,7 +40,9 @@
     {
       "name": "webGazerDevice",
       "source": "device.ts",
-      "import": "health-codec/local/webgazer"
+      "import": "health-codec/local/webgazer",
+      "example": {"args": ["input"], "start": "{}", "read": "getGaze()"},
+      "usage": {"inputs":{"input":"{ source, runtime }"},"reads":["getGaze()","getProfile()"],"streams":["gaze","profile"],"api":["connection","stats"],"connection":["getCurrentPrediction","recordScreenPosition","getCalibrationData","resetCalibration","metadata","stats","close"]}
     }
   ]
 }

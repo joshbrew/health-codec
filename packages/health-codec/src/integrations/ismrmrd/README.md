@@ -2,36 +2,261 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../ISMRMRD.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/ISMRMRD.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Established MRI binary/TCP, HDF5 files and experiment XML**
 
 Typed raw/finite worker routes and optional Python/HDF5 path checked. Actual scanner/producer and platform acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+Only the optional Node HDF5 reader needs Python 3.11+ with h5py==3.15.1. Binary file and TCP routes are separate.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/imaging/ISMRMRD.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/ISMRMRD.md) as `setup`.
+
+`options` uses `IsmrmrdDeviceOptions`.
 
 ~~~js
-import { ismrmrdDevice } from "health-codec/clinical/ismrmrd"
-import { ismrmrdFileDevice } from "health-codec-node/ismrmrd"
-import { ismrmrdTcpDevice } from "health-codec-node/ismrmrd"
-import { ismrmrdHdf5Device } from "health-codec/files/ismrmrd-hdf5"
+import { createHealthApi } from 'health-codec/api';
+import { ismrmrdDevice } from 'health-codec/clinical/ismrmrd';
+
+const sensor = ismrmrdDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `ismrmrdDevice` |
+| --- | --- |
+| Read once | `getImaging()` |
+| Stream names | `imaging` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>ismrmrdFileDevice · health-codec-node/ismrmrd</summary>
+
+**Node host** · `health-codec-node`.
+
+Include `path` in `setup` (`IsmrmrdFileOptions`).
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { ismrmrdFileDevice } from 'health-codec-node/ismrmrd';
+
+const sensor = ismrmrdFileDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `ismrmrdFileDevice` |
+| --- | --- |
+| Read once | `getImaging()` |
+| Stream names | `imaging` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+</details>
+
+<details>
+<summary>ismrmrdTcpDevice · health-codec-node/ismrmrd</summary>
+
+**Node host** · `health-codec-node`.
+
+Include `host`, `port` in `setup` (`IsmrmrdTcpOptions`).
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { ismrmrdTcpDevice } from 'health-codec-node/ismrmrd';
+
+const sensor = ismrmrdTcpDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `ismrmrdTcpDevice` |
+| --- | --- |
+| Read once | `getImaging()` |
+| Stream names | `imaging` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+</details>
+
+<details>
+<summary>ismrmrdHdf5Device · health-codec/files/ismrmrd-hdf5</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/imaging/ISMRMRD.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/ISMRMRD.md) as `setup`.
+
+`options` uses `IsmrmrdHdf5DeviceOptions`. Use `IsmrmrdHdf5Read { kind }` for `request`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { ismrmrdHdf5Device } from 'health-codec/files/ismrmrd-hdf5';
+
+const sensor = ismrmrdHdf5Device(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `ismrmrdHdf5Device` |
+| --- | --- |
+| Read once | `getImaging(request)` |
+| Stream names | `imaging` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`. Pass the options for `imaging` as `streamRequest`.
+
+~~~js
+let count = 0;
+const live = device.subscribe(
+  'imaging',
+  (data) => {
+    console.log(data);
+    return ++count < 10;
+  },
+  streamRequest,
+);
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+</details>
 
 <!-- end overview -->
 
-[Guide](../../../ISMRMRD.md) · [integration.json](integration.json) · [types.ts](types.ts) · [codec.ts](codec.ts) · [stream.ts](stream.ts) · [device.ts](device.ts) · [constants.ts](constants.ts)
+[Guide](../../../docs/imaging/ISMRMRD.md) · [integration.json](integration.json) · [types.ts](types.ts) · [codec.ts](codec.ts) · [stream.ts](stream.ts) · [device.ts](device.ts) · [constants.ts](constants.ts)
 
 Public `health-codec/clinical/ismrmrd` owns independent native acquisition/image/waveform/array/config decoding and the typed common mixed imaging handle. Node filesystem/TCP workers live in the matching optional package folder. HDF5 containers are separately implemented;[newer Yardl MRD](../mrd/README.md) is separately implemented,not an alias for these bytes.
 
-[HDF5 container guide](../../../ISMRMRD-HDF5.md): owned hdf5-types/model/device files link the optional native allocation-budgeted process. [Typed XML](../../../ISMRMRD-XML.md) is owned by xml.ts/xml-types.ts,generated xml-header-types.ts/xml-schema.ts and the pinned schema/license folder. [Newer Yardl MRD](../mrd/README.md) is separately implemented.
+[HDF5 container guide](../../../docs/imaging/ISMRMRD-HDF5.md): owned hdf5-types/model/device files link the optional native allocation-budgeted process. [Typed XML](../../../docs/imaging/ISMRMRD-XML.md) is owned by xml.ts/xml-types.ts,generated xml-header-types.ts/xml-schema.ts and the pinned schema/license folder. [Newer Yardl MRD](../mrd/README.md) is separately implemented.
 
 <!-- generated driver guide -->
 
 ## ISMRMRD acquisition, image and physiology streams
 
-`health-codec/clinical/ismrmrd` independently decodes the **established fixed-layout ISMRMRD binary protocol**. `health-codec-node/ismrmrd` provides owned file and read-only TCP workers. Both use zero third-party runtime dependencies. This adds raw complex readouts, optional trajectories, image outputs, physiological waveforms, arrays and native text/config/header messages to the [imaging routes](../../../IMAGING.md).
+`health-codec/clinical/ismrmrd` independently decodes the **established fixed-layout ISMRMRD binary protocol**. `health-codec-node/ismrmrd` provides owned file and read-only TCP workers. Both use zero third-party runtime dependencies. This adds raw complex readouts, optional trajectories, image outputs, physiological waveforms, arrays and native text/config/header messages to the [imaging routes](../../../docs/imaging/IMAGING.md).
 
-The established [ISMRMRD format](https://ismrmrd.readthedocs.io/en/stable/overview.html) and the [newer Yardl MRD format](https://ismrmrd.github.io/mrd/reference/format.html) are distinct. This implementation does not label Yardl files or HDF5 containers as fixed-header streams. A `.mrd` suffix alone is not format identification. See [the pinned source inventory](../../../ismrmrd-coverage.json) and the remaining-work table below.
+The established [ISMRMRD format](https://ismrmrd.readthedocs.io/en/stable/overview.html) and the [newer Yardl MRD format](https://ismrmrd.github.io/mrd/reference/format.html) are distinct. This implementation does not label Yardl files or HDF5 containers as fixed-header streams. A `.mrd` suffix alone is not format identification. See [the pinned source inventory](../../../evidence/coverage/ismrmrd-coverage.json) and the remaining-work table below.
 
 ## Few-line use
 
@@ -157,7 +382,7 @@ Acquisitions always select complex64,waveforms uint32. Components are swapped on
 
 `ismrmrdFlag(flags,position)` checks exact 1-based positions1..64. Autocomplete constants `ismrmrdAcquisitionFlags`, `ismrmrdImageFlags`, `ismrmrdDataTypes`, `ismrmrdImageTypes` mirror the pinned native enums. Flag constants are positions,not bitmask numbers. For example `ismrmrdFlag(message.header.flags, ismrmrdAcquisitionFlags.IS_NOISE_MEASUREMENT)` avoids JS32-bit truncation.
 
-`ismrmrdText(textMessage)` strictly decodes UTF-8 only when requested, preserving BOM/NUL characters. `{stripFinalNuls:true}` explicitly strips terminal NUL bytes/padding. Invalid UTF-8 fails `text`; original bytes remain available. Image attributes remain raw bytes. The separately imported [typed XML module](../../../ISMRMRD-XML.md) explicitly parses header `textBytes` and image `attributes`;neither it nor vendor configuration is automatically loaded by this binary reader.
+`ismrmrdText(textMessage)` strictly decodes UTF-8 only when requested, preserving BOM/NUL characters. `{stripFinalNuls:true}` explicitly strips terminal NUL bytes/padding. Invalid UTF-8 fails `text`; original bytes remain available. Image attributes remain raw bytes. The separately imported [typed XML module](../../../docs/imaging/ISMRMRD-XML.md) explicitly parses header `textBytes` and image `attributes`;neither it nor vendor configuration is automatically loaded by this binary reader.
 
 ## Efficiency, limits and lifecycle
 
@@ -183,14 +408,14 @@ Direct APIs throw fixed `IsmrmrdError` codes: `input`, `version`, `message`, `da
 
 ## Validation and remaining routes
 
-Independent stdlib-only Python `struct` packets cover both byte orders,all8 datatypes,32/64-bit NDArray dimensions,Python0/C++1 array versions,trajectories,configuration/XML/text,alignment padding and exact uint64 fields. Python `ctypes` separately confirms waveform size/offsets. Focused tests cover every split boundary of representative records,malformed/truncated/oversized packets,raw/typed ownership,strict consumer hints,actual file and TCP workers,cancellation/cleanup,bounded pauses,whole-message deadlines and absence of command writes. [Machine evidence](../../../ismrmrd-coverage.json) records final counts,source pins and physical/platform omissions. The optional add-on ships `examples/ismrmrd-read.mjs` for a finite host-authorized capture.
+Independent stdlib-only Python `struct` packets cover both byte orders,all8 datatypes,32/64-bit NDArray dimensions,Python0/C++1 array versions,trajectories,configuration/XML/text,alignment padding and exact uint64 fields. Python `ctypes` separately confirms waveform size/offsets. Focused tests cover every split boundary of representative records,malformed/truncated/oversized packets,raw/typed ownership,strict consumer hints,actual file and TCP workers,cancellation/cleanup,bounded pauses,whole-message deadlines and absence of command writes. [Machine evidence](../../../evidence/coverage/ismrmrd-coverage.json) records final counts,source pins and physical/platform omissions. The optional add-on ships `examples/ismrmrd-read.mjs` for a finite host-authorized capture.
 
 | Route | Status / next work |
 | --- | --- |
 | Established ISMRMRD fixed binary messages | Implemented at the documented codec/file/TCP worker boundary; actual scanner/exporter acceptance pending |
-| Established HDF5 `.mrd` containers | [Separate implemented typed container route](../../../ISMRMRD-HDF5.md),with bounded native VLEN callbacks and explicit Python/HDF5 process;real producer/platform acceptance remains |
-| Experiment XML / image MetaAttributes | [Implemented separate typed profile](../../../ISMRMRD-XML.md): all36 pinned experiment types,native ordered image attributes,explicit encoding selection and raw XML preservation;not arbitrary XSD validation or inferred scan identity |
-| Newer MRD Yardl binary / NDJSON | [Implemented separately for the pinned2.2.1 schemas](../../../MRD.md),including nanosecond clocks,all22 intermediates/Pulseq stream variants and optional workers;no earlier header/clock assumptions are applied |
+| Established HDF5 `.mrd` containers | [Separate implemented typed container route](../../../docs/imaging/ISMRMRD-HDF5.md),with bounded native VLEN callbacks and explicit Python/HDF5 process;real producer/platform acceptance remains |
+| Experiment XML / image MetaAttributes | [Implemented separate typed profile](../../../docs/imaging/ISMRMRD-XML.md): all36 pinned experiment types,native ordered image attributes,explicit encoding selection and raw XML preservation;not arbitrary XSD validation or inferred scan identity |
+| Newer MRD Yardl binary / NDJSON | [Implemented separately for the pinned2.2.1 schemas](../../../docs/imaging/MRD.md),including nanosecond clocks,all22 intermediates/Pulseq stream variants and optional workers;no earlier header/clock assumptions are applied |
 | Gadgetron reconstruction | External selected backend only; no job submission,installation,launch or reconstructed results promised by merely opening TCP |
 | Vendor raw files,RF/IQ and scanner control | Exact model/software/approved SDK contracts required; separate from this protocol |
 | Clinical/physical acceptance | No real scanner,patient dataset or hospital network used; source identity,timing,geometry,calibration,retention and permissions remain explicit host responsibilities |

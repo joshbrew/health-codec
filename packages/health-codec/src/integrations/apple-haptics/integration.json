@@ -3,7 +3,7 @@
   "id": "apple-haptics",
   "name": "Apple native haptics / AHAP patterns",
   "kind": "integration",
-  "guide": "../../../APPLE-HAPTICS.md",
+  "guide": "../../../docs/haptics/APPLE-HAPTICS.md",
   "routes": [
     {
       "kind": "codec",
@@ -136,27 +136,37 @@
     {
       "name": "appleHapticsDevice",
       "source": "device.ts",
-      "import": "health-codec/local/apple-haptics"
+      "import": "health-codec/local/apple-haptics",
+      "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"AppleHapticsOptions { bridge }"},"commands":["prepare(input)","play(input)","stop(input)","pause(input)","resume(input)","seek(input)","configure(input)","sendParameters(input)","scheduleCurve(input)","releasePlayer(input)","snapshot"],"api":["connection"],"connection":["profile","prepare","command","play","stop","close"]}
     },
     {
       "name": "uikitFeedbackDevice",
       "source": "uikit-device.ts",
-      "import": "health-codec/local/apple-uikit"
+      "import": "health-codec/local/apple-uikit",
+      "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"UIKitFeedbackOptions { bridge }"},"commands":["play(input)","prepare(input)","release(input)","snapshot"],"api":["connection"],"connection":["profile","prepare","play","release","snapshot","close"]}
     },
     {
       "name": "watchKitFeedbackDevice",
       "source": "watchkit-device.ts",
-      "import": "health-codec/local/apple-watchkit"
+      "import": "health-codec/local/apple-watchkit",
+      "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"WatchKitFeedbackOptions { bridge }"},"commands":["play(input)","snapshot"],"api":["connection"],"connection":["profile","play","snapshot","close"]}
     },
     {
       "name": "appKitFeedbackDevice",
       "source": "appkit-device.ts",
-      "import": "health-codec/local/apple-appkit"
+      "import": "health-codec/local/apple-appkit",
+      "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"AppKitFeedbackOptions { bridge }"},"commands":["play(input)","snapshot"],"api":["connection"],"connection":["profile","play","snapshot","close"]}
     },
     {
       "name": "gameControllerHapticsDevice",
       "source": "gamecontroller-device.ts",
-      "import": "health-codec/local/apple-gamecontroller"
+      "import": "health-codec/local/apple-gamecontroller",
+      "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"GameControllerHapticsOptions { bridge, target }"},"commands":["prepare(input)","play(input)","stop(input)","pause(input)","resume(input)","seek(input)","configure(input)","sendParameters(input)","scheduleCurve(input)","releasePlayer(input)","snapshot"],"api":["discover","connection"],"connection":["profile","close","play","stop","prepare","command"]}
     }
   ]
 }

@@ -3,7 +3,7 @@
   "id": "sysmex-cs2500",
   "name": "Sysmex CS-2500 US3.01/OUS3.02 typed ASTM reports",
   "kind": "integration",
-  "guide": "../../../SYSMEX-CS2500.md",
+  "guide": "../../../docs/clinical/SYSMEX-CS2500.md",
   "routes": [
     {
       "kind": "codec",
@@ -79,7 +79,9 @@
     {
       "name": "sysmexCs2500Device",
       "source": "device.ts",
-      "import": "health-codec/clinical/sysmex-cs2500"
+      "import": "health-codec/clinical/sysmex-cs2500",
+      "example": {"args": ["input"], "start": "setup", "inputType": "SysmexCs2500Setup", "read": "getEvents()"},
+      "usage": {"inputs":{"input":"SysmexCs2500Options { source, mode }"},"streams":["events"],"api":["connection","stats"],"connection":["read","close","stats"]}
     }
   ]
 }

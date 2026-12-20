@@ -3,7 +3,7 @@
   "id": "xsens",
   "name": "Xsens MVN network stream",
   "kind": "integration",
-  "guide": "../../../XSENS.md",
+  "guide": "../../../docs/motion/XSENS.md",
   "routes": [
     {
       "kind": "codec",
@@ -48,12 +48,16 @@
     {
       "name": "mvnDevice",
       "source": "device.ts",
-      "import": "health-codec/local/xsens"
+      "import": "health-codec/local/xsens",
+      "example": {"args": ["input"], "start": "{}"},
+      "usage": {"inputs":{"input":"{ profile, source, characterId }"},"streams":"selected","api":["connection","stats"],"connection":["read","write","stats","close"],"reads":"selected"}
     },
     {
       "name": "mvnUdpDevice",
       "source": "../../../../health-codec-node/src/integrations/xsens/device.mjs",
-      "import": "health-codec-node/xsens"
+      "import": "health-codec-node/xsens",
+      "example": {"args": ["options"], "start": "{}"},
+      "usage": {"inputs":{"options":"{ udp, profile, source, characterId }"},"streams":"selected","api":["connection","stats","udp"],"connection":["read","write","stats","close"],"reads":"selected"}
     }
   ]
 }

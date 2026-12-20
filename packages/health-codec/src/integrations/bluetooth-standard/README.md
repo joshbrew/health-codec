@@ -2,22 +2,172 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [Guide](../../../STANDARD-BLE.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md) · [Example](../../../RECIPES.md#browser-bluetooth-heart-rate-strap)
+[Driver directory](../README.md#bluetooth-and-sensor-boards) · [Guide](../../../docs/sensors/STANDARD-BLE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md) · [Example](../../../docs/start/RECIPES.md#browser-bluetooth-heart-rate-strap)
 
 **Standard BLE health/fitness GATT characteristics**
 
 Selected codecs and shared browser/Capacitor acquisition checked. Product-specific firmware and proprietary extensions need acceptance.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Bluetooth** · Use Web Bluetooth on HTTPS or localhost from a button, or inject a compatible adapter.
+
+Call from a Connect button in a browser with Web Bluetooth. Pass the signed-in user ID and select a strap that exposes Heart Rate Measurement.
 
 ~~~js
-import { standardBleDevice } from "health-codec/api/local/standard-ble"
-import { heartRateDevice } from "health-codec/api/local/heart-rate"
+import { createHealthApi } from 'health-codec/api';
+import { heartRateDevice } from 'health-codec/api/local/heart-rate';
+
+const sensor = heartRateDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {
+    targetUserId,
+    connectionId: crypto.randomUUID(),
+  });
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `heartRateDevice` |
+| --- | --- |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+To receive batches of 100 samples for up to ten seconds, use this version with numeric data.
+
+~~~js
+const recording = device.record('heartRate', {
+  batchSize: 100,
+  onBatch(batch) {
+    console.log(batch);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>standardBleDevice · health-codec/api/local/standard-ble</summary>
+
+**Bluetooth** · Use Web Bluetooth on HTTPS or localhost from a button, or inject a compatible adapter.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Include `targetUserId`, `connectionId` in `setup` (`StandardBleSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { standardBleDevice } from 'health-codec/api/local/standard-ble';
+
+const sensor = standardBleDevice(mapping);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `standardBleDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `readAttribute`, `requestRecords`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Integration ID: `bluetooth-standard`. [Full guide](../../../STANDARD-BLE.md). [Machine-readable routes](integration.json).
+Integration ID: `bluetooth-standard`. [Full guide](../../../docs/sensors/STANDARD-BLE.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |

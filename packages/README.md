@@ -1,6 +1,6 @@
 # Distributions
 
-[Home](../README.md) · [Driver directory](health-codec/src/integrations/README.md) · [Backend requirements](health-codec/BACKENDS.md)
+[Home](../README.md) · [Driver directory](health-codec/src/integrations/README.md) · [Backend requirements](health-codec/docs/start/BACKENDS.md)
 
 Each folder is a private npm package. Use Node 22.18 or newer. This checkout includes the built JavaScript and TypeScript declarations. Run `npm run release:local` at the repository root to create one archive per package and a manifest of sizes and integrity hashes in `release/`.
 
@@ -34,4 +34,4 @@ For a Node acquisition host, install the core and host together.
 npm install ../health-codec/release/health-codec-0.1.0.tgz ../health-codec/release/health-codec-node-0.1.0.tgz
 ~~~
 
-Choose a [recipe](health-codec/RECIPES.md) and follow the driver README for the native libraries, permissions or account scopes it needs. Native projects ship source and require their platform toolchain. Watch builds and vendor SDKs stay separate. The archives are local build outputs. No registry account is required.
+Choose a [recipe](health-codec/docs/start/RECIPES.md) and follow the driver README for the native libraries, permissions or account scopes it needs. Native projects ship source and require their platform toolchain. Watch builds and vendor SDKs stay separate. The archives are local build outputs. No registry account is required.

@@ -3,7 +3,7 @@
   "id": "brainproducts",
   "name": "Brain Products / BrainVision RDA",
   "kind": "integration",
-  "guide": "../../../BRAINPRODUCTS.md",
+  "guide": "../../../docs/eeg/BRAINPRODUCTS.md",
   "routes": [
     {
       "kind": "codec",
@@ -37,7 +37,9 @@
     {
       "name": "brainProductsDevice",
       "source": "device.ts",
-      "import": "health-codec/local/brainproducts"
+      "import": "health-codec/local/brainproducts",
+      "example": {"args": ["options"], "start": "{}", "read": "getEeg()"},
+      "usage": {"inputs":{"options":"{ source }"},"reads":["getEeg()","getEvents()"],"streams":["eeg","events"],"api":["connection","stats"],"connection":["read","metadata","stats","close"]}
     }
   ]
 }

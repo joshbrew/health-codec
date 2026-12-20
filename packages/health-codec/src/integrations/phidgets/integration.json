@@ -3,7 +3,7 @@
   "id": "phidgets",
   "name": "Phidgets load-cell/analog/motion SDK channels",
   "kind": "integration",
-  "guide": "../../../PHIDGETS.md",
+  "guide": "../../../docs/sensors/PHIDGETS.md",
   "routes": [
     {
       "kind": "native",
@@ -43,7 +43,9 @@
     {
       "name": "phidgetDevice",
       "source": "device.ts",
-      "import": "health-codec/local/phidgets"
+      "import": "health-codec/local/phidgets",
+      "example": {"args": ["kind", "mapping", "input"], "start": "{}"},
+      "usage": {"inputs":{"kind":"PhidgetKind","mapping":"PhidgetMapping","input":"{ profile, source, connection, address, configuration }"},"streams":"selected","api":["connection","stats"],"connection":["read","metadata","nativeChannel","nativeSdk","nativeTransport","stats","lastNativeError","close"],"reads":"selected"}
     }
   ]
 }

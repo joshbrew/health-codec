@@ -3,7 +3,7 @@
   "id": "honor",
   "name": "HONOR Health Kit",
   "kind": "integration",
-  "guide": "../../../HONOR.md",
+  "guide": "../../../docs/wearables/HONOR.md",
   "routes": [
     {
       "kind": "cloud",
@@ -16,10 +16,10 @@
         "cloud/auth.ts",
         "cloud/provider.ts",
         "account-source.json",
-        "../../../HONOR-ACCOUNT.md",
+        "../../../docs/wearables/HONOR-ACCOUNT.md",
         "cloud/records.ts",
         "final-source.json",
-        "../../../HONOR-FINAL.md"
+        "../../../docs/wearables/HONOR-FINAL.md"
       ],
       "entrypoints": [
         "health-codec/cloud/honor",
@@ -31,7 +31,7 @@
       "status": "Reviewed native SDK1.1.0.300/app17.5.0.302+/Android8+phone-tablet/mainland-China and enterprise signed-app gates;realtime contracts recorded. Native acquisition backend not shipped or claimed.",
       "sources": [
         "final-source.json",
-        "../../../HONOR-FINAL.md"
+        "../../../docs/wearables/HONOR-FINAL.md"
       ],
       "entrypoints": []
     },
@@ -40,7 +40,7 @@
       "status": "No authoritative HONOR publisher/type sharing matrix established;canonical stores only for actually present authorized provenance. No unsupported brand wrapper.",
       "sources": [
         "final-source.json",
-        "../../../HONOR-FINAL.md"
+        "../../../docs/wearables/HONOR-FINAL.md"
       ],
       "entrypoints": []
     },
@@ -49,7 +49,7 @@
       "status": "Account archive schema remains unestablished;no guessed native CSV/JSON parser.",
       "sources": [
         "final-source.json",
-        "../../../HONOR-FINAL.md"
+        "../../../docs/wearables/HONOR-FINAL.md"
       ],
       "entrypoints": []
     }
@@ -68,7 +68,9 @@
     {
       "name": "honorDevice",
       "source": "device.ts",
-      "import": "health-codec/cloud/honor"
+      "import": "health-codec/cloud/honor",
+      "example": {"args": ["client"], "read": "getHeartRate(request)"},
+      "usage": {"query":"HonorTimeRange { fromMs, toMs }","reads":["getHeartRate(request)","getSleep(request)","getSteps(request)","getGlucose(request)","getBloodPressure(request)","getOxygenSaturation(request)","getWeight(request)","getBodyComposition(request)","getTemperature(request)","getActivity(request)"],"api":["sampleSets","statistics","sampleRecords","statisticRecords","healthRecords","sportRecords"]}
     }
   ]
 }

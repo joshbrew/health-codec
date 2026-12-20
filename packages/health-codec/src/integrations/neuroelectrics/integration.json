@@ -3,7 +3,7 @@
   "id": "neuroelectrics",
   "name": "Neuroelectrics Enobio / Starstim EASY,NEDF,NIC TCP and LSL",
   "kind": "integration",
-  "guide": "../../../NEUROELECTRICS-AUDIT.md",
+  "guide": "../../../docs/eeg/NEUROELECTRICS-AUDIT.md",
   "routes": [
     {
       "kind": "file",
@@ -136,37 +136,51 @@
     {
       "name": "neuroelectricsDevice",
       "source": "device.ts",
-      "import": "health-codec/local/neuroelectrics"
+      "import": "health-codec/local/neuroelectrics",
+      "example": {"args": ["layout", "options"], "start": "setup", "read": "getEeg()"},
+      "usage": {"inputs":{"layout":"NeuroelectricsLayout { eeg }"},"reads":["getEeg()","getEvents()"],"streams":["eeg","events"],"api":["readEasy","readInfo","eeg","motion","events"]}
     },
     {
       "name": "neuroelectricsTcpSourceDevice",
       "source": "tcp/device.ts",
-      "import": "health-codec/local/neuroelectrics/tcp"
+      "import": "health-codec/local/neuroelectrics/tcp",
+      "example": {"args": ["input", "options"], "start": "setup", "read": "getEeg()"},
+      "usage": {"inputs":{"input":"NeuroelectricsTcpLayout { eeg, markers, sampleRateHz }"},"streams":["eeg"],"api":["connection","stats"],"connection":["read","stats","close"]}
     },
     {
       "name": "neuroelectricsTcpDevice",
       "source": "../../../../health-codec-node/src/integrations/neuroelectrics/tcp.mjs",
-      "import": "health-codec-node/neuroelectrics/tcp"
+      "import": "health-codec-node/neuroelectrics/tcp",
+      "example": {"args": ["layout", "options"], "start": "{}", "read": "getEeg()"},
+      "usage": {"inputs":{"layout":"NeuroelectricsTcpLayout { eeg, markers, sampleRateHz }","options":"NeuroelectricsTcpNativeOptions { host, port, source }"},"streams":["eeg"],"api":["connection","stats"],"connection":["read","stats","close"]}
     },
     {
       "name": "neuroelectricsLslSourceDevice",
       "source": "lsl/device.ts",
-      "import": "health-codec/local/neuroelectrics/lsl"
+      "import": "health-codec/local/neuroelectrics/lsl",
+      "example": {"args": ["input", "options"], "start": "setup"},
+      "usage": {"inputs":{"input":"NeuroelectricsLslConfig { uid, sourceId, channels, kind, unit }","options":"NeuroelectricsLslOptions"},"streams":"selected","api":["connection","stats"],"connection":["read","close"],"reads":"selected"}
     },
     {
       "name": "neuroelectricsLslDevice",
       "source": "../../../../health-codec-node/src/integrations/neuroelectrics/lsl.mjs",
-      "import": "health-codec-node/neuroelectrics/lsl"
+      "import": "health-codec-node/neuroelectrics/lsl",
+      "example": {"args": ["config", "options"], "start": "{}"},
+      "usage": {"inputs":{"config":"NeuroelectricsLslConfig { uid, sourceId, channels, kind, unit }","options":"NeuroelectricsLslNativeOptions { source, libraryPath }"},"streams":"selected","api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"reads":"selected"}
     },
     {
       "name": "neuroelectricsNedfDevice",
       "source": "nedf/device.ts",
-      "import": "health-codec/files/neuroelectrics-nedf"
+      "import": "health-codec/files/neuroelectrics-nedf",
+      "example": {"args": ["settings"], "start": "setup", "read": "getEeg()"},
+      "usage": {"inputs":{"settings":"{ source }"},"reads":["getEeg()","getEvents()"],"streams":["eeg","events"],"api":["connection","stats"],"connection":["metadata","headerBytes","read","close"]}
     },
     {
       "name": "neuroelectricsNedfFileDevice",
       "source": "../../../../health-codec-node/src/integrations/neuroelectrics/nedf.mjs",
-      "import": "health-codec-node/neuroelectrics/nedf"
+      "import": "health-codec-node/neuroelectrics/nedf",
+      "example": {"args": ["options"], "start": "{}", "read": "getEeg()"},
+      "usage": {"inputs":{"options":"NeuroelectricsNedfFileOptions { source, path }"},"reads":["getEeg()","getEvents()"],"streams":["eeg","events"],"api":["connection","stats"],"connection":["metadata","headerBytes","read","close"]}
     }
   ]
 }

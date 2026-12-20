@@ -22,7 +22,7 @@ assert.equal(run.status, 0, run.stderr);
 const ref = JSON.parse(run.stdout),
   pin = JSON.parse(
     await readFile(
-      new URL("../datex-step1-audit.json", import.meta.url),
+      new URL("../evidence/audits/datex-step1-audit.json", import.meta.url),
       "utf8",
     ),
   ).sources.find((s) => s.url.endsWith("/headers.py"));

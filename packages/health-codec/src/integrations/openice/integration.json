@@ -3,7 +3,7 @@
   "id": "openice",
   "name": "OpenICE / read-only DDS device gateways",
   "kind": "integration",
-  "guide": "../../../OPENICE.md",
+  "guide": "../../../docs/clinical/OPENICE.md",
   "routes": [
     {
       "kind": "codec",
@@ -53,12 +53,16 @@
     {
       "name": "openIceDevice",
       "source": "device.ts",
-      "import": "health-codec/clinical/openice"
+      "import": "health-codec/clinical/openice",
+      "example": {"args": ["options"], "start": "setup"},
+      "usage": {"inputs":{"options":"{ readers }"},"streams":"selected","api":["connection"],"reads":"selected"}
     },
     {
       "name": "openIceDevice",
       "source": "../../../../health-codec-node/src/integrations/openice/device.mjs",
-      "import": "health-codec-node/openice"
+      "import": "health-codec-node/openice",
+      "example": {"args": ["options"], "start": "setup", "fields": ["pythonPath", "domainId", "partitions", "uniqueDeviceIdentifier"]},
+      "usage": {"inputs":{"options":"{ readers }"},"streams":"selected","api":["connection"],"reads":"selected"}
     }
   ]
 }

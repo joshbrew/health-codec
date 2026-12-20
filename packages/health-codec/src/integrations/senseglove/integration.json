@@ -3,7 +3,7 @@
   "id": "senseglove",
   "name": "SenseGlove SGCore native gloves",
   "kind": "integration",
-  "guide": "../../../SENSEGLOVE.md",
+  "guide": "../../../docs/haptics/SENSEGLOVE.md",
   "routes": [
     {
       "kind": "native",
@@ -44,7 +44,9 @@
     {
       "name": "senseGloveDevice",
       "source": "device.ts",
-      "import": "health-codec/local/senseglove"
+      "import": "health-codec/local/senseglove",
+      "example": {"args": ["options"], "start": "setup", "fields": ["deviceId", "hand"], "read": "getProfile()"},
+      "usage": {"inputs":{"options":"SenseGloveOptions { host, model }"},"reads":["getProfile()","getDevices()","getActivity()"],"streams":["activity"],"needsRequest":true,"commands":["output(input)","stop","calibration(input)","sensorMode(input)"],"api":["connection"],"connection":["close","read","output","stop","devices","calibration","sensorMode"]}
     }
   ]
 }

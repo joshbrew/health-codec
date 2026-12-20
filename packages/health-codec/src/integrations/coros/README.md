@@ -2,21 +2,81 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../COROS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/COROS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Authorized COROS MCP read client**
 
 Typed read client implemented. Live OAuth, account entitlements and device data acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/wearables/COROS.md) for grants and query limits. Supply the query for `getSleep` as `request`.
+
+Pass `rpc` in `clientOptions`.
 
 ~~~js
-import { corosDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { corosDevice } from 'health-codec/api/sources/coros';
+import { createCorosClient } from 'health-codec/cloud/coros';
+
+const client = createCorosClient(clientOptions);
+const sensor = corosDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getSleep(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `corosDevice` |
+| --- | --- |
+| Read once | `getSleep()`, `getHrv()`, `getHeartRate()`, `getActivity()`, `getProfile()`, `getDevices()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `call`, `listTools`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  sleep: undefined,
+  hrv: undefined,
+});
+
+console.log(batch.results.sleep);
+console.log(batch.results.hrv);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `coros`. [Full guide](../../../COROS.md). [Machine-readable routes](integration.json).
+Integration ID: `coros`. [Full guide](../../../docs/wearables/COROS.md). [Machine-readable routes](integration.json).
 
 - cloud: MCP read client implemented; live OAuth/account validation pending. Sources: [cloud/client.ts](cloud/client.ts), [cloud/tools.ts](cloud/tools.ts), [device.ts](device.ts). Imports: `health-codec/cloud/coros`, `health-codec/api/sources`.
 
@@ -32,7 +92,7 @@ Independent typed read integration for COROS's official OAuth/MCP service. This 
 
 ```ts
 import { createCorosHttpClient } from 'health-codec/cloud/coros';
-import { corosDevice } from 'health-codec/api/sources';
+import { corosDevice } from 'health-codec/api/sources/coros';
 
 const watch = await createHealthApi({
   watch: corosDevice(
@@ -89,4 +149,4 @@ Public OAuth endpoints are fixed per selected region: `/connect/register`, `/oau
 
 [Official COROS MCP repository](https://github.com/coroslab/COROS-MCP), [tool guide](https://github.com/coroslab/COROS-MCP/blob/main/docs/en/tools.md), [setup and regional endpoints](https://github.com/coroslab/COROS-MCP/blob/main/docs/en/getting-started.md), [official OAuth helper reference](https://github.com/coroslab/COROS-MCP/blob/main/skill/coros_mcp_login_gateway/scripts/coros_mcp_login.py), [self-service access](https://support.coros.com/hc/en-us/articles/53181619102996-Build-on-COROS-MCP), [Partner REST access](https://support.coros.com/hc/en-us/articles/53181766856724-Partner-API-Access), and [MCP 2025-06-18 transport specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports).
 
-Reviewed 2026-10-22. [Machine-readable coverage](../../../coros-coverage.json) records tools, source hashes and exclusions. Focused synthetic JSON/SSE/session/OAuth/type and loopback checks are used; no live login/token/watch or account data was used. No upstream skill instructions were executed; its public source was reference material for the protocol only.
+Reviewed 2026-10-22. [Machine-readable coverage](../../../evidence/coverage/coros-coverage.json) records tools, source hashes and exclusions. Focused synthetic JSON/SSE/session/OAuth/type and loopback checks are used; no live login/token/watch or account data was used. No upstream skill instructions were executed; its public source was reference material for the protocol only.

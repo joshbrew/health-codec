@@ -8,7 +8,7 @@ if(process.argv.includes('--bundles')){
  }
  if(process.env.HEALTH_CODEC_HAPLY_MONITOR_BUNDLE_EVIDENCE)await writeFile(process.env.HEALTH_CODEC_HAPLY_MONITOR_BUNDLE_EVIDENCE,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
 }else{
- const a=await read('packages/health-codec/haply-audit.json');assert.equal(a.completedSteps,4);assert.equal(a.deviceBaselineComplete,true);assert.equal(a.stage3.readOnly,true);
+ const a=await read('packages/health-codec/evidence/audits/haply-audit.json');assert.equal(a.completedSteps,4);assert.equal(a.deviceBaselineComplete,true);assert.equal(a.stage3.readOnly,true);
  assert.equal(a.stage3.validation.focusedTests,52);assert.equal(a.stage3.validation.monitorTests,31);assert.equal(a.stage3.validation.browser.moduleWorker,true);assert.equal(a.stage3.validation.installed.optionalBackendsInstalled,false);
  for(const [p,h]of Object.entries(a.runtimeContractHashes))assert.equal(createHash('sha256').update(await readFile(new URL(p,root))).digest('hex'),h,p);
  for(const p of a.implementationRefs)await stat(new URL(p,root));

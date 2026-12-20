@@ -14,8 +14,8 @@ const core = new URL("../", import.meta.url),
   workspace = new URL("../../", core),
   read = async (base, path) =>
     JSON.parse(await readFile(new URL(path, base), "utf8"));
-const audit = await read(core, "heartmath-step1-audit.json"),
-  sourceAudit = await read(core, "heartmath-source-audit.json"),
+const audit = await read(core, "evidence/audits/heartmath-step1-audit.json"),
+  sourceAudit = await read(core, "evidence/audits/heartmath-source-audit.json"),
   pkg = await read(core, "package.json"),
   manifest = await read(core, "src/integrations/heartmath/integration.json"),
   catalog = await read(core, "integration-catalog.json");
@@ -36,7 +36,7 @@ assert.equal(sourceAudit.adapterImplemented, false);
 assert.equal(sourceAudit.historicalRecord, true);
 assert.equal(
   sourceAudit.initialImplementationRef,
-  "heartmath-step1-audit.json",
+  "evidence/audits/heartmath-step1-audit.json",
 );
 const entry = pkg.exports["./files/heartmath-emdb"];
 assert.ok(entry.types && entry.import);
@@ -102,12 +102,12 @@ if (process.argv.includes("--sources")) {
   columns = nativeColumns.length;
   assert.match(texts["hrv.r"], /labels=c\("big","little"\)/);
 }
-const databaseAudit = await read(core, "heartmath-step2-audit.json"),
+const databaseAudit = await read(core, "evidence/audits/heartmath-step2-audit.json"),
   nodeCore = new URL("../health-codec-node/", core),
   nodePackage = await read(nodeCore, "package.json");
 assert.equal(
   sourceAudit.currentImplementationRef,
-  "heartmath-final-audit.json",
+  "evidence/audits/heartmath-final-audit.json",
 );
 assert.equal(
   databaseAudit.status,
@@ -177,7 +177,7 @@ assert.ok(
 );
 for (const path of databaseAudit.implementationRefs)
   assert.ok((await stat(new URL(path, workspace))).isFile(), path);
-const final = await read(core, "heartmath-final-audit.json");
+const final = await read(core, "evidence/audits/heartmath-final-audit.json");
 assert.equal(final.completedSteps, 3);
 assert.equal(final.totalSteps, 3);
 assert.equal(final.targetStatus, "partial_gated");
@@ -234,7 +234,7 @@ for (const source of final.implementationHashes)
   );
 for (const path of final.implementationRefs)
   assert.ok((await stat(new URL(path, workspace))).isFile(), path);
-for (const path of [final.guide, "heartmath-final-audit.json"])
+for (const path of [final.guide, "evidence/audits/heartmath-final-audit.json"])
   assert.ok(pkg.files.includes(path), path);
 let mirrors = 0;
 if (process.argv.includes("--work-state")) {

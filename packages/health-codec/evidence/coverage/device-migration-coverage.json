@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-10-21",
+  "principle": "Independent implementation informed by protocol facts; no old runtime, bundled third-party SDK, vendor binary or device-decoder implementation imported.",
+  "validation": {
+    "javascriptTests": 370,
+    "newTests": 53,
+    "existingTests": 317,
+    "nativeSmokeTests": 3,
+    "android": "Medium_Phone_API_37.0 emulator-5554, Android17/API37; real WebView -> new binding -> community native plugin pre-initialization boundary, plus unchanged health-store/watch bridge smoke tests",
+    "nativeVersions": {
+      "capacitor": "8.5.3",
+      "communityBluetoothLe": "8.3.0"
+    },
+    "typechecks": [
+      "base declarations",
+      "public subpath consumer",
+      "actual optional native plugin binding"
+    ],
+    "replay": "examples/devices.mjs synthetic-only",
+    "physicalHardware": false,
+    "iosCompiled": false,
+    "packaging": {
+      "baseFiles": 158,
+      "nativeBindingFiles": 4,
+      "publicWorkerAndGuidesIncluded": true,
+      "buildArtifactsAndDependenciesExcluded": true,
+      "published": false
+    }
+  },
+  "profiles": [
+    {
+      "id": "nrf5x",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [
+        "eeg",
+        "ppg",
+        "imu",
+        "eeg2",
+        "environment"
+      ],
+      "serial": {
+        "baudRate": 115200,
+        "framing": "nrf5x"
+      },
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "nrf5x-singleended",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [
+        "eeg",
+        "ppg",
+        "imu",
+        "eeg2",
+        "environment"
+      ],
+      "serial": {
+        "baudRate": 115200,
+        "framing": "nrf5x"
+      },
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "freeeeg16",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [
+        "data"
+      ],
+      "serial": {
+        "baudRate": 115200,
+        "framing": "freeeeg16"
+      },
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "freeeeg32",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [],
+      "serial": {
+        "baudRate": 921600,
+        "framing": "freeeeg32"
+      },
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "freeeeg32-optical",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [],
+      "serial": {
+        "baudRate": 1000000,
+        "framing": "freeeeg32"
+      },
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "freeeeg128",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [],
+      "serial": {
+        "baudRate": 921600,
+        "framing": "freeeeg128"
+      },
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "hegduino",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [
+        "data"
+      ],
+      "serial": {
+        "baudRate": 115200,
+        "framing": "line"
+      },
+      "statusReads": {
+        "deviceId": {
+          "service": "6e400004-b5a3-f393-e0a9-e50e24dcca9e",
+          "characteristic": "6e400005-b5a3-f393-e0a9-e50e24dcca9e"
+        },
+        "hardwareVersion": {
+          "service": "6e400004-b5a3-f393-e0a9-e50e24dcca9e",
+          "characteristic": "6e400007-b5a3-f393-e0a9-e50e24dcca9e"
+        }
+      },
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "hegduino-v1",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [
+        "data"
+      ],
+      "serial": {
+        "baudRate": 115200,
+        "framing": "line"
+      },
+      "statusReads": {
+        "deviceId": {
+          "service": "6e400004-b5a3-f393-e0a9-e50e24dcca9e",
+          "characteristic": "6e400005-b5a3-f393-e0a9-e50e24dcca9e"
+        },
+        "hardwareVersion": {
+          "service": "6e400004-b5a3-f393-e0a9-e50e24dcca9e",
+          "characteristic": "6e400007-b5a3-f393-e0a9-e50e24dcca9e"
+        }
+      },
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "cyton",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [],
+      "serial": {
+        "baudRate": 115200,
+        "framing": "cyton"
+      },
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "cyton-daisy",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [],
+      "serial": {
+        "baudRate": 115200,
+        "framing": "cyton"
+      },
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "cognixion-one",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [
+        "data"
+      ],
+      "serial": {
+        "baudRate": 115200,
+        "framing": "cyton"
+      },
+      "statusReads": {
+        "controlResponse": {
+          "service": "82e12914-9afa-4648-bd1b-8e2b3dc6daaf",
+          "characteristic": "82e12916-9afa-4648-bd1b-8e2b3dc6daaf"
+        }
+      },
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "statechanger",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [
+        "data"
+      ],
+      "serial": {
+        "baudRate": 115200,
+        "framing": "line"
+      },
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "peanut",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [],
+      "serial": {
+        "baudRate": 38400,
+        "framing": "peanut-code3"
+      },
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "blueberry",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [
+        "data"
+      ],
+      "serial": null,
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "blueberry2",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [
+        "long",
+        "short"
+      ],
+      "serial": null,
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "espruino",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [
+        "data"
+      ],
+      "serial": null,
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "muse",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [
+        "eeg0",
+        "eeg1",
+        "eeg2",
+        "eeg3",
+        "eeg4",
+        "ppg0",
+        "ppg1",
+        "ppg2",
+        "gyroscope",
+        "accelerometer",
+        "telemetry",
+        "control"
+      ],
+      "serial": null,
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "ganglion",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [
+        "data"
+      ],
+      "serial": null,
+      "statusReads": {},
+      "requiresExplicitSettings": [
+        "ganglionMode"
+      ],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "ads131m08",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [],
+      "serial": null,
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "arduino-ads",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [],
+      "serial": {
+        "baudRate": 115200,
+        "framing": "line"
+      },
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "max3010x",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [],
+      "serial": null,
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "mpu6050",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [],
+      "serial": null,
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    },
+    {
+      "id": "bme280",
+      "implemented": true,
+      "validation": "synthetic protocol and/or acquisition boundary fixtures; physical hardware unverified",
+      "bleStreams": [],
+      "serial": null,
+      "statusReads": {},
+      "requiresExplicitSettings": [],
+      "guide": "docs/sensors/DEVICE-PROFILES.md"
+    }
+  ],
+  "migration": [
+    {
+      "legacyName": "nRF5x custom boards",
+      "profiles": [
+        "nrf5x",
+        "nrf5x-singleended"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "HEGduino",
+      "profiles": [
+        "hegduino",
+        "hegduino-v1"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "Statechanger",
+      "profiles": [
+        "statechanger"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "Blueberry",
+      "profiles": [
+        "blueberry"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "Blueberry2",
+      "profiles": [
+        "blueberry2"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "Cognixion ONE",
+      "profiles": [
+        "cognixion-one"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "FreeEEG16",
+      "profiles": [
+        "freeeeg16"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "FreeEEG32",
+      "profiles": [
+        "freeeeg32",
+        "freeeeg32-optical"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "FreeEEG128",
+      "profiles": [
+        "freeeeg128"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "OpenBCI Cyton / Daisy",
+      "profiles": [
+        "cyton",
+        "cyton-daisy"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "Peanut HEG",
+      "profiles": [
+        "peanut"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "Espruino UART",
+      "profiles": [
+        "espruino"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "MAX3010x",
+      "profiles": [
+        "max3010x"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "ADS131M08",
+      "profiles": [
+        "ads131m08",
+        "arduino-ads"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "MPU6050",
+      "profiles": [
+        "mpu6050"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "BME280",
+      "profiles": [
+        "bme280"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "Muse third-party driver",
+      "profiles": [
+        "muse"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    },
+    {
+      "legacyName": "Ganglion third-party driver",
+      "profiles": [
+        "ganglion"
+      ],
+      "status": "independently-implemented-hardware-unverified"
+    }
+  ],
+  "remainingLimits": [
+    "Peanut outer firmware envelope/checksum not established by the old source; only explicit AA AA/fixed-code protocol3 contract is implemented",
+    "Cognixion signedness/calibration must be selected from real firmware; default preserves unsigned storage",
+    "nRF/FreeEEG variants with different wire lengths need declared custom framing, not guessing",
+    "Newer undocumented Muse/other firmware families are not inferred from brand names",
+    "No implicit flashing, firmware upload, camera tracking, BLE peripheral/Classic SPP, or mobile USB-serial plugin"
+  ],
+  "benchmarks": {
+    "kind": "Synthetic local Windows Node22.18, owned copies, median of five 5000-packet trials; no physical-device throughput/latency or phone battery claim",
+    "ads8ch9samplesMs": 0.004895,
+    "freeEeg128Ms": 0.069211,
+    "freeEeg128WithFramingMs": 0.079474
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "ultrasound-exporters",
+  "candidate": "openwater-openlifu",
+  "status": "in_progress",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "currentStep": 3,
+  "selectedBaselineComplete": false,
+  "sourceAudit": "packages/health-codec/evidence/audits/openlifu-audit.json",
+  "sourceAuditImplemented": true,
+  "nativeCodecImplemented": true,
+  "commonDeviceImplemented": true,
+  "liveTransportImplemented": true,
+  "fileImporterImplemented": false,
+  "scope": "Priority 9 / ultrasound / Open-LIFU: step 2/3 complete. Demand-driven owned serial/native/common access implements 23 component/query combinations for 21 distinct read opcodes. Setup sends no bytes; requests carry empty payloads and fixed reviewed packet-type/command pairs. Typed component-specific results retain requests,raw responses,native units/bits and host receipt attribution. Awaited callbacks preserve unmatched/unsolicited/ACK packets;ID+command correlation,no retries/fallbacks,whole-query deadlines,abort,cleanup receipts and cross-integration port ownership use the canonical shared lifecycle. Common getTemperature/getProfile mappings retain native .api.connection().query() and concrete .api.port() tools.20 new+17 codec tests,120 shared regressions,strict full build,230 upstream AST/pure-packet request vectors,actual browser worker,authenticated worker HTTP/TCP and offline core-only install pass. No vendor SDK,Python runtime or backend dependency is required by core. Native exports/final audit remain step 3;physical acceptance is priority 1,last.",
+  "increments": [
+    {
+      "id": "source-and-native-observation-codec",
+      "name": "Pinned source,native UART/CRC and typed component observations",
+      "status": "implemented"
+    },
+    {
+      "id": "common-native-readonly-device",
+      "name": "Common/native read-only serial queries and optional worker/gateway",
+      "status": "implemented"
+    },
+    {
+      "id": "native-exports-and-final-resource-audit",
+      "name": "Protocol/session/run/database exports and final resource audit",
+      "status": "in_progress"
+    }
+  ],
+  "source": {
+    "sdkCommit": "85240fce9d9712a5510423ceca77741481758295",
+    "sourceManifestSha256": "daffbd3cc4b9242345778dcd5736d9d17eabe8233488c56f5c66ef8535d79bd1",
+    "packetTypeAndCommandPairsFrom": "Hash-checked pinned SDK call-site AST;pure packet serialization only,no hardware/component modules executed",
+    "hardwareSdkImported": false,
+    "planningRuntimeImported": false,
+    "upstreamSourceBundled": false
+  },
+  "contract": {
+    "components": [
+      "transmitter",
+      "console"
+    ],
+    "componentQueryCombinations": 23,
+    "distinctCommandOpcodes": 21,
+    "fixedEmptyPayloadReadRequests": true,
+    "setupSendsBytes": false,
+    "arbitraryCommandSender": false,
+    "actuation": false,
+    "automaticPolling": false,
+    "backgroundReader": false,
+    "prefetch": false,
+    "retries": false,
+    "automaticFallback": false,
+    "commonFactory": "openLifuDevice",
+    "commonMetrics": [
+      "temperature",
+      "profile"
+    ],
+    "nativeSurface": ".api.connection().query() and .api.connection().api.port()",
+    "componentOutputHints": true,
+    "allQueryOutputsNonNever": true,
+    "queryCorrelation": [
+      "id",
+      "command"
+    ],
+    "responseAddressEchoRequired": false,
+    "ackCompletesQuery": false,
+    "unmatchedCallbackAwaited": true,
+    "defaultUnmatchedPacketBudget": 64,
+    "maxUnmatchedPacketBudget": 4096,
+    "packetIdRange": [
+      1,
+      65534
+    ],
+    "wholeQueryDeadlineIncludes": [
+      "write",
+      "unmatched packets",
+      "awaited callbacks"
+    ],
+    "defaultTimeoutMs": 15000,
+    "maxTimeoutMs": 300000,
+    "defaultCloseTimeoutMs": 2000,
+    "maxCloseTimeoutMs": 30000,
+    "defaultMaxChunkBytes": 65536,
+    "maxChunkBytes": 1048576,
+    "defaultMaxPayloadBytes": 4096,
+    "maxPayloadBytes": 4096,
+    "sharedOwnerAndQuarantine": true,
+    "nativePortToolsPreserved": true,
+    "hostSourcePinned": true,
+    "nativeClocksInvented": false,
+    "nativeAcquisitionStopped": false,
+    "closeReleasesScratch": true
+  },
+  "validation": {
+    "newSessionTests": 20,
+    "originalCodecTests": 17,
+    "totalFocusedTests": 37,
+    "sharedRegressions": 120,
+    "skipped": 0,
+    "fullBuildAndStrictHints": true,
+    "querySourceReference": {
+      "sourceCommit": "85240fce9d9712a5510423ceca77741481758295",
+      "sourceAstPairs": 23,
+      "queryVectors": 230,
+      "exactBytes": 2760,
+      "pureUpstreamPacketClassExecuted": true,
+      "independentBinasciiCrc": true,
+      "hardwareSdkImported": false,
+      "physicalHardware": false
+    },
+    "actualBrowserWorker": {
+      "demandDrivenNativeQueries": true,
+      "awaitedCallbacks": true,
+      "commonTemperature": true,
+      "nativePortPreserved": true,
+      "typedRawBytes": true,
+      "unroundedFloat": true,
+      "cleanClose": true,
+      "deviceOpened": false,
+      "optionalBackends": 0,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58",
+      "physicalNeon": false
+    },
+    "authenticatedGateway": {
+      "authenticatedWorkerHttp": true,
+      "actualTcp": true,
+      "hostOwnerAndEndpointPinned": true,
+      "demandDrivenReadQueries": 2,
+      "typedRawPackets": true,
+      "unsupportedPpg": true,
+      "unregisteredControlForbidden": true,
+      "cleanWorkerClose": true,
+      "physicalHardware": false,
+      "nativeSerialHardware": false
+    },
+    "isolatedCoreInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "demandDrivenNativeQueries": true,
+        "awaitedCallbacks": true,
+        "commonTemperature": true,
+        "nativePortPreserved": true,
+        "typedRawBytes": true,
+        "unroundedFloat": true,
+        "cleanClose": true,
+        "deviceOpened": false,
+        "optionalBackends": 0
+      }
+    },
+    "selectedCodecBundle": {
+      "bytes": 13554,
+      "contributingModules": 1,
+      "otherDeviceProfiles": false,
+      "deviceIo": false,
+      "optionalBackends": 0
+    },
+    "selectedAccessBundle": {
+      "bytes": 40995,
+      "contributingModules": 3,
+      "modules": [
+        "dist/local/ports.js",
+        "dist/local/byte-session.js",
+        "dist/local/openlifu.js"
+      ],
+      "otherDeviceProfiles": false,
+      "optionalBackends": 0,
+      "automaticPortSelection": false
+    },
+    "newRuntimeDependencies": 0,
+    "optionalBackendsInstalled": 0,
+    "physicalHardware": false
+  },
+  "implementationRefs": [
+    "packages/health-codec/docs/imaging/OPENLIFU.md",
+    "packages/health-codec/evidence/audits/openlifu-audit.json",
+    "packages/health-codec/src/local/openlifu.ts",
+    "packages/health-codec/src/integrations/openlifu/integration.json",
+    "packages/health-codec/src/integrations/openlifu/README.md",
+    "packages/health-codec/src/integrations/openlifu/NOTICE.md",
+    "packages/health-codec/src/integrations/openlifu/source.json",
+    "packages/health-codec/src/integrations/openlifu/types.ts",
+    "packages/health-codec/src/integrations/openlifu/codec.ts",
+    "packages/health-codec/src/integrations/openlifu/telemetry.ts",
+    "packages/health-codec/tests/openlifu.test.mjs",
+    "packages/health-codec/tests/consumer-openlifu.ts",
+    "packages/health-codec/tests/openlifu-proof.mjs",
+    "packages/health-codec/tests/openlifu-installed.mjs",
+    "packages/health-codec/scripts/reference-openlifu.py",
+    "packages/health-codec/scripts/check-openlifu-reference.mjs",
+    "packages/health-codec/scripts/check-openlifu-browser.mjs",
+    "packages/health-codec/scripts/check-openlifu-package.mjs",
+    "packages/health-codec/scripts/check-openlifu-bundle.mjs",
+    "packages/health-codec/scripts/check-openlifu.mjs",
+    "packages/health-codec/docs/imaging/OPENLIFU-SERIAL.md",
+    "packages/health-codec/evidence/audits/openlifu-step2-audit.json",
+    "packages/health-codec/src/integrations/openlifu/queries.ts",
+    "packages/health-codec/src/integrations/openlifu/client.ts",
+    "packages/health-codec/src/integrations/openlifu/device.ts",
+    "packages/health-codec/src/local/byte-session.ts",
+    "packages/health-codec/tests/openlifu-session.test.mjs",
+    "packages/health-codec/tests/openlifu-session-fixture.mjs",
+    "packages/health-codec/tests/openlifu-session-proof.mjs",
+    "packages/health-codec/tests/openlifu-session-installed.mjs",
+    "packages/health-codec/scripts/reference-openlifu-queries.py",
+    "packages/health-codec/scripts/check-openlifu-query-reference.mjs",
+    "packages/health-codec/scripts/check-openlifu-session-browser.mjs",
+    "packages/health-codec/scripts/check-openlifu-session-http.mjs",
+    "packages/health-codec/scripts/check-openlifu-session-package.mjs",
+    "packages/health-codec/scripts/check-openlifu-access-bundle.mjs",
+    "packages/health-codec/scripts/check-openlifu-session.mjs",
+    "packages/health-codec-node/examples/openlifu-devices.mjs",
+    "packages/health-codec-node/tests/openlifu-server-fixture.mjs",
+    "packages/health-codec-node/tests/openlifu-http-proof.mjs"
+  ],
+  "remaining": [
+    "Step 3:native protocol/session/run/database JSON/log imports and exact binary-reference boundaries,then final model/resource/package audit.",
+    "Other configuration/register/actuation commands remain unimplemented. No acoustic transmit/arm,power/preset changes,calibration,reset/DFU or automatic acquisition start/stop.",
+    "Physical USB/UART,firmware/module routing,sustained throughput and operator/site acceptance remain priority 1,last. External serial gateways are host-authorized transports,not assumed firmware TCP support."
+  ],
+  "next": "Remain on priority 9 / ultrasound / Open-LIFU for step 3:native exports and final resource audit. Other 16 candidates remain queued/access-gated."
+}

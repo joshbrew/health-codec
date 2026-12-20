@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "heartmath-step1",
+  "reviewedAt": "2026-10-31",
+  "status": "implemented-selected-native-record-route",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "sourceAudit": "evidence/audits/heartmath-source-audit.json",
+  "route": {
+    "entry": "health-codec/files/heartmath-emdb",
+    "factory": "emWaveSessionDevice",
+    "kind": "codec",
+    "databaseVersion": 9,
+    "columns": 35,
+    "numericTracks": 7,
+    "opaqueTracks": 4,
+    "access": "Trusted observed version/native PrimaryData row and exact host session/client pins. All35columns/types/nulls/byte order verified;no SQLite bytes or current vendor JSON/XML parsed.",
+    "data": "All24native scalar columns and11numeric/opaque tracks;owned original bytes and signed32/unsigned16 words;null/empty/scalar0/opaque Unicode/BigInt preserved. Live versus Sampled IBI remains distinct.",
+    "clock": "Independent field index domains scoped by user/connection/device/native client/session. Unknown units/rates explicit;no UTC/resampling/beat-time synthesis/EP scaling or proprietary algorithm.",
+    "resourceOwner": "Existing canonical generic owned-input and pull owner;bounded memory/Blob/range sessions,optional one bulk host callback,no new backend/poller/history.",
+    "commonGetters": [
+      "getHrv",
+      "getPpg only when explicitly selected and Pulse is nonnull"
+    ],
+    "nativeTools": ".api.connection().metadata/read/readBytes/close",
+    "acceptance": "Original synthetic records,actual Blob browser worker and independent Python words only;not actual vendor database/current format/physical device support."
+  },
+  "validation": {
+    "newCoreChecks": 16,
+    "affectedFileRegressionChecks": 35,
+    "actualBrowserWorkerChecks": 1,
+    "independentPythonChecks": 1,
+    "totalFocusedChecks": 53,
+    "strictCoreHints": true,
+    "strictNodeHints": true,
+    "sourceAudit": "separate",
+    "vendorCodeExecuted": false,
+    "vendorDatabase": false,
+    "sqliteEngineLoaded": false,
+    "physicalHardware": false,
+    "optionalBackendsInstalled": 0
+  },
+  "browserProof": {
+    "actualModuleWorker": true,
+    "physicalHardware": false,
+    "vendorDatabase": false,
+    "optionalBackendsInstalled": 0,
+    "results": {
+      "0": {
+        "live": [
+          800,
+          0,
+          -1,
+          2147483647,
+          -2147483648
+        ],
+        "pulse": [
+          0,
+          1,
+          65535,
+          42,
+          7
+        ],
+        "flags": [
+          0,
+          -1
+        ],
+        "ep": [
+          12345,
+          -2
+        ],
+        "unit": null,
+        "rate": null,
+        "independentClocks": true,
+        "unicode": "Zoë 東京",
+        "nativeId": "9007199254740993",
+        "done": true,
+        "closes": 1
+      },
+      "1": {
+        "live": [
+          800,
+          0,
+          -1,
+          2147483647,
+          -2147483648
+        ],
+        "pulse": [
+          0,
+          1,
+          65535,
+          42,
+          7
+        ],
+        "flags": [
+          0,
+          -1
+        ],
+        "ep": [
+          12345,
+          -2
+        ],
+        "unit": null,
+        "rate": null,
+        "independentClocks": true,
+        "unicode": "Zoë 東京",
+        "nativeId": "9007199254740993",
+        "done": true,
+        "closes": 1
+      }
+    },
+    "invalidByteOrderRejected": true,
+    "browserVersion": "156.0.4314.50"
+  },
+  "independentReference": {
+    "independentPythonStruct": true,
+    "byteOrders": 2,
+    "numericTracksPerOrder": 7,
+    "comparedNativeWords": 40,
+    "originalSyntheticVectors": true,
+    "vendorCodeExecuted": false,
+    "physicalHardware": false
+  },
+  "remaining": [
+    "Step2/3 explicit read-only Node database/schema/version/owner extraction and bounded bulk worker HTTP with no mandatory backend download.",
+    "Step3/3 final current-export/native/source/resource audit.",
+    "Current JSON/XML/RR/assessment CSV exact schemas and authorized deidentified references are distinct routes,not inferred from this selected native-record shape.",
+    "Proprietary live sensor/protocol and coherence implementation not available publicly;no generic BLE compatibility claim.",
+    "Physical/current DB/runtime/export/sensor/calibration/rate/clock/loss acceptance priority1,last."
+  ],
+  "implementationRefs": [
+    "docs/biofeedback/HEARTMATH-EMDB.md",
+    "docs/biofeedback/HEARTMATH.md",
+    "docs/biofeedback/HEARTMATH-SOURCE-AUDIT.md",
+    "evidence/audits/heartmath-step1-audit.json",
+    "src/files/heartmath-emdb.ts",
+    "src/files/owned-input.ts",
+    "src/integrations/heartmath/integration.json",
+    "src/integrations/heartmath/README.md",
+    "src/integrations/heartmath/emdb/types.ts",
+    "src/integrations/heartmath/emdb/schema.ts",
+    "src/integrations/heartmath/emdb/reader.ts",
+    "src/integrations/heartmath/emdb/device.ts",
+    "tests/heartmath-emdb.test.mjs",
+    "tests/fixtures/heartmath-emdb.mjs",
+    "tests/consumer-heartmath-emdb.ts",
+    "scripts/check-heartmath-browser.mjs",
+    "scripts/check-heartmath-reference.mjs",
+    "scripts/reference-heartmath-emdb.py",
+    "scripts/check-heartmath-audit.mjs"
+  ]
+}

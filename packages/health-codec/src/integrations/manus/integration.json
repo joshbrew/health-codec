@@ -3,7 +3,7 @@
   "id": "manus",
   "name": "MANUS glove SDK,common data and optional native owner",
   "kind": "integration",
-  "guide": "../../../MANUS.md",
+  "guide": "../../../docs/haptics/MANUS.md",
   "routes": [
     {
       "kind": "codec",
@@ -30,7 +30,7 @@
       "status": "Source stages1–4 complete:optional native owner/stock process gateway,common data/finite commands,validated cleanup ownership,host-pinned server and bounded reserved local/remote admission. Vendor runtime/hardware acceptance remains priority1,last.",
       "sources": [
         "source.json",
-        "../../../MANUS-NATIVE.md",
+        "../../../docs/haptics/MANUS-NATIVE.md",
         "../../../../health-codec-manus/README.md",
         "../../../../health-codec-manus/source.json",
         "../../../../health-codec-manus/src/sdk_backend.cpp",
@@ -38,13 +38,13 @@
         "../../../../health-codec-manus/src/wire.cpp",
         "device.ts",
         "device-types.ts",
-        "../../../MANUS-DEVICE.md",
-        "../../../MANUS-HAPTICS.md",
+        "../../../docs/haptics/MANUS-DEVICE.md",
+        "../../../docs/haptics/MANUS-HAPTICS.md",
         "../../../../health-codec-manus/include/health_codec_manus/haptics.hpp",
         "commands.ts",
         "device-input.ts",
-        "../../../MANUS-COMMANDS.md",
-        "../../../MANUS-GATEWAY.md",
+        "../../../docs/haptics/MANUS-COMMANDS.md",
+        "../../../docs/haptics/MANUS-GATEWAY.md",
         "../../../../health-codec-manus/src/gateway.cpp",
         "../../../../health-codec-manus/src/wire_reader.cpp",
         "../../../../health-codec-manus/src/sdk_gateway.cpp",
@@ -79,7 +79,9 @@
     {
       "name": "manusDevice",
       "import": "health-codec/local/manus",
-      "source": "device.ts"
+      "source": "device.ts",
+      "example": {"args": ["options"], "start": "setup", "fields": ["gloves"], "inputType": "ManusSelection", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"ManusDeviceOptions { host, expectedSdkVersion }"},"reads":["getProfile()","getDevices()","getActivity()"],"streams":["activity"],"commands":["output(input)","stop(input)","outputStatus"],"api":["connection","readNative","stats"]}
     }
   ]
 }

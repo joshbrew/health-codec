@@ -1,4 +1,4 @@
-/** Generated from BIDS 1.11.2; CC BY 4.0 BIDS Contributors. See BIDS.md and LICENSE. Do not edit. */
+/** Generated from BIDS 1.11.2; CC BY 4.0 BIDS Contributors. See docs/files/BIDS.md and LICENSE. Do not edit. */
 /** Optional object keys may be absent; the parser never produces an explicit undefined JSON value. */
 export type BidsJsonValue = null | boolean | number | string | readonly BidsJsonValue[] | {
     readonly [key: string]: BidsJsonValue | undefined;

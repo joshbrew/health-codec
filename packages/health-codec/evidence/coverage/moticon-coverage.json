@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "integration": "moticon",
+  "publicImports": [
+    "health-codec/local/moticon",
+    "health-codec-node/moticon",
+    "health-codec/local/moticon-endpoint",
+    "health-codec-node/moticon/endpoint"
+  ],
+  "profiles": [
+    "opengo-text-export",
+    "opengo-desktop-udp-text",
+    "opengo-guide-3.4-u16be"
+  ],
+  "documentation": [
+    "https://github.com/moticon-rego/moticon-opengo/tree/086e04585f59caa4a12e1f7959a5a8a1a09c6f30",
+    "https://moticon.com/wp-content/uploads/2025/06/OpenGo-Software-Documentation_A4_EN_03.06.pdf",
+    "https://moticon.com/wp-content/uploads/2023/09/AN-002-OpenGo-Programmers-Guide-A4-EN-03.04.pdf",
+    "https://moticon.com/opengo/docs",
+    "https://moticon.com/opengo/software"
+  ],
+  "sourcePins": {
+    "pythonReaderCommit": "086e04585f59caa4a12e1f7959a5a8a1a09c6f30",
+    "softwareManualSha256": "01895027cd93ec053ceae935e6c0420380de6f798f87d627634b3189755a9465",
+    "softwareManualNote": "Filename03.06,footer03.05;public numeric UDP receiver example pp25-27",
+    "programmersGuideSha256": "8d414b108deeea091999f29e8e9c45d481743f903aa7a819a6c1d4885fc97ad3",
+    "programmersGuideVersion": "3.4 dated2025-06-24"
+  },
+  "implemented": [
+    "Independent incremental UTF8 text export parser with both-foot pressure/force/motion/COP,external columns,ordered metadata,raw rows and event pairs",
+    "Independent desktop numeric UDP codec with explicit full ordered host schema and native timestamp unit declaration",
+    "Selected typed common pressure/force/accelerometer/gyroscope/activity/events/profile getters,concrete native .api,one exclusive demand cursor",
+    "Bounded file ranges/batches/deadlines/abort;passive Node UDP peer filter/fixed ring/shared ownership and existing worker HTTP/browser-worker reuse",
+    "Independent bounded opaque Endpoint u16BE framing/native byte session and selected activity/profile common handles;all envelopes including empty payloads retained. No sensor decoding.",
+    "Optional built-in incoming Node TCP listener/common activity/profile plus canonical acquisition-worker HTTP/browser routes;host-fixed peer/source/bounds,all opaque messages,no sensor commands."
+  ],
+  "contractDecisions": [
+    "Desktop labels/units differ from raw protobuf SDK units;no conversion,gait interpretation,trim,gap fill or clock alignment",
+    "Text clock recording-relative seconds;start timestamp/local time and all metadata remain raw strings",
+    "UDP packet has no schema/labels/units/identity;host must pin sender preview/order and timestamp meaning. Equal-width reconfiguration cannot be detected",
+    "One UDP datagram is one numeric row;received index is local arrival order,not an acquisition loss counter",
+    "Caller retains custom BinaryFileSource external-handle ownership;close stops reader and aborts bounded waits",
+    "No vendor SDK/code/schema/recording or optional backend is bundled"
+  ],
+  "validation": {
+    "coreTests": 27,
+    "nodeUdpWorkerHttpTests": 3,
+    "focusedTests": 30,
+    "sharedApiRegressions": 45,
+    "totalFocusedTests": 75,
+    "strictCorePublicTypes": true,
+    "strictNodePublicTypes": true,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "incrementalBlob": true,
+      "gapsAndEventsPreserved": true,
+      "hostDatagramFeed": true,
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "referenceProof": {
+      "reference": "moticon-rego/moticon-opengo",
+      "commit": "086e04585f59caa4a12e1f7959a5a8a1a09c6f30",
+      "sampleSha256": "f36d90b6318221f7169864559ff2543e4f43870c17bb6089e97610896b404c44",
+      "reader": "Measurement(trim=False,fill_method=\"keep\")",
+      "rows": 499,
+      "numericColumns": 53,
+      "valuesCompared": 26447,
+      "eventsCompared": 16,
+      "allEqual": true,
+      "vendorCodeShipped": false,
+      "vendorRecordingShipped": false
+    },
+    "actualUdpPeerAndCapacity": true,
+    "authenticatedAcquisitionWorkerHttp": true,
+    "physicalHardware": false,
+    "fullSuiteRerun": false,
+    "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+    "isolatedImports": 184,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 43,
+    "moticonWorkerHttp": true,
+    "moticonActualUdp": true,
+    "moticonRecordedFile": true,
+    "moticonSharedLease": true,
+    "optionalBackendsInstalledInConsumer": 0,
+    "explicitMissingBackendChecks": 17,
+    "implicitDownloads": 0,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 103,
+    "sharedTextReaderRefactor": {
+      "date": "2026-10-27",
+      "checks": 27,
+      "browserProof": {
+        "actualModuleWorker": true,
+        "incrementalBlob": true,
+        "gapsAndEventsPreserved": true,
+        "hostDatagramFeed": true,
+        "optionalBackends": 0,
+        "physicalHardware": false,
+        "browserVersion": "156.0.4314.42"
+      },
+      "referenceProof": {
+        "reference": "moticon-rego/moticon-opengo",
+        "commit": "086e04585f59caa4a12e1f7959a5a8a1a09c6f30",
+        "sampleSha256": "f36d90b6318221f7169864559ff2543e4f43870c17bb6089e97610896b404c44",
+        "reader": "Measurement(trim=False,fill_method=\"keep\")",
+        "rows": 499,
+        "numericColumns": 53,
+        "valuesCompared": 26447,
+        "eventsCompared": 16,
+        "allEqual": true,
+        "vendorCodeShipped": false,
+        "vendorRecordingShipped": false
+      },
+      "installedWorkerHttp": true,
+      "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json"
+    }
+  },
+  "runtimeDependencies": [],
+  "implicitDownloads": 0,
+  "sourceRedistribution": {
+    "originalImplementation": true,
+    "vendorSdk": false,
+    "vendorSource": false,
+    "vendorSchemas": false,
+    "vendorRecording": false
+  },
+  "notImplemented": [
+    "Physical/current insole/desktop/firmware/platform acceptance,sustained throughput/loss behavior and installed UDP timestamp-unit verification",
+    "Endpoint protobuf sensor decoding and direct Insole BLE/SDK/calibration/control access;matching schemas and exact model/radio/control contracts required. Raw framing and optional incoming Node TCP are implemented separately.",
+    "Native pairing/recording controls and report-specific gait/clinical analysis",
+    "Other vendor instrumented insoles/pressure mats and translated/other text export profiles"
+  ],
+  "endpointStep1Audit": "evidence/audits/moticon-endpoint-step1-audit.json",
+  "endpointStep2Audit": "evidence/audits/moticon-endpoint-step2-audit.json",
+  "endpointFinalAudit": "evidence/audits/moticon-endpoint-final-audit.json",
+  "endpointSelectedBaselineComplete": true,
+  "endpointOverallStatus": "partial_gated"
+}

@@ -4,8 +4,8 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("bertec-controls-audit.json", core),
-  baseline = await read("bertec-coverage.json", core),
+const a = await read("evidence/audits/bertec-controls-audit.json", core),
+  baseline = await read("evidence/coverage/bertec-coverage.json", core),
   b = await read("docs/health-codec-integration-backlog.json");
 assert.equal(a.completedSteps, 2);
 assert.equal(a.totalSteps, 3);
@@ -82,11 +82,11 @@ if (work.completedSteps === 2) assert.deepEqual(t.remaining, a.remaining);
 for (const p of [...a.implementationRefs, ...t.implementation_refs])
   await stat(new URL(p, root));
 const pkg = await read("package.json", core);
-for (const p of ["BERTEC-CONTROLS.md", "bertec-controls-audit.json"])
+for (const p of ["docs/motion/BERTEC-CONTROLS.md", "evidence/audits/bertec-controls-audit.json"])
   assert.ok(pkg.files.includes(p));
 const node = await read("packages/health-codec-node/package.json");
 assert.ok(node.scripts["test:bertec"].includes("bertec-controls.test.mjs"));
-const guide = await readFile(new URL("BERTEC-CONTROLS.md", core), "utf8");
+const guide = await readFile(new URL("docs/motion/BERTEC-CONTROLS.md", core), "utf8");
 for (const text of [
   "step2/3",
   "EXTUNCONTROLLED",

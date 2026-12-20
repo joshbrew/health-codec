@@ -2,23 +2,93 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [Guide](../../../PHIDGETS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#bluetooth-and-sensor-boards) · [Guide](../../../docs/sensors/PHIDGETS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Nine SDK3.26.1 channel families over selected network/USB**
 
 Lazy supplied SDK and bounded callback/common workflow. Actual device/model/platform and analog calibration pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`kind` uses `PhidgetKind`. `mapping` uses `PhidgetMapping`. `input` uses `{ profile, source, connection, address, configuration }`.
 
 ~~~js
-import { phidgetDevice } from "health-codec/local/phidgets"
+import { createHealthApi } from 'health-codec/api';
+import { phidgetDevice } from 'health-codec/local/phidgets';
+
+const sensor = phidgetDevice(kind, mapping, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `phidgetDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `metadata`, `nativeChannel`, `nativeSdk`, `nativeTransport`, `stats`, `lastNativeError`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
 Canonical source folder;public entry:`health-codec/local/phidgets`.
 
-See [guide](../../../PHIDGETS.md) and [integration.json](integration.json). `types.ts` owns callback/output/native structural contracts,`events.ts` tuple snapshots/config validation,`client.ts` lazy SDK lifecycle/selection/ring,and `device.ts` the common typed factory. The actual SDK channel type is inferred on `.api.connection().nativeChannel()`. Runtime SDKs and optional USB/driver tools remain host-supplied. No vendor code is included.
+See [guide](../../../docs/sensors/PHIDGETS.md) and [integration.json](integration.json). `types.ts` owns callback/output/native structural contracts,`events.ts` tuple snapshots/config validation,`client.ts` lazy SDK lifecycle/selection/ring,and `device.ts` the common typed factory. The actual SDK channel type is inferred on `.api.connection().nativeChannel()`. Runtime SDKs and optional USB/driver tools remain host-supplied. No vendor code is included.
 
 <!-- generated driver guide -->
 
@@ -180,7 +250,7 @@ Network SDKs can run on an appropriate browser module-worker or Node surface;cho
 
 ## Evidence and remaining work
 
-See [coverage](../../../phidgets-coverage.json),[owned folder](../../../src/integrations/phidgets/README.md).29 new tests plus45 focused API regressions cover nine families,11 native tuple forms,source/calibration/readback,buffer bounds,SDK errors/disconnects,abort/deadline/late cleanup,USB structural injection,and authenticated worker HTTP. An actual Edge module worker verifies calibrated/native force and Spatial/quaternion behavior. Official full SDK declarations pass a separate strict consumer;real network-only SDK constructors/class names/gain enums were checked without opening hardware or loading USB.
+See [coverage](../../../evidence/coverage/phidgets-coverage.json),[owned folder](README.md).29 new tests plus45 focused API regressions cover nine families,11 native tuple forms,source/calibration/readback,buffer bounds,SDK errors/disconnects,abort/deadline/late cleanup,USB structural injection,and authenticated worker HTTP. An actual Edge module worker verifies calibrated/native force and Spatial/quaternion behavior. Official full SDK declarations pass a separate strict consumer;real network-only SDK constructors/class names/gain enums were checked without opening hardware or loading USB.
 
 Pending:physical model/firmware/driver/Network Server/WebUSB acceptance,sustained rates,shared multi-channel connection groups,hardware clock alignment,and model-specific calibration/quality workflows. Other Phidget classes/actuators and commercial dynamometer/pressure-mat/insoles APIs remain separate. Source-level tests and SDK constructor checks are not physical-device acceptance.
 

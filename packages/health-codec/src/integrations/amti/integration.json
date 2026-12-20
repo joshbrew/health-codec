@@ -3,7 +3,7 @@
   "id": "amti",
   "name": "AMTI observed NetForce BSF105 recordings",
   "kind": "integration",
-  "guide": "../../../AMTI.md",
+  "guide": "../../../docs/motion/AMTI.md",
   "routes": [
     {
       "kind": "file",
@@ -51,12 +51,16 @@
     {
       "name": "amtiBsfDevice",
       "source": "device.ts",
-      "import": "health-codec/files/amti"
+      "import": "health-codec/files/amti",
+      "example": {"args": ["mapping", "options"], "start": "setup"},
+      "usage": {"inputs":{"mapping":"AmtiBsfMapping","options":"AmtiBsfDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected"}
     },
     {
       "name": "amtiBsfDevice",
       "source": "../../../../health-codec-node/src/integrations/amti/device.mjs",
-      "import": "health-codec-node/amti"
+      "import": "health-codec-node/amti",
+      "example": {"args": ["mapping", "options"], "start": "{}"},
+      "usage": {"inputs":{"mapping":"AmtiBsfMapping","options":"{ profile, source, path }"},"streams":"selected","api":["connection","stats"],"connection":["stats","close","metadata","read"],"reads":"selected"}
     }
   ]
 }

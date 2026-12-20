@@ -2,21 +2,81 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../WEBGAZER.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/WEBGAZER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Browser webcam and explicit WebGazer3.5.3 host**
 
 Typed demand inference, calibration and worker/source checks. Camera/runtime/browser and application accuracy acceptance required.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/motion/WEBGAZER.md) for the accepted values.
+
+`input` uses `{ source, runtime }`.
 
 ~~~js
-import { webGazerDevice } from "health-codec/local/webgazer"
+import { createHealthApi } from 'health-codec/api';
+import { webGazerDevice } from 'health-codec/local/webgazer';
+
+const sensor = webGazerDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getGaze();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `webGazerDevice` |
+| --- | --- |
+| Read once | `getGaze()`, `getProfile()` |
+| Stream names | `gaze`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `getCurrentPrediction`, `recordScreenPosition`, `getCalibrationData`, `resetCalibration`, `metadata`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('gaze', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID:`webgazer`. [Guide](../../../WEBGAZER.md).
+Integration ID:`webgazer`. [Guide](../../../docs/motion/WEBGAZER.md).
 [Route manifest](integration.json).
 
 [Expected types](types.ts),[strict native snapshots](codec.ts),
@@ -43,8 +103,8 @@ There is no WebGazer/TensorFlow/MediaPipe dependency in the health-codec package
 This is webcam gaze **estimation**, with explicit calibration. It does not expose
 measured pupil diameter, hardware eye-tracker confidence, fixations, medical
 interpretations, or calibrated physical screen coordinates. See the
-[coverage/source audit](../../../webgazer-coverage.json) and
-[installed-package browser proof](../../../webgazer-browser-validation.json).
+[coverage/source audit](../../../evidence/coverage/webgazer-coverage.json) and
+[installed-package browser proof](../../../evidence/reports/webgazer-browser-validation.json).
 
 ## Common workflow
 
@@ -198,7 +258,7 @@ URL, shared weight state and no exposed owned-worker teardown; it is excluded fr
 this baseline rather than presented as safe worker offload. Multiple/custom
 regressions/trackers, continuous SDK callbacks, interactive preview overlays, static
 video overrides, arbitrary SDK plugins, persistence and external model restore are
-outside this selected route. The separate [MediaPipe adapter](../../../MEDIAPIPE.md) uses
+outside this selected route. The separate [MediaPipe adapter](../../../docs/motion/MEDIAPIPE.md) uses
 a real module worker for its supported landmark tasks; it is not a WebGazer gaze
 model or a way to reuse WebGazer calibration across backends.
 
@@ -297,7 +357,7 @@ tracking/gaze, both regressions/Kalman, common raw identity/streams, two indepen
 sessions, no idle inference/no host mouse training/no localforage persistence,
 reset, late permission cleanup, capacity, deadline and invalid-frame failures. It also
 installs the actual core tarball offline with no workspace links or optional
-backends. [The recorded report](../../../webgazer-browser-validation.json) identifies these
+backends. [The recorded report](../../../evidence/reports/webgazer-browser-validation.json) identifies these
 separately from physical acceptance. No actual webcam/user calibration accuracy,
 medical validity, mobile/Safari/Firefox support, hardware GPU or sustained performance
 is claimed by this proof. Those remain priority 1, last.

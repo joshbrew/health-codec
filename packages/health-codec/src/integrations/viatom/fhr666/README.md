@@ -2,7 +2,7 @@
 
 Protocol:SDK28 local BLE AE30 service/AE01 command/AE02 notification,A55A/12-bit-length packets with source length15 extra-byte rule. Passive status and raw source audio;query/control methods are source stubs.
 
-- [Full public I/O,frame quirks,status/audio schema,bounds,source and acceptance guide](../../../../VIATOM-FHR666.md).
+- [Full public I/O,frame quirks,status/audio schema,bounds,source and acceptance guide](../../../../docs/home-health/viatom/VIATOM-FHR666.md).
 - `types.ts`:complete status/audio/opaque unions,unparsed bytes,native model/source/clock and resource metadata.
 - `codec.ts`:bounded split/coalesced framer,source length15 policy and complete native decoding;no guessed audio codec/checksum.
 - `native.ts`:selected link/name pin,passive zero-write subscription,one byte/count FIFO and shared lifetime/cleanup.

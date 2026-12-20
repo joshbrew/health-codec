@@ -2,21 +2,99 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../PUPIL-CORE.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/PUPIL-CORE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Remote/IPC controls, optional ZeroMQ and frame-conversion workers**
 
 Independent typed controls, pixels and worker transport. Actual Core hardware, runtime and throughput acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+For the Node ZeroMQ transport install zeromq@6.8.0 and enable the remote endpoint in Pupil Capture.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `PupilCoreDeviceOptions { source }`.
 
 ~~~js
-import { pupilCoreDevice } from "health-codec/local/pupil-core"
+import { createHealthApi } from 'health-codec/api';
+import { pupilCoreDevice } from 'health-codec/local/pupil-core';
+
+const sensor = pupilCoreDevice(mapping, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `pupilCoreDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| Commands | `device.command('sendEvent', input)` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `start`, `stop`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `pupil-core`. [Full guide](../../../PUPIL-CORE.md). [Machine-readable routes](integration.json).
+Integration ID: `pupil-core`. [Full guide](../../../docs/motion/PUPIL-CORE.md). [Machine-readable routes](integration.json).
 
 - native: Independent Remote/IPC controls,typed common handles and optional actual ZeroMQ worker transport implemented; physical Core acceptance pending. Sources: [client.ts](client.ts), [device.ts](device.ts), [../../../../health-codec-node/src/integrations/pupil-core/transport.mjs](../../../../health-codec-node/src/integrations/pupil-core/transport.mjs). Imports: `health-codec/local/pupil-core`, `health-codec-node/pupil-core`.
 - codec: Bounded independent MessagePack and pupil/gaze/fixation/blink/surface/frame/annotation/log/notification schemas implemented; explicit gray/BGR/RGBA and optional JPEG image helpers preserve complete native bytes. Sources: [models.ts](models.ts), [codec.ts](codec.ts), [../../codecs/msgpack.ts](../../codecs/msgpack.ts). Imports: `health-codec/local/pupil-core`.
@@ -35,7 +113,7 @@ Imports are inert. See the guide for scope, clocks, permissions and validation l
 
 ## Pupil Labs Core
 
-Independent Core network client, MessagePack codec, typed native controls and common gaze/pupil/event/video handles. The optional Node driver uses ZeroMQ6 for actual REQ/REP and PUB/SUB sockets and works inside Node workers. This is separate from [Neon](../../../NEON.md); their coordinates, clocks and protocols differ.
+Independent Core network client, MessagePack codec, typed native controls and common gaze/pupil/event/video handles. The optional Node driver uses ZeroMQ6 for actual REQ/REP and PUB/SUB sockets and works inside Node workers. This is separate from [Neon](../../../docs/motion/NEON.md); their coordinates, clocks and protocols differ.
 
 55 focused main/ZeroMQ/worker/HTTP checks and a real browser module-worker image proof pass. Real Core/Capture/Service, physical cameras, calibration, recording persistence, platform permission behavior and sustained throughput remain unvalidated. No hardware/account entitlement is implied.
 
@@ -142,13 +220,13 @@ Pupil Time is a **floating-point seconds** device/software clock, not UTC and no
 
 The independent MessagePack implementation supports all integer widths, float32/64 including NaN/infinity/-0, strings, binary, arrays, string-key maps and opaque extensions (including timestamp extension-1). Unsafe integer literals decode to bigint. Duplicate string keys, invalid UTF8, nonstring map keys, malformed/trailing values and unsafe outgoing integer Numbers fail explicitly. Maps use null prototypes; accessors/toJSON/cycles and shared memory are not accepted. Outgoing unpaired UTF16 surrogates are rejected instead of replaced.
 
-`messagePackExtension(type, bytes)` creates an opaque extension. Plain objects with `extensionType`/`extensionData` keys remain ordinary maps; a private symbol distinguishes actual extensions. The shared [HTTP/socket wire](../../../SERVER.md) preserves their public fields/bytes but drops that private symbol. Recreate an extension with the factory before re-encoding a received wire projection. Exact original multipart frames always survive. Nonstring-key MessagePack maps remain explicitly unsupported rather than coerced.
+`messagePackExtension(type, bytes)` creates an opaque extension. Plain objects with `extensionType`/`extensionData` keys remain ordinary maps; a private symbol distinguishes actual extensions. The shared [HTTP/socket wire](../../../docs/api/SERVER.md) preserves their public fields/bytes but drops that private symbol. Recreate an extension with the factory before re-encoding a received wire projection. Exact original multipart frames always survive. Nonstring-key MessagePack maps remain explicitly unsupported rather than coerced.
 
 Defaults:10s total operation/read deadline,2s cleanup deadline,16MiB aggregate message cap,64 multipart frames,32 prefixes,32 nesting levels and65536 decoded nodes. Configurable validated bounds are exposed in declarations. Getters keep one callback buffer; producer credit stops subsequent application reads/decoding until consumed. Complete frame bytes are counted with a1024-byte metadata allowance; this is not exact VM heap accounting. Source authorization is checked before/after requests and each pulled message. Failed/unconfirmed cleanup quarantines the client and leaves the lease unavailable for reuse. Host callbacks/drivers must cooperate to release actual resources; only worker termination can forcibly stop uncooperative code.
 
 The Node driver pins an IP, uses linger0, receive HWM4 by default, send HWM1 for controls/PUB, per-frame native `maxMessageSize`, finite connect/handshake/send/receive timeouts and no automatic reconnect/replay. REQ correlation is enabled. Native libzmq queues are **message-count bounded**, not an aggregate byte quota: the native size cap applies per frame, while total bytes/frame count are checked after multipart receive. An oversized/many-part peer may allocate more native memory before the JS aggregate check; use a trusted local Core endpoint and smaller limits for nonvideo streams. PUB/SUB can silently drop at the native HWM; application backpressure does not stop Core's physical cameras or establish gap-free capture. No retransmission, retained history, frame sequence reconstruction or firmware throughput claim is made.
 
-Keep the entire registry/client in a Node worker to move native I/O, parsing and host processing off the UI. Raw camera buffers can be transferred once; metadata/attachments share their owned buffers. [Existing worker-hosted server/gateway handlers](../../../SERVER.md) make the same typed handles available to browsers over authenticated HTTP/socket routes with explicit remote command allowlists. **Direct browser ZeroMQ is not implemented**; the main client/codec accepts a host transport while Node owns actual ZeroMQ. No Pupil Cloud or Core recording-file reader, calibration algorithm or stimulation/therapy control is added.
+Keep the entire registry/client in a Node worker to move native I/O, parsing and host processing off the UI. Raw camera buffers can be transferred once; metadata/attachments share their owned buffers. [Existing worker-hosted server/gateway handlers](../../../docs/api/SERVER.md) make the same typed handles available to browsers over authenticated HTTP/socket routes with explicit remote command allowlists. **Direct browser ZeroMQ is not implemented**; the main client/codec accepts a host transport while Node owns actual ZeroMQ. No Pupil Cloud or Core recording-file reader, calibration algorithm or stimulation/therapy control is added.
 
 ## Explicit image pipeline
 
@@ -242,13 +320,13 @@ Color conversion uses lazy3KiB lookup tables and a single RGBA allocation;graysc
 
 Validation adds8 focused codec checks plus a real reusable Node-worker check covering all6 profiles and copy/transfer ownership.42 original Python-stdlib/Fraction vectors cover1×1,odd/padded dimensions,the TurboJPEG35×35 example,all256 luma values and distinguishable chroma/padding. Display values agree with independent exact rational BT.601 equations within1 channel level;alpha and native bytes are exact. Actual Edge module workers process all42 vectors through the shipped worker,while preserving the existing raw/JPEG proof. An authenticated HTTP worker proof now also carries original padded YUV through a typed common device handle and converts it after receipt.64 focused checks,strict public consumers and package boundaries pass;the full suite is not rerun. Physical cameras,selected source/version configuration,upstream decode validity,colorimetry,mobile behavior and sustained throughput remain acceptance work.
 
-Plane rules are checked against the official [TurboJPEG format notes](https://github.com/libjpeg-turbo/libjpeg-turbo/blob/3.1.2/src/turbojpeg.h) and [buffer/plane definitions](https://github.com/libjpeg-turbo/libjpeg-turbo/blob/3.1.2/src/turbojpeg.c). Backend forwarding is audited at Core7a3cd9e,pyuvc4550664 and pyndsi5fb48ff;conversion coefficients are cross-checked with [libjpeg-turbo's JPEG color definitions](https://github.com/libjpeg-turbo/libjpeg-turbo/blob/3.1.2/src/jdcolor.c). Exact paths,commit hashes and source/fixture SHA256 values are in [pupil-core-coverage.json](../../../pupil-core-coverage.json). No upstream runtime or binary is bundled.
+Plane rules are checked against the official [TurboJPEG format notes](https://github.com/libjpeg-turbo/libjpeg-turbo/blob/3.1.2/src/turbojpeg.h) and [buffer/plane definitions](https://github.com/libjpeg-turbo/libjpeg-turbo/blob/3.1.2/src/turbojpeg.c). Backend forwarding is audited at Core7a3cd9e,pyuvc4550664 and pyndsi5fb48ff;conversion coefficients are cross-checked with [libjpeg-turbo's JPEG color definitions](https://github.com/libjpeg-turbo/libjpeg-turbo/blob/3.1.2/src/jdcolor.c). Exact paths,commit hashes and source/fixture SHA256 values are in [pupil-core-coverage.json](../../../evidence/coverage/pupil-core-coverage.json). No upstream runtime or binary is bundled.
 
 ## Validation and sources
 
 The tests include80 independently Python-encoded MessagePack vectors across scalar/container/extension boundaries,12 original synthetic native message vectors, all256 initial format tags, known-schema errors, exclusive ownership, revoked access, deadlines, delayed/remote notifications and forced cleanup. Actual ZeroMQ6.8.0 tests exercise REQ/REP, XPUB/SUB, camera attachments, abort, maximum message size, no write replay and a real Node worker/common getters with transferred buffers. Public main/Node TypeScript consumers check field hints and invalid getter/input rejection. The full repository suite is not rerun.
 
-Pinned official source hashes are in [pupil-core-coverage.json](../../../pupil-core-coverage.json). Source was used to audit protocol facts; no vendor runtime implementation is bundled.
+Pinned official source hashes are in [pupil-core-coverage.json](../../../evidence/coverage/pupil-core-coverage.json). Source was used to audit protocol facts; no vendor runtime implementation is bundled.
 
 - [Core network API](https://docs.pupil-labs.com/core/developer/network-api/) and [data conventions](https://docs.pupil-labs.com/core/developer/).
 - [Pupil source](https://github.com/pupil-labs/pupil) at7a3cd9e8d2e54ac123ab0ed292d741732db899a2; [official helpers](https://github.com/pupil-labs/pupil-helpers) at21dee56f9d1f2736f7e1f139825a3e12561ad272.

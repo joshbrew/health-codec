@@ -2,22 +2,163 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../POWERLAB.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/POWERLAB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Host-mapped LabChart document/ranges and optional Windows COM process**
 
 Synthetic Python/COM/worker proof and unavailable-runtime gate. Licensed LabChart, real documents and hardware acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/biofeedback/POWERLAB.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
 
 ~~~js
-import { labChartSourceDevice } from "health-codec/local/powerlab"
-import { labChartDevice } from "health-codec-node/powerlab"
+import { createHealthApi } from 'health-codec/api';
+import { labChartSourceDevice } from 'health-codec/local/powerlab';
+
+const sensor = labChartSourceDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `labChartSourceDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `getEvents`, `inspect`, `getRecordLength`, `getRecordSecsPerTick`, `getChannelData`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>labChartDevice · health-codec-node/powerlab</summary>
+
+**Node host** · `health-codec-node` requires Windows Python 3.10–3.15 with pywin32==312 and a running licensed LabChart 8.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `{ source, pythonExecutable, documentFullName, recordNumber }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { labChartDevice } from 'health-codec-node/powerlab';
+
+const sensor = labChartDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `labChartDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `stats`, `close`, `read`, `getEvents`, `inspect`, `getRecordLength`, `getRecordSecsPerTick`, `getChannelData` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Owned typed LabChart8 COM read route and host-source projection. [integration.json](integration.json) records exact protocol/source pointers. [../../../POWERLAB.md](../../../POWERLAB.md) owns method signatures,index conventions,callback schemas,raw/projection types,setup and acceptance limits.
+Owned typed LabChart8 COM read route and host-source projection. [integration.json](integration.json) records exact protocol/source pointers. [../../../POWERLAB.md](../../../docs/biofeedback/POWERLAB.md) owns method signatures,index conventions,callback schemas,raw/projection types,setup and acceptance limits.
 
 - `types.ts`: original document properties,range request/result,Float64 reads and seven callback names.
 - `device.ts`: immutable explicit metric mapping,common getters,per-route raw type hints and canonical comment events.
@@ -228,7 +369,7 @@ The bridge never calls `Quit`, document `Close`, `StartSampling`, `StopSampling`
 
 ## Your server and business logic
 
-Register the device in a trusted `createDevices(context)` module and use the existing [authenticated worker/HTTP/socket server](../../../SERVER.md). The [shipped registration example](../../../../health-codec-node/examples/powerlab-devices.mjs) reads `LABCHART_PYTHON` and `LABCHART_DOCUMENT` from host configuration and uses `context.source(...)` to retain the authorized server owner. Edit channel meanings, record and mode there; remote setup cannot substitute executable arguments, document paths or channel lists.
+Register the device in a trusted `createDevices(context)` module and use the existing [authenticated worker/HTTP/socket server](../../../docs/api/SERVER.md). The [shipped registration example](../../../../health-codec-node/examples/powerlab-devices.mjs) reads `LABCHART_PYTHON` and `LABCHART_DOCUMENT` from host configuration and uses `context.source(...)` to retain the authorized server owner. Edit channel meanings, record and mode there; remote setup cannot substitute executable arguments, document paths or channel lists.
 
 The existing acquisition worker keeps host decode/request work off the server/UI thread, while the COM process owns the blocking native calls. Browser clients consume common getters over `health-codec/api/remote`; no Python, pywin32, COM library or vendor SDK is installed in the browser/core package. Native tools stay on the trusted host's `.api.connection()` and are not implicitly published as remote commands. A custom REST/socket handler can authorize its own bounded range request and pass it to `getChannelData`, using the existing canonical wire encoder for the result.
 
@@ -242,7 +383,7 @@ An isolated temporary pywin32==312 test installation also exercised the real Win
 
 Remaining work includes licensed/current LabChart8/PowerLab model/platform and sustained throughput validation; actual registered type-library signatures for more data/metadata/clock/advanced event/control tools; direct PowerLab hardware access; native ADICHT/Simple File SDK and export readers; and a separately verified Lightning output/export route. The official Lightning Device SDK connects acquisition hardware **into** Lightning; its public plugin examples are not treated as a general output API for PowerLab recordings.
 
-[powerlab-coverage.json](../../../powerlab-coverage.json) owns the exact method/property/callback inventory, source pins, validation evidence and remaining gates. The source pointers are in [src/integrations/powerlab](../../../src/integrations/powerlab/README.md). No vendor code, PDF, SDK, runtime, driver or logo is redistributed; the README icon is original representative artwork.
+[powerlab-coverage.json](../../../evidence/coverage/powerlab-coverage.json) owns the exact method/property/callback inventory, source pins, validation evidence and remaining gates. The source pointers are in [src/integrations/powerlab](README.md). No vendor code, PDF, SDK, runtime, driver or logo is redistributed; the README icon is original representative artwork.
 
 Sources:
 

@@ -3,7 +3,7 @@
   "id": "zepp",
   "name": "Zepp / Amazfit",
   "kind": "integration",
-  "guide": "../../../ZEPP.md",
+  "guide": "../../../docs/wearables/ZEPP.md",
   "routes": [
     {
       "kind": "native",
@@ -60,7 +60,9 @@
     {
       "name": "zeppSnapshotDevice",
       "import": "health-codec-zepp/device",
-      "source": "../../../../health-codec-zepp/lib/device.mjs"
+      "source": "../../../../health-codec-zepp/lib/device.mjs",
+      "example": {"args": ["client"], "read": "getHeartRate()"},
+      "usage": {"reads":["getHeartRate()","getSteps()","getSleep()","getOxygenSaturation()","getTemperature()","getAccelerometer()","getGyroscope()"],"commands":["snapshot"],"api":["readSnapshot"]}
     }
   ]
 }

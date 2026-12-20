@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 const root = new URL("../", import.meta.url),
   hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const evidence = JSON.parse(
-  await readFile(new URL("bids-coverage.json", root), "utf8"),
+  await readFile(new URL("evidence/coverage/bids-coverage.json", root), "utf8"),
 );
 for (const item of [
   ...evidence.implementationFiles,

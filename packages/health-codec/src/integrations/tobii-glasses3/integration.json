@@ -3,7 +3,7 @@
   "id": "tobii-glasses3",
   "name": "Tobii Pro Glasses3 network API",
   "kind": "integration",
-  "guide": "../../../TOBII-GLASSES3.md",
+  "guide": "../../../docs/motion/TOBII-GLASSES3.md",
   "routes": [
     {
       "kind": "native",
@@ -35,7 +35,9 @@
     {
       "name": "glasses3Device",
       "source": "device.ts",
-      "import": "health-codec/local/tobii-glasses3"
+      "import": "health-codec/local/tobii-glasses3",
+      "example": {"args": ["input"], "start": "{}"},
+      "usage": {"inputs":{"input":"{ source, serial, url }"},"streams":"selected","api":["connection","bufferStats"],"connection":["start","stop","close"],"reads":"selected"}
     }
   ]
 }

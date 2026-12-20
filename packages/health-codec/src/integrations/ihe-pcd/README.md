@@ -2,22 +2,135 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../IHE-PCD.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/IHE-PCD.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **PCD-01 observations/WCM integer waves over HL7 TCP/TLS**
 
 Typed hierarchy/timing/ACK and synthetic worker proof. Site device profile and clinical conformance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/clinical/IHE-PCD.md) for the accepted values. Pass the [connection or input settings](../../../docs/clinical/IHE-PCD.md) as `setup`.
 
 ~~~js
-import { pcdDevice } from "health-codec/clinical/ihe-pcd"
-import { pcdDevice } from "health-codec-node/ihe-pcd"
+import { createHealthApi } from 'health-codec/api';
+import { pcdDevice } from 'health-codec/clinical/ihe-pcd';
+
+const sensor = pcdDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `pcdDevice` |
+| --- | --- |
+| Read once | `getEvents()` |
+| Stream names | `events` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>pcdDevice · health-codec-node/ihe-pcd</summary>
+
+**Node host** · `health-codec-node`.
+
+Include `endpoint` in `setup` (`PcdNodeOptions`).
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { pcdDevice } from 'health-codec-node/ihe-pcd';
+
+const sensor = pcdDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `pcdDevice` |
+| --- | --- |
+| Read once | `getEvents()` |
+| Stream names | `events` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+</details>
 
 <!-- end overview -->
 
-[integration.json](integration.json) maps this integration's expected structures,profile configuration,lossless typed report projection,numeric paths,scoped waveform attributes,exact clock/count helpers and common events handle. [IHE-PCD.md](../../../IHE-PCD.md) documents code/identity/unit/status boundaries,one-report selection,explicit ACKs,limits and synthetic acceptance.
+[integration.json](integration.json) maps this integration's expected structures,profile configuration,lossless typed report projection,numeric paths,scoped waveform attributes,exact clock/count helpers and common events handle. [IHE-PCD.md](../../../docs/clinical/IHE-PCD.md) documents code/identity/unit/status boundaries,one-report selection,explicit ACKs,limits and synthetic acceptance.
 
 Core imports have no runtime dependencies. The optional Node route composes the existing HL7 TCP/verified-TLS transport without a new backend. No device/patient matching,automatic ACK,listener,SDK download,clinical interpretation or conformance certification is inferred.
 
@@ -29,7 +142,7 @@ Core imports have no runtime dependencies. The optional Node route composes the 
 
 `health-codec/clinical/ihe-pcd` adds a dependency-free typed projection for **PCD-01 / ORU^R01^ORU_R01** device feeds and **WCM1.3 integer waveforms**. `health-codec-node/ihe-pcd` composes it with the existing demand-driven MLLP TCP/verified-TLS transport. There is no extra SDK,Python,backend package,listener,download or automatic ACK.
 
-Source boundary:[DEV Technical Framework10.0](https://profiles.ihe.net/DEV/index.html),published2024-11-04,Volume2 Sections3.1/B.1/B.8/C/G and the [WCM1.3 trial supplement](https://www.ihe.net/uploadedFiles/Documents/PCD/IHE_PCD_Suppl_WCM_TI_Rev1.3_2018-01-08.pdf),dated2018-01-08. [The inventory](../../../ihe-pcd-coverage.json) pins the downloaded document hashes and implementation evidence. This is a read-only codec/feed foundation,not a certified IHE DOC,full profile validator,clinical identity service or alarm/control implementation.
+Source boundary:[DEV Technical Framework10.0](https://profiles.ihe.net/DEV/index.html),published2024-11-04,Volume2 Sections3.1/B.1/B.8/C/G and the [WCM1.3 trial supplement](https://www.ihe.net/uploadedFiles/Documents/PCD/IHE_PCD_Suppl_WCM_TI_Rev1.3_2018-01-08.pdf),dated2018-01-08. [The inventory](../../../evidence/coverage/ihe-pcd-coverage.json) pins the downloaded document hashes and implementation evidence. This is a read-only codec/feed foundation,not a certified IHE DOC,full profile validator,clinical identity service or alarm/control implementation.
 
 ## Read once,select all needed metrics
 
@@ -97,7 +210,7 @@ await feed.disconnect();
 
 The core `pcdDevice({connect})` also accepts a custom connection implementing `read` and `close`,with its exact native type preserved through `.api.connection()`. The Node factory supplies the managed TCP/TLS implementation. EOF returns `null`;malformed input or transport failure closes the owned connection rather than retrying or guessing a resynchronization point.
 
-Register the Node factory and trusted endpoint/setup in a `createDevices()` module for the existing [worker HTTP/socket server](../../../SERVER.md). Remote requests cannot choose executable code,trust material or network endpoints. The actual TCP→worker HTTP→authenticated browser-compatible client path is tested. The codec itself also works directly in browsers/workers receiving complete ER7 bytes from an approved host gateway. Browsers do not open native MLLP/TCP sockets through this module.
+Register the Node factory and trusted endpoint/setup in a `createDevices()` module for the existing [worker HTTP/socket server](../../../docs/api/SERVER.md). Remote requests cannot choose executable code,trust material or network endpoints. The actual TCP→worker HTTP→authenticated browser-compatible client path is tested. The codec itself also works directly in browsers/workers receiving complete ER7 bytes from an approved host gateway. Browsers do not open native MLLP/TCP sockets through this module.
 
 `adoptPcdSocket(socket,{security,...})` supports an authorized host listener. The host owns listening,connection counts and peer authorization. TLS adoption requires an encrypted socket with successful peer authorization;server-side client-auth policy must actually be configured. `pcdConnection(existingHl7Connection,codecOptions)` claims one existing managed HL7 cursor exactly once. `.api.transport` is the actual `Hl7Connection`,including `.api.socket`,`send`,`stats` and `close`;external reads/listeners can invalidate managed ordering/buffering guarantees.
 
@@ -117,7 +230,7 @@ OBX-4 is parsed as a four-to-six-component numeric tuple: MDS.VMD.Channel.Metric
 
 `path.raw`,canonical `key`,`parts`,`level` and potential `ancestorKeys` are retained. No missing MDS/VMD/channel record is invented. `effectiveTime` and `effectiveEquipment` point to the most specific supplied source observation;time can fall back to OBR-7. An explicit null blocks inheritance. An empty/absent field can inherit. Ancestry never crosses OBR or patient-result boundaries. The MSH creation time and host socket-read time are not substituted as acquisition time. All original time/equipment fields remain available.
 
-Incoming observations stay in wire order;the parser does not rewrite identifiers or certify dictionary ordering. PRT/identity,terminology,value constraints,other message groups,site extensions and hardware identity still need the approved interface contract. Additional HL7 escaping/charset behavior follows the [base parser's explicit boundary](../../../HL7-V2.md);numeric dotted paths require literal numeric/dot representation and not an unresolved local escape convention.
+Incoming observations stay in wire order;the parser does not rewrite identifiers or certify dictionary ordering. PRT/identity,terminology,value constraints,other message groups,site extensions and hardware identity still need the approved interface contract. Additional HL7 escaping/charset behavior follows the [base parser's explicit boundary](../../../docs/clinical/HL7-V2.md);numeric dotted paths require literal numeric/dot representation and not an unresolved local escape convention.
 
 ## Waveform content
 
@@ -165,7 +278,7 @@ if (hl7AckRequired(report.message, 'AA')) {
 }
 ```
 
-The host must implement the real acceptance/durable-storage boundary,negative response/ERR policy and any later application-specific exchange. Parsing,receipt in RAM or a successful socket write does not justify positive acceptance. The20-character ID,explicit timestamp/charset and other builder limits remain documented in [HL7-V2.md](../../../HL7-V2.md). Other generation versions/VID extensions and full site-specific choreography remain separate work. No socket connection or common getter sends an ACK automatically.
+The host must implement the real acceptance/durable-storage boundary,negative response/ERR policy and any later application-specific exchange. Parsing,receipt in RAM or a successful socket write does not justify positive acceptance. The20-character ID,explicit timestamp/charset and other builder limits remain documented in [HL7-V2.md](../../../docs/clinical/HL7-V2.md). Other generation versions/VID extensions and full site-specific choreography remain separate work. No socket connection or common getter sends an ACK automatically.
 
 ## Local HAPI HL7 v2 preflight
 
@@ -181,12 +294,12 @@ A Java HAPI peer sends two synthetic HL7 v2.6 reports over MLLP to a temporary N
 
 The core has zero runtime dependencies. Node uses only the existing built-in net/TLS route,loaded on connection. Codec settings are validated before opening a peer. One connection has one cursor and one pending read;concurrent reads reject busy. Pulls control network consumption,with no prefetch queue. Abort,parse error,framing error or active deadline closes the owned transport;earlier complete reports precede a later framing failure. Close releases the cursor and socket idempotently. No reconnect,replay,deduplication or inferred continuity is provided.
 
-Defaults:1MiB message,4096 segments,65536 fields,1024 fields/segment,256 patient results,1024 orders,65536 entries/NA and262144 total NA entries. Explicit maxima:16MiB,16384 segments,1048576 fields,4096 fields/segment,1024 patient results,4096 orders,262144 entries/NA and1048576 total. Numeric tokens cap at256 characters;path components cap at32 digits and complete tuples at256 characters. Interpreted technical maps cap at256 entries/range;preserve mode retains the native report within the ordinary budgets. The [transport guide](../../../HL7-V2.md) supplies separate socket/frame/read/write budgets. HTTP has its own response-size cap;large reports may require lower payload limits or a different approved host pipeline.
+Defaults:1MiB message,4096 segments,65536 fields,1024 fields/segment,256 patient results,1024 orders,65536 entries/NA and262144 total NA entries. Explicit maxima:16MiB,16384 segments,1048576 fields,4096 fields/segment,1024 patient results,4096 orders,262144 entries/NA and1048576 total. Numeric tokens cap at256 characters;path components cap at32 digits and complete tuples at256 characters. Interpreted technical maps cap at256 entries/range;preserve mode retains the native report within the ordinary budgets. The [transport guide](../../../docs/clinical/HL7-V2.md) supplies separate socket/frame/read/write budgets. HTTP has its own response-size cap;large reports may require lower payload limits or a different approved host pipeline.
 
 Parsing/selection/clock helpers are synchronous bounded work. For sustained feeds,use the existing worker host or your worker;the main UI need not parse socket chunks. Already-decoded transport messages are reused. There is no backend installer or silent SDK/library download. Read errors use fixed,value-free `PcdError` codes or the native `Hl7LinkError`;raw report values may contain identifying information and remain under your host's retention/access policy.
 
 Focused synthetic tests cover all timing choices,exact scalar/count formats,scoped hierarchy/identifiers,global/local overrides,earlier resolution,sentinels,annotations,custom delimiters/UTF-8,unknown logs,allocation caps,status/null handling,strict local/remote type hints,and actual fragmented/coalesced TCP,mutual TLS,accepted sockets,explicit2.6 ACK exchange,abort/busy/deadline/framing failure and worker HTTP. No physical monitor,pump,hospital interface engine,Connectathon/NIST conformance suite,ATNA deployment,clinical acceptance,patient association service or vendor profile has been validated. WCM is a trial supplement;the codec is not a licensed terminology database,full UCUM engine,complete HL7 datatypes implementation,ACM alarm manager or device-control route.
 
-[The evidence inventory](../../../ihe-pcd-coverage.json),[integration manifest](../../../src/integrations/ihe-pcd/integration.json) and [optional-backend map](../../../BACKENDS.md) distinguish implemented boundaries from remaining acceptance.
+[The evidence inventory](../../../evidence/coverage/ihe-pcd-coverage.json),[integration manifest](integration.json) and [optional-backend map](../../../docs/start/BACKENDS.md) distinguish implemented boundaries from remaining acceptance.
 
 Final validation: **117 focused checks passed,0 failures,0 skips**. Strict core/Node consumer declarations,source/implementation/icon checks and the integration catalog passed. A fresh isolated three-package install imported **134 public entries**,with PCD count/ACK checks,zero optional backends and zero implicit downloads. All six package archives excluded SDK/native binaries,temporary certificates and backend dependencies.

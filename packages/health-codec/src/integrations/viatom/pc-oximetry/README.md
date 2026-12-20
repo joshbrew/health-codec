@@ -1,6 +1,6 @@
 # Shared PC oximetry engine
 
-One implementation of the reviewed SDK1.3.9 AA55 oximetry protocol,used by the selected [PC60](../pc60/README.md) and [PC66](../pc66/README.md) policies. Parent [integration.json](../integration.json) records source ownership;[PC60 guide](../../../../VIATOM-PC60.md) and [PC66 guide](../../../../VIATOM-PC66.md) document selected behavior.
+One implementation of the reviewed SDK1.3.9 AA55 oximetry protocol,used by the selected [PC60](../pc60/README.md) and [PC66](../pc66/README.md) policies. Parent [integration.json](../integration.json) records source ownership;[PC60 guide](../../../../docs/home-health/viatom/oximetry/VIATOM-PC60.md) and [PC66 guide](../../../../docs/home-health/viatom/oximetry/VIATOM-PC66.md) document selected behavior.
 
 - `types.ts`: one expected native data/frame/options/lifecycle representation;generic profile/model/family parameters preserve concrete device hints.
 - `codec.ts`: fixed259-byte strict fragmented/coalesced frame decoder,finite requests,F0/0F INFO and complete live/status/optical/opaque payloads.

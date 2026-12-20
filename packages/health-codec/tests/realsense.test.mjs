@@ -24,7 +24,7 @@ test("pinned binding source facts prove callback APIs,strided native pointer exp
   );
   assert.equal(Object.keys(f.sourceHashes).length, 14);
   const audit = JSON.parse(
-    readFileSync(new URL("../realsense-audit.json", import.meta.url)),
+    readFileSync(new URL("../evidence/audits/realsense-audit.json", import.meta.url)),
   );
   assert.equal(audit.pythonDistributions.files.length, 13);
   assert.equal(

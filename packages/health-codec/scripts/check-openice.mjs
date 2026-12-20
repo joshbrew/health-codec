@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 const root = new URL("../", import.meta.url),
   hash = (b) => createHash("sha256").update(b).digest("hex");
 const evidence = JSON.parse(
-  await readFile(new URL("openice-coverage.json", root), "utf8"),
+  await readFile(new URL("evidence/coverage/openice-coverage.json", root), "utf8"),
 );
 for (const item of [
   ...evidence.implementationFiles,

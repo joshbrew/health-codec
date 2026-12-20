@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("datex-step2-audit.json", core),
+const a = await read("evidence/audits/datex-step2-audit.json", core),
   b = await read("docs/health-codec-integration-backlog.json"),
   w = b.ge_bedside_work,
   v = a.validation;
@@ -83,7 +83,7 @@ for (const k of [
 ])
   assert.equal(i.proof[k], true, k);
 if (w.controlWireImplemented)
-  assert.equal(w.commonAudit, "packages/health-codec/datex-step2-audit.json");
+  assert.equal(w.commonAudit, "packages/health-codec/evidence/audits/datex-step2-audit.json");
 else {
   assert.equal(w.scope, a.scope);
   assert.deepEqual(w.validation, v);
@@ -91,7 +91,7 @@ else {
 await checkDatexAuditState(b, w, read);
 for (const p of a.implementationRefs) await stat(new URL(p, root));
 const pkg = await read("package.json", core);
-for (const f of ["DATEX-COMMON.md", "datex-step2-audit.json"])
+for (const f of ["docs/clinical/DATEX-COMMON.md", "evidence/audits/datex-step2-audit.json"])
   assert.ok(pkg.files.includes(f));
 assert.deepEqual(pkg.dependencies ?? {}, {});
 console.log(

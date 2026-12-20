@@ -3,7 +3,7 @@
   "id": "wfdb",
   "name": "WFDB waveform files / native annotations",
   "kind": "integration",
-  "guide": "../../../WFDB.md",
+  "guide": "../../../docs/files/WFDB.md",
   "routes": [
     {
       "kind": "file",
@@ -64,12 +64,16 @@
     {
       "name": "wfdbDevice",
       "source": "device.ts",
-      "import": "health-codec/files/wfdb"
+      "import": "health-codec/files/wfdb",
+      "example": {"args": ["options"], "start": "setup", "read": "getEvents(request)"},
+      "usage": {"query":"WfdbRead { frameCount }","streams":["events"],"api":["connection"]}
     },
     {
       "name": "wfdbDevice",
       "source": "../../../../health-codec-node/src/integrations/wfdb/client.mjs",
-      "import": "health-codec-node/wfdb"
+      "import": "health-codec-node/wfdb",
+      "example": {"start": "setup", "fields": ["headerPath"], "inputType": "WfdbFilesOptions", "read": "getEvents(request)"},
+      "usage": {"query":"WfdbRead { frameCount }","streams":["events"],"api":["connection"]}
     }
   ]
 }

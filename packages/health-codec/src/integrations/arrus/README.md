@@ -2,22 +2,135 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../ARRUS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/ARRUS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Explicit RF/IQ host envelopes, TCP/TLS, optional Python exporter**
 
 Synthetic NumPy, framing and worker proof. Actual ARRUS runtime, GPU and scanner acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/imaging/ARRUS.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/ARRUS.md) as `setup`.
 
 ~~~js
-import { arrusDevice } from "health-codec/clinical/arrus"
-import { arrusDevice } from "health-codec-node/arrus"
+import { createHealthApi } from 'health-codec/api';
+import { arrusDevice } from 'health-codec/clinical/arrus';
+
+const sensor = arrusDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `arrusDevice` |
+| --- | --- |
+| Read once | `getImaging()` |
+| Stream names | `imaging` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>arrusDevice · health-codec-node/arrus</summary>
+
+**Node host** · `health-codec-node`.
+
+Include `endpoint` in `setup` (`ArrusConnectOptions`).
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { arrusDevice } from 'health-codec-node/arrus';
+
+const sensor = arrusDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `arrusDevice` |
+| --- | --- |
+| Read once | `getImaging()` |
+| Stream names | `imaging` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+</details>
 
 <!-- end overview -->
 
-See [integration.json](integration.json) for codec/native route pointers and [the guide](../../../ARRUS.md) for setup, output hints, threading, release and acceptance boundaries.
+See [integration.json](integration.json) for codec/native route pointers and [the guide](../../../docs/imaging/ARRUS.md) for setup, output hints, threading, release and acceptance boundaries.
 
 This folder owns the independent ultrasound frame schema, metadata projection checks, binary envelope, bounded reader and familiar imaging definition. The Node package owns paused TCP/TLS and the explicitly selected Python CPU sender. It imports no ARRUS runtime and exposes no scanner-control path. Actual ARRUS/native device acceptance remains pending.
 
@@ -144,14 +257,14 @@ export function createDevices() {
 }
 ```
 
-Pass that local module to `startHealthDemoWorker` as described in [SERVER.md](../../../SERVER.md), with explicit owner/device grants. The receiving work runs in that worker. Raw bytes and source metadata survive the shared wire codec. HTTP's generic envelope has its own limits and transport overhead; it is useful for integration/demoing, not a zero-copy ultrasound throughput claim. Large high-rate applications can supply their own worker/transport to the core source contract and consume binary frames directly.
+Pass that local module to `startHealthDemoWorker` as described in [SERVER.md](../../../docs/api/SERVER.md), with explicit owner/device grants. The receiving work runs in that worker. Raw bytes and source metadata survive the shared wire codec. HTTP's generic envelope has its own limits and transport overhead; it is useful for integration/demoing, not a zero-copy ultrasound throughput claim. Large high-rate applications can supply their own worker/transport to the core source contract and consume binary frames directly.
 
 ## Wire format and source audit
 
 Each frame: 8 ASCII magic bytes `HCUA0001`, uint32-LE metadata length, uint32-LE sample-byte length, exact UTF-8 JSON, then exact little-endian sample bytes. Header `protocol` is `health-codec-ultrasound/1`. No executable response, control channel, compression, checksum, auth or encryption is hidden inside the envelope. Use the explicit transport/host security boundary.
 
-Reviewed 2026-10-24 against ARRUS branch `v0.14.x`, immutable commit [`09799e6bd2155e4d1c6e44e7db51bc974f5772f8`](https://github.com/us4useu/arrus/tree/09799e6bd2155e4d1c6e44e7db51bc974f5772f8). Audited metadata, framework buffer/release, processing buffer/callback, TX/RX, probe, device, medium and constant sources are pinned in [arrus-coverage.json](../../../arrus-coverage.json). Public documentation labelled 0.9 was not treated as a current runtime contract. Original source implementation is external and not redistributed in these packages.
+Reviewed 2026-10-24 against ARRUS branch `v0.14.x`, immutable commit [`09799e6bd2155e4d1c6e44e7db51bc974f5772f8`](https://github.com/us4useu/arrus/tree/09799e6bd2155e4d1c6e44e7db51bc974f5772f8). Audited metadata, framework buffer/release, processing buffer/callback, TX/RX, probe, device, medium and constant sources are pinned in [arrus-coverage.json](../../../evidence/coverage/arrus-coverage.json). Public documentation labelled 0.9 was not treated as a current runtime contract. Original source implementation is external and not redistributed in these packages.
 
 Validation uses original synthetic metadata, independent CPU NumPy output, loopback TCP/mutual TLS and the worker-to-browser-compatible client. No actual ARRUS runtime, us4R/us4OEM hardware, GPU/CUDA session, clinical scanner, patient data, physical probe calibration or sustained device throughput was validated. Other ARRUS versions, compressed/packed hardware encodings, direct unremapped us4OEM interpretation, per-frame hardware trigger clocks, changing pipelines, full native object serialization and direct vendor scanner controls remain explicit follow-up work.
 
-Final verification: **74 focused checks passed** (62 JavaScript and12 Python), with strict core/Node consumer declarations. A fresh offline archive installation verified **136 public imports**, only three selected packages, zero optional backends/implicit downloads and packaged RF/IQ decoding/reading/exporter availability. All six package archive audits were free of bundled SDK/native libraries or mandatory third-party dependencies. [Evidence inventory](../../../arrus-coverage.json).
+Final verification: **74 focused checks passed** (62 JavaScript and12 Python), with strict core/Node consumer declarations. A fresh offline archive installation verified **136 public imports**, only three selected packages, zero optional backends/implicit downloads and packaged RF/IQ decoding/reading/exporter availability. All six package archive audits were free of bundled SDK/native libraries or mandatory third-party dependencies. [Evidence inventory](../../../evidence/coverage/arrus-coverage.json).

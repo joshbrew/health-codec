@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("intellivue-step2-control-audit.json", core),
+const a = await read("evidence/audits/intellivue-step2-control-audit.json", core),
   b = await read("docs/health-codec-integration-backlog.json"),
   w = b.bedside_monitor_work;
 assert.equal(a.liveControlImplemented, true);
@@ -58,7 +58,7 @@ if (!w.liveTransportImplemented) assert.equal(w.scope, a.scope);
 else
   assert.equal(
     w.controlAudit,
-    "packages/health-codec/intellivue-step2-control-audit.json",
+    "packages/health-codec/evidence/audits/intellivue-step2-control-audit.json",
   );
 if (!w.liveTransportImplemented) assert.deepEqual(w.validation, a.validation);
 if (!w.liveTransportImplemented) assert.deepEqual(w.step2Parts, a.step2Parts);
@@ -92,8 +92,8 @@ assert.deepEqual(
 );
 for (const p of a.implementationRefs) await stat(new URL(p, root));
 for (const f of [
-  "INTELLIVUE-CONTROL.md",
-  "intellivue-step2-control-audit.json",
+  "docs/clinical/INTELLIVUE-CONTROL.md",
+  "evidence/audits/intellivue-step2-control-audit.json",
 ])
   assert.ok((await read("package.json", core)).files.includes(f));
 console.log(

@@ -2,21 +2,81 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../AAVAA.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/AAVAA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Host-supplied V3 notification bytes → decoder/common handle**
 
 Selected decoder and source contract. Direct radio, setup and hardware acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `metric`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/AAVAA.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/AAVAA.md) as `setup`.
+
+`metric` uses `AavaaV3Metric`. `options` uses `{ floatByteOrder, tickByteOrder }`.
 
 ~~~js
-import { aavaaV3Device } from "health-codec/local/aavaa"
+import { createHealthApi } from 'health-codec/api';
+import { aavaaV3Device } from 'health-codec/local/aavaa';
+
+const sensor = aavaaV3Device(metric, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `aavaaV3Device` |
+| --- | --- |
+| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getEvents()` |
+| Stream names | `eeg`, `emg`, `ecg`, `eog`, `events` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `start`, `stop`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[integration.json](integration.json) records the codec route and canonical common factory. [Complete guide](../../../AAVAA.md) and [source/fixture audit](../../../safe-eeg-coverage.json) document exact I/O, data units, clock limits, host transport contract and missing direct device setup.
+[integration.json](integration.json) records the codec route and canonical common factory. [Complete guide](../../../docs/eeg/AAVAA.md) and [source/fixture audit](../../../evidence/coverage/safe-eeg-coverage.json) document exact I/O, data units, clock limits, host transport contract and missing direct device setup.
 
 [codec.ts](codec.ts) is the independent bounded parser; [device.ts](device.ts) registers typed common getters. Shared callback/notification ownership stays shared. No vendor native decoder, SDK runtime or Bluetooth discovery is bundled or triggered.
 
@@ -102,6 +162,6 @@ Electrical values default to their unedited wire floats with `unit:'unknown'`. A
 
 All input views—including Node Buffer subarrays—are copied by visible range into owned exact-sized buffers. Normal notification processing uses fixed small bounds and arrays per batch rather than per-sample objects. Standalone complete-record decoding is capped at256 records. The common source defaults to4 readings and1MiB capacity, conservatively charging8KiB per notification result; overflow/error closes rather than silently overwriting samples. A streaming framer retains at most46 bytes; it has no unbounded byte search, queue or timer. No unsolicited polling, reconnection, SDK dependency, cloud account or native library is added.
 
-Pure decoder imports work in workers, verified in an actual worker with transferred typed buffers. Applications choose the host transport/DSP execution location; automatic threaded GATT/Capacitor acquisition is not claimed. No physical V3, radio capture, firmware/OS variant, device identity, timing calibration or clinical suitability has been validated. See the [source/fixture audit](../../../safe-eeg-coverage.json), [independent Python vectors](../../../tests/fixtures/generate-safe-eeg.py), [parser/flow/worker tests](../../../tests/safe-eeg.test.mjs), and [strict public declaration checks](../../../tests/consumer-safe-eeg.ts).
+Pure decoder imports work in workers, verified in an actual worker with transferred typed buffers. Applications choose the host transport/DSP execution location; automatic threaded GATT/Capacitor acquisition is not claimed. No physical V3, radio capture, firmware/OS variant, device identity, timing calibration or clinical suitability has been validated. See the [source/fixture audit](../../../evidence/coverage/safe-eeg-coverage.json), [independent Python vectors](../../../tests/fixtures/generate-safe-eeg.py), [parser/flow/worker tests](../../../tests/safe-eeg.test.mjs), and [strict public declaration checks](../../../tests/consumer-safe-eeg.ts).
 
 The pinned source reference is BrainFlow5.23 commit `7994b54b4ee23898456d96446dc7e51ebfa18840`: [V3 driver](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/aavaa/aavaa_v3.cpp), [constants](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/aavaa/inc/aavaa_v3.h), and [integer helper](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/utils/inc/custom_cast.h). This implementation uses explicit DataView byte order and bounded buffers without vendoring those native implementations. Direct device setup, physical capture validation and unexposed SDK controls/logs remain tracked work.

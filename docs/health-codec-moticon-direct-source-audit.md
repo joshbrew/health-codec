@@ -1,14 +1,14 @@
 # Moticon direct access: selected baseline3/3 reviewed
 
-The [final audit](../packages/health-codec/MOTICON-ENDPOINT-AUDIT.md) closes the
+The [final audit](../packages/health-codec/docs/motion/MOTICON-ENDPOINT-AUDIT.md) closes the
 selected source/framing/TCP/common/worker baseline3/3. Overall direct-device
 coverage stays partial/contract-gated;priority9/bedside monitors is now active.
 The independently implemented
-[Endpoint byte framing/native session](../packages/health-codec/MOTICON-ENDPOINT.md)
-now complements existing [recorded exports and desktop UDP](../packages/health-codec/MOTICON.md).
-The new [optional incoming Node TCP route](../packages/health-codec/MOTICON-ENDPOINT-TCP.md)
+[Endpoint byte framing/native session](../packages/health-codec/docs/motion/MOTICON-ENDPOINT.md)
+now complements existing [recorded exports and desktop UDP](../packages/health-codec/docs/motion/MOTICON.md).
+The new [optional incoming Node TCP route](../packages/health-codec/docs/motion/MOTICON-ENDPOINT-TCP.md)
 adds peer selection and canonical worker HTTP/browser access. Both preserve opaque protobuf envelopes;neither decodes sensors
-or implement direct BLE. [Machine-readable evidence](../packages/health-codec/moticon-endpoint-step1-audit.json).
+or implement direct BLE. [Machine-readable evidence](../packages/health-codec/evidence/audits/moticon-endpoint-step1-audit.json).
 
 ## Source and access boundaries
 

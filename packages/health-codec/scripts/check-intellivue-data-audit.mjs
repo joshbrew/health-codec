@@ -6,7 +6,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("intellivue-step2-data-audit.json", core),
+const a = await read("evidence/audits/intellivue-step2-data-audit.json", core),
   v = a.validation;
 assert.equal(a.completedSteps, 1);
 assert.equal(a.currentStep, 2);
@@ -86,7 +86,7 @@ if (!w.commonDeviceImplemented) {
 } else
   assert.equal(
     w.dataAudit,
-    "packages/health-codec/intellivue-step2-data-audit.json",
+    "packages/health-codec/evidence/audits/intellivue-step2-data-audit.json",
   );
 for (const name of [
   "device-coverage-inventory",
@@ -123,9 +123,9 @@ for (const ref of [...a.implementationRefs, ...t.implementation_refs])
   await stat(new URL(ref, root));
 const p = await read("package.json", core);
 assert.deepEqual(p.dependencies ?? {}, {});
-for (const f of ["INTELLIVUE-METADATA.md", "intellivue-step2-data-audit.json"])
+for (const f of ["docs/clinical/INTELLIVUE-METADATA.md", "evidence/audits/intellivue-step2-data-audit.json"])
   assert.ok(p.files.includes(f));
-const guide = await readFile(new URL("INTELLIVUE-METADATA.md", core), "utf8");
+const guide = await readFile(new URL("docs/clinical/INTELLIVUE-METADATA.md", core), "utf8");
 for (const s of [
   "Native-attribute/linked tracking",
   "68documented",

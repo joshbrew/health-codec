@@ -3,7 +3,7 @@
   "id": "mrd",
   "name": "MRD2.2.1 Yardl MRI streams",
   "kind": "integration",
-  "guide": "../../../MRD.md",
+  "guide": "../../../docs/imaging/MRD.md",
   "routes": [
     {
       "kind": "codec",
@@ -56,17 +56,23 @@
     {
       "name": "mrdDevice",
       "source": "device.ts",
-      "import": "health-codec/clinical/mrd"
+      "import": "health-codec/clinical/mrd",
+      "example": {"args": ["options"], "start": "setup", "read": "getImaging()"},
+      "usage": {"inputs":{"options":"MrdDeviceOptions"},"streams":["imaging"],"api":["connection"]}
     },
     {
       "name": "mrdFileDevice",
       "source": "../../../../health-codec-node/src/integrations/mrd/device.mjs",
-      "import": "health-codec-node/mrd"
+      "import": "health-codec-node/mrd",
+      "example": {"start": "setup", "fields": ["path", "format"], "inputType": "MrdFileOptions", "read": "getImaging()"},
+      "usage": {"streams":["imaging"],"api":["connection"]}
     },
     {
       "name": "mrdTcpDevice",
       "source": "../../../../health-codec-node/src/integrations/mrd/device.mjs",
-      "import": "health-codec-node/mrd"
+      "import": "health-codec-node/mrd",
+      "example": {"start": "setup", "fields": ["host", "port", "format"], "inputType": "MrdTcpOptions", "read": "getImaging()"},
+      "usage": {"streams":["imaging"],"api":["connection"]}
     }
   ]
 }

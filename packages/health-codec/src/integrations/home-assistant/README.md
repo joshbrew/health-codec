@@ -2,34 +2,149 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#environment-and-home-automation) · [Guide](../../../HOME-ASSISTANT.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#environment-and-home-automation) · [Guide](../../../docs/environment/HOME-ASSISTANT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected WebSocket live/current and HTTP history/logbook**
 
 Real local HTTP/WebSocket and worker/package proofs. Actual HA server, grants and entities pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/environment/HOME-ASSISTANT.md) as `setup` (`HomeAssistantSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `HomeAssistantDeviceOptions { targetUserId, connectionId, url }`.
 
 ~~~js
-import { homeAssistantDevice } from "health-codec/local/home-assistant"
-import { homeAssistantRestDevice } from "health-codec/local/home-assistant/rest"
+import { createHealthApi } from 'health-codec/api';
+import { homeAssistantDevice } from 'health-codec/local/home-assistant';
+
+const sensor = homeAssistantDevice(bindings, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `homeAssistantDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `snapshot`, `entity`, `currentUser`, `getConfig`, `getStates`, `getServices`, `ping`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>homeAssistantRestDevice · health-codec/local/home-assistant/rest</summary>
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/environment/HOME-ASSISTANT.md) as `setup` (`HomeAssistantRestSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `HomeAssistantRestDeviceOptions { targetUserId, connectionId, url }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  homeAssistantRestDevice,
+} from 'health-codec/local/home-assistant/rest';
+
+const sensor = homeAssistantRestDevice(bindings, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `homeAssistantRestDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `connection` |
+| `device.api.connection()` | `close` |
+
+</details>
 
 <!-- end overview -->
 
-[integration.json](integration.json) owns the route and canonical factory. [Setup,types and exact scope](../../../HOME-ASSISTANT.md).
+[integration.json](integration.json) owns the route and canonical factory. [Setup,types and exact scope](../../../docs/environment/HOME-ASSISTANT.md).
 
 The optional `health-codec/local/home-assistant` entry owns WebSocket auth,selected `subscribe_entities` cache reconstruction and native read tools. It shares the canonical callback and common API runtime. No HA installation,SDK,Node backend,HTTP poller or other device profile is imported.
 
-The separate `health-codec/local/home-assistant/rest` entry owns bounded native HTTP/current/history/logbook reads and explicit auth grants. It reuses the canonical common API without loading the WebSocket/callback runtime. [REST setup](../../../HOME-ASSISTANT-REST.md).
+The separate `health-codec/local/home-assistant/rest` entry owns bounded native HTTP/current/history/logbook reads and explicit auth grants. It reuses the canonical common API without loading the WebSocket/callback runtime. [REST setup](../../../docs/environment/HOME-ASSISTANT-REST.md).
 
-Source contract/provenance: [source.json](source.json), [rest-source.json](rest-source.json), [final-source.json](final-source.json), [NOTICE](NOTICE). Selected read baseline3/3 complete;[final route/permission/deployment review](../../../HOME-ASSISTANT-FINAL.md). Live HA/accounts/devices are priority1,last. Next:ESPHome.
+Source contract/provenance: [source.json](source.json), [rest-source.json](rest-source.json), [final-source.json](final-source.json), [NOTICE](NOTICE). Selected read baseline3/3 complete;[final route/permission/deployment review](../../../docs/environment/HOME-ASSISTANT-FINAL.md). Live HA/accounts/devices are priority1,last. Next:ESPHome.
 
 <!-- generated driver guide -->
 
 ## Home Assistant
 
-<img src="../../../assets/icons/websocket.svg" width="22" height="22" alt="WebSocket protocol"> **Priority10 / selected review3/3 complete:** filtered native live entity access plus [separate optional REST/current/history/logbook/auth](../../../HOME-ASSISTANT-REST.md). [Final route,permission and deployment matrix](../../../HOME-ASSISTANT-FINAL.md). Actual HA installations/accounts remain priority1,last. Next:ESPHome.
+<img src="../../../assets/icons/websocket.svg" width="22" height="22" alt="WebSocket protocol"> **Priority10 / selected review3/3 complete:** filtered native live entity access plus [separate optional REST/current/history/logbook/auth](../../../docs/environment/HOME-ASSISTANT-REST.md). [Final route,permission and deployment matrix](../../../docs/environment/HOME-ASSISTANT-FINAL.md). Actual HA installations/accounts remain priority1,last. Next:ESPHome.
 
 ```ts
 import { createHealthApi, consumeHealthStream } from 'health-codec/api';
@@ -105,6 +220,6 @@ Use the existing authenticated `health-codec-node` demo/server worker or registe
 
 ## Evidence and remaining work
 
-Reviewed primary protocol:[official WebSocket API](https://contributors.home-assistant.io/core/internals/websocket-api/) and pinned [Core2026.10.0 commands](https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/websocket_api/commands.py),[diff codec](https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/websocket_api/messages.py),[compressed state](https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/core.py),[native user command](https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/auth/__init__.py). No HA source/runtime is bundled;[provenance](../../../src/integrations/home-assistant/source.json) and [audit](../../../home-assistant-audit.json).
+Reviewed primary protocol:[official WebSocket API](https://contributors.home-assistant.io/core/internals/websocket-api/) and pinned [Core2026.10.0 commands](https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/websocket_api/commands.py),[diff codec](https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/websocket_api/messages.py),[compressed state](https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/core.py),[native user command](https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/auth/__init__.py). No HA source/runtime is bundled;[provenance](source.json) and [audit](../../../evidence/audits/home-assistant-audit.json).
 
-Focused checks cover fake-wire failure injection,strict consumer hints,actual Node/browser-worker WebSockets against an independent protocol peer,canonical authenticated HTTP worker,isolated offline core-only install and selected browser bundle. Those are software proofs,not acceptance of an installed Home Assistant server,production reverse proxy or real medical device. [Step2 is implemented](../../../HOME-ASSISTANT-REST.md) as a separate optional REST historical/state/logbook/auth import. [Step3 is complete](../../../HOME-ASSISTANT-FINAL.md):permissions,source/device ownership,deployment and final route limits are recorded;next:ESPHome. Priority1 retains live accounts,actual device semantics,TLS/certificates,Origin/CSP/private-network and sustained reconnect/recovery acceptance.
+Focused checks cover fake-wire failure injection,strict consumer hints,actual Node/browser-worker WebSockets against an independent protocol peer,canonical authenticated HTTP worker,isolated offline core-only install and selected browser bundle. Those are software proofs,not acceptance of an installed Home Assistant server,production reverse proxy or real medical device. [Step2 is implemented](../../../docs/environment/HOME-ASSISTANT-REST.md) as a separate optional REST historical/state/logbook/auth import. [Step3 is complete](../../../docs/environment/HOME-ASSISTANT-FINAL.md):permissions,source/device ownership,deployment and final route limits are recorded;next:ESPHome. Priority1 retains live accounts,actual device semantics,TLS/certificates,Origin/CSP/private-network and sustained reconnect/recovery acceptance.

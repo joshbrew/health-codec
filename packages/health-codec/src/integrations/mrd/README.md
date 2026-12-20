@@ -2,23 +2,189 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../MRD.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/MRD.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **MRD2.2.1 Yardl binary/NDJSON and optional file/TCP worker**
 
 Pinned typed schema/stream variants and bounded reader checked. Actual MRI producer, model and platform acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/imaging/MRD.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/MRD.md) as `setup`.
+
+`options` uses `MrdDeviceOptions`.
 
 ~~~js
-import { mrdDevice } from "health-codec/clinical/mrd"
-import { mrdFileDevice } from "health-codec-node/mrd"
-import { mrdTcpDevice } from "health-codec-node/mrd"
+import { createHealthApi } from 'health-codec/api';
+import { mrdDevice } from 'health-codec/clinical/mrd';
+
+const sensor = mrdDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `mrdDevice` |
+| --- | --- |
+| Read once | `getImaging()` |
+| Stream names | `imaging` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>mrdFileDevice · health-codec-node/mrd</summary>
+
+**Node host** · `health-codec-node`.
+
+Include `path`, `format` in `setup` (`MrdFileOptions`).
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { mrdFileDevice } from 'health-codec-node/mrd';
+
+const sensor = mrdFileDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `mrdFileDevice` |
+| --- | --- |
+| Read once | `getImaging()` |
+| Stream names | `imaging` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+</details>
+
+<details>
+<summary>mrdTcpDevice · health-codec-node/mrd</summary>
+
+**Node host** · `health-codec-node`.
+
+Include `host`, `port`, `format` in `setup` (`MrdTcpOptions`).
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { mrdTcpDevice } from 'health-codec-node/mrd';
+
+const sensor = mrdTcpDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `mrdTcpDevice` |
+| --- | --- |
+| Read once | `getImaging()` |
+| Stream names | `imaging` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+</details>
 
 <!-- end overview -->
 
-[Guide](../../../MRD.md) · [integration.json](integration.json) · [model.ts](model.ts) · [types.ts](types.ts) · [schema.ts](schema.ts) · [binary.ts](binary.ts) · [ndjson.ts](ndjson.ts) · [stream.ts](stream.ts) · [device.ts](device.ts)
+[Guide](../../../docs/imaging/MRD.md) · [integration.json](integration.json) · [model.ts](model.ts) · [types.ts](types.ts) · [schema.ts](schema.ts) · [binary.ts](binary.ts) · [ndjson.ts](ndjson.ts) · [stream.ts](stream.ts) · [device.ts](device.ts)
 
 Owns the independent newer MRD protocol reader:83 reachable schema definitions,22 mixed stream variants and the separate noise covariance protocol. Pinned schema JSON,field documentation and MIT license live in schema/. The development generator reads inert JSON without importing upstream libraries.
 
@@ -30,7 +196,7 @@ Public `health-codec/clinical/mrd` supplies browser-compatible types,raw/native 
 
 `health-codec/clinical/mrd` independently reads the newer [MR Raw Data format](https://github.com/ismrmrd/mrd/tree/5ca61525e776a2b374c0350ac4a5f2fd46ccb827). It covers both Yardl binary1 and NDJSON1,all83 reachable schema definitions,all22 mixed stream variants,and the separate `MrdNoiseCovariance` protocol. Core imports have no runtime dependencies. `health-codec-node/mrd` adds owned file/read-only TCP workers using Node built-ins.
 
-This is a distinct protocol from established [ISMRMRD fixed messages](../../../ISMRMRD.md),[HDF5 containers](../../../ISMRMRD-HDF5.md) and [XML metadata](../../../ISMRMRD-XML.md). The format cannot be inferred from a `.mrd` suffix. Callers explicitly select `format:'binary'|'ndjson'` and optionally `protocol:'Mrd'|'MrdNoiseCovariance'`. No earlier fallback,automatic schema migration or timestamp conversion occurs.
+This is a distinct protocol from established [ISMRMRD fixed messages](../../../docs/imaging/ISMRMRD.md),[HDF5 containers](../../../docs/imaging/ISMRMRD-HDF5.md) and [XML metadata](../../../docs/imaging/ISMRMRD-XML.md). The format cannot be inferred from a `.mrd` suffix. Callers explicitly select `format:'binary'|'ndjson'` and optionally `protocol:'Mrd'|'MrdNoiseCovariance'`. No earlier fallback,automatic schema migration or timestamp conversion occurs.
 
 ## Few-line setup
 
@@ -77,7 +243,7 @@ for await (const record of recording.messages) {
 
 `mrdDevice({open})` adapts a host's source/workflow into the same lifecycle. A source implements `read(maxBytes,signal)` returning1..maxBytes owned or safely snapshot-able bytes,or `null` at EOF,and `close()`. Core snapshots each packet;source implementations must honor cancellation/close and impose their own I/O deadlines. No filesystem path,WebSocket,native Bluetooth or SDK is accessed by a browser import. Use your existing application worker for large browser parses;the module does not launch a worker for every metadata/sample object.
 
-For an existing backend,use `exposeHealthDevice(mrdFileDevice(),{path:authorizedPath,format:'binary'})` in its trusted `createDevices` registration,and the normal `connectHealthServer()` / `start()` / `stream('imaging')` remote workflow. [HTTP/socket adapters](../../../SERVER.md) and worker hosts retain native metadata Maps,exact bigints and typed arrays through the bounded shared wire format. Client/server builds must both support its Map node tag. Server authorization,source ownership and request/path mapping remain host-controlled;no raw capture path or executable module is accepted automatically from a remote request. The network wire adds JSON/base64 overhead;use suitably bounded batches or a purpose-built binary transport for sustained large-volume acquisition.
+For an existing backend,use `exposeHealthDevice(mrdFileDevice(),{path:authorizedPath,format:'binary'})` in its trusted `createDevices` registration,and the normal `connectHealthServer()` / `start()` / `stream('imaging')` remote workflow. [HTTP/socket adapters](../../../docs/api/SERVER.md) and worker hosts retain native metadata Maps,exact bigints and typed arrays through the bounded shared wire format. Client/server builds must both support its Map node tag. Server authorization,source ownership and request/path mapping remain host-controlled;no raw capture path or executable module is accepted automatically from a remote request. The network wire adds JSON/base64 overhead;use suitably bounded batches or a purpose-built binary transport for sustained large-volume acquisition.
 
 ## Native records and formats
 
@@ -178,6 +344,6 @@ Independent compatibility fixtures use the pinned unmodified official Python bin
 
 The pinned Python binary writer fails on nonempty structured acquisition/image-header arrays:generated model/serializer nested optional layouts differ,and its NumPy record writer invokes object enum writers on NumPy scalar fields. The fixture generator leaves those binary arrays explicitly empty instead of patching upstream code;the NDJSON fixtures populate them. A ninth binary capture independently assembles the documented reconstruction framing with unmodified reference scalar/header field writers to test a populated acquisition-header array. That supplemental capture is explicitly identified;it is not presented as an accepted unmodified complete-writer roundtrip. No native ABI layout is copied into this JS implementation.
 
-Focused tests cover those fixtures,malformed input,bounds,raw preservation,browser Blob boundaries,strict public consumers,common handles,actual file/TCP workers,deadlines,cancellation,buffer transfers and absence of command writes. [Machine evidence](../../../mrd-coverage.json) records source/implementation digests and final counts. The Node add-on includes `examples/mrd-read.mjs FILE binary|ndjson [Mrd|MrdNoiseCovariance]`,which logs structural counts only.
+Focused tests cover those fixtures,malformed input,bounds,raw preservation,browser Blob boundaries,strict public consumers,common handles,actual file/TCP workers,deadlines,cancellation,buffer transfers and absence of command writes. [Machine evidence](../../../evidence/coverage/mrd-coverage.json) records source/implementation digests and final counts. The Node add-on includes `examples/mrd-read.mjs FILE binary|ndjson [Mrd|MrdNoiseCovariance]`,which logs structural counts only.
 
-Actual scanner/vendor/C++/MATLAB capture acceptance,older schemas/upgrade registries,newer MRD HDF5,writing/reconstruction,site identity/calibration and clinical use remain separate work. No patient files,real scanner or reconstruction backend were used. Continue with BIDS provenance,approved ultrasound RF/IQ and medical gateways in [the imaging roadmap](../../../IMAGING.md).
+Actual scanner/vendor/C++/MATLAB capture acceptance,older schemas/upgrade registries,newer MRD HDF5,writing/reconstruction,site identity/calibration and clinical use remain separate work. No patient files,real scanner or reconstruction backend were used. Continue with BIDS provenance,approved ultrasound RF/IQ and medical gateways in [the imaging roadmap](../../../docs/imaging/IMAGING.md).

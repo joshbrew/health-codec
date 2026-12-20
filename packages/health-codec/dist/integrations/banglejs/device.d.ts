@@ -7,7 +7,7 @@ export type BangleSetupOptions = Omit<BangleOptions, 'onBatch' | 'onError' | 'on
  * PPG includes raw/filt counts and vendor bpm/confidence; no inferred HRV or physical-voltage scale.
  * Reads return one full native batch; streams hold companion credit until the consumer advances.
  * Native ping, capabilities and controls remain on api.connection(); lastStopResult preserves discardedSamples.
- * @see ../../../BANGLE.md
+ * @see ../../../docs/wearables/BANGLE.md
  */
 export declare function bangleDevice(bounds?: LocalBufferOptions): import("../../api/callback.js").CallbackDeviceDefinition<BangleSetupOptions, Readonly<{
     source: Readonly<import("../../core/source.js").SourceIdentity>;

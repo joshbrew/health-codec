@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "id": "obelab-final",
+  "reviewedAt": "2026-11-01",
+  "status": "partial_gated",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "adapterImplemented": true,
+  "scope": "Selected OBELAB baseline3/3 complete:observed LSL/common/gateway access,exact-subject scoped standard SNIRF and final source/model/resource audit. Added pure1..255 Byte-marker encoding with existing TCP transport proof. Overall partial/access-gated for proprietary radio/SDK/recording/String-marker contracts;no physical/current vendor acceptance.",
+  "publicEntries": [
+    "health-codec/local/obelab",
+    "health-codec-node/obelab",
+    "health-codec/files/obelab",
+    "health-codec-node/obelab/snirf"
+  ],
+  "sources": [
+    {
+      "file": "tmp/pdfs/lite-channels.pdf",
+      "url": "https://www.obelab.com/upload_file/notice/editor/NIRSIT_LITE_Channel_Information%2812%29.pdf",
+      "bytes": 1447337,
+      "sha256": "d86dbf55e01534839a6df6281ceeb188a0ad81f1e4361cdc6a5c36ef52ceddac",
+      "boundary": "2022 channel table/page20 and Kids diagram/page18 checked visually;21pairings,model/auxiliary spacing/availability differences,not actual stream order or physical probe coordinates.",
+      "packaged": false,
+      "executed": false
+    },
+    {
+      "file": "tmp/pdfs/lite-analysis-3.1.0.pdf",
+      "url": "https://obelab.com/upload_file/down/%5BOBELAB%5DNIRSIT_Lite_Analysis_Tool_Manual_v3.1.0_ENG.pdf",
+      "bytes": 5985063,
+      "sha256": "eb350564cfcc7cdea50c7c7a8b1544b18166b2e2c98416624f99503b9dd3fa04",
+      "boundary": "Analysis3.1.0 DB/MAT/raw and processed Excel/conversion workflows;not complete versioned parser contracts.",
+      "packaged": false,
+      "executed": false
+    },
+    {
+      "file": "tmp/pdfs/lite-user-3.5.pdf",
+      "url": "https://obelab.com/upload_file/down/%5BOBELAB%5DNIRSIT_Lite_Manual_v3.5ENG.pdf",
+      "bytes": 2150642,
+      "sha256": "29b11467247039f38baa161413746c7545c92f174e274c206d7309acf65d352e",
+      "boundary": "User3.5 BLED112/OBELAB serial-dongle workflows and nominal optical specifications;no complete BLE/serial framing/control contract.",
+      "packaged": false,
+      "executed": false
+    },
+    {
+      "file": "lsl_demo_code.py",
+      "url": "https://github.com/CognitiveAutonomy/Site_Visit_2024_ITSDemo/blob/f90538bdb883fde5cd9473ecd53f16b4e8d39c46/QuadrotorEnv/lsl_demo_code.py",
+      "bytes": 2110,
+      "sha256": "1a46ef3a6b05c9153922e6a7064ad8369e082cf04acb6c72a6616dae477ae0ce",
+      "boundary": "Original research observed-source example only;cached UTF8/LF with final newline,not run/copied into API. First-stream selection/subsetting/rebased timestamps/unbounded history not copied.",
+      "packaged": false,
+      "executed": false
+    },
+    {
+      "file": "snirf-1.1.md",
+      "url": "https://github.com/fNIRS/snirf/blob/811c16ee730275d196b0ad910157ee632460bd57/snirf_specification.md",
+      "bytes": 60553,
+      "sha256": "8a34a932f63fa47d1e4b29be3914be22db30328d8d7144c5d44a5ead8dbda178",
+      "boundary": "Pinned public-domain stable1.1 hierarchy/metadata/optical/aux/stim/measurement/probe contract. Reuses the existing canonical parser,not an OBELAB proprietary export schema. Cached UTF8 with final newline.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "tmp/pdfs/eye-pc-2.6.pdf",
+      "url": "https://obelab.com/upload_file/down/%5BOBELAB%5DNIRSIT_Eye_PC_Tool_Manual_v2.6_Eng.pdf",
+      "bytes": 3622001,
+      "sha256": "f581e1210461afc55ac8f2f10b6ce02843a4969fade2b49090ffe3c7a783ee9a",
+      "boundary": "Chapter2.6 numeric Byte markers1..255 at EYE task receiver port60000;separate from physical sensor acquisition. No String framing,acknowledgment or recording timing inferred.",
+      "packaged": false,
+      "executed": false
+    }
+  ],
+  "additionalReviewedSources": [
+    {
+      "url": "https://www.obelab.com/product/product_nirsit.php",
+      "reviewedAt": "2026-11-01",
+      "boundary": "Product/software family evidence only;no complete native wire/export/SDK contract inferred."
+    },
+    {
+      "url": "https://www.obelab.com/product/product_nirsit-lite.php",
+      "reviewedAt": "2026-11-01",
+      "boundary": "Product/software family evidence only;no complete native wire/export/SDK contract inferred."
+    },
+    {
+      "url": "https://www.obelab.com/product/product_nirsit-lite-kids.php",
+      "reviewedAt": "2026-11-01",
+      "boundary": "Product/software family evidence only;no complete native wire/export/SDK contract inferred."
+    },
+    {
+      "url": "https://www.obelab.com/product/product_nirsit-on.php",
+      "reviewedAt": "2026-11-01",
+      "boundary": "Product/software family evidence only;no complete native wire/export/SDK contract inferred."
+    },
+    {
+      "url": "https://www.obelab.com/product/product_nirsit-sports.php",
+      "reviewedAt": "2026-11-01",
+      "boundary": "Product/software family evidence only;no complete native wire/export/SDK contract inferred."
+    },
+    {
+      "url": "https://www.obelab.com/product/product_standup.php",
+      "reviewedAt": "2026-11-01",
+      "boundary": "Product/software family evidence only;no complete native wire/export/SDK contract inferred."
+    },
+    {
+      "url": "https://www.obelab.com/info/notice_view.php?nt_idx=107",
+      "reviewedAt": "2026-11-01",
+      "boundary": "Product/software family evidence only;no complete native wire/export/SDK contract inferred."
+    },
+    {
+      "url": "https://www.obelab.com/info/notice_view.php?nt_idx=108",
+      "reviewedAt": "2026-11-01",
+      "boundary": "Product/software family evidence only;no complete native wire/export/SDK contract inferred."
+    }
+  ],
+  "historicalEvidence": {
+    "step1": "evidence/audits/obelab-step1-audit.json",
+    "step2": "evidence/audits/obelab-step2-audit.json",
+    "step2InstalledPackageProof": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "coreScopedRecording": true,
+        "nodeImportAndConstructionWithoutHdf5Peer": true,
+        "actualHdf5BackendLoaded": false,
+        "canonicalRawMatrices": true,
+        "exactNativeSubjectPin": true,
+        "otherSubjectDenied": true,
+        "originalNativeTimeUnits": true,
+        "cleanClose": true,
+        "optionalPackagesInstalled": 0,
+        "physicalHardware": false,
+        "vendorRecording": false
+      }
+    },
+    "historicalChecksNotAddedToCurrentTotal": true
+  },
+  "validation": {
+    "currentCoreChecks": 24,
+    "currentNodeChecks": 10,
+    "newMarkerRegressions": 2,
+    "resourceProofs": 1,
+    "offlineTarballChecks": 1,
+    "totalFocusedChecksThisIncrement": 36,
+    "strictCoreAndNodeHints": true,
+    "actualLsl": true,
+    "actualHdf5Worker": true,
+    "actualTcpLoopback": true,
+    "actualBrowserEngine": false,
+    "physicalHardware": false,
+    "vendorRecording": false,
+    "newVendorRuntimeDownloads": 0
+  },
+  "installedPackageProof": {
+    "offlineTarballInstall": "passed",
+    "installedPackages": [
+      "health-codec",
+      "health-codec-node"
+    ],
+    "optionalBackendsInstalled": false,
+    "workspaceLinks": false,
+    "proof": {
+      "coreObservedProfile": true,
+      "byteMarkerWithoutBackend": true,
+      "nodeImportAndConstructionWithoutPeers": true,
+      "physicalHardware": false,
+      "vendorRuntimeLoaded": false,
+      "nativeBackendLoaded": false,
+      "rawIdentity": true,
+      "allNativeChannels": true,
+      "literalReferenceUncertainty": true,
+      "cleanClose": true,
+      "optionalPackagesInstalled": 0
+    }
+  },
+  "resourceProof": {
+    "controlledBackend": {
+      "logicalSensorBytes": 8388608,
+      "readinessWaveformReads": 0,
+      "waveformReads": 3,
+      "rowsRead": 161,
+      "maxReturnedSampleBytes": 512,
+      "postEofIdleReads": 0,
+      "backendCloses": 1
+    },
+    "actualHdf5Worker": {
+      "logicalSensorBytesPerSubject": 8388608,
+      "subjectsInSource": 2,
+      "visibleSubjects": 1,
+      "physicalSparseFileBytes": 38784,
+      "rangeRows": 161,
+      "rangeBlocks": [
+        64,
+        64,
+        33
+      ],
+      "extraDistantReadRows": 1,
+      "maxReturnedSampleBytes": 512,
+      "maxPoints": 256,
+      "maxBytes": 1024,
+      "otherSubjectDenied": true,
+      "readOnlyHashUnchanged": true,
+      "closed": true,
+      "eventLoopHeartbeats": 32,
+      "elapsedMs": 429.8409999999999
+    },
+    "syntheticSparseSource": true,
+    "denseThroughputOrTotalRamClaim": false,
+    "vendorRecording": false,
+    "physicalHardware": false
+  },
+  "resourceLimitations": {
+    "syntheticSparseFile": true,
+    "denseThroughputClaim": false,
+    "totalProcessRamBoundClaim": false,
+    "readinessCountersOnlyControlledBackend": true
+  },
+  "followups": [
+    {
+      "id": "obelab-direct-radio-sdk",
+      "name": "OBELAB Direct radio/SDK",
+      "status": "access_gated",
+      "reason": "Reviewed public documentation does not establish the complete required contract;not a claim that vendor approval is universally required.",
+      "next_requirement": "Exact authorized model/firmware/framing/identity/control/status/clock/lifetime contract and vectors;UI setup is insufficient.",
+      "evidence_ref": "packages/health-codec/evidence/audits/obelab-final-audit.json"
+    },
+    {
+      "id": "obelab-proprietary-db",
+      "name": "OBELAB Proprietary DB",
+      "status": "access_gated",
+      "reason": "Reviewed public documentation does not establish the complete required contract;not a claim that vendor approval is universally required.",
+      "next_requirement": "Exact tables/version/storage/endian/owner/session/clock/units and authorized vectors.",
+      "evidence_ref": "packages/health-codec/evidence/audits/obelab-final-audit.json"
+    },
+    {
+      "id": "obelab-mat",
+      "name": "OBELAB MAT export",
+      "status": "access_gated",
+      "reason": "Reviewed public documentation does not establish the complete required contract;not a claim that vendor approval is universally required.",
+      "next_requirement": "Exact variables/struct/rank/optical/marker/identity/unit/time/exporter-version contract.",
+      "evidence_ref": "packages/health-codec/evidence/audits/obelab-final-audit.json"
+    },
+    {
+      "id": "obelab-raw-tables",
+      "name": "OBELAB Raw workbook/CSV",
+      "status": "access_gated",
+      "reason": "Reviewed public documentation does not establish the complete required contract;not a claim that vendor approval is universally required.",
+      "next_requirement": "Complete sheet/header/cell/missing/quality/wavelength/time/owner/version grammar and vectors.",
+      "evidence_ref": "packages/health-codec/evidence/audits/obelab-final-audit.json"
+    },
+    {
+      "id": "obelab-processed-tables",
+      "name": "OBELAB Processed workbook/CSV",
+      "status": "access_gated",
+      "reason": "Reviewed public documentation does not establish the complete required contract;not a claim that vendor approval is universally required.",
+      "next_requirement": "Processing provenance/labels/units/rejection/independent timing and exporter-version contract.",
+      "evidence_ref": "packages/health-codec/evidence/audits/obelab-final-audit.json"
+    },
+    {
+      "id": "obelab-string-markers",
+      "name": "OBELAB String-mode task markers",
+      "status": "access_gated",
+      "reason": "Reviewed public documentation does not establish the complete required contract;not a claim that vendor approval is universally required.",
+      "next_requirement": "Exact encoding/framing/size/receiver-version and completion semantics;numeric Byte codec does not establish this.",
+      "evidence_ref": "packages/health-codec/evidence/audits/obelab-final-audit.json"
+    }
+  ],
+  "implementationRefs": [
+    "packages/health-codec/docs/optical/OBELAB-AUDIT.md",
+    "packages/health-codec/evidence/audits/obelab-final-audit.json",
+    "packages/health-codec/src/integrations/obelab/markers.ts",
+    "packages/health-codec/src/local/obelab.ts",
+    "packages/health-codec/tests/obelab.test.mjs",
+    "packages/health-codec/tests/consumer-obelab.ts",
+    "packages/health-codec/scripts/check-obelab-final-audit.mjs",
+    "packages/health-codec-node/tests/obelab-markers.test.mjs",
+    "packages/health-codec-node/examples/obelab-markers.mjs",
+    "packages/health-codec-node/tests/obelab-resource-fixture.py",
+    "packages/health-codec-node/scripts/check-obelab-resources.mjs",
+    "packages/health-codec-node/tests/obelab-proof.mjs"
+  ],
+  "next": "Priority7 Hamamatsu;physical/current vendor acceptance remains priority1,last."
+}

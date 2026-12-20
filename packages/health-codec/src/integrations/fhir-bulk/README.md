@@ -2,17 +2,31 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../BULK-DATA.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/BULK-DATA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **STU2/Epic Group export jobs and streamed NDJSON**
 
 Bounded job/download parser implemented. Actual site/group/scopes and export acceptance pending.
 
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Open the protocol session
+
+A bulk export is an asynchronous job and typed NDJSON stream; preserve job/cancellation/paging APIs instead of pretending it is a live sensor.
+
+[Requirements and supported operations](../../../docs/clinical/BULK-DATA.md)
+
 Entry points · `health-codec/clinical/bulk`
 
 <!-- end overview -->
 
-[Guide](../../../BULK-DATA.md) · [route manifest](integration.json) · public import `health-codec/clinical/bulk`.
+[Guide](../../../docs/clinical/BULK-DATA.md) · [route manifest](integration.json) · public import `health-codec/clinical/bulk`.
 
 `client.ts` owns explicit standards/Epic profile selection, scoped jobs, native manifests, polling and issued-file handles. `http.ts` owns native retry/management-JSON handling and delegates token/deadline/cancellation/concurrency ownership to the shared clinical transfer module. `ndjson.ts` owns the reusable demand-driven raw-record reader. Shared clinical URL/ID/query/type definitions remain canonical in the FHIR integration.
 
@@ -100,7 +114,7 @@ The concrete `epic-group` profile narrows TypeScript kickoff hints to a Group ta
 
 Epic's public tutorial documents Group-only operation and separate registration/group permissions. It describes release-dependent filter support and a slower polling cadence than typical interactive APIs. The profile defaults to a 10-minute minimum interval; configure a longer site-approved interval where needed. It does not fabricate incremental `_since` support, other export levels, an endpoint registry or patient discovery. The adapter is synthetically tested, with no actual Epic organization or sandbox acceptance claimed.
 
-This increment pins the STU2 GET workflow rather than claiming complete current Bulk Data IG coverage. POST Parameters/patient-subset kickoff, `_until`, new-version manifest pagination, attachments, encryption extensions, alternate output formats and vendor-specific grants are not implemented. Plain FHIR reads remain available through [the clinical client](../../../FHIR.md); [SMART](../../../SMART.md) provides reusable host token handling.
+This increment pins the STU2 GET workflow rather than claiming complete current Bulk Data IG coverage. POST Parameters/patient-subset kickoff, `_until`, new-version manifest pagination, attachments, encryption extensions, alternate output formats and vendor-specific grants are not implemented. Plain FHIR reads remain available through [the clinical client](../../../docs/clinical/FHIR.md); [SMART](../../../docs/clinical/SMART.md) provides reusable host token handling.
 
 ## URL and token boundaries
 
@@ -151,6 +165,6 @@ Rows contain `data`, `raw` (same unedited parsed object), exact `rawText`, owned
 
 ## Validation and primary references
 
-Focused synthetic checks exercise the real local HTTP sequence, authenticated/signed/external downloads, native outcomes and partial success, all UTF-8/CRLF split positions, limits, cancellation/deadlines, polling ownership/backoff, paused readers, exact byte ownership and an actual Node worker. Strict public consumers verify concrete Epic kickoff hints and Observation/Bundle/OperationOutcome outputs with `skipLibCheck:false`. No real patient, Epic tenant, clinical device, cloud key or live hospital feed was used. [Machine evidence](../../../fhir-bulk-coverage.json) records exact checks and source digests.
+Focused synthetic checks exercise the real local HTTP sequence, authenticated/signed/external downloads, native outcomes and partial success, all UTF-8/CRLF split positions, limits, cancellation/deadlines, polling ownership/backoff, paused readers, exact byte ownership and an actual Node worker. Strict public consumers verify concrete Epic kickoff hints and Observation/Bundle/OperationOutcome outputs with `skipLibCheck:false`. No real patient, Epic tenant, clinical device, cloud key or live hospital feed was used. [Machine evidence](../../../evidence/coverage/fhir-bulk-coverage.json) records exact checks and source digests.
 
-Reviewed 2026-10-23: [HL7 Bulk Data STU2 export](https://hl7.org/fhir/uv/bulkdata/STU2/export.html), [FHIR R4 asynchronous pattern](https://hl7.org/fhir/R4/async.html), [NDJSON specification](https://github.com/ndjson/ndjson-spec), and [Epic's Bulk Data tutorial](https://fhir.epic.com/Documentation?docId=fhir_bulk_data&section=Using_the_Bulk_Data_APIs). The STU2 publication is explicitly version-pinned; newer IG behavior requires its own audit. No vendor runtime or implementation source was copied. [Clinical inventory](../../../CLINICAL.md) distinguishes protocol code from organization/model acceptance.
+Reviewed 2026-10-23: [HL7 Bulk Data STU2 export](https://hl7.org/fhir/uv/bulkdata/STU2/export.html), [FHIR R4 asynchronous pattern](https://hl7.org/fhir/R4/async.html), [NDJSON specification](https://github.com/ndjson/ndjson-spec), and [Epic's Bulk Data tutorial](https://fhir.epic.com/Documentation?docId=fhir_bulk_data&section=Using_the_Bulk_Data_APIs). The STU2 publication is explicitly version-pinned; newer IG behavior requires its own audit. No vendor runtime or implementation source was copied. [Clinical inventory](../../../docs/clinical/CLINICAL.md) distinguishes protocol code from organization/model acceptance.

@@ -39,12 +39,12 @@ assert.equal(
 d.finish();
 const entry = import.meta.resolve("health-codec/local/moxy");
 assert.match(
-  await readFile(new URL("../../MOXY.md", entry), "utf8"),
+  await readFile(new URL("../../docs/optical/MOXY.md", entry), "utf8"),
   /selected baseline 1\/3/,
 );
 assert.equal(
   JSON.parse(
-    await readFile(new URL("../../moxy-step1-audit.json", entry), "utf8"),
+    await readFile(new URL("../../evidence/audits/moxy-step1-audit.json", entry), "utf8"),
   ).completedSteps,
   1,
 );

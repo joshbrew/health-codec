@@ -2,22 +2,145 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../EYELINK.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/EYELINK.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Typed PyLink snapshots and optional isolated SDK link**
 
 Selected synthetic acquisition, recording, controls and worker proof. Licensed SDK, physical tracker and platform acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/motion/EYELINK.md) for the accepted values.
+
+`options` uses `EyeLinkSourceOptions { source, address }`.
 
 ~~~js
-import { eyeLinkSourceDevice } from "health-codec/local/eyelink"
-import { eyeLinkDevice } from "health-codec-node/eyelink"
+import { createHealthApi } from 'health-codec/api';
+import { eyeLinkSourceDevice } from 'health-codec/local/eyelink';
+
+const sensor = eyeLinkSourceDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getGaze();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `eyeLinkSourceDevice` |
+| --- | --- |
+| Read once | `getGaze()`, `getPupil()`, `getEvents()`, `getProfile()` |
+| Stream names | `gaze`, `pupil`, `events`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('gaze', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>eyeLinkDevice · health-codec-node/eyelink</summary>
+
+**Node host** · `health-codec-node` requires the configured EyeLink host and Python with pylink.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/motion/EYELINK.md) for the accepted values.
+
+`options` uses `{ source, pythonExecutable, address, recording }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { eyeLinkDevice } from 'health-codec-node/eyelink';
+
+const sensor = eyeLinkDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getGaze();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `eyeLinkDevice` |
+| --- | --- |
+| Read once | `getGaze()`, `getPupil()`, `getEvents()`, `getProfile()` |
+| Stream names | `gaze`, `pupil`, `events`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `status`, `configure`, `message`, `startRecording`, `stopRecording`, `calibrate`, `driftCorrect`, `openDataFile`, `closeDataFile`, `transferDataFile`, `read`, `stats`, `close`, `metadata` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('gaze', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Integration ID: `eyelink`. [Guide](../../../EYELINK.md). [Route inventory](integration.json).
+Integration ID: `eyelink`. [Guide](../../../docs/motion/EYELINK.md). [Route inventory](integration.json).
 
 [Schema](schema.ts) owns the getter-result shapes and their inferred types;
 [codec](codec.ts) admits bounded exact records; [common adapter](device.ts) provides
@@ -32,13 +155,13 @@ host-installed licensed PyLink backend. Selected baseline3/3 audited:finite [con
 
 ## SR Research EyeLink
 
-![EyeLink local data](../../.././assets/integrations/eyelink.svg)
+![EyeLink local data](../../../assets/integrations/eyelink.svg)
 
 `health-codec/local/eyelink` is a browser-safe, dependency-free typed adapter for
 **host-supplied PyLink getter-result snapshots**. Selected implementation: **3/3**.
 `health-codec-node/eyelink` now supplies an optional isolated live acquisition
 helper with explicit configuration,calibration and EDF workflows. The
-[audit](../../../eyelink-audit.json) records the selected public SDK baseline and limits.
+[audit](../../../evidence/audits/eyelink-audit.json) records the selected public SDK baseline and limits.
 No SR Research SDK, binary, Python environment or vendor source is bundled,
 installed, downloaded or imported by this entry point.
 
@@ -320,7 +443,7 @@ const example = {
 ```
 
 `data` keys name **results of SDK getters**, not remotely callable functions.
-The [schema](../../../src/integrations/eyelink/schema.ts) is the single runtime/type owner;
+The [schema](schema.ts) is the single runtime/type owner;
 `EyeLinkRecord` is a discriminated union. Narrow `record.kind` for exact expected
 fields. Records are newly snapped at admission. Unknown fields, record kinds,
 accessors, sparse arrays and exotic objects reject explicitly. Extending a schema

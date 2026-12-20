@@ -1,6 +1,8 @@
 # Driver directory
 
-Choose a family below or use the [support table](../../SUPPORT.md) to compare validation and access limits. [Recipes](../../RECIPES.md) · [Installation](../../BACKENDS.md) · [Typed methods](../../DEVICE-ACCESS-COVERAGE.md)
+[Application examples](../../examples/README.md) · [Shared API and driver settings](../../examples/README.md#what-changes-when-you-switch-devices) · [All guides](../../docs/README.md)
+
+Choose a family below or use the [support table](../../docs/reference/SUPPORT.md) to compare validation and access limits. [Recipes](../../docs/start/RECIPES.md) · [Installation](../../docs/start/BACKENDS.md) · [Typed methods](../../docs/reference/DEVICE-ACCESS-COVERAGE.md)
 
 [Watches and rings](#watches-and-rings) · [Health records and fitness services](#health-records-and-fitness-services) · [Bluetooth and sensor boards](#bluetooth-and-sensor-boards) · [EEG and brain interfaces](#eeg-and-brain-interfaces) · [Biosignals and biofeedback](#biosignals-and-biofeedback) · [Optical sensors and NIRS](#optical-sensors-and-nirs) · [Gaze and motion](#gaze-and-motion) · [Home health and sleep](#home-health-and-sleep) · [Clinical and laboratory](#clinical-and-laboratory) · [Imaging and ultrasound](#imaging-and-ultrasound) · [Streams and recordings](#streams-and-recordings) · [Environment and home automation](#environment-and-home-automation) · [Haptics and input devices](#haptics-and-input-devices)
 

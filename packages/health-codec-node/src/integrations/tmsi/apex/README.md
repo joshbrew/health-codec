@@ -2,7 +2,7 @@
 
 Public entry:`health-codec-node/tmsi/apex`. Core source/projection:
 `health-codec/local/tmsi/apex`. Full setup,field/clock/unit semantics,bounds,
-USB/Bluetooth ownership and acceptance limits:[TMSI-APEX.md](../../../../../health-codec/TMSI-APEX.md).
+USB/Bluetooth ownership and acceptance limits:[TMSI-APEX.md](../../../../../health-codec/docs/eeg/TMSI-APEX.md).
 
 - `abi.json`:reviewed pack1 declarations,source hashes and reconciled wrapper defects.
 - `apex_abi.py`:model-local declaration binding through shared stdlib engine.
@@ -18,5 +18,5 @@ No vendor executable code,binary or backend installation is imported on registra
 `apex_management.py` owns explicit idle controls,global driver events and native
 file-metadata-driven card transfer. `management.mjs`/`management.d.ts` expose
 concrete I/O;`tools.mjs` shares one canonical diagnostics surface with acquisition.
-[Management guide](../../../../../health-codec/TMSI-APEX-MANAGEMENT.md) explains
+[Management guide](../../../../../health-codec/docs/eeg/TMSI-APEX-MANAGEMENT.md) explains
 pairing,counts,counters,global-event scope,reset effects and acceptance limits.

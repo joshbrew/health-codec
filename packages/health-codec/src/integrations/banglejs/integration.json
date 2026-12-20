@@ -3,7 +3,7 @@
   "id": "banglejs",
   "name": "Bangle.js",
   "kind": "integration",
-  "guide": "../../../BANGLE.md",
+  "guide": "../../../docs/wearables/BANGLE.md",
   "routes": [
     {
       "kind": "bluetooth",
@@ -25,7 +25,9 @@
     {
       "name": "bangleDevice",
       "source": "device.ts",
-      "import": "health-codec/api/local"
+      "import": "health-codec/api/local/banglejs",
+      "example": {"start": "{ targetUserId, connectionId: crypto.randomUUID() }", "read": "getPpg()"},
+      "usage": {"reads":["getPpg()","getHeartRate()","getAccelerometer()","getMagnetometer()","getPressure()"],"streams":["ppg","heartRate","accelerometer","magnetometer","pressure"],"api":["connection","bufferStats"],"connection":["start","stop","ping","close"]}
     }
   ]
 }

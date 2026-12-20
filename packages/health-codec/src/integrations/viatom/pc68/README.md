@@ -2,7 +2,7 @@
 
 Selected SDK1.3.9 plaintext PC-68B model54 live/query/directory/recording route. Entry:`health-codec/local/viatom/pc68`;aggregate:`health-codec/local/viatom`.
 
-See [complete API,data and transfer guide](../../../../VIATOM-PC68.md),parent [integration.json](../integration.json),[shared framing](../pc-oximetry/README.md) and [model queue](../../../../VIATOM-SUPPORT.md).
+See [complete API,data and transfer guide](../../../../docs/home-health/viatom/oximetry/VIATOM-PC68.md),parent [integration.json](../integration.json),[shared framing](../pc-oximetry/README.md) and [model queue](../../../../docs/home-health/viatom/VIATOM-SUPPORT.md).
 
 - `types.ts`: complete PC68 expected I/O,probe/voltage/config/heartbeat/native calendars,typed directory/download receipts and explicit clocks/integrity.
 - `codec.ts`: PC68 finite request vocabulary,hex-nibble INFO,BE16-year calendar and complete distinct live/query payloads. Uses the canonical AA55 decoder/encoder and reviewed shared scalar/wave primitives.

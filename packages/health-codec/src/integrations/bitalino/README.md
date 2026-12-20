@@ -2,21 +2,96 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../BITALINO.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/BITALINO.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Serial/RFCOMM byte port or explicit TCP bridge**
 
 Independent CRC decoder and owned client. Physical board/radio acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/biofeedback/BITALINO.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`model` uses `BitalinoModel`. `options` uses `{ sampleRateHz }`.
 
 ~~~js
-import { bitalinoDevice } from "health-codec/local/bitalino"
+import { createHealthApi } from 'health-codec/api';
+import { bitalinoDevice } from 'health-codec/local/bitalino';
+
+const sensor = bitalinoDevice(model, mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `bitalinoDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `version`, `setBatteryThreshold`, `close`, `setDigitalOutputs` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `bitalino`. [Full guide](../../../BITALINO.md). [Machine-readable routes](integration.json).
+Integration ID: `bitalino`. [Full guide](../../../docs/biofeedback/BITALINO.md). [Machine-readable routes](integration.json).
 
 - serial: independent serial/RFCOMM byte-port client and CRC decoder; hardware validation pending. Sources: [codec.ts](codec.ts), [client.ts](client.ts), [serial.ts](serial.ts), [device.ts](device.ts). Imports: `health-codec/local/bitalino`.
 - native: explicit raw TCP byte-port hook implemented; no cloud or BLE inference. Sources: [client.ts](client.ts), [../../../../health-codec-node/src/transports/network/tcp-port.mjs](../../../../health-codec-node/src/transports/network/tcp-port.mjs). Imports: `health-codec/local/bitalino`, `health-codec-node/ports`.
@@ -91,7 +166,7 @@ const openPort = (signal) => openTcpPort({ host, port, signal });
 
 That is raw device bytes, **not OpenSignals TCP JSON**, TLS, cloud discovery or a native Node serial implementation. Custom `openPort(signal)` implementations use the small `BitalinoPort` interface: `ready`, `closed`, `read()`, `write(bytes)` and `close()`. Reads preserve packet receipt time, do not return empty packets, and close must wake pending I/O. Return owned, non-shared `Uint8Array` chunks of at most 64KiB. A structural adapter's own transport must implement its stated close/abort behavior.
 
-Web Serial is exposed in supported dedicated workers. Run `openBitalinoSerialPort`, `connectBitalino`/the common factory, decoding and processing inside the worker; no DOM or Node imports are required. The main thread obtains permission first. Reopen an exactly identified authorized port in the worker; `getPorts()` order and common USB vendor/product IDs do not uniquely identify a participant's board. Reject ambiguous matches. Do not structured-clone a live `SerialPort` or send it over the generic JSON server. See [server ownership](../../../SERVER.md) for a host-owned device registry. The actual-worker test uses synthetic Web Streams, not a physical browser radio.
+Web Serial is exposed in supported dedicated workers. Run `openBitalinoSerialPort`, `connectBitalino`/the common factory, decoding and processing inside the worker; no DOM or Node imports are required. The main thread obtains permission first. Reopen an exactly identified authorized port in the worker; `getPorts()` order and common USB vendor/product IDs do not uniquely identify a participant's board. Reject ambiguous matches. Do not structured-clone a live `SerialPort` or send it over the generic JSON server. See [server ownership](../../../docs/api/SERVER.md) for a host-owned device registry. The actual-worker test uses synthetic Web Streams, not a physical browser radio.
 
 ## Native methods and model hints
 
@@ -141,4 +216,4 @@ The deadline bounds the **whole** read/control operation, including fragmented/s
 
 16 focused tests pass: every one of 63 masks across 16 sequence values (**1,008 vectors**), 2.0/5.2 state vectors, CRC mutations, fragmented reads, native commands, model-specific methods, ownership/cancel/deadlines, retained raw data, calibration, Web Serial locks, an actual Node acquisition/DSP worker and actual localhost TCP fragmentation. Fixtures use an independent bit-string encoder/polynomial division and were cross-checked by executing the official Python reference with mocked I/O. No hardware/account/browser-radio session or sustained throughput/battery behavior was tested. The full main suite was not rerun.
 
-Protocol audit: official [BITalino Python API](https://github.com/BITalinoWorld/revolution-python-api/tree/7128b3bab800e1143991679b57a0b4fe74fea0ba), commit `7128b3bab800e1143991679b57a0b4fe74fea0ba`. The GPL reference is research-only; it is not copied into the runtime, imported as a dependency or packaged. The independent implementation and test-only synthetic vectors keep transport, decoding and processing separate. [Machine coverage](../../../bitalino-coverage.json), [PLUX alternatives](../../../PLUX.md).
+Protocol audit: official [BITalino Python API](https://github.com/BITalinoWorld/revolution-python-api/tree/7128b3bab800e1143991679b57a0b4fe74fea0ba), commit `7128b3bab800e1143991679b57a0b4fe74fea0ba`. The GPL reference is research-only; it is not copied into the runtime, imported as a dependency or packaged. The independent implementation and test-only synthetic vectors keep transport, decoding and processing separate. [Machine coverage](../../../evidence/coverage/bitalino-coverage.json), [PLUX alternatives](../../../docs/biofeedback/PLUX.md).

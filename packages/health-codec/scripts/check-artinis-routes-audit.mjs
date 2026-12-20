@@ -3,7 +3,7 @@ import { readFile, stat } from "node:fs/promises";
 const core = new URL("../", import.meta.url),
   workspace = new URL("../../../", import.meta.url),
   json = async (u) => JSON.parse(await readFile(u, "utf8"));
-const a = await json(new URL("artinis-step2-audit.json", core)),
+const a = await json(new URL("evidence/audits/artinis-step2-audit.json", core)),
   b = await json(
     new URL("docs/health-codec-integration-backlog.json", workspace),
   );
@@ -55,9 +55,9 @@ const cp = await json(new URL("package.json", core)),
 assert.ok(cp.exports["./files/artinis"]);
 assert.ok(np.exports["./artinis"]);
 assert.ok(np.exports["./artinis/snirf"]);
-assert.ok(cp.files.includes("artinis-step2-audit.json"));
+assert.ok(cp.files.includes("evidence/audits/artinis-step2-audit.json"));
 assert.deepEqual(cp.dependencies ?? {}, {});
-const guide = await readFile(new URL("ARTINIS.md", core), "utf8");
+const guide = await readFile(new URL("docs/optical/ARTINIS.md", core), "utf8");
 for (const s of [
   "selected baseline 2/3",
   "health-codec-node/artinis",

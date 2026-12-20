@@ -1,6 +1,6 @@
 # Common Oxy selected A5 demand / Bluetooth
 
-Public entry:`health-codec/local/viatom/oxy-models`;[complete setup,I/O,fields,files,source audit and limits](../../../../../VIATOM-OXY-A5.md). Parent [integration.json](../../integration.json) owns route pointers.
+Public entry:`health-codec/local/viatom/oxy-models`;[complete setup,I/O,fields,files,source audit and limits](../../../../../docs/home-health/viatom/oximetry/VIATOM-OXY-A5.md). Parent [integration.json](../../integration.json) owns route pointers.
 
 - `types.ts`:exact plaintext profile,35-model selected hints,wire/product/stored-body distinction,full SDK12 config and native02 parameter outputs.
 - `native.ts`:selected profile/model/auth restrictions,bindings on the canonical demand client and concrete metadata.

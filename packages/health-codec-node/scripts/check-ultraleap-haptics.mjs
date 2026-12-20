@@ -2,7 +2,7 @@ import fs from 'node:fs';import assert from 'node:assert/strict';import {createH
 import {ultraleapHapticsServerModule} from '../src/integrations/ultraleap-haptics/server.mjs';
 import {createUltraleapHaptics} from '../src/ultraleap-haptics.mjs';
 const root=new URL('../../../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8'));
-const a=read('packages/health-codec/ultraleap-haptics-audit.json'),s=a.stage2;
+const a=read('packages/health-codec/evidence/audits/ultraleap-haptics-audit.json'),s=a.stage2;
 assert.equal(a.completedSteps,4);assert.equal(a.activeStep,null);assert.equal(a.nativeBackendImplemented,true);assert.equal(a.deviceBaselineComplete,true);assert.equal(a.stratosSdk2.status,'access_gated');
 assert.equal(s.status,'implemented');assert.equal(s.functions.length,27);assert.equal(s.validation.focusedTests,53);assert.equal(s.validation.nodeModuleWorker,true);assert.equal(s.validation.vendorLibraryLoaded,false);assert.equal(s.validation.physicalDeviceOpened,false);assert.equal(s.validation.outputDispatched,false);
 assert.equal(s.validation.installed.strictInstalledDeclarations,true);assert.equal(s.validation.installed.optionalBackendsInstalled,false);assert.deepEqual(s.validation.installed.installedPackages,['health-codec','health-codec-node']);assert.equal(s.validation.installed.proof.actualProcessExit,true);

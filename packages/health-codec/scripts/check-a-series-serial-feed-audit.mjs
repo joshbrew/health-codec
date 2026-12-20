@@ -4,7 +4,7 @@ import { readFile, stat } from "node:fs/promises";
 const root = new URL("../../../", import.meta.url),
   read = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
 const a = await read(
-    "packages/health-codec/mindray-a-series-serial-feed-audit.json",
+    "packages/health-codec/evidence/audits/mindray-a-series-serial-feed-audit.json",
   ),
   b = await read("docs/health-codec-integration-backlog.json"),
   w = b.ventilator_work,
@@ -82,7 +82,7 @@ assert.equal(v.isolatedCoreInstall.optionalBackendsInstalled, false);
 assert.equal(v.isolatedCoreInstall.workspaceLinks, false);
 proof(v.isolatedCoreInstall.proof);
 if (
-  w.audit === "packages/health-codec/mindray-a-series-serial-feed-audit.json"
+  w.audit === "packages/health-codec/evidence/audits/mindray-a-series-serial-feed-audit.json"
 ) {
   for (const key of [
     "scope",
@@ -100,7 +100,7 @@ if (
 } else {
   assert.equal(
     w.serialFeedAudit,
-    "packages/health-codec/mindray-a-series-serial-feed-audit.json",
+    "packages/health-codec/evidence/audits/mindray-a-series-serial-feed-audit.json",
   );
   assert.equal(w.rawSerialFeedImplemented, true);
 }
@@ -122,7 +122,7 @@ if (!w.selectedBaselineComplete)
   assert.equal(b.priority_plan.active_target, "ventilators");
 for (const p of a.implementationRefs) await stat(new URL(p, root));
 const pkg = await read("packages/health-codec/package.json");
-assert.ok(pkg.files.includes("mindray-a-series-serial-feed-audit.json"));
+assert.ok(pkg.files.includes("evidence/audits/mindray-a-series-serial-feed-audit.json"));
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
 console.log(

@@ -2,21 +2,89 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../WEART.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/WEART.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected TouchDIVER G1/Pro TCP/native/common/finite roles**
 
 Independent framing and synthetic worker/server/lifecycle proof. Vendor runtime/model, physical timing and output acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Node host** · `health-codec-node`.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/WEART.md) for the accepted values.
+
+`options` uses `WeartCommonDeviceOptions { endpointRawAccess, source, model, macAddress, handSide }`.
 
 ~~~js
-import { weartDevice } from "health-codec-node/weart/device"
+import { createHealthApi } from 'health-codec/api';
+import { weartDevice } from 'health-codec-node/weart/device';
+
+const sensor = weartDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getAccelerometer();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `weartDevice` |
+| --- | --- |
+| Read once | `getAccelerometer()`, `getGyroscope()`, `getActivity()`, `getEvents()`, `getProfile()`, `getDevices()` |
+| Stream names | `accelerometer`, `gyroscope`, `activity`, `events` |
+| Commands | `device.command('output', input)`, `device.command('stop')`, `device.command('sendControl', input)` |
+| `device.api` | `connection`, `bufferStats`, `sendQuery`, `sendControl`, `controlState`, `currentNative` |
+| `device.api.connection()` | `close`, `output`, `stop`, `snapshot`, `current`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('accelerometer', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[Typed wire formats, pure encoding, framing, model differences and remaining stages](../../../WEART.md).
+[Typed wire formats, pure encoding, framing, model differences and remaining stages](../../../docs/haptics/WEART.md).
 
 integration.json owns source/protocol pointers. source.json pins the reference SDKs. This folder implements protocol stage1 with types.ts,constants.ts,error.ts,reader.ts,writer.ts and framer.ts. Public import health-codec/local/weart performs no I/O. Optional health-codec-node/src/integrations/weart owns stage2 passive TCP,stage3a selected/common reads and stage3b explicit finite/global controls. Entries:health-codec-node/weart (passive transport),health-codec-node/weart/session (native selected owner),health-codec-node/weart/device (weartDevice common factory). Exact inventory/hand guards run in worker and parent;raw access is whole-endpoint. Output roles/limits are host-owned,holds/stops/watchdogs run in the worker,and uncertain cleanup blocks controlled reopening until explicit incident-specific external recovery. Local write receipts never become physical confirmation. Stage4 source/server/package review completes the selected software baseline. lifecycle.mjs retains controlled cleanup uncertainty for shared server workers;the compact HTTP demo pins host configuration and entire-endpoint ownership. Physical middleware/G1/Pro acceptance remains priority1,last.
 

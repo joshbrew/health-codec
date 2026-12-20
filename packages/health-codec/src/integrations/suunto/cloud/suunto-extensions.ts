@@ -1,4 +1,4 @@
-// Public Suunto v3 extension selectors; reviewed 2026-10-21. See suunto-coverage.json.
+// Public Suunto v3 extension selectors; reviewed 2026-10-21. See evidence/coverage/suunto-coverage.json.
 export const suuntoWorkoutExtensions = Object.freeze([
   "AltitudeStreamExtension",
   "BatteryLevelStreamExtension",

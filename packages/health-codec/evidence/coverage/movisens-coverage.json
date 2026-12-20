@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-27",
+  "integration": "movisens",
+  "publicCore": "health-codec/local/movisens",
+  "boundary": "Selected plaintext BLE attributes only;direct GATT restricted to host-confirmed unprotected docs-1.15,SDK5 requires a host-authenticated/decrypted link",
+  "sources": [
+    {
+      "url": "https://docs.movisens.com/BluetoothLowEnergy/",
+      "role": "Published service groups,unprotected layouts,buffering and update timing"
+    },
+    {
+      "url": "https://github.com/movisens/MovisensGattLib",
+      "commit": "9a681e01287133bbfaba545ba5cb95269ffeec1b",
+      "version": "5.0.0",
+      "license": "GPL-2.0",
+      "role": "77 native attribute field-layout audits;factual UUID/layout/scaling registry only,no Java implementation redistributed",
+      "attributes": [
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/Light.java",
+          "gitBlobSha": "129e9441bfcac5edf6a6701746eac7d4582f4741"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/LightBuffered.java",
+          "gitBlobSha": "223897a1f64ca88e3b4796c2465e0d6c9f91aacd"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/LightWaiting.java",
+          "gitBlobSha": "1ecec1e2249f5b7ff1facf711ef523fb6fd8098c"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/LightRgb.java",
+          "gitBlobSha": "73d6851ad3d964872e70396816736c393ac59edc"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/LightRgbBuffered.java",
+          "gitBlobSha": "3fcee734da888637a8ecfd4dd6c8678cff361672"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/LightRgbWaiting.java",
+          "gitBlobSha": "91824d0957ec9dabd8f764bb8e942070ccb93ae4"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/SensorTemperature.java",
+          "gitBlobSha": "965d4cf8637a00d2cc9d1112ae66ce99a030f059"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/SensorTemperatureBuffered.java",
+          "gitBlobSha": "730ec1cd38136ef15a9049fa16b507311986c3b3"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/SensorTemperatureWaiting.java",
+          "gitBlobSha": "6676fee551bc332454d482893f6f0024a285eccd"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/EdaSclMean.java",
+          "gitBlobSha": "b43a8bfe20f621e1fea1a5fb5a5c4f3630920291"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/EdaSclMeanBuffered.java",
+          "gitBlobSha": "2f08da49b4e0e0b6cb453b473fc248626298a3cf"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/EdaSclMeanWaiting.java",
+          "gitBlobSha": "f467a895ef93cc32e74bacc7d4d8bd34ce8dff3d"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/HrMean.java",
+          "gitBlobSha": "8c84809978ba56ae5b93bd4e74d41663599f8bf5"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/HrMeanBuffered.java",
+          "gitBlobSha": "8fe4e2c9a525f9ca25b943b7296bbbdd822ff31b"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/HrMeanWaiting.java",
+          "gitBlobSha": "4fdc33aaa12ee9d5c5e31783291d231164252a1d"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/HrvIsValid.java",
+          "gitBlobSha": "3388f064b9729cfff37c49b098dc7944bff9e30b"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/HrvIsValidBuffered.java",
+          "gitBlobSha": "2a9832aaaaa761aaf6cebf6f42db36e22131d34d"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/HrvIsValidWaiting.java",
+          "gitBlobSha": "bf40cbc960af326bc44bafd7934e13d60163b6e7"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/Rmssd.java",
+          "gitBlobSha": "af471fb742e936b29df9d3056b7f7d052c0f9a67"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/RmssdBuffered.java",
+          "gitBlobSha": "b23afc0280c5bde5eefacdea830331f5a9134645"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/RmssdWaiting.java",
+          "gitBlobSha": "57b53fbd776faa4e23897c09b2eff3759f15981e"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/Charging.java",
+          "gitBlobSha": "4f19fc44f5683534d58958333edd948c846b8e60"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/ChargingBuffered.java",
+          "gitBlobSha": "fa6f73ac8f1cac1a3c3a6382f0a66e842a02c9f8"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/ChargingWaiting.java",
+          "gitBlobSha": "428aba0eb42653ec0c9d9203aa12215517366a48"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/BatteryLevelBuffered.java",
+          "gitBlobSha": "eba7dc1910c5d7a2c096741977ec4e9613a33b0a"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/BatteryLevelWaiting.java",
+          "gitBlobSha": "922b94efec8d335fc96d9032fa5b2dc8e6f63f50"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/BatteryVoltage.java",
+          "gitBlobSha": "f2563f9053e4f06d756f64607a8efb53febbb34c"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/BatteryVoltageBuffered.java",
+          "gitBlobSha": "9b2b12884c8a0798241f43b2842d571b6f51813e"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/BatteryVoltageWaiting.java",
+          "gitBlobSha": "29565f894fb97c0175454c91a7c5d2c642bb1baa"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/BodyPosition.java",
+          "gitBlobSha": "f488f0202beb752e3bfa3a9b1a71212577b47b00"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/BodyPositionBuffered.java",
+          "gitBlobSha": "2d9518fa0c74c79d7cdf2a199b2e7b2ca6a80976"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/BodyPositionWaiting.java",
+          "gitBlobSha": "ec9ffe2022338d047e90bf3b34a62c6b041667e8"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/Inclination.java",
+          "gitBlobSha": "a1cae46b0c41a6ea6bc1cfae71744890e202b448"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/InclinationBuffered.java",
+          "gitBlobSha": "6d6909846807846d0c57d34635ac07b2f5564019"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/InclinationWaiting.java",
+          "gitBlobSha": "0e7e7f0fded24081e82865cbe3016325f2cbbb33"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/Met.java",
+          "gitBlobSha": "60f3dbf841333e3e6059d79cb03c739e48a5c2cc"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/MetBuffered.java",
+          "gitBlobSha": "ea126e194ea785d738331019b0800fc084b1be7b"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/MetWaiting.java",
+          "gitBlobSha": "c9f1529301daac83ea2789496e5acc058107ceba"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/MetLevel.java",
+          "gitBlobSha": "530f1853678e6363d7c96548dd0d8b7ea190ff3b"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/MetLevelBuffered.java",
+          "gitBlobSha": "bfda4d6d97a8c2b90009b2b571abe2b8b426a326"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/MetLevelWaiting.java",
+          "gitBlobSha": "dd3b11404616e59405461ba521396fdc85ee2d90"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/MovementAcceleration.java",
+          "gitBlobSha": "e2e6eed76a3f020679b2e126b8bbaa00c756d193"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/MovementAccelerationBuffered.java",
+          "gitBlobSha": "82faa353b8f3af9d90d5b78feea55943173640f2"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/MovementAccelerationWaiting.java",
+          "gitBlobSha": "b2869a7a046429d1f12e33c5c6b8fbd8d113ec35"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/Steps.java",
+          "gitBlobSha": "14b84f6cdd1eaf708e7cb278cd59dcd01fe24e35"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/StepsBuffered.java",
+          "gitBlobSha": "e7bbe6f50e703f80a7f51351081f2fa4ab1348c3"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/StepsWaiting.java",
+          "gitBlobSha": "a5d5390cf195561b11e4e5d471d62812b773deb6"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/SkinTemperature.java",
+          "gitBlobSha": "429924c33f56bb76c8675517087df5693a8a0499"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/SkinTemperatureBuffered.java",
+          "gitBlobSha": "236a0d35df4d7b4ae865fdc4860adbb31a201d60"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/SkinTemperatureWaiting.java",
+          "gitBlobSha": "03e9955560856882db9ddc891dd913384348b82c"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/SkinTemperature1sBuffered.java",
+          "gitBlobSha": "94415ee3e33829b72d9a763045b1d4d29eaa1ac9"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/TapMarker.java",
+          "gitBlobSha": "2a55f527beddfe3b441389a08ac4e58d8d2e6906"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/AgeFloat.java",
+          "gitBlobSha": "cc6319fac0a19d69d511290076872caa28c9e576"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/SensorLocation.java",
+          "gitBlobSha": "be8927a347de638b00dde7e178a217ac803b9a2f"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/ActivatedBufferedCharacteristics.java",
+          "gitBlobSha": "22100f8cdfae81775c6c22319d7c5da468f5a391"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/CommandResult.java",
+          "gitBlobSha": "6d0b5faad6b468195dc57f62f1a76efb68b1ef6f"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/CurrentTime.java",
+          "gitBlobSha": "d446c0bb13388cb1dec65257f44a4b2217391deb"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/CurrentTimeMs.java",
+          "gitBlobSha": "fe6a8ef596946fd12f7708099e06118027abac81"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/CustomData.java",
+          "gitBlobSha": "0db28f59748b049401ff5d4450484b8947d87ea5"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/DataAvailable.java",
+          "gitBlobSha": "b75bc1992619f701cad63b2e567c809ddd85a5d8"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/DeleteData.java",
+          "gitBlobSha": "7f1748fd52515aa36232ee0bafc6730b98c3167e"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/MeasurementStartTime.java",
+          "gitBlobSha": "5e27826a165642d801e8c3d736fa2a62cefd2e03"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/MeasurementStatus.java",
+          "gitBlobSha": "bb1e686f8f330ba1b1ed3e2fd1e0e32f7a66181d"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/SaveEnergy.java",
+          "gitBlobSha": "343f7403819b640343b35ac3e029f96f0e363211"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/SendBufferedData.java",
+          "gitBlobSha": "144e20eeae568304b652662c485c3e91293609d0"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/StartMeasurement.java",
+          "gitBlobSha": "0ac13ece0bafc9456a4411f680ea59d567a5f7db"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/Status.java",
+          "gitBlobSha": "e60d884c6bf1e645a9bab2ea7b1490bbaae07f11"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/StorageLevel.java",
+          "gitBlobSha": "71a2df3072d3bd3b1a09a3d4d04ee3a0cdba4ee5"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/TimeZoneId.java",
+          "gitBlobSha": "42b3fb3b3eb3a7f5cc0b5fb951cc442488901891"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/TimeZoneOffset.java",
+          "gitBlobSha": "ec45cabdfafdae044a93fedcf7f4ccd71e732e1f"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/StopMeasurement.java",
+          "gitBlobSha": "78a160ba8ef80a0ed760abf21ae9e5598f0dd862"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/EvaluationExpireTime.java",
+          "gitBlobSha": "184fffb9ee238668a46696ae0aa18500ed03a988"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/SecurityCapabilities.java",
+          "gitBlobSha": "f24f9338322c2858d11bbbcfc763e43ab26fadfb"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/EncryptionEnabled.java",
+          "gitBlobSha": "23aa9130c5cce4099c7f346c6487bac3e7e042d0"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/SensorSealed.java",
+          "gitBlobSha": "2a9ea096ab98c15ad035dee924b23fbd3a37cd31"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/EdaLola.java",
+          "gitBlobSha": "1df48302c5ceefea02a971d0e82676bdd6f2c5ee"
+        },
+        {
+          "path": "src-gen/main/java/com/movisens/movisensgattlib/attributes/RespiratoryMovement.java",
+          "gitBlobSha": "190275201e76d37fc7ec0798d5d78a3f6347a0bf"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/movisens/SmartGattLib",
+      "commit": "a3a03fed782ded3e6d3c007c617b24f4f18e089b",
+      "role": "Native signed/unsigned little-endian widths and special values"
+    },
+    {
+      "url": "https://docs.movisens.com/Unisens/UnisensFileFormat/",
+      "role": "Separate recording route;not implemented or inferred from BLE"
+    }
+  ],
+  "registry": {
+    "attributeLayouts": 78,
+    "auditedSourceClasses": 77,
+    "sourceLayoutMismatches": [],
+    "serviceGroups": 10,
+    "readableAttributes": 55,
+    "writableAttributes": 12,
+    "streamableAttributes": 42,
+    "bufferedAttributes": 18,
+    "keys": [
+      "light",
+      "lightBuffered",
+      "lightWaiting",
+      "lightRgb",
+      "lightRgbBuffered",
+      "lightRgbWaiting",
+      "sensorTemperature",
+      "sensorTemperatureBuffered",
+      "sensorTemperatureWaiting",
+      "edaSclMean",
+      "edaSclMeanBuffered",
+      "edaSclMeanWaiting",
+      "hrMean",
+      "hrMeanBuffered",
+      "hrMeanWaiting",
+      "hrvIsValid",
+      "hrvIsValidBuffered",
+      "hrvIsValidWaiting",
+      "rmssd",
+      "rmssdBuffered",
+      "rmssdWaiting",
+      "charging",
+      "chargingBuffered",
+      "chargingWaiting",
+      "batteryLevelBuffered",
+      "batteryLevelWaiting",
+      "batteryVoltage",
+      "batteryVoltageBuffered",
+      "batteryVoltageWaiting",
+      "bodyPosition",
+      "bodyPositionBuffered",
+      "bodyPositionWaiting",
+      "inclination",
+      "inclinationBuffered",
+      "inclinationWaiting",
+      "met",
+      "metBuffered",
+      "metWaiting",
+      "metLevel",
+      "metLevelBuffered",
+      "metLevelWaiting",
+      "movementAcceleration",
+      "movementAccelerationBuffered",
+      "movementAccelerationWaiting",
+      "steps",
+      "stepsBuffered",
+      "stepsWaiting",
+      "skinTemperature",
+      "skinTemperatureBuffered",
+      "skinTemperatureWaiting",
+      "skinTemperature1sBuffered",
+      "tapMarker",
+      "ageFloat",
+      "sensorLocation",
+      "activatedBufferedCharacteristics",
+      "commandResult",
+      "currentTime",
+      "currentTimeMs",
+      "customData",
+      "dataAvailable",
+      "deleteData",
+      "measurementEnabled",
+      "measurementStartTime",
+      "measurementStatus",
+      "saveEnergy",
+      "sendBufferedData",
+      "startMeasurement",
+      "status",
+      "storageLevel",
+      "timeZoneId",
+      "timeZoneOffset",
+      "stopMeasurement",
+      "evaluationExpireTime",
+      "securityCapabilities",
+      "encryptionEnabled",
+      "sensorSealed",
+      "edaLola",
+      "respiratoryMovement"
+    ],
+    "excludedSecurityOperations": [
+      {
+        "name": "DISABLE_ENCRYPTION",
+        "uuid": "de1d3039-69a3-4e4b-bfe2-6ffd4b46c8cb"
+      },
+      {
+        "name": "PAKE_CLIENT_CONFIRM_1",
+        "uuid": "3b837ed9-6745-41fb-aab7-14b0586ca156"
+      },
+      {
+        "name": "PAKE_CLIENT_CONFIRM_2",
+        "uuid": "b56e61f6-e55d-4f16-8aa2-123992275a71"
+      },
+      {
+        "name": "PAKE_CLIENT_SHARE_1",
+        "uuid": "61492296-8ab0-4601-901e-786f63f185be"
+      },
+      {
+        "name": "PAKE_CLIENT_SHARE_2",
+        "uuid": "43595228-25a4-47da-8580-cf1fc3bb9d1a"
+      },
+      {
+        "name": "PAKE_SENSOR_CONFIRM_1",
+        "uuid": "9e005280-f04b-4645-a0a9-61a6221e5c80"
+      },
+      {
+        "name": "PAKE_SENSOR_CONFIRM_2",
+        "uuid": "29d34971-15a8-441f-af3d-a78621cdac49"
+      },
+      {
+        "name": "PAKE_SENSOR_SHARE_1",
+        "uuid": "e44e24fb-a2c1-40ab-acaf-4e91bf5c74f8"
+      },
+      {
+        "name": "PAKE_SENSOR_SHARE_2",
+        "uuid": "bde1750c-976a-490f-a6a6-55527afe5a8d"
+      },
+      {
+        "name": "PAKE_START",
+        "uuid": "1ca6f840-d6f8-4c5e-a66a-0d0d8e53b6e1"
+      },
+      {
+        "name": "SEAL_SENSOR",
+        "uuid": "c0a8dff0-bdcd-4497-8b32-706b23e8db99"
+      },
+      {
+        "name": "UNSEAL_SENSOR",
+        "uuid": "bfb1a5c1-bbf0-4278-a7bd-dc366c4b8fb7"
+      }
+    ]
+  },
+  "data": {
+    "profiles": "Explicit docs-1.15 versus gattlib-5;no length-based profile guessing",
+    "typed": "Discriminated attribute keys and exact native/scaled fields;native bigints and owned raw Uint8Array alongside common handles",
+    "clock": "Buffered uint32 UTC seconds and explicit period;unbuffered timeMs=null;tapMarker clock unspecified and retained raw with empty canonical events",
+    "opaque": "timeZoneId bytes read-only;activated-buffered metadata opaque;no bitset/timezone guessing",
+    "servicePlacement": "Unverified SDK5 additions have service:null and require host resolution by UUID",
+    "controls": "Explicit allowWrites:true;exact native fields;ATT acceptance is not correlated sensor commandResult success"
+  },
+  "lifecycle": {
+    "queue": "Event-driven single waiter;bounded attribute/estimated-byte queue;no empty polling",
+    "subscriptions": "Fixed buffered set with explicit new-measurement/resume-same-set declaration;no automatic reconnect/deduplication",
+    "ownership": "Selected source/device/link ownership;bounded operations and close;late-open cleanup;unconfirmed cleanup retains lease;closed=true required to release a returned host link",
+    "close": "Disconnect only;no clearing individual buffered CCCDs or automatic stop/delete/clock/security writes",
+    "common": "Exclusive shared cursor;unmatched keys can be skipped;native .api.connection().next() is the full attribute route"
+  },
+  "validation": {
+    "coreTests": 21,
+    "nodeTests": 1,
+    "focusedTests": 22,
+    "strictCorePublicTypes": true,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "eventDrivenQueue": true,
+      "typedAttributeFields": true,
+      "bufferedUtc": true,
+      "rawBytes": true,
+      "bigintTime": true,
+      "structuredClone": true,
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "actualPairing": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "syntheticCapacitorAdapter": true,
+    "physicalHardware": false,
+    "actualPairing": false,
+    "fullSuiteRerun": false,
+    "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+    "isolatedImports": 163,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 31,
+    "movisensWorkerHttp": true,
+    "movisensNativeAttributes": true,
+    "optionalBackendsInstalledInConsumer": 0,
+    "implicitDownloads": 0,
+    "explicitMissingBackendChecks": 13,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 90
+  },
+  "optionalBackends": [],
+  "remaining": [
+    "Actual selected model/firmware/radio pairing,phone/native platform,MTU and sustained throughput acceptance",
+    "PAKE/encryption/seal/unseal and authorization implementation;SDK5 requires authorized host plaintext link",
+    "Shared Unisens2.0 reader implemented;real Movisens logged sensor/model/calibration/current-exporter and proprietary-format acceptance remain;not blanket live BLE",
+    "Verified timeZoneId mapping,activated-buffered bitset interpretation,native marker clock and vendor command correlation",
+    "Capture replay/duplicate/clock reset recovery and durable storage policies;no automatic reconnect"
+  ],
+  "sharedRecording": {
+    "guide": "docs/files/UNISENS.md",
+    "core": "health-codec/files/unisens",
+    "native": "health-codec-node/unisens",
+    "physicalExporterAcceptance": false
+  }
+}

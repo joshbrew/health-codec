@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "ultrasound-exporters",
+  "candidate": "openwater-openlifu",
+  "status": "implemented",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "currentStep": 3,
+  "sourceAudit": "packages/health-codec/evidence/audits/openlifu-audit.json",
+  "sessionAudit": "packages/health-codec/evidence/audits/openlifu-step2-audit.json",
+  "selectedBaselineComplete": true,
+  "sourceAuditImplemented": true,
+  "nativeCodecImplemented": true,
+  "commonDeviceImplemented": true,
+  "liveTransportImplemented": true,
+  "fileImporterImplemented": true,
+  "scope": "Priority 9 / ultrasound / Open-LIFU: selected observational software baseline 3/3 complete. Independent native UART/CRC,21 response opcodes and23 component/read-query combinations retain full raw values,unrounded bits,host clocks and native request/response context. Common/native serial queries,awaited callbacks,exclusive ownership,deadlines/abort and optional worker/gateway remain demand-driven with no actuation or automatic polling. Native file access adds ten canonical JSON kinds,19 source model field sets/146 typed fields,ten database index keys,opaque operational log lines and explicit unparsed binary references. Original dates/units,NaN/Infinity,signed zero,unsafe integer tokens and unknown fields are preserved without defaults,migrations,planning or automatic file access.50 focused tests,97 shared JSON regressions,256 upstream Run vectors/146 field parity,strict build/generated factory hints,browser module worker,authenticated worker HTTP and isolated offline core-only install pass;prior512 packet/230 request references and120 owner regressions remain recorded. Selected bundles contain no other device profile or forced runtime/backend. Physical/current-firmware/site acceptance stays priority 1,last. Ultrasound-wide work continues with Clarius exact Cast/Research/OEM access review;other16 candidates are not completed.",
+  "increments": [
+    {
+      "id": "source-and-native-observation-codec",
+      "name": "Pinned source,native UART/CRC and typed component observations",
+      "status": "implemented"
+    },
+    {
+      "id": "common-native-readonly-device",
+      "name": "Common/native read-only serial queries and optional worker/gateway",
+      "status": "implemented"
+    },
+    {
+      "id": "native-exports-and-final-resource-audit",
+      "name": "Protocol/session/run/database exports and final resource audit",
+      "status": "implemented"
+    }
+  ],
+  "source": {
+    "sdkCommit": "85240fce9d9712a5510423ceca77741481758295",
+    "planningCommit": "b344092119936e8daa2f14e37f52ea02477637bd",
+    "sourceManifestSha256": "daffbd3cc4b9242345778dcd5736d9d17eabe8233488c56f5c66ef8535d79bd1",
+    "exportManifestSha256": "13ad049c2f443169f28ae547f7f9361dd5dc51e14077df93e05b76bd3c5ac006",
+    "planningSourceFiles": 24,
+    "typedModelFieldSets": 19,
+    "planningRuntimeImplemented": false,
+    "hardwareSdkImported": false,
+    "planningRuntimeImported": false,
+    "upstreamSourceBundled": false
+  },
+  "contract": {
+    "publicEntries": [
+      "health-codec/local/openlifu",
+      "health-codec/files/openlifu"
+    ],
+    "commonFactories": [
+      "openLifuDevice",
+      "openLifuExportDevice"
+    ],
+    "canonicalNativeProperty": ".api",
+    "componentQueryCombinations": 23,
+    "distinctReadOpcodes": 21,
+    "jsonKinds": [
+      "run",
+      "session",
+      "protocol",
+      "solution",
+      "subject",
+      "user",
+      "volume",
+      "photoscan",
+      "transducer",
+      "index"
+    ],
+    "modelFieldSets": 19,
+    "declaredModelFields": 146,
+    "indexKeys": [
+      "protocol_ids",
+      "user_ids",
+      "subject_ids",
+      "transducer_ids",
+      "session_ids",
+      "run_ids",
+      "volume_ids",
+      "solution_ids",
+      "photoscan_ids",
+      "reference_numbers"
+    ],
+    "sourceFormat": "canonical native Python serialized JSON",
+    "migrationAliases": false,
+    "defaultsInjected": false,
+    "unknownsPreserved": true,
+    "rawTextPreserved": true,
+    "nonfiniteTokensPreserved": true,
+    "unsafeIntegers": "bigint",
+    "nativeDatesParsed": false,
+    "unitsConverted": false,
+    "knownFieldsShapeChecked": true,
+    "applicationRolesGranted": false,
+    "binaryReferencesOnly": true,
+    "automaticBinaryDecode": false,
+    "automaticFilesystemOrNetworkAccess": false,
+    "planningExecution": false,
+    "actuation": false,
+    "automaticPolling": false,
+    "defaultJsonLimits": {
+      "utf8Bytes": 4194304,
+      "values": 200000,
+      "depth": 32
+    },
+    "maxJsonLimits": {
+      "utf8Bytes": 67108864,
+      "values": 1000000,
+      "depth": 128
+    },
+    "logHistory": false,
+    "logLineEndingsPreserved": true,
+    "documentReferenceReleasedOnClose": true,
+    "physicalAcceptanceDeferredToPriority": 1
+  },
+  "validation": {
+    "newExportTests": 13,
+    "originalCodecTests": 17,
+    "sessionTests": 20,
+    "totalFocusedTests": 50,
+    "sharedJsonRegressions": 97,
+    "previousOwnerRegressions": 120,
+    "skipped": 0,
+    "strictBuildAndHints": true,
+    "sourceFieldAndRunReference": {
+      "sourceCommit": "b344092119936e8daa2f14e37f52ea02477637bd",
+      "modelFieldSets": 19,
+      "expectedFields": 146,
+      "runVectors": 256,
+      "pureUpstreamRunClassExecuted": true,
+      "stdlibEncoderSubstituted": true,
+      "planningRuntimeImported": false,
+      "physicalHardware": false
+    },
+    "browserWorker": {
+      "nativeJsonAndRawText": true,
+      "losslessIntegersAndNonfinite": true,
+      "binaryReferencesOnly": true,
+      "opaqueLogEndings": true,
+      "commonFiniteHandle": true,
+      "documentReleased": true,
+      "deviceOpened": false,
+      "planningRuntimeImported": false,
+      "optionalBackends": 0,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58",
+      "physicalNeon": false
+    },
+    "authenticatedGateway": {
+      "authenticatedWorkerHttp": true,
+      "hostSelectedTextPinned": true,
+      "nativeBigintAndNaN": true,
+      "typedRawText": true,
+      "commonRunEvents": true,
+      "cleanWorkerClose": true,
+      "deviceOpened": false,
+      "planningRuntimeImported": false
+    },
+    "isolatedCoreInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "nativeJsonAndRawText": true,
+        "losslessIntegersAndNonfinite": true,
+        "binaryReferencesOnly": true,
+        "opaqueLogEndings": true,
+        "commonFiniteHandle": true,
+        "documentReleased": true,
+        "deviceOpened": false,
+        "planningRuntimeImported": false,
+        "optionalBackends": 0
+      }
+    },
+    "selectedExportBundles": {
+      "parser": {
+        "bytes": 15101,
+        "modules": [
+          "dist/files/binary.js",
+          "dist/files/openlifu.js"
+        ],
+        "otherDeviceProfiles": false,
+        "uartClient": false,
+        "planningRuntime": false,
+        "optionalBackends": 0
+      },
+      "common": {
+        "bytes": 22961,
+        "modules": [
+          "dist/files/binary.js",
+          "dist/files/openlifu.js"
+        ],
+        "otherDeviceProfiles": false,
+        "uartClient": false,
+        "planningRuntime": false,
+        "optionalBackends": 0
+      }
+    },
+    "newRuntimeDependencies": 0,
+    "optionalBackendsInstalled": 0,
+    "physicalHardware": false
+  },
+  "implementationRefs": [
+    "packages/health-codec/docs/imaging/OPENLIFU.md",
+    "packages/health-codec/evidence/audits/openlifu-audit.json",
+    "packages/health-codec/src/local/openlifu.ts",
+    "packages/health-codec/src/integrations/openlifu/integration.json",
+    "packages/health-codec/src/integrations/openlifu/README.md",
+    "packages/health-codec/src/integrations/openlifu/NOTICE.md",
+    "packages/health-codec/src/integrations/openlifu/source.json",
+    "packages/health-codec/src/integrations/openlifu/types.ts",
+    "packages/health-codec/src/integrations/openlifu/codec.ts",
+    "packages/health-codec/src/integrations/openlifu/telemetry.ts",
+    "packages/health-codec/tests/openlifu.test.mjs",
+    "packages/health-codec/tests/consumer-openlifu.ts",
+    "packages/health-codec/tests/openlifu-proof.mjs",
+    "packages/health-codec/tests/openlifu-installed.mjs",
+    "packages/health-codec/scripts/reference-openlifu.py",
+    "packages/health-codec/scripts/check-openlifu-reference.mjs",
+    "packages/health-codec/scripts/check-openlifu-browser.mjs",
+    "packages/health-codec/scripts/check-openlifu-package.mjs",
+    "packages/health-codec/scripts/check-openlifu-bundle.mjs",
+    "packages/health-codec/scripts/check-openlifu.mjs",
+    "packages/health-codec/docs/imaging/OPENLIFU-SERIAL.md",
+    "packages/health-codec/evidence/audits/openlifu-step2-audit.json",
+    "packages/health-codec/src/integrations/openlifu/queries.ts",
+    "packages/health-codec/src/integrations/openlifu/client.ts",
+    "packages/health-codec/src/integrations/openlifu/device.ts",
+    "packages/health-codec/src/local/byte-session.ts",
+    "packages/health-codec/tests/openlifu-session.test.mjs",
+    "packages/health-codec/tests/openlifu-session-fixture.mjs",
+    "packages/health-codec/tests/openlifu-session-proof.mjs",
+    "packages/health-codec/tests/openlifu-session-installed.mjs",
+    "packages/health-codec/scripts/reference-openlifu-queries.py",
+    "packages/health-codec/scripts/check-openlifu-query-reference.mjs",
+    "packages/health-codec/scripts/check-openlifu-session-browser.mjs",
+    "packages/health-codec/scripts/check-openlifu-session-http.mjs",
+    "packages/health-codec/scripts/check-openlifu-session-package.mjs",
+    "packages/health-codec/scripts/check-openlifu-access-bundle.mjs",
+    "packages/health-codec/scripts/check-openlifu-session.mjs",
+    "packages/health-codec-node/examples/openlifu-devices.mjs",
+    "packages/health-codec-node/tests/openlifu-server-fixture.mjs",
+    "packages/health-codec-node/tests/openlifu-http-proof.mjs",
+    "packages/health-codec/docs/imaging/OPENLIFU-EXPORTS.md",
+    "packages/health-codec/docs/imaging/OPENLIFU-AUDIT.md",
+    "packages/health-codec/evidence/audits/openlifu-final-audit.json",
+    "packages/health-codec/src/files/openlifu.ts",
+    "packages/health-codec/src/files/json.ts",
+    "packages/health-codec/src/integrations/openlifu/export-types.ts",
+    "packages/health-codec/src/integrations/openlifu/exports.ts",
+    "packages/health-codec/src/integrations/openlifu/export-device.ts",
+    "packages/health-codec/src/integrations/openlifu/exports-source.json",
+    "packages/health-codec/tests/openlifu-exports.test.mjs",
+    "packages/health-codec/tests/consumer-openlifu-exports.ts",
+    "packages/health-codec/tests/openlifu-export-proof.mjs",
+    "packages/health-codec/tests/openlifu-export-installed.mjs",
+    "packages/health-codec/scripts/reference-openlifu-exports.py",
+    "packages/health-codec/scripts/check-openlifu-export-reference.mjs",
+    "packages/health-codec/scripts/check-openlifu-export-browser.mjs",
+    "packages/health-codec/scripts/check-openlifu-export-http.mjs",
+    "packages/health-codec/scripts/check-openlifu-export-package.mjs",
+    "packages/health-codec/scripts/check-openlifu-export-bundle.mjs",
+    "packages/health-codec/scripts/check-openlifu-final.mjs",
+    "packages/health-codec-node/tests/openlifu-export-server-fixture.mjs"
+  ],
+  "remaining": [
+    "Physical console/transmitter USB/UART,exact firmware/module routing,actual native responses,sustained timing/recovery/cleanup and operator/site acceptance remain priority 1,last.",
+    "Unreviewed configuration/register/control commands,planning/simulation/sonication and NetCDF/HDF5/volume/geometry payload decoders are outside this selected observational baseline;they require exact separate contracts and optional runtimes.",
+    "Other16 ultrasound candidates remain queued/access-gated. Next named candidate:Clarius Cast/Research/OEM exact SDK/platform/raw-data access review."
+  ],
+  "next": "Priority 9 / ultrasound:Clarius exact Cast/Research/OEM source and SDK access review. Open-LIFU selected baseline complete;physical acceptance remains priority 1,last."
+}

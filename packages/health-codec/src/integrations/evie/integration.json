@@ -3,12 +3,12 @@
   "id": "evie",
   "name": "Movano Evie / separate EvieMED access audit",
   "kind": "integration",
-  "guide": "../../../EVIE.md",
+  "guide": "../../../docs/wearables/EVIE.md",
   "routes": [
     {
       "kind": "cloud",
       "status": "access-gated:public usable authentication,subject targeting,endpoint/payload,refresh,paging and polling contracts not established;no client or synthetic vendor payload is advertised",
-      "sources": ["source.json", "../../../EVIE.md"],
+      "sources": ["source.json", "../../../docs/wearables/EVIE.md"],
       "entrypoints": []
     },
     {

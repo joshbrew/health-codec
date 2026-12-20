@@ -3,7 +3,7 @@
   "id": "ultraleap-haptics",
   "name": "Ultraleap HDK-REC192 haptics",
   "kind": "integration",
-  "guide": "../../../ULTRALEAP-HAPTICS.md",
+  "guide": "../../../docs/haptics/ULTRALEAP-HAPTICS.md",
   "routes": [
     {
       "kind": "codec",
@@ -41,7 +41,7 @@
         "../../../../health-codec-node/src/integrations/ultraleap-haptics/device.mjs",
         "../../../../health-codec-node/src/ultraleap-haptics-device.mjs",
         "../../../../health-codec-node/src/ultraleap-haptics-device.d.ts",
-        "../../../ULTRALEAP-HAPTICS-DEVICE.md"
+        "../../../docs/haptics/ULTRALEAP-HAPTICS-DEVICE.md"
       ],
       "entrypoints": [
         "health-codec-node/ultraleap-haptics/device"
@@ -54,7 +54,7 @@
         "server-source.json",
         "../../../../health-codec-node/src/integrations/ultraleap-haptics/server.mjs",
         "../../../../health-codec-node/src/integrations/ultraleap-haptics/server.d.ts",
-        "../../../ULTRALEAP-HAPTICS-SERVER.md"
+        "../../../docs/haptics/ULTRALEAP-HAPTICS-SERVER.md"
       ],
       "entrypoints": [
         "health-codec-node/ultraleap-haptics/server"
@@ -87,7 +87,9 @@
     {
       "name": "ultraleapHapticsDevice",
       "source": "../../../../health-codec-node/src/integrations/ultraleap-haptics/device.mjs",
-      "import": "health-codec-node/ultraleap-haptics/device"
+      "import": "health-codec-node/ultraleap-haptics/device",
+      "example": {"args": ["options"], "start": "setup", "read": "getActivity()"},
+      "usage": {"inputs":{"options":"UltraleapHapticsDeviceOptions { pythonExecutable, libraryPath, profile, selection, mode, historyMode }"},"reads":["getActivity()","getProfile()"],"streams":["activity"],"commands":["status"],"api":["connection","stats"],"connection":["metadata","read","close","stats"]}
     }
   ]
 }

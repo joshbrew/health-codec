@@ -28,7 +28,7 @@ for(const c of audit.candidates){
 lines.push('','## Available foundations','',...audit.existing_routes.map(x=>`- [${x.name}](${basename(x.guide)}): ${x.scope}.`),'','## Integration rules','',...audit.implementation_rules.map(x=>'- '+x+'.'),'',`Next named candidate: ${activeCandidate?.completed_steps===activeCandidate?.total_steps?'none (selected scopes audited;other routes remain access-gated)':activeCandidate?.name??'none'}. Each row records its exact implemented scope and remaining contract. SDK,planning and Slicer/desktop components keep separate dependency/version/license boundaries;source/codec progress does not install an SDK. Licensed and focused vendor systems retain their own explicit gates.`,'');
 let packaged=lines.join('\n'),repo=packaged;
 for(const x of audit.existing_routes)repo=repo.replace(`](${basename(x.guide)})`,`](../${x.guide})`);
-for(const [url,text]of [[new URL('ULTRASOUND.md',root),packaged],[new URL(audit.guide,workspace),repo]]){
+for(const [url,text]of [[new URL('docs/imaging/ULTRASOUND.md',root),packaged],[new URL(audit.guide,workspace),repo]]){
  if(process.argv.includes('--check'))assert.ok((await readFile(url,'utf8')).replace(/\r\n/g,'\n')===text,`Stale candidate report: ${url.pathname}`);
  else await writeFile(url,text);
 }

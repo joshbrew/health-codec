@@ -36,7 +36,7 @@
     "noNativeBackendInCore": true
   },
   "ownedSourceHashes": {
-    "packages/health-codec/APPLE-FINAL.md": "4f5723e23b9ba6b99e57997da9f1dc5b3c9eae6a8f39711559280cce907d20da",
+    "packages/health-codec/docs/haptics/APPLE-FINAL.md": "4f5723e23b9ba6b99e57997da9f1dc5b3c9eae6a8f39711559280cce907d20da",
     "packages/health-codec/src/local/haptics-request.ts": "677fd16d2e1cb3d6a6fa0b120f33db98e46dd8263c8ee1ba83b25abcf67b3fb0",
     "packages/health-codec/src/local/haptics-cue-session.ts": "000cb2918e07e13b4bb09963fc50cba640478d4d32a94336595edd7c9ec4f6e5",
     "packages/health-codec/src/integrations/apple-haptics/native-types.ts": "597c195f87784957cc566fd948382c7e40c62ee2cc87c1e8abd6a1fa53f3981e",

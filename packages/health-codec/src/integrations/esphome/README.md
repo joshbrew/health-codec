@@ -2,39 +2,223 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#environment-and-home-automation) · [Guide](../../../ESPHOME.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#environment-and-home-automation) · [Guide](../../../docs/environment/ESPHOME.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected HTTP/SSE plus optional native TCP/Noise**
 
 Independent codecs, real protocol peers, browser/worker/HTTP and offline package proofs. Actual firmware/device acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/environment/ESPHOME.md) as `setup` (`EsphomeWebSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `{ targetUserId, connectionId, url }`.
 
 ~~~js
-import { esphomeWebDevice } from "health-codec/local/esphome/web"
-import { esphomeEventDevice } from "health-codec/local/esphome/events"
-import { esphomeNativeDevice } from "health-codec-node/esphome/device"
+import { createHealthApi } from 'health-codec/api';
+import { esphomeWebDevice } from 'health-codec/local/esphome/web';
+
+const sensor = esphomeWebDevice(bindings, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `esphomeWebDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `connection` |
+| `device.api.connection()` | `close` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>esphomeEventDevice · health-codec/local/esphome/events</summary>
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/environment/ESPHOME.md) as `setup` (`EsphomeWebSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `EsphomeEventDeviceOptions { targetUserId, connectionId, url }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { esphomeEventDevice } from 'health-codec/local/esphome/events';
+
+const sensor = esphomeEventDevice(bindings, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `esphomeEventDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `fetch`, `entity`, `current`, `configuration`, `snapshot`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>esphomeNativeDevice · health-codec-node/esphome/device</summary>
+
+**Node host** · `health-codec-node`.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/environment/ESPHOME.md) as `setup` (`EsphomeNativeSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `EsphomeNativeDeviceOptions { targetUserId, connectionId, host }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { esphomeNativeDevice } from 'health-codec-node/esphome/device';
+
+const sensor = esphomeNativeDevice(bindings, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `esphomeNativeDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `snapshot`, `entity`, `current`, `subscribe`, `close`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-[integration.json](integration.json) owns this integration's routes and factories. [Setup,types,limits and staged coverage](../../../ESPHOME.md).
+[integration.json](integration.json) owns this integration's routes and factories. [Setup,types,limits and staged coverage](../../../docs/environment/ESPHOME.md).
 
 `health-codec/local/esphome/web` owns current entity-name/sub-device web GET reads for23 native kinds. `health-codec/local/esphome/events` independently owns live fetch/SSE selected states,configuration/uptime/sorting and opt-in raw logs. Both share the owned schema/selector validation and canonical common API;the live route selects its bounded callback runtime. Neither forces the other transport client,TCP/Noise,MQTT,SDK,server or firmware.
 
-[source.json](source.json) pins current-read contracts;[event-source.json](event-source.json) pins SSE facts to2026.10.1 and the SSE parsing standard. [NOTICE](NOTICE) records provenance. The selected baseline4/4 is complete;[final source/permission/deployment review](../../../ESPHOME-FINAL.md) is authoritative for current scope. Actual devices/deployment are priority1,last.
+[source.json](source.json) pins current-read contracts;[event-source.json](event-source.json) pins SSE facts to2026.10.1 and the SSE parsing standard. [NOTICE](NOTICE) records provenance. The selected baseline4/4 is complete;[final source/permission/deployment review](../../../docs/environment/ESPHOME-FINAL.md) is authoritative for current scope. Actual devices/deployment are priority1,last.
 
-`health-codec/local/esphome/native` is the separately selected pure native **wire codec**:184 message shapes,160 wire IDs,50 enum groups and882 fields,with owned protobuf/plaintext/opaque Noise framing. It does not dial TCP or perform Noise crypto/session setup. [Native guide](../../../ESPHOME-NATIVE.md),[native-source.json](native-source.json) and [NATIVE-NOTICE](NATIVE-NOTICE) cover exact scope,types and attribution. Step3a is complete;the independently selected transport and remaining native device workflow are described below.
+`health-codec/local/esphome/native` is the separately selected pure native **wire codec**:184 message shapes,160 wire IDs,50 enum groups and882 fields,with owned protobuf/plaintext/opaque Noise framing. It does not dial TCP or perform Noise crypto/session setup. [Native guide](../../../docs/environment/ESPHOME-NATIVE.md),[native-source.json](native-source.json) and [NATIVE-NOTICE](NATIVE-NOTICE) cover exact scope,types and attribution. Step3a is complete;the independently selected transport and remaining native device workflow are described below.
 
-`health-codec-node/esphome` now independently owns step3b:explicit IP/PSK Noise or explicit local plaintext,verified Hello/DeviceInfo labels,typed native sends/records,owned cancellation/queues and native .api.port. Crypto loads only for encrypted connect. [Transport guide](../../../ESPHOME-TRANSPORT.md) and [transport-source.json](transport-source.json) document exact scope and independent interoperability evidence. The selected device layer is documented below.
+`health-codec-node/esphome` now independently owns step3b:explicit IP/PSK Noise or explicit local plaintext,verified Hello/DeviceInfo labels,typed native sends/records,owned cancellation/queues and native .api.port. Crypto loads only for encrypted connect. [Transport guide](../../../docs/environment/ESPHOME-TRANSPORT.md) and [transport-source.json](transport-source.json) document exact scope and independent interoperability evidence. The selected device layer is documented below.
 
-Step3c is now implemented through `health-codec-node/esphome/device` (canonical `esphomeNativeDevice`) and owner-only `health-codec-node/esphome/session`. [Selected device guide](../../../ESPHOME-DEVICE.md) and [device-source.json](device-source.json) cover exact identity resolution,catalog/cache limits,typed getters,callbacks and full native/proxy access. Selected baseline4/4 is complete;[final review](../../../ESPHOME-FINAL.md) covers camera lease renewal,native log crash-diagnostic effects and deterministic filtered callbacks. Schema-retained siren is compatibility coverage,not stock discovery support.
+Step3c is now implemented through `health-codec-node/esphome/device` (canonical `esphomeNativeDevice`) and owner-only `health-codec-node/esphome/session`. [Selected device guide](../../../docs/environment/ESPHOME-DEVICE.md) and [device-source.json](device-source.json) cover exact identity resolution,catalog/cache limits,typed getters,callbacks and full native/proxy access. Selected baseline4/4 is complete;[final review](../../../docs/environment/ESPHOME-FINAL.md) covers camera lease renewal,native log crash-diagnostic effects and deterministic filtered callbacks. Schema-retained siren is compatibility coverage,not stock discovery support.
 
 <!-- generated driver guide -->
 
 ## ESPHome
 
-<img src="../../../assets/icons/esphome.svg" width="22" height="22" alt="ESPHome"> **Priority10 / selected baseline4/4 complete:** independent typed web reads/live SSE and native codec/TCP/Noise/selected-device workflow. [Final source,model,permission and deployment review](../../../ESPHOME-FINAL.md) · [Common native device guide](../../../ESPHOME-DEVICE.md). Actual configured devices/deployment remain priority1,last.
+<img src="../../../assets/icons/esphome.svg" width="22" height="22" alt="ESPHome"> **Priority10 / selected baseline4/4 complete:** independent typed web reads/live SSE and native codec/TCP/Noise/selected-device workflow. [Final source,model,permission and deployment review](../../../docs/environment/ESPHOME-FINAL.md) · [Common native device guide](../../../docs/environment/ESPHOME-DEVICE.md). Actual configured devices/deployment remain priority1,last.
 
 ```ts
 import { createHealthApi } from 'health-codec/api';
@@ -219,9 +403,9 @@ The same definition works behind the existing optional authenticated Node server
 
 1. **Complete:** current web reads/metadata for23 domains,typed native/common handles,host auth hooks,raw data and bounded owned lifecycle.
 2. **Complete:** independent web SSE state/config-ping/sorting,opt-in raw logs and bounded native/common callback lifecycle.
-3. **Complete:** [native wire codec3a](../../../ESPHOME-NATIVE.md) (184 shapes/882 typed fields),[optional authenticated TCP/Noise transport3b](../../../ESPHOME-TRANSPORT.md),and [selected native/common device workflow3c](../../../ESPHOME-DEVICE.md).
+3. **Complete:** [native wire codec3a](../../../docs/environment/ESPHOME-NATIVE.md) (184 shapes/882 typed fields),[optional authenticated TCP/Noise transport3b](../../../docs/environment/ESPHOME-TRANSPORT.md),and [selected native/common device workflow3c](../../../docs/environment/ESPHOME-DEVICE.md).
 4. Final source/model/permission/setup/backend review.
 
-98 focused checks (51 live/parser/lifecycle +47 current-read checks),strict306 factory/installed hints,actual Node/browser-worker HTTP/SSE peers,authenticated workers and offline core-only proofs support these increments. Current reads select23,796bytes/three modules;live SSE selects43,418bytes/four modules including the canonical common callback runtime and shared private error class. Each entry excludes the other transport client;TCP/Noise,MQTT,SDK,firmware,server and other integrations are not loaded. [Audit](../../../esphome-audit.json),[read source facts](../../../src/integrations/esphome/source.json),[SSE source facts](../../../src/integrations/esphome/event-source.json),[owned manifest](../../../src/integrations/esphome/integration.json).
+98 focused checks (51 live/parser/lifecycle +47 current-read checks),strict306 factory/installed hints,actual Node/browser-worker HTTP/SSE peers,authenticated workers and offline core-only proofs support these increments. Current reads select23,796bytes/three modules;live SSE selects43,418bytes/four modules including the canonical common callback runtime and shared private error class. Each entry excludes the other transport client;TCP/Noise,MQTT,SDK,firmware,server and other integrations are not loaded. [Audit](../../../evidence/audits/esphome-audit.json),[read source facts](source.json),[SSE source facts](event-source.json),[owned manifest](integration.json).
 
-The independent protocol examples are software proofs,not physical ESPHome/sensor acceptance. Actual firmware/features,identity/auth configuration,TLS/CORS/private-network behavior,sustained rates and cleanup remain priority1,last. Source facts were reviewed against public2026.10.1 serializers/configuration;no upstream C++/Python source,firmware or SDK is redistributed. The split upstream source-license note is recorded in [NOTICE](../../../src/integrations/esphome/NOTICE). Native device registers/sampling/raw electrical/optical protocols and cloud histories are not implied by scalar web entity access.
+The independent protocol examples are software proofs,not physical ESPHome/sensor acceptance. Actual firmware/features,identity/auth configuration,TLS/CORS/private-network behavior,sustained rates and cleanup remain priority1,last. Source facts were reviewed against public2026.10.1 serializers/configuration;no upstream C++/Python source,firmware or SDK is redistributed. The split upstream source-license note is recorded in [NOTICE](NOTICE). Native device registers/sampling/raw electrical/optical protocols and cloud histories are not implied by scalar web entity access.

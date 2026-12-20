@@ -1,0 +1,120 @@
+# OptiTrack NatNet4.2
+
+`health-codec/local/optitrack` independently decodes the checked NatNet4.2 wire profile and exposes familiar typed device handles. `health-codec-node/optitrack` supplies passive UDP and explicitly selected IPv4 multicast through the shared Node transport. No NatNet DLL,Python,FFI,ROS or socket SDK is installed or downloaded by this route.
+
+<img src="../../assets/icons/optitrack.svg" width="28" height="28" alt="Optical pose and analog acquisition">
+
+This is a specific4.2 packet contract,not a claim of automatic compatibility with every Motive/NatNet version. Current vendor documentation also describes4.5;that profile was not implemented from the older sample. [Coverage/source pins](../../evidence/coverage/optitrack-coverage.json),[owned source](../../src/integrations/optitrack/README.md).
+
+## Minimal setup
+
+```js
+import { createHealthApi } from 'health-codec/api';
+import { natNetUdpDevice } from 'health-codec-node/optitrack';
+
+const mocap = createHealthApi({
+  mocap: natNetUdpDevice({
+    profile: 'natnet-4.2',
+    source: {
+      targetUserId: 'owner',
+      connectionId: 'session',
+      deviceId: 'selected-motive',
+      transport: 'udp',
+    },
+    udp: {
+      localAddress: '0.0.0.0',
+      localPort: 1511,
+      remote: { address: selectedMotiveIp },
+      multicast: {
+        group: '239.255.42.99',
+        interfaceAddress: selectedLocalAdapterIp,
+      },
+    },
+    channels: {
+      emg: [{ kind: 'device', id: selectedDeviceId, channel: 0 }],
+    },
+  }),
+}).device('mocap');
+await mocap.start({});
+const r = await mocap.getActivity();
+if (r.status === 'ok') consume(r.data.activity.rigidBodies, r.raw.packet);
+await mocap.disconnect();
+```
+
+Configure and enable the authorized sender separately. Its actual bitstream must match4.2. Vendor documentation maps4.2 to Motive3.2;newer Motive multicast uses its own current bitstream and cannot be version-selected per receiving client. The vendor's explicit version-selection workflow applies to a registered unicast client. This passive receiver does not perform that handshake or its keepalive. For a newer sender,an authorized host SDK/session/forwarder must supply the expected4.2 packets;there is no automatic negotiation,downgrade,discovery or private command.
+
+Registration opens nothing. Setup binds the selected listener and,only when configured,joins the literal IPv4 group on the selected interface. Peer IP and optional peer port are filtered before parsing. Group/interface/peer selections are snapshotted,so caller mutation after registration cannot retarget the socket. Closing releases socket membership. Membership is not proof of the incoming destination group or authenticated device/patient identity;source/peer attribution remains host supplied. Native server advertisements never alter connection settings automatically.
+
+For an explicit forwarding feed,omit `multicast`,bind its chosen local IP/port and require its sender IP/optional port. Port0 requests an OS-assigned listener port,available after setup via `.api.udp().address()`. Browsers have no UDP/multicast socket in this implementation;use an explicitly supplied host datagram feed or the existing authenticated remote client. No vendor runtime or separate HTTP gateway is added.
+
+## Typed native output
+
+The original parser checks the4-byte little-endian message header,exact payload length and all declared record byte scopes. It decodes:
+
+| Packet/data | Expected fields |
+| --- | --- |
+|Frame data|Signed frame number;named marker sets;other markers;rigid bodies;skeletons;trained assets;labeled markers;force-plate channels;device channels;native clock/parameter suffix|
+|Model descriptions0–6|Marker sets,rigid bodies,skeletons,force plates,devices,cameras and trained assets;unknown description types retain their bounded native body|
+|Server information|Application/version fields;packed optional clock-frequency,data-port,multicast flag/address extension;future bytes remain opaque|
+|Responses/logs|Native four-byte signed response codes,UTF8 response/message text and full original packets|
+|Unknown packet IDs|Original payload and packet bytes without reinterpretation|
+
+Every frame's eight count/byte-size sections are bounded independently. Rigid bodies retain native signed IDs,XYZ positions,xyzw quaternions,mean error,signed16 parameters and the documented tracking-valid bit. Skeleton/asset identities and nesting remain intact. Labeled/asset markers retain original IDs,positions,size,parameters and **unscaled native residual**. No reference sample's display multiplication is applied. Marker IDs are not automatically split into presumed anatomical labels.
+
+Analog force-plate/device records retain source ID,zero-based native channel order,independently sized `Float32Array` samples and finite masks. Empty channels stay empty. No concatenation,zero-fill,shared subframe grid,calibration application or sampling rate is inferred from the motion frame. A motion frame can carry delayed/batched analog samples;the vendor documents that they are not necessarily aligned with the motion frame. Explicit host channel bindings declare sensor meaning,not acquisition synchronization or physical units.
+
+Model descriptions preserve UTF8 names,IDs,parent offsets and the **rotational offset quaternion added in4.2**,marker positions/required labels/names,force-plate geometry and12x12 calibration matrix,corners,type codes and channel names. Calibration is retained rather than applied. Description bodies have their own checked sizes;unknown types remain native byte views and do not terminate the whole collection. Nothing is silently cached or joined to later measurements. Advertised metadata and source flags do not establish physical tracking quality,calibration or clinical validity.
+
+Server information accepts the checked264-byte common prefix and the packed15-byte `sSender_Server` extension when present. `connection.highResClockFrequency` stays exact BigInt;the uint16 data port,Boolean multicast declaration and four native address bytes remain explicit. Partial extensions fail;bytes after the checked extension remain `extra`. Those fields are data,not instructions to join a group or change a peer. A server's advertised SDK capability is not proof of the negotiated/current frame bitstream.
+
+## Common workflow and native tools
+
+Default getters are `getActivity()`, `getEvents()` and the configured sensor keys. Sensor bindings use exact `{kind:'device'|'force-plate',id,channel}` triples;duplicate configured triples within a metric reject. There is no discovery/name heuristic or automatic force/voltage/pressure conversion. Supported explicit keys: `emg`, `ecg`, `eeg`, `ppg`, `eda`, `pressure`, `temperature`, `accelerometer`, `gyroscope`, `magnetometer`, `power`, `respiration`. Literal bindings/`metrics` determine the available getter hints.
+
+`getActivity()` returns the complete typed native frame,including all body/marker and analog collections. A sensor getter returns the matching native channel batches with exact IDs/order/samples/masks,frame number,native timestamp,clock ID and `unit:'native-unspecified'`. A missing channel is skipped rather than fabricated. Multiple getters consume successive packets;they are not a synchronized snapshot. Full native data always remains in the common result's `raw.packet`.
+
+`getEvents()` returns the authoritative `HealthEventBatch` with the native frame counter as a device-frame clock and frame-number code. `data.events.raw` retains the full reading and `done:false`. This does not convert a potentially invalid native floating timestamp to a clinical/UTC event clock. Recording/models-changed bits remain on the native frame;no synthetic start/stop/trigger edges are invented.
+
+`getProfile()` is **opt-in** through `metrics:['profile',...]` and requires model-description packets in the selected feed. The passive multicast path does not request those command-channel replies. A host/session/forwarder can deliver them explicitly. Readiness does not claim a model catalog is available. Native `.api.connection().read()` also exposes descriptions,server metadata,logs,responses and unknown packets without a common projection.
+
+```js
+import {
+  connectNatNet,
+  decodeNatNetDatagram,
+} from 'health-codec/local/optitrack';
+
+const packet = decodeNatNetDatagram(bytes, { profile: 'natnet-4.2' });
+const connection = await connectNatNet({
+  profile: 'natnet-4.2',
+  source,
+  openDatagrams: (signal) => openSelectedHostDatagramFeed(signal),
+});
+const native = await connection.read();
+const report = await connection.close();
+```
+
+`.api` is the sole native-tools property. Common handles expose `.api.connection().read()`/`.stats()` and `.api.lastCloseResult`;Node adds `.api.udp().address()`/`.stats()`. All readers share the canonical exclusive feed cursor. Do not mix raw UDP reads,native reads and common streams concurrently. Returning a common iterator releases its reader;the owned socket/ring remains active until disconnect. No parser prefetch or background decoding runs while the consumer is idle.
+
+## Clocks,version changes and bounds
+
+Native double timestamps remain `natnet-native-timestamp-no-utc`,with an explicit host connection/device clock ID. Camera-mid-exposure,camera-data-received and transmit fields remain unsigned64 BigInt ticks. Their frequency/domain must be established independently;no assumption equates them with Node's clock. Precision seconds/fraction remain unsigned32 words,without assumed UTC epoch,presence,era,fractional scale or drift correction. Native timecode/subframe words remain separate. Common frame-event clocks use a separate `:frame` clock ID.
+
+The parser checks a bitstream-change flag before projecting geometry. Standalone decoding returns `kind:'bitstream-change'` with native parameters/raw bytes. An owned connection rejects with `NatNetError('version',raw)` and closes,requiring explicit host verification/reconfiguration before restart. It does not guess a new layout,retry or automatically follow a server advertisement. Frame packets themselves do not encode the full NatNet version,so the profile is a required host declaration rather than a wire-authentication claim.
+
+Native nonfinite floats and signed zero survive with per-record finite information/masks and exact original IEEE payload bytes. Quaternions are not normalized or converted. Native repeated/backwards/reset/wrapped frame/timestamp values remain unchanged. `completeness:'single-packet'` means the checked protocol packet was consumed exactly;it is not proof that no earlier frame or device sample was lost. UDP packet loss,reassembly beyond one datagram,resampling,anatomical solving and cross-device synchronization are outside this route.
+
+Limits: datagram65,507bytes;aggregate records/strings/channels/samples4,096 by default (maximum32,768);per UTF8 string4,096bytes (maximum65,507). All counts,section sizes,description sizes,NUL boundaries and end tags are checked before delivery. There is one owned packet copy;raw descriptor/unknown views share that copy. Parsed containers/tuples are frozen. Owned raw/sample/mask arrays should be treated as read-only when shared. No full recording or vendor object graph is loaded.
+
+The shared feed owns open/read deadlines (default15seconds,max300seconds),close acknowledgment (default2seconds,max30seconds),late-open cleanup and cross-vendor transport leases. The shared Node UDP ring defaults256datagrams/1MiB (max4,096/16MiB),with constant-time enqueue/dequeue. Overflow/oversize fails visibly and clears retained bytes;there is no silent eviction or claim of network backpressure. Closing a passive listener cannot stop Motive/cameras,so `nativeAcquisitionStopped:false` stays explicit. Native error messages contain codes rather than source names/samples.
+
+The existing [acquisition-worker server](../api/SERVER.md) runs this same factory for request/response or streaming application access. Real UDP/multicast,parsing and common reads can run in that worker while the existing authorization layer pins device/target-user access. Client setup cannot override the host's source,channel or transport selection. No new backend/server is bundled.
+
+## Source audit and validation
+
+Primary protocol guidance: [vendor NatNet documentation](https://docs.optitrack.com/developer-tools/natnet-sdk/natnet-4.5),[data types](https://docs.optitrack.com/developer-tools/natnet-sdk/natnet-data-types),and the vendor-authored4.2 headers/PacketClient/PythonClient files in [this pinned public sample snapshot](https://github.com/whoenig/NatNetSDKCrossplatform/tree/4218ed0668d8bba7d566dac5794f5ad16734a1c9). The repository's older README version/license summary does not replace the individual file headers;the audit uses their actual4.2 definitions. The Python sample contains an incomplete clock-suffix path and display conversions,so it is not used as a runtime or clock authority. Unsigned clocks and packed server metadata follow the C++ wire definitions.
+
+The implementation and fixtures are original. Vendor source files were read only in development;no SDK code,headers,library,manual or vendor test recording is redistributed or required. The newer archive was not obtained in this audit;there is no4.5 claim. Exact reference blobs and implementation limitations are listed in [coverage](../../evidence/coverage/optitrack-coverage.json).
+
+Validation includes27 new tests,18 independently generated Python struct vectors,all seven description kinds,eight frame sections,malformed/oversized/truncated packets,exact clocks/nonfinite data,leases,cancellation and version-change cleanup. Real loopback UDP and explicit loopback multicast are tested. Multicast acquisition/model/sensor data travel through the existing authenticated worker HTTP path with no optional backend. An actual browser module worker parses the vectors and runs typed common getters. Strict public positive/negative type examples and installed-package checks cover both entry points;focused shared-transport regressions run without the full suite.
+
+Physical OptiTrack cameras,current Motive/firmware/profile/bitness behavior and sustained acquisition/platform acceptance remain untested. Other NatNet profiles,active unicast registration/version/keepalive/command transactions,discovery,large/fragmented packet variants,full native SDK calls,video and file exports require separate verified work.

@@ -191,7 +191,7 @@
       "sustainedThroughput": false,
       "optionalBackendsInstalled": 0,
       "sourcePeer": "Original Node builtins-only RFC6455/RTSP simulator,not a production server/backend",
-      "archiveBoundary": "packages/health-codec/package-boundary-evidence.json",
+      "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
       "isolatedImports": 146,
       "selectedInstalledPackages": 3,
       "httpHosts": 19,

@@ -2,21 +2,84 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../AND-MEDICAL.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/AND-MEDICAL.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected SIG BLE BP, weight and temperature devices**
 
 Four selected model profiles and browser/Capacitor paths implemented. Other models and physical acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `'ua-651ble'` when creating the driver. See the [driver guide](../../../docs/home-health/AND-MEDICAL.md) for the accepted values. Use the signed-in wearer’s ID for `targetUserId`.
 
 ~~~js
-import { andMedicalDevice } from "health-codec/local/and-medical"
+import { createHealthApi } from 'health-codec/api';
+import { andMedicalDevice } from 'health-codec/local/and-medical';
+
+const sensor = andMedicalDevice('ua-651ble');
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {
+    targetUserId,
+    connectionId: crypto.randomUUID(),
+  });
+
+  const result = await device.getBloodPressure();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `andMedicalDevice` |
+| --- | --- |
+| Read once | `getBloodPressure()` |
+| Stream names | `bloodPressure` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `readAttribute`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('bloodPressure', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `and-medical`. [Full guide](../../../AND-MEDICAL.md). [Machine-readable routes](integration.json).
+Integration ID: `and-medical`. [Full guide](../../../docs/home-health/AND-MEDICAL.md). [Machine-readable routes](integration.json).
 
 | Route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
@@ -28,7 +91,7 @@ Integration ID: `and-medical`. [Full guide](../../../AND-MEDICAL.md). [Machine-r
 
 ## A&D Medical — selected standard Bluetooth devices
 
-Independent JavaScript acquisition for explicitly documented Bluetooth SIG measurement profiles. Browser Web Bluetooth and an initialized [Capacitor BLE facade](../../../CAPACITOR-BLE.md) use the same ownership, feature-read, indication, deadline and cleanup code. No A&D SDK, native backend, scanner or timer is downloaded or started on import.
+Independent JavaScript acquisition for explicitly documented Bluetooth SIG measurement profiles. Browser Web Bluetooth and an initialized [Capacitor BLE facade](../../../docs/sensors/CAPACITOR-BLE.md) use the same ownership, feature-read, indication, deadline and cleanup code. No A&D SDK, native backend, scanner or timer is downloaded or started on import.
 
 ## A few lines to receive a reading
 
@@ -105,7 +168,7 @@ await cuff.disconnect();
 await bluetooth.close(); // when the host no longer needs this facade
 ```
 
-No permissions or pairing are bypassed. Native OS bonding/security prompts and the device's documented pairing/measurement procedure remain required. Source transport stays `capacitor-ble` for that facade. A Node/worker host may inject the same structural transport; this package does not bundle a desktop BLE implementation. Forward the common handle through the existing [server/request-response integration](../../../SERVER.md) when another app needs access; keep the selected device and participant binding under host authorization.
+No permissions or pairing are bypassed. Native OS bonding/security prompts and the device's documented pairing/measurement procedure remain required. Source transport stays `capacitor-ble` for that facade. A Node/worker host may inject the same structural transport; this package does not bundle a desktop BLE implementation. Forward the common handle through the existing [server/request-response integration](../../../docs/api/SERVER.md) when another app needs access; keep the selected device and participant binding under host authorization.
 
 ## Bounds, lifecycle and ownership
 
@@ -119,6 +182,6 @@ Use `signal` with `connectAndMedical`, or the common handle's existing lifecycle
 
 Reviewed 2026-10-28 against A&D's [official connected-device matrix](https://www.aandd.jp/products/medical/pdf/genmed_adcc_23.pdf), [UA-651BLE profile declaration](https://www.aandd.co.jp/products/medical/hhc/hhc-humerus/ua651ble/), [BLE series information](https://www.aandd.jp/products/medical/consumer/ble_series.html) and [SDK page](https://www.aandd.jp/products/medical/sdk.html). The SDK download action currently opens a customer/contact form; no form was submitted and no vendor SDK/protocol bundle was installed. Proprietary professional/Classic/history/control routes require their exact SDK contract before implementation; no approval or access entitlement is inferred.
 
-The four selected routes are implemented. Physical firmware, regional editions, actual Android/iOS permissions/bonding, stored-upload behavior and sustained/recovery acceptance remain priority 1. Further SDK/model work is a separate follow-up. [Coverage inventory](../../../and-medical-coverage.json), [owned integration folder](../../../src/integrations/and-medical/README.md), [shared wire fields](../../../STANDARD-BLE.md).
+The four selected routes are implemented. Physical firmware, regional editions, actual Android/iOS permissions/bonding, stored-upload behavior and sustained/recovery acceptance remain priority 1. Further SDK/model work is a separate follow-up. [Coverage inventory](../../../evidence/coverage/and-medical-coverage.json), [owned integration folder](README.md), [shared wire fields](../../../docs/sensors/STANDARD-BLE.md).
 
 Checks: 15 focused A&D tests, including all four models through the production Capacitor facade with synthetic native calls, ownership shared with the public standard entry, exact bytes, native clocks/sentinels, common handles, failures, abort and overflow. Another 24 relevant shared tests pass; public consumer hints compile with `tests/tsconfig.devices.json`. These checks do not use a physical A&D device or a vendor SDK.

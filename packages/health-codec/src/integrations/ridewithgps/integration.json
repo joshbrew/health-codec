@@ -3,7 +3,7 @@
   "id": "ridewithgps",
   "name": "ridewithgps",
   "kind": "integration",
-  "guide": "../../../RIDEWITHGPS.md",
+  "guide": "../../../docs/health-services/RIDEWITHGPS.md",
   "routes": [
     {
       "kind": "cloud",
@@ -24,7 +24,9 @@
     {
       "name": "rideWithGpsDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/ridewithgps",
+      "example": {"args": ["client"], "read": "getActivity(request)"},
+      "usage": {"reads":["getActivity()","getEvents()","getProfile()"],"api":["read","user","sync","task"],"client":{"from":"health-codec/cloud/ridewithgps","make":"createRideWithGpsDataClient","fields":["request","authentication"]}}
     }
   ]
 }

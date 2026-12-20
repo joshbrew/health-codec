@@ -3,12 +3,20 @@
   "id": "and-medical",
   "name": "A&D Medical selected BLE models",
   "kind": "integration",
-  "guide": "../../../AND-MEDICAL.md",
+  "guide": "../../../docs/home-health/AND-MEDICAL.md",
   "routes": [{"kind": "bluetooth", "status": "implemented-selected-SIG-profiles", "sources": ["client.ts", "types.ts", "device.ts"], "entrypoints": ["health-codec/local/and-medical"]}],
   "shared": [
     {"path": "../../local/standard/index.ts", "purpose": "Canonical profile codecs,device ownership,mandatory features,indications and late cleanup"},
     {"path": "../../transports/bluetooth/capacitor.ts", "purpose": "Explicit optional native Bluetooth facade"},
     {"path": "../../api/callback.ts", "purpose": "Canonical bounded common getters/streams and raw readings"}
   ],
-  "commonHandles": [{"name": "andMedicalDevice", "source": "device.ts", "import": "health-codec/local/and-medical"}]
+  "commonHandles": [
+    {
+      "name": "andMedicalDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/and-medical",
+      "example": {"args":["'ua-651ble'"],"start":"{ targetUserId, connectionId: crypto.randomUUID() }","fields":["targetUserId","connectionId"],"inputType":"AndMedicalSetup","read":"getBloodPressure()"},
+      "usage": {"streams":["bloodPressure"],"api":["connection","bufferStats"],"connection":["readAttribute","close"]}
+    }
+  ]
 }

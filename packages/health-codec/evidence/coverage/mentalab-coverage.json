@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-31",
+  "integration": "mentalab",
+  "profile": "mentalab-explorepy-e0263d7",
+  "publicCore": "health-codec/local/mentalab",
+  "publicNative": "health-codec-node/mentalab",
+  "source": {
+    "repository": "https://github.com/Mentalab-hub/explorepy",
+    "commit": "e0263d7af468c85e9661d337a82b03a2a1646835",
+    "blobs": {
+      "src/explorepy/tools.py": "ef3ed514bdfe2256b3e31f5475e7304b6c3c543b",
+      "src/explorepy/packet.py": "f47622b1bb2ba4fd2bf0453945771bb202c2c43b"
+    },
+    "vendorLicense": "MIT",
+    "vendorCodeAssetsSdkOrRecordingsRedistributed": false
+  },
+  "implemented": [
+    "Exact UID,name,source_id,type,format,rate,manufacturer and full bounded XML profile checks",
+    "Explicit ExG EEG/EMG/ECG/EOG assignments with original publisher-scaled rounded uV and all raw rows",
+    "Native motion units and9/13 transmitted rows,all13 XML descriptions,precise quaternion presence types",
+    "Irregular string markers with canonical event batches,Unicode,empty/repeated values and source clocks",
+    "Canonical shared LSL XML/batch/source/ownership implementation with DSI,TMSi,BrainAccess;label then name reader",
+    "Existing optional isolated inlet,actual module-worker and authorized worker HTTP;no separate backend/server/wire",
+    "Independent29-ID raw JavaScript packet decoder,finite binary recording and passive owned host cursor with common/native typed getters;direct Mentalab step1/3",
+    "Selected owned BLE/USB/host live acquisition and literal-granted typed control receipts via the independent raw decoder;direct Mentalab step2/3",
+    "Selected direct baseline complete3/3 with final source/resource/control audit,fair packed streams,isolated receipts and no overlapping USB cleanup;see evidence/audits/mentalab-native-audit.json"
+  ],
+  "validation": {
+    "coreTests": 19,
+    "nodeTests": 2,
+    "actualNativeTests": 4,
+    "focusedTests": 25,
+    "sharedProfileCoreRegressions": 45,
+    "actualBrainAccessRegressionTests": 1,
+    "totalFocusedTests": 71,
+    "publisherProbe": {
+      "generator": "scripts/reference-mentalab.py",
+      "fixture": "tests/fixtures/mentalab-publisher-reference.json",
+      "cases": 36,
+      "method": "Pinned vendor AST definitions with synthetic pylsl/settings/packet sinks;no vendor imports or actual SDK/device run"
+    },
+    "strictCorePublicTypes": true,
+    "strictNodePublicTypes": true,
+    "actualLiblsl": "1.17.7",
+    "implicitPushClockVerified": true,
+    "actualWorkerHttp": true,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "outletLayouts": 4,
+      "ownedFloat32AndStrings": true,
+      "unicodeCanonicalEvents": true,
+      "nineDataThirteenDescriptions": true,
+      "nativeMotionUnits": true,
+      "originalSourceTimes": true,
+      "browserNativeLsl": false,
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "physicalHardware": false,
+    "fullSuiteRerun": false,
+    "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+    "isolatedImports": 168,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 34,
+    "mentalabWorkerHttp": true,
+    "mentalabOutletKinds": 3,
+    "mentalabMissingBackendGate": true,
+    "explicitMissingBackendChecks": 14,
+    "optionalBackendsInstalledInConsumer": 0,
+    "implicitDownloads": 0,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 92
+  },
+  "runtimeDependenciesCore": [],
+  "nativeOptIn": [
+    "host-supplied liblsl",
+    "host-installed optional koffi@3.3.3",
+    "separately installed and explicitly enabled explorepy publisher"
+  ],
+  "implicitDownloads": 0,
+  "notImplemented": [
+    "Priority1 physical/current firmware/driver/platform/sustained acceptance,last",
+    "Verified firmware grammar for malformed binary-time serializer,separate USB marker port and clock synchronization",
+    "Unspecified reduced/active-channel packet layouts and model-specific rate/control acceptance",
+    "Computed electrode impedance/clinical validation;native mode,tone data and calibration remain accessible",
+    "Device memory enumeration/download and application log/export contracts are separate from provided binary bytes/live frames"
+  ],
+  "directWire": {
+    "status": "implemented",
+    "priority": 6,
+    "activeTarget": "mentalab",
+    "selectedBaseline": "Independent pinned public ExplorePy e0263d7 full named packet layouts and finite recordings/passive host streams,then owned BLE/USB and explicit native controls;no model/firmware/physical certification",
+    "completedSteps": 3,
+    "totalSteps": 3,
+    "steps": [
+      {
+        "id": 1,
+        "name": "Independent typed packet/recording/passive-host baseline and common getters",
+        "status": "implemented"
+      },
+      {
+        "id": 2,
+        "name": "Owned BLE/USB acquisition and explicit safe native controls",
+        "status": "implemented"
+      },
+      {
+        "id": 3,
+        "name": "Final source/model/runtime/resource/control audit and documentation",
+        "status": "implemented"
+      }
+    ],
+    "updatedAt": "2026-10-31",
+    "currentIncrement": "Priority6 Mentalab selected baseline complete3/3 after final source/model/runtime/resource/control audit. Independent29-ID raw decoder,10 named ExG layouts with4/8-byte exact ticks,finite BIN/passive host feeds,selected GATT and0483:5740 USB,typed common/native getters and five explicitly granted controls retain raw ADC/status/calibration/motion/environment/info/events. Fixed live packed-feed microtask starvation by yielding every128 admitted packets,isolated returned ACK/status receipts from retained transaction history,and prevented USB cleanup writes overlapping unresolved host setting/start writes;uncertain stop is forced/unconfirmed and shared ownership stays fenced. No public alias/new format/backend/SDK/dependency introduced. Added method-level setter hints,coverage/remaining-contract matrix and corrected malformed guide tables. Six pinned public source hashes verified;124packet+346command vectors independently reproduced.22native+17wire+19LSL=58focused core checks,2authenticated worker HTTP,2actual browser-worker workflows,1actual core-only offline install and1reproducible resource audit=64focused checks passed;strict build/all consumer hints and package/pointer boundaries pass. Synthetic audit benchmarks20layout/width combinations(40960decodes) and4096live packets with32timer heartbeats,ordered/no-discard delivery,peak1queued packet/3734accounted bytes and clean close;machine-specific,not physical/sustained acceptance. Runtime0dependencies,145folders/194inert imports/23selectors/42boards;core1912/Node308files. Exact reduced-channel,RTC/marker/clock/impedance-computation/memory-transfer contracts and physical/current firmware/driver acceptance remain explicit limits,not invented implementations. Mentalab target implemented within declared scope;priority6 now1/8,next BrainAccess direct/model/API audit. Physical/account acceptance remains priority1,last.",
+    "implementationRefs": [
+      "packages/health-codec/docs/eeg/MENTALAB-WIRE.md",
+      "packages/health-codec/docs/eeg/MENTALAB.md",
+      "packages/health-codec/evidence/coverage/mentalab-coverage.json",
+      "packages/health-codec/evidence/reports/mentalab-wire-browser-validation.json",
+      "packages/health-codec/src/local/mentalab-wire.ts",
+      "packages/health-codec/src/integrations/mentalab/wire/types.ts",
+      "packages/health-codec/src/integrations/mentalab/wire/codec.ts",
+      "packages/health-codec/src/integrations/mentalab/wire/client.ts",
+      "packages/health-codec/src/integrations/mentalab/wire/recording.ts",
+      "packages/health-codec/src/integrations/mentalab/wire/device.ts",
+      "packages/health-codec/src/integrations/mentalab/integration.json",
+      "packages/health-codec/tests/mentalab-wire.test.mjs",
+      "packages/health-codec/tests/consumer-mentalab-wire.ts",
+      "packages/health-codec/tests/fixtures/mentalab-wire.mjs",
+      "packages/health-codec/tests/fixtures/mentalab-wire-reference.json",
+      "packages/health-codec/tests/mentalab-wire-browser-proof.mjs",
+      "packages/health-codec/scripts/reference-mentalab-wire.py",
+      "packages/health-codec/scripts/check-mentalab-wire-browser.mjs",
+      "packages/health-codec-node/tests/mentalab-wire.test.mjs",
+      "packages/health-codec-node/tests/mentalab-wire-server-fixture.mjs",
+      "packages/health-codec/docs/eeg/MENTALAB-NATIVE.md",
+      "packages/health-codec/src/integrations/mentalab/wire/commands.ts",
+      "packages/health-codec/src/integrations/mentalab/wire/native-types.ts",
+      "packages/health-codec/src/integrations/mentalab/wire/native-config.ts",
+      "packages/health-codec/src/integrations/mentalab/wire/native-port.ts",
+      "packages/health-codec/src/integrations/mentalab/wire/native.ts",
+      "packages/health-codec/src/integrations/mentalab/wire/native-device.ts",
+      "packages/health-codec/src/local/byte-session.ts",
+      "packages/health-codec/tests/mentalab-native.test.mjs",
+      "packages/health-codec/tests/fixtures/mentalab-native.mjs",
+      "packages/health-codec/tests/fixtures/mentalab-command-reference.json",
+      "packages/health-codec/tests/consumer-mentalab-native.ts",
+      "packages/health-codec/scripts/reference-mentalab-commands.py",
+      "packages/health-codec-node/tests/mentalab-native.test.mjs",
+      "packages/health-codec-node/tests/mentalab-native-server-fixture.mjs",
+      "packages/health-codec/scripts/audit-mentalab.mjs",
+      "packages/health-codec/evidence/audits/mentalab-native-audit.json"
+    ],
+    "validation": {
+      "nativeCoreTests": 22,
+      "mentalabWireTests": 17,
+      "mentalabLslTests": 19,
+      "totalCoreChecks": 58,
+      "authenticatedWorkerHttp": 2,
+      "actualBrowserModuleWorkerWorkflows": 2,
+      "offlineCoreOnlyInstall": 1,
+      "syntheticResourceAudit": 1,
+      "totalFocusedChecks": 64,
+      "packetReferenceCases": 124,
+      "commandReferenceFrames": 346,
+      "sourceFactsReproduced": true,
+      "sourceHashesVerified": 6,
+      "strictCoreBuildAndAllConsumerHints": "passed",
+      "runtimeDependencies": 0,
+      "vendorSdkImported": false,
+      "physicalHardware": false,
+      "fullSuiteRerun": false,
+      "integrationFolders": 145,
+      "inertCoreImports": 194,
+      "corePackageFiles": 1912,
+      "nodePackageFiles": 308,
+      "credentialArtifactBoundary": "passed"
+    },
+    "nativeTools": ".api.connection()",
+    "format": "One raw physical packet representation for recordings/host/native transports alongside common getters;existing authoritative application wire/event formats",
+    "sourceFacts": {
+      "commit": "e0263d7af468c85e9661d337a82b03a2a1646835",
+      "packetIds": {
+        "13": "OrientationV1",
+        "14": "OrientationV2",
+        "19": "Environment",
+        "27": "TimeStamp",
+        "111": "Disconnect",
+        "96": "DeviceInfo",
+        "97": "DeviceInfoV2",
+        "98": "DeviceInfoBLE",
+        "99": "DeviceInfoHyp",
+        "100": "DeviceInfoBinTimeCmd",
+        "144": "EEG94",
+        "146": "EEG98",
+        "62": "EEG99",
+        "208": "EEG94",
+        "210": "EEG98",
+        "150": "EEG98_USBC",
+        "151": "EEG98_BLE",
+        "152": "EEG32_BLE",
+        "153": "EEG16_BLE",
+        "148": "EEG32",
+        "192": "CommandRCV",
+        "193": "CommandStatus",
+        "195": "CalibrationInfo",
+        "197": "CalibrationInfo_USBC",
+        "196": "CalibrationInfoPro",
+        "194": "PushButtonMarker",
+        "178": "TriggerIn",
+        "177": "TriggerOut",
+        "199": "VersionInfoPacket"
+      },
+      "caseCount": 124,
+      "reference": "Whitelisted public AST packet classes with NumPy,no Numba JIT/vendor module import;synthetic bytes only",
+      "sourceFiles": [
+        {
+          "path": "src/explorepy/packet.py",
+          "sha256": "1751330653af966c58dcd0b887f3afc8a085dcaf6ac19464d391d445b4c0a78d",
+          "bytes": 28463
+        },
+        {
+          "path": "src/explorepy/parser.py",
+          "sha256": "688a36294cf975270637a619d77f2347759fc99b032a1555e47dab35562fa27d",
+          "bytes": 17772
+        },
+        {
+          "path": "src/explorepy/tools.py",
+          "sha256": "699e812fa6316bbbcb3a50953a0438abdd0879f65d99687eec695b49f5bc95b9",
+          "bytes": 30221
+        },
+        {
+          "path": "src/explorepy/BLEClient.py",
+          "sha256": "1fe7fe586bdd6a82db8447c2d2fbfac57b35dc72146fc921351d1c6087a2feeb",
+          "bytes": 9656
+        },
+        {
+          "path": "src/explorepy/serial_client.py",
+          "sha256": "0837a67a31fb49d34727cfcd6faf12b6c7136bbccb22cef962314e752635f36f",
+          "bytes": 6408
+        },
+        {
+          "path": "src/explorepy/command.py",
+          "sha256": "146277fa246d7f2124c24c6664407f51b2b363a8123e9dcdf1d2c01b798f29e6",
+          "bytes": 9829
+        }
+      ],
+      "vendorPackageImported": false,
+      "physicalHardware": false
+    },
+    "sourceRatePolicy": "Retain raw status exponent and mathematical trunc(16000/2**exponent);do not reproduce upstream NumPy integer overflow sentinel",
+    "scopeLimits": [
+      "Priority1 physical/current firmware/driver/platform/sustained acceptance,last",
+      "Verified firmware grammar for malformed binary-time serializer,separate USB marker port and clock synchronization",
+      "Unspecified reduced/active-channel packet layouts and model-specific rate/control acceptance",
+      "Computed electrode impedance/clinical validation;native mode,tone data and calibration remain accessible",
+      "Device memory enumeration/download and application log/export contracts are separate from provided binary bytes/live frames"
+    ],
+    "remaining": [
+      "Priority1 physical/current firmware/driver/platform/sustained acceptance,last",
+      "Verified firmware grammar for malformed binary-time serializer,separate USB marker port and clock synchronization",
+      "Unspecified reduced/active-channel packet layouts and model-specific rate/control acceptance",
+      "Computed electrode impedance/clinical validation;native mode,tone data and calibration remain accessible",
+      "Device memory enumeration/download and application log/export contracts are separate from provided binary bytes/live frames"
+    ],
+    "nextImplementation": "Priority6 BrainAccess: audit existing LSL route and public direct SDK/BLE/model/status/control contracts;physical acceptance priority1,last",
+    "vendorSdkImported": false,
+    "physicalHardware": false,
+    "commandSourceFacts": {
+      "commit": "e0263d7af468c85e9661d337a82b03a2a1646835",
+      "commandFrames": 346,
+      "nativeControlKinds": 5,
+      "commandBytes": 14,
+      "commandHeaderTimestampBytes": 4,
+      "timestampPolicy": "Exact public int2bytearray first8hex digits,big-endian4bytes;not low32bits/device clock/UTC sync",
+      "sourceFile": {
+        "path": "src/explorepy/command.py",
+        "sha256": "146277fa246d7f2124c24c6664407f51b2b363a8123e9dcdf1d2c01b798f29e6",
+        "bytes": 9829
+      },
+      "excludedBinaryTime": {
+        "declaredPayloadBytes": 40,
+        "actualFrameBytes": 64,
+        "expectedFrameFromDeclaredLength": 44,
+        "parameterBytes": 51,
+        "reason": "Inconsistent public serializer;requires verified firmware length/grammar contract before a native setter."
+      },
+      "statusPolicy": "Public change_setting tests matching opcode but does not interpret status byte;health-codec returns unedited ACK/status and applied:not-established",
+      "channelMask": "Public Explore.set_channels updates SettingsManager virtual mask;no guessed nativeA2 setter",
+      "vendorImported": false,
+      "physicalHardware": false
+    },
+    "increments": [
+      {
+        "step": 1,
+        "summary": "Priority 6 Mentalab direct step 1/3 implemented: one independent JavaScript decoder for all 29 pinned public packet IDs, explicit 4/8-byte device ticks, owned exact raw frames, signed24 ADC/status and full-resolution voltages, motion/quaternion, environment/battery estimate, INFO/version, calibration coefficients, button/trigger and command reply DTOs. Fixed554-byte linear stream parser, constant-trailer-only integrity, no guessed CRC/UTC/loss/clinical/impedance inference or compatibility format. Finite bounded binary recording cursor and passive owned host byte feeds share the same canonical packet representation/common EEG/EMG/ECG/EOG/motion/environment/events/profile handles and .api.connection().read; exact native arrays reused by common projection. Host/source/selection pins, strict snapshots/accessor/shared/detached-buffer rejection, EOF/truncation/busy/abort/deadline/late-open/partial-close and cross-integration shared byte ownership verified. Native metadata isolated from mutable raw responses. Source rounding is not imposed; derived status rate uses mathematical exponent without reproducing NumPy overflow sentinel. 17 new core tests +19 existing LSL regressions +1 authenticated worker HTTP +1 actual browser module-worker +1 actual offline core-only tarball install =39 focused checks pass; 124 source-class reference cases cover all29 IDs/two header widths. No vendor module/SDK imported, no hardware used, no backend/dependency/source recording bundled. Strict core/all public consumers, source reproduction, pointers and package boundaries pass:145 integration folders/194 inert imports/23 selectors/42 native boards;core1904/Node308 package files. Mentalab target remains in progress,1/3: next step2 owned BLE/USB acquisition and explicit safe controls;step3 final source/model/runtime/resource audit. Priority6 remains0/8 complete;physical/account acceptance priority1,last.",
+        "validation": {
+          "newCoreTests": 17,
+          "existingMentalabLslRegressions": 19,
+          "authenticatedWorkerHttp": 1,
+          "actualBrowserModuleWorker": 1,
+          "offlineCoreOnlyInstall": 1,
+          "totalFocusedChecks": 39,
+          "referenceCases": 124,
+          "referencePacketIds": 29,
+          "sourceFactsReproduced": true,
+          "strictCoreBuildAndAllConsumerHints": "passed",
+          "runtimeDependencies": 0,
+          "vendorSdkImported": false,
+          "physicalHardware": false,
+          "inertCoreImports": 194,
+          "integrationFolders": 145,
+          "corePackageFiles": 1904,
+          "nodePackageFiles": 308,
+          "credentialArtifactBoundary": "passed",
+          "fullSuiteRerun": false
+        }
+      },
+      {
+        "step": 2,
+        "summary": "Priority 6 Mentalab direct step 2/3 implemented. Selected fixed-service GATT, authorized0483:5740 Web Serial115200/8N1, and explicit host BLE/USB duplex sources share the independent29-ID decoder and one generic raw/common packet projection. First INFO readiness, optional ongoing id/firmware/board pins, owned continuous O(1) packet/count/byte FIFO and original ADC/status/ticks/mode provenance; no overwrite, reconnection, resampling or fabricated loss/UTC. USB fenced E5/min1000ms drain+100ms quiet/E4 preparation and E5 cleanup report transport writes only, nativeAcquisitionStopped:false. Literal grants expose typed sampling-rate/impedance-mode/test-signal/memory-format/reset tools only; no startup settings or generic opcode dispatcher. Fourteen-byte API2B commands match346 public source vectors including all256 masks and7 rates; ACK192 then status193 plus actual write completion are required. Status semantics/correlation remain uninterpreted, applied:not-established, no retry. Raw replies/signals stay in the acquisition FIFO while receipt snapshots remain independent. Pending writes now use an internal shared byte-owner fence:read-only handles gain no new method, and forced/lying host cleanup cannot release an unsettled writer. Native/common/worker type hints retain exact local grants and selected getters; existing server mappings plus a separate explicit allowlist gate remote commands. Public RTC mismatch is recorded (declared40,actual64,51param bytes); no malformed time setter, guessed nativeA2 virtual-mask or separate marker-port command.18 new native tests +107 related wire/LSL/shared serial/Nonin/Masimo regressions=125 core checks;2 authenticated worker HTTP+2 real browser module-worker workflows+1 actual offline core-only install=130 focused checks pass. Strict core/all consumer hints,346-command/124-packet source reproduction,pointers and package boundaries pass. No vendor SDK/import/backend/dependency or physical hardware used.145 integration folders/194 inert imports/23 selectors/42 boards;core1911/Node308 package files. Mentalab remains in progress2/3;next step3 final source/model/runtime/resource/control audit. Priority6 remains0/8 targets complete;physical/account acceptance priority1,last.",
+        "validation": {
+          "newNativeCoreTests": 18,
+          "relatedCoreRegressions": 107,
+          "totalCoreChecks": 125,
+          "regressionBreakdown": {
+            "mentalabWire": 17,
+            "mentalabLsl": 19,
+            "sharedMasimoNoninSerial": 71
+          },
+          "authenticatedWorkerHttp": 2,
+          "actualBrowserModuleWorkerWorkflows": 2,
+          "offlineCoreOnlyInstall": 1,
+          "totalFocusedChecks": 130,
+          "packetReferenceCases": 124,
+          "commandReferenceFrames": 346,
+          "sourceFactsReproduced": true,
+          "strictCoreBuildAndAllConsumerHints": "passed",
+          "runtimeDependencies": 0,
+          "vendorSdkImported": false,
+          "physicalHardware": false,
+          "inertCoreImports": 194,
+          "integrationFolders": 145,
+          "corePackageFiles": 1911,
+          "nodePackageFiles": 308,
+          "credentialArtifactBoundary": "passed",
+          "fullSuiteRerun": false
+        }
+      },
+      {
+        "step": 3,
+        "summary": "Priority6 Mentalab selected baseline complete3/3 after final source/model/runtime/resource/control audit. Independent29-ID raw decoder,10 named ExG layouts with4/8-byte exact ticks,finite BIN/passive host feeds,selected GATT and0483:5740 USB,typed common/native getters and five explicitly granted controls retain raw ADC/status/calibration/motion/environment/info/events. Fixed live packed-feed microtask starvation by yielding every128 admitted packets,isolated returned ACK/status receipts from retained transaction history,and prevented USB cleanup writes overlapping unresolved host setting/start writes;uncertain stop is forced/unconfirmed and shared ownership stays fenced. No public alias/new format/backend/SDK/dependency introduced. Added method-level setter hints,coverage/remaining-contract matrix and corrected malformed guide tables. Six pinned public source hashes verified;124packet+346command vectors independently reproduced.22native+17wire+19LSL=58focused core checks,2authenticated worker HTTP,2actual browser-worker workflows,1actual core-only offline install and1reproducible resource audit=64focused checks passed;strict build/all consumer hints and package/pointer boundaries pass. Synthetic audit benchmarks20layout/width combinations(40960decodes) and4096live packets with32timer heartbeats,ordered/no-discard delivery,peak1queued packet/3734accounted bytes and clean close;machine-specific,not physical/sustained acceptance. Runtime0dependencies,145folders/194inert imports/23selectors/42boards;core1912/Node308files. Exact reduced-channel,RTC/marker/clock/impedance-computation/memory-transfer contracts and physical/current firmware/driver acceptance remain explicit limits,not invented implementations. Mentalab target implemented within declared scope;priority6 now1/8,next BrainAccess direct/model/API audit. Physical/account acceptance remains priority1,last.",
+        "validation": {
+          "nativeCoreTests": 22,
+          "mentalabWireTests": 17,
+          "mentalabLslTests": 19,
+          "totalCoreChecks": 58,
+          "authenticatedWorkerHttp": 2,
+          "actualBrowserModuleWorkerWorkflows": 2,
+          "offlineCoreOnlyInstall": 1,
+          "syntheticResourceAudit": 1,
+          "totalFocusedChecks": 64,
+          "packetReferenceCases": 124,
+          "commandReferenceFrames": 346,
+          "sourceFactsReproduced": true,
+          "sourceHashesVerified": 6,
+          "strictCoreBuildAndAllConsumerHints": "passed",
+          "runtimeDependencies": 0,
+          "vendorSdkImported": false,
+          "physicalHardware": false,
+          "fullSuiteRerun": false,
+          "integrationFolders": 145,
+          "inertCoreImports": 194,
+          "corePackageFiles": 1912,
+          "nodePackageFiles": 308,
+          "credentialArtifactBoundary": "passed"
+        }
+      }
+    ],
+    "nativeControls": {
+      "grants": [
+        "samplingRate",
+        "impedance",
+        "testSignal",
+        "formatMemory",
+        "resetSettings"
+      ],
+      "receipt": "ordered matching ACK/status plus write completion,applied:not-established",
+      "remote": "explicit host command mapping and separate server command allowlist",
+      "default": "read-only",
+      "startupSettings": false,
+      "implicitRetry": false
+    },
+    "finalAudit": {
+      "report": "packages/health-codec/evidence/audits/mentalab-native-audit.json",
+      "selectedBaseline": "implemented",
+      "modelCertification": false,
+      "physicalAcceptancePriority": 1
+    }
+  }
+}

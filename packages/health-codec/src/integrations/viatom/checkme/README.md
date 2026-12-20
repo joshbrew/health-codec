@@ -7,7 +7,7 @@ Internal modules used by siblings `checkme-le/`,`checkme-pod/` and `checkme-pro/
 - `calendar.ts`: canonical civil record-date parsing/validation without fabricated UTC timestamps.
 - `types.ts`: shared transport-plus-list reader limits.
 
-Reuses parent classic wire/name codecs,shared Viatom link ownership and existing command GATT. File/live layouts remain in device folders. See [LE native](../../../../VIATOM-CHECKME-LE-NATIVE.md),[Pod](../../../../VIATOM-CHECKME-POD.md),[Pro native](../../../../VIATOM-CHECKME-PRO-NATIVE.md) and [parent manifest](../integration.json). No backend/SDK or implicit downloads.
+Reuses parent classic wire/name codecs,shared Viatom link ownership and existing command GATT. File/live layouts remain in device folders. See [LE native](../../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-LE-NATIVE.md),[Pod](../../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-POD.md),[Pro native](../../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-NATIVE.md) and [parent manifest](../integration.json). No backend/SDK or implicit downloads.
 
 - `stream-types.ts`,`stream-codec.ts`:one neutral native43-byte field/framing contract for selected Monitor/Pro streams;family wrappers supply rates/calibration.
 - `stream-native.ts`,`stream-device.ts`:one bounded raw queue/ownership/close engine and typed common projection. Pro is passive only;Monitor retains optional01. No shared file/live multiplexing.

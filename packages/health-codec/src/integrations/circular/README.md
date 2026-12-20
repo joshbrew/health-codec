@@ -2,21 +2,63 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../CIRCULAR.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/CIRCULAR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Observed publisher-scoped Health Connect/HealthKit records**
 
 Common history and changes implemented. Direct ring/raw signals and approved business cloud/export contracts remain gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/wearables/CIRCULAR.md) for the accepted values. Pass the [connection or input settings](../../../docs/wearables/CIRCULAR.md) as `setup`.
+
+`input` uses `CircularOptions { targetUserId, connectionId, bridge, deviceId, provider, originAppIds }`. Use `{ fromTimeMs, toTimeMs }` for `request`.
 
 ~~~js
-import { circularDevice } from "health-codec/local/circular"
+import { createHealthApi } from 'health-codec/api';
+import { circularDevice } from 'health-codec/local/circular';
+
+const sensor = circularDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getSleep(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `circularDevice` |
+| --- | --- |
+| Read once | `getSleep(request)`, `getHeartRate(request)`, `getSteps(request)`, `getOxygenSaturation(request)`, `getRespiration(request)`, `getActivity(request)`, `getHrv(request)`, `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `close`, `availability`, `readAccess`, `requestReadAccess`, `historyPage`, `changesPage`, `history`, `changes` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[Guide](../../../CIRCULAR.md) · [routes](integration.json) · [primary sources](source.json).
+[Guide](../../../docs/wearables/CIRCULAR.md) · [routes](integration.json) · [primary sources](source.json).
 
 `device.ts` is a small source-specific configuration over the same canonical `api/health-store-profile.ts` coordinator as RingConn. `types.ts` controls provider HRV and optional observed temperature types. Full native `.api` remains available;source-app identity never becomes a physical-ring identity.
 
@@ -26,7 +68,7 @@ Phone-store read access and direct business API/SDK are different contracts. No 
 
 ## Circular: selected phone-store history and separate business access
 
-`health-codec/local/circular` supplies a compact,typed Health Connect/HealthKit source profile over the canonical [native-store workflow](../../../HEALTH-HISTORY.md). The exact observed publisher IDs are required. It does not log into a Circular account,open the ring's radio or install a business SDK.
+`health-codec/local/circular` supplies a compact,typed Health Connect/HealthKit source profile over the canonical [native-store workflow](../../../docs/health-services/HEALTH-HISTORY.md). The exact observed publisher IDs are required. It does not log into a Circular account,open the ring's radio or install a business SDK.
 
 ```js
 import { createHealthApi } from 'health-codec/api';
@@ -71,7 +113,7 @@ The official [release notes](https://www.circular-ring.com/release-notes) docume
 
 1. In the official app,enable the available Apple Health or Android Health Connect sharing and allow the categories you want. Let the app finish syncing. Exact screens depend on the installed app/model.
 2. Configure the optional [mobile native host](../../../../health-codec-native/README.md) and only the relevant read permissions. No write/background/extended-history permission or vendor login is introduced by this source profile.
-3. Use a bounded authorized native page and `observeHealthOrigins(page)` to choose an entry's `.origin.appId`. Follow [the source-selection guide](../../../HEALTH-ORIGINS.md);do not guess package aliases or search all history automatically.
+3. Use a bounded authorized native page and `observeHealthOrigins(page)` to choose an entry's `.origin.appId`. Follow [the source-selection guide](../../../docs/api/HEALTH-ORIGINS.md);do not guess package aliases or search all history automatically.
 4. Pass the observed IDs to `circularDevice`. Selection is canonical and immutable;native history/change predicates and every page/cursor keep that scope. The publisher can represent several physical devices or app-entered values. It is not a serial,model or account authentication check.
 
 Missing data does not prove denied access,a missing device or unsupported vendor. Confirm the official app actually wrote the selected native category. A capability acknowledgement confirms the host contract,not a cryptographic attestation.
@@ -124,6 +166,6 @@ Only the selected source profile,shared coordinator,canonical store and common A
 
 ## Validation and remaining gates
 
-Twelve focused Circular checks plus64 affected JavaScript checks cover the shared RingConn/source/store workflows. Strict positive/negative consumers retain exact HRV,sleep,exercise and selected temperature shapes,and reject wrong-provider methods,guessed temperature and invented ECG access. Browser module-worker,authenticated worker-HTTP and isolated offline core-only package proofs are recorded in [the audit](../../../circular-audit.json). Existing native SDK/Capacitor evidence remains separately scoped;this change adds no native serializer or platform claim.
+Twelve focused Circular checks plus64 affected JavaScript checks cover the shared RingConn/source/store workflows. Strict positive/negative consumers retain exact HRV,sleep,exercise and selected temperature shapes,and reject wrong-provider methods,guessed temperature and invented ECG access. Browser module-worker,authenticated worker-HTTP and isolated offline core-only package proofs are recorded in [the audit](../../../evidence/audits/circular-audit.json). Existing native SDK/Capacitor evidence remains separately scoped;this change adds no native serializer or platform claim.
 
 Direct API/SDK access still needs approved authentication,subject consent,schemas,paging/refresh/rate limits and test entitlement. A production CSV reader needs versioned columns/units/time zones or an authorized representative export. No sample-dashboard display is treated as the production export specification. Direct BLE/control and ECG/PPG contracts remain unimplemented. Real ring/model/region/app-version acceptance and Apple compilation stay priority1,last.

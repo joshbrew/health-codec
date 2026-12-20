@@ -5,7 +5,7 @@ const core = new URL("../", import.meta.url),
   root = new URL("../../../", import.meta.url),
   read = async (p, b = core) =>
     JSON.parse(await readFile(new URL(p, b), "utf8"));
-const a = await read("interson-step1-audit.json"),
+const a = await read("evidence/audits/interson-step1-audit.json"),
   s = await read("src/integrations/interson/source.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   m = await read("src/integrations/interson/integration.json"),
@@ -64,7 +64,7 @@ else {
   assert.ok(current.completedSteps > 1);
   assert.equal(
     current.sourceAudit,
-    "packages/health-codec/interson-step1-audit.json",
+    "packages/health-codec/evidence/audits/interson-step1-audit.json",
   );
 }
 for (const name of [

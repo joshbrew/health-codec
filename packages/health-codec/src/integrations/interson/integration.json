@@ -3,7 +3,7 @@
   "id": "interson",
   "name": "Interson RF snapshots,owned common source and optional OpenIGTLink receive",
   "kind": "integration",
-  "guide": "../../../INTERSON.md",
+  "guide": "../../../docs/imaging/INTERSON.md",
   "routes": [
     {
       "kind": "codec",
@@ -75,12 +75,16 @@
     {
       "name": "intersonRfDevice",
       "source": "device.ts",
-      "import": "health-codec/local/interson"
+      "import": "health-codec/local/interson",
+      "example": {"args": ["input"], "start": "setup", "read": "getImaging()"},
+      "usage": {"inputs":{"input":"IntersonRfDeviceOptions { format }"},"reads":["getImaging()","getEvents()","getProfile()"],"streams":["imaging","events","profile"],"api":["connection","stats"],"connection":["read","stats","close"]}
     },
     {
       "name": "intersonOpenIgtLinkDevice",
       "source": "../../../../health-codec-node/src/integrations/interson/client.mjs",
-      "import": "health-codec-node/interson"
+      "import": "health-codec-node/interson",
+      "example": {"args": ["options"], "start": "{}", "read": "getImaging()"},
+      "usage": {"inputs":{"options":"IntersonOpenIgtLinkDeviceOptions { format, port, deviceName, host }"},"reads":["getImaging()","getEvents()","getProfile()"],"streams":["imaging","events","profile"],"api":["connection","stats"],"connection":["read","stats","close"]}
     }
   ]
 }

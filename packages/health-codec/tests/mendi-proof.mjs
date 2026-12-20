@@ -22,12 +22,12 @@ assert.match(
   /MIT License/,
 );
 assert.match(
-  await readFile(new URL("../../MENDI.md", entry), "utf8"),
+  await readFile(new URL("../../docs/optical/MENDI.md", entry), "utf8"),
   /six-message codec/,
 );
 assert.equal(
   JSON.parse(
-    await readFile(new URL("../../mendi-step1-audit.json", entry), "utf8"),
+    await readFile(new URL("../../evidence/audits/mendi-step1-audit.json", entry), "utf8"),
   ).contract.fieldDeclarations,
   33,
 );

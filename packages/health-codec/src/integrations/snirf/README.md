@@ -2,22 +2,88 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#streams-and-recordings) · [Guide](../../../SNIRF.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#streams-and-recordings) · [Guide](../../../docs/files/SNIRF.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Standard SNIRF1.0/1.1 files, scoped owner and optional HDF5 worker**
 
 Actual HDF5 worker plus typed raw/finite API checked. Producer/vendor files and physical instrument acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+For the Node HDF5 file worker install h5wasm@0.10.3.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/files/SNIRF.md) for the accepted values. Pass the [connection or input settings](../../../docs/files/SNIRF.md) as `setup`.
+
+`options` uses `SnirfDeviceOptions`.
 
 ~~~js
-import { snirfDevice } from "health-codec/files/snirf"
+import { createHealthApi } from 'health-codec/api';
+import { snirfDevice } from 'health-codec/files/snirf';
+
+const sensor = snirfDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getNirs();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `snirfDevice` |
+| --- | --- |
+| Read once | `getNirs()` |
+| Stream names | `nirs` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
 [integration.json](integration.json) lists file/common API routes.
-[../../../SNIRF.md](../../../SNIRF.md) documents exact subjects/series, native
+[../../../SNIRF.md](../../../docs/files/SNIRF.md) documents exact subjects/series, native
 data, clocks, limits, browser backends and Node worker setup.
 
 [reader.ts](reader.ts) owns independent SNIRF semantics and bounded reads;
@@ -35,7 +101,7 @@ Node file worker or the host's browser worker. Vendor-file acceptance is pending
 `health-codec/files/snirf` reads the stable SNIRF 1.0/1.1 hierarchy through an
 owned random-access HDF5 backend. `health-codec-node/snirf` supplies a ready-made
 file worker using the optional `h5wasm` peer. This extends the [live NIRS
-integration](../../../NIRS.md) with saved optical sessions, auxiliary sensors, stimulus
+integration](../../../docs/optical/NIRS.md) with saved optical sessions, auxiliary sensors, stimulus
 logs and native extension data. It does not imply live access to every vendor
 that exports this format.
 
@@ -82,7 +148,7 @@ and imports do no file I/O; setup opens/indexes the recording.
 
 ## Native tools and output shapes
 
-For subject-group isolation, `scopeSnirfRecording(recording,{subject,expected:{subjectId,metaDataTags}})` checks exact native identity and optional string tags,then returns the same native interface with a selected-subject manifest and method/path allowlist. Failure closes its owned recording;cleanup failure surfaces `backend`. `validateSnirfSelection` snapshots bounded host pins before opening. This optional shared scope also powers the [OBELAB recording route](../../../OBELAB-SNIRF.md);ordinary unscoped SNIRF behavior is unchanged. The host must authorize the recording and map native SubjectID to its permitted user.
+For subject-group isolation, `scopeSnirfRecording(recording,{subject,expected:{subjectId,metaDataTags}})` checks exact native identity and optional string tags,then returns the same native interface with a selected-subject manifest and method/path allowlist. Failure closes its owned recording;cleanup failure surfaces `backend`. `validateSnirfSelection` snapshots bounded host pins before opening. This optional shared scope also powers the [OBELAB recording route](../../../docs/optical/OBELAB-SNIRF.md);ordinary unscoped SNIRF behavior is unchanged. The host must authorize the recording and map native SubjectID to its permitted user.
 
 `head.api.connection()` exposes the complete typed `SnirfRecording`. Standalone
 use is available through `await openSnirfFile({ path })` from the Node entry.
@@ -213,7 +279,7 @@ other version strings require `allowUnknownVersion: true`. Development
 with that version opt-in; raw dataset access remains available. Active file
 mutation/SWMR and writing are separate, unimplemented workflows.
 
-Use the existing [device server](../../../SERVER.md) to expose a host-authorized
+Use the existing [device server](../../../docs/api/SERVER.md) to expose a host-authorized
 registration with its file setup supplied by the host. Browser/HTTP/socket
 clients can then use the same `getNirs` and finite stream calls. Do not expose
 arbitrary remote filesystem paths as setup. Native auxiliary/event controls
@@ -229,7 +295,7 @@ extensions, cancellation, bounds, link/cycle rejection and worker cleanup.
 Physical vendor exports, clinical acceptance and browser WORKERFS validation
 remain pending. The full package test suite was not rerun for this increment.
 
-See [snirf-coverage.json](../../../snirf-coverage.json) for revisions/hashes and explicit
+See [snirf-coverage.json](../../../evidence/coverage/snirf-coverage.json) for revisions/hashes and explicit
 remaining work. The format route can serve NIRx, Artinis, Kernel, Cortivision,
 Gowerlabs, OBELAB and other exporters **when their actual files conform**;
 no vendor file/model has been accepted solely because its manufacturer lists

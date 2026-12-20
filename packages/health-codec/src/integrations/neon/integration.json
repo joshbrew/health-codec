@@ -3,7 +3,7 @@
   "id": "neon",
   "name": "Pupil Labs Neon",
   "kind": "integration",
-  "guide": "../../../NEON.md",
+  "guide": "../../../docs/motion/NEON.md",
   "routes": [
     {
       "kind": "native",
@@ -51,7 +51,9 @@
     {
       "name": "neonDevice",
       "source": "device.ts",
-      "import": "health-codec/local/neon"
+      "import": "health-codec/local/neon",
+      "example": {"args": ["mapping", "options"], "start": "setup"},
+      "usage": {"inputs":{"options":"{ expectedDeviceId, origin }"},"streams":"selected","commands":["sendEvent(input)"],"api":["connection","bufferStats"],"connection":["start","stop","close"],"reads":"selected"}
     }
   ]
 }

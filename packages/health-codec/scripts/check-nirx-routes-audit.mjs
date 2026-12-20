@@ -4,7 +4,7 @@ const core = new URL("../", import.meta.url),
   root = new URL("../../../", import.meta.url);
 const json = async (path, base = root) =>
   JSON.parse(await readFile(new URL(path, base), "utf8"));
-const a = await json("nirx-step2-audit.json", core),
+const a = await json("evidence/audits/nirx-step2-audit.json", core),
   b = await json("docs/health-codec-integration-backlog.json");
 assert.equal(a.completedSteps, 2);
 assert.equal(a.totalSteps, 3);
@@ -95,11 +95,11 @@ const pkg = await json("package.json", core),
 for (const entry of ["./local/nirx", "./files/nirx"])
   assert.ok(pkg.exports[entry]);
 for (const entry of ["./nirx", "./nirx/snirf"]) assert.ok(node.exports[entry]);
-assert.ok(pkg.files.includes("nirx-step2-audit.json"));
+assert.ok(pkg.files.includes("evidence/audits/nirx-step2-audit.json"));
 assert.deepEqual(pkg.dependencies ?? {}, {});
-const guide = await readFile(new URL("NIRX.md", core), "utf8");
+const guide = await readFile(new URL("docs/optical/NIRX.md", core), "utf8");
 for (const text of [
-  "nirx-step2-audit.json",
+  "evidence/audits/nirx-step2-audit.json",
   "nirxGatewayDevice",
   "health-codec-node/nirx/snirf",
   "SubjectID",

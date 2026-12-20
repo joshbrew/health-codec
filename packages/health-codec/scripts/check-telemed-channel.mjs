@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, b = core) =>
     JSON.parse(await readFile(new URL(p, b), "utf8"));
-const a = await read("telemed-channel-audit.json"),
+const a = await read("evidence/audits/telemed-channel-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   s = await read("src/integrations/telemed/source.json"),
   m = await read("src/integrations/telemed/integration.json"),
@@ -73,7 +73,7 @@ else {
   assert.ok(current.completedSteps > a.completedSteps);
   assert.equal(
     current.sourceAudit,
-    "packages/health-codec/telemed-channel-audit.json",
+    "packages/health-codec/evidence/audits/telemed-channel-audit.json",
   );
   assert.deepEqual(current.validation, a.validation);
   assert.deepEqual(current.contract, a.contract);

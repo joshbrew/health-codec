@@ -2,22 +2,36 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../CRONOMETER.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../docs/health-services/CRONOMETER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **User-authorized CSV/recipe JSON imports**
 
 Bounded staged import implemented. Partner cloud approval and actual export acceptance pending.
 
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Run the import or sync job
+
+Use createCronometerImportClient with awaited onBatch/authorization and publish only after complete; cloud access is approval-gated.
+
+[Requirements and supported operations](../../../docs/health-services/CRONOMETER.md)
+
 Entry points · `health-codec/files/cronometer`
 
 <!-- end overview -->
 
-Integration ID: `cronometer`. [Full guide](../../../CRONOMETER.md). [Machine-readable routes](integration.json).
+Integration ID: `cronometer`. [Full guide](../../../docs/health-services/CRONOMETER.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | file | implemented | [cronometer-worker.ts](files/cronometer-worker.ts), [cronometer.ts](files/cronometer.ts) | `health-codec/files/cronometer` |
-| cloud | approval-required | [GATED-INTEGRATIONS.md](../../../GATED-INTEGRATIONS.md) | Approval required |
+| cloud | approval-required | [GATED-INTEGRATIONS.md](../../../docs/reference/GATED-INTEGRATIONS.md) | Approval required |
 
 File reader implemented; cloud requires approved access.
 
@@ -27,7 +41,7 @@ Imports remain inert. Real account access, hardware support and validation limit
 
 ## Cronometer: exports now, partner API gated
 
-Independent, dependency-free local readers are implemented in `health-codec/files/cronometer`, with optional browser/Node worker processing in `health-codec/files/cronometer-worker`. This increment does **not** claim an implemented Cronometer cloud provider. Reviewed 2026-10-21; see [coverage/access audit](../../../cronometer-coverage.json).
+Independent, dependency-free local readers are implemented in `health-codec/files/cronometer`, with optional browser/Node worker processing in `health-codec/files/cronometer-worker`. This increment does **not** claim an implemented Cronometer cloud provider. Reviewed 2026-10-21; see [coverage/access audit](../../../evidence/coverage/cronometer-coverage.json).
 
 ## Current access audit
 

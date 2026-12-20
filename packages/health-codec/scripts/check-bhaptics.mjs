@@ -44,7 +44,7 @@ if (process.argv.includes("--bundles")) {
     );
   console.log(JSON.stringify(result));
 } else {
-  const a = await read("packages/health-codec/bhaptics-audit.json");
+  const a = await read("packages/health-codec/evidence/audits/bhaptics-audit.json");
   assert.equal(a.status, "source-implemented");
   assert.equal(a.validation.focusedTests, 30);
   assert.equal(a.validation.vendorDeclarationCompatibility, true);

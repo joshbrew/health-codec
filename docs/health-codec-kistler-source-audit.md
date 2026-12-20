@@ -1,8 +1,8 @@
 # Kistler: selected baseline3/3 complete
 
 The selected observed DAT/native/common/readonly-worker/HTTP baseline has
-completed its final source/model/resource audit. [Final scope](../packages/health-codec/KISTLER-AUDIT.md)
-and [38-test evidence](../packages/health-codec/kistler-final-audit.json) record
+completed its final source/model/resource audit. [Final scope](../packages/health-codec/docs/motion/KISTLER-AUDIT.md)
+and [38-test evidence](../packages/health-codec/evidence/audits/kistler-final-audit.json) record
 fixed-slot connector identity,4096structural batches,8192synthetic worker rows,
 raw hashes,actual-exit abort/reopen and remaining COM/Ethernet/export/calibration/
 server-supervision contracts. Overall Kistler remains partial/contract-gated.
@@ -13,13 +13,13 @@ Historical source and route notes follow.
 # Kistler: selected step2/3 complete
 
 Priority8/Kistler now has an independent bounded observed single-device DAT
-reader. [Exact workflow and native I/O](../packages/health-codec/KISTLER.md) and
-[step1 evidence](../packages/health-codec/kistler-step1-audit.json) cover13focused
+reader. [Exact workflow and native I/O](../packages/health-codec/docs/motion/KISTLER.md) and
+[step1 evidence](../packages/health-codec/evidence/audits/kistler-step1-audit.json) cover13focused
 tests,strict hints,500original rows/4000values,full typed native/raw headers,
 independent stdlib reference,actual browser worker and isolated package.
 Common/native and optional readonly Node worker/HTTP routes are implemented;
-[step2 workflow](../packages/health-codec/KISTLER-ROUTES.md) and
-[33-test evidence](../packages/health-codec/kistler-step2-audit.json) cover planar
+[step2 workflow](../packages/health-codec/docs/motion/KISTLER-ROUTES.md) and
+[33-test evidence](../packages/health-codec/evidence/audits/kistler-step2-audit.json) cover planar
 shared arrays,ranges,host-fixed setup and actual worker/server cleanup. Final audit is step3. Overall direct SDK/current exporter
 coverage remains partial;physical acceptance is priority1,last.
 

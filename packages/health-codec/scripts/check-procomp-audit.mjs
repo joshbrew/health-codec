@@ -8,7 +8,7 @@ const core = new URL("../", import.meta.url),
   workspace = new URL("../../", core);
 const read = async (base, path) =>
   JSON.parse(await readFile(new URL(path, base), "utf8"));
-const audit = await read(core, "procomp-step1-audit.json"),
+const audit = await read(core, "evidence/audits/procomp-step1-audit.json"),
   pkg = await read(core, "package.json"),
   manifest = await read(core, "src/integrations/procomp/integration.json"),
   catalog = await read(core, "integration-catalog.json");
@@ -77,7 +77,7 @@ if (process.argv.includes("--sources")) {
   assert.equal(hashed, 5);
 }
 let mirrors = 0;
-const step2 = await read(core, "procomp-step2-audit.json"),
+const step2 = await read(core, "evidence/audits/procomp-step2-audit.json"),
   nodeRoot = new URL("../health-codec-node/", core),
   nodePackage = await read(nodeRoot, "package.json"),
   nodeEntry = nodePackage.exports["./procomp/biograph"];
@@ -114,8 +114,8 @@ for (const key of [
 assert.equal(proof.unicode, "Participant: Zoë 東京");
 for (const path of step2.implementationRefs)
   assert.ok((await stat(new URL(path, workspace))).isFile(), path);
-const final = await read(core, "procomp-final-audit.json"),
-  contract = await read(core, "procomp-native-contract.json");
+const final = await read(core, "evidence/audits/procomp-final-audit.json"),
+  contract = await read(core, "evidence/reports/procomp-native-contract.json");
 assert.equal(
   final.status,
   "selected-export-baseline-complete-live-access-gated",

@@ -2,35 +2,105 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../NOVEL.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/NOVEL.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **pedar/loadsol exports plus explicit embd-to-Phidget composition**
 
 Native file/common and synthetic composition checked. Direct Novel digital protocol and physical calibration acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`profile` uses `NovelProfile`. `input` uses `NovelDeviceOptions { source }`.
 
 ~~~js
-import { novelAsciiDevice } from "health-codec/local/novel"
+import { createHealthApi } from 'health-codec/api';
+import { novelAsciiDevice } from 'health-codec/local/novel';
+
+const sensor = novelAsciiDevice(profile, mapping, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `novelAsciiDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
 Owned code for pedar99+99 kPa ASC and explicitly declared loadsol iOS ASCII sensor/time columns. The public `health-codec/local/novel` entry works in browser/Node without a vendor runtime. Device factories are inert until setup opens a granted file input.
 
-See [../../../NOVEL.md](../../../NOVEL.md) for expected native output types,clock separation,units,bounds,stream/worker/server examples and remaining vendor access. [integration.json](integration.json) points to the file/common/protocol implementation and shared bounded reader. Live Bluetooth/Wi-Fi/USB and current gated SDK access are not implemented by these recorded-export routes.
+See [../../../NOVEL.md](../../../docs/motion/NOVEL.md) for expected native output types,clock separation,units,bounds,stream/worker/server examples and remaining vendor access. [integration.json](integration.json) points to the file/common/protocol implementation and shared bounded reader. Live Bluetooth/Wi-Fi/USB and current gated SDK access are not implemented by these recorded-export routes.
 
-[NOVEL-LIVE.md](../../../NOVEL-LIVE.md) records digital contract gates and a tested
+[NOVEL-LIVE.md](../../../docs/motion/NOVEL-LIVE.md) records digital contract gates and a tested
 embd analog application recipe through the canonical Phidget factory.
 The manifest points to that recipe/shared owner;no Novel radio decoder is added.
 
 <!-- generated driver guide -->
 
-[Current live-access review and embd analog composition](../../../NOVEL-LIVE.md). Direct Novel digital interfaces remain contract-gated;the recorded-file implementation below is unchanged.
+[Current live-access review and embd analog composition](../../../docs/motion/NOVEL-LIVE.md). Direct Novel digital interfaces remain contract-gated;the recorded-file implementation below is unchanged.
 
 # Novel pedar and loadsol recorded exports
 
-Import `health-codec/local/novel`. This independent browser/Node implementation reads two explicitly selected export profiles and exposes the existing common device API. It adds no vendor runtime, native backend or download. [Coverage](../../../novel-coverage.json) and the [owned folder](../../../src/integrations/novel/README.md) record the implemented boundaries.
+Import `health-codec/local/novel`. This independent browser/Node implementation reads two explicitly selected export profiles and exposes the existing common device API. It adds no vendor runtime, native backend or download. [Coverage](../../../evidence/coverage/novel-coverage.json) and the [owned folder](README.md) record the implemented boundaries.
 
 | Profile | Checked input | Common getters |
 | --- | --- | --- |

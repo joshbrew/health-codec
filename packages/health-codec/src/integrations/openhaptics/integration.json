@@ -3,7 +3,7 @@
   "id": "openhaptics",
   "name": "OpenHaptics selected monitoring4/4",
   "kind": "integration",
-  "guide": "../../../OPENHAPTICS-SERVER.md",
+  "guide": "../../../docs/haptics/OPENHAPTICS-SERVER.md",
   "routes": [
     {
       "kind": "native",
@@ -91,7 +91,9 @@
     {
       "name": "openHapticsDevice",
       "source": "../../../../health-codec-node/src/integrations/openhaptics/device.mjs",
-      "import": "health-codec-node/openhaptics/device"
+      "import": "health-codec-node/openhaptics/device",
+      "example": {"args": ["options"], "start": "setup", "read": "getActivity()"},
+      "usage": {"inputs":{"options":"OpenHapticsDeviceOptions { pythonExecutable, bridgeLibraryPath, libraryPath, profile, selection, mode }"},"reads":["getForce()","getTorque()","getActivity()","getProfile()"],"streams":["activity","force","torque"],"commands":["status"],"api":["connection","stats"],"connection":["metadata","read","readBatch","close","stats"]}
     }
   ]
 }

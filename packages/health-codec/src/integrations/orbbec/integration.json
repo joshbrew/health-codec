@@ -3,7 +3,7 @@
   "id": "orbbec",
   "name": "Orbbec SDK depth and IMU sensors",
   "kind": "integration",
-  "guide": "../../../ORBBEC.md",
+  "guide": "../../../docs/motion/ORBBEC.md",
   "routes": [
     {
       "kind": "codec",
@@ -61,12 +61,16 @@
     {
       "name": "orbbecSourceDevice",
       "source": "device.ts",
-      "import": "health-codec/local/orbbec"
+      "import": "health-codec/local/orbbec",
+      "example": {"args": ["options"], "start": "{}", "read": "getEvents()"},
+      "usage": {"inputs":{"options":"{ source, serial, streams }"},"reads":["getImaging()","getVideo()","getAccelerometer()","getGyroscope()","getEvents()","getProfile()"],"streams":["imaging","video","accelerometer","gyroscope","events","profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
     },
     {
       "name": "orbbecDevice",
       "source": "../../../../health-codec-node/src/integrations/orbbec/client.mjs",
-      "import": "health-codec-node/orbbec"
+      "import": "health-codec-node/orbbec",
+      "example": {"args": ["options"], "start": "{}", "read": "getEvents()"},
+      "usage": {"inputs":{"options":"{ pythonExecutable, sdk, source, serial, streams }"},"reads":["getImaging()","getVideo()","getAccelerometer()","getGyroscope()","getEvents()","getProfile()"],"streams":["imaging","video","accelerometer","gyroscope","events","profile"],"api":["connection","stats"],"connection":["listProperties","getProperty","setProperty","getDeviceState","playbackStatus","playbackPause","playbackResume","playbackSetRate","recordingPause","recordingResume","stats","close","metadata","read"]}
     }
   ]
 }

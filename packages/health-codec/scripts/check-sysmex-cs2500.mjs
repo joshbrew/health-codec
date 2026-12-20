@@ -5,7 +5,7 @@ const root = new URL("../", import.meta.url),
   workspace = new URL("../../../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("sysmex-cs2500-audit.json"),
+const a = await read("evidence/audits/sysmex-cs2500-audit.json"),
   s = await read("src/integrations/sysmex-cs2500/fields.json"),
   m = await read("src/integrations/sysmex-cs2500/integration.json"),
   p = await read("package.json"),
@@ -83,13 +83,13 @@ if (w.completedSteps === 1) {
   assert.equal(m.access.kind, "decoder");
   assert.deepEqual(m.commonHandles, []);
 } else {
-  assert.equal(w.sourceAudit, "packages/health-codec/sysmex-cs2500-audit.json");
+  assert.equal(w.sourceAudit, "packages/health-codec/evidence/audits/sysmex-cs2500-audit.json");
   assert.equal(m.commonHandles[0].name, "sysmexCs2500Device");
 }
 assert.ok(p.exports["./clinical/sysmex-cs2500"]);
 assert.deepEqual(p.dependencies ?? {}, {});
 assert.deepEqual(p.optionalDependencies ?? {}, {});
-for (const f of ["SYSMEX-CS2500.md", "sysmex-cs2500-audit.json"])
+for (const f of ["docs/clinical/SYSMEX-CS2500.md", "evidence/audits/sysmex-cs2500-audit.json"])
   assert.ok(p.files.includes(f));
 for (const f of [
   "dist/clinical/sysmex-cs2500.js",

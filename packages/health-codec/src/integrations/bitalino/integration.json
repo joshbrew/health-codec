@@ -3,7 +3,7 @@
   "id": "bitalino",
   "name": "BITalino",
   "kind": "integration",
-  "guide": "../../../BITALINO.md",
+  "guide": "../../../docs/biofeedback/BITALINO.md",
   "routes": [
     {
       "kind": "serial",
@@ -36,7 +36,9 @@
     {
       "name": "bitalinoDevice",
       "source": "device.ts",
-      "import": "health-codec/local/bitalino"
+      "import": "health-codec/local/bitalino",
+      "example": {"args": ["model", "mapping", "options"], "start": "setup"},
+      "usage": {"inputs":{"model":"BitalinoModel","options":"{ sampleRateHz }"},"streams":"selected","api":["connection","stats"],"connection":["read","version","setBatteryThreshold","close","setDigitalOutputs"],"reads":"selected"}
     }
   ]
 }

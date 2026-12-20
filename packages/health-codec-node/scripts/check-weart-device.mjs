@@ -9,7 +9,7 @@ if (process.argv.includes('--tests')) {
   if (process.env.HEALTH_CODEC_WEART_DEVICE_TEST_EVIDENCE) await writeFile(process.env.HEALTH_CODEC_WEART_DEVICE_TEST_EVIDENCE, JSON.stringify(evidence, null, 2) + '\n');
   console.log(JSON.stringify(evidence));
 } else {
-  const a = JSON.parse(await readFile(new URL('packages/health-codec/weart-protocol-audit.json', root), 'utf8'));
+  const a = JSON.parse(await readFile(new URL('packages/health-codec/evidence/audits/weart-protocol-audit.json', root), 'utf8'));
   assert.equal(a.activeStep, null);assert.equal(a.commonReadsComplete, true);assert.equal(a.controlsImplemented, true);assert.equal(a.deviceBaselineComplete, true);
   assert.equal(a.validation.commonReads.tests.focusedTests, 29);assert.equal(a.validation.commonReads.installed.proof.selectedCommonWorkflow, true);
   assert.equal(a.validation.commonReads.installed.strictInstalledDeclarations, true);assert.equal(a.validation.commonFactoryBindings, 324);

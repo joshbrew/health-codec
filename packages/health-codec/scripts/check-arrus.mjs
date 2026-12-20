@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 const root = new URL("../", import.meta.url),
   hash = (b) => createHash("sha256").update(b).digest("hex"),
-  e = JSON.parse(await readFile(new URL("arrus-coverage.json", root), "utf8"));
+  e = JSON.parse(await readFile(new URL("evidence/coverage/arrus-coverage.json", root), "utf8"));
 assert.equal(e.sourceAudit.commit, "09799e6bd2155e4d1c6e44e7db51bc974f5772f8");
 assert.equal(e.sourceAudit.files.length, 10);
 for (const f of e.sourceAudit.files) {

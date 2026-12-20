@@ -2,7 +2,7 @@
 
 Selected independent SDK1.3.9 plaintext AirBP sensor route. Public entry: `health-codec/local/viatom/airbp`; aggregate re-export: `health-codec/local/viatom`.
 
-See [complete API,layouts and workflow](../../../../VIATOM-AIRBP.md), parent [integration.json](../integration.json) and [remaining vendor queue](../../../../VIATOM-SUPPORT.md). The shared UUID does not make AirBP a BP2 payload/framing alias.
+See [complete API,layouts and workflow](../../../../docs/home-health/viatom/blood-pressure/VIATOM-AIRBP.md), parent [integration.json](../integration.json) and [remaining vendor queue](../../../../docs/home-health/viatom/VIATOM-SUPPORT.md). The shared UUID does not make AirBP a BP2 payload/framing alias.
 
 - `types.ts`: complete native outputs, explicit identity pins, pressure/state/result discriminants, units/clocks and bounded options.
 - `codec.ts`: strict A5/00/31-bit-length decoder, canonical shared CRC8, read-only00/E1/E4 encoder and native INFO/config/battery/live fields.

@@ -28,7 +28,7 @@ const https = (value: string, loopback = false) => {
   if (url.username || url.password || url.hash || url.protocol !== 'https:' && !(loopback && url.protocol === 'http:' && ['127.0.0.1','[::1]'].includes(url.hostname))) throw new CloudError('invalid-input'); return url.href;
 };
 
-// Scope assignments beyond the eight legacy scopes are audited in OURA.md. Oura enforces access on every request.
+// Scope assignments beyond the eight legacy scopes are audited in docs/wearables/OURA.md. Oura enforces access on every request.
 const definitions = [
   ['daily-activity','daily_activity','daily','date'], ['daily-cardiovascular-age','daily_cardiovascular_age','heart_health','date'],
   ['daily-readiness','daily_readiness','daily','date'], ['daily-resilience','daily_resilience','daily','date'],

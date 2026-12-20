@@ -2,34 +2,159 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../TELEMED.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/TELEMED.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **CH0001 channel-RF and selected RF/IQ recordings plus native-wrapper inspection**
 
 Independent file/common/Node inspection baseline checked. Live DLL/COM/Android acquisition requires a separate approved implementation and physical acceptance.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/imaging/TELEMED.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/TELEMED.md) as `setup`.
+
+`input` uses `TelemedChannelDeviceOptions`.
 
 ~~~js
-import { telemedChannelDevice } from "health-codec/files/telemed"
-import { telemedRfDevice } from "health-codec/files/telemed"
+import { createHealthApi } from 'health-codec/api';
+import { telemedChannelDevice } from 'health-codec/files/telemed';
+
+const sensor = telemedChannelDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `telemedChannelDevice` |
+| --- | --- |
+| Read once | `getImaging()`, `getProfile()` |
+| Stream names | `imaging`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `readFrame`, `seek`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>telemedRfDevice · health-codec/files/telemed</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/imaging/TELEMED.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/TELEMED.md) as `setup`.
+
+`input` uses `TelemedRfDeviceOptions`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { telemedRfDevice } from 'health-codec/files/telemed';
+
+const sensor = telemedRfDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `telemedRfDevice` |
+| --- | --- |
+| Read once | `getImaging()`, `getProfile()` |
+| Stream names | `imaging`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `readFrame`, `seek`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
 <img src="../../../assets/icons/serial.svg" width="28" height="28" alt="Native channel-RF recording protocol">
 
-[Guide](../../../TELEMED.md) · [manifest](integration.json) · [source/version pins](source.json) · [provenance](NOTICE.md).
+[Guide](../../../docs/imaging/TELEMED.md) · [manifest](integration.json) · [source/version pins](source.json) · [provenance](NOTICE.md).
 
 **Selected recording/inspection baseline3/3 complete;overall partial:** CH0001 native channel-RF recordings. `channel-types.ts` owns complete expected metadata/recording/getter shapes, `channel-codec.ts` owns exact native byte layout/bounds, `channel-reader.ts` owns lazy range access and the shared owned-file lifecycle, and `channel-device.ts` supplies familiar imaging/profile getters and finite streams. All raw tables/scalars, complete metadata bytes and signed16 payloads remain accessible;no source clock is invented.
 
-[Beamformed RF/IQ](../../../TELEMED-RF.md) is implemented separately by `rf-types.ts`, `rf-codec.ts`, `rf-reader.ts` and `rf-device.ts`; `file-input.ts` shares exact range/endian checks with the channel route. Per-frame native headers, planar I/Q, unsigned row times and exact byte EOF remain intact. [RF pins](rf-source.json) supplement the immutable channel/source manifest. [Native-wrapper workflow/inspection/final audit](../../../TELEMED-NATIVE-AUDIT.md) is complete;live native access remains unimplemented. The optional Node inspector verifies bounded PE/export/hash metadata without loading a DLL. Public research DLL wrappers,Windows COM,Android UsgfwA,Echo Wave automation and B-to-Lines are separate version/dependency/workflow boundaries. Full SDK access remains under the manufacturer's NDA/password terms. No scanner,COM/DLL,GUI,installer or external source code is opened by this entry.
+[Beamformed RF/IQ](../../../docs/imaging/TELEMED-RF.md) is implemented separately by `rf-types.ts`, `rf-codec.ts`, `rf-reader.ts` and `rf-device.ts`; `file-input.ts` shares exact range/endian checks with the channel route. Per-frame native headers, planar I/Q, unsigned row times and exact byte EOF remain intact. [RF pins](rf-source.json) supplement the immutable channel/source manifest. [Native-wrapper workflow/inspection/final audit](../../../docs/imaging/TELEMED-NATIVE-AUDIT.md) is complete;live native access remains unimplemented. The optional Node inspector verifies bounded PE/export/hash metadata without loading a DLL. Public research DLL wrappers,Windows COM,Android UsgfwA,Echo Wave automation and B-to-Lines are separate version/dependency/workflow boundaries. Full SDK access remains under the manufacturer's NDA/password terms. No scanner,COM/DLL,GUI,installer or external source code is opened by this entry.
 
 <!-- generated driver guide -->
 
 ## TELEMED channel-RF files and separate SDK routes
 
-**Priority 9 / ultrasound / TELEMED: selected recording/inspection baseline 3/3 complete; overall partial.** The channel route in `health-codec/files/telemed` reads native `CH0001` channel-RF recordings with their complete header, geometry/channel/pulse tables and signed16 sample payloads. It is independent browser JavaScript with no SDK, DLL, COM, MATLAB, Python or GPU runtime. [Owned folder](../../../src/integrations/telemed/README.md) · [source/version pins](../../../src/integrations/telemed/source.json) · [step1 audit](../../../telemed-channel-audit.json) · [candidate queue](../../../ULTRASOUND.md).
+**Priority 9 / ultrasound / TELEMED: selected recording/inspection baseline 3/3 complete; overall partial.** The channel route in `health-codec/files/telemed` reads native `CH0001` channel-RF recordings with their complete header, geometry/channel/pulse tables and signed16 sample payloads. It is independent browser JavaScript with no SDK, DLL, COM, MATLAB, Python or GPU runtime. [Owned folder](README.md) · [source/version pins](source.json) · [step1 audit](../../../evidence/audits/telemed-channel-audit.json) · [candidate queue](../../../docs/imaging/ULTRASOUND.md).
 
 ```js
 import { openTelemedChannel } from 'health-codec/files/telemed';
@@ -46,9 +171,9 @@ await recording.close();
 
 `selectedFile` is an explicit Blob/File, Uint8Array or structural `BinaryFileSource`; a path, URL or scanner identifier is never inferred. Blob/custom range sources read the54-byte prefix and the remaining bounded metadata during setup, then exactly one payload per demand. Array input is snapshotted once after its file size is checked; use Blob/range input for large recordings. No decoded recording, playback timer, background poller or frame history is created.
 
-[Beamformed RF/IQ recordings](../../../TELEMED-RF.md) are also implemented: RF0001/2/3/4 and explicit untagged RF, with changing per-frame metadata, planar I/Q and preserved unsigned native times. This page describes the separate CH0001 contract. [RF step2 audit](../../../telemed-rf-audit.json).
+[Beamformed RF/IQ recordings](../../../docs/imaging/TELEMED-RF.md) are also implemented: RF0001/2/3/4 and explicit untagged RF, with changing per-frame metadata, planar I/Q and preserved unsigned native times. This page describes the separate CH0001 contract. [RF step2 audit](../../../evidence/audits/telemed-rf-audit.json).
 
-[Native-wrapper workflow and inspection audit](../../../TELEMED-NATIVE-AUDIT.md) closes step3. Live DLL/COM/Android acquisition remains unimplemented; the optional Node tool inspects bytes without loading the DLL. [Final audit](../../../telemed-final-audit.json).
+[Native-wrapper workflow and inspection audit](../../../docs/imaging/TELEMED-NATIVE-AUDIT.md) closes step3. Live DLL/COM/Android acquisition remains unimplemented; the optional Node tool inspects bytes without loading the DLL. [Final audit](../../../evidence/audits/telemed-final-audit.json).
 
 ## Familiar handles and concrete native hints
 
@@ -139,8 +264,8 @@ The existing acquisition-worker HTTP/socket server can wrap the same definition.
 | Route | Current state |
 | --- | --- |
 | CH0001 channel recordings | Implemented,including full metadata/native common handles;no scanner needed |
-| Beamformed RF recording formats | Implemented step2: [exact native RF/IQ guide](../../../TELEMED-RF.md); changing headers/geometry, planar I/Q, unsigned clocks and strict incomplete-tail rejection |
-| Research C wrapper1.0.1 | [Source/ABI/workflow audit and file-only inspection complete](../../../TELEMED-NATIVE-AUDIT.md); live host remains unimplemented pending bounded waits,synchronized snapshots,explicit scan control and owned COM/message dispatch |
+| Beamformed RF recording formats | Implemented step2: [exact native RF/IQ guide](../../../docs/imaging/TELEMED-RF.md); changing headers/geometry, planar I/Q, unsigned clocks and strict incomplete-tail rejection |
+| Research C wrapper1.0.1 | [Source/ABI/workflow audit and file-only inspection complete](../../../docs/imaging/TELEMED-NATIVE-AUDIT.md); live host remains unimplemented pending bounded waits,synchronized snapshots,explicit scan control and owned COM/message dispatch |
 | Usgfw2 Windows COM | Manufacturer advertises4.4.0;full SDK provided under NDA/password. Public runtime is a separate install. No current COM/device workflow is implemented by files. |
 | UsgfwA Android | Manufacturer advertises5.0.2 for MicrUs/MicrUs Pro;separate protected SDK/mobile workflow,no browser/COM equivalence assumed |
 | Echo Wave II automation | Separate installed application/.NET client and frame timing contract;not implemented |

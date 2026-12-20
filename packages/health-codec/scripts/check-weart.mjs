@@ -56,7 +56,7 @@ if (process.argv.includes("--tests")) {
     );
   console.log(JSON.stringify(result));
 } else {
-  const a = await read("packages/health-codec/weart-protocol-audit.json");
+  const a = await read("packages/health-codec/evidence/audits/weart-protocol-audit.json");
   assert.equal(a.status, "source-implemented");
   assert.equal(a.completedSteps, 4);
   assert.equal(a.activeStep, null);

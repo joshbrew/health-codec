@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { assertPriorityReached } from './assert-priority-reached.mjs';
 const root = new URL('../../../', import.meta.url), read = async p => JSON.parse(await readFile(new URL(p, root), 'utf8'));
-const a = await read('packages/health-codec/zepp-depth-step2-audit.json');
+const a = await read('packages/health-codec/evidence/audits/zepp-depth-step2-audit.json');
 assert.equal(a.completedSteps, 2);assert.equal(a.totalSteps, 3);assert.equal(a.status, 'in_progress');assert.equal(a.selectedBaselineComplete, false);
 assert.equal(a.increments[1].status, 'implemented');assert.equal(a.increments[2].status, 'in_progress');
 for (const [p, digest] of Object.entries({ ...a.runtimeContractHashes, ...a.sourceManifestHashes })) assert.equal(createHash('sha256').update(await readFile(new URL(p, root))).digest('hex'), digest, p);

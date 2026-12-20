@@ -8,8 +8,8 @@ const root = new URL("../", import.meta.url),
   workspace = new URL("../../", root);
 const read = async (base, path) =>
   JSON.parse(await readFile(new URL(path, base), "utf8"));
-const a = await read(root, "obelab-final-audit.json"),
-  previous = await read(root, "obelab-step2-audit.json");
+const a = await read(root, "evidence/audits/obelab-final-audit.json"),
+  previous = await read(root, "evidence/audits/obelab-step2-audit.json");
 assert.equal(a.completedSteps, 3);
 assert.equal(a.totalSteps, 3);
 assert.equal(a.status, "partial_gated");
@@ -66,7 +66,7 @@ for (const f of a.followups) {
 for (const p of a.implementationRefs)
   assert.ok((await stat(new URL(p, workspace))).isFile(), p);
 const pkg = await read(root, "package.json");
-for (const p of ["OBELAB-AUDIT.md", "obelab-final-audit.json"])
+for (const p of ["docs/optical/OBELAB-AUDIT.md", "evidence/audits/obelab-final-audit.json"])
   assert.ok(pkg.files.includes(p));
 let hashed = 0;
 if (process.argv.includes("--sources")) {

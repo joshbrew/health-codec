@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 const root=new URL('../../../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8'));
-const a=read('packages/health-codec/force-dimension-audit.json');
+const a=read('packages/health-codec/evidence/audits/force-dimension-audit.json');
 assert.equal(a.completedSteps,4);assert.equal(a.nativeBackendImplemented,true);assert.equal(a.vendorRuntimeExecuted,false);assert.equal(a.stage2.validation.focusedTests,31);assert.equal(a.stage2.validation.actualModuleWorker,true);assert.equal(a.stage2.validation.installed.optionalBackendsInstalled,false);assert.equal(a.stage2.validation.installed.strictInstalledDeclarations,true);assert.equal(a.stage2.validation.installed.proof.syntheticAbiShim,true);assert.equal(a.stage2.validation.installed.proof.vendorSdkLoaded,false);
 for(const [p,h] of Object.entries(a.runtimeContractHashes))assert.equal(createHash('sha256').update(fs.readFileSync(new URL(p,root))).digest('hex'),h,p);
 for(const name of ['health-codec-integration-backlog','device-coverage-inventory','device-api-progress','health-codec-typed-unified-progress'])assert.deepEqual(read('docs/'+name+'.json').force_feedback_work.forceDimension,a);

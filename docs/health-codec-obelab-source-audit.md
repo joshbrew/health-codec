@@ -1,6 +1,6 @@
 # OBELAB NIRSIT: initial source audit
 
-Initial research record, reviewed2026-11-01. The [selected OBELAB baseline is now3/3 complete](../packages/health-codec/OBELAB-AUDIT.md): observed LSL, scoped standard recordings and final model/native/resource audit. Overall partial/access-gated for exact proprietary contracts; physical/current vendor acceptance stays priority1,last. Priority7 continues with Hamamatsu.
+Initial research record, reviewed2026-11-01. The [selected OBELAB baseline is now3/3 complete](../packages/health-codec/docs/optical/OBELAB-AUDIT.md): observed LSL, scoped standard recordings and final model/native/resource audit. Overall partial/access-gated for exact proprietary contracts; physical/current vendor acceptance stays priority1,last. Priority7 continues with Hamamatsu.
 
 | Primary source | What it establishes | Next check |
 | --- | --- | --- |

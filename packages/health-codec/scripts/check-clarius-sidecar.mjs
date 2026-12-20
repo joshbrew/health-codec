@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url);
 const read = async (p, b = core) =>
   JSON.parse(await readFile(new URL(p, b), "utf8"));
-const a = await read("clarius-step2-audit.json"),
+const a = await read("evidence/audits/clarius-step2-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   m = await read("src/integrations/clarius/integration.json"),
   pkg = await read("package.json");
@@ -23,7 +23,7 @@ for (const key of [
   assert.equal(a[key], true);
 for (const key of ["castLiveImplemented", "solumLiveImplemented"])
   assert.equal(a[key], false);
-assert.equal(a.sourceAudit, "packages/health-codec/clarius-step1-audit.json");
+assert.equal(a.sourceAudit, "packages/health-codec/evidence/audits/clarius-step1-audit.json");
 for (const [key, path] of [
   ["sourceManifestSha256", "source.json"],
   ["sidecarManifestSha256", "sidecar-source.json"],
@@ -95,8 +95,8 @@ assert.equal(v.newRuntimeDependencies, 0);
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
 for (const file of [
-  "CLARIUS-SIDECARS.md",
-  "clarius-step2-audit.json",
+  "docs/imaging/CLARIUS-SIDECARS.md",
+  "evidence/audits/clarius-step2-audit.json",
   "src/integrations/clarius/sidecar-source.json",
 ])
   assert.ok(pkg.files.includes(file));
@@ -106,12 +106,12 @@ const current = b.clarius_work;
 if (current.finalAudit)
   assert.equal(
     current.sidecarAudit,
-    "packages/health-codec/clarius-step2-audit.json",
+    "packages/health-codec/evidence/audits/clarius-step2-audit.json",
   );
 else if (current.receiveAudit)
   assert.equal(
     current.previousAudit,
-    "packages/health-codec/clarius-step2-audit.json",
+    "packages/health-codec/evidence/audits/clarius-step2-audit.json",
   );
 else assert.deepEqual(current, a);
 for (const n of [

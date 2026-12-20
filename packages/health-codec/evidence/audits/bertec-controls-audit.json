@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 8,
+  "target": "bertec-depth",
+  "status": "in_progress",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "adapterImplemented": true,
+  "scope": "Selected Bertec controls step2/3:exact SDK2.57 source contract audit and typed host-fixed startup sync/gating (nine native SYNC modes,five AUX modes),optional native averaging/lowpass policies and four readonly diagnostics. One isolated native owner,exact readback,pre/post batch settings/control drift fences and actual process-exit/lease-release close.36focused core/Node tests,strict hints,authorized acquisition-worker HTTP and offline package proof. No vendor DLL/physical synchronization acceptance or new mandatory backend;final source/model/resource/server audit next.",
+  "sourceAudit": {
+    "archiveUrl": "https://downloads.bertec.com/SDK/Bertec_Device_SDK_July_2026.zip",
+    "archiveSha256": "7f881a6abdbc4c3895e2d0bd88f497bb48a3843813420ba87b57e48e1f9f4b69",
+    "header": "bertecif.h",
+    "headerSha256": "313b69379491f3709d58a18a1ac33ff894aeddd05c08e785900db97557a63d72",
+    "manual": "80P-0165 Bertec Device Interface Library.pdf",
+    "manualSha256": "4c230443ca7f98d48583c79223c76046448a37abff26228dd58d2fa38581b787",
+    "libraryVersion": 599,
+    "vendorBinariesInstalled": false,
+    "vendorBinariesExecuted": false,
+    "vendorFilesRedistributed": false,
+    "bufferSizeDecision": "Manual sizeof(DataFrame) and pack8 zero-array alignment,verified ctypes offsets and exact runtime SDK allocator size;header sizeof(int) comment not used"
+  },
+  "sources": [
+    "https://www.bertec.com/downloads",
+    "https://downloads.bertec.com/SDK/Bertec_Device_SDK_July_2026.zip"
+  ],
+  "sourceContracts": [
+    {
+      "area": "Stream control",
+      "headerLines": [
+        489,
+        585
+      ],
+      "manualPrintedPages": [
+        32,
+        38
+      ],
+      "decision": "Selected native input/gating modes plus explicit CLASSIC reference output;all-device filter;preflight and matching readback. Internal clock generation2/4 and subset masks remain separate."
+    },
+    {
+      "area": "Averaging/lowpass",
+      "headerLines": [
+        603,
+        609
+      ],
+      "manualPrintedPages": [
+        42,
+        43
+      ],
+      "decision": "Startup-only1..4096 adapter cap;omitted retains SDK state. Native0/1 disabling readbacks preserved;header/manual lowpass threshold difference documented. External-clock modes reject requested windows>1."
+    },
+    {
+      "area": "Readonly diagnostics",
+      "functions": [
+        "GetCurrentDataStreamControl",
+        "GetAveraging",
+        "GetLowpassFiltering",
+        "GetEnableAutozero",
+        "GetComputedChannelsFlags",
+        "GetMaxBufferedDataSize",
+        "GetZeroLevelNoiseValue",
+        "GetFrequencyGenerationLimits"
+      ],
+      "decision": "Full native fields,Float32 values,negative noise semantics and signed native failure status. No output generation,implicit zeroing or added clock conversion."
+    },
+    {
+      "area": "Explicit follow-ups",
+      "decision": "Internal clock mode4 field descriptions conflict across manual sections;resolve before binding. Device-filter bit description is duplicated/ambiguous;no subset masks. Computed/aggregate/blended/unified/resampling/pin/timestamp/log setters alter independent contracts."
+    }
+  ],
+  "publicEntries": [
+    "health-codec/local/bertec",
+    "health-codec-node/bertec"
+  ],
+  "startup": {
+    "syncModes": [
+      0,
+      1,
+      3,
+      5,
+      6,
+      32,
+      33,
+      34,
+      35
+    ],
+    "auxModes": [
+      0,
+      32,
+      33,
+      34,
+      35
+    ],
+    "defaults": {
+      "syncPinMode": 0,
+      "auxPinMode": 0,
+      "allDevices": true,
+      "autoZero": false
+    },
+    "classicReferenceOutputExplicit": true,
+    "externalClockFilterConflictRejected": true,
+    "filterWindowMin": 1,
+    "filterWindowMax": 4096,
+    "filterCapIsAdapterPolicy": true,
+    "omittedFiltersPreserveSdkState": true,
+    "dataOnlyHostSnapshot": true,
+    "unknownFieldsAndAccessorsRejected": true,
+    "exactReadback": true,
+    "preAndPostBatchContractChecks": true,
+    "liveReconfiguration": false,
+    "internalGeneratorModes": false,
+    "subsetMasks": false
+  },
+  "native": {
+    "commandsAdded": [
+      "currentControl",
+      "settings",
+      "zeroLevelNoise",
+      "frequencyGenerationLimits"
+    ],
+    "nativeNoiseRetained": true,
+    "noiseUnitInferred": false,
+    "frequencyLimitsPin": 0,
+    "frequencyLimitsGenerateOutput": false,
+    "optionalDiagnosticSymbolsLazy": true,
+    "processes": 1,
+    "maxPending": 1,
+    "perSampleProcesses": 0,
+    "backgroundWaveformPolling": 0,
+    "actualExitAwaited": true,
+    "serialLeaseReleasedAfterActualExit": true,
+    "closeBudgetIsTotalExitGuarantee": false,
+    "optionalBackendDependenciesAdded": 0,
+    "vendorBinariesBundled": false
+  },
+  "validation": {
+    "coreTests": 12,
+    "existingNodeTests": 13,
+    "newControlTests": 11,
+    "totalFocusedTests": 36,
+    "strictCoreAndNodeHints": true,
+    "allSelectedSyncModes": true,
+    "hostSelectionImmutable": true,
+    "nativePreflightAndUnsupportedHardware": true,
+    "settingsAndControlReadbackMismatch": true,
+    "preExposureSettingsDrift": true,
+    "nativeSignedErrorStatus": true,
+    "negativeNativeNoise": true,
+    "blockedStartupDeadline": true,
+    "actualChildExitAndReopen": true,
+    "authenticatedAcquisitionWorkerHttp": true,
+    "isolatedCoreNodeInstall": true,
+    "optionalBackendsInstalled": 0,
+    "workspaceLinks": false,
+    "vendorDllExecuted": false,
+    "physicalHardware": false,
+    "physicalSynchronizedTiming": false,
+    "relatedTekscanNodeRegressions": 10
+  },
+  "remaining": [
+    "Step3:final source/model/resource/server/lifecycle audit of this selected control expansion.",
+    "Internal generator modes2/4,arbitrary pin outputs/frequency controls and subset-mask identities require separate exact contracts.",
+    "Computed channels,subject/covering changes,aggregate/unified/blended modes,resampling,timestamp resets,calibration and vendor logs remain separately scoped.",
+    "Authorized physical hardware,SDK/driver/firmware/platform,signal wiring,timing and sustained acceptance remains priority1,last."
+  ],
+  "implementationRefs": [
+    "packages/health-codec/docs/motion/BERTEC-CONTROLS.md",
+    "packages/health-codec/evidence/audits/bertec-controls-audit.json",
+    "docs/health-codec-bertec-source-audit.md",
+    "packages/health-codec/src/integrations/bertec/types.ts",
+    "packages/health-codec-node/src/bertec.d.ts",
+    "packages/health-codec-node/src/integrations/bertec/options.mjs",
+    "packages/health-codec-node/src/integrations/bertec/client.mjs",
+    "packages/health-codec-node/src/integrations/bertec/bridge.py",
+    "packages/health-codec-node/tests/bertec-controls.test.mjs",
+    "packages/health-codec-node/tests/bertec.test.mjs",
+    "packages/health-codec-node/tests/bertec-types.ts",
+    "packages/health-codec-node/tests/bertec_fixture.py",
+    "packages/health-codec-node/tests/bertec-proof.mjs",
+    "packages/health-codec-node/tests/bertec-server-fixture.mjs",
+    "packages/health-codec-node/tests/bertec-controls-installed-proof.mjs",
+    "packages/health-codec-node/scripts/check-bertec-controls-installed.mjs",
+    "packages/health-codec/scripts/check-bertec-controls-audit.mjs",
+    "packages/health-codec-node/src/transports/process/native-validation.mjs"
+  ]
+}

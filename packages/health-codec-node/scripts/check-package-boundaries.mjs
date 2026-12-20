@@ -415,7 +415,7 @@ assert.ok(sdcStateTypes.includes('pm:NumericMetricState'));
 const sdcXml='<msg:WaveformStream xmlns:msg="'+sdcNamespaces.msg+'" SequenceId="urn:synthetic" MdibVersion="9007199254740993"/>';
 assert.equal((await decodeSdcMessage(sdcXml)).version.mdibVersion,9007199254740993n);
 assert.equal(sdcRequirements.implicitDownloads,false);
-assert.match(await readFile(new URL('./node_modules/health-codec/SDC.md',import.meta.url),'utf8'),/BICEPS/);
+assert.match(await readFile(new URL('./node_modules/health-codec/docs/clinical/SDC.md',import.meta.url),'utf8'),/BICEPS/);
 assert.equal(JSON.parse(await readFile(new URL('./node_modules/health-codec/src/integrations/sdc/schema/model.json',import.meta.url),'utf8')).types['pm:NumericMetricState'].kind,'complex');
 await assert.rejects(connectSdc({pythonPath:process.platform==='win32'?'C:/not-installed/health-codec-python.exe':'/not-installed/health-codec-python',providerUrl:'http://127.0.0.1:1/device',allowInsecureDemo:true}),e=>e.code==='backend-missing');
 const {parsePcdReport,pcdWaveformSamples,pcdProfileOid}=await import('health-codec/clinical/ihe-pcd');
@@ -427,7 +427,7 @@ const pcdReport=parsePcdReport(pcdBody);
 assert.deepEqual(pcdWaveformSamples(pcdReport.waveforms[0],{format:'bigint'}),[0n,9007199254740993n]);
 assert.equal(matchHl7Ack(pcdReport.message,buildHl7Ack(pcdReport.message,{decision:{code:'AA',responsibility:'application-accepted'},controlId:'pcd-accepted',timestamp:'20261024120001+0000'})).successful,true);
 assert.equal(pcdDevice().api.connection(),undefined);
-assert.match(await readFile(new URL('./node_modules/health-codec/IHE-PCD.md',import.meta.url),'utf8'),/WCM/);
+assert.match(await readFile(new URL('./node_modules/health-codec/docs/clinical/IHE-PCD.md',import.meta.url),'utf8'),/WCM/);
 const {decodeUltrasoundFrame,ultrasoundSamples,ultrasoundConnection,encodeUltrasoundFrame}=await import('health-codec/clinical/arrus');
 const {arrusDevice,arrusExporterPath}=await import('health-codec-node/arrus');
 const {openWfdbFiles,wfdbDevice,writeWfdbAnnotationsFile}=await import('health-codec-node/wfdb');
@@ -444,7 +444,7 @@ await assert.rejects(writeWfdbAnnotationsFile({path:wfdbExportPath,chunks:encode
 const wfdbCopyPath=wfdbFilePath(new URL('./wfdb-copied.atr',import.meta.url)),wfdbOriginal=await readFile(new URL('./wfdb-notes.atr',import.meta.url));await writeWfdbAnnotationsFile({path:wfdbCopyPath,chunks:copyWfdbAnnotations(wfdbOriginal,{format:'wfdb'})});assert.deepEqual(await readFile(wfdbCopyPath),wfdbOriginal);
 const wfdbAhaPath=wfdbFilePath(new URL('./wfdb-written.aha',import.meta.url));await writeWfdbAnnotationsFile({path:wfdbAhaPath,chunks:encodeWfdbAhaAnnotations([{format:'aha-distribution',timeUnit:'milliseconds',time:123n,code:78}],{format:'aha-distribution'})});for await(const event of readWfdbAhaAnnotations(await readFile(wfdbAhaPath),{format:'aha-distribution'})){if(event.kind==='aha-annotation')assert.equal(event.time,123n);}
 assert.equal(wfdbDevice().api.connection(),undefined);
-assert.match(await readFile(new URL('./node_modules/health-codec/WFDB.md',import.meta.url),'utf8'),/checksum/);
+assert.match(await readFile(new URL('./node_modules/health-codec/docs/files/WFDB.md',import.meta.url),'utf8'),/checksum/);
 const arrusNative=JSON.parse(await readFile(new URL('./arrus-synthetic.json',import.meta.url),'utf8'));
 const arrusHeader={protocol:'health-codec-ultrasound/1',source:'arrus',sourceVersion:'synthetic',sequenceIndex:'0',droppedBefore:'0',kind:'rf',dtype:'i16',shape:[1,2,3],axes:['batch','channel','sample'],layout:'logical',native:arrusNative};
 const arrusFrame=decodeUltrasoundFrame(new TextEncoder().encode(JSON.stringify(arrusHeader)),new Uint8Array(new Int16Array([-32768,-1,0,1,7,32767]).buffer));
@@ -454,7 +454,7 @@ const arrusCursor=ultrasoundConnection({async read(max){if(arrusOffset===arrusPa
 assert.equal((await arrusCursor.read()).header.native.context.custom_data.counter.$integer,'9007199254740993');assert.equal(await arrusCursor.read(),null);
 assert.equal(arrusDevice().api.connection(),undefined);
 assert.match(await readFile(arrusExporterPath,'utf8'),/class ArrusSender/);
-assert.match(await readFile(new URL('./node_modules/health-codec/ARRUS.md',import.meta.url),'utf8'),/RF\/IQ/);
+assert.match(await readFile(new URL('./node_modules/health-codec/docs/imaging/ARRUS.md',import.meta.url),'utf8'),/RF\/IQ/);
 // The established MRD protocol remains functional in the installed archive,without HDF5/Python peers.
 const {openIsmrmrdFile,connectIsmrmrd}=await import('health-codec-node/ismrmrd');
 const {openIsmrmrdHdf5File,ismrmrdHdf5Requirements}=await import('health-codec-node/ismrmrd/hdf5');
@@ -546,7 +546,7 @@ try{
  noninClient=await connectHealthServer(noninHost.url,{token:noninHost.token});const pulse=await noninClient.start('pulse'),reading=await pulse.getPpg();
  assert.equal(reading.status,'ok');assert.ok(reading.data.ppg.samples instanceof Uint16Array);assert.equal(reading.data.ppg.samples.length,25);assert.deepEqual(reading.raw.packet.raw,noninBytes);assert.equal(reading.raw.packet.pulseRate.standard4.value,130);
  const hr=await pulse.getHeartRate();assert.equal(hr.status,'ok');assert.equal(hr.data.heartRate.display4.missing,true);assert.equal(hr.raw.receivedPacketIndex,1);
- assert.match(await readFile(new URL('./node_modules/health-codec/NONIN.md',import.meta.url),'utf8'),/4518-001-10 Rev J/);
+ assert.match(await readFile(new URL('./node_modules/health-codec/docs/home-health/NONIN.md',import.meta.url),'utf8'),/4518-001-10 Rev J/);
 }finally{await noninClient?.close();await noninHost?.close();for(const socket of noninSockets)socket.destroy();await new Promise(resolve=>noninServer.close(resolve));}
 // Newly packed ASTM/Atellica receiver: stop-and-wait ACK traffic in a worker,without a vendor/Python/serial SDK.
 const {createAstmWireDecoder}=await import('health-codec/clinical/astm');

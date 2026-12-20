@@ -2,27 +2,97 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../WEAR.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md) · [Example](../../../RECIPES.md#wear-os-and-optional-samsung-sensors)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/WEAR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md) · [Example](../../../docs/start/RECIPES.md#wear-os-and-optional-samsung-sensors)
 
 **Foreground watch companion → Android Data Layer/phone bridge**
 
 Native/emulator and timestamp/queue checks. Actual watch/sensor/permissions and platform acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+Pair the watch, install the watch app and connect your phone bridge. Use health-codec-wear for the companion implementation.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Connect the phone bridge to the paired watch. Use stream IDs reported by that watch for both the mapping and the startup request. Include `nodeId`, `source`, `streams` in `setup` (`WearStartOptions`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
 
 ~~~js
-import { wearDevice } from "health-codec/local/wear/device"
+import { createHealthApi } from 'health-codec/api';
+import { wearDevice } from 'health-codec/local/wear/device';
+
+const sensor = wearDevice(client, mapping);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `wearDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `stop`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `wear-os`. [Full guide](../../../WEAR.md). [Machine-readable routes](integration.json).
+Integration ID: `wear-os`. [Full guide](../../../docs/wearables/WEAR.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | native | implemented | [index.ts](native/index.ts), [device.ts](device.ts) | `health-codec/local/wear` |
 
-Common handles: [wearDevice](device.ts) (`health-codec/api/local-sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [wearDevice](device.ts) (`health-codec/local/wear/device`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
@@ -30,9 +100,9 @@ Imports remain inert. Real account access, hardware support and validation limit
 
 ## Wear OS and Samsung sensors
 
-The existing common `wearDevice` is also available through the isolated `health-codec/local/wear/device` entry. It delegates to the same implementation/pull coordinator and does not load another profile or native SDK. [Xiaomi Watch2/2 Pro route guidance](../../../XIAOMI-LOCAL.md) demonstrates explicit nearby selection,capability/permission checks and typed callbacks;it does not establish physical model acceptance. Multi-stream callers should read one native session and dispatch by stream when they must retain every batch;common filtering reports skipped batches in `.api.stats().ignored`.
+The existing common `wearDevice` is also available through the isolated `health-codec/local/wear/device` entry. It delegates to the same implementation/pull coordinator and does not load another profile or native SDK. [Xiaomi Watch2/2 Pro route guidance](../../../docs/wearables/XIAOMI-LOCAL.md) demonstrates explicit nearby selection,capability/permission checks and typed callbacks;it does not establish physical model acceptance. Multi-stream callers should read one native session and dispatch by stream when they must retain every batch;common filtering reports skipped batches in `.api.stats().ignored`.
 
-[Samsung selected software review3/3](../../../SAMSUNG-RUNNING.md) covers12 configured tracker routes,including on-demand SpO₂,skin temperature,BIA/MF-BIA and an explicit host-fed running/final-result workflow. [Live profile inputs](../../../SAMSUNG-LIVE.md),bounded cancellation/cleanup and original fields remain intact. Direct phone SDK and actual proprietary SDK/watch acceptance are still separate gates.
+[Samsung selected software review3/3](../../../docs/wearables/SAMSUNG-RUNNING.md) covers12 configured tracker routes,including on-demand SpO₂,skin temperature,BIA/MF-BIA and an explicit host-fed running/final-result workflow. [Live profile inputs](../../../docs/wearables/SAMSUNG-LIVE.md),bounded cancellation/cleanup and original fields remain intact. Direct phone SDK and actual proprietary SDK/watch acceptance are still separate gates.
 
 `health-codec/local/wear` is a dependency-free JavaScript client and exact timestamp decoder. The optional sibling [health-codec-wear](../../../../health-codec-wear/README.md) supplies a native Android phone plugin, a foreground Wear OS watch app and separate Android/Samsung acquisition providers. The browser never attempts to call a phone SDK directly. No previous device-decoder package is imported.
 
@@ -112,7 +182,7 @@ To enter uniform-rate processing, call `wearBatchToSignalBlock(batch, { sequence
 - Disarming, leaving the watch activity, expiry or provider failure releases subscriptions and clears queued data. Stale callbacks carry an internal generation fence, including when an application reuses a session ID. Stop reports queued/unacknowledged tails when reachable. Receipt timeout can be ambiguous: the watch lease remains the final cleanup bound.
 - Phone plugin allows one operation at a time, with three-second node lookup and three-second RPC waits. A stop attempted during an outstanding native call can fail busy; stop closes JavaScript delivery immediately and the read lease still stops the unreachable watch. There is no per-sample JS bridge traffic or always-running phone timer.
 - Phone/watch requests are bounded16KB,exercise bodies14KB and cadence arrays200 native floats/exact epoch-ms values. Running is not a30-second on-demand tracker:it has an explicit lifecycle within the ten-minute foreground ceiling,with at most30 seconds for final result after finish. Its motion and health grants are both required.
-- JavaScript additionally enforces configurable per-call/cleanup deadlines,cooperative signals,one unsettled normal request and one independent stop slot. A bridge ignoring abort retains its slot until real settlement. Failed native unsets block restart,retain original phone/session ownership and expose an error for actual retry. See [the live guide](../../../SAMSUNG-LIVE.md) for cancellation receipts and exact recovery limits.
+- JavaScript additionally enforces configurable per-call/cleanup deadlines,cooperative signals,one unsettled normal request and one independent stop slot. A bridge ignoring abort retains its slot until real settlement. Failed native unsets block restart,retain original phone/session ownership and expose an error for actual retry. See [the live guide](../../../docs/wearables/SAMSUNG-LIVE.md) for cancellation receipts and exact recovery limits.
 
 The Data Layer requires paired Android/Wear OS apps with matching package IDs and signing certificates. Selection is restricted to nearby connected nodes, and sessions are owned by the originating node and random session ID. Google Play services manages its transport; this implementation does not promise Bluetooth-only routing. No health-provider cloud account/API key is involved. iPhone pairing, standalone watch-to-browser networking and background collection are outside this increment.
 

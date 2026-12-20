@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-27",
+  "integration": "vicon",
+  "publicImports": [
+    "health-codec/local/vicon",
+    "health-codec-node/vicon"
+  ],
+  "profile": "tracker-4.3-osc",
+  "sources": [
+    {
+      "url": "https://help.vicon.com/download/attachments/344557651/Vicon%20Tracker%20User%20Guide.pdf",
+      "document": "Vicon Tracker4.3 User Guide",
+      "revision": "2025-07-29 Revision1",
+      "pages": "287-290",
+      "facts": "Six OSC address families,optional subject/timecode,device count/sample fields,frame always present"
+    },
+    {
+      "url": "https://vicon-help.atlassian.net/wiki/spaces/Tracker41/pages/14321163",
+      "document": "Vendor Tracker4.1 OSC documentation",
+      "facts": "Cross-check of address schemas and source settings"
+    },
+    {
+      "url": "https://opensoundcontrol.stanford.edu/spec-1_0.html",
+      "document": "OSC1.0 March26 2002",
+      "facts": "Big-endian numeric tags,explicit int64,ASCII/padding and nested bundle timetags"
+    }
+  ],
+  "nativeFamilies": [
+    "frame",
+    "segment",
+    "marker",
+    "unlabeled",
+    "centroids",
+    "device"
+  ],
+  "implemented": [
+    "All six checked Tracker OSC families and unknown native messages;exact signed32/signed64 frames,timecodes,source floats/bytes/timetags",
+    "Common typed activity/events and explicit named sensor channels;one native .api and full grouped data/raw",
+    "One extracted canonical OSC framing/numeric/fast-float implementation shared with EmotiBit;existing datagram/pull/UDP ownership and bounded rings",
+    "Minimal passive Node UDP,existing acquisition-worker/authenticated HTTP and browser-worker host-feed parsing;no optional runtime"
+  ],
+  "contractDecisions": [
+    "One root bundle and exactly one frame declaration per datagram;no caching/complete-frame claim",
+    "Native OSC i/h tag determines frame width because vendor long width is unspecified;no guessed coercion",
+    "Unmodified matrices/XYZ and unknown units;no device sample-rate/time/quality/sensor inference",
+    "Unknown address/tag payloads remain opaque;printable ASCII address profile,exact literal channel matching",
+    "Native frame/NTP words/timecodes remain separate clocks;no UTC/scheduling/loss reconstruction"
+  ],
+  "validation": {
+    "coreTests": 21,
+    "nodeUdpWorkerHttpTests": 4,
+    "focusedTests": 25,
+    "sharedCoreEmotiBitMvnRegressions": 62,
+    "sharedNodeEmotiBitMvnRegressions": 15,
+    "totalSharedRegressions": 77,
+    "totalFocusedTests": 102,
+    "independentPythonVectors": 20,
+    "strictCorePublicTypes": true,
+    "strictNodePublicTypes": true,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "independentVectors": 20,
+      "typedMotionAndDeviceSamples": true,
+      "exactSigned64Frame": true,
+      "canonicalEvents": true,
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "physicalHardware": false,
+    "fullSuiteRerun": false,
+    "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+    "isolatedImports": 175,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 38,
+    "viconOscWorkerHttp": true,
+    "viconOscActualUdp": true,
+    "viconOscSharedLease": true,
+    "viconOscExactWire": true,
+    "optionalBackendsInstalledInConsumer": 0,
+    "explicitMissingBackendChecks": 15,
+    "implicitDownloads": 0,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 98
+  },
+  "runtimeDependencies": [],
+  "implicitDownloads": 0,
+  "sourceRedistribution": {
+    "originalImplementation": true,
+    "vendorSdk": false,
+    "vendorManuals": false,
+    "vendorRecordings": false
+  },
+  "notImplemented": [
+    "Physical Tracker/cameras/device samples,current vendor output/bitness/platform and sustained acquisition acceptance",
+    "Full DataStream SDK,Tracker remote-control API,VRPN,binary UDP Object Stream,file exports and video",
+    "Complete frame assembly,skeleton/anatomical transforms,units/calibration,device sample-rate or UTC/loss reconstruction",
+    "Non-ASCII address extensions and general OSC command dispatch/scheduling/other argument projections"
+  ]
+}

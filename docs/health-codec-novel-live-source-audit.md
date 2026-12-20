@@ -1,8 +1,8 @@
 # Novel live access: selected source/composition review3/3 complete
 
 Overall **partial / contract-gated**,with zero direct Novel digital protocols.
-[Complete model/source/resource review and embd recipe](../packages/health-codec/NOVEL-LIVE.md)
-and [machine-readable evidence](../packages/health-codec/novel-live-audit.json)
+[Complete model/source/resource review and embd recipe](../packages/health-codec/docs/motion/NOVEL-LIVE.md)
+and [machine-readable evidence](../packages/health-codec/evidence/audits/novel-live-audit.json)
 record5new recipe tests+53related regressions,strict types,real browser/server
 and isolated installs using a synthetic SDK. Physical acceptance remains last.
 
@@ -21,7 +21,7 @@ Historical initial route survey follows.
 # Novel live access: step1/3 in progress
 
 Priority8 now targets Novel live access. Existing recorded-file coverage remains
-[pedar/loadsol ASCII](../packages/health-codec/NOVEL.md);no new live radio,SDK or
+[pedar/loadsol ASCII](../packages/health-codec/docs/motion/NOVEL.md);no new live radio,SDK or
 device acceptance is claimed here. Reviewed2026-11-01.
 
 | Candidate | Source context | Contract needed next |

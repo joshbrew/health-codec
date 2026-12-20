@@ -2,28 +2,76 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../MYFITNESSPAL.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../docs/health-services/MYFITNESSPAL.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Existing-partner cloud plus user CSV/JSON exports**
 
 Typed native reads, polling and imports checked. New partner access closed/gated and live account/export acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/health-services/MYFITNESSPAL.md) for grants and query limits.
+
+Pass `request`, `clientId`, `accessToken`, `providerUserId`, `scopes` in `clientOptions`. Supply the HTTP request function from your host. Use `MyFitnessPalCollectionOptions { date }` for `request`.
 
 ~~~js
-import { myFitnessPalDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { myFitnessPalDevice } from 'health-codec/api/sources/myfitnesspal';
+import {
+  createMyFitnessPalDataClient,
+} from 'health-codec/cloud/myfitnesspal';
+
+const client = createMyFitnessPalDataClient(clientOptions);
+const sensor = myFitnessPalDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getNutrition(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `myFitnessPalDevice` |
+| --- | --- |
+| Read once | `getNutrition(request)`, `getWeight(request)`, `getHydration(request)`, `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `user`, `measurements`, `measurement`, `diary`, `entry`, `water`, `exercise`, `subscriptions`, `subscription` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `myfitnesspal`. [Full guide](../../../MYFITNESSPAL.md). [Machine-readable routes](integration.json).
+Integration ID: `myfitnesspal`. [Full guide](../../../docs/health-services/MYFITNESSPAL.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [myfitnesspal-admin.ts](cloud/myfitnesspal-admin.ts), [myfitnesspal-models.ts](cloud/myfitnesspal-models.ts), [myfitnesspal.ts](cloud/myfitnesspal.ts), [device.ts](device.ts) | `health-codec/cloud/myfitnesspal` |
 | file | implemented | [myfitnesspal-worker.ts](files/myfitnesspal-worker.ts), [myfitnesspal.ts](files/myfitnesspal.ts) | `health-codec/files/myfitnesspal` |
 
-Common handles: [myFitnessPalDevice](device.ts) (`health-codec/api/sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [myFitnessPalDevice](device.ts) (`health-codec/api/sources/myfitnesspal`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
@@ -31,7 +79,7 @@ Imports remain inert. Real account access, hardware support and validation limit
 
 ## MyFitnessPal v2
 
-Independent existing-partner client/provider in `health-codec/cloud/myfitnesspal`, explicit account/subscription helpers in `health-codec/cloud/myfitnesspal-admin`, and local export readers/workers in `health-codec/files/myfitnesspal`. Reviewed 2026-10-21. [Audit](../../../myfitnesspal-coverage.json): 77 indexed reference pages, 19 method/path operations, 20 logical operations, nine reads, five polling branches, 13 published models/80 fields, and three CSV categories.
+Independent existing-partner client/provider in `health-codec/cloud/myfitnesspal`, explicit account/subscription helpers in `health-codec/cloud/myfitnesspal-admin`, and local export readers/workers in `health-codec/files/myfitnesspal`. Reviewed 2026-10-21. [Audit](../../../evidence/coverage/myfitnesspal-coverage.json): 77 indexed reference pages, 19 method/path operations, 20 logical operations, nine reads, five polling branches, 13 published models/80 fields, and three CSV categories.
 
 ## Access
 
@@ -113,7 +161,7 @@ Current [official export instructions](https://support.myfitnesspal.com/hc/en-us
 
 Unzip intentionally selected files locally, then use `readMyFitnessPalCsv`, `readMyFitnessPalCsvStream`, or `readMyFitnessPalCsvInWorker` with `kind: 'nutrition' | 'progress' | 'exercise'`. Positional headers/cells preserve duplicate names, notes, raw units/timestamps, blank/zero/leading-zero values and unknown columns. Actual current export layouts remain unverified; no typed field names are invented for unversioned CSV. Shared bounded CSV parsing and branded worker types reuse the new package's common parser, not an old MyFitnessPal package or another provider's identity wrapper.
 
-`createMyFitnessPalImportClient({source, authorize, onBatch, batchSize?})` carries host-selected export ID/owner/target/time with `providerId: 'myfitnesspal'` and `identityBinding: 'host-asserted-export'`. Stage batches and publish only after a successful complete summary. Malformed suffixes, abort, host revocation or consumer failure can arrive after earlier batches. No export row proves account identity or authorizes sharing/deletion. Limits, stream/worker backpressure and staging semantics match the [documented shared CSV behavior](../../../CRONOMETER.md), including owned byte snapshots, UTF-8/quoted-newline handling, explicit ragged/headerless modes, one acknowledged worker batch and bounded deadlines. Local persistence, atomic publication, retention, encryption, backups and purge stay host-owned.
+`createMyFitnessPalImportClient({source, authorize, onBatch, batchSize?})` carries host-selected export ID/owner/target/time with `providerId: 'myfitnesspal'` and `identityBinding: 'host-asserted-export'`. Stage batches and publish only after a successful complete summary. Malformed suffixes, abort, host revocation or consumer failure can arrive after earlier batches. No export row proves account identity or authorizes sharing/deletion. Limits, stream/worker backpressure and staging semantics match the [documented shared CSV behavior](../../../docs/health-services/CRONOMETER.md), including owned byte snapshots, UTF-8/quoted-newline handling, explicit ragged/headerless modes, one acknowledged worker batch and bounded deadlines. Local persistence, atomic publication, retention, encryption, backups and purge stay host-owned.
 
 ## Validation
 

@@ -3,7 +3,7 @@
   "id": "shimmer",
   "name": "Shimmer3/3R SDK interoperability and native Shimmer3",
   "kind": "integration",
-  "guide": "../../../SHIMMER.md",
+  "guide": "../../../docs/biofeedback/SHIMMER.md",
   "routes": [
     {
       "kind": "native",
@@ -56,12 +56,16 @@
     {
       "name": "brainFlowProfileDevice",
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
-      "import": "health-codec-node/profiles"
+      "import": "health-codec-node/profiles",
+      "example": {"args": ["'shimmer3'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getAccelerometer()"},
+      "usage": {"reads":["getEcg()","getAccelerometer()","getGyroscope()","getMagnetometer()","getEda()","getTemperature()"],"streams":["ecg","accelerometer","gyroscope","magnetometer","eda","temperature"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     },
     {
       "name": "shimmerDevice",
       "source": "device.ts",
-      "import": "health-codec/local/shimmer"
+      "import": "health-codec/local/shimmer",
+      "example": {"args": ["options", "mapping"]},
+      "usage": {"inputs":{"options":"{ model, transport, expectedDeviceId, ownership }"},"streams":"selected","api":["connection","bufferStats"],"connection":["start","stop","close"],"reads":"selected"}
     }
   ]
 }

@@ -1,6 +1,6 @@
 import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
 import {novintFalconServerModule} from 'health-codec-node/novint-falcon/server';
-const root=new URL('../../../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8')),a=read('packages/health-codec/novint-falcon-audit.json');
+const root=new URL('../../../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8')),a=read('packages/health-codec/evidence/audits/novint-falcon-audit.json');
 assert.equal(a.status,'selected-monitoring-baseline-complete');assert.equal(a.completedSteps,4);assert.equal(a.activeStep,null);assert.equal(a.deviceBaselineComplete,true);assert.equal(a.controlOutputImplemented,false);
 const v=a.stage4.validation;assert.equal(v.focusedTests,89);assert.equal(v.newServerTests,32);assert.equal(v.sharedChecks,12);assert.equal(v.affectedCommonChecks,45);assert.equal(v.browser.moduleWorker,true);assert.deepEqual(v.browser.backends,['ftd2xx-windows-x64','libusb-1.0']);assert.equal(v.installed.strictInstalledDeclarations,true);assert.equal(v.installed.optionalBackendsInstalled,false);
 for(const b of ['d2xx','usb']){assert.equal(v.installed.proof[b].nativeCleanupConfirmed,true);assert.equal(v.installed.proof[b].mandatoryPhysicalResourceReservation,true);assert.equal(v.installed.proof[b].vendorLibraryLoaded,false);assert.equal(v.installed.proof[b].deviceConnected,false);}

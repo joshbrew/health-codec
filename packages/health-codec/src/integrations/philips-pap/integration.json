@@ -3,7 +3,7 @@
   "id": "philips-pap",
   "name": "Philips PAP PRS1 sessions,events,reports,signals and card files",
   "kind": "integration",
-  "guide": "../../../PHILIPS-PAP.md",
+  "guide": "../../../docs/home-health/PHILIPS-PAP.md",
   "routes": [
     {
       "kind": "file",
@@ -68,32 +68,44 @@
     {
       "name": "philipsPrs1Device",
       "source": "device.ts",
-      "import": "health-codec/files/philips-pap"
+      "import": "health-codec/files/philips-pap",
+      "example": {"args": ["inputOptions"], "start": "setup", "read": "getProfile()"},
+      "usage": {"inputs":{"inputOptions":"PhilipsPrs1DeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
     },
     {
       "name": "philipsPropertiesDevice",
       "source": "properties.ts",
-      "import": "health-codec/files/philips-pap"
+      "import": "health-codec/files/philips-pap",
+      "example": {"args": ["inputOptions"], "start": "setup", "read": "getProfile()"},
+      "usage": {"inputs":{"inputOptions":"PhilipsPropertiesDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","close"]}
     },
     {
       "name": "philipsSignalsDevice",
       "source": "signals.ts",
-      "import": "health-codec/files/philips-pap"
+      "import": "health-codec/files/philips-pap",
+      "example": {"args": ["kind", "profile", "inputOptions"], "start": "setup", "read": "getProfile()"},
+      "usage": {"inputs":{"kind":"PhilipsSignalKind","inputOptions":"PhilipsSignalDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
     },
     {
       "name": "philipsReportsDevice",
       "source": "reports.ts",
-      "import": "health-codec/files/philips-pap"
+      "import": "health-codec/files/philips-pap",
+      "example": {"args": ["kind", "profile", "inputOptions"], "start": "setup", "read": "getProfile()"},
+      "usage": {"inputs":{"kind":"PhilipsReportKind","inputOptions":"PhilipsReportDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
     },
     {
       "name": "philipsEventsDevice",
       "source": "events.ts",
-      "import": "health-codec/files/philips-pap"
+      "import": "health-codec/files/philips-pap",
+      "example": {"args": ["profile", "inputOptions"], "start": "setup", "read": "getProfile()"},
+      "usage": {"inputs":{"inputOptions":"PhilipsEventDeviceOptions { source }"},"reads":["getProfile()","getEvents()"],"streams":["profile","events"],"api":["connection","stats"],"connection":["metadata","read","close"]}
     },
     {
       "name": "philipsSessionsDevice",
       "source": "sessions.ts",
-      "import": "health-codec/files/philips-pap"
+      "import": "health-codec/files/philips-pap",
+      "example": {"args": ["options"], "read": "getProfile()"},
+      "usage": {"inputs":{"options":"PhilipsSessionsDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
     }
   ]
 }

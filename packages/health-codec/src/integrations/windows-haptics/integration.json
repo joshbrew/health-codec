@@ -3,7 +3,7 @@
   "id": "windows-haptics",
   "name": "Windows Input Haptics",
   "kind": "integration",
-  "guide": "../../../WINDOWS-HAPTICS.md",
+  "guide": "../../../docs/haptics/WINDOWS-HAPTICS.md",
   "routes": [
     {
       "kind": "native",
@@ -55,7 +55,9 @@
     {
       "name": "windowsInputHapticsDevice",
       "source": "device.ts",
-      "import": "health-codec/local/windows-input-haptics"
+      "import": "health-codec/local/windows-input-haptics",
+      "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"WindowsInputHapticsOptions { bridge }"},"commands":["play(input)","stop","snapshot"],"api":["connection"],"connection":["profile","play","stop","snapshot","close"]}
     }
   ]
 }

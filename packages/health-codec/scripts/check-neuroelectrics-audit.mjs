@@ -5,7 +5,7 @@ import{createHash}from'node:crypto';
 import{resolve}from'node:path';
 const core=new URL('../',import.meta.url),node=new URL('../../health-codec-node/',import.meta.url);
 const read=async(base,path)=>JSON.parse(await readFile(new URL(path,base),'utf8'));
-const audit=await read(core,'neuroelectrics-final-audit.json');
+const audit=await read(core,'evidence/audits/neuroelectrics-final-audit.json');
 assert.equal(audit.status,'implemented-selected-direct-baseline');
 assert.equal(audit.completedSteps,3);assert.equal(audit.totalSteps,3);
 const pkg=await read(core,'package.json'),nativePkg=await read(node,'package.json');
@@ -34,7 +34,7 @@ assert.ok(audit.dispositions.some(e=>e.id==='nedf-stimulation-only'&&e.status===
 assert.ok(audit.dispositions.some(e=>e.id==='native-sdk'&&e.status==='access_required'));
 assert.ok(audit.dispositions.some(e=>e.id==='matnic-wire'&&e.status==='specification_required'));
 assert.ok(audit.dispositions.some(e=>e.id==='sdeeg'&&e.status==='specification_required'));
-const oldAudits=['neuroelectrics-tcp-audit.json','neuroelectrics-lsl-audit.json','neuroelectrics-nedf-audit.json'];
+const oldAudits=['evidence/audits/neuroelectrics-tcp-audit.json','evidence/audits/neuroelectrics-lsl-audit.json','evidence/audits/neuroelectrics-nedf-audit.json'];
 for(const path of oldAudits){const history=await read(core,path);assert.ok(history.validation.totalFocusedChecks>0);assert.equal(history.validation.physicalHardware,false);assert.equal(history.validation.optionalBackendsBundled,false);}
 for(const path of audit.implementationRefs)assert.ok((await stat(new URL(path,core))).isFile(),path);
 assert.equal(audit.validation.coreChecks,66);assert.equal(audit.validation.nodeChecks,13);

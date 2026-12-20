@@ -3,7 +3,7 @@
   "id": "smarting",
   "name": "mBrainTrain SMARTING host-pinned numeric/marker LSL and canonical recordings",
   "kind": "integration",
-  "guide": "../../../SMARTING-AUDIT.md",
+  "guide": "../../../docs/eeg/SMARTING-AUDIT.md",
   "routes": [
     {
       "kind": "codec",
@@ -74,22 +74,30 @@
     {
       "name": "smartingLslSourceDevice",
       "source": "lsl/device.ts",
-      "import": "health-codec/local/smarting"
+      "import": "health-codec/local/smarting",
+      "example": {"args": ["input", "options"], "start": "setup", "read": "getProfile()"},
+      "usage": {"inputs":{"input":"SmartingLslConfig { uid, sourceId, name, type, sampleRateHz, format, channels }","options":"SmartingLslOptions"},"streams":["profile"],"api":["connection","stats"],"connection":["read","close"]}
     },
     {
       "name": "smartingLslDevice",
       "source": "../../../../health-codec-node/src/integrations/smarting/lsl.mjs",
-      "import": "health-codec-node/smarting"
+      "import": "health-codec-node/smarting",
+      "example": {"args": ["config", "options"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"config":"SmartingLslConfig { uid, sourceId, name, type, sampleRateHz, format, channels }","options":"SmartingLslNativeOptions { source, libraryPath }"},"streams":["profile"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     },
     {
       "name": "smartingLslMarkerSourceDevice",
       "source": "lsl/markers.ts",
-      "import": "health-codec/local/smarting"
+      "import": "health-codec/local/smarting",
+      "example": {"args": ["input", "options"], "start": "setup", "read": "getEvents()"},
+      "usage": {"inputs":{"input":"SmartingLslMarkerConfig { uid, sourceId, name, type, sampleRateHz, format, channels }","options":"SmartingLslMarkerOptions"},"streams":["events"],"api":["connection","stats"],"connection":["read","close"]}
     },
     {
       "name": "smartingLslMarkerDevice",
       "source": "../../../../health-codec-node/src/integrations/smarting/lsl.mjs",
-      "import": "health-codec-node/smarting"
+      "import": "health-codec-node/smarting",
+      "example": {"args": ["config", "options"], "start": "{}", "read": "getEvents()"},
+      "usage": {"inputs":{"config":"SmartingLslMarkerConfig { uid, sourceId, name, type, sampleRateHz, format, channels }","options":"SmartingLslMarkerNativeOptions { source, libraryPath }"},"streams":["events"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     }
   ]
 }

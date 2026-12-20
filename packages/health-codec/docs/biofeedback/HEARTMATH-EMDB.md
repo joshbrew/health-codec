@@ -1,0 +1,173 @@
+# HeartMath emWave checked session records
+
+<img src="../../assets/icons/recording-files.svg" width="24" height="24" alt="Native recording-data protocol">
+
+Priority6, HeartMath **3/3 selected steps complete** after [the final source/resource audit](HEARTMATH-AUDIT.md): independent browser-compatible decoder/common handle and optional read-only Node database extraction for the selected historical database-version9 `PrimaryData` contract. Overall HeartMath remains partial/access-gated for live hardware,current exports and proprietary processing. Core entry: `health-codec/files/heartmath-emdb`;Node entry: `health-codec-node/heartmath/emdb`. No SQLite engine or SDK is required by the core entry.
+
+The core host supplies an observed version,one selected native record and its BLOBs/range sources. The Node route now opens an actual host-selected `.emdb` database and checks its version/schema/session/owner before streaming. Neither route parses current manufacturer JSON/XML/CSV/RR exports. Source evidence is pinned in [the source audit](HEARTMATH-SOURCE-AUDIT.md);[step1 evidence](../../evidence/audits/heartmath-step1-audit.json) records the core proofs and [step2 evidence](../../evidence/audits/heartmath-step2-audit.json) records actual synthetic SQLite/worker/offline checks. No real vendor database,physical sensor,current emWave-version compatibility or live hardware access is claimed.
+
+## Small common workflow
+
+```ts
+import { createHealthApi } from 'health-codec/api';
+import { emWaveSessionDevice } from 'health-codec/files/heartmath-emdb';
+
+const session = createHealthApi({
+  session: emWaveSessionDevice({
+    source: {
+      targetUserId: 'alice',
+      connectionId: 'recording',
+      deviceId: 'emwave',
+      transport: 'file',
+    },
+    parser: {
+      expected: {
+        clientRecId: selectedNativeClientId,
+        testRecId: selectedNativeSessionId,
+      },
+    },
+    ibiUnit: null, // explicit unknown,or 'ms' after establishing this exact stored session's unit
+    sampledIbiRateHz: null, // explicit unknown;not inferred from IBIIntervalTime or duration
+    open: () => ({
+      input: { databaseVersion: observedVersion, row: selectedPrimaryData },
+    }),
+  }),
+}).device('session');
+
+await session.start({});
+
+try {
+  for await (const result of session.stream('hrv')) {
+    if (result.status === 'ok') {
+      await yourStore.append('alice', result); // both typed common data and original raw fields
+    }
+  }
+} finally {
+  await session.disconnect();
+}
+```
+
+This produces `getHrv()`/`stream('hrv')` with distinct `liveIbi` and `sampledIbi` projections. It does not compute HRV or proprietary coherence. Add `ppg:true` to expose `getPpg()`/`stream('ppg')`; readiness then requires a nonnull stored `Pulse` BLOB. The stored unsigned16 Pulse words do not establish calibrated PPG, raw-versus-processed provenance, sensor model, physical availability or sample rate.
+
+The host pins the exact native client/session IDs. They are checked against `ClientRecID`/`TestRecID` before any BLOB I/O. A native row ID does not grant access or identify an authenticated user; map authorized user/device/session selections in the application's trusted configuration. No `Client` account/contact/password table is read or represented by this API.
+
+## Exact input contract and expected outputs
+
+`EmWaveSessionInput` has exactly `databaseVersion`, `row` and optional `readBatch`. Version must equal9. `row` has all35selected `PrimaryData` columns, with explicit nulls rather than omitted fields. Unknown/extra fields, accessors, symbol keys and custom record prototypes are rejected. A current/different database schema must not be passed off as this profile.
+
+| Columns | Admitted native representation / output |
+| --- | --- |
+| `TestRecID`,`ClientRecID` | Required safe integer `number` or exact signed64 `bigint`;must match host pins |
+| `DateCreated`,`LastModified`,`ChallengeLevel`,`PulseStartTime`,`PulseEndTime`,`IBIStartTime`,`IBIEndTime`,`ZoneEPStartTime`,`ZoneEPEndTime`,`e2Starttime` | Nullable safe integer number or signed64 bigint;retained without timestamp expansion or derived sample times |
+| `Title`,`Comment`,`CoreModuleVersion`,`SensorVersion`,`e2DevID`,`e2FWVer` | Nullable UTF-8-valid strings;original Unicode/content retained |
+| `PulseIntervalTime`,`IBIIntervalTime`,`EntrainmentIntervalTime`,`PctMedium`,`PctHigh` | Nullable finite numbers;no guessed interval/rate/unit conversion or new derived percentages |
+| `Endian` | Exactly0/0n big endian or1/1n little endian;original integer representation retained. Optional `expected.endian` pins it. No computer-native byte-order default |
+| `Pulse` | Nullable BLOB,exact unsigned16 words in declared byte order |
+| `LiveIBI`,`SampledIBI`,`ArtifactFlag`,`AccumZoneScore`,`ZoneScore`,`EntrainmentParameter` | Nullable BLOBs,exact signed32 words;zeroes,negative values,flags/sentinels and unscaled EP/score words retained |
+| `Free2`,`Free3`,`Tags`,`PowerSpectrum` | Nullable opaque BLOB or original finite scalar number/signed64 bigint/string;unknown packed content/placeholder storage classes are retained without guessed decoding |
+
+A BLOB can be an owned/snapshotted `Uint8Array`, immutable `Blob` or the existing `BinaryFileSource` interface `{size,read(offset,length,signal)}`. Other columns do not accept numeric strings, arrays from an arbitrary JSON exporter, omitted nulls, unsafe number integers or nonfinite values. Original database-version integer representation is retained in `metadata.nativeVersion`; `databaseVersion:9` identifies the admitted format.
+
+`openEmWaveSession(input, options)` validates the complete shape, scalar types, version/session/client/optional endian pins, BLOB widths and all configured budgets synchronously before snapshots or native reads. The parser does not prove that a host's version/row receipt came from SQLite;the Node adapter verifies the actual database/schema. This boundary makes independently supplied native records usable without forcing a database engine into the browser bundle.
+
+## Raw access,clock provenance and common getters
+
+`metadata()` on `.api.connection()` returns all24original scalar columns, byte-order interpretation, actual native version value and per-field BLOB length/count or opaque scalar. SQL NULL,an empty BLOB and scalar zero remain distinct. The typed field/column constants are exported for a host extractor to use without inventing a second schema.
+
+Each raw `EmWaveReading` contains `source`, `metadata`, `clockId`, `tracks` and `done`. All11BLOB/opaque columns remain available regardless of selected common getters:
+
+- Numeric tracks carry exact owned `bytes`, typed `Int32Array`/`Uint16Array`, `firstIndex` and `totalCount`. Each track keeps its own extent and index domain.
+- Opaque BLOBs carry `byteOffset`, `totalBytes` and original `bytes`. Opaque scalar fields carry `storage:'scalar'` and their original value. Nullable fields remain `null`.
+- Array lengths are not forced to agree. Exhausted present tracks have empty arrays at their exact terminal index while longer tracks continue. No byte,zero,artifact flag or opaque tail is discarded.
+
+`data.hrv.liveIbi` is labeled `per-beat`; `data.hrv.sampledIbi` is labeled `uniformly-sampled`. The [manufacturer distinguishes these two offerings](https://kb.heartmath.com/en/emwave-pro/sampled-vs-live-ibi-data). Their index clock IDs differ and include target user,connection,device and exact native client/session identity. No UTC,per-beat time accumulation,beat-event synthesis,resampling,artifact correction,nonpositive-value removal or coherence calculation occurs. Host-supplied `ibiUnit`/`sampledIbiRateHz` are assertions alongside unchanged words,not inferred from stored metadata or blindly assigned from current documentation to a historical record.
+
+All getters/streams share **one all-field finite cursor**. A call advances each nonexhausted track by its own next block. `getMany()` is sequential and does not align unrelated index domains. To make both projections from the same raw block, use `.api.connection().read()` once and the exported pure `emWaveHrv(reading,unit,rate)`/`emWavePulse(reading)` helpers. The latter requires a present native Pulse track. The direct parser also offers `read()` and bounded `readBytes(field,offset,length)` without owning a host resource's lifetime.
+
+Common native tools are `.api.connection().metadata()`, `.read()`, `.readBytes()` and `.close()`,with counters/close receipt on `.api`. No `.specific` alias,live sensor command,login workflow or undeclared hardware getter is added. Returned arrays are owned for that reading; projections can share those arrays with `raw`,so copy before editing. Editing returned bytes does not alter the parser's source snapshot.
+
+## Bounded acquisition and optional bulk reads
+
+Default limits:256elements per numeric field per pull,up to1024bytes per opaque BLOB,64MiB total native BLOB bytes,64MiB combined unique input backing buffers plus memory snapshots,1MiB combined raw/decoded block payload and32768UTF-8 metadata text bytes. Configurable maxima are65536elements,8GiB total BLOB bytes,256MiB memory-input budget,16MiB block budget and262144metadata bytes. Header checks read no BLOB bytes;custom range sources and Blob bodies remain lazy. Metadata text has an early length bound before UTF-8 traversal.
+
+Widths/total sizes and worst selected block payload are checked before allocating snapshots. Returned source backing allocations are capped separately by `maxBlockBytes`;therefore peak temporary input buffers plus owned raw/decoded blocks can exceed one block budget. Host sources must return owned bounded views,not a tiny view retaining an unbounded backing allocation. Only one bounded batch is in flight;there is no retained history,per-sample worker message,background poller or automatic replay/reconnect.
+
+An optional host `readBatch(requests,signal)` combines **all custom-range reads for one requested block into one host call**. Requests carry exact field/offset/length and results must match their order/count/length. Memory snapshots/immutable Blobs keep their own reads and are never replaced by a bulk callback. Empty/exhausted/nullable/scalar fields request no I/O. This is an internal pluggable callback,not another HTTP/socket format. The Node database adapter uses it to avoid one message per field/value. Native `readBytes()` uses the individual bounded range source.
+
+Raw field reads are exclusive with cursor pulls. Short/malformed/oversized/error results fail the cursor before publishing a partial block;diagnostics contain codes/positions rather than database paths or contents. A failed cursor cannot silently retry partly consumed native I/O. Native sources must remain open and immutable;the Node database adapter enforces its own transaction/schema/version checks rather than trust a mutable live database.
+
+The common handle reuses the canonical owned-input lifecycle. Its internal input type is now generic;the implementation of deadlines,abort,late-open cleanup,one operation at a time and acknowledged close is unchanged. It closes a supplied owner once and reports `{forced:true}` when disposal is unconfirmed. Custom range resources/bulk owners are single-use across handles;fresh memory-only receipts may replay with fresh owners. Plain `openEmWaveSession()` does not close caller-owned sources. Always disconnect a started common handle in `finally`.
+
+## Evidence and next work
+
+- 16focused core tests cover both byte orders/signed extrema,all35columns/IDs/schema/accessors,raw precision/null/empty/opaque distinctions,snapshots/budgets,lazy ranges/bulk requests,source faults,IBI clock provenance,explicit Pulse,finite cursor,lease ownership,deadline/abort/late cleanup and source-error redaction.
+- 35affected BioGraph/NEDF regression checks pass after making the existing owned-input payload type generic;51core checks total for this increment. Strict consumer compilation verifies exact native shapes,conditional `getPpg()`,typed IBI projections and absent aliases/live commands.
+- Actual Edge module-worker proof reads Blob-backed native records in both byte orders,including exact large native IDs,Unicode,negative values/flags,unscaled EP and independent clock labels;invalid byte order is refused. No native/database backend is installed.
+- An independent original Python `struct` reference verifies40numeric words across both byte orders and seven numeric tracks. No original Python/R implementation or vendor code is executed.
+- Source audit checks reconcile all35column names against the pinned original schema. No original code,customer data,SQLite/vendor SDK library or backend binary is packaged.
+
+## Read-only Node database workflow
+
+```ts
+import { createHealthApi } from 'health-codec/api';
+import { emWaveDatabaseDevice } from 'health-codec-node/heartmath/emdb';
+
+const session = createHealthApi({
+  session: emWaveDatabaseDevice({
+    path: absoluteDatabasePath,
+    pythonExecutable: installedPythonPath,
+    source: {
+      targetUserId: 'alice',
+      connectionId: 'recording',
+      deviceId: 'emwave',
+      transport: 'file',
+    },
+    parser: {
+      expected: {
+        clientRecId: permittedNativeClientId,
+        testRecId: selectedNativeSessionId,
+      },
+    },
+    ibiUnit: null,
+    sampledIbiRateHz: null,
+  }),
+}).device('session');
+await session.start({});
+
+try {
+  for await (const r of session.stream('hrv')) {
+    if (r.status === 'ok') await yourStore.append('alice', r);
+  }
+} finally {
+  await session.disconnect();
+}
+```
+
+Construction is inert. Only empty plain-object setup is accepted;paths,interpreter,SQL,native IDs and source attribution remain host configuration. The same core getter/raw shapes and optional `ppg:true` apply. No broad session/user enumeration or account-table export is performed. Integer IDs retain exact signed64 values,including values beyond JavaScript's safe number range.
+
+The optional route uses one host-installed Python3.11+ process and its standard SQLite library. It requires working signed64 incremental BLOB support:an in-memory capability probe checks both signed64 extremes **before opening the selected source**. The tested old Python3.11.0 build fails explicitly as `backend-version`;the existing Python3.13.5/SQLite3.49.1 runtime passes. No interpreter,SQLite package,FFI package,SDK or binary is downloaded/bundled. The [installed Node22.18 SQLite interface](https://nodejs.org/download/release/v22.18.0/docs/api/sqlite.html) lacks incremental BLOB handles;the selected [stdlib incremental API](https://docs.python.org/3.11/library/sqlite3.html#sqlite3.Connection.blobopen) avoids whole-BLOB materialization. Python/SQLite work stays in the existing killable process bridge.
+
+The source opens with `mode=ro`,private cache,query-only and untrusted-schema protections verified,read-uncommitted off,mmap disabled and a2MiB suggested page cache. One read transaction spans schema/metadata and all field handles. BLOBs and TEXT are read through read-only incremental handles;metadata text is bounded before decoding. SQLite UTF-8/UTF-16LE/UTF-16BE text is supported and kept separate from the physiological BLOB's `Endian` declaration. Null/empty/opaque scalar/negative/flag values remain unchanged. There is no full-table `.all()`/`SELECT *`,whole-file copy,automatic database discovery or per-value process message.
+
+Schema checks require actual ordinary tables,one version9row,the exact35-column/type/PK contract,nonnull native client identity and a matching rowid/session/client selection. Views,virtual/generated/extra-column schemas,missing/wrong owner/session/format and duplicate version rows fail closed. The schema descriptor comes from the canonical core table and is checked against a sealed fingerprint by the helper;there is no second column schema to maintain. An authorizer permits only the selected data/version reads and `typeof` operation,with account-table reads denied. No arbitrary SQL or command surface is exposed.
+
+Each requested block makes one bounded native `ranges` call across its nonexhausted custom fields. Persistent read-only BLOB handles supply the original bytes;the existing core decoder supplies typed words. At readiness the actual8MiB synthetic BLOB proof reads **zero sensor bytes**;its first block reads under100total sensor bytes. All limits remain explicit. Node `parser.maxBlockBytes` defaults1MiB and is capped at4MiB so raw bytes/base64/metadata fit the existing8MiB canonical wire envelope.
+
+Node-specific bounds are `maxDatabaseBytes` (default512MiB,max64GiB main-file size checked before open),`maxSqlSteps` (default1million,max10million approximate VM steps per operation),operation deadline (default5seconds,max120seconds) and close deadline (default2seconds,max30seconds). Main-file bounds do not bound existing WAL sidecars or impose a hard process-RAM limit. Incremental reads,page-cache settings,metadata/field/block caps and the isolated process keep work bounded at the stated boundaries. A read transaction can hold database locks;use an authorized snapshot/copy where appropriate for a running source application. WAL/coordination sidecars follow SQLite's normal behavior;the adapter does not change journal mode. A WAL writer test confirms an open reader sees its consistent old snapshot until explicit disconnect/restart.
+
+The existing native process lease defaults to30seconds idle,configurable1–60seconds. There is no keepalive,polling or automatic rewind/reconnect. Lease expiry closes the child;subsequent reads fail until explicitly restarted. If no close acknowledgment arrived,the close receipt remains unconfirmed even when the process has exited. Explicit normal close reports the native database/BLOB-handle acknowledgment and actual process exit.
+
+### Native diagnostics and gateway
+
+`.api.database()` is an inert diagnostic handle available before readiness:
+
+- `.metadata()` after readiness gives Python/SQLite versions,the checked64-bit row-ID capability,schema fingerprint,column count,readonly/snapshot/text-encoding declarations and exact selected IDs. It does not return a local path or account fields.
+- `.stats()` gives native range calls,bytes/max range,open BLOB handles,approximate SQL steps,metadata bytes and process/request-buffer counters. It performs one explicit request and starts no background monitor.
+- `.lastFailure` gives a sanitized provider code,including runtime capability failure,before readiness. Common setup/read results retain their usual generic error handling.
+- `.lastCloseReceipt` retains the full native acknowledgment (`databaseClosed`,`blobHandlesClosed`,`processExited`,`forced` where known). `.api.lastCloseResult` remains the canonical common close report. `.closed` indicates the request channel is closed;use the receipts to assess confirmed resource disposal.
+
+For HTTP/socket applications,export a trusted `createDevices(context)` registration with `setup:{}` and `source:context.source('session','file')`. The packaged `health-codec-node/examples/heartmath-emdb-devices.mjs` uses explicit host environment paths/client/session settings. Pass its module URL to the existing `startHealthDemoWorker`;the usual `connectHealthServer(...).start('session',{})` then returns common getters. Configure exact browser origins and application authorization as for other devices. Remote setup does not select SQL/path/owner,`.api` stays local,and no commands are remotely declared by this adapter. Existing `onReading` hooks can attach storage/business logic without another format.
+
+Step2 verification:12focused Node checks cover actual BE/LE databases,large exact IDs,readonly file hashes,restart,incremental8MiB BLOBs,WAL snapshot consistency,UTF16 text,version/schema/view/client/session/setup/capacity boundaries,idle lease,old-runtime refusal and authenticated worker HTTP.16core regressions and a real offline two-package install also pass (29focused checks this increment),with strict Node hints. Offline proof installs only the two Node packages and uses the explicitly supplied external Python;it is not a bundled-runtime claim. Source/helper/account/sensor failures are sanitized;synthetic databases only were used.
+
+Next step3/3:current export/native scope and final source/resource audit. Current JSON/XML/RR/assessment CSV schemas and proprietary live access remain separate;actual vendor database/current-runtime/device acceptance remains priority1,last.

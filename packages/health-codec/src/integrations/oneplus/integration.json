@@ -3,18 +3,26 @@
   "id": "oneplus",
   "name": "OnePlus / OHealth",
   "kind": "integration",
-  "guide": "../../../ONEPLUS.md",
+  "guide": "../../../docs/wearables/ONEPLUS.md",
   "routes": [
     { "kind": "native-history", "status": "Observed-publisher/type Health Connect profile implemented on the canonical store/session coordinator;only selected native types generate getters. No universal OHealth sync matrix or physical model acceptance inferred.", "sources": ["device.ts", "types.ts", "source.json"], "entrypoints": ["health-codec/local/oneplus"] },
-    { "kind": "native", "status": "Selected documented Wear OS models use the existing isolated foreground companion/SensorManager route with actual nearby selection,capabilities and grants;no new brand wrapper/backend or proprietary sensor access.", "sources": ["source.json", "../wear-os/device.ts", "../../../ONEPLUS.md"], "entrypoints": ["health-codec/local/wear", "health-codec/local/wear/device"] },
-    { "kind": "cloud", "status": "Documented user-enabled Strava sync can use the independent existing Strava adapter;no direct OHealth OAuth/API/token scraper or complete vendor-history claim.", "sources": ["source.json", "../../../ONEPLUS.md", "../strava"], "entrypoints": ["health-codec/cloud/strava"] },
-    { "kind": "bluetooth", "status": "No current exact-model vendor GATT/history/raw optical/ECG contract established;BLE version and sensor marketing do not establish a decoder.", "sources": ["source.json", "../../../ONEPLUS.md"], "entrypoints": [] },
-    { "kind": "file", "status": "No versioned OHealth/OnePlus account archive or original workout-file schema established;no guessed CSV/JSON/FIT/TCX parser is advertised as a vendor export route.", "sources": ["source.json", "../../../ONEPLUS.md"], "entrypoints": [] }
+    { "kind": "native", "status": "Selected documented Wear OS models use the existing isolated foreground companion/SensorManager route with actual nearby selection,capabilities and grants;no new brand wrapper/backend or proprietary sensor access.", "sources": ["source.json", "../wear-os/device.ts", "../../../docs/wearables/ONEPLUS.md"], "entrypoints": ["health-codec/local/wear", "health-codec/local/wear/device"] },
+    { "kind": "cloud", "status": "Documented user-enabled Strava sync can use the independent existing Strava adapter;no direct OHealth OAuth/API/token scraper or complete vendor-history claim.", "sources": ["source.json", "../../../docs/wearables/ONEPLUS.md", "../strava"], "entrypoints": ["health-codec/cloud/strava"] },
+    { "kind": "bluetooth", "status": "No current exact-model vendor GATT/history/raw optical/ECG contract established;BLE version and sensor marketing do not establish a decoder.", "sources": ["source.json", "../../../docs/wearables/ONEPLUS.md"], "entrypoints": [] },
+    { "kind": "file", "status": "No versioned OHealth/OnePlus account archive or original workout-file schema established;no guessed CSV/JSON/FIT/TCX parser is advertised as a vendor export route.", "sources": ["source.json", "../../../docs/wearables/ONEPLUS.md"], "entrypoints": [] }
   ],
   "shared": [
     { "path": "../../api/health-store-profile.ts", "description": "One existing source-profile setup/getter/page coordinator;no duplicated health store runtime." },
     { "path": "../../local/health/client.ts", "description": "Canonical source-filtered native history/changes,cursors,budgets,clocks and cancellation." },
     { "path": "../wear-os", "description": "Existing isolated Wear RPC decoder/common pull ownership and optional companion;no per-brand alias or SDK dependency." }
   ],
-  "commonHandles": [{ "name": "oneplusHealthDevice", "source": "device.ts", "import": "health-codec/local/oneplus" }]
+  "commonHandles": [
+    {
+      "name": "oneplusHealthDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/oneplus",
+      "example": {"args": ["input"], "start": "setup", "read": "getSleep()"},
+      "usage": {"inputs":{"input":"OnePlusHealthOptions { targetUserId, connectionId, bridge, deviceId, provider, originAppIds, records }"},"reads":["getSleep(request)","getHeartRate(request)","getSteps(request)","getOxygenSaturation(request)","getActivity(request)","getWeight(request)","getBodyComposition(request)","getRespiration(request)","getHrv(request)","getTemperature(request)","getProfile()"],"api":["close","availability","readAccess","requestReadAccess","historyPage","changesPage","history","changes","beginChanges"]}
+    }
+  ]
 }

@@ -2,21 +2,81 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../MEDIAPIPE.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/MEDIAPIPE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Browser Tasks Vision worker for pose/hand/face/gesture**
 
 Selected typed inference/worker workflow checked. Explicit task models, runtime/camera permissions and application accuracy acceptance required.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/motion/MEDIAPIPE.md) for the accepted values.
+
+`input` uses `{ source, runtime, task }`.
 
 ~~~js
-import { mediaPipeDevice } from "health-codec/local/mediapipe"
+import { createHealthApi } from 'health-codec/api';
+import { mediaPipeDevice } from 'health-codec/local/mediapipe';
+
+const sensor = mediaPipeDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getActivity();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `mediaPipeDevice` |
+| --- | --- |
+| Read once | `getActivity()`, `getProfile()` |
+| Stream names | `activity`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `infer`, `read`, `metadata`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('activity', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID:`mediapipe`. [Guide](../../../MEDIAPIPE.md). [Route inventory](integration.json).
+Integration ID:`mediapipe`. [Guide](../../../docs/motion/MEDIAPIPE.md). [Route inventory](integration.json).
 
 [Types](types.ts),[strict task snapshots](codec.ts),[owned client](client.ts),
 [worker](worker.ts),[camera/video input](camera.ts) and [common handles](device.ts)
@@ -319,10 +379,10 @@ two sessions. Always await disconnect/close,including after failed readiness.
 
 ## Evidence and acceptance
 
-[Coverage/source facts](../../../mediapipe-coverage.json) record exact package integrity,
+[Coverage/source facts](../../../evidence/coverage/mediapipe-coverage.json) record exact package integrity,
 module/type hashes,native output-field/method names and official model/image
 metadata. Source bodies,SDK binaries,WASM,models and sample images are not packaged.
-The [installed-browser proof](../../../mediapipe-browser-validation.json) uses a real offline
+The [installed-browser proof](../../../evidence/reports/mediapipe-browser-validation.json) uses a real offline
 core-only tarball install,then explicitly host-served test assets. It verifies
 positive pose33/hand21/face478-point outputs,holistic/gesture results,masks surviving
 later inference,VIDEO sequence/clock rules,IMAGE/RGBA/VideoFrame ownership,common

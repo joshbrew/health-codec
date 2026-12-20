@@ -1,6 +1,6 @@
 # Checkme Pod
 
-Owned device modules exported through `health-codec/local/viatom`. [Full API/layout guide](../../../../VIATOM-CHECKME-POD.md);transport/source pointers in [parent manifest](../integration.json).
+Owned device modules exported through `health-codec/local/viatom`. [Full API/layout guide](../../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-POD.md);transport/source pointers in [parent manifest](../integration.json).
 
 - `types.ts`: exact branch-pinned native options,live vitals/status/pulse words,finite oxi_T records and native tools.
 - `codec.ts`: strict20-byte parameters/u16 count/i16 pulse waveform;raw values/statuses preserved.

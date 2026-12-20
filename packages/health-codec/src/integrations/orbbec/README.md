@@ -2,23 +2,146 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../ORBBEC.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/ORBBEC.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected SDK v1/v2 supplied/native host, recording and playback**
 
 Synthetic SDK, full-HD worker and offline package proofs. Vendor runtime/model/ABI and physical acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/motion/ORBBEC.md) for the accepted values.
+
+`options` uses `{ source, serial, streams }`.
 
 ~~~js
-import { orbbecSourceDevice } from "health-codec/local/orbbec"
-import { orbbecDevice } from "health-codec-node/orbbec"
+import { createHealthApi } from 'health-codec/api';
+import { orbbecSourceDevice } from 'health-codec/local/orbbec';
+
+const sensor = orbbecSourceDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `orbbecSourceDevice` |
+| --- | --- |
+| Read once | `getImaging()`, `getVideo()`, `getAccelerometer()`, `getGyroscope()`, `getEvents()`, `getProfile()` |
+| Stream names | `imaging`, `video`, `accelerometer`, `gyroscope`, `events`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>orbbecDevice · health-codec-node/orbbec</summary>
+
+**Node host** · `health-codec-node` requires Python with the matching Orbbec SDK.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/motion/ORBBEC.md) for the accepted values.
+
+`options` uses `{ pythonExecutable, sdk, source, serial, streams }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { orbbecDevice } from 'health-codec-node/orbbec';
+
+const sensor = orbbecDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `orbbecDevice` |
+| --- | --- |
+| Read once | `getImaging()`, `getVideo()`, `getAccelerometer()`, `getGyroscope()`, `getEvents()`, `getProfile()` |
+| Stream names | `imaging`, `video`, `accelerometer`, `gyroscope`, `events`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `listProperties`, `getProperty`, `setProperty`, `getDeviceState`, `playbackStatus`, `playbackPause`, `playbackResume`, `playbackSetRate`, `recordingPause`, `recordingResume`, `stats`, `close`, `metadata`, `read` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Integration ID:`orbbec`. [Guide](../../../ORBBEC.md).
-[SDK-v1/OpenNI compatibility](../../../ORBBEC-V1.md).
+Integration ID:`orbbec`. [Guide](../../../docs/motion/ORBBEC.md).
+[SDK-v1/OpenNI compatibility](../../../docs/motion/ORBBEC-V1.md).
 [Route inventory](integration.json).
 
 [Types](types.ts),[strict snapshots](codec.ts) and [common handles](device.ts) are
@@ -35,8 +158,8 @@ recording publication uses the shared transport helper.
 
 Selected baseline4/4 complete:both-family acquisition/discovery/calibration/property/native/common/
 HTTP contracts,plus v2 recording/playback. V1 missing fields stay null;the host pins
-its compiled extension hash. [Final model/runtime/resource/package audit](../../../orbbec-audit.json),
-[benchmark](../../../orbbec-benchmark.json) and real offline two-package proof
+its compiled extension hash. [Final model/runtime/resource/package audit](../../../evidence/audits/orbbec-audit.json),
+[benchmark](../../../evidence/reports/orbbec-benchmark.json) and real offline two-package proof
 complete the selected scope. Physical/vendor-runtime acceptance remains priority1,last.
 
 <!-- generated driver guide -->
@@ -50,7 +173,7 @@ calibration,owned scalar controls,direct IPv4 network access and recording/playb
 Common/native handles retain typed data and source provenance. The host-selected optional backend is
 `pyorbbecsdk2==2.1.3` with native SDK`2.10.6`;the import name is `pyorbbecsdk`.
 SDK-v1 and SDK-v2 are incompatible selected routes,not automatic fallbacks.
-The [SDK-v1/OpenNI compatibility guide](../../../ORBBEC-V1.md) covers its
+The [SDK-v1/OpenNI compatibility guide](../../../docs/motion/ORBBEC-V1.md) covers its
 host-pinned binary,model/driver routes and nullable fields;the workflow below
 describes SDK-v2 unless a family is named.
 
@@ -480,7 +603,7 @@ automatic firmware/protocol upgrade or device-wide clock synchronization is appl
 The vendor separates v2-compatible Gemini/Femto/Astra/UVC firmware from historical
 v1 routes. The same marketed model can need different firmware/protocol handling.
 Astra+,Astra Pro Plus and Gemini2XL are specifically tracked in the v1 guide;
-they use the explicit [SDK-v1 route](../../../ORBBEC-V1.md),not this v2 route. All model/firmware and
+they use the explicit [SDK-v1 route](../../../docs/motion/ORBBEC-V1.md),not this v2 route. All model/firmware and
 sensor/format availability must come from actual SDK inspection. See the
 [vendor support comparison](https://github.com/orbbec/OrbbecSDK_v2#readme).
 
@@ -495,8 +618,8 @@ clock/loss/recovery and sustained throughput acceptance stays priority1,last.
 ## Final model/runtime/resource audit
 
 The selected baseline is **4/4 implemented**. The machine-readable
-[audit](../../../orbbec-audit.json) records exact public model/platform/runtime/distribution
-facts;[coverage](../../../orbbec-coverage.json) owns expected SDK-source facts and limits.
+[audit](../../../evidence/audits/orbbec-audit.json) records exact public model/platform/runtime/distribution
+facts;[coverage](../../../evidence/coverage/orbbec-coverage.json) owns expected SDK-source facts and limits.
 This is exact-profile admission,not certification of every sensor/format on every
 marketed model. The current [vendor family comparison](https://orbbec.github.io/pyorbbecsdk/source/1_overview/Introduction.html)
 and pinned SDK2.10.6 support table separate newer Gemini/Femto/Astra routes from
@@ -543,7 +666,7 @@ frame limit. A single test full-HD frame fits;larger frames or multi-image batch
 may require lower profile/batch settings or native consumption. No automatic
 truncation,downsampling or limit escalation is applied.
 
-[Observed benchmark](../../../orbbec-benchmark.json):12timed full-HD frames per SDK-family/
+[Observed benchmark](../../../evidence/reports/orbbec-benchmark.json):12timed full-HD frames per SDK-family/
 native-common mode,after warm-up,on this Windows x64 Node22.18 host. Bulk host
 Buffer or native Uint8Array base64 operations now avoid per-byte JS conversion
 when available;the portable browser fallback and canonical version1 format remain.
@@ -590,7 +713,7 @@ Pinned [Python wrapper2.1.3](https://github.com/orbbec/pyorbbecsdk/tree/4d01233f
 [sensor binding](https://github.com/orbbec/pyorbbecsdk/blob/4d01233f1ac6a3dc03ac702cc976c8886ed670cf/src/pyorbbecsdk/sensor.cpp) and
 [official package](https://pypi.org/project/pyorbbecsdk2/2.1.3/) define this scope.
 Twenty-three wrapper/header/config and seven native frame/IMU/record/playback source hashes are recorded
-as facts/API names in [coverage](../../../orbbec-coverage.json). Reproduce with
+as facts/API names in [coverage](../../../evidence/coverage/orbbec-coverage.json). Reproduce with
 `python scripts/audit-orbbec-sdk.py <pinned-source-root-or-flat-folder> <facts.json> [native-source-root]`.
 No vendor code body is redistributed. Original simulated SDK tests exercise the
 production capsule copy,queue,wire,ownership,cleanup and authenticated worker HTTP.

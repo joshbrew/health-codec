@@ -2,21 +2,86 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../BHAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/BHAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **App-owned initialized bHaptics Player JS/WASM**
 
 Typed inventory and selected finite output implemented. Host supplies SDK. Runtime/model/output acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/BHAPTICS.md) for the accepted values. Include `appId`, `apiKey` in `setup` (`BhapticsLogin`).
+
+`options` uses `BhapticsOptions { sdk, targets }`.
 
 ~~~js
-import { bhapticsDevice } from "health-codec/local/bhaptics"
+import { createHealthApi } from 'health-codec/api';
+import { bhapticsDevice } from 'health-codec/local/bhaptics';
+
+const sensor = bhapticsDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `bhapticsDevice` |
+| --- | --- |
+| Read once | `getProfile()`, `getDevices()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('play', input)`, `device.command('stop')`, `device.command('status')`, `device.command('mappings')` |
+| `device.api` | `connection` |
+| `device.api.connection()` | `close`, `play`, `stop`, `devices`, `mappings`, `status` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  profile: undefined,
+  devices: undefined,
+});
+
+console.log(batch.results.profile);
+console.log(batch.results.devices);
+~~~
+
+Request `status` through the shared command API.
+
+~~~js
+const response = await device.command('status');
+console.log(response);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Optional native SDK namespace interop. [Setup, full data/command contracts and limits](../../../BHAPTICS.md).
+Optional native SDK namespace interop. [Setup, full data/command contracts and limits](../../../docs/haptics/BHAPTICS.md).
 
 `integration.json` owns protocol/source/common-handle pointers; `source.json` records pinned public source evidence. Runtime: `types.ts` → `input.ts` → `client.ts` → `device.ts`; public import `health-codec/local/bhaptics`. Native SDK/Player/WASM are supplied by the app, never bundled or downloaded by this package. One application session can address multiple positions; layouts/indexes are explicit application assertions. Physical acceptance remains deferred.
 
@@ -24,7 +89,7 @@ Optional native SDK namespace interop. [Setup, full data/command contracts and l
 
 ## bHaptics Player
 
-Selected source adapter for an application-owned, initialized bHaptics JS/WASM namespace. Import only `health-codec/local/bhaptics`; it does not install, download, launch or import bHaptics Player, the vendor SDK, WASM, Bluetooth drivers, other device backends or a server. Source/fixture acceptance is recorded in [bhaptics-audit.json](../../../bhaptics-audit.json). Actual Player/browser/model/firmware and physical output acceptance remain priority 1.
+Selected source adapter for an application-owned, initialized bHaptics JS/WASM namespace. Import only `health-codec/local/bhaptics`; it does not install, download, launch or import bHaptics Player, the vendor SDK, WASM, Bluetooth drivers, other device backends or a server. Source/fixture acceptance is recorded in [bhaptics-audit.json](../../../evidence/audits/bhaptics-audit.json). Actual Player/browser/model/firmware and physical output acceptance remain priority 1.
 
 ## Minimal application setup
 
@@ -101,4 +166,4 @@ Setup and per-operation AbortSignals use the same finite owner as other local ha
 
 Development checks: build, `node --test tests/bhaptics.test.mjs`, `node scripts/check-bhaptics.mjs --bundles`, and the browser/installed scripts named `check-bhaptics-browser.mjs` / `check-bhaptics-installed.mjs`. The latter use the existing explicit host Playwright/TypeScript paths. Set `HEALTH_CODEC_BHAPTICS_DECLARATIONS_PATH` to the pinned SDK's raw `bhaptics_web.d.ts`, then run `node scripts/check-bhaptics-sdk.mjs` for strict bidirectional signature compatibility. It reads declarations only, installs nothing and executes no vendor code. Browser/installed workflow proofs use an original simulated namespace. `node scripts/check-bhaptics.mjs` checks recorded evidence, source hashes and queue consistency, rather than rerunning SDK or hardware tests.
 
-Reviewed 2026-11-03: [official JS reference](https://docs.bhaptics.com/sdk/js/references/), [JS setup guide](https://docs.bhaptics.com/sdk/js/guide/) and [tact-js source](https://github.com/bhaptics/tact-js/tree/d68c687cade7a5072cc4be703f7555982fcb9f29), SDK package 2.1.0. Pinned paths: `sdk/src/bhaptics_web.d.ts`, `sdk/src/bhaptics_web.js`, `sdk/src/index.ts`, `sdk/src/internal/position.ts`, `sdk/package.json`, `LICENSE`. Source manifest [source.json](../../../src/integrations/bhaptics/source.json) records hashes and exact limits. This is original interop code based on published signatures and behavior; it is not a reimplementation of the closed WASM/Player protocol. No vendor source, WASM, SDK, runtime, icon or credentials are redistributed. The vendor SDK is subject to its own **bHaptics SDK License Agreement**, not this package's license; obtain and review it through the official SDK distribution. The private development declaration compatibility check does not run the SDK or grant redistribution rights.
+Reviewed 2026-11-03: [official JS reference](https://docs.bhaptics.com/sdk/js/references/), [JS setup guide](https://docs.bhaptics.com/sdk/js/guide/) and [tact-js source](https://github.com/bhaptics/tact-js/tree/d68c687cade7a5072cc4be703f7555982fcb9f29), SDK package 2.1.0. Pinned paths: `sdk/src/bhaptics_web.d.ts`, `sdk/src/bhaptics_web.js`, `sdk/src/index.ts`, `sdk/src/internal/position.ts`, `sdk/package.json`, `LICENSE`. Source manifest [source.json](source.json) records hashes and exact limits. This is original interop code based on published signatures and behavior; it is not a reimplementation of the closed WASM/Player protocol. No vendor source, WASM, SDK, runtime, icon or credentials are redistributed. The vendor SDK is subject to its own **bHaptics SDK License Agreement**, not this package's license; obtain and review it through the official SDK distribution. The private development declaration compatibility check does not run the SDK or grant redistribution rights.

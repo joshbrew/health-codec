@@ -2,21 +2,84 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../HELIO-STRAP.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/HELIO-STRAP.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Amazfit Helio Strap standard HR broadcast**
 
 Standard HRS workflow implemented. Actual broadcast/firmware acceptance pending. Private history/raw PPG unresolved.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Use the signed-in wearer’s ID for `targetUserId`.
 
 ~~~js
-import { helioStrapDevice } from "health-codec/local/helio-strap"
+import { createHealthApi } from 'health-codec/api';
+import { helioStrapDevice } from 'health-codec/local/helio-strap';
+
+const sensor = helioStrapDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {
+    targetUserId,
+    connectionId: crypto.randomUUID(),
+  });
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `helioStrapDevice` |
+| --- | --- |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID:`helio-strap`. [Setup and data guide](../../../HELIO-STRAP.md). [Machine-readable routes](integration.json).
+Integration ID:`helio-strap`. [Setup and data guide](../../../docs/wearables/HELIO-STRAP.md). [Machine-readable routes](integration.json).
 
 `health-codec/local/helio-strap` exports `helioStrapDevice`:the familiar setup/getHeartRate/stream/disconnect workflow over the canonical standard Bluetooth decoder. The host confirms Heart Rate Push and selects the actual device. Browser and injected Capacitor transports share the same implementation.
 
@@ -103,4 +166,4 @@ This is the original Helio Strap's standard broadcast workflow. It does not impl
 
 The existing optional Zepp watch/App Service and Google Drive archive remain separate. The strap/ring are not assumed to run that watch app or emit its snapshots. Zepp's [partner onboarding](https://devopen.zepp.com/docs/getting-started/partner-onboarding) requires enterprise/application/data permission approval;health-summary push and FIT ping-pull are different delivery models. This increment does not invent cloud polling or replace the requested Google bypass.
 
-Eight new checks plus47 affected checks pass,covering the common handle,all shared decoder flags,cleanup,cancellation,overflow,typed setup/output and injected Capacitor use. Real browser-worker,authenticated worker-HTTP and offline core-only proofs exercise synthetic standard-service data. The selected17,660-byte graph contains only the profile,common API and canonical local heart-rate modules;no other profile or SDK/backend is forced. See [the step1 audit](../../../zepp-depth-step1-audit.json) for recorded evidence. Step2 reviews the existing watch/Google path and its common workflow;step3 closes model/modularity/access gaps. No simulator is reopened for this increment.
+Eight new checks plus47 affected checks pass,covering the common handle,all shared decoder flags,cleanup,cancellation,overflow,typed setup/output and injected Capacitor use. Real browser-worker,authenticated worker-HTTP and offline core-only proofs exercise synthetic standard-service data. The selected17,660-byte graph contains only the profile,common API and canonical local heart-rate modules;no other profile or SDK/backend is forced. See [the step1 audit](../../../evidence/audits/zepp-depth-step1-audit.json) for recorded evidence. Step2 reviews the existing watch/Google path and its common workflow;step3 closes model/modularity/access gaps. No simulator is reopened for this increment.

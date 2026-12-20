@@ -2,34 +2,157 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../INTERSON.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/INTERSON.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected RF callbacks or exact INT16 OpenIGTLink receive**
 
 Source/common/socket/worker proofs. Host SDK/managed assemblies and physical scanner remain required.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/imaging/INTERSON.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/INTERSON.md) as `setup`.
+
+`input` uses `IntersonRfDeviceOptions { format }`.
 
 ~~~js
-import { intersonRfDevice } from "health-codec/local/interson"
-import { intersonOpenIgtLinkDevice } from "health-codec-node/interson"
+import { createHealthApi } from 'health-codec/api';
+import { intersonRfDevice } from 'health-codec/local/interson';
+
+const sensor = intersonRfDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `intersonRfDevice` |
+| --- | --- |
+| Read once | `getImaging()`, `getEvents()`, `getProfile()` |
+| Stream names | `imaging`, `events`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>intersonOpenIgtLinkDevice · health-codec-node/interson</summary>
+
+**Node host** · `health-codec-node`.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/imaging/INTERSON.md) for the accepted values.
+
+`options` uses `IntersonOpenIgtLinkDeviceOptions { format, port, deviceName, host }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { intersonOpenIgtLinkDevice } from 'health-codec-node/interson';
+
+const sensor = intersonOpenIgtLinkDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getImaging();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `intersonOpenIgtLinkDevice` |
+| --- | --- |
+| Read once | `getImaging()`, `getEvents()`, `getProfile()` |
+| Stream names | `imaging`, `events`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
 <img src="../../../assets/icons/serial.svg" width="28" height="28" alt="Native USB SDK callback protocol">
 
-[Guide](../../../INTERSON.md) · [manifest](integration.json) · [source/commit pins](source.json) · [provenance](NOTICE.md).
+[Guide](../../../docs/imaging/INTERSON.md) · [manifest](integration.json) · [source/commit pins](source.json) · [provenance](NOTICE.md).
 
 **Selected software scope3/3;direct USB/SDK partial/gated:** source/access audit and passive complete signed16 RF callback snapshots for SeeMore SDK1 and Simpli Array SDK2. `types.ts` owns exact selected I/O and literal dimensions; `rf.ts` owns strict source selection,bounds and source-independent raw/sample storage. `health-codec/local/interson` imports only these original browser-safe tools.
 
-Older SeeMore C++ SDK,SDK1 C++/CLI,Array SDK2 and PLUS/OpenIGTLink routes retain separate version/protocol/dependency contracts. This decoder does not open USB,load .NET/SDK libraries,start scanning or infer calibrated images. [Common/source and optional gateway access](../../../INTERSON-SOURCE.md) are implemented by `source-types.ts`, `source-value.ts`, `source.ts` and `device.ts`;native DTOs/aliased buffers and exact raw RF/wire clocks remain preserved. One canonical `api/owned-input.ts` lifecycle is shared with file readers and `api/pull.ts` supplies familiar handles. The optional Node TCP source has its own owned folder/public entry. [Final resource/clock/package audit](../../../interson-final-audit.json) is complete. One low-level reader cannot cancel another;header-v2 duplicate/opaque metadata remains unedited. Native SDK access remains explicit and optional.
+Older SeeMore C++ SDK,SDK1 C++/CLI,Array SDK2 and PLUS/OpenIGTLink routes retain separate version/protocol/dependency contracts. This decoder does not open USB,load .NET/SDK libraries,start scanning or infer calibrated images. [Common/source and optional gateway access](../../../docs/imaging/INTERSON-SOURCE.md) are implemented by `source-types.ts`, `source-value.ts`, `source.ts` and `device.ts`;native DTOs/aliased buffers and exact raw RF/wire clocks remain preserved. One canonical `api/owned-input.ts` lifecycle is shared with file readers and `api/pull.ts` supplies familiar handles. The optional Node TCP source has its own owned folder/public entry. [Final resource/clock/package audit](../../../evidence/audits/interson-final-audit.json) is complete. One low-level reader cannot cancel another;header-v2 duplicate/opaque metadata remains unedited. Native SDK access remains explicit and optional.
 
 <!-- generated driver guide -->
 
 ## Interson native RF callback snapshots and separate device routes
 
-**Priority9 / ultrasound / Interson: selected software scope3/3 audited;direct access partial/gated.** The source/access audit and independent RF callback decoder are implemented. [Common/source handles and optional OpenIGTLink receive](../../../INTERSON-SOURCE.md) are implemented; direct USB/managed-SDK acquisition is separate and unimplemented. [Owned folder](../../../src/integrations/interson/README.md) · [source/commit pins](../../../src/integrations/interson/source.json) · [step1 audit](../../../interson-step1-audit.json) · [candidate queue](../../../ULTRASOUND.md).
+**Priority9 / ultrasound / Interson: selected software scope3/3 audited;direct access partial/gated.** The source/access audit and independent RF callback decoder are implemented. [Common/source handles and optional OpenIGTLink receive](../../../docs/imaging/INTERSON-SOURCE.md) are implemented; direct USB/managed-SDK acquisition is separate and unimplemented. [Owned folder](README.md) · [source/commit pins](source.json) · [step1 audit](../../../evidence/audits/interson-step1-audit.json) · [candidate queue](../../../docs/imaging/ULTRASOUND.md).
 
 ```js
 import { decodeIntersonRf } from 'health-codec/local/interson';
@@ -102,7 +225,7 @@ Both public wrappers reuse callback storage. No exact native acquisition timesta
 
 The Array B-mode wrapper and PLUS unsigned-short import/uint8 cast also differ. This increment does not advertise a B-mode pixel decoder until the selected raw/display contract is resolved. RF-to-brightness conversion and scan conversion are separate transforms, not raw RF access.
 
-The pinned Kitware Array RF server declares an INT16 `IMAGE`, device name `IntersonRF`, header2/metadata and full127×2048 payload. Its example sets probe controls/high voltage and sends on the callback thread. Its hardcoded geometry/sample-rate assumptions and metadata are examples, not measured calibration. It is not automatically launched or installed. Generic [OpenIGTLink](../../../OPENIGTLINK.md) already preserves raw scalar/endian/geometry/metadata and clocks, but that alone is not an implemented direct Interson driver.
+The pinned Kitware Array RF server declares an INT16 `IMAGE`, device name `IntersonRF`, header2/metadata and full127×2048 payload. Its example sets probe controls/high voltage and sends on the callback thread. Its hardcoded geometry/sample-rate assumptions and metadata are examples, not measured calibration. It is not automatically launched or installed. Generic [OpenIGTLink](../../../docs/imaging/OPENIGTLINK.md) already preserves raw scalar/endian/geometry/metadata and clocks, but that alone is not an implemented direct Interson driver.
 
 For a gateway route, the host must identify the actual SDK family,server build,selected channel and exact wire scalar/shape. Keep the original image and metadata alongside any common projection, including unexpected/opaque messages. Transport authorization,owner/device targeting and network payload/copy budgets stay with the host. Do not infer a native SDK or calibrated ultrasound modality solely from `deviceName`, substitute the Array uint8 projection for signed16 RF, or issue scan-control messages just to receive data.
 
@@ -112,4 +235,4 @@ Eight focused checks cover both exact callback layouts,all65,536 signed16 patter
 
 An independent Python standard-library fixture generator verifies38 normalized source snapshots from three pinned repositories and callback dimension constants,then emits two complete original byte fixtures. All **753,664 samples** agree with the JavaScript decoder,including full raw hashes and sample sums/extrema. These are synthetic byte-contract checks; no vendor SDK or source implementation is run. Actual browser module-worker and isolated offline core-only install checks pass. The selected unminified browser bundle is2,083 bytes and imports only this profile; no backend or other device is forced in.
 
-**[Step2 is complete](../../../INTERSON-SOURCE.md):** typed common/source handles and an optional receive-only Node gateway preserve full raw data,native DTOs and custom source tools. **[Step3 is complete](../../../interson-final-audit.json):** final ownership/resource/clock/package/gateway audit,including independent header-v2 TCP metadata/RF evidence and non-destructive low-level busy rejection. Remaining direct SDK/model gates stay explicit. Direct USB/.NET backend and physical/current firmware acceptance are not completed by this decoder. Physical/live-account acceptance remains priority1,last.
+**[Step2 is complete](../../../docs/imaging/INTERSON-SOURCE.md):** typed common/source handles and an optional receive-only Node gateway preserve full raw data,native DTOs and custom source tools. **[Step3 is complete](../../../evidence/audits/interson-final-audit.json):** final ownership/resource/clock/package/gateway audit,including independent header-v2 TCP metadata/RF evidence and non-destructive low-level busy rejection. Remaining direct SDK/model gates stay explicit. Direct USB/.NET backend and physical/current firmware acceptance are not completed by this decoder. Physical/live-account acceptance remains priority1,last.

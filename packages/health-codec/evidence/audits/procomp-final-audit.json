@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "id": "procomp-final",
+  "reviewedAt": "2026-10-31",
+  "status": "selected-export-baseline-complete-live-access-gated",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "targetStatus": "partial_gated",
+  "implementedEntries": [
+    "health-codec/files/biograph",
+    "health-codec-node/procomp/biograph"
+  ],
+  "nativeRuntimeBindingImplemented": false,
+  "historicalEvidence": {
+    "step1": "evidence/audits/procomp-step1-audit.json",
+    "step2": "evidence/audits/procomp-step2-audit.json",
+    "browserProof": {
+      "actualModuleWorker": true,
+      "physicalHardware": false,
+      "optionalBackendsInstalled": 0,
+      "unicode": "Participant: Zoë 東京",
+      "values": [
+        1.25,
+        -2.5,
+        0
+      ],
+      "cells": [
+        "0.000",
+        " +1.2500e+0 "
+      ],
+      "rate": null,
+      "unit": null,
+      "done": true,
+      "byte": 239,
+      "events": [
+        [
+          0.25,
+          800
+        ],
+        [
+          0.25,
+          810
+        ]
+      ],
+      "wrongMode": true,
+      "closes": 1,
+      "browserVersion": "156.0.4314.50"
+    },
+    "installedPackageProof": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "actualNodeFiles": true,
+        "authenticatedWorkerHttp": true,
+        "sourceAndLayoutPinned": true,
+        "originalHeadersAndCells": true,
+        "relativeSecondsOnly": true,
+        "intervalDuplicates": true,
+        "finiteEof": true,
+        "awaitedBusinessHook": true,
+        "noRemoteNativeCommands": true,
+        "canonicalWireOnly": true,
+        "cleanHostClose": true,
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false,
+        "unicode": "Participant: Zoë 東京"
+      }
+    }
+  },
+  "validation": {
+    "currentCoreChecks": 17,
+    "newCoreRegressions": 2,
+    "historicalNodeChecks": 6,
+    "historicalBrowserChecks": 1,
+    "historicalOfflineChecks": 1,
+    "totalDistinctRouteChecks": 25,
+    "sourceInventoryAudit": "separate",
+    "vendorCodeExecuted": false,
+    "vendorRuntimeLoaded": false,
+    "physicalHardware": false,
+    "vendorRecording": false
+  },
+  "contractInventory": "evidence/reports/procomp-native-contract.json",
+  "contractSummary": {
+    "interfaces": 9,
+    "ownRawMembers": 249,
+    "events": 15,
+    "enums": 19,
+    "enumMembers": 177,
+    "coclasses": 4
+  },
+  "localRuntimeProbe": {
+    "date": "2026-10-31",
+    "clsid": "897b372a-f588-4143-aa5d-3414d1dbc42e",
+    "operation": "Read only ClassesRoot CLSID InprocServer32,Registry32/64;no COM activation",
+    "views": [
+      {
+        "view": "Registry32",
+        "registered": false
+      },
+      {
+        "view": "Registry64",
+        "registered": false
+      }
+    ],
+    "limit": "Registration absence on this machine only;not a scan of unregistered files or other hosts."
+  },
+  "sources": [
+    {
+      "file": "pspm_get_biograph.m",
+      "url": "https://github.com/bachlab/PsPM/blob/1739a7472e3284f58680f4401f340bdd3724a9c1/src/pspm_get_biograph.m",
+      "bytes": 2937,
+      "sha256": "8c204f067b60d42cbe3a34b67b5a41a68706e733e6c256d5f523259f54aae85e",
+      "boundary": "Nine header lines,two comma-delimited numeric columns,channel/interval titles;interval first column seconds. No header digit concatenation copied."
+    },
+    {
+      "file": "pspm_get_biograph_test.m",
+      "url": "https://github.com/bachlab/PsPM/blob/1739a7472e3284f58680f4401f340bdd3724a9c1/test/pspm_get_biograph_test.m",
+      "bytes": 662,
+      "sha256": "19aa5c2a96ff6bce4e9d7e1d82d29196bc9b7d9805211af0f80ef8ec3af3b1dc",
+      "boundary": "Names two external recordings;not present in inspected tree and not used for validation."
+    },
+    {
+      "file": "TTLLiveCtrl.tlh",
+      "url": "https://github.com/opendragon/Core_MPlusM/blob/c82bb00761551a86abe50c86e0df1f247704c848/ProComp2/ProComp2InputService/ProCompLib/inc/TTLLiveCtrl.tlh",
+      "bytes": 62664,
+      "sha256": "75401d11939fad9b11070c8e026229e833a63fb963ce36d8b2d8bf3001d84424",
+      "boundary": "Generated2006 Win32 COM declarations available;historical interface evidence,not a current authorized ABI/runtime."
+    },
+    {
+      "file": "TTLLiveCtrl.tli",
+      "url": "https://github.com/opendragon/Core_MPlusM/blob/c82bb00761551a86abe50c86e0df1f247704c848/ProComp2/ProComp2InputService/ProCompLib/inc/TTLLiveCtrl.tli",
+      "bytes": 59025,
+      "sha256": "3904f8f83bad119668019d671714722970828de871446ab994e4115a53b65673",
+      "boundary": "Generated inline COM wrappers present;source inspection only,no copy/execute/distribution."
+    },
+    {
+      "file": "m+mProComp2InputThread.cpp",
+      "url": "https://github.com/opendragon/Core_MPlusM/blob/c82bb00761551a86abe50c86e0df1f247704c848/ProComp2/ProComp2InputService/m+mProComp2InputThread.cpp",
+      "bytes": 12939,
+      "sha256": "8b883cefc19f9de38049fa973b74c318a2890adc016830654cec6ff4f2e70a72",
+      "boundary": "Historical bulk acquisition/lifecycle example;does not establish current runtime/model support or safe defaults."
+    },
+    {
+      "file": "LICENSE.md",
+      "url": "https://github.com/opendragon/Core_MPlusM/blob/c82bb00761551a86abe50c86e0df1f247704c848/LICENSE.md",
+      "bytes": 1528,
+      "sha256": "dfae8074532020ddf90b8a9c8112820d2a8473b45a614172c838d2ad21340670",
+      "boundary": "Adapter repository license inspected;not treated as an independent current vendor runtime license. No vendor implementation copied or executed."
+    },
+    {
+      "file": "license.txt",
+      "url": "https://github.com/opendragon/Core_MPlusM/blob/c82bb00761551a86abe50c86e0df1f247704c848/license.txt",
+      "bytes": 1626,
+      "sha256": "abc73c2ff09a1dfbd4c1b12b4e771146142c1860c5c0144d575572e70efb83e3",
+      "boundary": "Adapter repository license inspected;not treated as an independent current vendor runtime license. No vendor implementation copied or executed."
+    }
+  ],
+  "dispositions": [
+    {
+      "id": "selected-export",
+      "status": "implemented",
+      "reason": "Independent selected nine-line/two-column channel/interval UTF8 reader,explicit typed metric/unit/rate and original/raw bytes/cells/relative times.",
+      "nextRequirement": "Actual selected export-version/recording acceptance remains priority1,last."
+    },
+    {
+      "id": "node-file-gateway",
+      "status": "implemented",
+      "reason": "Same core parser/shared pinned file owner/common lifetime and existing worker HTTP/business hook;offline two-package proof.",
+      "nextRequirement": "Production grants/app hooks remain host configuration;no remote native commands declared."
+    },
+    {
+      "id": "native-com",
+      "status": "access_required",
+      "reason": "249raw declarations/15events and complete generated2006Win32 source available,not a current runtime/API handshake. No relevant COM class registered in either local view.",
+      "nextRequirement": "Exact usable authorized runtime/type-library/architecture/version plus tested buffer/lifetime/clock/unit/status contracts before live binding."
+    },
+    {
+      "id": "native-tcp",
+      "status": "specification_required",
+      "reason": "Vendor advertises TCP/Connection Server but usable sample/control/timing/framing not supplied by inspected public pages.",
+      "nextRequirement": "Versioned protocol/channel/units/clock/error reference vectors."
+    },
+    {
+      "id": "native-control-and-status",
+      "status": "access_required",
+      "reason": "Discovery/lifecycle/units/scale/autozero/impedance/battery/gaps/sync/recording/playback/output/decryption declarations inventoried,not implemented.",
+      "nextRequirement": "Current SDK semantics and explicit controls/ownership/cleanup rules;no automatic writes/gap fill or inferred decrypted output."
+    },
+    {
+      "id": "other-files",
+      "status": "specification_required",
+      "reason": "No inferred one-column/ANSI/other header/multi-column/database schema or universal BioGraph provenance.",
+      "nextRequirement": "Exact layout/unit/timing semantics and deidentified authorized fixtures for each added format."
+    },
+    {
+      "id": "physical-acceptance",
+      "status": "deferred_verification",
+      "reason": "Synthetic/resource/browser/worker/offline proofs are not actual hardware/current runtime or recording acceptance.",
+      "nextRequirement": "Priority1,last:exact model/firmware/sensor/runtime/OS/export/units/clock/loss/throughput acceptance."
+    }
+  ],
+  "implementationRefs": [
+    "packages/health-codec/docs/biofeedback/PROCOMP-AUDIT.md",
+    "packages/health-codec/docs/biofeedback/PROCOMP-BIOGRAPH.md",
+    "packages/health-codec/docs/biofeedback/PROCOMP.md",
+    "packages/health-codec/evidence/audits/procomp-final-audit.json",
+    "packages/health-codec/evidence/reports/procomp-native-contract.json",
+    "packages/health-codec/scripts/procomp-contract-inventory.mjs",
+    "packages/health-codec/scripts/check-procomp-audit.mjs",
+    "packages/health-codec/tests/biograph.test.mjs"
+  ]
+}

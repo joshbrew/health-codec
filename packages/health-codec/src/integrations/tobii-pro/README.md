@@ -2,26 +2,149 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../TOBII-PRO.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/TOBII-PRO.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Screen tracker SDK2.1 source and optional isolated Python host**
 
 Synthetic acquisition/discovery/control/calibration/worker baseline checked. SDK/license/runtime and physical tracker acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/motion/TOBII-PRO.md) for the accepted values.
+
+`options` uses `{ source, serial, address, streams }`.
 
 ~~~js
-import { tobiiProSourceDevice } from "health-codec/local/tobii-pro"
-import { tobiiProDevice } from "health-codec-node/tobii-pro"
+import { createHealthApi } from 'health-codec/api';
+import { tobiiProSourceDevice } from 'health-codec/local/tobii-pro';
+
+const sensor = tobiiProSourceDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `tobiiProSourceDevice` |
+| --- | --- |
+| Read once | `getGaze()`, `getPupil()`, `getVideo()`, `getEvents()`, `getProfile()` |
+| Stream names | `gaze`, `pupil`, `video`, `events`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>tobiiProDevice · health-codec-node/tobii-pro</summary>
+
+**Node host** · `health-codec-node` requires Python with the compatible Tobii Pro SDK.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/motion/TOBII-PRO.md) for the accepted values.
+
+`options` uses `{ serial, source, pythonExecutable, address }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { tobiiProDevice } from 'health-codec-node/tobii-pro';
+
+const sensor = tobiiProDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `tobiiProDevice` |
+| --- | --- |
+| Read once | `getGaze()`, `getPupil()`, `getVideo()`, `getEvents()`, `getProfile()` |
+| Stream names | `gaze`, `pupil`, `video`, `events`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `stats`, `close`, `metadata`, `read`, `getSystemTimeStamp`, `getAllGazeOutputFrequencies`, `getGazeOutputFrequency`, `setGazeOutputFrequency`, `getAllEyeTrackingModes`, `getEyeTrackingMode`, `setEyeTrackingMode`, `getDisplayArea`, `setDisplayArea`, `setDeviceName`, `retrieveCalibrationData`, `applyCalibrationData`, `applyLicenses`, `clearAppliedLicenses` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Integration ID:`tobii-pro`. [Guide](../../../TOBII-PRO.md). [Route inventory](integration.json). [Coverage](../../../tobii-pro-coverage.json).
+Integration ID:`tobii-pro`. [Guide](../../../docs/motion/TOBII-PRO.md). [Route inventory](integration.json). [Coverage](../../../evidence/coverage/tobii-pro-coverage.json).
 
 [Types](types.ts),[bounded dictionary validation](codec.ts) and [common adapter](device.ts) expose gaze/pupil/profile plus selected GIF/auxiliary callback batches without a browser backend import. [Optional Node client](../../../../health-codec-node/src/integrations/tobii-pro/client.mjs)/[Python helper](../../../../health-codec-node/src/integrations/tobii-pro/bridge.py) own SDK2.1 subscriptions,exact serial/address,aggregate queue budgets,integrity guards and acknowledged cleanup through the existing canonical wire process transport. Vendor SDK/Python/driver are installed separately,never shipped or implicitly downloaded.
 
-Tobii selected PythonSDK2.1 baseline3/3 audited. [Final audit](../../../tobii-pro-audit.json) records all15EyeTracker methods,2module functions/__version__,18subscriptions,5methods per calibration class,SDK model/platform/runtime limits,18source hashes,73focused checks,strict types,real offline two-package install and synthetic demand throughput. No refresh alias/private SDK call or automatic reconnect. Built-in metadata is the admitted setup descriptor. Partial receive buffers release after close,including forced cleanup. SDK/device/platform acceptance remains priority1,last;priority4 EyeLink next.
+Tobii selected PythonSDK2.1 baseline3/3 audited. [Final audit](../../../evidence/audits/tobii-pro-audit.json) records all15EyeTracker methods,2module functions/__version__,18subscriptions,5methods per calibration class,SDK model/platform/runtime limits,18source hashes,73focused checks,strict types,real offline two-package install and synthetic demand throughput. No refresh alias/private SDK call or automatic reconnect. Built-in metadata is the admitted setup descriptor. Partial receive buffers release after close,including forced cleanup. SDK/device/platform acceptance remains priority1,last;priority4 EyeLink next.
 
 <!-- generated driver guide -->
 
@@ -29,7 +152,7 @@ Tobii selected PythonSDK2.1 baseline3/3 audited. [Final audit](../../../tobii-pr
 
 `health-codec/local/tobii-pro` owns the browser-safe dictionary types,validation and common adapter. `health-codec-node/tobii-pro` adds an **optional isolated Python SDK helper**. Importing or registering either entry does not start a process,discover hardware,install a dependency or alter a tracker.
 
-All three tracked Tobii increments are audited complete for the selected Python SDK2.1 scope:acquisition,explicit discovery/configuration/licenses/calibration,and the final capability/backend/lifecycle/performance audit. [Final audit](../../../tobii-pro-audit.json). This is separate from [Tobii Glasses3](../../../TOBII-GLASSES3.md). No blanket consumer Eye Tracker5,EyeX,model,firmware or platform compatibility is claimed.
+All three tracked Tobii increments are audited complete for the selected Python SDK2.1 scope:acquisition,explicit discovery/configuration/licenses/calibration,and the final capability/backend/lifecycle/performance audit. [Final audit](../../../evidence/audits/tobii-pro-audit.json). This is separate from [Tobii Glasses3](../../../docs/motion/TOBII-GLASSES3.md). No blanket consumer Eye Tracker5,EyeX,model,firmware or platform compatibility is claimed.
 
 ## Few-line workflow
 
@@ -200,7 +323,7 @@ Close unsubscribes the **exact owned callback** from every attempted registratio
 
 ## Browser,server and custom hosts
 
-Register `tobiiProDevice(options)` in an existing `createDevices()` worker/server module,with `setup:{}`. Clients keep the same `start('eyes')`,`getGaze()`/`getPupil()`/`getVideo()`/`getEvents()`/`getProfile()` flow. The browser imports the normal remote API and does not install Python or the SDK. [Server setup](../../../SERVER.md) supplies existing authenticated ownership/access controls;this adapter adds no public network listener. `bridgePath` is an optional absolute trusted-host helper override,not a client parameter.
+Register `tobiiProDevice(options)` in an existing `createDevices()` worker/server module,with `setup:{}`. Clients keep the same `start('eyes')`,`getGaze()`/`getPupil()`/`getVideo()`/`getEvents()`/`getProfile()` flow. The browser imports the normal remote API and does not install Python or the SDK. [Server setup](../../../docs/api/SERVER.md) supplies existing authenticated ownership/access controls;this adapter adds no public network listener. `bridgePath` is an optional absolute trusted-host helper override,not a client parameter.
 
 For another native host,use `tobiiProSourceDevice({source,serial,address,streams,connect(signal)})`. Its connection implements `metadata()`,`read(stream)`,`close()`,source and closed/optional ready. The core adapter validates expected ownership,metadata and callback shapes,snapshots outputs and enforces increasing per-stream admission sequences. There is no native SDK/WebBluetooth/WebSerial import in this browser-safe entry. It is an adapter contract,not direct browser support for the Tobii Research SDK.
 
@@ -232,7 +355,7 @@ Threaded synthetic callbacks exercise concurrent demand,overflow and acknowledge
 
 A fresh offline install of actual core/Node tarballs ran public imports,discovery,gaze acquisition,monocular calibration and active-mode cleanup using only an original synthetic SDK. It installed exactly `health-codec` and `health-codec-node`,with no optional backends,workspace links,install scripts or vendor binaries. Reproduce with `node packages/health-codec-node/scripts/check-tobii-pro-package.mjs`.
 
-The [recorded benchmark](../../../tobii-pro-audit.json) measured6400complete native gaze dictionaries per path after10warmup batches. The final observed maximum-demand run was6173records/sec through the native handle and5002through the common API on this laptop. Node CPU times were500/578ms respectively;helper CPU was not measured. Earlier observations varied with machine load. This is not paced device timing,loss/jitter,peak-memory or physical throughput acceptance. Raw copying/validation and canonical wire overhead remain intentional trust boundaries,with no extra signal processing or mandatory backend.
+The [recorded benchmark](../../../evidence/audits/tobii-pro-audit.json) measured6400complete native gaze dictionaries per path after10warmup batches. The final observed maximum-demand run was6173records/sec through the native handle and5002through the common API on this laptop. Node CPU times were500/578ms respectively;helper CPU was not measured. Earlier observations varied with machine load. This is not paced device timing,loss/jitter,peak-memory or physical throughput acceptance. Raw copying/validation and canonical wire overhead remain intentional trust boundaries,with no extra signal processing or mandatory backend.
 
 ```sh
 node --expose-gc packages/health-codec-node/scripts/bench-tobii-pro.mjs
@@ -242,7 +365,7 @@ Remaining gates are explicit host SDK/runtime/driver/feature entitlements and pr
 
 ## Sources,validation and next work
 
-Public field/signature facts were checked against [Python SDK2.1 reference](https://developer.tobiipro.com/tobii.research/python/reference/2.1.0.3-alpha-gd8b35e1b/classtobii__research_1_1EyeTracker.html),[official setup](https://developer.tobiipro.com/python/python-getting-started.html),[coordinate systems](https://developer.tobiipro.com/commonconcepts/coordinatesystems.html),[native timing](https://developer.tobiipro.com/commonconcepts/timestamp-and-timing.html) and the [screen calibration](https://developer.tobiipro.com/tobii.research/python/reference/2.1.0.3-alpha-gd8b35e1b/classtobii__research_1_1ScreenBasedCalibration.html),[monocular calibration](https://developer.tobiipro.com/tobii.research/python/reference/2.1.0.3-alpha-gd8b35e1b/classtobii__research_1_1ScreenBasedMonocularCalibration.html),[binary license-key contract](https://developer.tobiipro.com/tobii.research/python/reference/2.1.0.3-alpha-gd8b35e1b/classtobii__research_1_1LicenseKey.html) and publisher's [2.1.0 wheel](https://pypi.org/project/tobii-research/2.1.0/). The temporary audit wheel SHA256 is recorded in [coverage](../../../tobii-pro-coverage.json);it is neither installed nor redistributed. The [current product page](https://www.tobii.com/products/software/applications-and-developer-kits/tobii-pro-sdk) distinguishes model-specific image/openness/external-signal capabilities.
+Public field/signature facts were checked against [Python SDK2.1 reference](https://developer.tobiipro.com/tobii.research/python/reference/2.1.0.3-alpha-gd8b35e1b/classtobii__research_1_1EyeTracker.html),[official setup](https://developer.tobiipro.com/python/python-getting-started.html),[coordinate systems](https://developer.tobiipro.com/commonconcepts/coordinatesystems.html),[native timing](https://developer.tobiipro.com/commonconcepts/timestamp-and-timing.html) and the [screen calibration](https://developer.tobiipro.com/tobii.research/python/reference/2.1.0.3-alpha-gd8b35e1b/classtobii__research_1_1ScreenBasedCalibration.html),[monocular calibration](https://developer.tobiipro.com/tobii.research/python/reference/2.1.0.3-alpha-gd8b35e1b/classtobii__research_1_1ScreenBasedMonocularCalibration.html),[binary license-key contract](https://developer.tobiipro.com/tobii.research/python/reference/2.1.0.3-alpha-gd8b35e1b/classtobii__research_1_1LicenseKey.html) and publisher's [2.1.0 wheel](https://pypi.org/project/tobii-research/2.1.0/). The temporary audit wheel SHA256 is recorded in [coverage](../../../evidence/coverage/tobii-pro-coverage.json);it is neither installed nor redistributed. The [current product page](https://www.tobii.com/products/software/applications-and-developer-kits/tobii-pro-sdk) distinguishes model-specific image/openness/external-signal capabilities.
 
 Validation uses independent synthetic SDK callbacks through the actual Python helper/process/wire,common/native getters and acquisition-worker HTTP. It covers both-eye fields,all8 callback categories,original GIFs,unknown data,nonfinite/int64 values,ownership,queues,partial startup,subscription failure/overflow/loss,abort/deadline,idle expiry and cleanup receipts. Strict public consumers and package/import checks are part of this increment. No vendor runtime/hardware acceptance is claimed;physical checks remain priority1,last.
 

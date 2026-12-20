@@ -2,21 +2,98 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../MOVISENS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#biosignals-and-biofeedback) · [Guide](../../../docs/biofeedback/MOVISENS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected BLE attribute profiles and Unisens exports**
 
 Typed layouts, synthetic GATT/worker and canonical export reader. SDK5 security/plaintext host, model and actual exports need acceptance.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`mapping` uses `MovisensMapping`. `options` uses `{ source, expectedDeviceId, protocol }`.
 
 ~~~js
-import { movisensDevice } from "health-codec/local/movisens"
+import { createHealthApi } from 'health-codec/api';
+import { movisensDevice } from 'health-codec/local/movisens';
+
+const sensor = movisensDevice(mapping, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `movisensDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `pull`, `next`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Owned attribute schema,independent codec,typed native client,structural GATT and common factory. [integration.json](integration.json) identifies protocol/source/public/shared pointers;[MOVISENS.md](../../../MOVISENS.md) is the authoritative setup/data/clock/security/ownership/coverage guide.
+Owned attribute schema,independent codec,typed native client,structural GATT and common factory. [integration.json](integration.json) identifies protocol/source/public/shared pointers;[MOVISENS.md](../../../docs/biofeedback/MOVISENS.md) is the authoritative setup/data/clock/security/ownership/coverage guide.
 
 Public entry: `health-codec/local/movisens`. Direct unprotected historical GATT and host-authenticated current plaintext attributes are explicit separate boundaries. No SDK,phone backend,PAKE implementation or raw Unisens reader is bundled or implicitly installed.
 
@@ -30,7 +107,7 @@ The source boundary is explicit: direct structural Web Bluetooth/Capacitor GATT 
 
 ## Audited contracts and profiles
 
-References are the [published BLE documentation](https://docs.movisens.com/BluetoothLowEnergy/), [pinned MovisensGattLib 5 source](https://github.com/movisens/MovisensGattLib/tree/9a681e01287133bbfaba545ba5cb95269ffeec1b), and [pinned SmartGattLib byte primitives](https://github.com/movisens/SmartGattLib/blob/a3a03fed782ded3e6d3c007c617b24f4f18e089b/src/main/java/com/movisens/smartgattlib/helper/GattByteBuffer.java). 77 source attribute classes were checked against the registry; native field widths/order match. No Java implementation, GPL runtime, SDK code or vendor asset is redistributed. UUIDs, field layouts and scaling constants are protocol facts used by a new table-driven codec. [Coverage evidence](../../../movisens-coverage.json) records exact source blobs and outstanding gates.
+References are the [published BLE documentation](https://docs.movisens.com/BluetoothLowEnergy/), [pinned MovisensGattLib 5 source](https://github.com/movisens/MovisensGattLib/tree/9a681e01287133bbfaba545ba5cb95269ffeec1b), and [pinned SmartGattLib byte primitives](https://github.com/movisens/SmartGattLib/blob/a3a03fed782ded3e6d3c007c617b24f4f18e089b/src/main/java/com/movisens/smartgattlib/helper/GattByteBuffer.java). 77 source attribute classes were checked against the registry; native field widths/order match. No Java implementation, GPL runtime, SDK code or vendor asset is redistributed. UUIDs, field layouts and scaling constants are protocol facts used by a new table-driven codec. [Coverage evidence](../../../evidence/coverage/movisens-coverage.json) records exact source blobs and outstanding gates.
 
 Choose `protocol:'docs-1.15'` or `protocol:'gattlib-5'` explicitly. These identify audited contracts, not a version negotiation or automatic firmware detector. SDK5 light/RGB packets contain a 16-bit packet counter absent from the older documentation; packet length never silently selects a profile. SDK5 packed low-latency EDA has two signed 16 values and respiration has four; those layouts require that profile. It also adds battery-voltage and control/security-state attributes. The older measurement-enabled characteristic is unavailable in the SDK5 profile; explicit start/stop controls have distinct native UUIDs. Both profiles produce the same application-facing decoded shape.
 
@@ -182,11 +259,11 @@ const definition = movisensDevice(mapping, {
 
 `MovisensLink` declares its exact selected ID, security state, readiness/closed state, maximum native write bytes, complete attribute read/write, fixed subscribe and close functions. `security:'host-authenticated'` is the host boundary assertion: the host must perform authorized pairing, decryption and integrity checks. It is not evidence generated by this codec. Ciphertext must never be passed into a plaintext decoder. The package does not disable security, try colour codes/passwords, seal/unseal sensors or bypass lockouts. Protected raw GATT cannot be made functional merely by changing the selected protocol string.
 
-The [trusted server example](../../../../health-codec-node/examples/movisens-devices.mjs) loads only an explicitly supplied host link module when setup is called, uses `context.source()` and pins the ID/subscription history. Native credentials/keys stay in that host. Existing authenticated HTTP/socket adapters and acquisition workers are described in [SERVER.md](../../../SERVER.md); remote setup cannot choose the host module, source owner, protocol or subscriptions. No Node BLE/pairing backend is automatically installed. Service placement for newer attributes absent from the public service table is intentionally null in the registry; the authenticated host must resolve those UUIDs from its verified environment.
+The [trusted server example](../../../../health-codec-node/examples/movisens-devices.mjs) loads only an explicitly supplied host link module when setup is called, uses `context.source()` and pins the ID/subscription history. Native credentials/keys stay in that host. Existing authenticated HTTP/socket adapters and acquisition workers are described in [SERVER.md](../../../docs/api/SERVER.md); remote setup cannot choose the host module, source owner, protocol or subscriptions. No Node BLE/pairing backend is automatically installed. Service placement for newer attributes absent from the public service table is intentionally null in the registry; the authenticated host must resolve those UUIDs from its verified environment.
 
 ## Coverage and remaining work
 
-The published documentation discusses Move/EcgMove/EdaMove/LightMove generations and firmware-dependent signal availability. Support here means an audited selected attribute contract; it does not attest every model/firmware. In particular, internally logged raw ECG, raw accelerometer/gyroscope, pressure, light and other high-rate recordings are not automatically available through these BLE summary characteristics. The [shared Unisens recording API](../../../UNISENS.md) now supplies that separate file boundary;actual Movisens/current-exporter acceptance remains. The SCL mean is not raw EDA; derived movement acceleration is not XYZ accelerometry; RMSSD is not raw inter-beat interval data.
+The published documentation discusses Move/EcgMove/EdaMove/LightMove generations and firmware-dependent signal availability. Support here means an audited selected attribute contract; it does not attest every model/firmware. In particular, internally logged raw ECG, raw accelerometer/gyroscope, pressure, light and other high-rate recordings are not automatically available through these BLE summary characteristics. The [shared Unisens recording API](../../../docs/files/UNISENS.md) now supplies that separate file boundary;actual Movisens/current-exporter acceptance remains. The SCL mean is not raw EDA; derived movement acceleration is not XYZ accelerometry; RMSSD is not raw inter-beat interval data.
 
 Remaining work includes the end-to-end PAKE/sealing/encryption backend and lockout behavior; verified service placement of SDK additions; actual Movisens Unisens exporter/model/calibration acceptance and custom log contracts; standard device-information fields and actual model/firmware/phone/radio/throughput/resume acceptance. The source SDK's 89 characteristic identifiers include 12 PAKE/sealing/security operations excluded here; our 78 layouts cover 77 source classes plus the distinct older measurement-enabled contract. This is not a claim of complete secure-device control.
 

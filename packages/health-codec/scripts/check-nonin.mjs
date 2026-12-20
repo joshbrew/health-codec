@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 const root = new URL("../", import.meta.url),
   read = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
-const scope = await read("nonin-coverage.json"),
+const scope = await read("evidence/coverage/nonin-coverage.json"),
   pkg = await read("package.json"),
   meta = await read("src/integrations/nonin/integration.json");
 assert.equal(scope.sourceAudit.manufacturer.revision, "4518-001-10 Rev J");
@@ -17,7 +17,7 @@ assert.equal(scope.nativeTools, ".api.connection()");
 assert.equal(scope.validation.physicalHardware, false);
 assert.equal(meta.commonHandles[0].name, "noninDevice");
 assert.ok(pkg.exports["./local/nonin"]);
-for (const f of ["NONIN.md", "nonin-coverage.json"])
+for (const f of ["docs/home-health/NONIN.md", "evidence/coverage/nonin-coverage.json"])
   assert.ok(pkg.files.includes(f));
 const icons = await read("assets/icons/source-manifest.json");
 for (const icon of icons)

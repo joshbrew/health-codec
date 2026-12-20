@@ -1,16 +1,24 @@
 {
-  "schemaVersion":1,"id":"oppo","name":"OPPO / OHealth / HeyTap Health","kind":"integration","guide":"../../../OPPO.md",
+  "schemaVersion":1,"id":"oppo","name":"OPPO / OHealth / HeyTap Health","kind":"integration","guide":"../../../docs/wearables/OPPO.md",
   "routes":[
     {"kind":"native-history","status":"Explicit observed-publisher/type profile over canonical Health Connect/HealthKit pages. iOS developer listing describes steps written and calories read;other published native records require observation. No all-model sharing matrix or live acceptance.","sources":["device.ts","types.ts","source.json"],"entrypoints":["health-codec/local/oppo"]},
-    {"kind":"native","status":"Selected documented global Wear OS Watch X/X2/X2 Mini/X3 models use the existing isolated foreground companion/SensorManager route. No inherited China/S/Free/Band/Wear OS2 or private tracker compatibility.","sources":["source.json","../wear-os/device.ts","../../../OPPO.md"],"entrypoints":["health-codec/local/wear","health-codec/local/wear/device"]},
-    {"kind":"cloud","status":"Documented user-enabled OHealth→Strava transfer uses the existing separate Strava client/provider. Direct OHealth/HeyTap/China health cloud contracts not established;no scraper or guessed OAuth route.","sources":["source.json","../strava","../../../OPPO.md"],"entrypoints":["health-codec/cloud/strava"]},
-    {"kind":"bluetooth","status":"No exact-model private GATT/history/raw PPG/ECG/SpO2/temperature or SPP acquisition wire established;advertised Bluetooth profiles and optical channels are not protocol support.","sources":["source.json","../../../OPPO.md"],"entrypoints":[]},
-    {"kind":"file","status":"No original versioned OPPO/OHealth/HeyTap account/archive/workout-file schema established;no guessed vendor CSV/JSON/FIT/TCX export route.","sources":["source.json","../../../OPPO.md"],"entrypoints":[]}
+    {"kind":"native","status":"Selected documented global Wear OS Watch X/X2/X2 Mini/X3 models use the existing isolated foreground companion/SensorManager route. No inherited China/S/Free/Band/Wear OS2 or private tracker compatibility.","sources":["source.json","../wear-os/device.ts","../../../docs/wearables/OPPO.md"],"entrypoints":["health-codec/local/wear","health-codec/local/wear/device"]},
+    {"kind":"cloud","status":"Documented user-enabled OHealth→Strava transfer uses the existing separate Strava client/provider. Direct OHealth/HeyTap/China health cloud contracts not established;no scraper or guessed OAuth route.","sources":["source.json","../strava","../../../docs/wearables/OPPO.md"],"entrypoints":["health-codec/cloud/strava"]},
+    {"kind":"bluetooth","status":"No exact-model private GATT/history/raw PPG/ECG/SpO2/temperature or SPP acquisition wire established;advertised Bluetooth profiles and optical channels are not protocol support.","sources":["source.json","../../../docs/wearables/OPPO.md"],"entrypoints":[]},
+    {"kind":"file","status":"No original versioned OPPO/OHealth/HeyTap account/archive/workout-file schema established;no guessed vendor CSV/JSON/FIT/TCX export route.","sources":["source.json","../../../docs/wearables/OPPO.md"],"entrypoints":[]}
   ],
   "shared":[
     {"path":"../../api/health-store-profile.ts","description":"Existing common source-profile setup/getters/page coordinator;no copied native history runtime."},
     {"path":"../../local/health/client.ts","description":"Canonical store origin filtering,native records,clocks,cursors,bounds,permissions and acknowledged cancellation."},
     {"path":"../wear-os","description":"Existing separately selected Wear client/decoder/common pull and optional companion;no brand alias or native backend added."}
   ],
-  "commonHandles":[{"name":"oppoHealthDevice","source":"device.ts","import":"health-codec/local/oppo"}]
+  "commonHandles":[
+    {
+      "name": "oppoHealthDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/oppo",
+      "example": {"args": ["input"], "start": "setup", "read": "getSleep()"},
+      "usage": {"inputs":{"input":"OppoHealthOptions { targetUserId, connectionId, bridge, deviceId, provider, originAppIds, records }"},"reads":["getSleep(request)","getHeartRate(request)","getSteps(request)","getOxygenSaturation(request)","getActivity(request)","getWeight(request)","getBodyComposition(request)","getRespiration(request)","getHrv(request)","getTemperature(request)","getProfile()"],"api":["close","availability","readAccess","requestReadAccess","historyPage","changesPage","history","changes"]}
+    }
+  ]
 }

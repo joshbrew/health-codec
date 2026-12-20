@@ -2,21 +2,96 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../EMOTIV.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/EMOTIV.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Authorized Cortex WebSocket service**
 
 Typed requests/subscriptions/common handles implemented. Host Cortex license, grants and headset acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+The Node Cortex secure socket uses ws@8.22.0 and a running, authorized Cortex service.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/eeg/EMOTIV.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
 
 ~~~js
-import { emotivDevice } from "health-codec/local/emotiv"
+import { createHealthApi } from 'health-codec/api';
+import { emotivDevice } from 'health-codec/local/emotiv';
+
+const sensor = emotivDevice(mapping);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `emotivDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `stats`, `call`, `subscribe`, `unsubscribe`, `activate`, `refreshToken`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `emotiv`. [Full guide](../../../EMOTIV.md). [Machine-readable routes](integration.json).
+Integration ID: `emotiv`. [Full guide](../../../docs/eeg/EMOTIV.md). [Machine-readable routes](integration.json).
 
 - native: typed secure Cortex JSON-RPC,owner-bound sessions,nine stream families and native tools implemented; Launcher/license/physical validation required. Sources: [models.ts](models.ts), [contracts.ts](contracts.ts), [methods.ts](methods.ts), [rpc.ts](rpc.ts), [streams.ts](streams.ts), [client.ts](client.ts), [device.ts](device.ts). Imports: `health-codec/local/emotiv`.
 - native: optional Node verified-TLS WebSocket factory using existing ws dependency; no global trust bypass. Sources: [../../../../health-codec-node/src/integrations/emotiv/socket.mjs](../../../../health-codec-node/src/integrations/emotiv/socket.mjs). Imports: `health-codec-node/emotiv`.
@@ -76,7 +151,7 @@ if (setup.status === 'ready') {
 }
 ```
 
-The variables and application callbacks above belong to your host. A public web page must not distribute a confidential application secret. Keep credentials/token persistence in an authorized local application or backend; expose only the specific device/data/native commands permitted to that caller. Host-pinned source, user, application ID, headset and credentials cannot be replaced by request setup. Supply `expectedApplicationId` when the host knows the native session's app ID. The optional HTTP/socket [server](../../../SERVER.md) can expose the common vocabulary; a Cortex socket, credential provider or filesystem path is configured on the host.
+The variables and application callbacks above belong to your host. A public web page must not distribute a confidential application secret. Keep credentials/token persistence in an authorized local application or backend; expose only the specific device/data/native commands permitted to that caller. Host-pinned source, user, application ID, headset and credentials cannot be replaced by request setup. Supply `expectedApplicationId` when the host knows the native session's app ID. The optional HTTP/socket [server](../../../docs/api/SERVER.md) can expose the common vocabulary; a Cortex socket, credential provider or filesystem path is configured on the host.
 
 `await headset.start({})` offers the shorter throw-on-challenge workflow and returns the usable handle; `HealthStartError.action` carries a required vendor step. The explicit `setup()` above handles readiness as values. Literal mappings expose only those common getters, with their precise batch types. Here `getAccelerometer()` returns the whole native **motion** batch, including other motion channels offered by that headset; it does not claim every channel is an accelerometer. `getEvents()` is a discriminated union of the selected native kinds. Choose semantic mappings that suit your application. Sequential getters describe successive intervals, not a synchronized multisensor snapshot. Common consumers have one active acquisition per physical session. For simultaneous streams use a separately owned `connectCortex({…,onBatch})` connection and `subscribe(['eeg','mot'])`; do not mix native subscription changes with a running common reader.
 
@@ -151,7 +226,7 @@ const block = cortexBatchToSignalBlock(eegBatch, {
 });
 ```
 
-Select channels actually present in this descriptor. Only EEG/motion time-domain batches are supported. New Float64 channel buffers are allocated; raw objects remain intact. Counter/quality/marker columns cannot become amplitudes. Mixed-unit motion groups need separate projections with correct per-group units. Within-batch timestamps must match the native rate (default tolerance 1.01ms), and interpolation flags reject conversion unless `allowInterpolated:true`. This helper does not resample, remove DC offsets, enforce cross-batch continuity or convert to an LSL acquisition clock. Reset downstream filter state at discontinuities. Existing [processing tools](../../../RECIPES.md#streaming-signals) and workers accept the resulting SignalBlock.
+Select channels actually present in this descriptor. Only EEG/motion time-domain batches are supported. New Float64 channel buffers are allocated; raw objects remain intact. Counter/quality/marker columns cannot become amplitudes. Mixed-unit motion groups need separate projections with correct per-group units. Within-batch timestamps must match the native rate (default tolerance 1.01ms), and interpolation flags reject conversion unless `allowInterpolated:true`. This helper does not resample, remove DC offsets, enforce cross-batch continuity or convert to an LSL acquisition clock. Reset downstream filter state at discontinuities. Existing [processing tools](../../../docs/start/RECIPES.md#streaming-signals) and workers accept the resulting SignalBlock.
 
 ## Complete native methods
 
@@ -191,7 +266,7 @@ Each managed operation rechecks user/session ownership. Session-specific cancell
 
 ## Evidence and remaining validation
 
-Reviewed 75 official documentation pages and all 50 method contracts on 2026-10-22. Source hashes, parameter/result inventory, limitations and focused validation are in [emotiv-coverage.json](../../../emotiv-coverage.json). Official example reference: [Emotiv/cortex-example](https://github.com/Emotiv/cortex-example), commit `c7f561b91346f746d174a2ea5ddf4247e6fe43b9`, reported Cortex version 4.8.39. No example runtime is imported or bundled.
+Reviewed 75 official documentation pages and all 50 method contracts on 2026-10-22. Source hashes, parameter/result inventory, limitations and focused validation are in [emotiv-coverage.json](../../../evidence/coverage/emotiv-coverage.json). Official example reference: [Emotiv/cortex-example](https://github.com/Emotiv/cortex-example), commit `c7f561b91346f746d174a2ea5ddf4247e6fe43b9`, reported Cortex version 4.8.39. No example runtime is imported or bundled.
 
 `contracts.ts` combines documented parameter tables, expected example-derived output fields and explicit core object overrides. Example-derived fields are optional; native extensions remain JSON-typed. Two invalid upstream JSON example blocks were excluded; `queryProfile` has an explicit expected profile-array override. The documentation is not a complete formal output schema, so version/license-dependent fields are not falsely guaranteed. Regenerate from a host-downloaded, SHA-256/size-manifested documentation directory with `node scripts/generate-emotiv-contracts.mjs <docs-directory> [report-json-path]`; research pages are not shipped.
 

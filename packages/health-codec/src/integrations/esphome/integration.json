@@ -3,7 +3,7 @@
   "id": "esphome",
   "name": "ESPHome",
   "kind": "integration",
-  "guide": "../../../ESPHOME.md",
+  "guide": "../../../docs/environment/ESPHOME.md",
   "routes": [
     {
       "kind": "native",
@@ -95,17 +95,23 @@
     {
       "name": "esphomeWebDevice",
       "source": "web-device.ts",
-      "import": "health-codec/local/esphome/web"
+      "import": "health-codec/local/esphome/web",
+      "example": {"args": ["bindings", "input"], "start": "setup", "inputType": "EsphomeWebSetup"},
+      "usage": {"inputs":{"input":"{ targetUserId, connectionId, url }"},"api":["connection"],"connection":["close"],"reads":"selected"}
     },
     {
       "name": "esphomeEventDevice",
       "source": "event-device.ts",
-      "import": "health-codec/local/esphome/events"
+      "import": "health-codec/local/esphome/events",
+      "example": {"args": ["bindings", "input"], "start": "setup", "inputType": "EsphomeWebSetup"},
+      "usage": {"inputs":{"input":"EsphomeEventDeviceOptions { targetUserId, connectionId, url }"},"streams":"selected","api":["connection","bufferStats"],"connection":["fetch","entity","current","configuration","snapshot","stats","close"],"reads":"selected"}
     },
     {
       "name": "esphomeNativeDevice",
       "source": "../../../../health-codec-node/src/integrations/esphome/device.mjs",
-      "import": "health-codec-node/esphome/device"
+      "import": "health-codec-node/esphome/device",
+      "example": {"args": ["bindings", "options"], "start": "setup", "inputType": "EsphomeNativeSetup"},
+      "usage": {"inputs":{"options":"EsphomeNativeDeviceOptions { targetUserId, connectionId, host }"},"streams":"selected","api":["connection","bufferStats"],"connection":["snapshot","entity","current","subscribe","close","stats"],"reads":"selected"}
     }
   ]
 }

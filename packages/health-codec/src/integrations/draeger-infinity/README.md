@@ -2,15 +2,21 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../DRAEGER.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/DRAEGER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Infinity serial/network/Gateway/WinAccess/FileAccess/SDC inventory**
 
 Exact approved interface, release and site contracts required. Dräger adapter deferred.
 
+## Access requirements
+
+Source/interface audit only. Matching approved vendor/site specifications and any licensed SDK/runtime are required; no Dräger device factory or native protocol implementation is implied.
+
+[Requirements and supported operations](../../../docs/clinical/DRAEGER.md)
+
 <!-- end overview -->
 
-Integration ID: `draeger-infinity`. [Source audit and setup requirements](../../../DRAEGER.md).
+Integration ID: `draeger-infinity`. [Source audit and setup requirements](../../../docs/clinical/DRAEGER.md).
 [Machine-readable protocol routes](integration.json) distinguish serial export,
 native Infinity LAN, Gateway HL7/WinAccess/FileAccess and SDC-connected data.
 
@@ -77,13 +83,13 @@ recorded as such, rather than treated as a retrieved specification.
 | RS-232 MEDIBUS `9028258`; MEDIBUS.X rules `9052607` and profile `9052608` | Separate therapy-device references; not an Infinity export implementation source |
 
 URLs, retrieval outcomes and the implementation disposition are preserved in
-[draeger-source-audit.json](../../../draeger-source-audit.json). No manual, licensed SDK,
+[draeger-source-audit.json](../../../evidence/audits/draeger-source-audit.json). No manual, licensed SDK,
 recording, credential or patient data is redistributed. No runtime dependency,
 public import or simulated vendor adapter is added.
 
 ## What can be reused today
 
-The independent [HL7 v2/MLLP/ACK tools](../../../HL7-V2.md) can parse a complete,
+The independent [HL7 v2/MLLP/ACK tools](../../../docs/clinical/HL7-V2.md) can parse a complete,
 host-authorized ER7 message without a vendor-specific interpretation:
 
 ```js

@@ -3,7 +3,7 @@
   "id": "sdc",
   "name": "IEEE11073 SDC / read-only BICEPS gateway",
   "kind": "integration",
-  "guide": "../../../SDC.md",
+  "guide": "../../../docs/clinical/SDC.md",
   "routes": [
     {
       "kind": "codec",
@@ -59,12 +59,16 @@
     {
       "name": "sdcDevice",
       "source": "device.ts",
-      "import": "health-codec/clinical/sdc"
+      "import": "health-codec/clinical/sdc",
+      "example": {"args": ["options"], "start": "setup"},
+      "usage": {"streams":"selected","api":["connection"],"reads":"selected"}
     },
     {
       "name": "sdcDevice",
       "source": "../../../../health-codec-node/src/integrations/sdc/device.mjs",
-      "import": "health-codec-node/sdc"
+      "import": "health-codec-node/sdc",
+      "example": {"start": "setup", "fields": ["pythonPath", "providerUrl"], "inputType": "SdcNodeOptions"},
+      "usage": {"streams":"selected","api":["connection"],"reads":"selected"}
     }
   ]
 }

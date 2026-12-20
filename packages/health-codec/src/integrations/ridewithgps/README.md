@@ -2,27 +2,89 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../RIDEWITHGPS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../docs/health-services/RIDEWITHGPS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **REST, recorded streams, exports, Basic/OAuth and hints**
 
 Typed/polling/storage/signature fixtures checked. Actual user/org account, scopes and device exports pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/health-services/RIDEWITHGPS.md) for grants and query limits. Supply the query for `getActivity` as `request`.
+
+Pass `request`, `authentication` in `clientOptions`. Supply the HTTP request function from your host.
 
 ~~~js
-import { rideWithGpsDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { rideWithGpsDevice } from 'health-codec/api/sources/ridewithgps';
+import {
+  createRideWithGpsDataClient,
+} from 'health-codec/cloud/ridewithgps';
+
+const client = createRideWithGpsDataClient(clientOptions);
+const sensor = rideWithGpsDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getActivity(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `rideWithGpsDevice` |
+| --- | --- |
+| Read once | `getActivity()`, `getEvents()`, `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `read`, `user`, `sync`, `task` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  activity: undefined,
+  events: undefined,
+});
+
+console.log(batch.results.activity);
+console.log(batch.results.events);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `ridewithgps`. [Full guide](../../../RIDEWITHGPS.md). [Machine-readable routes](integration.json).
+Integration ID: `ridewithgps`. [Full guide](../../../docs/health-services/RIDEWITHGPS.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [expected-ridewithgps.ts](cloud/expected-ridewithgps.ts), [ridewithgps-routes.ts](cloud/ridewithgps-routes.ts), [ridewithgps.ts](cloud/ridewithgps.ts), [device.ts](device.ts) | `health-codec/cloud/ridewithgps` |
 
-Common handles: [rideWithGpsDevice](device.ts) (`health-codec/api/sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [rideWithGpsDevice](device.ts) (`health-codec/api/sources/ridewithgps`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
@@ -46,7 +108,7 @@ Reviewed **2026-10-21** against the official [OpenAPI specification](https://rid
 [route/trip reference](https://ridewithgps.com/api/v1/doc/reference/routes_and_trips)
 and [API terms](https://ridewithgps.com/api/v1/doc/terms).
 
-[ridewithgps-coverage.json](../../../ridewithgps-coverage.json) inventories all **61 schema
+[ridewithgps-coverage.json](../../../evidence/coverage/ridewithgps-coverage.json) inventories all **61 schema
 operations across 34 paths**, **41 schemas / 405 schema field entries**, referenced
 and inline responses, parameters, request bodies, exclusions and three additional
 OAuth operations. `allOf` references retain their schema names rather than
@@ -176,7 +238,7 @@ const raw = await client.read('getTrip', { id: tripId }); // {data, headers}
 
 Convenience methods return complete JSON envelopes, including unknown future
 fields and metadata. Generic `read` returns `{data, headers}`. `boundedHostRequest`
-must satisfy [CloudContext.request](../../../CLOUD.md): fixed HTTPS origin, no redirects or
+must satisfy [CloudContext.request](../../../docs/api/CLOUD.md): fixed HTTPS origin, no redirects or
 cookies, account/app authorization and quotas, bounded bytes/nodes/depth/deadline,
 and lossless JSON integers. The coordinator supplies those controls. Direct
 clients deliberately have no hidden unbounded `fetch`.

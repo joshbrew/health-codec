@@ -3,7 +3,7 @@
   "id": "trainingpeaks",
   "name": "trainingpeaks",
   "kind": "integration",
-  "guide": "../../../TRAININGPEAKS.md",
+  "guide": "../../../docs/health-services/TRAININGPEAKS.md",
   "routes": [
     {
       "kind": "cloud",
@@ -25,7 +25,9 @@
     {
       "name": "trainingPeaksDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/trainingpeaks",
+      "example": {"args": ["client"], "read": "getActivity(request)"},
+      "usage": {"query":"{ startDate, endDate }","reads":["getActivity(request)","getProfile()","getNutrition(request)"],"api":["read","identity","profile","zones","metrics","nutrition","availability","strength","planned","routes","subscriptions","wod","structure","events","nextEvent"],"client":{"from":"health-codec/cloud/trainingpeaks","make":"createTrainingPeaksDataClient","fields":["request","accessToken","grantedScopes","environment","accountType","authenticatedUserId","athleteId"]}}
     }
   ]
 }

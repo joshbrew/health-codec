@@ -2,27 +2,89 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../STRAVA.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../docs/health-services/STRAVA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Transient own-account REST/streams and explicit events**
 
 Typed native/OAuth/signature fixtures checked. Live app/policy acceptance required. Durable aggregator polling is excluded.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/health-services/STRAVA.md) for grants and query limits.
+
+Pass `request`, `credential` in `clientOptions`. Supply the HTTP request function from your host.
 
 ~~~js
-import { stravaDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { stravaDevice } from 'health-codec/api/sources/strava';
+import { createStravaClient } from 'health-codec/cloud/strava';
+
+const client = createStravaClient(clientOptions);
+const sensor = stravaDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getActivity();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `stravaDevice` |
+| --- | --- |
+| Read once | `getActivity()`, `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `athlete`, `stats`, `zones`, `activities`, `activity`, `laps`, `activityZones`, `activityStreams`, `starredSegments`, `segment`, `segmentStreams`, `segmentEfforts`, `segmentEffort`, `segmentEffortStreams`, `gear`, `routes`, `route`, `routeStreams`, `routeGPX`, `routeTCX`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  activity: undefined,
+  profile: undefined,
+});
+
+console.log(batch.results.activity);
+console.log(batch.results.profile);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `strava`. [Full guide](../../../STRAVA.md). [Machine-readable routes](integration.json).
+Integration ID: `strava`. [Full guide](../../../docs/health-services/STRAVA.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [expected-strava.ts](cloud/expected-strava.ts), [strava.ts](cloud/strava.ts), [device.ts](device.ts) | `health-codec/cloud/strava` |
 
-Common handles: [stravaDevice](device.ts) (`health-codec/api/sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [stravaDevice](device.ts) (`health-codec/api/sources/strava`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
@@ -33,7 +95,7 @@ Imports remain inert. Real account access, hardware support and validation limit
 Reviewed **2026-10-21**. Import `health-codec/cloud/strava`. This is an independent,
 private implementation with no Strava SDK or other runtime dependencies. It is
 fixture-tested, not an approved production integration. No live account or keys
-were used. The machine audit is [strava-coverage.json](../../../strava-coverage.json).
+were used. The machine audit is [strava-coverage.json](../../../evidence/coverage/strava-coverage.json).
 
 ## Product fit and retention
 
@@ -284,6 +346,6 @@ Live authorization, token response fields, app-specific scope/subscription acces
 signed delivery/key provisioning, query-secret administration, exports, actual
 Strava HTTP behavior and device-generated streams remain unverified. This module
 does not claim permission to ship a general health aggregator using Strava data.
-The [full audit](../../../strava-coverage.json) records source mismatches: omitted route ID
+The [full audit](../../../evidence/coverage/strava-coverage.json) records source mismatches: omitted route ID
 parameter, keyed-stream response examples and scope/callback differences. Fix
 those against the real approved app contract before changing strict defaults.

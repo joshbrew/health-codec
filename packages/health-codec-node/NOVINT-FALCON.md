@@ -2,7 +2,7 @@
 
 `health-codec-node/novint-falcon` owns one explicitly selected Falcon through an independently implemented FTD2XX or libusb bridge. It loads no native code on import. Calls run in an isolated stdlib Python process, outside the JavaScript event loop. Supply an absolute Python path and a trusted, compatible native library. There is no automatic download, driver installation, firmware upload or libnifalcon dependency.
 
-Native stage2/4 now covers Windows x64 FTD2XX and little-endian64-bit Windows/Linux/macOS libusb ABI paths. Software execution here used Windows synthetic native libraries; Linux/macOS and vendor-library runtime acceptance remain unverified. Common handles are now available through the separate /device entry;authenticated server ownership is now implemented through the separate /server entry. The browser-compatible [packet toolbox](../health-codec/NOVINT-FALCON.md) is independently usable without this package or a native backend.
+Native stage2/4 now covers Windows x64 FTD2XX and little-endian64-bit Windows/Linux/macOS libusb ABI paths. Software execution here used Windows synthetic native libraries; Linux/macOS and vendor-library runtime acceptance remain unverified. Common handles are now available through the separate /device entry;authenticated server ownership is now implemented through the separate /server entry. The browser-compatible [packet toolbox](../health-codec/docs/haptics/NOVINT-FALCON.md) is independently usable without this package or a native backend.
 
 ## Windows FTD2XX
 
@@ -127,6 +127,6 @@ The [libusb source manifest](../health-codec/src/integrations/novint-falcon/libu
 
 36 FTD2XX and47 libusb focused owner tests use our compiled synthetic Windows DLLs, covering fragmented/multiple replies, raw USB status packets, partial timeout/error transfers, stale data, opaque identities/NUL bytes, wrong/changed identity/configuration, native errors, deadlines, blocked calls, cancellation, leases, actual Node worker ownership and independent cleanup receipts. An offline packed core+Node install validates both backends and strict declarations without workspace links or optional backends. These are software proofs, not vendor-driver/library, firmware, physical device, Linux/macOS runtime or throughput acceptance. Those checks remain priority1, last.
 
-The optional [common device handle3/4](../health-codec/NOVINT-FALCON-DEVICE.md) now wraps either native owner with pinned setup,typed activity/profile,streams and awaited observations. Native startup remains retained in profile without replay or extra acquisition. Authenticated server ownership is now implemented through the separate /server entry.
+The optional [common device handle3/4](../health-codec/docs/haptics/NOVINT-FALCON-DEVICE.md) now wraps either native owner with pinned setup,typed activity/profile,streams and awaited observations. Native startup remains retained in profile without replay or extra acquisition. Authenticated server ownership is now implemented through the separate /server entry.
 
-The selected [server ownership stage4/4](../health-codec/NOVINT-FALCON-SERVER.md) is now implemented over either owner through the optional /server entry. Native .api stays local;driver/physical/managed-output acceptance remains separate.
+The selected [server ownership stage4/4](../health-codec/docs/haptics/NOVINT-FALCON-SERVER.md) is now implemented over either owner through the optional /server entry. Native .api stays local;driver/physical/managed-output acceptance remains separate.

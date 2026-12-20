@@ -3,7 +3,7 @@
   "id": "bluetooth-standard",
   "name": "Standard Bluetooth health / fitness sensors",
   "kind": "standard-protocols",
-  "guide": "../../../STANDARD-BLE.md",
+  "guide": "../../../docs/sensors/STANDARD-BLE.md",
   "routes": [
     {
       "kind": "bluetooth",
@@ -24,12 +24,16 @@
     {
       "name": "standardBleDevice",
       "source": "../../api/local-standard-ble.ts",
-      "import": "health-codec/api/local/standard-ble"
+      "import": "health-codec/api/local/standard-ble",
+      "example": {"args": ["mapping"], "start": "setup", "fields": ["targetUserId", "connectionId"], "inputType": "StandardBleSetup"},
+      "usage": {"streams":"selected","api":["connection","bufferStats"],"connection":["readAttribute","requestRecords","close"],"reads":"selected"}
     },
     {
       "name": "heartRateDevice",
       "source": "../../api/local-heart-rate.ts",
-      "import": "health-codec/api/local/heart-rate"
+      "import": "health-codec/api/local/heart-rate",
+      "example": {"start": "{ targetUserId, connectionId: crypto.randomUUID() }", "read": "getHeartRate()"},
+      "usage": {"streams":["heartRate"],"api":["connection","bufferStats"],"connection":["close"]}
     }
   ]
 }

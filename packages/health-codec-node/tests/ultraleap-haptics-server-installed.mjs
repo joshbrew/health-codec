@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { runUltraleapServerProof, serverConfig } from './flow.mjs';
 
 for (const path of [
-  'health-codec/ULTRALEAP-HAPTICS-SERVER.md',
+  'health-codec/docs/haptics/ULTRALEAP-HAPTICS-SERVER.md',
   'health-codec/src/integrations/ultraleap-haptics/server-source.json',
 ]) {
   if (!existsSync(resolve('node_modules', path))) throw Error('Missing packaged setup documentation: ' + path);

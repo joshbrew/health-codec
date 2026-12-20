@@ -2,17 +2,36 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../OPENIGTLINK.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/OPENIGTLINK.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Read-only IMAGE/TRANSFORM/opaque messages over TCP**
 
 Independent CRC/metadata/scalars and owned worker framing. Actual PLUS/Slicer/scanner and encrypted deployment acceptance pending.
 
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Open the protocol session
+
+Use the native demand-driven message session for image/transform/unknown messages; supply an explicit pullDevice projection when a semantic getter is needed.
+
+[Requirements and supported operations](../../../docs/imaging/OPENIGTLINK.md)
+
 Entry points · `health-codec/clinical/openigtlink` · `health-codec-node/openigtlink`
 
 <!-- end overview -->
 
-See [the guide](../../../OPENIGTLINK.md), [MRI/ultrasound coverage](../../../IMAGING.md) and [route manifest](integration.json). `codec.ts` owns header1/2 framing,CRC64,protocol3 metadata,IMAGE scalar/subvolume bytes,TRANSFORM matrices and explicit pixel conversion. Public import: `health-codec/clinical/openigtlink`. No connection/backend starts on import.
+See [the guide](../../../docs/imaging/OPENIGTLINK.md), [MRI/ultrasound coverage](../../../docs/imaging/IMAGING.md) and [route manifest](integration.json). `codec.ts` owns header1/2 framing,CRC64,protocol3 metadata,IMAGE scalar/subvolume bytes,TRANSFORM matrices and explicit pixel conversion. Public import: `health-codec/clinical/openigtlink`. No connection/backend starts on import.
 
 The matching [optional Node folder](../../../../health-codec-node/src/integrations/openigtlink/README.md) owns the TCP reader and native `.api.port`; no external backend dependency is added. Vendor/model access,source clocks,geometry/calibration,clinical identity and actual device acceptance remain explicit host work. The protocol does not classify a stream as MRI or ultrasound.
 
@@ -20,7 +39,7 @@ The matching [optional Node folder](../../../../health-codec-node/src/integratio
 
 ## OpenIGTLink image, volume and transform streams
 
-`health-codec/clinical/openigtlink` is an independent browser/Node/worker codec. `health-codec-node/openigtlink` adds an optional read-only TCP reader using the existing owned byte port. Neither installs an imaging SDK, PLUS, Slicer, Python, a renderer or reconstruction backend. The [MRI/ultrasound map](../../../IMAGING.md) distinguishes this protocol coverage from actual scanner/model access.
+`health-codec/clinical/openigtlink` is an independent browser/Node/worker codec. `health-codec-node/openigtlink` adds an optional read-only TCP reader using the existing owned byte port. Neither installs an imaging SDK, PLUS, Slicer, Python, a renderer or reconstruction backend. The [MRI/ultrasound map](../../../docs/imaging/IMAGING.md) distinguishes this protocol coverage from actual scanner/model access.
 
 ## Minimal image workflow
 
@@ -115,7 +134,7 @@ Use the same ownership pattern for a sustained gateway. Transfer `message.raw.bu
 
 Validation uses37 independently generated Python-stdlib packets, a known CRC check vector and independent bit-at-a-time CRC fixture,22 codec tests and12 actual TCP/worker tests. All scalar/endian/header variants, raw/metadata ownership (including >64KiB metadata), malformed/bounded frames, every split position, truncation, deadlines and cancellation are checked. Strict public consumers check image/transform/opaque discrimination. Physical PLUS/Slicer/scanner compatibility, RF/IQ/k-space access, clinical calibration and maximum sustainable frame rate remain unvalidated.
 
-Audited OpenIGTLink commit `94244fed7051e00cbcd4c341a7d7656be8ac404a`: [header/metadata specification](https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/header.md), [IMAGE](https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/image.md), [TRANSFORM](https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/transform.md) and [reference envelope packing](https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Source/igtlMessageBase.cxx). Runtime implementation/artwork are independent; no reference source, PLUS/Slicer runtime or vendor binary is bundled. [Machine evidence](../../../openigtlink-coverage.json), [route manifest](../../../src/integrations/openigtlink/integration.json).
+Audited OpenIGTLink commit `94244fed7051e00cbcd4c341a7d7656be8ac404a`: [header/metadata specification](https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/header.md), [IMAGE](https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/image.md), [TRANSFORM](https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/transform.md) and [reference envelope packing](https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Source/igtlMessageBase.cxx). Runtime implementation/artwork are independent; no reference source, PLUS/Slicer runtime or vendor binary is bundled. [Machine evidence](../../../evidence/coverage/openigtlink-coverage.json), [route manifest](integration.json).
 
 ### Independent pyigtl preflight
 

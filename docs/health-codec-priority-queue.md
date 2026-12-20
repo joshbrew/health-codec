@@ -79,7 +79,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-wear/README.md#samsung-acceptance-on-hardware
   - Implementation: packages/health-codec-wear/watch/build.gradle
   - Implementation: packages/health-codec-wear/core/build.gradle
-  - Implementation: packages/health-codec/SAMSUNG-SOURCE.md
+  - Implementation: packages/health-codec/docs/wearables/SAMSUNG-SOURCE.md
   - Implementation: packages/health-codec-zepp/package.json
   - Implementation: packages/health-codec-zepp/lib/google-drive.mjs
   - Implementation: packages/health-codec-zepp/lib/google-drive.d.mts
@@ -108,7 +108,7 @@ Implementation completion requires:
   - Evidence: Windows host inventory. Active Bluetooth adapter. No connected Polar sensor appeared in Windows inventory.
   - Evidence: Focused software regression checks. 59 Polar protocol, lifecycle, Capacitor and common handle checks passed.
   - Evidence: Edge lab preflight. Synthetic GATT exercised chooser and settings guards, a temperature stream, stop and disconnect. The actual module worker processed 520 synthetic ECG samples in 65 blocks with zero invalid values.
-  - Implementation: packages/health-codec/POLAR.md#physical-ble-acceptance
+  - Implementation: packages/health-codec/docs/wearables/POLAR.md#physical-ble-acceptance
   - Implementation: packages/health-codec/examples/polar.html
   - [x] Step1: **Windows BLE and Polar lab preflight** — implemented.
   - [ ] Step2: **Live sensor, firmware and reconnect verification** — deferred verification.
@@ -356,7 +356,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/server.native.integration.mjs
   - Implementation: packages/health-codec-node/scripts/check-lsl-browser-recovery.mjs
   - Implementation: packages/health-codec-node/scripts/check-brainflow-browser-gateway.mjs
-  - Implementation: packages/health-codec/BRIDGES.md
+  - Implementation: packages/health-codec/docs/api/BRIDGES.md
   - [x] Step1: **Windows BrainFlow, liblsl and gateway preflight** — implemented.
   - [x] Step2: **Synthetic LSL publisher loss and explicit reopen** — implemented.
   - [x] Step3: **Real-browser LSL recovery and gateway cleanup** — implemented.
@@ -394,7 +394,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-zepp/tests/google-health-sheets.test.mjs
   - Implementation: tests/wearable-dashboard.browser.mjs
   - Implementation: src/components/app/wearableDashboard.tsx
-  - Implementation: packages/health-codec/GOOGLE-HEALTH.md
+  - Implementation: packages/health-codec/docs/health-services/GOOGLE-HEALTH.md
   - Implementation: packages/health-codec-zepp/lib/google-sheets.d.mts
   - Implementation: src/styles/12-color-and-contrast.css
   - Implementation: packages/health-codec-zepp/tests/host.test.mjs
@@ -409,26 +409,26 @@ Implementation completion requires:
   - Evidence: [Independent HAPI HL7 v2.6 MLLP peer](https://github.com/hapifhir/hapi-hl7v2/releases/tag/v2.6.0). 123 focused PCD/HL7 tests passed with zero skips. A separately implemented Java peer sent two synthetic PCD-01/WCM reports and verified AA/AR correlation and reciprocal routing. Health Codec checked exact scalar, ECG count and 500 Hz timing projections and graceful shutdown. The example used loopback TCP; focused tests separately exercised mutual TLS and worker HTTP. No hospital engine, patient data or physical monitor was used.
   - Evidence: [Independent pyigtl 0.3.4 OpenIGTLink sender](https://pypi.org/project/pyigtl/0.3.4/). The public Node receiver verified synthetic IMAGE header 1 and 2, TRANSFORM and opaque STRING over loopback TCP. Exact voxel values, geometry, wire timestamps, ASCII metadata, shared raw storage and orderly EOF passed. Core tests also checked UTF-8 metadata preservation. All 44 focused OpenIGTLink and Interson tests passed, along with strict public types and package checks. The example is optional and Python stays outside the JavaScript runtime. PLUS, Slicer and scanners remain unverified.
   - Evidence: [NiBabel 5.3.2 NIfTI file interoperability](https://pypi.org/project/nibabel/5.3.2/). NiBabel generated a little-endian gzip NIfTI-1 file and a big-endian NIfTI-2 pair with independent qform and sform transforms. The public Node imaging handle matched all 48 synthetic voxels, exact stored bytes, scaling, transforms and finite stream order. 30 focused NIfTI tests passed. Python is used only for the optional fixture.
-  - Implementation: packages/health-codec/DICOMWEB.md#orthanc-software-preflight
+  - Implementation: packages/health-codec/docs/imaging/DICOMWEB.md#orthanc-software-preflight
   - Implementation: packages/health-codec/examples/dicomweb-orthanc-preflight.mjs
   - Implementation: packages/health-codec/src/integrations/dicomweb/client.ts
   - Implementation: packages/health-codec/tests/dicomweb.test.mjs
-  - Implementation: packages/health-codec/dicomweb-coverage.json
-  - Implementation: packages/health-codec/FHIR.md#local-hapi-fhir-preflight
+  - Implementation: packages/health-codec/evidence/coverage/dicomweb-coverage.json
+  - Implementation: packages/health-codec/docs/clinical/FHIR.md#local-hapi-fhir-preflight
   - Implementation: packages/health-codec/examples/fhir-hapi-preflight.mjs
   - Implementation: packages/health-codec/examples/fhir-hapi-fixture.java
   - Implementation: packages/health-codec/src/integrations/fhir/client.ts
   - Implementation: packages/health-codec/tests/fhir.test.mjs
-  - Implementation: packages/health-codec/fhir-coverage.json
-  - Implementation: packages/health-codec/IHE-PCD.md#local-hapi-hl7-v2-preflight
+  - Implementation: packages/health-codec/evidence/coverage/fhir-coverage.json
+  - Implementation: packages/health-codec/docs/clinical/IHE-PCD.md#local-hapi-hl7-v2-preflight
   - Implementation: packages/health-codec-node/examples/pcd-hapi-preflight.mjs
   - Implementation: packages/health-codec-node/examples/pcd-hapi-peer.java
-  - Implementation: packages/health-codec/ihe-pcd-coverage.json
-  - Implementation: packages/health-codec/OPENIGTLINK.md#independent-pyigtl-preflight
+  - Implementation: packages/health-codec/evidence/coverage/ihe-pcd-coverage.json
+  - Implementation: packages/health-codec/docs/imaging/OPENIGTLINK.md#independent-pyigtl-preflight
   - Implementation: packages/health-codec-node/examples/openigtlink-pyigtl-preflight.mjs
   - Implementation: packages/health-codec-node/examples/openigtlink-pyigtl-peer.py
-  - Implementation: packages/health-codec/openigtlink-coverage.json
-  - Implementation: packages/health-codec/NIFTI.md#independent-nibabel-preflight
+  - Implementation: packages/health-codec/evidence/coverage/openigtlink-coverage.json
+  - Implementation: packages/health-codec/docs/imaging/NIFTI.md#independent-nibabel-preflight
   - Implementation: packages/health-codec-node/examples/nifti-nibabel-preflight.mjs
   - Implementation: packages/health-codec-node/examples/nifti-nibabel-fixtures.py
   - [x] Step1: **Orthanc DICOMweb MRI and ultrasound software preflight** — implemented.
@@ -527,113 +527,113 @@ Implementation completion requires:
   - Evidence: [bs1-readonly-live-native-common-and-worker-http](https://github.com/viatom-develop/LepuDemo/blob/c6b54051b44bf4cbc106d03477f252e7964a0b5c/README.md). BBSM BS1/185 readonly live/native baseline implemented:own E8FB/A5 profile,full20-byte realtime respiration/categorical posture/signed temperature/battery/source counters,12-byte config and38-byte INFO with original raw/flags/text/civil clock/extensions. Four finite empty queries;source-specific header rules,zero setup writes,no implicit clock/poll/control/auth. Common respiration/temperature/events/profile and canonical .api,shared A5/INFO parser and bounded owned command/queue lifecycle. Corrects source17/9-byte guards to20/12-byte constructors.39 pinned public protocol/DTO classes;20 BS1 core tests+42 affected regressions+2 acquisition-worker HTTP checks=64 focused checks,strict build/consumer hints and optional source audit. Isolated import adds no runtime/backend dependencies. BS1 stored files and access/final inventory remain queued;original127 ledger retains1 partially implemented label. Wellue14/15 groups,group15 remains8/9 branches;priority2 active,physical/account acceptance priority1,last.
   - Evidence: [bs1-stored-public-dto-native-saved-common-and-worker-http](https://github.com/viatom-develop/LepuDemo/blob/c6b54051b44bf4cbc106d03477f252e7964a0b5c/README.md). BBSM BS1 stored-source baseline implemented:complete F1 directory and F2/F3/F4 bounded download with exact16-byte name/zero initial offset/absolute LE32 data offsets/acknowledged END. All unsigned directory entries plus SDK signed-count skip and signed-byte-char/Java-trim text views/raw/suffix;lossless raw-entry selection avoids broken UTF8 roundtrip and silent truncation. Public SDK FileContent only retains filename+opaque bytes:full source DTO exposed,without inventing stored sensor rows,clocks,cadence or whole-file integrity. Canonical shared transfer accepts source-owned selectors;native DTO/download share one authoritative file buffer. Finite common native/saved events/profile requires END and clean close before exposure;complete source/frames/receipts preserved.20 new stored+85 focused live/shared-transfer regressions+3 acquisition-worker HTTP checks=108;strict public types,12 stored public class pins/archive/registry audit and package boundaries. No new import/backend/dependency. Branch9 source ledger/live/stored substeps3/4 done;next final BS1 access/inventory reconciliation. Wellue14/15 groups,group15 8/9 branches remain open,priority2 active;physical/account acceptance priority1,last.
   - Evidence: [bs1-access-and-selected-human-inventory-closure](https://github.com/viatom-develop/LepuDemo/blob/c6b54051b44bf4cbc106d03477f252e7964a0b5c/README.md). BS1 access and original inventory closure complete for explicit selected plaintext read-only scope. One frozen typed access descriptor/native/common/stored metadata;no automatic handshake/cipher or plaintext assurance inferred from readable bytes. FF source conditional encrypted path/type-length-reserved-key DTO audited;native encryption remains requires-session-contract with6 explicit prerequisites,no private material/provider/SDK execution. Hidden/symbol/undefined security options reject before native/common/file I/O;stored wrapper validates originals before copying;canonical direct-file option boundary strict. Five queries,F2/F3/F4,live/INFO/config/battery/directory/source opaque FileContent/native-saved common and raw clocks/units/lifetime reconciled.9 new access+112 focused regressions+3 worker HTTP=124 checks,strict types,original127+38 additional source/registry/export/guide parity,42+39+12+8 public class sets/archive chain and package boundaries. Original human126 selected routes=84 named+42 explicit profiles;1 veterinary separate,0 remaining human implementations. All15 selected Wellue model groups/group15 9/9 branches/branch9 4/4 substeps complete. Vendor-wide/all-firmware/physical acceptance not claimed;BS1/ventilator encrypted contracts and unknown stored sensor schemas remain explicit followups. Priority2 partial-gated with its other vendor contracts preserved;advance to priority3 ResMed/Sleep-PAP. Physical/account verification remains priority1,last.
-  - Implementation: packages/health-codec/VIATOM.md
-  - Implementation: packages/health-codec/viatom-coverage.json
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM.md
+  - Implementation: packages/health-codec/evidence/coverage/viatom-coverage.json
   - Implementation: packages/health-codec/src/integrations/viatom/integration.json
   - Implementation: packages/health-codec/src/integrations/viatom/files.ts
   - Implementation: packages/health-codec/src/integrations/viatom/auth.ts
-  - Implementation: packages/health-codec/VIATOM-HID.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-HID.md
   - Implementation: packages/health-codec/src/integrations/viatom/hid.ts
-  - Implementation: packages/health-codec/VIATOM-CIPHER.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-CIPHER.md
   - Implementation: packages/health-codec-node/src/integrations/viatom/cipher.mjs
-  - Implementation: packages/health-codec/VIATOM-ECG.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/ecg/VIATOM-ECG.md
   - Implementation: packages/health-codec/src/integrations/viatom/ecg/README.md
-  - Implementation: packages/health-codec/VIATOM-MONITOR-CODECS.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-MONITOR-CODECS.md
   - Implementation: packages/health-codec/src/integrations/viatom/ecg/delta.ts
-  - Implementation: packages/health-codec/VIATOM-MONITOR.md
-  - Implementation: packages/health-codec/VIATOM-ECG-RECORDINGS.md
-  - Implementation: packages/health-codec/VIATOM-ECG-LOGS.md
-  - Implementation: packages/health-codec/VIATOM-PC80.md
-  - Implementation: packages/health-codec/VIATOM-PC80-NATIVE.md
-  - Implementation: packages/health-codec/VIATOM-PC80-RECORDINGS.md
-  - Implementation: packages/health-codec/VIATOM-CHECKME-LE.md
-  - Implementation: packages/health-codec/VIATOM-CHECKME-LE-NATIVE.md
-  - Implementation: packages/health-codec/VIATOM-CHECKME-POD.md
-  - Implementation: packages/health-codec/VIATOM-CHECKME-MONITOR.md
-  - Implementation: packages/health-codec/VIATOM-CHECKME-PRO.md
-  - Implementation: packages/health-codec/VIATOM-CHECKME-PRO-NATIVE.md
-  - Implementation: packages/health-codec/VIATOM-CHECKME-PRO-LIVE.md
-  - Implementation: packages/health-codec/VIATOM-CHECKME-PRO-RECORDINGS.md
-  - Implementation: packages/health-codec/VIATOM-BP2.md
-  - Implementation: packages/health-codec/VIATOM-BP2-NATIVE.md
-  - Implementation: packages/health-codec/VIATOM-BP2-RECORDINGS.md
-  - Implementation: packages/health-codec/VIATOM-CHECKME-PRO-NAMES.md
-  - Implementation: packages/health-codec/VIATOM-SUPPORT.md
-  - Implementation: packages/health-codec/VIATOM-BP2W.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-MONITOR.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/ecg/VIATOM-ECG-RECORDINGS.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/ecg/VIATOM-ECG-LOGS.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/ecg/VIATOM-PC80.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/ecg/VIATOM-PC80-NATIVE.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/ecg/VIATOM-PC80-RECORDINGS.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-CHECKME-LE.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-CHECKME-LE-NATIVE.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-CHECKME-POD.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-CHECKME-MONITOR.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-NATIVE.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-LIVE.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-RECORDINGS.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/blood-pressure/VIATOM-BP2.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/blood-pressure/VIATOM-BP2-NATIVE.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/blood-pressure/VIATOM-BP2-RECORDINGS.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-NAMES.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-SUPPORT.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/blood-pressure/VIATOM-BP2W.md
   - Implementation: packages/health-codec/src/integrations/viatom/bp2w/README.md
-  - Implementation: packages/health-codec/VIATOM-LP-BP2W.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/blood-pressure/VIATOM-LP-BP2W.md
   - Implementation: packages/health-codec/src/integrations/viatom/lpbp2w/README.md
-  - Implementation: packages/health-codec/VIATOM-AIRBP.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/blood-pressure/VIATOM-AIRBP.md
   - Implementation: packages/health-codec/src/integrations/viatom/airbp/README.md
-  - Implementation: packages/health-codec/VIATOM-BP3.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/blood-pressure/VIATOM-BP3.md
   - Implementation: packages/health-codec/src/integrations/viatom/bp3/README.md
-  - Implementation: packages/health-codec/VIATOM-BPM188.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/blood-pressure/VIATOM-BPM188.md
   - Implementation: packages/health-codec/src/integrations/viatom/bpm188/README.md
-  - Implementation: packages/health-codec/VIATOM-PC60.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-PC60.md
   - Implementation: packages/health-codec/src/integrations/viatom/pc60/README.md
-  - Implementation: packages/health-codec/VIATOM-PC66.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-PC66.md
   - Implementation: packages/health-codec/src/integrations/viatom/pc66/README.md
   - Implementation: packages/health-codec/src/integrations/viatom/pc-oximetry/README.md
-  - Implementation: packages/health-codec/VIATOM-PC68.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-PC68.md
   - Implementation: packages/health-codec/src/integrations/viatom/pc68/README.md
-  - Implementation: packages/health-codec/VIATOM-PF-POD.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-PF-POD.md
   - Implementation: packages/health-codec/src/integrations/viatom/pf-pod/README.md
-  - Implementation: packages/health-codec/VIATOM-PF10AW1.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-PF10AW1.md
   - Implementation: packages/health-codec/src/integrations/viatom/pf10aw1/README.md
-  - Implementation: packages/health-codec/VIATOM-OXYSMART.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXYSMART.md
   - Implementation: packages/health-codec/src/integrations/viatom/oxysmart/README.md
-  - Implementation: packages/health-codec/VIATOM-SP20.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-SP20.md
   - Implementation: packages/health-codec/src/integrations/viatom/sp20/README.md
-  - Implementation: packages/health-codec/VIATOM-OXY-MODELS.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXY-MODELS.md
   - Implementation: packages/health-codec/src/integrations/viatom/oxy-models/README.md
-  - Implementation: packages/health-codec/VIATOM-OXY-S3.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXY-S3.md
   - Implementation: packages/health-codec/src/integrations/viatom/oxy-s3/README.md
-  - Implementation: packages/health-codec/VIATOM-OXY-S2.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXY-S2.md
   - Implementation: packages/health-codec/src/integrations/viatom/oxy-s2/README.md
   - Implementation: packages/health-codec/src/integrations/viatom/oxy-auto/README.md
-  - Implementation: packages/health-codec/VIATOM-OXY-SI.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXY-SI.md
   - Implementation: packages/health-codec/src/integrations/viatom/oxy-si/README.md
-  - Implementation: packages/health-codec/VIATOM-OXY-FE60.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXY-FE60.md
   - Implementation: packages/health-codec/src/integrations/viatom/oxy-fe60/README.md
-  - Implementation: packages/health-codec/VIATOM-OXY2-MODELS.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXY2-MODELS.md
   - Implementation: packages/health-codec/src/integrations/viatom/oxy2-models/README.md
-  - Implementation: packages/health-codec/VIATOM-OXY2-AUTOMATIC.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXY2-AUTOMATIC.md
   - Implementation: packages/health-codec/src/integrations/viatom/oxy2-models/automatic/README.md
-  - Implementation: packages/health-codec/VIATOM-OXY-MODEL-COVERAGE.md
-  - Implementation: packages/health-codec/VIATOM-OXY2-ENCRYPTED.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXY-MODEL-COVERAGE.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXY2-ENCRYPTED.md
   - Implementation: packages/health-codec/src/integrations/viatom/oxy2-models/encrypted/README.md
-  - Implementation: packages/health-codec/VIATOM-OXY2-PPG-FILES.md
-  - Implementation: packages/health-codec/VIATOM-OXY-A5.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXY2-PPG-FILES.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXY-A5.md
   - Implementation: packages/health-codec/src/integrations/viatom/oxy-models/a5/README.md
-  - Implementation: packages/health-codec/VIATOM-OXY-S3-RECORDINGS.md
-  - Implementation: packages/health-codec/VIATOM-OXY-S2-SI-FILES.md
-  - Implementation: packages/health-codec/VIATOM-ECG-MODELS.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXY-S3-RECORDINGS.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/oximetry/VIATOM-OXY-S2-SI-FILES.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/ecg/VIATOM-ECG-MODELS.md
   - Implementation: packages/health-codec/src/integrations/viatom/ecg-models/README.md
-  - Implementation: packages/health-codec/VIATOM-PULSEBIT-FILES.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/ecg/VIATOM-PULSEBIT-FILES.md
   - Implementation: packages/health-codec/src/integrations/viatom/pulsebit/README.md
-  - Implementation: packages/health-codec/VIATOM-PULSEBIT-NATIVE.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/ecg/VIATOM-PULSEBIT-NATIVE.md
   - Implementation: packages/health-codec/src/integrations/viatom/pulsebit/acquire.ts
-  - Implementation: packages/health-codec/VIATOM-ECG-AXIS.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/ecg/VIATOM-ECG-AXIS.md
   - Implementation: packages/health-codec/src/integrations/viatom/ecg/axis.ts
-  - Implementation: packages/health-codec/VIATOM-ECN.md
-  - Implementation: packages/health-codec/VIATOM-ECG-CONFIG.md
-  - Implementation: packages/health-codec/VIATOM-AOJ20A.md
-  - Implementation: packages/health-codec/VIATOM-AP20.md
-  - Implementation: packages/health-codec/VIATOM-BIOLAND.md
-  - Implementation: packages/health-codec/VIATOM-PC100.md
-  - Implementation: packages/health-codec/VIATOM-PC300.md
-  - Implementation: packages/health-codec/VIATOM-POCTOR.md
-  - Implementation: packages/health-codec/VIATOM-AD5.md
-  - Implementation: packages/health-codec/VIATOM-PC300-MODELS.md
-  - Implementation: packages/health-codec/VIATOM-MD1000.md
-  - Implementation: packages/health-codec/VIATOM-FHR666.md
-  - Implementation: packages/health-codec/VIATOM-VCOMIN.md
-  - Implementation: packages/health-codec/VIATOM-VTM20F.md
-  - Implementation: packages/health-codec/VIATOM-LEM.md
-  - Implementation: packages/health-codec/VIATOM-LPM311.md
-  - Implementation: packages/health-codec/VIATOM-VENTILATOR.md
-  - Implementation: packages/health-codec/VIATOM-MODEL-INVENTORY.md
-  - Implementation: packages/health-codec/VIATOM-BBSM-BS1.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-ECN.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/ecg/VIATOM-ECG-CONFIG.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-AOJ20A.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-AP20.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-BIOLAND.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-PC100.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-PC300.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-POCTOR.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-AD5.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/monitors/VIATOM-PC300-MODELS.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-MD1000.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-FHR666.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-VCOMIN.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-VTM20F.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-LEM.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-LPM311.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-VENTILATOR.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-MODEL-INVENTORY.md
+  - Implementation: packages/health-codec/docs/home-health/viatom/VIATOM-BBSM-BS1.md
   - [x] Model group: **BP2W** — implemented. Selected plaintext sensor/status/config-read/native file/stored-recording baseline;encrypted/Wi-Fi/cloud/control/other firmware and physical acceptance remain explicit limits
   - [x] Model group: **LP-BP2W** — implemented. Selected plaintext INFO/live/status/config-read,multi-user native indexes,UID-selected BP/summary HR and LP56/125Hz ECG baseline. Other firmware/encryption/write controls,clock-derived filenames,opaque icon rendering and physical acceptance remain explicit limits
   - [x] Model group: **AirBP** — implemented. Selected plaintext public read-only INFO/config/battery and passive pressure/state/result data baseline. History/file compatibility,measurement/test/clock/config controls,other firmware and physical acceptance remain explicit limits
@@ -655,8 +655,8 @@ Implementation completion requires:
 - [ ] **Omron** — partial gated. Audit connected BP/scale/temperature SDK versus approved regional cloud routes;implement only usable specifications.
   - Evidence: [public-US-contract-implementation](https://omronhealthcare-ohi.atlassian.net/wiki/spaces/API/pages/2480308225/Omron%2BPartner%2BAPI%2Bfor%2BUS). US BP/activity/weight native/common reads,OAuth functions,per-page authorization and bounded notification-driven pagination implemented;13 focused synthetic checks and strict type checks. No live account or direct SDK claim.
   - Evidence: [registration-and-SDK-access](https://omron-connect-create.readme.io/docs/omron-partner-api). Registered app credentials and consent required for account acceptance;direct Connectivity SDK/DSP remains separate commercial/approved access.
-  - Implementation: packages/health-codec/OMRON.md
-  - Implementation: packages/health-codec/omron-coverage.json
+  - Implementation: packages/health-codec/docs/home-health/OMRON.md
+  - Implementation: packages/health-codec/evidence/coverage/omron-coverage.json
   - Implementation: packages/health-codec/src/integrations/omron/integration.json
   - Remaining: Approved native Connectivity SDK/DSP contract before direct device implementation
   - Remaining: Europe/regional API work remains a separate follow-up;US adapter does not accept oxygen or temperature
@@ -665,8 +665,8 @@ Implementation completion requires:
   - Evidence: [vendor-profile-matrix](https://www.aandd.jp/products/medical/pdf/genmed_adcc_23.pdf). Public model/profile mapping supports the selected independent SIG implementation.15 focused tests,24 shared checks and strict hints;four models exercised through actual Capacitor facade with synthetic native calls. No physical acceptance.
   - Evidence: [thermometer-profile-matrix](https://www.aandd.jp/products/medical/pdf/genmed_adcc_21.pdf). UT-201BLE-A explicitly uses Health Thermometer profile;final indication only,no invented feature or historical-control contract.
   - Evidence: [SDK-access-boundary](https://www.aandd.jp/products/medical/sdk.html). Public SDK page source download action opens customer/contact form. No submission or SDK download. Proprietary routes remain follow-ups.
-  - Implementation: packages/health-codec/AND-MEDICAL.md
-  - Implementation: packages/health-codec/and-medical-coverage.json
+  - Implementation: packages/health-codec/docs/home-health/AND-MEDICAL.md
+  - Implementation: packages/health-codec/evidence/coverage/and-medical-coverage.json
   - Implementation: packages/health-codec/src/integrations/and-medical/integration.json
   - Remaining: Customer SDK/history/control/professional/Classic communication specifications and distribution terms
   - Remaining: Separate exact Plus/regional/other-model audit;no aliases implied
@@ -675,10 +675,10 @@ Implementation completion requires:
   - Evidence: [global-public-cloud-contract-implementation](https://developer.ihealthlabs.com/documentation). Ten measurement families and profile,native/common typed outputs,per-user/SC/SV/grant authorization,bounded secure pagination,credential removal,OAuth refresh and unbinding.20 focused+21 shared checks,strict hints;no live account.
   - Evidence: [native-SDK-contract-followup](https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/quickstart/). Current SDK v2 has public device APIs. Native adapter remains unimplemented;Android requires license,while current iOS quickstart says no SDK license authentication. Preserve exact event/API/model contracts and lazy dependency selection in the next increment.
   - Evidence: [selected-native-mainstay-implementation](https://github.com/MyVitals/iHealth-rn-sdk/tree/2bd39df24f0572ba849f53d4f51e47e2a17f1970). Pinned v2 native method/event/profile and platform-source audit. BP3L/BP5S/HS2/PO3 lazy structural native client/common handles,raw packet/record/IDPS data,history/clock side effects,one manager-owned workflow and forced-close/final-snapshot fencing.25 native focused+43 relevant shared checks,strict hints;synthetic native modules only,no React Native/vendor backend or physical device used.
-  - Implementation: packages/health-codec/IHEALTH.md
-  - Implementation: packages/health-codec/ihealth-coverage.json
+  - Implementation: packages/health-codec/docs/home-health/IHEALTH.md
+  - Implementation: packages/health-codec/evidence/coverage/ihealth-coverage.json
   - Implementation: packages/health-codec/src/integrations/ihealth/integration.json
-  - Implementation: packages/health-codec/IHEALTH-NATIVE.md
+  - Implementation: packages/health-codec/docs/home-health/IHEALTH-NATIVE.md
   - Implementation: packages/health-codec/src/local/ihealth.ts
   - Remaining: Additional SDK model-specific paths,direct GATT/Capacitor native plugins and broader concurrent device access are follow-ups outside the selected four-model baseline
   - Remaining: Android vendor license and actual native build/permissions,physical device/current SDK/firmware/recovery and account/callback acceptance remain priority1
@@ -688,8 +688,8 @@ Implementation completion requires:
   - Evidence: [current-dock-output-boundaries](https://techdocs.masimo.com/globalassets/techdocs/pdf/lab-5475j_master.pdf). Current output/dock restrictions,not old service wire parity. Explicit delimiter chosen by host;no guessing IAP/ASCII2L or raw PPG.
   - Evidence: [consumer-route-contract-boundary](https://www.masimo.com/products/wearables/mightysatrx/professional-health/). App/CSV/HealthKit capabilities described but public direct BLE/CSV column contract not located. Existing exact-origin native history route only,not new proprietary access.
   - Evidence: [partner-route-boundary](https://www.mymasimo.com/products/masimo-safetynet/support/). Sensor/app/care-provider flow advertised;usable sensor/cloud data authorization/schema contract still needed.
-  - Implementation: packages/health-codec/MASIMO.md
-  - Implementation: packages/health-codec/masimo-coverage.json
+  - Implementation: packages/health-codec/docs/home-health/MASIMO.md
+  - Implementation: packages/health-codec/evidence/coverage/masimo-coverage.json
   - Implementation: packages/health-codec/src/integrations/masimo/integration.json
   - Implementation: packages/health-codec/src/local/masimo.ts
   - Implementation: packages/health-codec-node/examples/masimo-devices.mjs
@@ -700,8 +700,8 @@ Implementation completion requires:
 - [ ] **AliveCor Kardia** — access gated. Public mobile SDK,KardiaPro API,EHR and consumer report paths audited. Actual native/cloud/raw-file contracts required;no proprietary acquisition or waveform reconstruction implemented.
   - Evidence: [vendor-data-integration-contract-boundary](https://alivecor.com/data-integration). Documents Android/iOS SDK,cloud/EHR and raw/PDF integration capabilities;public capability page does not supply callable auth/schema/lifecycle/webhook contracts. No endpoint or SDK interface guessed.
   - Evidence: [vendor-raw-access-gate](https://alivecor.zendesk.com/hc/en-us/articles/231584088-Can-I-obtain-the-raw-ECG-data). Vendor directs raw ECG access to API/SDK offerings. Consumer PDF sharing documented separately;not a raw data parser.
-  - Implementation: packages/health-codec/ALIVECOR.md
-  - Implementation: packages/health-codec/alivecor-coverage.json
+  - Implementation: packages/health-codec/docs/home-health/ALIVECOR.md
+  - Implementation: packages/health-codec/evidence/coverage/alivecor-coverage.json
   - Implementation: packages/health-codec/src/integrations/alivecor/integration.json
   - Remaining: Authorized versioned SDK/model/data/event/lifecycle contract and distribution terms
   - Remaining: Cloud base URLs/auth/tenant-patient grants,raw ECG schema,pagination and verified webhook contract
@@ -717,8 +717,8 @@ Implementation completion requires:
   - Evidence: [selected-str-summary-settings-native-common](https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/resmed_loader.cpp). ResMed selected STR summary/settings baseline implemented:117 typed roles/157 exact labels,all native mask slots/reported respiratory-pressure statistics/mode-specific settings,duplicate aliases/PS occurrences,unknown channels and original EDF source/header/counts/calibration/units/raw preserved. Finite getProfile/getRespiration/getPressure and native metadata/schema/read share one canonical EDF cursor/owned lifecycle;explicit card STR/backup paths retain per-file leases and forced-close quarantine. Header roles compiled once,zero-copy native arrays,no prefetch/SDK/backend or generation/clinical/UTC/sentinel inference.21 new STR+91 focused core regressions+2 acquisition-worker HTTP=114 checks,strict literal-label/getter/native hints,pinned source facts/hash and package/import boundaries. Priority3 ResMed4/6 implementation steps complete;next verified cross-file sessions,then remaining profiles/integrity audit. Physical/account acceptance stays priority1,last.
   - Evidence: [closed-window-civil-session-association-and-native-annotations](https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/resmed_EDFinfo.cpp). ResMed selected cross-file session baseline implemented:explicit STR path/full-date/shared-civil-clock anchor,unique positive closed mask windows,exact reported SRN agreement with optional JSON/TGT identity,and checked filename/header declarations. Header-only continuous numeric association and bounded native EVE/CSL TAL partitioning retain raw arrays/annotations/indices,all candidate links,unresolved noon/sentinel/clock/identity states,competing STR windows and same-family recording-overlap diagnostics;no repair,UTC,clinical or sample-merge inference. card.sessions()/sessionsDevice() and public finite getProfile/native report share canonical EDF owners,per-file leases,acknowledged-close gating and one civil-calendar implementation. Header/native-byte/record/slot/link/comparison budgets,sorted interval index,absolute whole-operation deadline and worker HTTP supported without a backend download.24 new+112 focused existing core checks+3 acquisition-worker HTTP=139 checks,strict public hints and pinned source hashes/package boundaries. Priority3 ResMed5/6 selected implementation steps complete;next remaining profiles/integrity/recovery audit,then Philips. Physical/account acceptance remains priority1,last.
   - Evidence: [final-selected-format-integrity-recovery-audit](https://github.com/m-kozlowski/airbreak-plus/blob/355090e03913bf8703b1936073ea242add60fb19/docs/as11/edf_signals.md). ResMed selected source-backed baseline audited6/6:shared SAD/SA2 oximetry,standalone stock-source TCV raw trigger/cycle codes,additional BRP/PLD pressure/ventilation/ratio/timing roles and60 exact ASCII per-file labels. Bounded native gzip runs inside the canonical EDF owner,checks independent aggregate CRC32/ISIZE,retains original wrapper once/source and carries lightweight record metadata;parser/native-buffer/ratio/deadline fences apply. STR.crc/Identification.crc/detail sidecars expose bounded original bytes and one canonical checksumCandidates list without guessed vendor checksum semantics;AEV is header-only and unknown Va/blank/Crc16 data remain native. Shared owner now releases parser/decoded state and void readiness avoids retaining buffers.25 new+136 focused existing core checks+4 worker HTTP=165,strict hints,independent Python gzip/header-CRC vectors,pinned source hashes and package/import checks. Unknown vendor CRC/header/semantics/recovery/archive contracts and real acceptance remain explicit gates,not blanket compatibility claims. ResMed selected baseline complete with gates;priority3 now advances to Philips DreamStation. Physical/account acceptance stays priority1,last.
-  - Implementation: packages/health-codec/RESMED.md
-  - Implementation: packages/health-codec/resmed-coverage.json
+  - Implementation: packages/health-codec/docs/home-health/RESMED.md
+  - Implementation: packages/health-codec/evidence/coverage/resmed-coverage.json
   - Implementation: packages/health-codec/src/integrations/resmed/integration.json
   - Implementation: packages/health-codec/src/files/resmed.ts
   - Implementation: packages/health-codec/src/integrations/resmed/identification.ts
@@ -734,7 +734,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/tests/resmed-sessions.test.mjs
   - Implementation: packages/health-codec/tests/consumer-resmed-sessions.ts
   - Implementation: packages/health-codec-node/tests/resmed-sessions-server.test.mjs
-  - Implementation: packages/health-codec/resmed-format-audit.json
+  - Implementation: packages/health-codec/evidence/audits/resmed-format-audit.json
   - Implementation: packages/health-codec/src/files/gzip.ts
   - Implementation: packages/health-codec/src/integrations/resmed/sidecar.ts
   - Implementation: packages/health-codec/tests/resmed-integrity.test.mjs
@@ -763,8 +763,8 @@ Implementation completion requires:
   - Evidence: [ventilator-summary-settings-implementation](https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser_vent.cpp). Philips step5 F3V0/V3/V6 ventilator summary/settings/alarms implemented through the existing report/common profile/native/card API. Actual family3/header/version pins,fixed25/27byte equipment-on bodies with V0inserted prefix and complete unsigned16pressure words versus V6mapped20tag settings/alarms. Fixed absolute reported low16times are typed separately from V6deltas;third-byte24bit candidates/backwards words preserved and fenced,no delta summing/wrap repair. AVAPS/base-modifier/Flex/backup/menu/tidal/ramp data retain raw context/absent/unknown fields,0.1/0.125pressure and10mL tidal gains;no derived support/default modes/cross-family alarm meanings. F3V3custom humidity bits retain no-data/conflicts/candidate levels without source repairs.20new+165focused core regressions+10worker HTTP=195checks,strict public types/build,66independent F3report vectors/all65536custom humidity pairs/256V6scalar settings slices. Philips4/6complete,step5open3/4parts,advanced ASV2/3done;F3branch report1/2done,interval/events next. DS2decryption/session reconstruction unimplemented;9primary source pins,139folders/186inert imports/23hardware/42native model profiles unchanged. Physical/account acceptance priority1,last.
   - Evidence: [ventilator-interval-events-and-step5-closure](https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser_vent.cpp). Philips step5 selected family-body/DS2contract-audit work complete. F3V0/V3 interval statistics and F3V6timed/statistical/alarm events now use existing getProfile/getEvents/native/card handles. Interval profiles pin fileV2/headerType1/16byte geometry/120s/exact count and unit descriptor widths before body I/O;retain full unsigned16pressures,version-specific counts/alarm masks/absent leakage/opaque fields with nominal-only clocks. No synthetic record codes,onsets,count-spread flags or interval-boundary events;code:null/raw aggregates and all unresolved verification fields preserved. F3V6normalV3codes retain distinct pressure/statistic offsets,candidate flow/TMVbytes,explicit delta-only alarm flags and source timing barriers. One shared100ms breath conversion and canonical F0/F5/F3V6projection;all CRC/source/limits/deadline/abort/lease/close rules retained.20new+185focused core regressions+11worker HTTP=216checks,40independent vectors/all131072old native pressure-word rows/1024scalar records,strict profile/clock/code/gain/absence hints and build. Step5now4/4parts,advanced3/3,F3branch2/2done;Philips5/6implementation steps,session association/final integrity audit next. Ambiguous F0V3events,unverified F3V3fileV3variant,unknown semantics,DS2decryption and physical/firmware acceptance remain explicit limits,not completed support.9primary hashes,139folders/186inert imports/23hardware/42native model profiles unchanged. Physical/account verification priority1,last.
   - Evidence: [selected-session-and-final-integrity-audit](https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_loader.cpp). Philips selected plaintext baseline audited6/6 with explicit gates. New card.sessions()/sessionsDevice() and canonical philipsSessionsDevice provide finite typed getProfile/native api through existing workers/HTTP. Explicit .000/.001 anchors and optional .002/.005/.006 details are checked through every chunk/CRC/strict EOF and acknowledged native close. Native fileVersion/family/fv/session IDs and a required host common-clock assertion drive conservative half-open equipment-window association;filenames do not filter chunks. Cross-P-directory streams,reused IDs,duplicate/overlapping anchors,incomplete clocks/masks,nominal overruns and competing same-role/origin details retain all candidates/raw bytes without first-wins,merging or clock repair. Original supporting bodies remain raw;association does not verify individual sample/event containment or clinical duration. Aggregate file/byte/chunk/record/settings/link/comparison budgets,whole-operation deadline/abort and existing exact-path close quarantine apply. 21new+205focused core regressions+12worker HTTP=238checks;25independent Python session vectors,strict session/raw/source/clock/absence hints and all9primary hashes. Final profile/integrity/recovery/ownership/backend audit records explicit format/semantic/DS2/real-acceptance gates. No runtime/backend dependencies;139folders/186inert imports/23hardware/42native model profiles unchanged. Priority3 selected implementation complete with gates;next priority4 Tobii Pro screen trackers,then EyeLink. Physical/account acceptance priority1,last.
-  - Implementation: packages/health-codec/PHILIPS-PAP.md
-  - Implementation: packages/health-codec/philips-pap-coverage.json
+  - Implementation: packages/health-codec/docs/home-health/PHILIPS-PAP.md
+  - Implementation: packages/health-codec/evidence/coverage/philips-pap-coverage.json
   - Implementation: packages/health-codec/src/integrations/philips-pap/integration.json
   - Implementation: packages/health-codec/src/files/philips-pap.ts
   - Implementation: packages/health-codec/src/integrations/philips-pap/reader.ts
@@ -794,7 +794,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/tests/fixtures/philips-reports-reference.json
   - Implementation: packages/health-codec/tests/fixtures/philips-reports-humidity.bin
   - Implementation: packages/health-codec/tests/fixtures/philips-reports-humidity-reference.bin
-  - Implementation: packages/health-codec/philips-format-audit.json
+  - Implementation: packages/health-codec/evidence/audits/philips-format-audit.json
   - Implementation: packages/health-codec/src/integrations/philips-pap/events.ts
   - Implementation: packages/health-codec/src/integrations/philips-pap/event-types.ts
   - Implementation: packages/health-codec/src/integrations/philips-pap/records.ts
@@ -901,8 +901,8 @@ Implementation completion requires:
   - Evidence: [official-sdk2.1-public-contract-and-independent-helper](https://developer.tobiipro.com/tobii.research/python/reference/2.1.0.3-alpha-gd8b35e1b/classtobii__research_1_1EyeTracker.html). Priority4 Tobii Pro step1/3 implemented:browser-safe typed SDK dictionaries/common gaze,pupil,profile and selected video/auxiliary handles;optional isolated Python2.1.0 SDK helper through canonical wire process transport. All8 callback categories,11notifications,ADCS/UCS/mm/native microsecond clocks,exact signed64/nonfinite/negative-zero/GIF/raw fields preserved. Host exact serial/address/source/stream pinning,capability rejection,aggregate fail-closed callback queues,SDK loss/overflow/error guards with retained native diagnostics,partial subscription cleanup,abort/deadline/idle exit and process-exit serial quarantine are implemented. No discovery/calibration/license/frequency/mode changes run implicitly;those explicit APIs are step2,next. 12new core+27AD5/MD1000 focused regressions+10real synthetic Python process tests+1worker HTTP=50checks;strict core/Node public consumers/build/package/import checks. Shared AD5/MD1000 declaration return contract fixed to eliminate leaked generic P in public hints,without runtime changes. Public SDK2.1 CP310 Windows-x64 wheel facts/hash audited,not installed or redistributed;140integration folders/187inert imports/23hardware/42native model profiles,no added runtime deps. Final Tobii capability/backend audit step3 and physical SDK/model/platform acceptance remain outstanding;physical/account priority1,last.
   - Evidence: [official-sdk-discovery-controls-calibration-contract](https://developer.tobiipro.com/tobii.research/python/reference/2.1.0.3-alpha-gd8b35e1b/classtobii__research_1_1ScreenBasedCalibration.html). Priority4 Tobii Pro step2/3 complete:explicit finite discovery and typed readonly/configuration/license/calibration methods through canonical .api.connection(). Discovery preserves SDK order/duplicates and returns only after acknowledged helper exit;no automatic selection/subscription. Host-snapshotted configuration/calibration/licenses grants default to none;exact serial/address checked before/after controls,SDK capability gates retained. Full frequencies/modes/display properties/system int64 clock,original calibration blobs,failed-license public LicenseKey trees and screen/monocular calibration statuses/points/both-eye samples are preserved. Input snapshots precede awaits;normalized targets/explicit eyes/native validity/NaN/Infinity/negative zero and no retry/quality/geometry/epoch repair. One request slot with acquisition;native work remains isolated. Owned active/partial calibration gets one cleanup leave attempt;failed explicit leave is not retried,uncertain/forced cleanup remains visible. Common getProfile sees explicitly refreshed local metadata without SDK polling. 8new core+12core acquisition regressions+18new isolated Python control/discovery/calibration+10Python acquisition regressions+2worker HTTP=50focused checks;strict full core/Node consumers/build/package/import checks. Wire/frame/blob/list/point/sample bounds fail whole outputs,including >64KiB binary requests;client setup cannot replace host grants/runtime/selection. No unrestricted native RPC or added network listener/backend dependency. Tobii2/3 implemented,final capability/platform/license/backend/lifecycle/performance audit next,then EyeLink. 140folders/187inert imports/23hardware/42native models unchanged;vendor SDK/hardware not executed,physical/account priority1,last.
   - Evidence: [final-public-sdk-surface-capability-package-lifecycle-audit](https://developer.tobiipro.com/tobiiprosdk/eyetrackercompatibility.html). Priority4 Tobii Pro selected PythonSDK2.1 baseline audited3/3 complete. Exact public surface covers2module functions/__version__,15EyeTracker methods,7identity fields,18subscription constants and both5method calibration classes. Corrected non-public get_sdk_version call;removed invented refreshMetadata without alias,documenting admitted setup metadata versus fresh discovery/reopen. Typed native/common gaze/pupil/GIF/auxiliary/control/calibration data retain raw fields,units,int64/NaN and ownership. Stream/subscription discriminants,selected auxiliary hints,dense no-accessor array validation and hard public/metadata bounds tightened. Monocular calibration checks both SDK capabilities. Shared optional process transport releases partial receive allocations at clean/forced close and ignores late data;threaded production/demand/overflow/unsubscribe verified.23core+50native/helper/HTTP=73focused checks,including10new audit/resource checks and13Bertec regressions;strict full core/Node types/build,pinned18source hashes,real offline two-tarball install with only core/Node packages and no optional/vendor backend. Final synthetic demand benchmark6173native/5002common records/s,6400records each;not hardware timing/throughput acceptance. Version-specific SDK model/platform/runtime/feature limits and remaining physical gates recorded.140folders/187inert imports/23hardware/42native profiles unchanged. Tobii implementation complete;priority4 next EyeLink. Vendor SDK/device/platform acceptance remains priority1,last.
-  - Implementation: packages/health-codec/TOBII-PRO.md
-  - Implementation: packages/health-codec/tobii-pro-coverage.json
+  - Implementation: packages/health-codec/docs/motion/TOBII-PRO.md
+  - Implementation: packages/health-codec/evidence/coverage/tobii-pro-coverage.json
   - Implementation: packages/health-codec/src/integrations/tobii-pro/integration.json
   - Implementation: packages/health-codec/src/integrations/tobii-pro/types.ts
   - Implementation: packages/health-codec/src/integrations/tobii-pro/codec.ts
@@ -927,7 +927,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/src/integrations/tobii-pro/discovery.mjs
   - Implementation: packages/health-codec/tests/tobii-pro-controls.test.mjs
   - Implementation: packages/health-codec-node/tests/tobii-pro-controls.test.mjs
-  - Implementation: packages/health-codec/tobii-pro-audit.json
+  - Implementation: packages/health-codec/evidence/audits/tobii-pro-audit.json
   - Implementation: packages/health-codec/tests/fixtures/tobii-pro-sdk-surface.json
   - Implementation: packages/health-codec-node/scripts/audit-tobii-pro-sdk.py
   - Implementation: packages/health-codec-node/tests/tobii_pro_surface.py
@@ -949,8 +949,8 @@ Implementation completion requires:
   - Evidence: [official-pylink-standalone](https://www.sr-research.com/support/thread-48.html). Public SR Research standalone PyLink distribution and live link samples/events examples;native runtime remains separate.
   - Evidence: [owned-pylink-primary-demand-bridge](https://www.sr-research.com/support/thread-48.html). Priority4 EyeLink increment2/3 implemented:optional isolated host-installed PyLink2.2.596 primary listener with busytest1 avoids convenience defaults;explicit owned-link recording(0,0,1,1),ordered demand-only samples/events/loss markers,canonical getter schemas/wire,queue threshold,one SDK thread/one stdin mailbox,idle/deadline/abort/partial-start cleanup and process-exit endpoint lease. Python/CRT/Win32 stdout isolated;close status/receipts/native error codes retained.15simulated-process+1authenticated worker HTTP+3shared transport+14core=33focused checks;strict core/Node types/build,141folders/188inert imports,1844core/287Node package files,credential/artifact checks pass. No vendor SDK installed/executed/bundled. Configuration/calibration/file/raw-optics/final audit remains step3;physical acceptance priority1,last.
   - Evidence: [selected-headless-custom-display-edf-final-audit](https://www.sr-research.com/support/thread-48.html). Priority4 EyeLink selected public PyLink2.2.596 baseline3/3 complete:typed bounded native data/common handles,owned automatic/manual link recording,finite idle configuration,SDK message return status,native clock/mode/calibration results,external-target drift,optional lazy trusted custom-display setup/cleanup and pinned owned EDF recording/close/transfer. One SDK thread/one request mailbox/canonical wire;one-attempt partial/failed stop/file/graphics cleanup,atomic no-replace file publication,64KiB SHA256 and explicit post-transfer disk-admission limit.18core+27simulated native+1worker HTTP+3transport+1offline installed-package=50focused checks;full core/Node strict types/build. Static four Python sources/23native signatures/two graphics functions/Python sendMessage and zero-argument setup call audited;no vendor SDK installed/executed/bundled. Separate raw pupil/CR stream contract remains undocumented/disabled,standard raw pupil centres retained. Physical/GUI/platform/firmware acceptance remains priority1,last. Priority4 closes;next active priority5 RealSense.
-  - Implementation: packages/health-codec/EYELINK.md
-  - Implementation: packages/health-codec/eyelink-coverage.json
+  - Implementation: packages/health-codec/docs/motion/EYELINK.md
+  - Implementation: packages/health-codec/evidence/coverage/eyelink-coverage.json
   - Implementation: packages/health-codec/src/integrations/eyelink/integration.json
   - Implementation: packages/health-codec/src/integrations/eyelink/schema.ts
   - Implementation: packages/health-codec/src/integrations/eyelink/types.ts
@@ -981,7 +981,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/scripts/check-eyelink-package.mjs
   - Implementation: packages/health-codec-node/tests/eyelink-package-proof.mjs
   - Implementation: packages/health-codec-node/tests/eyelink-package.test.mjs
-  - Implementation: packages/health-codec/eyelink-audit.json
+  - Implementation: packages/health-codec/evidence/audits/eyelink-audit.json
   - Remaining: Separate enablePCRSample/raw pupil-corneal-reflection delivery/association contract not established;do not enable or fabricate a direct stream. Standard raw pupil centres and injected rawSample format retained.
   - Remaining: Host supplies licensed SDK/runtime and optional genuine EyeLinkCustomDisplay renderer;no bundled GUI backend.
   - Remaining: SDK/platform/model/firmware/real GUI/live timing/loss/recovery/permission acceptance remains priority1,last.
@@ -997,8 +997,8 @@ Implementation completion requires:
   - Evidence: [public-sdk-scalar-options](https://github.com/realsenseai/librealsense/blob/v2.59.1/wrappers/python/pyrs_options.cpp). Scalar support/range/read-only/read/write/description/page APIs;structured/composite options outside selected contract.
   - Evidence: [public-sdk-model-runtime-docs](https://github.com/realsenseai/librealsense/tree/v2.59.1). Pinned root/Python readmes and context source hashes;exact profile admission vs all-model promises,SDK-owned host config/DDS/RUM,ABI/driver/platform limits.
   - Evidence: [public-distribution-inventory](https://pypi.org/pypi/pyrealsense2/2.59.1.11053/json). 13public wheel filenames/hash/size descriptors. Within adapter ABI:Win/Linuxx64CP311-314,LinuxAArch64CP312;no macOS wheel this version. No SDK binary downloaded/installed/imported/executed.
-  - Implementation: packages/health-codec/REALSENSE.md
-  - Implementation: packages/health-codec/realsense-coverage.json
+  - Implementation: packages/health-codec/docs/motion/REALSENSE.md
+  - Implementation: packages/health-codec/evidence/coverage/realsense-coverage.json
   - Implementation: packages/health-codec/src/local/realsense.ts
   - Implementation: packages/health-codec/src/integrations/realsense/integration.json
   - Implementation: packages/health-codec/src/integrations/realsense/types.ts
@@ -1021,8 +1021,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/src/integrations/realsense/control-client.mjs
   - Implementation: packages/health-codec-node/src/integrations/realsense/controls.py
   - Implementation: packages/health-codec-node/src/integrations/realsense/files.mjs
-  - Implementation: packages/health-codec/realsense-audit.json
-  - Implementation: packages/health-codec/realsense-benchmark.json
+  - Implementation: packages/health-codec/evidence/audits/realsense-audit.json
+  - Implementation: packages/health-codec/evidence/reports/realsense-benchmark.json
   - Implementation: packages/health-codec-node/tests/realsense-resources.test.mjs
   - Implementation: packages/health-codec-node/tests/realsense-package.test.mjs
   - Implementation: packages/health-codec-node/tests/realsense-package-proof.mjs
@@ -1041,8 +1041,8 @@ Implementation completion requires:
   - Evidence: [pinned-public-openni-model-reference](https://github.com/orbbec/OpenNI_SDK/blob/a640cb3724f323dc83d410d0550b5d504894db8a/README.md). OpenNI model reference names Astra Pro Plus and older models;not treated as automatic SDK-v1 or standalone OpenNI2 support.6document/release metadata hashes recorded.
   - Evidence: [pinned-public-runtime-model-guide](https://github.com/orbbec/OrbbecSDK_v2/blob/575347ca742d219ef61b1e214e97043f17f48d23/README.md). Pinned native2.10.6 model/firmware/platform/OpenNI migration and Windows timestamp/Linux permission notes.27advertised rows,2Pulsar LiDAR profiles outside fixed RGB-D/IMU grammar;no firmware automation performed.
   - Evidence: [exact-public-distribution-inventory](https://pypi.org/pypi/pyorbbecsdk2/2.1.3/json). 28public wheel name/hash/size/ABI descriptors,16within CP311-314 gate;macOS CP31426.0ARM64 vs CP311-31311.0universal2. RequiresPython alone not a platform promise. No wheel/backend downloaded or executed.
-  - Implementation: packages/health-codec/ORBBEC.md
-  - Implementation: packages/health-codec/orbbec-coverage.json
+  - Implementation: packages/health-codec/docs/motion/ORBBEC.md
+  - Implementation: packages/health-codec/evidence/coverage/orbbec-coverage.json
   - Implementation: packages/health-codec/src/local/orbbec.ts
   - Implementation: packages/health-codec/src/integrations/orbbec/integration.json
   - Implementation: packages/health-codec/src/integrations/orbbec/types.ts
@@ -1070,15 +1070,15 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/src/transports/process/python/health_wire.py
   - Implementation: packages/health-codec-node/tests/orbbec-controls.test.mjs
   - Implementation: packages/health-codec-node/tests/health-wire-python.test.mjs
-  - Implementation: packages/health-codec/ORBBEC-V1.md
+  - Implementation: packages/health-codec/docs/motion/ORBBEC-V1.md
   - Implementation: packages/health-codec-node/src/integrations/orbbec/runtime.py
   - Implementation: packages/health-codec-node/src/integrations/orbbec/sdk-v1/bridge.py
   - Implementation: packages/health-codec-node/tests/orbbec-v1.test.mjs
   - Implementation: packages/health-codec-node/tests/orbbec_v1_fixture.py
   - Implementation: packages/health-codec/tests/fixtures/orbbec-v1-sdk-surface.json
   - Implementation: packages/health-codec/scripts/audit-orbbec-v1-sdk.py
-  - Implementation: packages/health-codec/orbbec-audit.json
-  - Implementation: packages/health-codec/orbbec-benchmark.json
+  - Implementation: packages/health-codec/evidence/audits/orbbec-audit.json
+  - Implementation: packages/health-codec/evidence/reports/orbbec-benchmark.json
   - Implementation: packages/health-codec/scripts/audit-orbbec-runtime.py
   - Implementation: packages/health-codec-node/tests/orbbec-resources.test.mjs
   - Implementation: packages/health-codec-node/tests/orbbec_resources_fixture.py
@@ -1097,9 +1097,9 @@ Implementation completion requires:
   - Evidence: [undefined](https://registry.npmjs.org/@mediapipe/tasks-vision/1.2.0). 
   - Evidence: [undefined](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js). 
   - Evidence: [undefined](https://ai.google.dev/edge/api/mediapipe/js/tasks-vision). 
-  - Implementation: packages/health-codec/MEDIAPIPE.md
-  - Implementation: packages/health-codec/mediapipe-coverage.json
-  - Implementation: packages/health-codec/mediapipe-browser-validation.json
+  - Implementation: packages/health-codec/docs/motion/MEDIAPIPE.md
+  - Implementation: packages/health-codec/evidence/coverage/mediapipe-coverage.json
+  - Implementation: packages/health-codec/evidence/reports/mediapipe-browser-validation.json
   - Implementation: packages/health-codec/src/integrations/mediapipe/integration.json
   - Implementation: packages/health-codec/src/integrations/mediapipe/types.ts
   - Implementation: packages/health-codec/src/integrations/mediapipe/codec.ts
@@ -1121,9 +1121,9 @@ Implementation completion requires:
   - Remaining: Other MediaPipe task families(image classification/detection/segmentation/audio/text),arbitrary framework graphs/custom calculators,native mobile/Python,live setOptions and ROI are outside this selected browser motion scope.
 - [x] **WebGazer** — implemented. Priority 5 WebGazer selected browser gaze baseline 3/3 implemented: explicit host WebGazer 3.5.3/FaceMesh assets in an owned same-origin DOM frame, ridge/weightedRidge and opted native Kalman. Typed nullable native predictions/eye crops/all/latest tracker positions, begin-relative milliseconds and CSS viewport; deliberate fresh-inference click/move calibration, native 50-row click log and in-memory reset. Common gaze/profile with canonical .api.connection(), one warmup then one inference per demand, no idle inference or native backlog; native/common leases coexist using bounded empty-pull backoff. Eye pixels copied before transfer so SDK training buffers stay attached; common raw identity retained. Private port/origin/source, strict result/config bounds and accessors/shared-buffer ownership, abort/deadline/late-permission/track cleanup and acknowledged versus forced nullable frame-close receipts. No host mouse training, persistence/shared-storage erase, invented confidence/pupil/accuracy, extra smoothing or bundled SDK/WASM/models/runtime dependencies. DOM main thread is explicit, not Worker/CPU offload; threadedRidge/custom trackers/persistence outside selected scope. Nine unit checks plus ten real-browser scenarios and one actual offline core-only install: 20 focused checks pass; strict core/all consumer hints, source reproduction and package boundaries pass. Real 468-landmark/positive gaze, both regressions/Kalman, raw patch lifetime, common stream/raw identity, independent sessions, no idle inference/mouse/storage, late permission/capacity/stalled/invalid-frame cleanup exercised with headless Edge 156 synthetic inputs; no physical camera used. 145 integration folders, 193 inert imports, 23 hardware selectors and 42 native board profiles; core 1895/Node 308 package files. Priority 5 complete 4/4: RealSense, Orbbec, MediaPipe, WebGazer. Next priority 6 Mentalab, then remaining EEG/biofeedback targets. Physical/accuracy/mobile/other-browser/hardware GPU/sustained acceptance remains priority 1, last.
   - Evidence: [pinned-public-sdk-and-real-synthetic-browser-implementation](https://github.com/brownhci/WebGazer/tree/b12701dd7b6d7b00d4b8dbebf87fdec840c24999). Priority 5 WebGazer selected browser gaze baseline 3/3 implemented: explicit host WebGazer 3.5.3/FaceMesh assets in an owned same-origin DOM frame, ridge/weightedRidge and opted native Kalman. Typed nullable native predictions/eye crops/all/latest tracker positions, begin-relative milliseconds and CSS viewport; deliberate fresh-inference click/move calibration, native 50-row click log and in-memory reset. Common gaze/profile with canonical .api.connection(), one warmup then one inference per demand, no idle inference or native backlog; native/common leases coexist using bounded empty-pull backoff. Eye pixels copied before transfer so SDK training buffers stay attached; common raw identity retained. Private port/origin/source, strict result/config bounds and accessors/shared-buffer ownership, abort/deadline/late-permission/track cleanup and acknowledged versus forced nullable frame-close receipts. No host mouse training, persistence/shared-storage erase, invented confidence/pupil/accuracy, extra smoothing or bundled SDK/WASM/models/runtime dependencies. DOM main thread is explicit, not Worker/CPU offload; threadedRidge/custom trackers/persistence outside selected scope. Nine unit checks plus ten real-browser scenarios and one actual offline core-only install: 20 focused checks pass; strict core/all consumer hints, source reproduction and package boundaries pass. Real 468-landmark/positive gaze, both regressions/Kalman, raw patch lifetime, common stream/raw identity, independent sessions, no idle inference/mouse/storage, late permission/capacity/stalled/invalid-frame cleanup exercised with headless Edge 156 synthetic inputs; no physical camera used. 145 integration folders, 193 inert imports, 23 hardware selectors and 42 native board profiles; core 1895/Node 308 package files. Priority 5 complete 4/4: RealSense, Orbbec, MediaPipe, WebGazer. Next priority 6 Mentalab, then remaining EEG/biofeedback targets. Physical/accuracy/mobile/other-browser/hardware GPU/sustained acceptance remains priority 1, last.
-  - Implementation: packages/health-codec/WEBGAZER.md
-  - Implementation: packages/health-codec/webgazer-coverage.json
-  - Implementation: packages/health-codec/webgazer-browser-validation.json
+  - Implementation: packages/health-codec/docs/motion/WEBGAZER.md
+  - Implementation: packages/health-codec/evidence/coverage/webgazer-coverage.json
+  - Implementation: packages/health-codec/evidence/reports/webgazer-browser-validation.json
   - Implementation: packages/health-codec/src/local/webgazer.ts
   - Implementation: packages/health-codec/src/local/webgazer-frame.ts
   - Implementation: packages/health-codec/src/integrations/webgazer/types.ts
@@ -1149,10 +1149,10 @@ Implementation completion requires:
   - Evidence: [independent-packet-recording-host-baseline-step1](https://github.com/Mentalab-hub/explorepy/tree/e0263d7af468c85e9661d337a82b03a2a1646835). Priority 6 Mentalab direct step 1/3 implemented: one independent JavaScript decoder for all 29 pinned public packet IDs, explicit 4/8-byte device ticks, owned exact raw frames, signed24 ADC/status and full-resolution voltages, motion/quaternion, environment/battery estimate, INFO/version, calibration coefficients, button/trigger and command reply DTOs. Fixed554-byte linear stream parser, constant-trailer-only integrity, no guessed CRC/UTC/loss/clinical/impedance inference or compatibility format. Finite bounded binary recording cursor and passive owned host byte feeds share the same canonical packet representation/common EEG/EMG/ECG/EOG/motion/environment/events/profile handles and .api.connection().read; exact native arrays reused by common projection. Host/source/selection pins, strict snapshots/accessor/shared/detached-buffer rejection, EOF/truncation/busy/abort/deadline/late-open/partial-close and cross-integration shared byte ownership verified. Native metadata isolated from mutable raw responses. Source rounding is not imposed; derived status rate uses mathematical exponent without reproducing NumPy overflow sentinel. 17 new core tests +19 existing LSL regressions +1 authenticated worker HTTP +1 actual browser module-worker +1 actual offline core-only tarball install =39 focused checks pass; 124 source-class reference cases cover all29 IDs/two header widths. No vendor module/SDK imported, no hardware used, no backend/dependency/source recording bundled. Strict core/all public consumers, source reproduction, pointers and package boundaries pass:145 integration folders/194 inert imports/23 selectors/42 native boards;core1904/Node308 package files. Mentalab target remains in progress,1/3: next step2 owned BLE/USB acquisition and explicit safe controls;step3 final source/model/runtime/resource audit. Priority6 remains0/8 complete;physical/account acceptance priority1,last.
   - Evidence: [independent-native-ble-usb-controls-step2](https://github.com/Mentalab-hub/explorepy/tree/e0263d7af468c85e9661d337a82b03a2a1646835). Priority 6 Mentalab direct step 2/3 implemented. Selected fixed-service GATT, authorized0483:5740 Web Serial115200/8N1, and explicit host BLE/USB duplex sources share the independent29-ID decoder and one generic raw/common packet projection. First INFO readiness, optional ongoing id/firmware/board pins, owned continuous O(1) packet/count/byte FIFO and original ADC/status/ticks/mode provenance; no overwrite, reconnection, resampling or fabricated loss/UTC. USB fenced E5/min1000ms drain+100ms quiet/E4 preparation and E5 cleanup report transport writes only, nativeAcquisitionStopped:false. Literal grants expose typed sampling-rate/impedance-mode/test-signal/memory-format/reset tools only; no startup settings or generic opcode dispatcher. Fourteen-byte API2B commands match346 public source vectors including all256 masks and7 rates; ACK192 then status193 plus actual write completion are required. Status semantics/correlation remain uninterpreted, applied:not-established, no retry. Raw replies/signals stay in the acquisition FIFO while receipt snapshots remain independent. Pending writes now use an internal shared byte-owner fence:read-only handles gain no new method, and forced/lying host cleanup cannot release an unsettled writer. Native/common/worker type hints retain exact local grants and selected getters; existing server mappings plus a separate explicit allowlist gate remote commands. Public RTC mismatch is recorded (declared40,actual64,51param bytes); no malformed time setter, guessed nativeA2 virtual-mask or separate marker-port command.18 new native tests +107 related wire/LSL/shared serial/Nonin/Masimo regressions=125 core checks;2 authenticated worker HTTP+2 real browser module-worker workflows+1 actual offline core-only install=130 focused checks pass. Strict core/all consumer hints,346-command/124-packet source reproduction,pointers and package boundaries pass. No vendor SDK/import/backend/dependency or physical hardware used.145 integration folders/194 inert imports/23 selectors/42 boards;core1911/Node308 package files. Mentalab remains in progress2/3;next step3 final source/model/runtime/resource/control audit. Priority6 remains0/8 targets complete;physical/account acceptance priority1,last.
   - Evidence: [final-selected-source-runtime-resource-control-audit](https://github.com/Mentalab-hub/explorepy/tree/e0263d7af468c85e9661d337a82b03a2a1646835). Priority6 Mentalab selected baseline complete3/3 after final source/model/runtime/resource/control audit. Independent29-ID raw decoder,10 named ExG layouts with4/8-byte exact ticks,finite BIN/passive host feeds,selected GATT and0483:5740 USB,typed common/native getters and five explicitly granted controls retain raw ADC/status/calibration/motion/environment/info/events. Fixed live packed-feed microtask starvation by yielding every128 admitted packets,isolated returned ACK/status receipts from retained transaction history,and prevented USB cleanup writes overlapping unresolved host setting/start writes;uncertain stop is forced/unconfirmed and shared ownership stays fenced. No public alias/new format/backend/SDK/dependency introduced. Added method-level setter hints,coverage/remaining-contract matrix and corrected malformed guide tables. Six pinned public source hashes verified;124packet+346command vectors independently reproduced.22native+17wire+19LSL=58focused core checks,2authenticated worker HTTP,2actual browser-worker workflows,1actual core-only offline install and1reproducible resource audit=64focused checks passed;strict build/all consumer hints and package/pointer boundaries pass. Synthetic audit benchmarks20layout/width combinations(40960decodes) and4096live packets with32timer heartbeats,ordered/no-discard delivery,peak1queued packet/3734accounted bytes and clean close;machine-specific,not physical/sustained acceptance. Runtime0dependencies,145folders/194inert imports/23selectors/42boards;core1912/Node308files. Exact reduced-channel,RTC/marker/clock/impedance-computation/memory-transfer contracts and physical/current firmware/driver acceptance remain explicit limits,not invented implementations. Mentalab target implemented within declared scope;priority6 now1/8,next BrainAccess direct/model/API audit. Physical/account acceptance remains priority1,last.
-  - Implementation: packages/health-codec/MENTALAB-WIRE.md
-  - Implementation: packages/health-codec/MENTALAB.md
-  - Implementation: packages/health-codec/mentalab-coverage.json
-  - Implementation: packages/health-codec/mentalab-wire-browser-validation.json
+  - Implementation: packages/health-codec/docs/eeg/MENTALAB-WIRE.md
+  - Implementation: packages/health-codec/docs/eeg/MENTALAB.md
+  - Implementation: packages/health-codec/evidence/coverage/mentalab-coverage.json
+  - Implementation: packages/health-codec/evidence/reports/mentalab-wire-browser-validation.json
   - Implementation: packages/health-codec/src/local/mentalab-wire.ts
   - Implementation: packages/health-codec/src/integrations/mentalab/wire/types.ts
   - Implementation: packages/health-codec/src/integrations/mentalab/wire/codec.ts
@@ -1169,7 +1169,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-mentalab-wire-browser.mjs
   - Implementation: packages/health-codec-node/tests/mentalab-wire.test.mjs
   - Implementation: packages/health-codec-node/tests/mentalab-wire-server-fixture.mjs
-  - Implementation: packages/health-codec/MENTALAB-NATIVE.md
+  - Implementation: packages/health-codec/docs/eeg/MENTALAB-NATIVE.md
   - Implementation: packages/health-codec/src/integrations/mentalab/wire/commands.ts
   - Implementation: packages/health-codec/src/integrations/mentalab/wire/native-types.ts
   - Implementation: packages/health-codec/src/integrations/mentalab/wire/native-config.ts
@@ -1185,7 +1185,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/mentalab-native.test.mjs
   - Implementation: packages/health-codec-node/tests/mentalab-native-server-fixture.mjs
   - Implementation: packages/health-codec/scripts/audit-mentalab.mjs
-  - Implementation: packages/health-codec/mentalab-native-audit.json
+  - Implementation: packages/health-codec/evidence/audits/mentalab-native-audit.json
   - Remaining: Priority1 physical/current firmware/driver/platform/sustained acceptance,last
   - Remaining: Verified firmware grammar for malformed binary-time serializer,separate USB marker port and clock synchronization
   - Remaining: Unspecified reduced/active-channel packet layouts and model-specific rate/control acceptance
@@ -1195,9 +1195,9 @@ Implementation completion requires:
   - Evidence: [public-sdk-contract-and-independent-callback-source](https://pypi.org/project/brainaccess/3.6.1/). Priority6 BrainAccess direct step1/3 implemented:independent public Python3.6.1 SDK callback/source adapter at health-codec/local/brainaccess/sdk,without vendor imports/runtime/BLE/backend downloads. Host-provided selected connection uses source pins,observed complete ID/index/dtype map,exact device/firmware/feature metadata and immutable profile. Owned bounded snapshots preserve all four callback types,float32/uint8/32-or64-bit size_t/float64,exact serial/sample words,NaN/Inf/-0/subnormals,repeated/wrapped counters,positive/negative/combined contact,digital bytes,streaming and unknown rows. Literal EEG/EMG/ECG/EOG/motion selections yield familiar typed getters;all rows stay raw,common arrays share owned raw rows,and concrete native methods remain at .api.connection(). No inferred per-sample UTC/loss/physical IMU units or computed impedance;unknown/impedance excitation cannot masquerade as voltage. One claimed source/cursor,source/sequence/dtype/binary-state/aggregate/backing/output checks,existing empty backoff/abort/close and no native queue.19 public source hashes,26manager signatures/native structures/enums/type table audited;public SDK contract now available,old blanket SDK access gate superseded,direct BLE still requires customer byte protocol/vectors. Published start/stop callback _mix/_mtx defects recorded for independent native lifecycle work.20new+15LSL=35core checks,1new authenticated worker HTTP+2existing Node regressions,1actual browser worker+1actual core-only offline install=40focused checks passed;strict public types and package/route boundaries pass. No SDK/runtime installed/imported or physical hardware used.145folders/195inert public imports/23selectors/42nativeboards;core1920/Node308files. BrainAccess remainsin_progress1/3;nextstep2 isolated native C library/discovery/acquisition/status/battery/annotations/log access,thenstep3 documented controls/configuration/final ABI/model/resource audit. Priority6 remains1/8 targets complete(Mentalab);physical/account acceptance priority1,last.
   - Evidence: [independent-isolated-c-native-acquisition-readonly-tools](https://www.brainaccess.ai/documentation/c-api/3.6.1/module.html). Priority6 BrainAccess direct step2/3 implemented. Independent health-codec-node/brainaccess/sdk binds the pinned public C/Python3.6.1 ABI in one explicit stdlib-Python child;no vendor Python/NumPy/MNE/LSL/Koffi or SDK binary bundled/downloaded. Inert common registration,explicit runtime version/export inspection,read-only selected-device inspection to obtain serial/features,SDK discovery,and owned live acquisition pin library/device/source/exact serial before capture. Connect/config/start callbacks and first copied data are awaited;incompatible statuses preserved,no fallback. Explicit startup channel enables/voltage mode/rate,full observed ID/index/type mapping plus declared extras,all four original callback dtypes and exact size_t counters/serials,contact/digital/streaming/unknown rows and host receipt remain raw with typed generic getters. First callback reads dtype table per pinned public source;later callbacks only copy bounded rows into O(1)count/byte FIFO before native storage reuse,without JSON/manager calls/per-sample messages. One process main thread owns manager calls;readonly status queries coexist with one raw cursor through a bounded16-operation request queue. Native getStatus/getBattery freshness/getAnnotations/getCoreConfig and explicitly pinned readLog expose original values,raw invalid encodings,exact sample words and bounded pages;remote methods require separate explicit mapping/allowlist. Safe close awaits stop/state,unregisters,disconnects,allows5sWindows/1sLinux settling,frees once/core-close invocation and observes process exit. Unresolved transitions/stop retain callbacks/manager quarantined until owned process exit;no false standalone-recording-stop claim. Canonical Python wire now preserves small explicitly typed bigints as well as wide values;no new wire version/alias.20native Node+1native HTTP+1existing SDK-source HTTP+3process+2Python-wire=27Node checks,8direct ctypes lifetime/ABI checks,20core SDK+15LSL=35core checks,1actual offline two-package pipeline install and1actual public Windows DLL version/export inspection=72focused checks pass. Full Node/core consumer types and package/pointer boundaries pass. Actual DLL inspection only:no ba_core_init,manager/device/hardware used. Six exact structure sizes/31symbols checked;Cclose return/sample-rate docs/bias prototype discrepancies remain explicit.145folders/195inert core imports/23selectors/42boards;core1922/Node314files,no binaries/cache/credential artifacts. BrainAccess remains in_progress2/3;nextstep3 documented controls/configuration,charging/settings and C/Python prototype reconciliation,final ABI/model/runtime/resource/throughput audit. Priority6 remains1/8(Mentalab);physical/account acceptance priority1,last.
   - Evidence: [selected-direct-controls-config-c-header-resource-and-baseline-closure](https://www.brainaccess.ai/wp-content/uploads/downloads/BrainAccessSDK.zip). Priority6 BrainAccess selected direct baseline3/3 complete. Explicit per-channel enable/disable/gain/bias and impedance/rate plan,read-back core/log configuration before manager creation,and grant-scoped annotation/clear/charging/pause/resume tools share the existing typed .api.connection() and canonical wire. Literal grant tuples expose only authorized methods,dynamic lists optional hints;backend checks grants independently and remote controls require explicit mapping/allowlist. Charging keeps unsigned timeout,acceptance and actual readback;void clear does not invent verified deletion. Pause awaits stop/state and reports discarded chunks;resume reapplies the fixed plan,awaits config/start/first data and verifies unchanged full row/type/rate before release. Five lifetime callbacks use operation tokens,ignoring stale/duplicate completions with no accumulating callback history. Shipped20 C headers/41signatures reconcile Python ABI errors:uint8 sampling enum converted to Hz,C-close uint8 status,CoreConfig log-level width/following bool offsets,bool-first unsigned charging structure,and two-argument bias setter. Runtime version/export-only inspection confirms38required symbols;no core init/device used.27native Node+1native HTTP+1source HTTP+3process+2wire=34Node,16ctypes lifetime,35core,offline install,actualDLL inspection,independent header-layout proof and synthetic resource audit=89focused checks pass;strict public types and packaging/pointers pass. Synthetic13row/64sample copy path measured separately from radio/pipe/network;1000pause/resume cycles retained5callbacks,empty queue and4024traced bytes growth. Core1924/Node314files,145folders/195inertimports/23selectors/42boards;no bundled backend,SDK binaries,vendor Python/NumPy or implicit downloads. Direct BLE vectors,OTA firmware policy,computed impedance/full-battery contracts and physical/current firmware/driver/platform acceptance remain explicit followups. BrainAccess3/3 done,priority6 now2/8(Mentalab,BrainAccess);advance toTMSi. Physical/account acceptance priority1,last.
-  - Implementation: packages/health-codec/BRAINACCESS-SDK.md
-  - Implementation: packages/health-codec/brainaccess-sdk-source-audit.json
-  - Implementation: packages/health-codec/brainaccess-sdk-browser-validation.json
+  - Implementation: packages/health-codec/docs/eeg/BRAINACCESS-SDK.md
+  - Implementation: packages/health-codec/evidence/audits/brainaccess-sdk-source-audit.json
+  - Implementation: packages/health-codec/evidence/reports/brainaccess-sdk-browser-validation.json
   - Implementation: packages/health-codec/src/local/brainaccess-sdk.ts
   - Implementation: packages/health-codec/src/integrations/brainaccess/sdk/types.ts
   - Implementation: packages/health-codec/src/integrations/brainaccess/sdk/snapshot.ts
@@ -1210,8 +1210,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/tests/brainaccess-sdk-browser-proof.mjs
   - Implementation: packages/health-codec-node/tests/brainaccess-sdk.test.mjs
   - Implementation: packages/health-codec-node/tests/brainaccess-sdk-server-fixture.mjs
-  - Implementation: packages/health-codec/BRAINACCESS-NATIVE.md
-  - Implementation: packages/health-codec/brainaccess-native-validation.json
+  - Implementation: packages/health-codec/docs/eeg/BRAINACCESS-NATIVE.md
+  - Implementation: packages/health-codec/evidence/reports/brainaccess-native-validation.json
   - Implementation: packages/health-codec-node/src/brainaccess-sdk.mjs
   - Implementation: packages/health-codec-node/src/brainaccess-sdk.d.ts
   - Implementation: packages/health-codec-node/src/integrations/brainaccess/sdk-client.mjs
@@ -1231,8 +1231,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/health-wire-python.test.mjs
   - Implementation: packages/health-codec-node/scripts/check-brainaccess-native.mjs
   - Implementation: packages/health-codec-node/scripts/audit-brainaccess-native.mjs
-  - Implementation: packages/health-codec/brainaccess-c-header-audit.json
-  - Implementation: packages/health-codec/brainaccess-native-benchmark.json
+  - Implementation: packages/health-codec/evidence/audits/brainaccess-c-header-audit.json
+  - Implementation: packages/health-codec/evidence/reports/brainaccess-native-benchmark.json
   - Implementation: packages/health-codec/scripts/reference-brainaccess-headers.py
   - Implementation: packages/health-codec-node/scripts/benchmark-brainaccess-native.py
   - Remaining: Verified direct BLE byte protocol/golden vectors;no independent BLE decoder claimed
@@ -1247,9 +1247,9 @@ Implementation completion requires:
   - Evidence: [saga-explicit-idle-settings-card-transfer-and-offline-proof](https://gitlab.com/tmsi/tmsi-python-interface/-/tree/a681b36e4ba7eb8c64a78453f740fad654dc1627/TMSiSDK/device/devices/saga). Priority6 TMSi step3SAGA management/card branch implemented;TMSi stays2/3 whole steps,step3in_progress1/3substeps(SAGA done,APEX management and final audit next). Explicit openTmsiSaga idle owner shares exact recorder+dock selection/lease with live acquisition;no live start/reset/write at readiness. Six control exports bind lazily,11baseline acquisition exports remain independent;17structures and all17effective public SAGA C signatures reconciled against3pinned source hashes. Complete configuration/channel writes preserve original bytes/native flags;pure createTmsiSagaConfiguration composes observed values while requiring explicit unreadable PinKey/StoreAsDefault/PerformFactoryReset/WebIfCtrl choices,without forced persistence/default PIN/reset. Civil-clock and complete nested scheduled/ambulatory config read/write DTOs retain original intervals,patient annotations and native status0/request receipts without automatic readback/persistence/rollback claims. Bounded card index exposes actual count/at-capacity;metadata inspection explicitly starts/stops a selected file and discloses allocated impedance buffer/capacity without inventing a validity count. Raw stored tag3 downloads require trusted saved row layout with host-declared provenance,never infer it from current config;original Float32 words,NaN payloads/status/counters and monotonic receipts survive. Explicit per-transfer set limit,fixed allocation,one raw cursor,16requests,8MiB canonical wire,no added poller/ring/per-chunk settings query. Null is buffer-empty or host limit,not EOF. Settings fail during transfer;matching file stop once,exact stop/interface/OS-exit outcomes and failed-response cleanup receipts are preserved,never infer standalone recording stopped.113focused checks=37core+41Node/HTTP/process+30foreign-call lifetime+2source-ABI+3actual offline core+Node installs;strict consumers and package/pointer/artifact checks pass.145folders/198inert imports/23selectors/42boards;core1954/Node336files,no optional backend/binary/credential bundled. No actual SDK library/device used. Comment-only repair/calibration/firmware/product/network prototypes and export-file readers stay explicitly outside this selected bound public SDK baseline. Priority6 remains2/8;actual device/account acceptance priority1,last.
   - Evidence: [apex-explicit-idle-controls-pairing-native-file-layout-events-and-offline-proof](https://gitlab.com/tmsi/tmsi-python-interface/-/tree/a681b36e4ba7eb8c64a78453f740fad654dc1627/TMSiSDK/device/devices/apex). Priority6 TMSi step3APEX management/card branch implemented;TMSi stays2/3 whole steps,step3in_progress2/3substeps(SAGA+APEX done,final cross-model/runtime/resource audit next). Explicit openTmsiApex idle owner shares exact identity/USB or already-paired Bluetooth selection and coordinator with acquisition;no live start/reset/write at readiness. Separate pairTmsiApex checks fresh recorder/dongle IDs+serials,issues one pre-open pairing call and preserves ACK/pre-call state without auto open/rediscovery/retry/takeover.20base exports remain independent,21for pairing,38for full management;27packed structures/all38effective signatures/4source hashes and event-status enum facts reconciled without vendor execution. Complete sampling,name/reference/interface,civil-clock and nested card schedule DTOs preserve native IDs,disabled reference states,fixed bytes and raw annotations;card/factory/global-event resets only on explicit named calls. One canonical diagnostics surface serves acquisition and management,including selected-interface status queries in idle mode. Passive file inspection returns full native historical channel/cycling/complex impedance metadata and actual counts,independent from current configuration;uint32 sample totals/counters and unknown impedance IDs retained. Bounded raw stored tag3 downloads derive width/order from native file metadata rather than host/current guesses;original Float32 words survive,finite native request/host delivery budget and one cursor apply. Null is empty buffer or requested limit,not EOF;explicit matching stop remains required,with separate stop/interface/forced/actual-exit receipts. Driver events retain global-within-process scope,foreign IDs and distinct nonzero enum/wrapper empty statuses rather than physiological/UTC attribution or fabricated success. Shared bridge scopes pairing to APEX;Python3.11minimum now fails backend-version before loading,matching stdlib fingerprint requirements.142focused checks=41core+54Node/HTTP/process+42foreign-call lifetime+2source-ABI+3actual offline core+Node installs;strict hints and package/pointer/credential boundaries pass.145folders/198inert imports/23selectors/42boards;core1957/Node340files,no optional SDK/backend/binary/credential bundled. No actual native library/device used. Comment-only prototypes,large-directory/export-file extensions and actual platform/firmware/timing acceptance stay explicit;priority6 remains2/8 targets,physical/account acceptance priority1,last.
   - Evidence: [final-selected-sdk-cross-model-runtime-resource-audit](https://gitlab.com/tmsi/tmsi-python-interface/-/tree/a681b36e4ba7eb8c64a78453f740fad654dc1627). Priority6 TMSi selected public Python5.3.0.0 SDK baseline complete,3/3 whole steps and3/3 final-step substeps. Final cross-model/source/runtime/resource audit reconciles SampleData,LSL,SAGA/APEX raw live and idle management/pairing/stored routes without conflating source stages. Runtime handshakes now require exact selected symbol sets and every model structure name/size rather than matching counts;all44model-specific layouts/field offsets and55effective model-specific binding declarations match independent pinned-source facts. Card directory cap expanded from512to2000 via original packed66byte rows inside the existing canonical wire;public typed object arrays remain unchanged,132000native bytes maximum with full signed civil clocks/IDs/fixed name bytes and explicit at-capacity uncertainty. Stalled-helper deadline/abort/cleanup-ACK checks preserve separate native/forced/actual OS-exit evidence;model lease releases only after actual exit.153focused checks=41core+67Node/process/workerHTTP+42Python foreign-call+2sourceABI+1actual offline core+Node installation,plus strict consumer hints and package/catalog/credential boundaries.145folders/198inert imports/23selectors/42boards,core1959/Node341files,no vendor binary/optional runtime bundled or used. Comment-only runtime-specific extensions,>2000directory behavior,export-file formats and SAGA trusted historical-layout requirements remain explicit. Actual binary/driver/firmware/model/platform/transport/storage/timing/calibration acceptance remains priority1,last. Priority6 now3/8 targets complete:Mentalab,BrainAccess,TMSi;next Wearable Sensing DSI. No DSI implementation claimed by this audit.
-  - Implementation: packages/health-codec/TMSI-SDK.md
-  - Implementation: packages/health-codec/tmsi-sdk-source-audit.json
-  - Implementation: packages/health-codec/tmsi-sdk-browser-validation.json
+  - Implementation: packages/health-codec/docs/eeg/TMSI-SDK.md
+  - Implementation: packages/health-codec/evidence/audits/tmsi-sdk-source-audit.json
+  - Implementation: packages/health-codec/evidence/reports/tmsi-sdk-browser-validation.json
   - Implementation: packages/health-codec/src/local/tmsi-sdk.ts
   - Implementation: packages/health-codec/src/integrations/tmsi/sdk/types.ts
   - Implementation: packages/health-codec/src/integrations/tmsi/sdk/snapshot.ts
@@ -1264,8 +1264,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/tests/tmsi-sdk-browser-proof.mjs
   - Implementation: packages/health-codec-node/tests/tmsi-sdk.test.mjs
   - Implementation: packages/health-codec-node/tests/tmsi-sdk-server-fixture.mjs
-  - Implementation: packages/health-codec/TMSI-SAGA.md
-  - Implementation: packages/health-codec/tmsi-saga-native-audit.json
+  - Implementation: packages/health-codec/docs/eeg/TMSI-SAGA.md
+  - Implementation: packages/health-codec/evidence/audits/tmsi-saga-native-audit.json
   - Implementation: packages/health-codec/src/local/tmsi-saga.ts
   - Implementation: packages/health-codec/scripts/reference-tmsi-saga.py
   - Implementation: packages/health-codec/src/integrations/tmsi/saga/types.ts
@@ -1293,8 +1293,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/tmsi-saga-types.ts
   - Implementation: packages/health-codec-node/tests/tmsi-saga-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-tmsi-saga-native.mjs
-  - Implementation: packages/health-codec/TMSI-APEX.md
-  - Implementation: packages/health-codec/tmsi-apex-native-audit.json
+  - Implementation: packages/health-codec/docs/eeg/TMSI-APEX.md
+  - Implementation: packages/health-codec/evidence/audits/tmsi-apex-native-audit.json
   - Implementation: packages/health-codec/src/local/tmsi-apex.ts
   - Implementation: packages/health-codec/scripts/reference-tmsi-apex.py
   - Implementation: packages/health-codec/src/integrations/tmsi/native-structure.ts
@@ -1327,8 +1327,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/tmsi-apex-types.ts
   - Implementation: packages/health-codec-node/tests/tmsi-apex-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-tmsi-apex-native.mjs
-  - Implementation: packages/health-codec/TMSI-SAGA-MANAGEMENT.md
-  - Implementation: packages/health-codec/tmsi-saga-management-audit.json
+  - Implementation: packages/health-codec/docs/eeg/TMSI-SAGA-MANAGEMENT.md
+  - Implementation: packages/health-codec/evidence/audits/tmsi-saga-management-audit.json
   - Implementation: packages/health-codec/src/integrations/tmsi/saga/configuration.ts
   - Implementation: packages/health-codec-node/src/integrations/tmsi/saga/management.py
   - Implementation: packages/health-codec-node/src/integrations/tmsi/saga/management.mjs
@@ -1345,8 +1345,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/tmsi-saga-management-proof.mjs
   - Implementation: packages/health-codec-node/tests/wire-process.test.mjs
   - Implementation: packages/health-codec-node/tests/fixtures/wire-process-child.mjs
-  - Implementation: packages/health-codec/TMSI-APEX-MANAGEMENT.md
-  - Implementation: packages/health-codec/tmsi-apex-management-audit.json
+  - Implementation: packages/health-codec/docs/eeg/TMSI-APEX-MANAGEMENT.md
+  - Implementation: packages/health-codec/evidence/audits/tmsi-apex-management-audit.json
   - Implementation: packages/health-codec/src/integrations/tmsi/apex/recording.ts
   - Implementation: packages/health-codec-node/src/integrations/tmsi/apex/apex_management.py
   - Implementation: packages/health-codec-node/src/integrations/tmsi/apex/management.mjs
@@ -1361,8 +1361,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/tmsi-apex-management-http-proof.mjs
   - Implementation: packages/health-codec-node/tests/tmsi-apex-management-server-fixture.mjs
   - Implementation: packages/health-codec-node/tests/tmsi-apex-management-proof.mjs
-  - Implementation: packages/health-codec/TMSI-AUDIT.md
-  - Implementation: packages/health-codec/tmsi-final-audit.json
+  - Implementation: packages/health-codec/docs/eeg/TMSI-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/tmsi-final-audit.json
   - Implementation: packages/health-codec-node/src/integrations/tmsi/native-layout.mjs
   - Implementation: packages/health-codec-node/scripts/check-tmsi-final-audit.mjs
   - Implementation: packages/health-codec-node/tests/tmsi-final-audit.test.mjs
@@ -1387,8 +1387,8 @@ Implementation completion requires:
   - Evidence: [public-header-facts-two-signature-isolated-runtime-probe-and-offline-proof](https://support.wearablesensing.com/api/quick_reference.html). Priority6 Wearable Sensing DSI direct SDK step1/3 implemented:public manufacturer-authored1.13.1 C header pinned by immutable Git blob/normalized SHA256,115declaration facts and concrete export-name hints reconciled without redistributing vendor header/code/binary. New explicit health-codec-node/dsi/sdk inspectDsiSdkRuntime fingerprints the selected trusted library before loading in a stdlib-Python3.11+ killable child;only matching no-argument DSI_GetAPIVersion/DSI_Error signatures bind/call. Caller supplies exact expected runtime version;original bounded bytes,actual C primitive widths,complete available/missing115name partition and separate cleanup/OS-exit evidence retained. No headset,port,acquisition/control/reset/installer/SDK package opened,and present symbols do not imply callable methods or accepted binary ABI. Current official WaitForBatch double versus pinned void mismatch and newer metadata/feature surfaces remain explicit rather than blended. Protocol-neutral strict native validators extracted once for DSI/TMSi without a model dependency.78focused checks=52Node/process/worker+16coreLSL+8Python foreign-call+1sourceaudit+1actual offline core/Node install;strict Node consumers and core/Node package/catalog/credential boundaries pass.145folders/198inert core imports/23selectors/42boards,core1962/Node348files,no optional backend/vendor code/binary bundled. DSI stays in progress1/3,next direct acquisition/full native metadata/raw doubles/callback clocks/common getters;priority6 remains3/8 targets. Also researched17focused/clinical/imaging ultrasound candidates under priority9 ultrasound-exporters,with primary sources,next observational scope and exact SDK/export/access gates;Open-LIFU public SDK first candidate,NeuroFUS PRO/3D,HIFUPlex and others named. No ultrasound driver or transmit control implemented. Candidate reports generated from the root backlog and mirror consistency checked. Physical/account acceptance remains priority1,last.
   - Evidence: [foreground-ctypes-full-native-signal-source-common-http-offline-acquisition](https://api.github.com/repos/BciPy/dsi2lsl/git/blobs/f3a3dac00f4c106f4a3418f6df4eb2867b862a21). Priority6 DSI direct SDK acquisition step2/3 implemented;DSI now2/3 whole steps,controls/impedance/remaining status/logs/recording and final audit next. New health-codec/local/dsi/sdk browser-compatible source contract and health-codec-node/dsi/sdk createDsiSdk/dsiSdkDevice expose typed selected EEG/EMG/ECG/EOG plus complete raw montage/source doubles,full native expressions/flags/gain/DC offset/original text bytes and callback packet times. One canonical byte/text DTO distinguishes NULL/empty/invalid UTF8. C1.13.1 only:50acquisition+2probe effective signatures reconciled against all115header facts;newer ConfigureADC/WaitForBatch/feature variants not blended. Explicit port/serial/rate/filter/montage/reference/autoswap/native buffer choices precede first-data readiness;no environment/default port or silent ADC/filter changes. Main-thread foreground Idle drives cached handles/getters into one preallocated1024default/4096max callback FIFO with4MiB/524288double cap;overflow,foreign callback/thread/handle and invalid clocks fail visibly. Requested native duration/rate/row product capped1048576before SDK buffer allocation;not a whole-SDK heap claim. Full SDK buffer counters remain bigint,not inferred loss counts;no battery-index guess or background acquisition/poller. Native wire validation adds no signal copy;common layer owns interleaved+deinterleaved data once and projections share rows. Shared request coordinator moved to protocol-neutral transports;16queued operations/one active read. Route-specific raw hints now retain signal versus profile shapes in common pull types. Per-port lease releases actual OS exit;detach/stop/disconnect/delete outcomes and original native error bytes retained,failed stop not retried,late callbacks inert,standalone recording state not inferred.111focused checks=26core+67Node/process/worker+16Python foreign-call+1sourceaudit+1actual offline core/Node authenticated worker install;strict core/Node hints and package/catalog/credential boundaries pass.145folders/199inert core imports/23selectors/42boards,core1969/Node352files,no optional SDK/backend/vendor binary bundled or loaded. Physical/current model/driver/firmware/platform/throughput/calibration acceptance priority1,last. Priority6 remains3/8 targets,active DSI.17ultrasound candidates remain tracked under priority9;no ultrasound implementation claimed.
   - Evidence: [selected-c1131-idle-controls-impedance-logs-recording-boundary-final-audit](https://support.wearablesensing.com/api/quick_reference.html). Priority6 Wearable Sensing DSI selected public C1.13.1 operational baseline complete3/3.90effective bindings(2probe+50acquisition+38idle)and all115 exact declaration facts reconciled;25 alternate/debug/background/custom-processing functions individually excluded,not a vendor-wide/current SDK completion claim. Explicit openDsiSdk idle connection/identity/metadata/log subscription has no montage/reference/buffer/acquisition/impedance/reset writes. Typed original impedance/source order/separate CMF,battery indices/native sentinels,alarm peek/consume counts,configuration/reference/naming/buffer/controller/reset/shutdown receipts,single-channel history and readonly stage metadata implemented. Fresh observed snapshots/nativeReturned establish SDK return only,not radio completion/persistence/rollback. Empty idle montage/unknown native rates retained;live signals remain positive-rate/nonempty gated. Per-headset original-byte/nullable-UTF8 messages bounded128default/256max records,256KiBdefault/1MiBmax bytes,4096single-message bytes;whole-record drops/oversize/copy errors and host-monotonic receipt counters explicit,including pending logs at close. Logging threads copy bytes only under a short lock;all SDK calls remain on one foreground C owner. Acquisition management-only symbols stay optional. Shared per-port owner releases actual OSexit,16queued operations,no poller/keepalive,explicit pump/lease. Owned impedance/reset cleanup,failed explicit stop/release no retry,message detach versus deletion and original errors retain separate evidence. Pinned header declares no native recording/export/file API;canonical health wire v1 persistence remains available,exact DSIStreamer CSV/EDF export schemas gated,no alternate recording format.143focused checks=28core+86Node/process/workerHTTP+27Python foreign-call+1header/enumeration audit+1actual offline two-package authenticated worker install. Strict hints/catalog/package/credential boundaries pass;145folders/199inert imports/23selectors/42boards,core1971/Node356files,no optional backend/vendor SDK/source/binary bundled or loaded. Physical/licensed runtime/model/driver/firmware/platform/calibration/sustained timing acceptance priority1,last. Priority6 now4/8:Mentalab,BrainAccess,TMSi,DSI selected baselines;next Neuroelectrics,then SMARTING,ProComp,HeartMath.17ultrasound candidates remain queued under priority9;no ultrasound implementation claimed.
-  - Implementation: packages/health-codec/DSI-SDK.md
-  - Implementation: packages/health-codec/dsi-sdk-source-audit.json
+  - Implementation: packages/health-codec/docs/eeg/DSI-SDK.md
+  - Implementation: packages/health-codec/evidence/audits/dsi-sdk-source-audit.json
   - Implementation: packages/health-codec/scripts/reference-dsi-sdk.py
   - Implementation: packages/health-codec-node/src/dsi-sdk.mjs
   - Implementation: packages/health-codec-node/src/dsi-sdk.d.ts
@@ -1400,8 +1400,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/dsi-sdk-types.ts
   - Implementation: packages/health-codec-node/tests/dsi_sdk_probe_test.py
   - Implementation: packages/health-codec-node/scripts/check-dsi-sdk.mjs
-  - Implementation: packages/health-codec/DSI-NATIVE.md
-  - Implementation: packages/health-codec/dsi-sdk-acquisition-audit.json
+  - Implementation: packages/health-codec/docs/eeg/DSI-NATIVE.md
+  - Implementation: packages/health-codec/evidence/audits/dsi-sdk-acquisition-audit.json
   - Implementation: packages/health-codec/src/integrations/dsi/sdk/types.ts
   - Implementation: packages/health-codec/src/integrations/dsi/sdk/snapshot.ts
   - Implementation: packages/health-codec/src/integrations/dsi/sdk/device.ts
@@ -1417,8 +1417,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/dsi_sdk_acquisition_test.py
   - Implementation: packages/health-codec-node/tests/dsi-sdk-acquisition-http.test.mjs
   - Implementation: packages/health-codec-node/scripts/check-dsi-sdk-acquisition.mjs
-  - Implementation: packages/health-codec/DSI-MANAGEMENT.md
-  - Implementation: packages/health-codec/dsi-sdk-final-audit.json
+  - Implementation: packages/health-codec/docs/eeg/DSI-MANAGEMENT.md
+  - Implementation: packages/health-codec/evidence/audits/dsi-sdk-final-audit.json
   - Implementation: packages/health-codec-node/src/integrations/dsi/sdk/management.py
   - Implementation: packages/health-codec-node/src/integrations/dsi/sdk/management.mjs
   - Implementation: packages/health-codec-node/src/integrations/dsi/sdk/management.d.ts
@@ -1441,8 +1441,8 @@ Implementation completion requires:
   - Evidence: [four-exact-nic-lsl-profiles-typed-int32-native-browser-http-offline-and-recording-source-audit](https://ne-wiki.netlify.app/index.php/interacting_with_nic). Priority6 Neuroelectrics step2 LSL branch implemented;whole direct steps remain1/3,step2 in progress with independent NEDF reader next. New health-codec/local/neuroelectrics/lsl and health-codec-node/neuroelectrics/lsl expose exact historical NIC EEG500Hz/8,20,32float32 rows,100Hz/3float32 accelerometer rows with explicit unit/XYZkeys,irregular0Hz/1int32 marker row,and1Hz/8,20,32float32 native quality. Kind-specific typed getEeg/getAccelerometer/getEvents/getProfile and concrete .api.connection() native inlet tools. Exact observed UID/source_id/type/rate/format/count/full native row map and bounded original XML checked;absent or optional label/unit channel metadata supported without inventing fields,declared contradictions/partial/duplicate/entity schemas fail. Shared canonical profile helper extended with precise Int32 snapshots and optional channel fields;all previous float32/string profile requirements remain unchanged. Original Float32/Int32 words,NaN/Inf,Float64 source timestamps/repeats/regressions,sequence gaps and native queue evidence retained;raw/common arrays share owned snapshots. One canonical event per irregular marker sample,including0,int32 extrema,float32-inexact codes and held values;unlike TCP/EASY idle-zero columns,irregular samples are not dropped. Host interpretation units separate from native unknown-unit strings;no inferred acceleration unit/axis order,quality-to-impedance thresholds,conversion,filtering/rereferencing or timestamp correction. One existing optional isolated process per explicitly started outlet,unused definitions inert;separate rates/clocks/cursors never merged. Canonical cross-profile single-use claim/lifecycle/budgets,no new sample queue/keepalive/native backend or RPCformat.86focused checks=14newcore+64affected float32/string profile regressions+1authenticated workerHTTP+1inert native registration+4actual liblsl1.17.7 C outlet/inlet profiles+1real browser module worker+1actual offline core/Node-only install. Strict core/Node hints,catalog/package/credential boundaries pass;145folders/201inert core imports/23selectors/42boards,core1987/Node363files. Optional liblsl/FFI loaded only for explicit native proof;no Neuroelectrics SDK/source/binary installed,executed or bundled,no physical device/NIC use. Vendor NEPy e0353f9102404a0cf1eef652a887bc0126c10521 and ne-mcp-eeg2247448fad44ce5b7723b178cd786834d8c41696 source facts/hashes pinned for native recording audit:10240byte XML header,signed24EEG/optional signed16XYZ every5EEG,optional2stim24records perEEG and unsigned marker words;raw/calibration/clock differences explicit. NEDF implementation remains pending,not access-blocked. SDEEG needs exact byte contract/fixtures;recognizing extension is not decoding. Existing generic EDF stays separate from vendor preprocessed16bit export. SDK/MatNIC/control/final audit step3,physical/currentNIC/model/OS/firmware/calibration/timing/throughput acceptance priority1,last. Priority6 stays4/8 and active Neuroelectrics;17ultrasound candidates remain priority9queued,no implementation claimed.
   - Evidence: [independent-nedf-native-words-typed-common-file-browser-worker-http-python-offline](https://github.com/Neuroelectrics/NEPy/blob/e0353f9102404a0cf1eef652a887bc0126c10521/nepy/readers/nedfReader.py). Priority6 Neuroelectrics selected direct step2 complete,2/3 whole steps;priority6 remains4/8. Independent NEDF1.2/1.4 EEG500Hz finite reader and common/Node-file handles retain original10240-byte padded header,strict XML/unknown metadata,typed device/filter/loss/unit/duration/trigger declarations,signed24EEG and optional combined stimulation tracks,signed16motion every5EEG samples,and unsigned32marker bits. Original ADC counts and counted source-scoped clocks remain distinct from optional host-calibrated Float64 projections;no guessed UTC/units/gain/filtering/control commands. Exact file size/range/source identity and EOF,owned non-reused arrays,explicit bounds,cancellation/cooperative CPU yields,late-I/O/close-once receipts,single finite shared getter cursor and immutable-memory replay. Shared asynchronous Node regular-file owner extracted from Nexus without duplicate implementation. Browser worker,actual Node file/authenticated acquisition-worker HTTP and offline two-package install preserve native typed arrays/bigint/XML through canonical health wire v1.28focused checks:18core NEDF,4Node NEDF,3affected Nexus regressions,1independent Python stdlib oracle matching2115words across5layouts,1actual browser module worker,1offline core/Node-only install. Strict core/Node consumers,catalog/package/credential scans pass;145folders/202inert imports/23selectors/42boards,core1995/Node367files. No optional SDK/backend/vendor source/binary/install script bundled,no vendor code executed,no physical device used. Selected NEDF1.3/stimulation-only/additional-sensor/rate/encoding variants remain explicitly unsupported,not falsely access-blocked;SDEEG exact contract required,compression explicit host container only. Step3 SDK/MatNIC/NIC-control/log/export and final cross-route/source/model/resource audit next;physical/current NIC/model/OS/firmware/calibration/clock/throughput acceptance priority1,last.17ultrasound candidates remain priority9queued,none newly implemented.
   - Evidence: [final-source-control-export-model-resource-dispositions-and-source-scoped-tcp-clock](https://www.neuroelectrics.com/products/research/software-integrations). Priority6 Neuroelectrics selected direct baseline complete3/3;priority6 now5/8,SMARTING next,then ProComp and HeartMath. Final source/control/export/model/resource audit records4implemented data-route groups(EASY/INFO,NIC TCP,four exact historical NIC LSL profiles,selected NEDF1.2/1.4 EEG500Hz with optional motion/combined recorded stimulation),4typed core entries and3typed Node entries,11explicit scope dispositions,and8primary source records with7locally hashed current vendor pages plus indexed2021MatNIC manual404. Found and fixed NIC TCP clock-ID collision:full target-user/connection/device JSON tuple instead of connection name alone;bounded escaped/max-length identities accepted,source count/units/raw words unchanged,no synchronization inferred. Fresh host connectionId required for restarted acquisition. SDK exact C/CLI/callback/platform ABI remains access-required;current SDK page has conflicting platform descriptions. MatNIC Free/Pro/OCS MATLAB workflow documentation is public,but complete wire/handshake/response/deviceSettings schema not reviewed;no invented opcodes/status parser/SDK stub/stimulation/recording-control/log/impedance/export calls. SDEEG schema required. STIM-only public NEPy mode explicitly excluded from selected EEG baseline,not falsely access-blocked;NEDF1.3/additional-sensor/rate/encoding variants remain explicit exclusions. EDF uses existing generic reader,preserving NIC16bit/0.1Hz high-pass/clipping boundary;compression explicit host container only. All raw/source clocks remain separate,canonical health wire v1 and existing worker/HTTP/socket owners reused,no new backend/global poller/per-sample messaging.81focused checks=66core+13Node/actual authenticated worker routes+1actual offline core/Node-only TCP install+1source/route/disposition audit. Strict core/Node hints and catalog/package/credential checks pass;145folders/202inert imports/23selectors/42boards,core1997/Node367files. Prior TCP71/LSL86/NEDF28check evidence preserved as historical increments,not newly claimed hardware tests. No optional backend/vendor SDK/source/binary bundled,no vendor code executed,no physical device used. Actual current NIC/model/OS/firmware/calibration/clock/throughput/device acceptance remains priority1,last.17ultrasound candidates remain priority9queued,none newly implemented.
-  - Implementation: packages/health-codec/NEUROELECTRICS-TCP.md
-  - Implementation: packages/health-codec/neuroelectrics-tcp-audit.json
+  - Implementation: packages/health-codec/docs/eeg/NEUROELECTRICS-TCP.md
+  - Implementation: packages/health-codec/evidence/audits/neuroelectrics-tcp-audit.json
   - Implementation: packages/health-codec/src/integrations/neuroelectrics/tcp/types.ts
   - Implementation: packages/health-codec/src/integrations/neuroelectrics/tcp/codec.ts
   - Implementation: packages/health-codec/src/integrations/neuroelectrics/tcp/client.ts
@@ -1457,9 +1457,9 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/neuroelectrics-tcp-types.ts
   - Implementation: packages/health-codec-node/tests/neuroelectrics-tcp-http.test.mjs
   - Implementation: packages/health-codec-node/scripts/check-neuroelectrics-tcp.mjs
-  - Implementation: packages/health-codec/NEUROELECTRICS-LSL.md
-  - Implementation: packages/health-codec/neuroelectrics-lsl-audit.json
-  - Implementation: packages/health-codec/neuroelectrics-format-audit.json
+  - Implementation: packages/health-codec/docs/eeg/NEUROELECTRICS-LSL.md
+  - Implementation: packages/health-codec/evidence/audits/neuroelectrics-lsl-audit.json
+  - Implementation: packages/health-codec/evidence/audits/neuroelectrics-format-audit.json
   - Implementation: packages/health-codec/src/integrations/neuroelectrics/lsl/types.ts
   - Implementation: packages/health-codec/src/integrations/neuroelectrics/lsl/metadata.ts
   - Implementation: packages/health-codec/src/integrations/neuroelectrics/lsl/device.ts
@@ -1475,8 +1475,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/neuroelectrics-lsl-types.ts
   - Implementation: packages/health-codec/scripts/check-neuroelectrics-lsl-browser.mjs
   - Implementation: packages/health-codec-node/scripts/check-neuroelectrics-lsl.mjs
-  - Implementation: packages/health-codec/NEUROELECTRICS-NEDF.md
-  - Implementation: packages/health-codec/neuroelectrics-nedf-audit.json
+  - Implementation: packages/health-codec/docs/eeg/NEUROELECTRICS-NEDF.md
+  - Implementation: packages/health-codec/evidence/audits/neuroelectrics-nedf-audit.json
   - Implementation: packages/health-codec/src/files/neuroelectrics-nedf.ts
   - Implementation: packages/health-codec/src/integrations/neuroelectrics/nedf/types.ts
   - Implementation: packages/health-codec/src/integrations/neuroelectrics/nedf/header.ts
@@ -1497,8 +1497,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/reference-neuroelectrics-nedf.py
   - Implementation: packages/health-codec/scripts/check-neuroelectrics-nedf-browser.mjs
   - Implementation: packages/health-codec-node/scripts/check-neuroelectrics-nedf.mjs
-  - Implementation: packages/health-codec/NEUROELECTRICS-AUDIT.md
-  - Implementation: packages/health-codec/neuroelectrics-final-audit.json
+  - Implementation: packages/health-codec/docs/eeg/NEUROELECTRICS-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/neuroelectrics-final-audit.json
   - Implementation: packages/health-codec/scripts/check-neuroelectrics-audit.mjs
   - Implementation: packages/health-codec-node/tests/neuroelectrics-tcp-http-proof.mjs
   - [x] Step1: **NIC TCP int32be acquisition/explicit markers,typed common/native handles,bounded ownership and worker HTTP** — implemented.
@@ -1518,8 +1518,8 @@ Implementation completion requires:
   - Evidence: [host-pinned-observed-numeric-lsl-browser-liblsl-worker-http-offline-and-public-access-audit](https://mbraintrain.com/download/). Priority6 SMARTING selected direct step1 implemented,1/3;whole target remains in progress and priority6 stays5/8. New health-codec/local/smarting and health-codec-node/smarting expose a checked explicitly host-pinned observed numeric LSL outlet,not a manufacturer-wide schema or direct hardware SDK/Bluetooth decoder. Exact observed UID/sourceId/name/type/rate/float32-or-double64/full native rows checked against strict original XML. Explicit EEG row list and independent gyro/accelerometer/magnetometer axes generate only selected common getter hints;getProfile always includes every raw row. One shared cursor,original numeric arrays/timestamps/repeats/regressions/NaN/Inf/native queue evidence/unknown XML retained,unmapped rows never dropped. Float64 is never narrowed. Known native unit contradictions/duplicate rows or metric roles fail;native unknown units remain unknown beside separate host interpretation. No resampling,100Hz motion reconstruction,calibration,ASR/filter reversal,source synchronization or measured loss inference. Shared checked-profile helper extended only for exact owned double64 snapshots;existing float32/string/int32 contracts remain unchanged. Canonical cross-profile single-use lease/shared pull owner,backing/output/sample/value/XML budgets,abort/late-connect/close receipts and existing optional isolated liblsl host/worker HTTP/socket reused. No new queue/backend/global poller/download/installhook/per-sample worker messages or RPC format.97focused checks=13SMARTING core+78affected existing profile regressions+2Node inert/authenticated workerHTTP+2actual liblsl1.17.7 C synthetic numeric outlet/inlet formats+1actual browser module worker+1actual offline core/Node-only install. Strict core/Node hints,catalog/package/credential checks pass;146folders/203inert imports/23selectors/42boards,core2004/Node371files. Own integration icon added.5public vendor pages pinned/hashed;SDK download email form and detailed-guide account-role checks observed,no submission/account/authenticated download. No vendor SDK/code/recording used or bundled,no physical headset acceptance. Next step2 exact markers/recording routes and usable direct SDK/Bluetooth/protocol contract audit,then step3 final model/source/resource audit. Classic/S/PRO/PROX/Smartfones/Spectra labels are not automatic accepted profiles. Actual hardware/runtime/OS/firmware/calibration/processing/clock/throughput acceptance priority1,last.17ultrasound candidates remain priority9queued,none newly implemented.
   - Evidence: [opaque-marker-native-browser-http-offline-and-canonical-recording-compatibility](https://support.mbraintrain.com/how-to-visualize-markers-in-the-smarting-streamer-sent-from-another-pc-via-lsl-protocol). Priority6 SMARTING selected direct step2 implemented,2/3;whole target remains in progress,priority6 stays5/8. Same health-codec/local/smarting and health-codec-node/smarting entries now expose smartingLslMarkerSourceDevice/smartingLslMarkerDevice,exact observed single-row irregular Markers string/int32 inlets with typed getEvents and concrete native .api.connection(). Functional vendor MATLAB example uses cf_string with arbitrary name despite differing prose;actual observed UID/source/name/type0Hz/format/row/XML pinned. Int32 is explicit interoperability,not assumed vendor-native encoding or acceptance. Canonical event per native sample preserves empty strings,whitespace,JSON-looking text,Unicode/embedded NUL,zero,held codes,signed extrema andFloat32-inexact integers. No trimming,parsing,translation,edge filtering,deduplication,clock correction or UTC invention. Original owned string/Int32 rows,Float64 source seconds/repeats/regressions,checked descriptor/full XML and native queue evidence retained;selected publisher is not assumed headset origin. Default4096/max65536events and existing sample/value/backing/output/XML caps fail before publication,no truncated replay. Shared native registration helper and canonical cross-profile claim/pull/abort/late-ready/close owner reused,no new backend/poller/queue/per-event worker messages/RPC format. Recordings explicitly reuse existing canonical BDF/EDF common owner and XDF typed reader,not a duplicate SMARTING parser or unverified vendor status decoder. Independent standard BDF signed24 extrema/all raw rows/unequal rates/header/finite EOF/close and XDF native formats/Int64/opaque strings/missing timestamp masks/clock observations/footers checked. Vendor format/loss/conversion pages pinned;Android repeated-last-sample behavior and app counters do not justify invented source-loss/fill masks. SDK email/guide role access and exact C/CLI/radio/UDP/status/clock contracts remain explicit;no form/authenticated download/vendor SDK/code/recording/hardware used.36focused checks=11marker+13numeric core+2canonical recording interoperability+4Node inert/authenticated workerHTTP+4actual liblsl1.17.7 C numeric/string/int32 outlet/inlet formats+1real browser marker module worker+1actual offline core/Node-only install. Strict core/Node hints,catalog/package/credential checks pass;146folders/203inert imports/23selectors/42boards,core2007/Node371files. Step1 historical97check evidence preserved. Next step3 final cross-route/model/source/resource audit;ProComp/HeartMath follow,physical/current model/runtime/OS/firmware/calibration/processing/clock/loss/throughput acceptance priority1,last.17ultrasound candidates remain priority9queued,none newly implemented.
   - Evidence: [final-model-source-resource-scope-and-native-channel-name-validation](https://mbraintrain.com/download/). Priority6 SMARTING selected direct baseline complete3/3;priority6 now6/8,ProComp next,then HeartMath. Final audit reconciles4data route groups(host-pinned numeric LSL,opaque marker LSL,canonical BDF andXDF),4unique typed core imports/1Node import,6model-scope records,9explicit dispositions and6new hashed primary product/access pages. Found/fixed row-metadata gap:native LSL uses channel name when label absent,but prior SMARTING checked label only. Numeric/marker optional known XML fields now include name;name-only rows must match pinned descriptor label,contradictory/duplicate names fail before native pulls and close owned inlet. Explicit label wins when both present;original XML/unknown extensions/native data/clocks retained. Empty/malformed known declarations and strict namespace/attribute/entity ambiguities remain explicitly unsupported,not universal arbitrary XML. Actual S16/PRO32/PROX64,Smartfones11positions andSpectra16/platform-plus-PRO software claims reviewed as capabilities,not accepted schemas;wireless versus on-device rates and ExG/headgear/multiperson distinctions explicit,no model default width/montage/rate/units/orientation/processing/shared clock inferred. Exact SDK/CLI/callback/runtime ABI remains access-required;radioframes/CRC/control,UDP/TTL/UTC semantics andstored vendor status/loss/fill/clock contracts specification-required,no placeholders/guessed sender/storage-management commands. All native rows remain raw/profile-accessible even without extra ExG/impedance/battery interpretation. Existing canonical file parsers,profile claim/snapshot/pull/abort/late-ready/close owners,optional isolated liblsl and worker/HTTP/socket/healthwirev1 reused,no new backend/download/installhook/history/globalpoller/per-sample worker messages.39focused checks=28core including2new metadata regressions/2standard-file checks+4Node authenticated worker/inert checks+4actual liblsl1.17.7 Cformats with name-only channel XML explicitly verified+1actual browser all4formats/contradiction refusal+1actual offline core/Node-only install+1source/route/scope audit. Strict core/Node hints,catalog/package/credential scans pass;146folders/203inert imports/23selectors/42boards,core2009/Node371files. Historical step1(97)/step2(36)proof counts preserved. No vendor SDK/code/recording/physical headset used or bundled,no forms/accounts/private downloads. Actual exact model/runtime/OS/firmware/units/calibration/processing/clock/loss/sustained-throughput acceptance priority1,last.17ultrasound candidates remain priority9queued,none newly implemented.
-  - Implementation: packages/health-codec/SMARTING.md
-  - Implementation: packages/health-codec/smarting-coverage.json
+  - Implementation: packages/health-codec/docs/eeg/SMARTING.md
+  - Implementation: packages/health-codec/evidence/coverage/smarting-coverage.json
   - Implementation: packages/health-codec/assets/icons/smarting.svg
   - Implementation: packages/health-codec/src/integrations/smarting/integration.json
   - Implementation: packages/health-codec/src/integrations/smarting/lsl/types.ts
@@ -1541,8 +1541,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/fixtures/smarting-lsl-producer.mjs
   - Implementation: packages/health-codec/scripts/check-smarting-browser.mjs
   - Implementation: packages/health-codec-node/scripts/check-smarting.mjs
-  - Implementation: packages/health-codec/SMARTING-MARKERS-RECORDINGS.md
-  - Implementation: packages/health-codec/smarting-step2-audit.json
+  - Implementation: packages/health-codec/docs/eeg/SMARTING-MARKERS-RECORDINGS.md
+  - Implementation: packages/health-codec/evidence/audits/smarting-step2-audit.json
   - Implementation: packages/health-codec/src/integrations/smarting/lsl/markers.ts
   - Implementation: packages/health-codec/src/files/edf-device.ts
   - Implementation: packages/health-codec/src/files/edf.ts
@@ -1552,8 +1552,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/smarting-markers.test.mjs
   - Implementation: packages/health-codec-node/tests/smarting-markers-http-proof.mjs
   - Implementation: packages/health-codec/scripts/check-smarting-markers-browser.mjs
-  - Implementation: packages/health-codec/SMARTING-AUDIT.md
-  - Implementation: packages/health-codec/smarting-final-audit.json
+  - Implementation: packages/health-codec/docs/eeg/SMARTING-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/smarting-final-audit.json
   - Implementation: packages/health-codec/scripts/check-smarting-audit.mjs
   - Implementation: packages/health-codec/scripts/check-smarting-final-browser.mjs
   - [x] Step1: **Checked observed numeric LSL mixed EEG/motion/raw profile,precise Float32/Float64 common/native hints and bounded existing owner** — implemented.
@@ -1573,9 +1573,9 @@ Implementation completion requires:
   - Evidence: [Selected export source and actual core/browser proof](https://github.com/bachlab/PsPM/blob/1739a7472e3284f58680f4401f340bdd3724a9c1/src/pspm_get_biograph.m). 15core checks +1actual module-worker proof,strict conditional hints;5pinned source hashes. No external recording/vendor runtime/device acceptance.
   - Evidence: Actual Node file/authenticated worker HTTP and offline package proof. 6focused Node checks+15core regressions+1offline install=22this turn;strict Node selected-metric/native/business-hook hints. Offline only core/Node,no optional peers or workspace links. Current SDK/device/export acceptance not claimed.
   - Evidence: [Final historical contract/source/resource audit](https://github.com/opendragon/Core_MPlusM/blob/c82bb00761551a86abe50c86e0df1f247704c848/ProComp2/ProComp2InputService/ProCompLib/inc/TTLLiveCtrl.tlh). 9interfaces,249own raw declarations,15dispatch events,19enum groups/177members,4coclasses inventoried with hashes/lines;7pinned source/license records.17focused core checks pass incl2precision/demand regressions. Earlier6Node+1browser+1offline proof counts preserved;25distinct route checks. Both local COM registry views absent,no activation/runtime download. Selected export3/3 complete;overall targetpartial_gated,not counted fully implemented.
-  - Implementation: packages/health-codec/PROCOMP-BIOGRAPH.md
-  - Implementation: packages/health-codec/PROCOMP.md
-  - Implementation: packages/health-codec/procomp-step1-audit.json
+  - Implementation: packages/health-codec/docs/biofeedback/PROCOMP-BIOGRAPH.md
+  - Implementation: packages/health-codec/docs/biofeedback/PROCOMP.md
+  - Implementation: packages/health-codec/evidence/audits/procomp-step1-audit.json
   - Implementation: packages/health-codec/src/files/biograph.ts
   - Implementation: packages/health-codec/src/integrations/procomp/README.md
   - Implementation: packages/health-codec/src/integrations/procomp/integration.json
@@ -1587,7 +1587,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/tests/consumer-biograph.ts
   - Implementation: packages/health-codec/scripts/check-biograph-browser.mjs
   - Implementation: packages/health-codec/scripts/check-procomp-audit.mjs
-  - Implementation: packages/health-codec/procomp-step2-audit.json
+  - Implementation: packages/health-codec/evidence/audits/procomp-step2-audit.json
   - Implementation: packages/health-codec-node/src/procomp-biograph.mjs
   - Implementation: packages/health-codec-node/src/procomp-biograph.d.ts
   - Implementation: packages/health-codec-node/src/integrations/procomp/biograph.mjs
@@ -1600,9 +1600,9 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/procomp-biograph-http-proof.mjs
   - Implementation: packages/health-codec-node/tests/procomp-biograph-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-procomp-biograph.mjs
-  - Implementation: packages/health-codec/PROCOMP-AUDIT.md
-  - Implementation: packages/health-codec/procomp-final-audit.json
-  - Implementation: packages/health-codec/procomp-native-contract.json
+  - Implementation: packages/health-codec/docs/biofeedback/PROCOMP-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/procomp-final-audit.json
+  - Implementation: packages/health-codec/evidence/reports/procomp-native-contract.json
   - Implementation: packages/health-codec/scripts/procomp-contract-inventory.mjs
   - [x] Step1: **Selected BioGraph export parser and typed common handle** — implemented.
   - [x] Step2: **Node regular-file and existing worker/gateway integration** — implemented.
@@ -1618,11 +1618,11 @@ Implementation completion requires:
   - Evidence: Selected native record/reference/browser/types/ownership proof. 16new core+35affected file regressions+1actual browser worker+1independent Python reference=53checks;strict core/Node hints. All35native columns checked,BE/LE signed32/unsigned16/raw/nullable/opaque/large IDs retained;40independent numeric words. No SQLite engine/vendor database/original code/live hardware used. Core import only,next actual read-only database route.
   - Evidence: Actual readonly database/incremental/ownership/runtime/HTTP/offline proof. 12Node+16core+1offline=29focused checks;strict Node hints. TestedPython3.13.5/SQLite3.49.1,signed64 extremes and old3.11.0 refusal. BE/LE/UTF16/WAL/readonly hash/schema/owner/idle bounds checked;8MiB BLOB readiness0sensor bytes,first bulk pull65bytes. Full native DB/9BLOB/actual child-exit receipt. Offline only core/Node packages,external Python explicit. No vendor/current database/hardware claim;final audit next.
   - Evidence: [Final current-export/native/source/resource audit](https://kb.heartmath.com/en/is-there-a-heartmath-sdk-or-api-for-developers). SelectedDB9 baseline3/3 complete;overall targetpartial_gated. Eight manufacturer workflow/access references and3pinned original-source hashes reviewed.18Node+16core+1actual resource=35focused checks,sixnew native extrema/null-empty/storage/independent-reader/queue/missing-runtime regressions;strict hints.8MiB/2097152points/256one-request blocks,0ready/idle sensor reads,peak32847raw+32834decoded bytes per returned block,confirmed9BLOB/database/child close. Earlier browser/reference/offline proofs preserved separately. No new runtime/backend/SDK/format/alias or physical claim. Priority6partial_gated6/8,two gated;advance7OBELAB.
-  - Implementation: packages/health-codec/HEARTMATH.md
-  - Implementation: packages/health-codec/HEARTMATH-SOURCE-AUDIT.md
-  - Implementation: packages/health-codec/heartmath-source-audit.json
-  - Implementation: packages/health-codec/HEARTMATH-EMDB.md
-  - Implementation: packages/health-codec/heartmath-step1-audit.json
+  - Implementation: packages/health-codec/docs/biofeedback/HEARTMATH.md
+  - Implementation: packages/health-codec/docs/biofeedback/HEARTMATH-SOURCE-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/heartmath-source-audit.json
+  - Implementation: packages/health-codec/docs/biofeedback/HEARTMATH-EMDB.md
+  - Implementation: packages/health-codec/evidence/audits/heartmath-step1-audit.json
   - Implementation: packages/health-codec/src/files/heartmath-emdb.ts
   - Implementation: packages/health-codec/src/files/owned-input.ts
   - Implementation: packages/health-codec/src/integrations/heartmath/integration.json
@@ -1638,7 +1638,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-heartmath-reference.mjs
   - Implementation: packages/health-codec/scripts/reference-heartmath-emdb.py
   - Implementation: packages/health-codec/scripts/check-heartmath-audit.mjs
-  - Implementation: packages/health-codec/heartmath-step2-audit.json
+  - Implementation: packages/health-codec/evidence/audits/heartmath-step2-audit.json
   - Implementation: packages/health-codec-node/src/heartmath-emdb.mjs
   - Implementation: packages/health-codec-node/src/heartmath-emdb.d.ts
   - Implementation: packages/health-codec-node/src/integrations/heartmath/emdb.mjs
@@ -1657,8 +1657,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/heartmath-emdb-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-heartmath-emdb.mjs
   - Implementation: packages/health-codec-node/examples/heartmath-emdb-devices.mjs
-  - Implementation: packages/health-codec/HEARTMATH-AUDIT.md
-  - Implementation: packages/health-codec/heartmath-final-audit.json
+  - Implementation: packages/health-codec/docs/biofeedback/HEARTMATH-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/heartmath-final-audit.json
   - Implementation: packages/health-codec-node/scripts/check-heartmath-resources.mjs
   - [x] Step1: **Checked DB9 native-record decoder and typed common handle** — implemented.
   - [x] Step2: **Read-only database and bounded worker/gateway extraction** — implemented.
@@ -1680,8 +1680,8 @@ Implementation completion requires:
   - Evidence: [Scoped standard recording/core/Node/HDF5/HTTP proof](https://github.com/fNIRS/snirf/blob/811c16ee730275d196b0ad910157ee632460bd57/snirf_specification.md). 12new+17shared core and7new+10shared Node=46focused checks,strict hints. Real readonly synthetic HDF5 workers and authenticated worker HTTP;full original optical/processed/probe/measurement/aux/event/BigInt64 data/units/clocks. Exact owner/tag/path pins,scoped native APIs and immutable allowlists block other-subject bypass before I/O. Node path/owner/bounds fixed at construction;empty setup only. No proprietary format inference/current vendor/hardware claim. Final offline two-package/no-peer/no-link proof passes,47focused checks total. Node import/construction does not load HDF5;actual HDF5 workers are covered separately. Final step3 next.
   - Evidence: [Final selected-route/model/resource audit and numeric Byte codec](https://obelab.com/upload_file/down/%5BOBELAB%5DNIRSIT_Eye_PC_Tool_Manual_v2.6_Eng.pdf). Selected OBELAB baseline3/3 complete:observed LSL/common/gateway access,exact-subject scoped standard SNIRF and final source/model/resource audit. Added pure1..255 Byte-marker encoding with existing TCP transport proof. Overall partial/access-gated for proprietary radio/SDK/recording/String-marker contracts;no physical/current vendor acceptance.36focused checks,strict hints;two-package/no-peer/no-link offline proof. Actual sparse HDF5 worker plus controlled zero-readiness/idle-I/O proof;no dense throughput/totalRAM claim.
   - Implementation: docs/health-codec-obelab-source-audit.md
-  - Implementation: packages/health-codec/OBELAB.md
-  - Implementation: packages/health-codec/obelab-step1-audit.json
+  - Implementation: packages/health-codec/docs/optical/OBELAB.md
+  - Implementation: packages/health-codec/evidence/audits/obelab-step1-audit.json
   - Implementation: packages/health-codec/src/local/obelab.ts
   - Implementation: packages/health-codec/src/integrations/obelab/topology.ts
   - Implementation: packages/health-codec/src/integrations/obelab/lsl.ts
@@ -1700,8 +1700,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/obelab-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-obelab.mjs
   - Implementation: packages/health-codec/scripts/check-obelab-audit.mjs
-  - Implementation: packages/health-codec/OBELAB-SNIRF.md
-  - Implementation: packages/health-codec/obelab-step2-audit.json
+  - Implementation: packages/health-codec/docs/optical/OBELAB-SNIRF.md
+  - Implementation: packages/health-codec/evidence/audits/obelab-step2-audit.json
   - Implementation: packages/health-codec/src/files/obelab.ts
   - Implementation: packages/health-codec/src/integrations/obelab/snirf.ts
   - Implementation: packages/health-codec/src/integrations/snirf/selection.ts
@@ -1721,8 +1721,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/obelab-snirf-server-fixture.mjs
   - Implementation: packages/health-codec-node/tests/obelab-snirf-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-obelab-snirf.mjs
-  - Implementation: packages/health-codec/OBELAB-AUDIT.md
-  - Implementation: packages/health-codec/obelab-final-audit.json
+  - Implementation: packages/health-codec/docs/optical/OBELAB-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/obelab-final-audit.json
   - Implementation: packages/health-codec/src/integrations/obelab/markers.ts
   - Implementation: packages/health-codec/scripts/check-obelab-final-audit.mjs
   - Implementation: packages/health-codec-node/tests/obelab-markers.test.mjs
@@ -1754,8 +1754,8 @@ Implementation completion requires:
   - Evidence: [Pinned community V4 six-message protocol and independent/browser/offline proof](https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/proto/device_v4.proto). Mendi1/3:independent bounded community-V4 protobuf codec for all6messages/33field declarations;typed native values,presence,all ordered raw/unknown/duplicate encodings,nested ADC merging and float bits. Raw optical/motion words retained,not inferred HbO/HbR. No BLE/common-handle/command or physical-model claim yet.27focused checks,strict public hints,28Python vectors/73fields;no optional backend installed.
   - Evidence: [Selected GATT/common/native/browser/Capacitor/HTTP/installed proof](https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/src/mendi_client.rs). Mendi2/3:exact selected-device/revision-pinned V4 BLE/host session,all six native message reads/selected notifications,explicit bounded write-with-response controls and typed common optical/motion/temperature/power/events. Existing shared GATT/Capacitor/callback/wire/server reused;credit/deadline/late ownership fencing and awaited unsubscribe/close. No optical calibration,device clock,HbO/HbR/HR/SpO2 or physical model acceptance inferred.68focused checks,strict hints;23new session+24codec+18shared regressions,three independent runtime/install proofs.
   - Evidence: [Final selected model/access/resource and lifecycle audit](https://www.mendi.io/pages/science). Selected Mendi V4 baseline3/3 complete:full six-message codec,pinned BLE/Capacitor/common/native/server workflow and final source/model/resource audit. Hardened shared close budget,late I/O/clock fences,descriptor-based command snapshots and pre-copy list bounds. Overall partial/access-gated for official Neurosight API/SDK and approved research JSON contracts;physical current-device acceptance remains priority1,last.77focused checks;8new late-lifetime/control/metadata regressions. Synthetic100000full frames/1600000values and4096common frames with bounded credit/zero idle I/O. No physical throughput/latency/totalRAM claim.
-  - Implementation: packages/health-codec/MENDI.md
-  - Implementation: packages/health-codec/mendi-step1-audit.json
+  - Implementation: packages/health-codec/docs/optical/MENDI.md
+  - Implementation: packages/health-codec/evidence/audits/mendi-step1-audit.json
   - Implementation: packages/health-codec/assets/icons/mendi.svg
   - Implementation: packages/health-codec/src/local/mendi.ts
   - Implementation: packages/health-codec/src/integrations/mendi/types.ts
@@ -1772,8 +1772,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-mendi-browser.mjs
   - Implementation: packages/health-codec/scripts/check-mendi-installed.mjs
   - Implementation: packages/health-codec/scripts/check-mendi-audit.mjs
-  - Implementation: packages/health-codec/MENDI-BLE.md
-  - Implementation: packages/health-codec/mendi-step2-audit.json
+  - Implementation: packages/health-codec/docs/optical/MENDI-BLE.md
+  - Implementation: packages/health-codec/evidence/audits/mendi-step2-audit.json
   - Implementation: packages/health-codec/src/integrations/mendi/client.ts
   - Implementation: packages/health-codec/src/integrations/mendi/commands.ts
   - Implementation: packages/health-codec/src/integrations/mendi/device.ts
@@ -1790,8 +1790,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/mendi-http-proof.mjs
   - Implementation: packages/health-codec-node/tests/mendi-server-fixture.mjs
   - Implementation: packages/health-codec-node/scripts/check-mendi-http.mjs
-  - Implementation: packages/health-codec/MENDI-AUDIT.md
-  - Implementation: packages/health-codec/mendi-final-audit.json
+  - Implementation: packages/health-codec/docs/optical/MENDI-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/mendi-final-audit.json
   - Implementation: packages/health-codec/tests/mendi-final.test.mjs
   - Implementation: packages/health-codec/scripts/check-mendi-resources.mjs
   - Implementation: packages/health-codec/scripts/check-mendi-final-audit.mjs
@@ -1808,7 +1808,7 @@ Implementation completion requires:
   - Evidence: [Owned serial/common and actual browser-worker/TCP/threaded HTTP proofs](https://www.moxymonitor.com/product/ant-to-serial-converter/). Selected Moxy baseline2/3:independent Rev A converter codec plus owned native serial/common getNirs and optional browser-worker/TCP/threaded HTTP composition. Raw pages,host clocks,source/channel pins,exclusive reads,deadlines and bounded cleanup preserved. No direct sensor BLE,full ANT+ negotiation,stored CSV/USB download or physical/current-model acceptance claim.
   - Evidence: [Final source/model/resource/access audit](https://my.moxymonitor.com/hubfs/Software/Moxy5%20Owners%20Manual-Rev%203.pdf). Selected Moxy Rev A converter baseline3/3 complete:independent bounded codec,owned serial/common/native and optional browser-worker/TCP/threaded HTTP routes,final source/model/resource/access audit. Overall partial/contract-gated for direct sensor BLE,current stored/cloud/native exports,historical USB and full ANT+ contracts. No physical/current firmware acceptance claimed.
   - Implementation: docs/health-codec-moxy-source-audit.md
-  - Implementation: packages/health-codec/MOXY.md
+  - Implementation: packages/health-codec/docs/optical/MOXY.md
   - Implementation: packages/health-codec/src/local/moxy.ts
   - Implementation: packages/health-codec/src/integrations/moxy/codec.ts
   - Implementation: packages/health-codec/src/integrations/moxy/types.ts
@@ -1816,7 +1816,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/tests/consumer-moxy.ts
   - Implementation: packages/health-codec/scripts/check-moxy-browser.mjs
   - Implementation: packages/health-codec/scripts/check-moxy-installed.mjs
-  - Implementation: packages/health-codec/moxy-step1-audit.json
+  - Implementation: packages/health-codec/evidence/audits/moxy-step1-audit.json
   - Implementation: packages/health-codec/src/integrations/moxy/client.ts
   - Implementation: packages/health-codec/src/integrations/moxy/device.ts
   - Implementation: packages/health-codec/src/integrations/moxy/session-types.ts
@@ -1824,13 +1824,13 @@ Implementation completion requires:
   - Implementation: packages/health-codec/tests/fixtures/moxy-port.mjs
   - Implementation: packages/health-codec/scripts/check-moxy-session-browser.mjs
   - Implementation: packages/health-codec/scripts/check-moxy-session-audit.mjs
-  - Implementation: packages/health-codec/moxy-step2-audit.json
+  - Implementation: packages/health-codec/evidence/audits/moxy-step2-audit.json
   - Implementation: packages/health-codec-node/tests/moxy-server-fixture.mjs
   - Implementation: packages/health-codec-node/tests/moxy-http-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-moxy-http.mjs
   - Implementation: packages/health-codec-node/scripts/check-moxy-installed.mjs
-  - Implementation: packages/health-codec/MOXY-AUDIT.md
-  - Implementation: packages/health-codec/moxy-final-audit.json
+  - Implementation: packages/health-codec/docs/optical/MOXY-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/moxy-final-audit.json
   - Implementation: packages/health-codec/tests/moxy-final.test.mjs
   - Implementation: packages/health-codec/scripts/check-moxy-final-audit.mjs
   - [x] Step1: **Exact model/native/serial/export source audit** — implemented.
@@ -1845,8 +1845,8 @@ Implementation completion requires:
   - Evidence: [Native liblsl/gateway and readonly standard recording/HTTP depth](https://artinis.com/brite-connect). Selected Artinis depth2/3:typed observed profile plus host-pinned optional native liblsl and browser gateway setup,subject/tag-scoped canonical standard SNIRF core/readonly HDF5/file HTTP. Full raw/native precision,clocks,probe,measurements,aux/stim/extensions preserved. Shared scoped implementations reused by OBELAB. No proprietary oxy3/oxy4,direct radio,vendor controls,physical/current-model or vendor recording acceptance claim.
   - Evidence: [Final source/model/resource audit and actual browser-to-liblsl proof](https://artinis.com/device-overview). Selected Artinis baseline3/3 complete:typed observed LSL,host-fixed native/browser gateway,scoped standard SNIRF/readonly worker HTTP and final source/model/resource/access audit. Hardened bounded data-only gateway snapshots and late startup fences;actual browser-to-native liblsl proof. Overall partial/contract-gated for proprietary files,direct radio/vendor controls and current model/vendor acceptance;physical acceptance priority1,last.
   - Implementation: docs/health-codec-artinis-source-audit.md
-  - Implementation: packages/health-codec/ARTINIS.md
-  - Implementation: packages/health-codec/artinis-step1-audit.json
+  - Implementation: packages/health-codec/docs/optical/ARTINIS.md
+  - Implementation: packages/health-codec/evidence/audits/artinis-step1-audit.json
   - Implementation: packages/health-codec/src/local/artinis.ts
   - Implementation: packages/health-codec/src/integrations/artinis/device.ts
   - Implementation: packages/health-codec/src/integrations/artinis/integration.json
@@ -1881,9 +1881,9 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/artinis-installed-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-artinis-installed.mjs
   - Implementation: packages/health-codec/scripts/check-artinis-routes-audit.mjs
-  - Implementation: packages/health-codec/artinis-step2-audit.json
-  - Implementation: packages/health-codec/ARTINIS-AUDIT.md
-  - Implementation: packages/health-codec/artinis-final-audit.json
+  - Implementation: packages/health-codec/evidence/audits/artinis-step2-audit.json
+  - Implementation: packages/health-codec/docs/optical/ARTINIS-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/artinis-final-audit.json
   - Implementation: packages/health-codec/tests/artinis-final.test.mjs
   - Implementation: packages/health-codec-node/scripts/check-artinis-browser-gateway.mjs
   - Implementation: packages/health-codec/scripts/check-artinis-final-audit.mjs
@@ -1899,8 +1899,8 @@ Implementation completion requires:
   - Evidence: [Compact native/gateway and scoped standard recording implementation](https://nirx.net/file-formats). Selected NIRx depth2/3:typed observed NIRStar/Aurora profile,host-pinned optional native liblsl/browser gateway and exact-subject/tag-scoped standard SNIRF/readonly file/worker HTTP. Full raw channels,XML,precision,clocks,probe,measurements,aux/stim/extensions retained. Shared pinned and recording helpers;lazy optional backends. No native-folder/.nirs parser,direct radio,vendor controls,physical/current-model or vendor-recording acceptance claim. Final source/model/resource/access audit next.
   - Evidence: [Final source/model/resource/access audit with explicit public older-version work](https://nirx.net/file-formats). Selected NIRx baseline3/3 complete:typed observed LSL,host-pinned native/browser gateway,scoped standard SNIRF/readonly worker HTTP and final source/model/resource/access audit. Hardened native UID data-property pins and gateway control-character validation;16384-frame structural and actual browser/native proofs. Overall partial/gated for versioned native folders/.nirs,current accessory/control/TCP/API contracts and physical/current vendor acceptance. Public older-version native-file reader work is queued separately from access gates.
   - Implementation: docs/health-codec-nirx-source-audit.md
-  - Implementation: packages/health-codec/NIRX.md
-  - Implementation: packages/health-codec/nirx-step1-audit.json
+  - Implementation: packages/health-codec/docs/optical/NIRX.md
+  - Implementation: packages/health-codec/evidence/audits/nirx-step1-audit.json
   - Implementation: packages/health-codec/src/local/nirx.ts
   - Implementation: packages/health-codec/src/integrations/nirx/device.ts
   - Implementation: packages/health-codec/src/integrations/nirs/observed.ts
@@ -1912,7 +1912,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-nirx-installed.mjs
   - Implementation: packages/health-codec/scripts/check-nirx-audit.mjs
   - Implementation: packages/health-codec/assets/icons/nirx.svg
-  - Implementation: packages/health-codec/nirx-step2-audit.json
+  - Implementation: packages/health-codec/evidence/audits/nirx-step2-audit.json
   - Implementation: packages/health-codec/src/files/nirx.ts
   - Implementation: packages/health-codec/src/integrations/nirx/gateway.ts
   - Implementation: packages/health-codec/src/integrations/nirx/snirf.ts
@@ -1940,8 +1940,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/scripts/check-nirx-browser-gateway.mjs
   - Implementation: packages/health-codec-node/scripts/browser-nirs-gateway-proof.mjs
   - Implementation: packages/health-codec/scripts/check-nirx-routes-audit.mjs
-  - Implementation: packages/health-codec/NIRX-AUDIT.md
-  - Implementation: packages/health-codec/nirx-final-audit.json
+  - Implementation: packages/health-codec/docs/optical/NIRX-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/nirx-final-audit.json
   - Implementation: packages/health-codec/tests/nirx-final.test.mjs
   - Implementation: packages/health-codec-node/tests/nirs-pinned-final.test.mjs
   - Implementation: packages/health-codec/scripts/check-nirx-final-audit.mjs
@@ -1962,8 +1962,8 @@ Implementation completion requires:
   - Evidence: [Typed common/native readonly worker and actual browser HTTP routes](https://www.tekscan.com/products-solutions/software/pressure-mapping-software-development-kit-sdk). Selected Tekscan step2/3:canonical typed common profile/activity/explicit-unit pressure handles,full native .api connection and host-pinned optional readonly Node file worker/HTTP. One exclusive demand cursor,finite EOF,data-only source/expected/mapping snapshots and acknowledged/forced worker exit receipts.30focused checks,strict core/Node hints,public-fixture reference and actual browser-to-worker HTTP preserve original status,BigInt,nonfinites,clocks and shared frame references. No SDK/.NET/.FSX/direct-radio/current vendor acceptance claim;final source/model/resource/access audit next.
   - Evidence: [Final selected source/model/resource audit](https://www.tekscan.com/products-solutions/software/pressure-mapping-software-development-kit-sdk). Selected Tekscan baseline3/3 complete:observed MOVIE ASCII parser,typed profile/activity/explicit-unit pressure,native .api,and host-fixed readonly Node worker/HTTP. Final source/model/resource audit adds custom-connector geometry/frame/completion fences and 8192-frame demand/reference-identity checks.34focused tests,strict core/Node hints,514public-reference frames/500556cells,actual browser workers/HTTP and acknowledged/forced cleanup. Overall partial/contract-gated:direct SDK/DRT/.FSX and unobserved current exporters/models remain separate;physical acceptance is priority1,last.
   - Implementation: docs/health-codec-tekscan-source-audit.md
-  - Implementation: packages/health-codec/TEKSCAN.md
-  - Implementation: packages/health-codec/tekscan-step1-audit.json
+  - Implementation: packages/health-codec/docs/motion/TEKSCAN.md
+  - Implementation: packages/health-codec/evidence/audits/tekscan-step1-audit.json
   - Implementation: packages/health-codec/src/files/tekscan.ts
   - Implementation: packages/health-codec/src/integrations/tekscan/types.ts
   - Implementation: packages/health-codec/src/integrations/tekscan/movie.ts
@@ -1979,7 +1979,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-tekscan-browser.mjs
   - Implementation: packages/health-codec/scripts/check-tekscan-installed.mjs
   - Implementation: packages/health-codec/scripts/check-tekscan-audit.mjs
-  - Implementation: packages/health-codec/tekscan-step2-audit.json
+  - Implementation: packages/health-codec/evidence/audits/tekscan-step2-audit.json
   - Implementation: packages/health-codec/src/integrations/tekscan/device.ts
   - Implementation: packages/health-codec/src/integrations/tekscan/options.ts
   - Implementation: packages/health-codec/tests/tekscan-device.test.mjs
@@ -1998,8 +1998,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/scripts/check-tekscan-installed.mjs
   - Implementation: packages/health-codec-node/scripts/check-tekscan-http-browser.mjs
   - Implementation: packages/health-codec/scripts/check-tekscan-routes-audit.mjs
-  - Implementation: packages/health-codec/TEKSCAN-AUDIT.md
-  - Implementation: packages/health-codec/tekscan-final-audit.json
+  - Implementation: packages/health-codec/docs/motion/TEKSCAN-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/tekscan-final-audit.json
   - Implementation: packages/health-codec/tests/tekscan-final.test.mjs
   - Implementation: packages/health-codec/scripts/check-tekscan-final-audit.mjs
   - [x] Step1: **Exact SDK/file/model/source contract audit** — implemented.
@@ -2013,11 +2013,11 @@ Implementation completion requires:
   - Evidence: [Manufacturer SDK July2026 download and existing pinned SDK2.57 audit](https://www.bertec.com/downloads). Existing optional ABI host is implemented;additional controls/synchronization are a separate selected increment.
   - Evidence: [SDK2.57 selected startup control/diagnostic implementation](https://www.bertec.com/downloads). Selected Bertec controls step2/3:exact SDK2.57 source contract audit and typed host-fixed startup sync/gating (nine native SYNC modes,five AUX modes),optional native averaging/lowpass policies and four readonly diagnostics. One isolated native owner,exact readback,pre/post batch settings/control drift fences and actual process-exit/lease-release close.36focused core/Node tests,strict hints,authorized acquisition-worker HTTP and offline package proof. No vendor DLL/physical synchronization acceptance or new mandatory backend;final source/model/resource/server audit next.
   - Evidence: [Final selected control source/model/resource audit](https://www.bertec.com/downloads). Selected Bertec controls baseline3/3 complete:checked SDK2.57 native/common startup sync/gating/filter and diagnostic routes plus final source/model/resource/server audit. Final hardening requires complete native settings/ranges and registers the actual-exit owner for server cleanup.42focused Bertec tests,5shared-process regressions,4096structural batches,strict hints,actual browser worker/HTTP/native-value and denied-command proof,isolated packages. Overall partial/gated:additional generator/layout/calibration/log/server-budget contracts remain named follow-ups;physical/vendor-runtime acceptance is priority1,last. Priority8/AMTI next.
-  - Implementation: packages/health-codec/BERTEC.md
-  - Implementation: packages/health-codec/bertec-coverage.json
+  - Implementation: packages/health-codec/docs/motion/BERTEC.md
+  - Implementation: packages/health-codec/evidence/coverage/bertec-coverage.json
   - Implementation: docs/health-codec-bertec-source-audit.md
-  - Implementation: packages/health-codec/BERTEC-CONTROLS.md
-  - Implementation: packages/health-codec/bertec-controls-audit.json
+  - Implementation: packages/health-codec/docs/motion/BERTEC-CONTROLS.md
+  - Implementation: packages/health-codec/evidence/audits/bertec-controls-audit.json
   - Implementation: packages/health-codec/src/integrations/bertec/types.ts
   - Implementation: packages/health-codec-node/src/bertec.d.ts
   - Implementation: packages/health-codec-node/src/integrations/bertec/options.mjs
@@ -2033,8 +2033,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/scripts/check-bertec-controls-installed.mjs
   - Implementation: packages/health-codec/scripts/check-bertec-controls-audit.mjs
   - Implementation: packages/health-codec-node/src/transports/process/native-validation.mjs
-  - Implementation: packages/health-codec/BERTEC-AUDIT.md
-  - Implementation: packages/health-codec/bertec-final-audit.json
+  - Implementation: packages/health-codec/docs/motion/BERTEC-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/bertec-final-audit.json
   - Implementation: packages/health-codec/tests/bertec-final.test.mjs
   - Implementation: packages/health-codec/scripts/check-bertec-final-audit.mjs
   - Implementation: packages/health-codec-node/tests/bertec-final.test.mjs
@@ -2055,8 +2055,8 @@ Implementation completion requires:
   - Evidence: [Exact observed BSF105 reader and public SDK source audit](https://github.com/BMClab/BMC/blob/187a48ca27ee666b586203d231e57197ca31c4a3/functions/AMTIbsf.py). Selected AMTI step1/3 complete:public vendor SDK1.0/native/export and original SDK1.3-wrapper source audit;independent bounded readonly observed BSF105 (968/948-byte LE headers) reader with full typed native metadata,Float64 values/raw IEEE bits,finite exclusive cursor and authorized source.15focused tests,strict hints,1000public-reference rows/6000cells/every native header field/raw byte and actual browser Blob-worker/isolated core package proof. No unit/calibration/coordinate/time transforms,SDK binding,device USB or universal exporter claim. Common/optional Node routes next;physical acceptance last.
   - Evidence: [Typed common/native readonly worker and actual browser HTTP routes](https://github.com/BMClab/BMC/blob/187a48ca27ee666b586203d231e57197ca31c4a3/functions/AMTIbsf.py). Selected AMTI step2/3:canonical typed activity/profile/explicit-unit force/torque handles and full native .api over one finite BSF105 cursor. Strided column descriptors share original Float64/finite/header buffers;no unit or time transform. Host-fixed readonly Node FD/parser worker sends metadata once and transfers owned data arrays. Shared AMTI/Tekscan lifecycle handles one pending operation,deadlines,abort and acknowledged/forced actual worker exit.33focused AMTI tests,10Tekscan worker regressions,strict core/Node hints,independent public reference,actual browser HTTP/native-value/command-grant and isolated core+Node proof. No direct SDK or physical acceptance;final audit next.
   - Evidence: [Final selected source/model/resource/lifecycle audit](https://www.amti.biz/support/downloads/). Selected AMTI baseline3/3 complete:bounded observed BSF105 reader,typed common/native handles and optional readonly Node worker/HTTP. Final audit validates complete raw-backed custom metadata and ordinary bounded batch buffers,sanitizes host offsets,and checks4096 structural common batches plus8192 synthetic worker rows/49152cells with exact raw hashes,no idle pulls and actual-exit abort/reopen.39focused AMTI tests plus10Tekscan regressions,strict hints,independent public reference,actual browser and isolated packages. Overall partial/contract-gated:direct SDK,additional exports/calibration and server budget supervision remain explicit;physical acceptance is priority1,last.
-  - Implementation: packages/health-codec/AMTI.md
-  - Implementation: packages/health-codec/amti-step1-audit.json
+  - Implementation: packages/health-codec/docs/motion/AMTI.md
+  - Implementation: packages/health-codec/evidence/audits/amti-step1-audit.json
   - Implementation: docs/health-codec-amti-source-audit.md
   - Implementation: packages/health-codec/src/files/amti.ts
   - Implementation: packages/health-codec/src/integrations/amti/types.ts
@@ -2075,8 +2075,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-amti-browser.mjs
   - Implementation: packages/health-codec/scripts/check-amti-installed.mjs
   - Implementation: packages/health-codec/scripts/check-amti-audit.mjs
-  - Implementation: packages/health-codec/AMTI-ROUTES.md
-  - Implementation: packages/health-codec/amti-step2-audit.json
+  - Implementation: packages/health-codec/docs/motion/AMTI-ROUTES.md
+  - Implementation: packages/health-codec/evidence/audits/amti-step2-audit.json
   - Implementation: packages/health-codec/src/integrations/amti/device.ts
   - Implementation: packages/health-codec/tests/amti-device.test.mjs
   - Implementation: packages/health-codec/scripts/check-amti-routes-audit.mjs
@@ -2097,8 +2097,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/scripts/check-amti-http-browser.mjs
   - Implementation: packages/health-codec-node/examples/amti-devices.mjs
   - Implementation: packages/health-codec-node/src/integrations/tekscan/client.mjs
-  - Implementation: packages/health-codec/AMTI-AUDIT.md
-  - Implementation: packages/health-codec/amti-final-audit.json
+  - Implementation: packages/health-codec/docs/motion/AMTI-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/amti-final-audit.json
   - Implementation: packages/health-codec/tests/amti-final.test.mjs
   - Implementation: packages/health-codec-node/tests/amti-final.test.mjs
   - Implementation: packages/health-codec/scripts/check-amti-final-audit.mjs
@@ -2116,8 +2116,8 @@ Implementation completion requires:
   - Evidence: [Exact selected native-file source and independent reference](https://github.com/Biomechanical-ToolKit/BTKCore/blob/d4c03aa9e354be16265d0efe0815c09b35abc642/Code/IO/btkKistlerDATFileIO.cpp). Selected Kistler step1/3 complete:manufacturer/current route and pinned experimental DAT/source audit;independent bounded observed DLL1 single-device planar Float32 reader,full raw/native typed headers,all16scale/range slots,exact source ranges,original polarity/nonfinites and finite cursor.13focused tests,strict hints,independent original500row/4000cell/header/raw reference,actual browser worker and isolated core package. No SDK/runtime/download,unit/calibration/time transforms or universal current/multi-device DAT claim. Common/optional readonly Node worker routes next;physical acceptance last.
   - Evidence: [Typed common/native readonly worker and actual browser HTTP routes](https://github.com/Biomechanical-ToolKit/BTKCore/blob/d4c03aa9e354be16265d0efe0815c09b35abc642/Code/IO/btkKistlerDATFileIO.cpp). Selected Kistler step2/3 complete:canonical typed profile/activity/explicit-unit force/torque and concrete native .api over one finite observed DAT cursor. Planar channel descriptors share full native Float32/finite/range/header references;no unit/calibration/sign/time transform. Full raw-backed metadata validated at setup;critical source/header,progress,shape,buffer and all8planar file ranges fenced per batch. Optional host-fixed readonly Node worker sends metadata once and transfers owned arrays,using existing AMTI/Tekscan lifecycle/FD owners.33focused tests,strict core/Node hints,independent500row/4000cell public reference,actual browser HTTP and isolated packages. No direct COM/Ethernet/runtime claim;final audit next;physical acceptance last.
   - Evidence: [Final selected source/model/resource/lifecycle audit](https://www.kistler.com.cn/CN/en/cp/interface-library-dataserver-for-force-plates-2873a/P0000209). Selected Kistler baseline3/3 complete:bounded observed single-device DAT/native/common/readonly-worker/HTTP routes. Final source/model/resource audit bounds critical connector identity to fixed slots without invoking custom iterators and captures one raw view for metadata decoding.38focused tests,strict hints,4096structural common batches,8192synthetic worker rows/65536values/exact planar ranges and hashes,no idle pulls,actual-exit abort/reopen,independent original500row/4000value reference,actual browser and isolated packages. Overall partial/contract-gated:direct COM,Ethernet,additional exports/calibration and generic server supervision remain named follow-ups. Physical acceptance is priority1,last;priority8/Novel live source audit next.
-  - Implementation: packages/health-codec/KISTLER.md
-  - Implementation: packages/health-codec/kistler-step1-audit.json
+  - Implementation: packages/health-codec/docs/motion/KISTLER.md
+  - Implementation: packages/health-codec/evidence/audits/kistler-step1-audit.json
   - Implementation: docs/health-codec-kistler-source-audit.md
   - Implementation: packages/health-codec/src/files/kistler.ts
   - Implementation: packages/health-codec/src/integrations/kistler/types.ts
@@ -2136,8 +2136,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-kistler-browser.mjs
   - Implementation: packages/health-codec/scripts/check-kistler-installed.mjs
   - Implementation: packages/health-codec/scripts/check-kistler-audit.mjs
-  - Implementation: packages/health-codec/KISTLER-ROUTES.md
-  - Implementation: packages/health-codec/kistler-step2-audit.json
+  - Implementation: packages/health-codec/docs/motion/KISTLER-ROUTES.md
+  - Implementation: packages/health-codec/evidence/audits/kistler-step2-audit.json
   - Implementation: packages/health-codec/src/integrations/kistler/device.ts
   - Implementation: packages/health-codec/tests/kistler-device.test.mjs
   - Implementation: packages/health-codec/scripts/check-kistler-routes-audit.mjs
@@ -2157,8 +2157,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/scripts/check-kistler-installed.mjs
   - Implementation: packages/health-codec-node/scripts/check-kistler-http-browser.mjs
   - Implementation: packages/health-codec-node/examples/kistler-devices.mjs
-  - Implementation: packages/health-codec/KISTLER-AUDIT.md
-  - Implementation: packages/health-codec/kistler-final-audit.json
+  - Implementation: packages/health-codec/docs/motion/KISTLER-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/kistler-final-audit.json
   - Implementation: packages/health-codec/tests/kistler-final.test.mjs
   - Implementation: packages/health-codec-node/tests/kistler-final.test.mjs
   - Implementation: packages/health-codec/scripts/check-kistler-final-audit.mjs
@@ -2176,8 +2176,8 @@ Implementation completion requires:
   - Evidence: [Loadsol/network/embedded candidate access routes](https://novel.de/products/loadsol/). Bluetooth/USB,network collection and analog embedded candidate routes;exact per-model contracts still required.
   - Evidence: [Loadsol/loadpad standard/Pro workflow and paid real-time option](https://novel.de/support/loadsol-loadpad-support/). Operational context only;no license or SDK access assumed.
   - Evidence: [Manufacturer output link and tested analog application composition](https://novel.de/software/loadapp/signaloutput/). Selected Novel live source/composition review3/3 complete,overall partial/contract-gated. No direct Novel digital protocol added. Current pedar/plidar,pedar-x,loadsol standard/Pro/IMU,loadapp output and embd analog boundaries audited. Real-time support link resolves to analog kit,not a documented digital socket API;original research example is a file converter. Added a tested canonical-server embd/Phidget VoltageInput recipe with required explicit host calibration,inert optional SDK loader,bounded native ring,raw volts/receipt-time preservation and acknowledged cleanup.5new recipe tests+53related regressions,strict types,actual browser HTTP with synthetic SDK and isolated core+Node proof. Recorded adapters unchanged;digital SDK/radio/current exports/control definitions remain named gates. Physical acceptance stays priority1,last;priority8/Moticon direct audit next.
-  - Implementation: packages/health-codec/NOVEL-LIVE.md
-  - Implementation: packages/health-codec/novel-live-audit.json
+  - Implementation: packages/health-codec/docs/motion/NOVEL-LIVE.md
+  - Implementation: packages/health-codec/evidence/audits/novel-live-audit.json
   - Implementation: docs/health-codec-novel-live-source-audit.md
   - Implementation: packages/health-codec/src/integrations/novel/integration.json
   - Implementation: packages/health-codec/src/integrations/phidgets/device.ts
@@ -2204,11 +2204,11 @@ Implementation completion requires:
   - Evidence: independent-node-tcp-worker-route. Selected Moticon step2/3 complete:optional built-in Node incoming TCP listener with explicit host IP/peer policy,one selected connection,paused bounded demand,canonical byte ownership and typed native/common activity/profile. Canonical acquisition-worker HTTP and browser module-worker routes preserve exact opaque envelopes,source and host receipt/local order. No SDK sensor schemas,direct BLE,commands or physical compatibility claim. Final source/model/resource/lifecycle review is step3.
   - Evidence: final-source-resource-lifecycle-audit. Selected Moticon baseline3/3 complete:source/model/resource audit of recorded/desktop routes plus independent opaque Endpoint framing,native/common activity/profile and optional incoming TCP/worker HTTP/browser routes. Fixed close-before-failed-bind acknowledgment race;native peer-address resets cannot escape connection callback.6new+86related checks,4096synthetic frames/499592exact bytes,IPv6,idle abort,12fixed-port abort/reopens,actual server-worker shutdown/rebind,strict hints,real browser and offline package proof. Overall partial/contract-gated:matching sensor schemas,direct BLE/control/storage,other models/current formats and longer server cleanup budgets remain;physical acceptance last.
   - Implementation: docs/health-codec-moticon-direct-source-audit.md
-  - Implementation: packages/health-codec/MOTICON.md
-  - Implementation: packages/health-codec/moticon-coverage.json
+  - Implementation: packages/health-codec/docs/motion/MOTICON.md
+  - Implementation: packages/health-codec/evidence/coverage/moticon-coverage.json
   - Implementation: packages/health-codec/src/integrations/moticon/integration.json
-  - Implementation: packages/health-codec/MOTICON-ENDPOINT.md
-  - Implementation: packages/health-codec/moticon-endpoint-step1-audit.json
+  - Implementation: packages/health-codec/docs/motion/MOTICON-ENDPOINT.md
+  - Implementation: packages/health-codec/evidence/audits/moticon-endpoint-step1-audit.json
   - Implementation: packages/health-codec/src/integrations/moticon/endpoint/types.ts
   - Implementation: packages/health-codec/src/integrations/moticon/endpoint/codec.ts
   - Implementation: packages/health-codec/src/integrations/moticon/endpoint/client.ts
@@ -2222,8 +2222,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-moticon-endpoint-installed.mjs
   - Implementation: packages/health-codec/tests/moticon-endpoint-installed-proof.mjs
   - Implementation: packages/health-codec/scripts/check-moticon-endpoint-audit.mjs
-  - Implementation: packages/health-codec/MOTICON-ENDPOINT-TCP.md
-  - Implementation: packages/health-codec/moticon-endpoint-step2-audit.json
+  - Implementation: packages/health-codec/docs/motion/MOTICON-ENDPOINT-TCP.md
+  - Implementation: packages/health-codec/evidence/audits/moticon-endpoint-step2-audit.json
   - Implementation: packages/health-codec/scripts/check-moticon-endpoint-step2-audit.mjs
   - Implementation: packages/health-codec-node/src/moticon-endpoint.mjs
   - Implementation: packages/health-codec-node/src/moticon-endpoint.d.ts
@@ -2239,8 +2239,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/moticon-endpoint-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-moticon-endpoint.mjs
   - Implementation: packages/health-codec-node/scripts/check-moticon-endpoint-browser.mjs
-  - Implementation: packages/health-codec/MOTICON-ENDPOINT-AUDIT.md
-  - Implementation: packages/health-codec/moticon-endpoint-final-audit.json
+  - Implementation: packages/health-codec/docs/motion/MOTICON-ENDPOINT-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/moticon-endpoint-final-audit.json
   - Implementation: packages/health-codec/scripts/check-moticon-endpoint-final-audit.mjs
   - Implementation: packages/health-codec-node/tests/moticon-endpoint-final.test.mjs
   - Implementation: packages/health-codec-node/tests/moticon-endpoint-shutdown-proof.mjs
@@ -2270,8 +2270,8 @@ Implementation completion requires:
   - Evidence: [draeger-source-interface-and-access-audit](https://www.draeger.com/en-us_us/Hospital/Data-Communication-Protocols). Dräger bedside source/interface audit1/3 complete. Six distinct Infinity export/gateway routes documented; exact vendor/site contracts and any licensed runtime remain unavailable. No Dräger-specific implementation or hardware support added. Remaining implementation/final validation are access-gated; actionable bedside queue advances to Mindray.
   - Evidence: mindray-source-boundaries-and-latin1. Mindray bedside source/interface audit1/3 complete;five vendor-specific routes remain access-gated on exact deployed schemas/protocols. Four public manufacturer PDFs retrieved and hashed;version/view-specific CMS representations distinguished. Shared exact ISO-8859-1 HL7/ACK/Node/IHE support implemented without vendor assumptions;12new core+1TCP and124related checks pass(137,no skips),strict hints,browser worker and isolated packages. No Mindray device factory,physical/site validation or optional backend added. Bedside target reviewed partial/gated;priority9 advances to ventilator/anesthesia observations using the available public A-Series guide.
   - Implementation: docs/health-codec-bedside-monitors-source-audit.md
-  - Implementation: packages/health-codec/INTELLIVUE.md
-  - Implementation: packages/health-codec/intellivue-step1-audit.json
+  - Implementation: packages/health-codec/docs/clinical/INTELLIVUE.md
+  - Implementation: packages/health-codec/evidence/audits/intellivue-step1-audit.json
   - Implementation: packages/health-codec/src/clinical/intellivue.ts
   - Implementation: packages/health-codec/src/integrations/philips-intellivue/types.ts
   - Implementation: packages/health-codec/src/integrations/philips-intellivue/codec.ts
@@ -2288,8 +2288,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-intellivue-installed.mjs
   - Implementation: packages/health-codec/scripts/check-intellivue-audit.mjs
   - Implementation: packages/health-codec/tests/intellivue-installed-proof.mjs
-  - Implementation: packages/health-codec/INTELLIVUE-METADATA.md
-  - Implementation: packages/health-codec/intellivue-step2-data-audit.json
+  - Implementation: packages/health-codec/docs/clinical/INTELLIVUE-METADATA.md
+  - Implementation: packages/health-codec/evidence/audits/intellivue-step2-data-audit.json
   - Implementation: packages/health-codec/scripts/check-intellivue-data-audit.mjs
   - Implementation: packages/health-codec/src/integrations/philips-intellivue/binary.ts
   - Implementation: packages/health-codec/src/integrations/philips-intellivue/values.ts
@@ -2302,8 +2302,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/tests/consumer-intellivue-metadata.ts
   - Implementation: packages/health-codec/scripts/reference-intellivue-metadata.py
   - Implementation: packages/health-codec/scripts/check-intellivue-metadata-reference.mjs
-  - Implementation: packages/health-codec/INTELLIVUE-COMMON.md
-  - Implementation: packages/health-codec/intellivue-step2-common-audit.json
+  - Implementation: packages/health-codec/docs/clinical/INTELLIVUE-COMMON.md
+  - Implementation: packages/health-codec/evidence/audits/intellivue-step2-common-audit.json
   - Implementation: packages/health-codec/scripts/check-intellivue-common-audit.mjs
   - Implementation: packages/health-codec/src/integrations/philips-intellivue/session.ts
   - Implementation: packages/health-codec/src/integrations/philips-intellivue/device.ts
@@ -2319,8 +2319,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/intellivue-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-intellivue.mjs
   - Implementation: packages/health-codec-node/scripts/check-intellivue-browser.mjs
-  - Implementation: packages/health-codec/INTELLIVUE-CONTROL.md
-  - Implementation: packages/health-codec/intellivue-step2-control-audit.json
+  - Implementation: packages/health-codec/docs/clinical/INTELLIVUE-CONTROL.md
+  - Implementation: packages/health-codec/evidence/audits/intellivue-step2-control-audit.json
   - Implementation: packages/health-codec/src/integrations/philips-intellivue/association-types.ts
   - Implementation: packages/health-codec/src/integrations/philips-intellivue/association.ts
   - Implementation: packages/health-codec/src/integrations/philips-intellivue/control-binary.ts
@@ -2334,8 +2334,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-intellivue-control-browser.mjs
   - Implementation: packages/health-codec/scripts/check-intellivue-control-installed.mjs
   - Implementation: packages/health-codec/scripts/check-intellivue-control-audit.mjs
-  - Implementation: packages/health-codec/INTELLIVUE-ACTIVE.md
-  - Implementation: packages/health-codec/intellivue-step2-active-audit.json
+  - Implementation: packages/health-codec/docs/clinical/INTELLIVUE-ACTIVE.md
+  - Implementation: packages/health-codec/evidence/audits/intellivue-step2-active-audit.json
   - Implementation: packages/health-codec/src/integrations/philips-intellivue/active.ts
   - Implementation: packages/health-codec/src/integrations/philips-intellivue/active-types.ts
   - Implementation: packages/health-codec/src/local/datagrams.ts
@@ -2362,8 +2362,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/scripts/check-intellivue-active.mjs
   - Implementation: packages/health-codec-node/scripts/check-intellivue-active-browser.mjs
   - Implementation: packages/health-codec-node/examples/intellivue-devices.mjs
-  - Implementation: packages/health-codec/INTELLIVUE-AUDIT.md
-  - Implementation: packages/health-codec/intellivue-final-audit.json
+  - Implementation: packages/health-codec/docs/clinical/INTELLIVUE-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/intellivue-final-audit.json
   - Implementation: packages/health-codec/tests/intellivue-final.test.mjs
   - Implementation: packages/health-codec/scripts/check-intellivue-final-audit.mjs
   - Implementation: packages/health-codec-node/src/server/device-worker.mjs
@@ -2376,8 +2376,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/intellivue-final-http-proof.mjs
   - Implementation: packages/health-codec-node/tests/intellivue-final-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-intellivue-final.mjs
-  - Implementation: packages/health-codec/DATEX.md
-  - Implementation: packages/health-codec/datex-step1-audit.json
+  - Implementation: packages/health-codec/docs/clinical/DATEX.md
+  - Implementation: packages/health-codec/evidence/audits/datex-step1-audit.json
   - Implementation: packages/health-codec/src/clinical/datex.ts
   - Implementation: packages/health-codec/src/integrations/ge-datex/types.ts
   - Implementation: packages/health-codec/src/integrations/ge-datex/validation.ts
@@ -2395,8 +2395,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-datex-browser.mjs
   - Implementation: packages/health-codec/scripts/check-datex-package.mjs
   - Implementation: packages/health-codec/scripts/check-datex-audit.mjs
-  - Implementation: packages/health-codec/DATEX-COMMON.md
-  - Implementation: packages/health-codec/datex-step2-audit.json
+  - Implementation: packages/health-codec/docs/clinical/DATEX-COMMON.md
+  - Implementation: packages/health-codec/evidence/audits/datex-step2-audit.json
   - Implementation: packages/health-codec/src/integrations/ge-datex/physiology-types.ts
   - Implementation: packages/health-codec/src/integrations/ge-datex/physiology-fields.ts
   - Implementation: packages/health-codec/src/integrations/ge-datex/physiology.ts
@@ -2419,8 +2419,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/datex-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-datex.mjs
   - Implementation: packages/health-codec-node/scripts/check-datex-browser.mjs
-  - Implementation: packages/health-codec/DATEX-CONTROL.md
-  - Implementation: packages/health-codec/datex-step3-control-audit.json
+  - Implementation: packages/health-codec/docs/clinical/DATEX-CONTROL.md
+  - Implementation: packages/health-codec/evidence/audits/datex-step3-control-audit.json
   - Implementation: packages/health-codec/src/integrations/ge-datex/control-types.ts
   - Implementation: packages/health-codec/src/integrations/ge-datex/commands.ts
   - Implementation: packages/health-codec/tests/datex-control.test.mjs
@@ -2431,8 +2431,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-datex-control-browser.mjs
   - Implementation: packages/health-codec/scripts/check-datex-control-package.mjs
   - Implementation: packages/health-codec/scripts/check-datex-control-audit.mjs
-  - Implementation: packages/health-codec/DATEX-ACTIVE.md
-  - Implementation: packages/health-codec/datex-step3-active-audit.json
+  - Implementation: packages/health-codec/docs/clinical/DATEX-ACTIVE.md
+  - Implementation: packages/health-codec/evidence/audits/datex-step3-active-audit.json
   - Implementation: packages/health-codec/src/integrations/ge-datex/active-types.ts
   - Implementation: packages/health-codec/src/integrations/ge-datex/active.ts
   - Implementation: packages/health-codec/tests/api-pull.test.mjs
@@ -2450,8 +2450,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/datex-active-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-datex-active.mjs
   - Implementation: packages/health-codec-node/scripts/check-datex-active-browser.mjs
-  - Implementation: packages/health-codec/DATEX-AUDIT.md
-  - Implementation: packages/health-codec/datex-final-audit.json
+  - Implementation: packages/health-codec/docs/clinical/DATEX-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/datex-final-audit.json
   - Implementation: packages/health-codec/tests/datex-final.test.mjs
   - Implementation: packages/health-codec/tests/datex-final-browser-proof.mjs
   - Implementation: packages/health-codec/tests/datex-final-proof.mjs
@@ -2463,14 +2463,14 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/datex-final-proof.mjs
   - Implementation: packages/health-codec-node/tests/datex-final-installed.mjs
   - Implementation: packages/health-codec-node/scripts/check-datex-final.mjs
-  - Implementation: packages/health-codec/DRAEGER.md
-  - Implementation: packages/health-codec/draeger-source-audit.json
+  - Implementation: packages/health-codec/docs/clinical/DRAEGER.md
+  - Implementation: packages/health-codec/evidence/audits/draeger-source-audit.json
   - Implementation: packages/health-codec/src/integrations/draeger-infinity/integration.json
   - Implementation: packages/health-codec/src/integrations/draeger-infinity/README.md
   - Implementation: packages/health-codec/assets/icons/draeger-infinity.svg
   - Implementation: packages/health-codec/scripts/check-draeger-audit.mjs
-  - Implementation: packages/health-codec/MINDRAY.md
-  - Implementation: packages/health-codec/mindray-source-audit.json
+  - Implementation: packages/health-codec/docs/clinical/MINDRAY.md
+  - Implementation: packages/health-codec/evidence/audits/mindray-source-audit.json
   - Implementation: packages/health-codec/src/integrations/mindray/integration.json
   - Implementation: packages/health-codec/src/integrations/mindray/README.md
   - Implementation: packages/health-codec/assets/icons/mindray.svg
@@ -2519,8 +2519,8 @@ Implementation completion requires:
   - Evidence: a-series-authorized-ethernet-common-feed. Priority9 A-Series DSP03.03.00: step1/3 and2a/b complete;step2c Ethernet/common feed implemented,source-owned raw serial feed pending. One canonical pull-device cursor,getEvents/getRespiration/getPressure/getWeight,explicit EOF,no skipped alert-only reports,quality/units/clocks/raw identity preserved. Existing HL7 TCP/verified TLS connect/adopt with typed native .api,prevalidated matching budgets,original bounded close receipts and no automatic ACK. Awaited callback backpressure,local type hints,real TCP/mutual TLS/adoption/cancel/EOF and worker HTTP proofs.10new core+9new Node plus196related=215focused checks.159folders/220inert core imports/270factory bindings;no SDK/backend installed or physical/site acceptance claim.
   - Evidence: a-series-source-owned-raw-serial-feed. Priority9 A-Series DSP03.03.00 selected software baseline2/3 complete. Step2c now includes source-owned read-only raw serial CRC feed/common events on the canonical byte-session owner,alongside Ethernet native/common metrics. Candidate boundary slicing reuses the existing MLLP/CRC validator,stops at one requested frame and keeps successor bytes in the existing bounded chunk;no successor CRC decode,queue,synthetic EOF,measurement inference or writes. Frozen host attribution,receipt clock,packet index,native port hints and original close reports retained. Setup/read/idle abort,partial accounting,buffer release,late-I/O quarantine and cross-integration port leases tested. Shared startup failures now retain non-enumerable own close receipts.19new+64shared regressions+215related=298focused checks,strict hints,browser worker/core-only install;159folders/220inert imports/271factories. Final model/resource/lifecycle audit is step3;physical/site acceptance remains priority1,last.
   - Evidence: a-series-selected-final-audit. Priority9 selected Mindray A-Series DSP03.03.00 software baseline3/3 complete. Pinned source/model boundaries,typed R01/R40/native catalog,source-owned opaque raw serial/common events and Ethernet common metrics are audited. Final fixes bound the entire Node socket/cursor/read cleanup,interrupt uncooperative wrapper reads,close idle feeds from either lifecycle signal,and retain exact native receipt evidence inside immutable owned reports;late cleanup never revises forced snapshots. Inert outer controls and caller-signal preservation tested.65,537-record serial window retains ordering,host-clock reversals and bounded storage;both report types traverse worker HTTP.307focused checks,strict core/Node hints,independent CRC/catalog references,actual browser worker,protocol-isolated bundles and core-only/core+Node offline installs pass.159folders/220inert imports/271factories;zero SDK backends. This selected software completion does not imply all-model,physical/site,current firmware,optimized serial semantic or clinical alarm-delivery acceptance. Priority9 advances to laboratory analyzers;physical acceptance stays priority1,last.
-  - Implementation: packages/health-codec/MINDRAY-A-SERIES.md
-  - Implementation: packages/health-codec/mindray-a-series-step1-audit.json
+  - Implementation: packages/health-codec/docs/clinical/MINDRAY-A-SERIES.md
+  - Implementation: packages/health-codec/evidence/audits/mindray-a-series-step1-audit.json
   - Implementation: packages/health-codec/src/integrations/mindray-a-series/integration.json
   - Implementation: packages/health-codec/src/integrations/mindray-a-series/README.md
   - Implementation: packages/health-codec/src/integrations/mindray-a-series/types.ts
@@ -2540,7 +2540,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/ihe-pcd/numeric.ts
   - Implementation: packages/health-codec/tests/fixtures/a-series.mjs
   - Implementation: packages/health-codec/tests/mindray-a-series-observations.test.mjs
-  - Implementation: packages/health-codec/mindray-a-series-observations-audit.json
+  - Implementation: packages/health-codec/evidence/audits/mindray-a-series-observations-audit.json
   - Implementation: packages/health-codec/scripts/check-a-series-observations-audit.mjs
   - Implementation: packages/health-codec/src/integrations/mindray-a-series/message.ts
   - Implementation: packages/health-codec/src/integrations/mindray-a-series/alerts.ts
@@ -2551,12 +2551,12 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/reference-a-series-catalog.py
   - Implementation: packages/health-codec/scripts/check-a-series-catalog-reference.mjs
   - Implementation: packages/health-codec/scripts/check-a-series-alerts-audit.mjs
-  - Implementation: packages/health-codec/mindray-a-series-alerts-audit.json
+  - Implementation: packages/health-codec/evidence/audits/mindray-a-series-alerts-audit.json
   - Implementation: packages/health-codec/src/integrations/mindray-a-series/feed-types.ts
   - Implementation: packages/health-codec/src/integrations/mindray-a-series/select.ts
   - Implementation: packages/health-codec/src/integrations/mindray-a-series/device.ts
   - Implementation: packages/health-codec/tests/mindray-a-series-device.test.mjs
-  - Implementation: packages/health-codec/mindray-a-series-feed-audit.json
+  - Implementation: packages/health-codec/evidence/audits/mindray-a-series-feed-audit.json
   - Implementation: packages/health-codec/scripts/check-a-series-feed-audit.mjs
   - Implementation: packages/health-codec-node/src/mindray-a-series.mjs
   - Implementation: packages/health-codec-node/src/mindray-a-series.d.ts
@@ -2569,10 +2569,10 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/local/byte-session.ts
   - Implementation: packages/health-codec/tests/mindray-a-series-serial-feed.test.mjs
   - Implementation: packages/health-codec/scripts/check-a-series-serial-feed-audit.mjs
-  - Implementation: packages/health-codec/mindray-a-series-serial-feed-audit.json
+  - Implementation: packages/health-codec/evidence/audits/mindray-a-series-serial-feed-audit.json
   - Implementation: packages/health-codec/scripts/check-a-series-final-audit.mjs
   - Implementation: packages/health-codec/scripts/check-a-series-final-bundle.mjs
-  - Implementation: packages/health-codec/mindray-a-series-final-audit.json
+  - Implementation: packages/health-codec/evidence/audits/mindray-a-series-final-audit.json
   - Implementation: packages/health-codec/tests/mindray-a-series-final.test.mjs
   - Implementation: packages/health-codec-node/tests/mindray-a-series-final.test.mjs
   - Implementation: packages/health-codec-node/tests/mindray-a-series-serial-http.test.mjs
@@ -2595,8 +2595,8 @@ Implementation completion requires:
   - Evidence: [cn903-source-and-typed-application-codec](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1178778). Priority9/analyzers:selected CN9.03 analyzer-to-host application codec step1/3 complete. Four explicit model labels,130named fields/11variants and flat native result/CAL/plain-LOT/repeated-QC views use the canonical bounded ASTM parser without CS-model or transport/backend imports. Raw padding,masks,large immuno count/concentration,unknown records,extra fields and native clocks remain unedited.16new+117focused core regressions,strict model/output hints,128independent Python byte vectors/44122exact bytes/all128high ISO octets/256QCcontrols,actual browser worker and fresh offline core-only install pass. No live common/native feed,host orders,clinical interpretation or firmware/region/physical acceptance claim. CN-specific references/feed are step2;final audit step3. Physical acceptance remains priority1,last.
   - Evidence: cn903-native-common-feed-and-result-references. Priority9/analyzers:selected CN9.03 software2/3 complete:source/typed codec plus owned native/common serial and accepted plain TCP IPU-client feed. One canonical ASTM report cursor,getEvents/stream/disconnect,concrete native port/socket hints,pinned model/source/setup cancellation and awaited host ACK policy. Frozen advisory views cover20platelet evaluations,146default code/name pairs (134coagulation/12model-gated immuno),3MDA,7image,4mixing references and native I/D points;raw values/units/masks/clocks/unknowns remain unchanged.147core+26Node=173focused checks,strict core/socket types,90coordinate-checked source rows/20evaluation units plus56visually transcribed rows,actual browser worker,Web Serial simulation,stop-and-wait accepted TCP/worker HTTP and offline core-only/core+Node installs pass. No optional SDK/runtime dependencies. Final model/resource/long-window audit is next;physical/site acceptance stays priority1,last.
   - Evidence: cn903-selected-final-model-resource-audit. Priority9/analyzers:selected CN9.03 receive-only software3/3 complete. Typed130field/four-model native/common serial and accepted TCP workflow,146default assay references/20platelet evaluations and native CAL/LOT/repeated-QC/MDA/mixing/image views retain raw values,units,unknowns and source clocks. Final fixes reject silently ignored inherited startup cancellation and derive demo source labels from the selected model.8,193reports/98,316frames/482host reads preserve ordering,clock reversals and host event index114,700 with135-byte wire/128-byte record scratch and zero after close. Returned-frame mutation cannot corrupt the next report;late acceptance cannot ACK after closure;forced receipts remain immutable.152core+29Node=181focused checks,strict hints,source/byte references,browser worker,listener failed-bind/abort/rebind,worker HTTP and fresh offline core-only/core+Node installs pass. No optional SDKs,physical/site/all-model/current-firmware or clinical acceptance claim. Selected laboratory-analyzer model groups are complete;priority9 advances to ultrasound exporters,Open-LIFU observational source audit first. Physical/account acceptance stays priority1,last.
-  - Implementation: packages/health-codec/SYSMEX-CS2500.md
-  - Implementation: packages/health-codec/sysmex-cs2500-audit.json
+  - Implementation: packages/health-codec/docs/clinical/SYSMEX-CS2500.md
+  - Implementation: packages/health-codec/evidence/audits/sysmex-cs2500-audit.json
   - Implementation: packages/health-codec/src/clinical/sysmex-cs2500.ts
   - Implementation: packages/health-codec/src/integrations/sysmex-cs2500/integration.json
   - Implementation: packages/health-codec/src/integrations/sysmex-cs2500/fields.json
@@ -2607,7 +2607,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-sysmex-cs2500.mjs
   - Implementation: packages/health-codec/src/integrations/sysmex-cs2500/client.ts
   - Implementation: packages/health-codec/src/integrations/sysmex-cs2500/device.ts
-  - Implementation: packages/health-codec/sysmex-cs2500-feed-audit.json
+  - Implementation: packages/health-codec/evidence/audits/sysmex-cs2500-feed-audit.json
   - Implementation: packages/health-codec/tests/sysmex-cs2500-device.test.mjs
   - Implementation: packages/health-codec/scripts/check-sysmex-cs2500-feed.mjs
   - Implementation: packages/health-codec-node/src/transports/network/tcp-port.mjs
@@ -2617,12 +2617,12 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/sysmex-cs2500-server.test.mjs
   - Implementation: packages/health-codec-node/tests/sysmex-cs2500-types.ts
   - Implementation: packages/health-codec-node/scripts/check-cs2500-package.mjs
-  - Implementation: packages/health-codec/sysmex-cs2500-final-audit.json
+  - Implementation: packages/health-codec/evidence/audits/sysmex-cs2500-final-audit.json
   - Implementation: packages/health-codec/scripts/check-sysmex-cs2500-final.mjs
   - Implementation: packages/health-codec/tests/sysmex-cs2500-final.test.mjs
   - Implementation: packages/health-codec-node/tests/sysmex-cs2500-final.test.mjs
-  - Implementation: packages/health-codec/SYSMEX-CS2500-OUS.md
-  - Implementation: packages/health-codec/sysmex-cs2500-ous-audit.json
+  - Implementation: packages/health-codec/docs/clinical/SYSMEX-CS2500-OUS.md
+  - Implementation: packages/health-codec/evidence/audits/sysmex-cs2500-ous-audit.json
   - Implementation: packages/health-codec/src/integrations/sysmex-cs2500/profiles.ts
   - Implementation: packages/health-codec/src/integrations/sysmex-cs2500/profiles/ous302.json
   - Implementation: packages/health-codec/src/integrations/sysmex-cs2500/platelets.ts
@@ -2636,8 +2636,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/tests/fixtures/cs2500-ous.mjs
   - Implementation: packages/health-codec/tests/sysmex-cs2500-proof.mjs
   - Implementation: packages/health-codec-node/tests/sysmex-cs2500-server-fixture.mjs
-  - Implementation: packages/health-codec/SYSMEX-CN.md
-  - Implementation: packages/health-codec/sysmex-cn-audit.json
+  - Implementation: packages/health-codec/docs/clinical/SYSMEX-CN.md
+  - Implementation: packages/health-codec/evidence/audits/sysmex-cn-audit.json
   - Implementation: packages/health-codec/src/clinical/sysmex-cn.ts
   - Implementation: packages/health-codec/src/integrations/sysmex-cn/README.md
   - Implementation: packages/health-codec/src/integrations/sysmex-cn/integration.json
@@ -2658,8 +2658,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/tests/fixtures/sysmex-cn.mjs
   - Implementation: packages/health-codec/tests/sysmex-cn-proof.mjs
   - Implementation: packages/health-codec/tests/sysmex-cn-installed.mjs
-  - Implementation: packages/health-codec/SYSMEX-CN-FEED.md
-  - Implementation: packages/health-codec/sysmex-cn-feed-audit.json
+  - Implementation: packages/health-codec/docs/clinical/SYSMEX-CN-FEED.md
+  - Implementation: packages/health-codec/evidence/audits/sysmex-cn-feed-audit.json
   - Implementation: packages/health-codec/src/integrations/sysmex-cn/client.ts
   - Implementation: packages/health-codec/src/integrations/sysmex-cn/device.ts
   - Implementation: packages/health-codec/src/integrations/sysmex-cn/views.ts
@@ -2677,8 +2677,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/sysmex-cn-server-fixture.mjs
   - Implementation: packages/health-codec-node/tests/sysmex-cn-types.ts
   - Implementation: packages/health-codec-node/tests/sysmex-cn-installed.mjs
-  - Implementation: packages/health-codec/SYSMEX-CN-AUDIT.md
-  - Implementation: packages/health-codec/sysmex-cn-final-audit.json
+  - Implementation: packages/health-codec/docs/clinical/SYSMEX-CN-AUDIT.md
+  - Implementation: packages/health-codec/evidence/audits/sysmex-cn-final-audit.json
   - Implementation: packages/health-codec/scripts/check-sysmex-cn-final.mjs
   - Implementation: packages/health-codec/tests/sysmex-cn-final.test.mjs
   - Implementation: packages/health-codec-node/tests/sysmex-cn-final.test.mjs
@@ -2706,8 +2706,8 @@ Implementation completion requires:
   - Evidence: [interson-passive-native-rf](https://github.com/KitwareMedical/IntersonArraySDKCxx/tree/9440a508b07212b06eae0f6de0b7468bd0418b2b). Priority9 / ultrasound / Interson:step1/3 source/access audit and passive native RF callback codec complete.38 normalized primary text snapshots from three pinned PLUS/Kitware repositories distinguish old SeeMore,SDK1 and Simpli Array SDK2. Independent browser-native explicit SeeMore241x2048 and Array127x2048 signed16 callback decode preserves all raw words/bytes,source-specific literal shapes and native counts with one result allocation on little-endian hosts. Array wrapper signed16 versus PLUS uint8 RF import and B-mode interpretation differences are recorded;no truncation,clock,calibration or USB ABI is inferred.8focused checks,strict hints,all65536 signed16 patterns and753664 independent stdlib fixture values pass. Actual browser module-worker,offline core-only install and2083-byte selected profile bundle pass with no vendor backend/other profiles. Direct USB/managed SDK acquisition remains unimplemented and separately version/driver/ownership gated. Step2 is common/source receive workflow;step3 final resource/clock/package audit. Priority1 physical acceptance remains last.
   - Evidence: [interson-owned-source-gateway](https://github.com/KitwareMedical/IntersonArraySDKCxx/tree/9440a508b07212b06eae0f6de0b7468bd0418b2b/openigtlink). Priority9 / ultrasound / Interson:step2/3 complete. Familiar typed start/getImaging/getEvents/getProfile/finite streams wrap explicit SDK1/Array RF sources with full concrete native tools and no prefetch/history. One canonical structural input owner is shared with file-specific error policies for deadlines,abort,one-reader leases,late-open cleanup and acknowledged/forced receipts;upstream unconfirmed cleanup survives sanitized setup failure. Bounded native DTO snapshots preserve bigint/NaN/undefined/native fields and aliased full backing buffers without acquisition-clock guesses. Optional Node receive-only OpenIGTLink source/common factory pins IP/port/IMAGE-name/format,requires full single-component INT16 RF and normalizes big-endian pixels while preserving original wire/endian/metadata/clocks;other messages remain events. No SDK/PLUS install,discovery,reconnect or controls.16 new core-source+8 actual TCP checks and96 affected file/pull/RF/protocol regressions pass,alongside strict hints,browser worker,authenticated acquisition-worker HTTP with actual TCP and isolated offline core-only/core+Node installs. Selected common source bundle28826bytes;decoder-only remains2083bytes,without other profiles/backends. Direct USB/.NET vendor acquisition and current model/firmware/physical gates remain explicit;step3 is final resource/clock/package/gateway audit,priority1 stays last.
   - Evidence: [interson-final-resource-clock-gateway-audit](https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/openigtlink/IntersonArrayServerRF.cxx). Priority9 / ultrasound / Interson:selected RF/source/gateway scope and final audit3/3 complete;overall partial/access-gated. Exact SDK1/Array signed16 callback decode,typed common imaging/events/profile,concrete source .api tools and optional host-pinned receive-only OpenIGTLink preserve native RF,full wire/endian/metadata/geometry/clocks. Canonical owned lifecycle fences late reads/openers and uncertain restarts;low-level simultaneous reads now reject busy without closing the active owner,and per-read abort listeners cannot cancel later reads. No wrapper history,prefetch,automatic polling,control writes or SDK installation.122 focused/affected checks and independent stdlib header-v2 actual TCP fixtures pass:753664 signed samples,22 native metadata entries,duplicate/opaque values,full unsigned64 clocks,raw hashes and geometry remain exact. Strict hints,browser worker,authenticated worker HTTP and isolated core-only/core+Node installs pass;28826-byte common/2083-byte decoder-only selections force no other device/backend. Direct USB/.NET/native SDK,current firmware/model and physical acceptance remain explicit gates. All five feasible selected ultrasound scopes are audited;12 other named systems require vendor/site contracts. Priority9 remains partial_gated and the queue advances to priority10/RingConn;physical/accounts stay priority1,last.
-  - Implementation: packages/health-codec/INTERSON.md
-  - Implementation: packages/health-codec/interson-step1-audit.json
+  - Implementation: packages/health-codec/docs/imaging/INTERSON.md
+  - Implementation: packages/health-codec/evidence/audits/interson-step1-audit.json
   - Implementation: packages/health-codec/src/local/interson.ts
   - Implementation: packages/health-codec/src/integrations/interson/types.ts
   - Implementation: packages/health-codec/src/integrations/interson/rf.ts
@@ -2725,8 +2725,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-interson-installed.mjs
   - Implementation: packages/health-codec/scripts/check-interson-bundle.mjs
   - Implementation: packages/health-codec/scripts/check-interson.mjs
-  - Implementation: packages/health-codec/INTERSON-SOURCE.md
-  - Implementation: packages/health-codec/interson-step2-audit.json
+  - Implementation: packages/health-codec/docs/imaging/INTERSON-SOURCE.md
+  - Implementation: packages/health-codec/evidence/audits/interson-step2-audit.json
   - Implementation: packages/health-codec/src/integrations/interson/source-types.ts
   - Implementation: packages/health-codec/src/integrations/interson/source-value.ts
   - Implementation: packages/health-codec/src/integrations/interson/source.ts
@@ -2760,7 +2760,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/scripts/check-interson-installed.mjs
   - Implementation: packages/health-codec-node/examples/interson-devices.mjs
   - Implementation: packages/health-codec-node/examples/interson-server.mjs
-  - Implementation: packages/health-codec/interson-final-audit.json
+  - Implementation: packages/health-codec/evidence/audits/interson-final-audit.json
   - Implementation: packages/health-codec/scripts/check-interson-final.mjs
   - Implementation: packages/health-codec/scripts/assert-priority-reached.mjs
   - Implementation: packages/health-codec/scripts/reference-interson-gateway.py
@@ -2783,8 +2783,8 @@ Implementation completion requires:
   - Evidence: [Authorized platform sharing/access/portability;not a published versioned CSV schema or developer API.](https://ringconn.com/pages/ringconn-app-privacy-policy). Exact selected route only;physical acceptance remains deferred.
   - Evidence: [Feature gate and read permission;optional baseline,delta samples and measurement location are not core body temperature.](https://developer.android.com/health-and-fitness/health-connect/features/skin-temperature). Exact selected route only;physical acceptance remains deferred.
   - Evidence: [Exact native record shape;compiled against installed connect-client1.1.0.](https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/SkinTemperatureRecord). Exact selected route only;physical acceptance remains deferred.
-  - Implementation: packages/health-codec/RINGCONN.md
-  - Implementation: packages/health-codec/ringconn-audit.json
+  - Implementation: packages/health-codec/docs/wearables/RINGCONN.md
+  - Implementation: packages/health-codec/evidence/audits/ringconn-audit.json
   - Implementation: packages/health-codec/src/local/ringconn.ts
   - Implementation: packages/health-codec/src/integrations/ringconn/types.ts
   - Implementation: packages/health-codec/src/integrations/ringconn/device.ts
@@ -2809,7 +2809,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-native/android/src/main/java/org/healthcodec/nativebridge/HealthCodecHealthPlugin.kt
   - Implementation: packages/health-codec-native/android/src/androidTest/java/org/healthcodec/nativebridge/HealthConnectRecordsTest.kt
   - Implementation: packages/health-codec/src/api/health-store-profile.ts
-  - Implementation: packages/health-codec/circular-audit.json
+  - Implementation: packages/health-codec/evidence/audits/circular-audit.json
   - [x] Step1: **source-access-and-route-audit** — implemented.
   - [x] Step2: **compact-shared-store-setup-and-types** — implemented.
   - [x] Step3: **focused-validation-and-remaining-gates** — implemented.
@@ -2821,8 +2821,8 @@ Implementation completion requires:
   - Evidence: [2025-11-24 support article:API/SDK selected projects and Apple/Android syncing. Its dashboard roadmap is historical,not current availability.](https://circular.crisp.help/en/article/do-you-have-any-api-sdk-web-dashboard-integration-riqxgu/). Selected source-specific route only;no blanket model/backend acceptance.
   - Evidence: [27.61.5 sports-session export;28.44.0 intraday temperature/SpO2/respiration sharing;29.14.2 HRV sync fixes and Women's Health sharing. These do not publish native temperature IDs or an ECG/PPG export contract.](https://www.circular-ring.com/release-notes). Selected source-specific route only;no blanket model/backend acceptance.
   - Evidence: [Current official setup guide;physical model/runtime acceptance remains separate.](https://www.circular-ring.com/user-guide). Selected source-specific route only;no blanket model/backend acceptance.
-  - Implementation: packages/health-codec/CIRCULAR.md
-  - Implementation: packages/health-codec/circular-audit.json
+  - Implementation: packages/health-codec/docs/wearables/CIRCULAR.md
+  - Implementation: packages/health-codec/evidence/audits/circular-audit.json
   - Implementation: packages/health-codec/src/local/circular.ts
   - Implementation: packages/health-codec/src/integrations/circular/types.ts
   - Implementation: packages/health-codec/src/integrations/circular/device.ts
@@ -2857,8 +2857,8 @@ Implementation completion requires:
   - Evidence: [app-privacy](https://support.eviering.com/hc/en-us/articles/20369378690573-Privacy-Policy). Developer privacy link is present in the official app listing. The page could not be retrieved in this audit;no sharing/export entitlement or schema is inferred from the link. Observation:linked-by-developer;direct-fetch-failed
   - Evidence: [evie-med-label](https://accessgudid.nlm.nih.gov/devices/00850047602282). Government registry identifies one specific EvieMED Ring Size6 Silver kit,DI00850047602282 and catalog EvieMEDKit-6-SFP. Label metadata is not an SDK,wire contract,consumer-ring equivalence or current retail/service availability proof. Observation:page-reviewed
   - Evidence: [vendor-security](https://movanohealth.com/security/). Search-indexed primary copy discusses cloud storage/security and EvieMED firmware controls,not public authentication,polling,endpoints or BLE characteristics. Direct page fetch returned502 during this audit. Observation:search-indexed-primary-copy;direct-fetch-failed
-  - Implementation: packages/health-codec/EVIE.md
-  - Implementation: packages/health-codec/evie-audit.json
+  - Implementation: packages/health-codec/docs/wearables/EVIE.md
+  - Implementation: packages/health-codec/evidence/audits/evie-audit.json
   - Implementation: packages/health-codec/src/integrations/evie/source.json
   - Implementation: packages/health-codec/src/integrations/evie/integration.json
   - Implementation: packages/health-codec/src/integrations/evie/README.md
@@ -2892,9 +2892,9 @@ Implementation completion requires:
   - Evidence: [Actual enum is singular STEP_PER_MINUTE;guide pseudocode is not a second wire format.](https://developer.samsung.com/health/sensor/api-reference/com/samsung/android/service/health/tracking/data/DataType.html). Selected public software scope complete;direct SDK and physical acceptance remain distinct.
   - Evidence: [Original milliliter prediction and integral status/combined bit flags retained;zero/error is not converted to successful hydration/intake data.](https://developer.samsung.com/health/sensor/api-reference/com/samsung/android/service/health/tracking/data/ValueKey.SweatLossSet.html). Selected public software scope complete;direct SDK and physical acceptance remain distinct.
   - Evidence: [Sweat loss requires both motion recognition and applicable earlier/granular additional-health permission.](https://developer.samsung.com/health/sensor/guide/permission-request.html). Selected public software scope complete;direct SDK and physical acceptance remain distinct.
-  - Implementation: packages/health-codec/SAMSUNG-SOURCE.md
-  - Implementation: packages/health-codec/SAMSUNG-HISTORY.md
-  - Implementation: packages/health-codec/samsung-history-audit.json
+  - Implementation: packages/health-codec/docs/wearables/SAMSUNG-SOURCE.md
+  - Implementation: packages/health-codec/docs/wearables/SAMSUNG-HISTORY.md
+  - Implementation: packages/health-codec/evidence/audits/samsung-history-audit.json
   - Implementation: packages/health-codec/src/local/samsung.ts
   - Implementation: packages/health-codec/src/integrations/samsung/history.ts
   - Implementation: packages/health-codec/src/integrations/samsung/history-types.ts
@@ -2923,8 +2923,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-wear/core/src/main/java/org/healthcodec/wear/AndroidSensors.kt
   - Implementation: packages/health-codec-wear/core/src/main/AndroidManifest.xml
   - Implementation: packages/health-codec-wear/watch/src/main/java/org/healthcodec/wear/watch/WatchActivity.kt
-  - Implementation: packages/health-codec/SAMSUNG-LIVE.md
-  - Implementation: packages/health-codec/samsung-live-audit.json
+  - Implementation: packages/health-codec/docs/wearables/SAMSUNG-LIVE.md
+  - Implementation: packages/health-codec/evidence/audits/samsung-live-audit.json
   - Implementation: packages/health-codec/src/integrations/samsung/live-source.json
   - Implementation: packages/health-codec/tests/wear-lifecycle.test.mjs
   - Implementation: packages/health-codec/tests/wear.test.ts
@@ -2944,8 +2944,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/local/samsung-running.ts
   - Implementation: packages/health-codec-wear/core/src/main/java/org/healthcodec/wear/SamsungRunning.kt
   - Implementation: packages/health-codec-wear/android/src/main/java/org/healthcodec/wear/phone/HealthCodecWearPlugin.kt
-  - Implementation: packages/health-codec/SAMSUNG-RUNNING.md
-  - Implementation: packages/health-codec/samsung-final-audit.json
+  - Implementation: packages/health-codec/docs/wearables/SAMSUNG-RUNNING.md
+  - Implementation: packages/health-codec/evidence/audits/samsung-final-audit.json
   - Implementation: packages/health-codec/src/integrations/samsung/final-source.json
   - Implementation: packages/health-codec/tests/samsung-running.test.mjs
   - Implementation: packages/health-codec/tests/samsung-running-fixture.mjs
@@ -2997,9 +2997,9 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/local/bluetooth-heart-rate.ts
   - Implementation: packages/health-codec/src/local/heart-rate.ts
   - Implementation: packages/health-codec/src/transports/bluetooth/capacitor.ts
-  - Implementation: packages/health-codec/HELIO-STRAP.md
-  - Implementation: packages/health-codec/ZEPP.md
-  - Implementation: packages/health-codec/zepp-depth-step1-audit.json
+  - Implementation: packages/health-codec/docs/wearables/HELIO-STRAP.md
+  - Implementation: packages/health-codec/docs/wearables/ZEPP.md
+  - Implementation: packages/health-codec/evidence/audits/zepp-depth-step1-audit.json
   - Implementation: packages/health-codec/src/integrations/helio-strap/source.json
   - Implementation: packages/health-codec/src/integrations/helio-strap/integration.json
   - Implementation: packages/health-codec/src/integrations/helio-strap/README.md
@@ -3035,14 +3035,14 @@ Implementation completion requires:
   - Implementation: packages/health-codec-zepp/scripts/check-device-installed.mjs
   - Implementation: packages/health-codec/src/integrations/zepp/workflow-source.json
   - Implementation: packages/health-codec/src/integrations/zepp/integration.json
-  - Implementation: packages/health-codec/zepp-depth-step2-audit.json
+  - Implementation: packages/health-codec/evidence/audits/zepp-depth-step2-audit.json
   - Implementation: packages/health-codec/scripts/check-zepp-depth-step2.mjs
   - Implementation: packages/health-codec-zepp/app/page/privacy.js
   - Implementation: packages/health-codec-zepp/tests/watch-privacy.test.mjs
   - Implementation: packages/health-codec-zepp/tests/data-installed.mjs
-  - Implementation: packages/health-codec/ZEPP-MODELS.md
+  - Implementation: packages/health-codec/docs/wearables/ZEPP-MODELS.md
   - Implementation: packages/health-codec/src/integrations/zepp/final-source.json
-  - Implementation: packages/health-codec/zepp-final-audit.json
+  - Implementation: packages/health-codec/evidence/audits/zepp-final-audit.json
   - Implementation: packages/health-codec/scripts/check-zepp-final.mjs
   - [x] Step1: **source-and-helio-broadcast** — implemented.
   - [x] Step2: **watch-google-common-workflow** — implemented.
@@ -3097,8 +3097,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/api/native-health.ts
   - Implementation: packages/health-codec/src/local/health/client.ts
   - Implementation: packages/health-codec/src/local/health/types.ts
-  - Implementation: packages/health-codec/XIAOMI.md
-  - Implementation: packages/health-codec/xiaomi-step1-audit.json
+  - Implementation: packages/health-codec/docs/wearables/XIAOMI.md
+  - Implementation: packages/health-codec/evidence/audits/xiaomi-step1-audit.json
   - Implementation: packages/health-codec/src/integrations/xiaomi/source.json
   - Implementation: packages/health-codec/src/integrations/xiaomi/integration.json
   - Implementation: packages/health-codec/src/integrations/xiaomi/README.md
@@ -3123,8 +3123,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/api/callback.ts
   - Implementation: packages/health-codec/src/local/heart-rate.ts
   - Implementation: packages/health-codec/src/transports/bluetooth/capacitor.ts
-  - Implementation: packages/health-codec/XIAOMI-LOCAL.md
-  - Implementation: packages/health-codec/xiaomi-step2-audit.json
+  - Implementation: packages/health-codec/docs/wearables/XIAOMI-LOCAL.md
+  - Implementation: packages/health-codec/evidence/audits/xiaomi-step2-audit.json
   - Implementation: packages/health-codec/src/integrations/xiaomi/local-source.json
   - Implementation: packages/health-codec/src/integrations/wear-os/integration.json
   - Implementation: packages/health-codec/tests/xiaomi-heart-rate.test.mjs
@@ -3146,9 +3146,9 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/files/xml.ts
   - Implementation: packages/health-codec/src/files/binary.ts
   - Implementation: packages/health-codec/src/files/recording-worker.ts
-  - Implementation: packages/health-codec/TCX.md
-  - Implementation: packages/health-codec/XIAOMI-FINAL.md
-  - Implementation: packages/health-codec/xiaomi-final-audit.json
+  - Implementation: packages/health-codec/docs/files/TCX.md
+  - Implementation: packages/health-codec/docs/wearables/XIAOMI-FINAL.md
+  - Implementation: packages/health-codec/evidence/audits/xiaomi-final-audit.json
   - Implementation: packages/health-codec/src/integrations/tcx/source.json
   - Implementation: packages/health-codec/src/integrations/tcx/integration.json
   - Implementation: packages/health-codec/src/integrations/tcx/README.md
@@ -3240,8 +3240,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/honor/source.json
   - Implementation: packages/health-codec/src/integrations/honor/README.md
   - Implementation: packages/health-codec/src/cloud/honor.ts
-  - Implementation: packages/health-codec/HONOR.md
-  - Implementation: packages/health-codec/honor-step1-audit.json
+  - Implementation: packages/health-codec/docs/wearables/HONOR.md
+  - Implementation: packages/health-codec/evidence/audits/honor-step1-audit.json
   - Implementation: packages/health-codec/tests/honor.test.mjs
   - Implementation: packages/health-codec/tests/consumer-honor.ts
   - Implementation: packages/health-codec/tests/honor-proof.mjs
@@ -3255,8 +3255,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/honor/account-source.json
   - Implementation: packages/health-codec/src/cloud/honor-account.ts
   - Implementation: packages/health-codec/src/cloud/engine.ts
-  - Implementation: packages/health-codec/HONOR-ACCOUNT.md
-  - Implementation: packages/health-codec/honor-step2-audit.json
+  - Implementation: packages/health-codec/docs/wearables/HONOR-ACCOUNT.md
+  - Implementation: packages/health-codec/evidence/audits/honor-step2-audit.json
   - Implementation: packages/health-codec/tests/honor-account.test.mjs
   - Implementation: packages/health-codec/tests/consumer-honor-account.ts
   - Implementation: packages/health-codec/tests/honor-account-proof.mjs
@@ -3266,8 +3266,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-honor-account-installed.mjs
   - Implementation: packages/health-codec/scripts/check-honor-account-bundle.mjs
   - Implementation: packages/health-codec/src/integrations/honor/cloud/records.ts
-  - Implementation: packages/health-codec/HONOR-FINAL.md
-  - Implementation: packages/health-codec/honor-final-audit.json
+  - Implementation: packages/health-codec/docs/wearables/HONOR-FINAL.md
+  - Implementation: packages/health-codec/evidence/audits/honor-final-audit.json
   - Implementation: packages/health-codec/src/integrations/honor/final-source.json
   - Implementation: packages/health-codec/tests/honor-records.test.mjs
   - Implementation: packages/health-codec/tests/consumer-honor-records.ts
@@ -3315,8 +3315,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/oneplus/README.md
   - Implementation: packages/health-codec/src/integrations/oneplus/source.json
   - Implementation: packages/health-codec/src/local/oneplus.ts
-  - Implementation: packages/health-codec/ONEPLUS.md
-  - Implementation: packages/health-codec/oneplus-audit.json
+  - Implementation: packages/health-codec/docs/wearables/ONEPLUS.md
+  - Implementation: packages/health-codec/evidence/audits/oneplus-audit.json
   - Implementation: packages/health-codec/tests/oneplus.test.mjs
   - Implementation: packages/health-codec/tests/oneplus-fixture.mjs
   - Implementation: packages/health-codec/tests/consumer-oneplus.ts
@@ -3370,8 +3370,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/oppo/README.md
   - Implementation: packages/health-codec/src/integrations/oppo/source.json
   - Implementation: packages/health-codec/src/local/oppo.ts
-  - Implementation: packages/health-codec/OPPO.md
-  - Implementation: packages/health-codec/oppo-audit.json
+  - Implementation: packages/health-codec/docs/wearables/OPPO.md
+  - Implementation: packages/health-codec/evidence/audits/oppo-audit.json
   - Implementation: packages/health-codec/tests/oppo.test.mjs
   - Implementation: packages/health-codec/tests/oppo-fixture.mjs
   - Implementation: packages/health-codec/tests/consumer-oppo.ts
@@ -3422,8 +3422,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/aranet/source.json
   - Implementation: packages/health-codec/src/integrations/aranet/NOTICE
   - Implementation: packages/health-codec/src/local/aranet.ts
-  - Implementation: packages/health-codec/ARANET.md
-  - Implementation: packages/health-codec/aranet-audit.json
+  - Implementation: packages/health-codec/docs/environment/ARANET.md
+  - Implementation: packages/health-codec/evidence/audits/aranet-audit.json
   - Implementation: packages/health-codec/tests/aranet.test.mjs
   - Implementation: packages/health-codec/tests/aranet-fixture.mjs
   - Implementation: packages/health-codec/tests/consumer-aranet.ts
@@ -3435,7 +3435,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-aranet-installed.mjs
   - Implementation: packages/health-codec/scripts/check-aranet-bundle.mjs
   - Implementation: packages/health-codec-node/tests/aranet-server-fixture.mjs
-  - Implementation: packages/health-codec/aranet-current-audit.json
+  - Implementation: packages/health-codec/evidence/audits/aranet-current-audit.json
   - Implementation: packages/health-codec/src/integrations/aranet/quantity.ts
   - Implementation: packages/health-codec/src/integrations/aranet/history-types.ts
   - Implementation: packages/health-codec/src/integrations/aranet/history.ts
@@ -3444,7 +3444,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/tests/aranet-advertisement.test.mjs
   - Implementation: packages/health-codec/tests/aranet-history-fixture.mjs
   - Implementation: packages/health-codec/tests/aranet-history-proof.mjs
-  - Implementation: packages/health-codec/aranet-history-audit.json
+  - Implementation: packages/health-codec/evidence/audits/aranet-history-audit.json
   - Implementation: packages/health-codec/src/integrations/aranet/notification-history.ts
   - Implementation: packages/health-codec/src/integrations/aranet/settings.ts
   - Implementation: packages/health-codec/tests/aranet-notification.test.mjs
@@ -3513,8 +3513,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/airthings/source.json
   - Implementation: packages/health-codec/src/integrations/airthings/NOTICE
   - Implementation: packages/health-codec/src/local/airthings.ts
-  - Implementation: packages/health-codec/AIRTHINGS.md
-  - Implementation: packages/health-codec/airthings-audit.json
+  - Implementation: packages/health-codec/docs/environment/AIRTHINGS.md
+  - Implementation: packages/health-codec/evidence/audits/airthings-audit.json
   - Implementation: packages/health-codec/tests/airthings.test.mjs
   - Implementation: packages/health-codec/tests/airthings-fixture.mjs
   - Implementation: packages/health-codec/tests/consumer-airthings.ts
@@ -3536,7 +3536,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/airthings/atom-client.ts
   - Implementation: packages/health-codec/src/integrations/airthings/atom-device.ts
   - Implementation: packages/health-codec/src/local/airthings/atom.ts
-  - Implementation: packages/health-codec/airthings-wave-audit.json
+  - Implementation: packages/health-codec/evidence/audits/airthings-wave-audit.json
   - Implementation: packages/health-codec/tests/airthings-local.test.mjs
   - Implementation: packages/health-codec/tests/airthings-local-fixture.mjs
   - Implementation: packages/health-codec/tests/airthings-local-proof.mjs
@@ -3564,9 +3564,9 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/cloud/types.ts
   - Implementation: packages/health-codec/src/integrations/airthings/cloud/source.json
   - Implementation: packages/health-codec/src/integrations/airthings/cloud/business-contract.json
-  - Implementation: packages/health-codec/AIRTHINGS-CLOUD.md
-  - Implementation: packages/health-codec/airthings-local-audit.json
-  - Implementation: packages/health-codec/cloud-renewal-audit.json
+  - Implementation: packages/health-codec/docs/environment/AIRTHINGS-CLOUD.md
+  - Implementation: packages/health-codec/evidence/audits/airthings-local-audit.json
+  - Implementation: packages/health-codec/evidence/audits/cloud-renewal-audit.json
   - Implementation: packages/health-codec/tests/airthings-cloud.test.mjs
   - Implementation: packages/health-codec/tests/airthings-cloud-engine.test.mjs
   - Implementation: packages/health-codec/tests/airthings-cloud-fixture.mjs
@@ -3587,8 +3587,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/airthings/cloud/push-source.json
   - Implementation: packages/health-codec/src/integrations/airthings/final-source.json
   - Implementation: packages/health-codec/assets/icons/mqtt.svg
-  - Implementation: packages/health-codec/AIRTHINGS-PUSH.md
-  - Implementation: packages/health-codec/airthings-rest-audit.json
+  - Implementation: packages/health-codec/docs/environment/AIRTHINGS-PUSH.md
+  - Implementation: packages/health-codec/evidence/audits/airthings-rest-audit.json
   - Implementation: packages/health-codec/tests/airthings-push.test.mjs
   - Implementation: packages/health-codec/tests/airthings-push-engine.test.mjs
   - Implementation: packages/health-codec/tests/airthings-push-fixture.mjs
@@ -3627,7 +3627,7 @@ Implementation completion requires:
   - Evidence: [official-native-websocket-contract](https://contributors.home-assistant.io/core/internals/websocket-api/). Step1/3 selected typed current/live route implemented;REST history/logbook/final review remain.
   - Evidence: [native-rest-history-logbook-auth](https://contributors.home-assistant.io/core/internals/rest-api/). Step2/3 selected optional HTTP route implemented;final permission/source/identity/deployment review remains. Native history/logbook permission differences explicit.
   - Evidence: [final-native-source-permission-deployment-review](https://contributors.home-assistant.io/core/internals/permissions/). Selected read baseline3/3 implemented;native permissions differ by route and host identity/disclosure responsibilities are explicit.68 focused checks and final optional-backend proofs;real HA/accounts/devices priority1,last.
-  - Implementation: packages/health-codec/HOME-ASSISTANT.md
+  - Implementation: packages/health-codec/docs/environment/HOME-ASSISTANT.md
   - Implementation: packages/health-codec/src/local/home-assistant.ts
   - Implementation: packages/health-codec/src/integrations/home-assistant/integration.json
   - Implementation: packages/health-codec/src/integrations/home-assistant/source.json
@@ -3635,14 +3635,14 @@ Implementation completion requires:
   - Implementation: packages/health-codec/tests/consumer-home-assistant.ts
   - Implementation: packages/health-codec/scripts/check-home-assistant-socket.mjs
   - Implementation: packages/health-codec/scripts/check-home-assistant-http.mjs
-  - Implementation: packages/health-codec/HOME-ASSISTANT-REST.md
+  - Implementation: packages/health-codec/docs/environment/HOME-ASSISTANT-REST.md
   - Implementation: packages/health-codec/src/local/home-assistant/rest.ts
   - Implementation: packages/health-codec/src/integrations/home-assistant/rest-source.json
   - Implementation: packages/health-codec/tests/home-assistant-rest.test.mjs
   - Implementation: packages/health-codec/tests/consumer-home-assistant-rest.ts
   - Implementation: packages/health-codec/scripts/check-home-assistant-rest-network.mjs
   - Implementation: packages/health-codec/scripts/check-home-assistant-rest-http.mjs
-  - Implementation: packages/health-codec/HOME-ASSISTANT-FINAL.md
+  - Implementation: packages/health-codec/docs/environment/HOME-ASSISTANT-FINAL.md
   - Implementation: packages/health-codec/src/integrations/home-assistant/final-source.json
   - Implementation: packages/health-codec/tests/home-assistant-final.test.mjs
   - Implementation: packages/health-codec/tests/consumer-home-assistant-final.ts
@@ -3660,7 +3660,7 @@ Implementation completion requires:
   - Evidence: [official-current-web-and-sse-protocol](https://esphome.io/web-api/). Pinned2026.10.1 current entity shapes and SSE config/state/ping/sorting/log behavior implemented;native TCP/Noise and final review remain.
   - Evidence: [native-wire-protobuf](https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/api/api.proto). Step3a wire codec complete;native authenticated transport/device workflow remains in progress.
   - Evidence: [Final pinned source/model/permission/setup/backend review](https://github.com/esphome/esphome/tree/2026.10.1/esphome/components/api). 393 cumulative checks,58 affected tests rerun,strict installed types and actual worker/authenticated server;camera lease/log side effects explicit. Physical acceptance deferred.
-  - Implementation: packages/health-codec/ESPHOME.md
+  - Implementation: packages/health-codec/docs/environment/ESPHOME.md
   - Implementation: packages/health-codec/src/local/esphome/web.ts
   - Implementation: packages/health-codec/src/integrations/esphome/integration.json
   - Implementation: packages/health-codec/src/integrations/esphome/source.json
@@ -3677,7 +3677,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-esphome-events-http.mjs
   - Implementation: packages/health-codec/scripts/check-esphome-events-installed.mjs
   - Implementation: packages/health-codec/scripts/check-esphome-events-bundle.mjs
-  - Implementation: packages/health-codec/ESPHOME-NATIVE.md
+  - Implementation: packages/health-codec/docs/environment/ESPHOME-NATIVE.md
   - Implementation: packages/health-codec/src/local/esphome/native.ts
   - Implementation: packages/health-codec/src/integrations/esphome/native-source.json
   - Implementation: packages/health-codec/src/integrations/esphome/NATIVE-NOTICE
@@ -3689,7 +3689,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-esphome-native-browser.mjs
   - Implementation: packages/health-codec/scripts/check-esphome-native-installed.mjs
   - Implementation: packages/health-codec/scripts/check-esphome-native-bundle.mjs
-  - Implementation: packages/health-codec/ESPHOME-TRANSPORT.md
+  - Implementation: packages/health-codec/docs/environment/ESPHOME-TRANSPORT.md
   - Implementation: packages/health-codec-node/src/esphome.mjs
   - Implementation: packages/health-codec-node/src/esphome.d.ts
   - Implementation: packages/health-codec-node/tests/esphome.test.mjs
@@ -3699,7 +3699,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/scripts/check-esphome-transport-lazy.mjs
   - Implementation: packages/health-codec-node/scripts/check-esphome-transport-installed.mjs
   - Implementation: packages/health-codec/src/integrations/esphome/transport-source.json
-  - Implementation: packages/health-codec/ESPHOME-DEVICE.md
+  - Implementation: packages/health-codec/docs/environment/ESPHOME-DEVICE.md
   - Implementation: packages/health-codec/src/integrations/esphome/device-source.json
   - Implementation: packages/health-codec-node/src/esphome-device.mjs
   - Implementation: packages/health-codec-node/src/esphome-device.d.ts
@@ -3710,7 +3710,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/scripts/check-esphome-device-worker.mjs
   - Implementation: packages/health-codec-node/scripts/check-esphome-device-http.mjs
   - Implementation: packages/health-codec-node/scripts/check-esphome-device-installed.mjs
-  - Implementation: packages/health-codec/ESPHOME-FINAL.md
+  - Implementation: packages/health-codec/docs/environment/ESPHOME-FINAL.md
   - Implementation: packages/health-codec/src/integrations/esphome/final-source.json
   - Implementation: packages/health-codec-node/tests/esphome-final.test.mjs
   - Implementation: packages/health-codec/scripts/check-esphome-final.mjs
@@ -3752,7 +3752,7 @@ Implementation completion requires:
   - Evidence: [OpenXR PCM native owner and common host](https://github.com/KhronosGroup/OpenXR-SDK/tree/24a1f2b92d212501a2b1b8d30ffd53abf55fcfa8). Meta/OpenXR selected source baseline complete:2/2 stages. Typed app-owned XR_FB_haptic_pcm host/common handle and canonical single-dispatcher adapter;exact native XrResult/rate/zero-partial consumption,4000-sample float32 snapshot and lossless demand pump with explicit range policy. Separate source-only C++17 owner resolves actual SDK function pointers,enforces owner thread/focus/reentry/expiry,thread-safe terminal revocation,per-action/subaction leases and failed-stop quarantine;no SDK calls under lease lock,no polling/worker/server or loader/backend installed.20 new/39 affected JS checks,99 native-owner checks compiled against pinned real headers with simulated dispatch and a real revocation thread;strict321factory/concrete host hints,browser module-worker/MessageChannel and offline core-only installed declarations.6-file native source archive,zero runtime dependencies,core bundle excludes renderer/native backend. App supplies valid enabled-extension context/action bindings and its own transport;no standalone XR app or stock Unity/Unreal/Node bridge claim.187 folders/270 inert imports/321 common factories. Platform routes8/8;parent ownership/stop/resource/server review remains. Physical/runtime/headset and non-Windows ABI acceptance stay priority1,last.
   - Evidence: Final shared haptics ownership/resource/server review. Browser/mobile/platform haptics selected source baseline complete:3/3 parent steps and8/8 platform routes. Final shared review fixes failed browser cancellation/reset and Capacitor selection-end handoffs,late stop acknowledgement,unknown native-open cleanup,Apple callback/audio/error accounting and native startup abort semantics. Canonical on-demand unreleased/unconfirmed lease snapshots distinguish concurrent healthy setup from actual uncertainty. Worker server checks failed setups without returned connections,keeps physical/native resource quarantines without time expiry,retains command/user ownership and exact typed PCM over HTTP.19 new/400 targeted checks pass (268 core,101 native-lifecycle,31 server),strict321factory/concrete hints,all8 actual browser-worker protocol workflows and offline core+Node installation/HTTP pass.8 selected bundle graphs plus lifecycle entry install no SDK/backend and import no other device backend.187 folders/271 inert imports/321 factories. No physical/native runtime or SDK rerun inferred from source hashes;priority1 acceptance remains last. Advance priority10 to wearable/local actuator haptics;force-feedback and mid-air ultrasound remain separate queued targets.
   - Implementation: docs/health-codec-haptics-candidates.md
-  - Implementation: packages/health-codec/GAMEPAD.md
+  - Implementation: packages/health-codec/docs/haptics/GAMEPAD.md
   - Implementation: packages/health-codec/src/integrations/gamepad/types.ts
   - Implementation: packages/health-codec/src/integrations/gamepad/client.ts
   - Implementation: packages/health-codec/src/integrations/gamepad/device.ts
@@ -3764,8 +3764,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-gamepad-browser.mjs
   - Implementation: packages/health-codec/scripts/check-gamepad-bundle.mjs
   - Implementation: packages/health-codec/scripts/check-gamepad-installed.mjs
-  - Implementation: packages/health-codec/browser-haptics-audit.json
-  - Implementation: packages/health-codec/WEBXR.md
+  - Implementation: packages/health-codec/evidence/audits/browser-haptics-audit.json
+  - Implementation: packages/health-codec/docs/haptics/WEBXR.md
   - Implementation: packages/health-codec/src/integrations/webxr/types.ts
   - Implementation: packages/health-codec/src/integrations/webxr/client.ts
   - Implementation: packages/health-codec/src/integrations/webxr/device.ts
@@ -3780,7 +3780,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-webxr-browser.mjs
   - Implementation: packages/health-codec/scripts/check-webxr-bundle.mjs
   - Implementation: packages/health-codec/scripts/check-webxr-installed.mjs
-  - Implementation: packages/health-codec/WEB-VIBRATION.md
+  - Implementation: packages/health-codec/docs/haptics/WEB-VIBRATION.md
   - Implementation: packages/health-codec/src/integrations/web-vibration/types.ts
   - Implementation: packages/health-codec/src/integrations/web-vibration/client.ts
   - Implementation: packages/health-codec/src/integrations/web-vibration/device.ts
@@ -3793,7 +3793,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-web-vibration-browser.mjs
   - Implementation: packages/health-codec/scripts/check-web-vibration-bundle.mjs
   - Implementation: packages/health-codec/scripts/check-web-vibration-installed.mjs
-  - Implementation: packages/health-codec/CAPACITOR-HAPTICS.md
+  - Implementation: packages/health-codec/docs/haptics/CAPACITOR-HAPTICS.md
   - Implementation: packages/health-codec/src/integrations/capacitor-haptics/types.ts
   - Implementation: packages/health-codec/src/integrations/capacitor-haptics/client.ts
   - Implementation: packages/health-codec/src/integrations/capacitor-haptics/device.ts
@@ -3806,7 +3806,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-capacitor-haptics-browser.mjs
   - Implementation: packages/health-codec/scripts/check-capacitor-haptics-bundle.mjs
   - Implementation: packages/health-codec/scripts/check-capacitor-haptics-installed.mjs
-  - Implementation: packages/health-codec/APPLE-HAPTICS.md
+  - Implementation: packages/health-codec/docs/haptics/APPLE-HAPTICS.md
   - Implementation: packages/health-codec/src/integrations/apple-haptics/types.ts
   - Implementation: packages/health-codec/src/integrations/apple-haptics/ahap.ts
   - Implementation: packages/health-codec/src/integrations/apple-haptics/source.json
@@ -3840,7 +3840,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-apple-haptics/README.md
   - Implementation: packages/health-codec-apple-haptics/source.json
   - Implementation: packages/health-codec-apple-haptics/scripts/check.mjs
-  - Implementation: packages/health-codec/APPLE-UIKIT.md
+  - Implementation: packages/health-codec/docs/haptics/APPLE-UIKIT.md
   - Implementation: packages/health-codec/src/integrations/apple-haptics/uikit-types.ts
   - Implementation: packages/health-codec/src/integrations/apple-haptics/uikit-client.ts
   - Implementation: packages/health-codec/src/integrations/apple-haptics/uikit-device.ts
@@ -3861,7 +3861,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-apple-haptics/Sources/HealthCodecUIKitFeedback/UIKitFeedbackSession.swift
   - Implementation: packages/health-codec-apple-haptics/Sources/HealthCodecUIKitFeedback/WebKitUIKitFeedback.swift
   - Implementation: packages/health-codec-apple-haptics/scripts/check-package.mjs
-  - Implementation: packages/health-codec/APPLE-WATCHKIT.md
+  - Implementation: packages/health-codec/docs/haptics/APPLE-WATCHKIT.md
   - Implementation: packages/health-codec/src/integrations/apple-haptics/watchkit-types.ts
   - Implementation: packages/health-codec/src/integrations/apple-haptics/watchkit-client.ts
   - Implementation: packages/health-codec/src/integrations/apple-haptics/watchkit-device.ts
@@ -3881,7 +3881,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-apple-haptics/Sources/HealthCodecWatchKitFeedback/WatchKitFeedbackSession.swift
   - Implementation: packages/health-codec-apple-haptics/Sources/HealthCodecWatchKitFeedbackRelay/WatchKitFeedbackRelay.swift
   - Implementation: packages/health-codec-apple-haptics/Sources/HealthCodecWatchKitFeedbackRelay/WebKitWatchKitFeedback.swift
-  - Implementation: packages/health-codec/APPLE-APPKIT.md
+  - Implementation: packages/health-codec/docs/haptics/APPLE-APPKIT.md
   - Implementation: packages/health-codec/src/integrations/apple-haptics/appkit-types.ts
   - Implementation: packages/health-codec/src/integrations/apple-haptics/appkit-client.ts
   - Implementation: packages/health-codec/src/integrations/apple-haptics/appkit-device.ts
@@ -3900,7 +3900,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-apple-haptics/APPKIT.md
   - Implementation: packages/health-codec-apple-haptics/Sources/HealthCodecAppKitFeedback/AppKitFeedbackSession.swift
   - Implementation: packages/health-codec-apple-haptics/Sources/HealthCodecAppKitFeedback/WebKitAppKitFeedback.swift
-  - Implementation: packages/health-codec/APPLE-GAMECONTROLLER.md
+  - Implementation: packages/health-codec/docs/haptics/APPLE-GAMECONTROLLER.md
   - Implementation: packages/health-codec/src/integrations/apple-haptics/gamecontroller-types.ts
   - Implementation: packages/health-codec/src/integrations/apple-haptics/gamecontroller-client.ts
   - Implementation: packages/health-codec/src/integrations/apple-haptics/gamecontroller-device.ts
@@ -3919,7 +3919,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-apple-haptics/GAMECONTROLLER.md
   - Implementation: packages/health-codec-apple-haptics/Sources/HealthCodecGameControllerHaptics/GameControllerHapticsHub.swift
   - Implementation: packages/health-codec-apple-haptics/Sources/HealthCodecGameControllerHaptics/WebKitGameControllerHaptics.swift
-  - Implementation: packages/health-codec/APPLE-FINAL.md
+  - Implementation: packages/health-codec/docs/haptics/APPLE-FINAL.md
   - Implementation: packages/health-codec/tests/apple-final.test.mjs
   - Implementation: packages/health-codec/tests/apple-final-proof.mjs
   - Implementation: packages/health-codec/tests/apple-final-installed.mjs
@@ -3928,7 +3928,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-apple-final-installed.mjs
   - Implementation: packages/health-codec-node/tests/apple-final-types.ts
   - Implementation: packages/health-codec/src/integrations/apple-haptics/final-source.json
-  - Implementation: packages/health-codec/ANDROID-HAPTICS.md
+  - Implementation: packages/health-codec/docs/haptics/ANDROID-HAPTICS.md
   - Implementation: packages/health-codec/assets/icons/android-haptics.svg
   - Implementation: packages/health-codec/src/integrations/android-haptics/view-catalog.ts
   - Implementation: packages/health-codec/src/integrations/android-haptics/view-types.ts
@@ -3955,7 +3955,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-android-haptics/src/main/java/org/healthcodec/haptics/ViewFeedbackCatalog.java
   - Implementation: packages/health-codec-android-haptics/scripts/check-sdk.mjs
   - Implementation: packages/health-codec-android-haptics/scripts/check-package.mjs
-  - Implementation: packages/health-codec/ANDROID-WEBVIEW.md
+  - Implementation: packages/health-codec/docs/haptics/ANDROID-WEBVIEW.md
   - Implementation: packages/health-codec/src/integrations/android-haptics/view-port.ts
   - Implementation: packages/health-codec/tests/android-view-port.test.mjs
   - Implementation: packages/health-codec/tests/android-view-port-fixture.mjs
@@ -3978,7 +3978,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-android-haptics/example/web/demo.ts
   - Implementation: packages/health-codec-android-haptics/example/web/index.html
   - Implementation: packages/health-codec-android-haptics/example/web/tsconfig.json
-  - Implementation: packages/health-codec/ANDROID-VIBRATOR.md
+  - Implementation: packages/health-codec/docs/haptics/ANDROID-VIBRATOR.md
   - Implementation: packages/health-codec/src/integrations/android-haptics/vibrator-types.ts
   - Implementation: packages/health-codec/src/integrations/android-haptics/vibrator-request.ts
   - Implementation: packages/health-codec/src/integrations/android-haptics/vibrator-client.ts
@@ -3998,7 +3998,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-android-haptics/src/main/java/org/healthcodec/haptics/AndroidVibratorSession.java
   - Implementation: packages/health-codec-android-haptics/src/main/java/org/healthcodec/haptics/VibratorEffectSpec.java
   - Implementation: packages/health-codec-android-haptics/example/vibrator/AndroidManifest.xml
-  - Implementation: packages/health-codec/ANDROID-VIBRATOR-MANAGER.md
+  - Implementation: packages/health-codec/docs/haptics/ANDROID-VIBRATOR-MANAGER.md
   - Implementation: packages/health-codec/README.md
   - Implementation: packages/health-codec/src/integrations/android-haptics/manager-types.ts
   - Implementation: packages/health-codec/src/integrations/android-haptics/manager-request.ts
@@ -4022,7 +4022,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-android-haptics/src/main/java/org/healthcodec/haptics/AndroidActuatorSession.java
   - Implementation: packages/health-codec-android-haptics/src/main/java/org/healthcodec/haptics/VibratorCapabilities.java
   - Implementation: packages/health-codec-android-haptics/src/main/java/org/healthcodec/haptics/AndroidVibratorManagerSession.java
-  - Implementation: packages/health-codec/ANDROID-ENVELOPES.md
+  - Implementation: packages/health-codec/docs/haptics/ANDROID-ENVELOPES.md
   - Implementation: packages/health-codec/src/integrations/android-haptics/envelope-types.ts
   - Implementation: packages/health-codec/src/integrations/android-haptics/envelope-request.ts
   - Implementation: packages/health-codec/src/integrations/android-haptics/envelope-response.ts
@@ -4046,7 +4046,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/files/json.ts
   - Implementation: packages/health-codec/scripts/build.mjs
   - Implementation: packages/health-codec/scripts/check-package.mjs
-  - Implementation: packages/health-codec/ANDROID-FINAL.md
+  - Implementation: packages/health-codec/docs/haptics/ANDROID-FINAL.md
   - Implementation: packages/health-codec-android-haptics/ACTUATOR-WEBVIEW.md
   - Implementation: packages/health-codec-android-haptics/example/app/src/main/java/org/healthcodec/haptics/demo/ActuatorDemoActivity.java
   - Implementation: packages/health-codec-android-haptics/example/web/actuator.html
@@ -4072,7 +4072,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-android-actuator-port-bundle.mjs
   - Implementation: packages/health-codec/scripts/check-android-final.mjs
   - Implementation: packages/health-codec-node/tests/android-actuator-port-types.ts
-  - Implementation: packages/health-codec/android-final-audit.json
+  - Implementation: packages/health-codec/evidence/audits/android-final-audit.json
   - Implementation: packages/health-codec/src/integrations/android-haptics/final-source.json
   - Implementation: packages/health-codec/src/integrations/windows-haptics/client.ts
   - Implementation: packages/health-codec/src/integrations/windows-haptics/device.ts
@@ -4093,7 +4093,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-windows-haptics/tests/OwnerChecks.cs
   - Implementation: packages/health-codec-windows-haptics/tests/SdkSignatures.cs
   - Implementation: packages/health-codec/src/local/windows-input-haptics.ts
-  - Implementation: packages/health-codec/WINDOWS-HAPTICS.md
+  - Implementation: packages/health-codec/docs/haptics/WINDOWS-HAPTICS.md
   - Implementation: packages/health-codec/assets/icons/windows-haptics.svg
   - Implementation: packages/health-codec/tests/windows-input.test.mjs
   - Implementation: packages/health-codec/tests/windows-input-fixture.mjs
@@ -4104,7 +4104,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-windows-input-installed.mjs
   - Implementation: packages/health-codec/scripts/check-windows-input-bundle.mjs
   - Implementation: packages/health-codec-node/tests/windows-input-types.ts
-  - Implementation: packages/health-codec/windows-input-audit.json
+  - Implementation: packages/health-codec/evidence/audits/windows-input-audit.json
   - Implementation: packages/health-codec/src/integrations/windows-haptics/source.json
   - Implementation: packages/health-codec/src/integrations/windows-haptics/port.ts
   - Implementation: packages/health-codec-windows-haptics/example/Demo.cs
@@ -4117,7 +4117,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-windows-haptics/src/WireJson.cs
   - Implementation: packages/health-codec-windows-haptics/tests/FrameChecks.cs
   - Implementation: packages/health-codec-windows-haptics/tests/WireChecks.cs
-  - Implementation: packages/health-codec/WINDOWS-WEBVIEW.md
+  - Implementation: packages/health-codec/docs/haptics/WINDOWS-WEBVIEW.md
   - Implementation: packages/health-codec/scripts/check-windows-frame.mjs
   - Implementation: packages/health-codec/tests/windows-frame-fixture.mjs
   - Implementation: packages/health-codec/tests/windows-frame-proof.mjs
@@ -4127,7 +4127,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-windows-frame-window.mjs
   - Implementation: packages/health-codec/scripts/check-windows-frame-installed.mjs
   - Implementation: packages/health-codec-node/tests/windows-frame-types.ts
-  - Implementation: packages/health-codec/windows-frame-audit.json
+  - Implementation: packages/health-codec/evidence/audits/windows-frame-audit.json
   - Implementation: packages/health-codec/src/integrations/windows-haptics/frame-source.json
   - Implementation: packages/health-codec/src/integrations/meta-haptics/types.ts
   - Implementation: packages/health-codec/src/integrations/meta-haptics/reader.ts
@@ -4135,7 +4135,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/meta-haptics/README.md
   - Implementation: packages/health-codec/src/integrations/meta-haptics/NOTICE
   - Implementation: packages/health-codec/src/local/meta-haptics.ts
-  - Implementation: packages/health-codec/META-HAPTICS.md
+  - Implementation: packages/health-codec/docs/haptics/META-HAPTICS.md
   - Implementation: packages/health-codec/assets/icons/meta-haptics.svg
   - Implementation: packages/health-codec/package.json
   - Implementation: packages/health-codec/scripts/check-meta-haptics.mjs
@@ -4151,7 +4151,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/tests/meta-haptics.test.mjs
   - Implementation: packages/health-codec-node/tests/meta-haptics-types.ts
   - Implementation: packages/health-codec-node/scripts/installed-package-proof.mjs
-  - Implementation: packages/health-codec/meta-haptics-renderer-audit.json
+  - Implementation: packages/health-codec/evidence/audits/meta-haptics-renderer-audit.json
   - Implementation: packages/health-codec/src/integrations/meta-haptics/source.json
   - Implementation: packages/health-codec/src/integrations/meta-haptics/openxr-types.ts
   - Implementation: packages/health-codec/src/integrations/meta-haptics/openxr-client.ts
@@ -4159,7 +4159,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/meta-haptics/openxr-host.ts
   - Implementation: packages/health-codec/src/integrations/meta-haptics/openxr-pump.ts
   - Implementation: packages/health-codec/src/local/openxr-pcm.ts
-  - Implementation: packages/health-codec/OPENXR-PCM.md
+  - Implementation: packages/health-codec/docs/haptics/OPENXR-PCM.md
   - Implementation: packages/health-codec/scripts/check-openxr.mjs
   - Implementation: packages/health-codec/scripts/check-openxr-native.mjs
   - Implementation: packages/health-codec/scripts/check-openxr-package.mjs
@@ -4177,11 +4177,11 @@ Implementation completion requires:
   - Implementation: packages/health-codec-openxr/src/pcm_session.cpp
   - Implementation: packages/health-codec-openxr/tests/pcm_session_test.cpp
   - Implementation: packages/health-codec-node/tests/openxr-pcm-types.ts
-  - Implementation: packages/health-codec/openxr-pcm-audit.json
+  - Implementation: packages/health-codec/evidence/audits/openxr-pcm-audit.json
   - Implementation: packages/health-codec/src/integrations/meta-haptics/openxr-source.json
   - Implementation: packages/health-codec/src/local/haptics-lifecycle.ts
-  - Implementation: packages/health-codec/HAPTICS.md
-  - Implementation: packages/health-codec/SERVER.md
+  - Implementation: packages/health-codec/docs/haptics/HAPTICS.md
+  - Implementation: packages/health-codec/docs/api/SERVER.md
   - Implementation: packages/health-codec/scripts/check-haptics-final.mjs
   - Implementation: packages/health-codec/scripts/check-haptics-tests.mjs
   - Implementation: packages/health-codec/scripts/check-haptics-bundles.mjs
@@ -4196,7 +4196,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/haptics-server.test.mjs
   - Implementation: packages/health-codec-node/tests/haptics-server-fixture.mjs
   - Implementation: packages/health-codec-node/tests/haptics-final-types.ts
-  - Implementation: packages/health-codec/haptics-final-audit.json
+  - Implementation: packages/health-codec/evidence/audits/haptics-final-audit.json
   - [x] Step1: **Exact API/model/capability contracts** — implemented.
     - [x] Gamepad output — implemented.
     - [x] WebXR input haptics — implemented.
@@ -4242,14 +4242,14 @@ Implementation completion requires:
   - Evidence: [Senso finite older-driver output baseline](https://github.com/sensodevices/sdk-docs/blob/master/docs/net_protocol.md). Senso stages1–3/4 implemented:typed protocols,optional selected TCP/UDP worker,canonical common reads/native .api/callbacks/cache,and opt-in older-driver finite vibration. Required host duration/strength/pose-age caps,pinned MAC/five finger names,one active effect,worker finite/freshness timers and reserved own-effect stop introduce no background source drain or positive retry. Only admitted pose renews freshness;late pose cannot revive an expired effect. Shutdown orders zero after pending positive writes before socket close;deadline/failure uncertainty remains sticky and missing/uncertain output receipts retain quarantine.66 Senso checks pass:15 output,34 acquisition/fault,17 common/framework. Strict hints and offline core+Node tarballs repeat read/control/raw-clock workflows without optional backends or unrelated radio imports. Final authenticated server/resource/audience review remains;direct BLE and DK3 finite timing/stop stay gated. Wearable routes5/9 and priority10 targets5/17 unchanged.
   - Evidence: [Senso selected server/source final software review](https://files.senso.me/cpp/). Senso selected software baseline4/4 complete:typed source protocols,optional selected TCP/UDP worker,canonical common reads/native .api/callbacks/cache,opt-in finite older-driver output,and final authenticated server review. New health-codec-node/senso/server registry snapshots JSON host options,admits exact subject/target pairs,derives source labels from authenticated context,and separates broader metadata from output permission. Remote setup cannot retarget or grant controls. Canonical endpoint/MAC or explicit stable alias resource keys and full native/output cleanup grace feed the existing service;uncertain startup/disconnect retains quarantine after worker exit.79 focused Senso checks pass,including13 server cases and66 affected acquisition/control/common checks. Actual HTTP/socket and TCP/UDP workflows,strict declarations,and offline two-package HTTP driver-TCP/DK3-UDP proof pass without optional backends or unrelated radios. Original bytes/fields/negative zero/string and bigint clocks remain intact. BLE bindings/scales and DK3 finite timing/stop remain source-gated;physical/model/firmware/runtime acceptance remains priority1,last. Wearable selected routes6/9;priority10 targets5/17 unchanged.
   - Implementation: docs/health-codec-haptics-candidates.md
-  - Implementation: packages/health-codec/BHAPTICS.md
-  - Implementation: packages/health-codec/bhaptics-audit.json
+  - Implementation: packages/health-codec/docs/haptics/BHAPTICS.md
+  - Implementation: packages/health-codec/evidence/audits/bhaptics-audit.json
   - Implementation: packages/health-codec/src/integrations/bhaptics/integration.json
-  - Implementation: packages/health-codec/SENSEGLOVE.md
-  - Implementation: packages/health-codec/senseglove-audit.json
+  - Implementation: packages/health-codec/docs/haptics/SENSEGLOVE.md
+  - Implementation: packages/health-codec/evidence/audits/senseglove-audit.json
   - Implementation: packages/health-codec-senseglove/README.md
-  - Implementation: packages/health-codec/WEART.md
-  - Implementation: packages/health-codec/weart-protocol-audit.json
+  - Implementation: packages/health-codec/docs/haptics/WEART.md
+  - Implementation: packages/health-codec/evidence/audits/weart-protocol-audit.json
   - Implementation: packages/health-codec/src/integrations/teslasuit/final-source.json
   - Implementation: packages/health-codec-node/src/integrations/teslasuit/host-config.mjs
   - Implementation: packages/health-codec-node/src/integrations/teslasuit/process-config.mjs
@@ -4276,7 +4276,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/senso/source.json
   - Implementation: packages/health-codec/src/integrations/senso/integration.json
   - Implementation: packages/health-codec/src/local/senso.ts
-  - Implementation: packages/health-codec/SENSO.md
+  - Implementation: packages/health-codec/docs/haptics/SENSO.md
   - Implementation: packages/health-codec/assets/icons/senso.svg
   - Implementation: packages/health-codec/tests/senso.test.mjs
   - Implementation: packages/health-codec/tests/senso-types.ts
@@ -4306,7 +4306,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/scripts/check-senso-connection-installed.mjs
   - Implementation: packages/health-codec-node/examples/senso.mjs
   - Implementation: packages/health-codec/src/integrations/senso/device-source.json
-  - Implementation: packages/health-codec/SENSO-DEVICE.md
+  - Implementation: packages/health-codec/docs/haptics/SENSO-DEVICE.md
   - Implementation: packages/health-codec/tests/api-pull.test.mjs
   - Implementation: packages/health-codec-node/src/senso-device.mjs
   - Implementation: packages/health-codec-node/src/senso-device.d.ts
@@ -4325,7 +4325,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/senso-output-proof.mjs
   - Implementation: packages/health-codec-node/scripts/check-senso-output.mjs
   - Implementation: packages/health-codec/src/integrations/senso/server-source.json
-  - Implementation: packages/health-codec/SENSO-SERVER.md
+  - Implementation: packages/health-codec/docs/haptics/SENSO-SERVER.md
   - Implementation: packages/health-codec-node/src/integrations/senso/server.mjs
   - Implementation: packages/health-codec-node/src/integrations/senso/server.d.ts
   - Implementation: packages/health-codec-node/examples/senso-server.mjs
@@ -4340,8 +4340,8 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/scripts/check-senso-final.mjs
   - Implementation: packages/health-codec-node/scripts/check-senso-server-installed.mjs
   - Implementation: packages/health-codec/scripts/check-package.mjs
-  - Implementation: packages/health-codec/WEARABLE-HAPTICS.md
-  - Implementation: packages/health-codec/wearable-haptics-audit.json
+  - Implementation: packages/health-codec/docs/haptics/WEARABLE-HAPTICS.md
+  - Implementation: packages/health-codec/evidence/audits/wearable-haptics-audit.json
   - Implementation: packages/health-codec/tests/senseglove-ownership.test.mjs
   - [ ] Step1: **Exact API/model/capability contracts** — in progress.
     - [x] bHaptics — implemented.
@@ -4437,7 +4437,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/haply/ws-schema.ts
   - Implementation: packages/health-codec/src/integrations/haply/ws.ts
   - Implementation: packages/health-codec/src/local/haply.ts
-  - Implementation: packages/health-codec/HAPLY.md
+  - Implementation: packages/health-codec/docs/haptics/HAPLY.md
   - Implementation: packages/health-codec/assets/icons/haply.svg
   - Implementation: packages/health-codec/tests/haply.test.mjs
   - Implementation: packages/health-codec/tests/haply-types.ts
@@ -4450,7 +4450,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/scripts/check-haply.mjs
   - Implementation: packages/health-codec/scripts/check-haply-browser.mjs
   - Implementation: packages/health-codec/scripts/check-haply-installed.mjs
-  - Implementation: packages/health-codec/haply-audit.json
+  - Implementation: packages/health-codec/evidence/audits/haply-audit.json
   - Implementation: packages/health-codec/src/integrations/haply/connection-options.ts
   - Implementation: packages/health-codec/src/integrations/haply/connection-types.ts
   - Implementation: packages/health-codec/src/integrations/haply/connection.ts
@@ -4459,7 +4459,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/haply/monitor-source.json
   - Implementation: packages/health-codec/src/local/haply-connection.ts
   - Implementation: packages/health-codec/src/local/haply-device.ts
-  - Implementation: packages/health-codec/HAPLY-MONITORING.md
+  - Implementation: packages/health-codec/docs/haptics/HAPLY-MONITORING.md
   - Implementation: packages/health-codec/tests/haply-monitor.test.mjs
   - Implementation: packages/health-codec/tests/haply-monitor-types.ts
   - Implementation: packages/health-codec/tests/haply-monitor-real.test.mjs
@@ -4473,7 +4473,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/src/integrations/haply/README.md
   - Implementation: packages/health-codec-node/src/integrations/haply/server.d.ts
   - Implementation: packages/health-codec-node/src/integrations/haply/server.mjs
-  - Implementation: packages/health-codec/HAPLY-SERVER.md
+  - Implementation: packages/health-codec/docs/haptics/HAPLY-SERVER.md
   - Implementation: packages/health-codec/src/integrations/haply/server-source.json
   - Implementation: packages/health-codec-node/examples/haply-server.mjs
   - Implementation: packages/health-codec-node/src/server.mjs
@@ -4496,7 +4496,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/force-dimension/reads.ts
   - Implementation: packages/health-codec/src/integrations/force-dimension/source.json
   - Implementation: packages/health-codec/src/local/force-dimension.ts
-  - Implementation: packages/health-codec/FORCE-DIMENSION.md
+  - Implementation: packages/health-codec/docs/haptics/FORCE-DIMENSION.md
   - Implementation: packages/health-codec/assets/icons/force-dimension.svg
   - Implementation: packages/health-codec/tests/force-dimension.test.mjs
   - Implementation: packages/health-codec/tests/force-dimension-types.ts
@@ -4515,7 +4515,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/force-dimension/monitor-source.json
   - Implementation: packages/health-codec-node/src/force-dimension.mjs
   - Implementation: packages/health-codec-node/src/force-dimension.d.ts
-  - Implementation: packages/health-codec/FORCE-DIMENSION-MONITORING.md
+  - Implementation: packages/health-codec/docs/haptics/FORCE-DIMENSION-MONITORING.md
   - Implementation: packages/health-codec-node/tests/force-dimension.test.mjs
   - Implementation: packages/health-codec-node/tests/force-dimension-types.ts
   - Implementation: packages/health-codec-node/tests/force_dimension_fixture.py
@@ -4534,7 +4534,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/src/integrations/force-dimension/device.mjs
   - Implementation: packages/health-codec-node/src/force-dimension-device.mjs
   - Implementation: packages/health-codec-node/src/force-dimension-device.d.ts
-  - Implementation: packages/health-codec/FORCE-DIMENSION-DEVICE.md
+  - Implementation: packages/health-codec/docs/haptics/FORCE-DIMENSION-DEVICE.md
   - Implementation: packages/health-codec-node/tests/force-dimension-device.test.mjs
   - Implementation: packages/health-codec-node/tests/force-dimension-device-types.ts
   - Implementation: packages/health-codec-node/tests/force-dimension-device-proof.mjs
@@ -4546,7 +4546,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/src/integrations/force-dimension/server.d.ts
   - Implementation: packages/health-codec-node/src/integrations/force-dimension/server.mjs
   - Implementation: packages/health-codec/src/integrations/force-dimension/server-source.json
-  - Implementation: packages/health-codec/FORCE-DIMENSION-SERVER.md
+  - Implementation: packages/health-codec/docs/haptics/FORCE-DIMENSION-SERVER.md
   - Implementation: packages/health-codec-node/examples/force-dimension-server.mjs
   - Implementation: packages/health-codec-node/tests/force-dimension-server.test.mjs
   - Implementation: packages/health-codec-node/tests/force-dimension-server-types.ts
@@ -4565,7 +4565,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/openhaptics/reads.ts
   - Implementation: packages/health-codec/src/integrations/openhaptics/source.json
   - Implementation: packages/health-codec/src/local/openhaptics.ts
-  - Implementation: packages/health-codec/OPENHAPTICS.md
+  - Implementation: packages/health-codec/docs/haptics/OPENHAPTICS.md
   - Implementation: packages/health-codec/assets/icons/openhaptics.svg
   - Implementation: packages/health-codec/tests/openhaptics.test.mjs
   - Implementation: packages/health-codec/tests/openhaptics-types.ts
@@ -4603,7 +4603,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/src/integrations/openhaptics/device.mjs
   - Implementation: packages/health-codec-node/src/openhaptics-device.mjs
   - Implementation: packages/health-codec-node/src/openhaptics-device.d.ts
-  - Implementation: packages/health-codec/OPENHAPTICS-DEVICE.md
+  - Implementation: packages/health-codec/docs/haptics/OPENHAPTICS-DEVICE.md
   - Implementation: packages/health-codec/src/integrations/openhaptics/device-source.json
   - Implementation: packages/health-codec-node/examples/openhaptics-common.mjs
   - Implementation: packages/health-codec-node/tests/openhaptics-device.test.mjs
@@ -4617,7 +4617,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/src/integrations/openhaptics/server.mjs
   - Implementation: packages/health-codec-node/src/integrations/openhaptics/server.d.ts
   - Implementation: packages/health-codec/src/integrations/openhaptics/server-source.json
-  - Implementation: packages/health-codec/OPENHAPTICS-SERVER.md
+  - Implementation: packages/health-codec/docs/haptics/OPENHAPTICS-SERVER.md
   - Implementation: packages/health-codec/tests/openhaptics-server-browser-proof.mjs
   - Implementation: packages/health-codec-node/examples/openhaptics-server.mjs
   - Implementation: packages/health-codec-node/tests/openhaptics-server.test.mjs
@@ -4634,7 +4634,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/novint-falcon/README.md
   - Implementation: packages/health-codec/src/integrations/novint-falcon/source.json
   - Implementation: packages/health-codec/src/local/novint-falcon.ts
-  - Implementation: packages/health-codec/NOVINT-FALCON.md
+  - Implementation: packages/health-codec/docs/haptics/NOVINT-FALCON.md
   - Implementation: packages/health-codec/assets/icons/novint-falcon.svg
   - Implementation: packages/health-codec/tests/novint-falcon.test.mjs
   - Implementation: packages/health-codec/tests/novint-falcon-types.ts
@@ -4673,7 +4673,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/novint-falcon-libusb-proof.mjs
   - Implementation: packages/health-codec-node/tests/novint-falcon-libusb-abi.cpp
   - Implementation: packages/health-codec-node/scripts/check-novint-falcon-libusb-abi.mjs
-  - Implementation: packages/health-codec/NOVINT-FALCON-DEVICE.md
+  - Implementation: packages/health-codec/docs/haptics/NOVINT-FALCON-DEVICE.md
   - Implementation: packages/health-codec/src/integrations/novint-falcon/device-source.json
   - Implementation: packages/health-codec-node/src/integrations/novint-falcon/device.mjs
   - Implementation: packages/health-codec-node/src/novint-falcon-device.mjs
@@ -4685,7 +4685,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/novint-falcon-device-worker.mjs
   - Implementation: packages/health-codec-node/scripts/check-novint-falcon-device.mjs
   - Implementation: packages/health-codec-node/scripts/check-novint-falcon-device-installed.mjs
-  - Implementation: packages/health-codec/NOVINT-FALCON-SERVER.md
+  - Implementation: packages/health-codec/docs/haptics/NOVINT-FALCON-SERVER.md
   - Implementation: packages/health-codec/src/integrations/novint-falcon/server-source.json
   - Implementation: packages/health-codec-node/src/integrations/novint-falcon/server.mjs
   - Implementation: packages/health-codec-node/src/integrations/novint-falcon/server.d.ts
@@ -4739,7 +4739,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec/src/integrations/ultraleap-haptics/README.md
   - Implementation: packages/health-codec/src/integrations/ultraleap-haptics/source.json
   - Implementation: packages/health-codec/src/local/ultraleap-haptics.ts
-  - Implementation: packages/health-codec/ULTRALEAP-HAPTICS.md
+  - Implementation: packages/health-codec/docs/haptics/ULTRALEAP-HAPTICS.md
   - Implementation: packages/health-codec/assets/icons/ultraleap-haptics.svg
   - Implementation: packages/health-codec/tests/ultraleap-haptics.test.mjs
   - Implementation: packages/health-codec/tests/ultraleap-haptics-types.ts
@@ -4769,7 +4769,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/scripts/check-ultraleap-haptics.mjs
   - Implementation: packages/health-codec-node/scripts/check-ultraleap-haptics-native.mjs
   - Implementation: packages/health-codec-node/scripts/check-ultraleap-haptics-installed.mjs
-  - Implementation: packages/health-codec/ULTRALEAP-HAPTICS-DEVICE.md
+  - Implementation: packages/health-codec/docs/haptics/ULTRALEAP-HAPTICS-DEVICE.md
   - Implementation: packages/health-codec/src/integrations/ultraleap-haptics/device-source.json
   - Implementation: packages/health-codec-node/src/integrations/ultraleap-haptics/device.mjs
   - Implementation: packages/health-codec-node/src/ultraleap-haptics-device.mjs
@@ -4781,7 +4781,7 @@ Implementation completion requires:
   - Implementation: packages/health-codec-node/tests/ultraleap-haptics-device-installed.mjs
   - Implementation: packages/health-codec-node/scripts/check-ultraleap-haptics-device.mjs
   - Implementation: packages/health-codec-node/scripts/check-ultraleap-haptics-device-installed.mjs
-  - Implementation: packages/health-codec/ULTRALEAP-HAPTICS-SERVER.md
+  - Implementation: packages/health-codec/docs/haptics/ULTRALEAP-HAPTICS-SERVER.md
   - Implementation: packages/health-codec/src/integrations/ultraleap-haptics/server-source.json
   - Implementation: packages/health-codec-node/src/integrations/ultraleap-haptics/server.mjs
   - Implementation: packages/health-codec-node/src/integrations/ultraleap-haptics/server.d.ts
@@ -4819,7 +4819,7 @@ These remain tracked in addition to the numbered target list. They are not newly
 - [ ] **AliveCor/Kardia SDK,cloud and native-file contracts** — access gated. Authorized versioned SDK/API/raw-file documentation and terms;keep credentials outside the package.
 - [ ] **Viatom ventilator native encrypted sessions** — access gated. exact-model-branch-and-firmware-contract; caller-controlled-bootstrap-key-token-and-id-policy; bootstrap-request-and-returned-key-validation; per-command-encrypted-error-empty-reply-policy; bounded-provider-ownership-key-erasure-and-close; independent-authorized-known-answer-vectors
 - [ ] **BBSM BS1 native encrypted sessions** — access gated. exact-bs1-model-branch-and-firmware-contract; caller-controlled-bootstrap-key-token-and-id-policy; ff-package-type-decrypted-type-length-reserved-and-key-validation; per-command-encrypted-error-empty-reply-policy; bounded-provider-ownership-key-erasure-and-close; independent-authorized-known-answer-vectors
-- [ ] **ResMed vendor CRC and undocumented format/recovery semantics** — access gated. Exact checksum/encoding/stock-firmware/recovery contracts plus independent raw good/bad vectors;see packages/health-codec/resmed-format-audit.json. Real acceptance remains priority1;no algorithm/header/clock inference.
+- [ ] **ResMed vendor CRC and undocumented format/recovery semantics** — access gated. Exact checksum/encoding/stock-firmware/recovery contracts plus independent raw good/bad vectors;see packages/health-codec/evidence/audits/resmed-format-audit.json. Real acceptance remains priority1;no algorithm/header/clock inference.
 - [ ] **BrainAccess direct BLE byte protocol** — access gated. Customer protocol/known-good and malformed vectors plus transport/state contracts;C SDK binding does not establish independent BLE decoding
 - [ ] **BrainAccess OTA and additional computed/full-battery contracts** — access gated. Explicit compatible firmware/model/signed-image/rollback policy;callable full-battery API and independently established impedance/calibration or additional publisher/recording schemas
 - [ ] **Neuroelectrics direct SDK and missing NIC/SDEEG specifications** — access gated. Authorized exact SDK headers/runtime/callback ABI;versioned usable MatNIC wire/response and SDEEG byte contracts with fixtures. Explicit NEDF mode extensions remain selected-scope exclusions.

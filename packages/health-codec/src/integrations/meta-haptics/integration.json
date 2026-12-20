@@ -3,7 +3,7 @@
   "id": "meta-haptics",
   "name": "Meta haptic assets and rendering",
   "kind": "integration",
-  "guide": "../../../META-HAPTICS.md",
+  "guide": "../../../docs/haptics/META-HAPTICS.md",
   "routes": [
     {
       "kind": "codec",
@@ -29,7 +29,7 @@
         "openxr-host.ts",
         "openxr-pump.ts",
         "openxr-source.json",
-        "../../../OPENXR-PCM.md",
+        "../../../docs/haptics/OPENXR-PCM.md",
         "../../../../health-codec-openxr/include/health_codec_openxr/pcm_session.hpp",
         "../../../../health-codec-openxr/src/pcm_session.cpp",
         "../../../../health-codec-openxr/CMakeLists.txt",
@@ -62,7 +62,9 @@
     {
       "name": "openXrPcmDevice",
       "source": "openxr-device.ts",
-      "import": "health-codec/local/openxr-pcm"
+      "import": "health-codec/local/openxr-pcm",
+      "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"OpenXrPcmOptions { host }"},"commands":["play(input)","getDeviceSampleRate","stop"],"api":["connection"],"connection":["getDeviceSampleRate","submit","stop","close"]}
     }
   ]
 }

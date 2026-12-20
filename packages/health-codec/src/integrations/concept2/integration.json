@@ -3,7 +3,7 @@
   "id": "concept2",
   "name": "concept2",
   "kind": "integration",
-  "guide": "../../../CONCEPT2.md",
+  "guide": "../../../docs/health-services/CONCEPT2.md",
   "routes": [
     {
       "kind": "cloud",
@@ -23,7 +23,9 @@
     {
       "name": "concept2Device",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/concept2",
+      "example": {"args": ["client"], "read": "getActivity()"},
+      "usage": {"reads":["getActivity()","getProfile()"],"api":["user","results","result","strokes"],"client":{"from":"health-codec/cloud/concept2","make":"createConcept2DataClient","fields":["environment","request","accessToken"]}}
     }
   ]
 }

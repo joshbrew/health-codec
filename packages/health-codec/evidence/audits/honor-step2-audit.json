@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "priority": 10,
+  "candidate": "honor",
+  "status": "in_progress",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "scope": "Priority10 / HONOR step2/3 complete:isolated health-codec/cloud/honor/account entry implements exact confidential authorize/code exchange,refresh,introspection and AT/RT-pair revoke contracts. Existing CloudEngine provides persisted one-use owner/provider/target/redirect state,encrypted worker storage,credential rotation before another request,quota/deadline/cancellation,per-account jobs and explicit scheduler. Successful token info is coalesced/cached privately per hashed AT until original expiry,128-token default/64KiB per-result bounds,no active eviction or expiry extension;native response copies resist caller mutation. App/subject/grants remain checked,ID Token is not blindly decoded,unpublished PKCE support is an explicit confidential-flow limitation. Shared HTTP retains bounded nsp_status so header-only account errors cannot disappear. Typed selected feeds reuse unchanged native read client,store original JSON as canonical query snapshots and use account/owner/participant/subject/config-bound cursors with explicit floors/windows/overlap/page limits;no new vendor format,sample IDs,deletes,normalization,truncation or completeness inference. Host explicitly supplies rate policy;first-authorization/calendar/app entitlement gates stay explicit.82 focused checks pass (23 new+59 affected),strict consumer/build checks,real encrypted workers/scheduler and 429-after-rotation resume pass. Actual browser module-worker and offline core-only install pass;28033-byte three-module selection forces no native SDK,Node store,HTTP gateway or other device;unchanged read selection remains13492bytes. Native/model/store/export/access review is step3;production approval,real accounts/hardware stay priority1,last.",
+  "increments": [
+    {
+      "id": "honor-cloud-reads",
+      "name": "Signed native cloud reads, concrete public outputs and common handle",
+      "status": "implemented"
+    },
+    {
+      "id": "honor-auth-polling",
+      "name": "Account authorization, token verification/refresh and owner-bound polling",
+      "status": "implemented"
+    },
+    {
+      "id": "honor-access-closeout",
+      "name": "Native realtime/model/store/export and modularity/access closeout",
+      "status": "in_progress"
+    }
+  ],
+  "previous": "packages/health-codec/evidence/audits/honor-step1-audit.json",
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "honor",
+    "scope": "Selected step2/3:confidential account OAuth, cached introspection, revocation tool and canonical owner-bound CloudEngine polling. No actual account/entitlement acceptance.",
+    "sources": [
+      {
+        "role": "Exact authorize endpoint, required openid, space-separated scopes, offline refresh, callback/state fields; PKCE not specified",
+        "url": "https://developer.honor.com/cn/docs/11001/reference/web-authorize"
+      },
+      {
+        "role": "Exact authorization_code POST form, secret, redirect binding and native token output",
+        "url": "https://developer.honor.com/cn/docs/11001/reference/web-code2at"
+      },
+      {
+        "role": "Exact refresh_token POST and output, omission/rotation handling, error codes; sample includes redirect but parameter table does not require it",
+        "url": "https://developer.honor.com/cn/docs/11001/reference/web-rt2at"
+      },
+      {
+        "role": "App/subject/scopes verification; cache same access-token result rather than repeated introspection; NSP_STATUS header",
+        "url": "https://developer.honor.com/cn/docs/11001/reference/web-parse-at"
+      },
+      {
+        "role": "Revocation AT-only form invalidates AT/RT pair; success is empty JSON object, not an empty HTTP body",
+        "url": "https://developer.honor.com/cn/docs/11001/reference/web-revoke"
+      },
+      {
+        "role": "Account service body and NSP_STATUS errors",
+        "url": "https://developer.honor.com/cn/docs/11001/guides/errorcode"
+      },
+      {
+        "role": "Account-domain transition from cloud.hihonor.com to cloud.honor.com documented in 2024; do not use a portal-login redirect as an API contract",
+        "url": "https://developer.honor.com/cn/docs/11001/guides/update-instructions"
+      },
+      {
+        "role": "Health REST versus app/platform scope eligibility remains inconsistent; native/data access review still separate",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/scope"
+      }
+    ],
+    "boundaries": [
+      "Uses exact hnoauth-login.cloud.honor.com account endpoints and original HONOR health read client; no Huawei or application-publishing client_credentials substitution.",
+      "Public confidential authorization/code-exchange references do not document PKCE parameters/S256 enforcement. Explicit declared confidential limitation; no attempted-PKCE downgrade.",
+      "Host login callback must use CloudEngine one-use persisted principal/provider/target/redirect state. Low-level OAuth functions are privileged integration tools, not public unauthenticated HTTP handlers.",
+      "Successful token info is cached per hashed access token until expiry, bounded without evicting valid entries; cache is process-local and private. Restart requires fresh verification; no cached expiry extension. Failed requests may retry.",
+      "Rotated refresh credential is persisted by existing CloudEngine before introspection; verificationPending survives 429 and resumes without another refresh. No unsigned decoded ID Token is used as identity proof.",
+      "Native health JSON is stored directly in canonical CloudProviderRecord.data as a query snapshot, with opaque host query ID and content revision; no new vendor archive format, invented sample identity/deletion or completeness inference.",
+      "Explicit history floors including per-feed override preserve original first-authorization/calendar/region rules as provider entitlement, not guessed UTC retention. No hidden pagination, truncation or automatic size-bisection.",
+      "Rate policy is explicitly supplied by the host; minimum interval default is host safety policy, not a published HONOR quota. Shared 429/Retry-After, deadlines, byte/request limits and abort handling remain authoritative.",
+      "Native revocation tool and local engine disconnect/purge are distinct: local removal must happen even if remote revocation fails. Full/specific scope changes need user reauthorization; no invented remote per-scope revoke endpoint.",
+      "Shared transport now retains bounded lowercase nsp_status alongside its existing header allowlist; cookies/other headers remain excluded. Non-success HTTP status handling remains the existing engine policy.",
+      "No real HONOR account, native SDK, watch/phone/firmware/model or production approval is validated. Physical/accounts remain priority1,last."
+    ]
+  },
+  "preservedReadContractHashes": {
+    "packages/health-codec/src/integrations/honor/cloud/client.ts": "f1e248dd4d1070bfa5070cd03e7496dc7a31ddf187ea1c00e3d171e61f6030ac",
+    "packages/health-codec/src/integrations/honor/cloud/models.ts": "482a89534c9965c6f2e9c60c562de3cbd5b69062c2f4872018b3fe30dd514f93",
+    "packages/health-codec/src/integrations/honor/device.ts": "eb54087a9962ac0d041018acd3699823bdd3f857b4c54a6c1a3240f8ea0f044f",
+    "packages/health-codec/src/cloud/honor.ts": "a9ba24f38cae8fce96f979d5e1e0e04b93833fb8a453a06ef1826b60febc3433",
+    "packages/health-codec/src/integrations/honor/source.json": "6c06b0ce3364e6e1ba2ff754c65971658cf53d253eeebf096027338fe571a2fe"
+  },
+  "contract": {
+    "accountEntry": "health-codec/cloud/honor/account",
+    "canonicalReadEntry": "health-codec/cloud/honor",
+    "confidentialOAuth": true,
+    "oneUseOwnerBoundState": true,
+    "cachedIntrospection": true,
+    "hashedPrivateCacheKeys": true,
+    "cacheEntryByteBound": 65536,
+    "defaultCachedTokens": 128,
+    "originalCacheExpiry": true,
+    "durableRotationBeforeVerification": true,
+    "verification429Resume": true,
+    "explicitRemoteRevoke": true,
+    "sharedScheduler": true,
+    "explicitHostRate": true,
+    "nativeJsonArchive": true,
+    "ownerBoundCursor": true,
+    "noNewVendorFormat": true,
+    "boundedNspStatusHeader": true,
+    "publishedPkceEnforcement": false,
+    "sampleIdentityInvented": false,
+    "deletionInference": false,
+    "normalization": false,
+    "automaticBackendInstall": false,
+    "actualAccount": false,
+    "physicalValidation": false
+  },
+  "validation": {
+    "newTests": 23,
+    "affectedTests": 59,
+    "totalTests": 82,
+    "failures": 0,
+    "skipped": 0,
+    "strictConsumerHints": true,
+    "coreBuild": true,
+    "actualEncryptedStoreWorker": true,
+    "actualSchedulerStartStop": true,
+    "rotationPersistenceOrder": true,
+    "verificationAfter429": true,
+    "oneRefreshRetry": true,
+    "nspHeaderErrorGate": true,
+    "browser": {
+      "publicEntry": "health-codec/cloud/honor/account",
+      "confidentialExchange": true,
+      "cachedIntrospection": true,
+      "signedNativePoll": true,
+      "ownerBoundCursor": true,
+      "nativeJsonPreserved": true,
+      "inertConstruction": true,
+      "backendLoaded": false,
+      "actualAccount": false,
+      "physicalDevice": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "publicEntry": "health-codec/cloud/honor/account",
+        "confidentialExchange": true,
+        "cachedIntrospection": true,
+        "signedNativePoll": true,
+        "ownerBoundCursor": true,
+        "nativeJsonPreserved": true,
+        "inertConstruction": true,
+        "backendLoaded": false,
+        "actualAccount": false,
+        "physicalDevice": false
+      }
+    },
+    "bundle": {
+      "bytes": 28033,
+      "modules": [
+        "dist/cloud/index.js",
+        "dist/cloud/honor.js",
+        "dist/cloud/honor-account.js"
+      ],
+      "nativeSdk": false,
+      "nodeStoreBackend": false,
+      "httpGateway": false,
+      "otherDeviceProfiles": false,
+      "forcedDependency": false
+    },
+    "preservedReadBundle": {
+      "bytes": 13492,
+      "modules": [
+        "dist/cloud/index.js",
+        "dist/api/index.js",
+        "dist/cloud/honor.js"
+      ],
+      "otherDeviceProfiles": false,
+      "nativeSdk": false,
+      "httpBackend": false,
+      "cloudStoreBackend": false,
+      "forcedDependency": false
+    }
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/integrations/honor/cloud/auth.ts": "6400938e660a008d54bf43ec645c1a33ff655e5e5dc33ca0f794f000e231b375",
+    "packages/health-codec/src/integrations/honor/cloud/provider.ts": "4924f5178ce56023b55b9e9573c3d62acd086a2335b77c1473fd59b430dfa131",
+    "packages/health-codec/src/cloud/honor-account.ts": "112c64c74a3f12cc4ec9bcf773a99b722c0be1ef8810d380ea08df22959fb541",
+    "packages/health-codec/src/cloud/engine.ts": "09712d05030c498cb3b6746a6fcee45e0750f9af2669c1cb6760420a823e860c",
+    "packages/health-codec/src/integrations/honor/account-source.json": "655deadeea9fa0cf472662193727fe0e75a0c54fb7f42da3aa32b368ca37e9b7"
+  },
+  "implementationRefs": [
+    "packages/health-codec/src/integrations/honor/cloud/client.ts",
+    "packages/health-codec/src/integrations/honor/cloud/models.ts",
+    "packages/health-codec/src/integrations/honor/device.ts",
+    "packages/health-codec/src/integrations/honor/integration.json",
+    "packages/health-codec/src/integrations/honor/source.json",
+    "packages/health-codec/src/integrations/honor/README.md",
+    "packages/health-codec/src/cloud/honor.ts",
+    "packages/health-codec/docs/wearables/HONOR.md",
+    "packages/health-codec/evidence/audits/honor-step1-audit.json",
+    "packages/health-codec/tests/honor.test.mjs",
+    "packages/health-codec/tests/consumer-honor.ts",
+    "packages/health-codec/tests/honor-proof.mjs",
+    "packages/health-codec/tests/honor-installed.mjs",
+    "packages/health-codec/scripts/check-honor-step1.mjs",
+    "packages/health-codec/scripts/check-honor-browser.mjs",
+    "packages/health-codec/scripts/check-honor-installed.mjs",
+    "packages/health-codec/scripts/check-honor-bundle.mjs",
+    "packages/health-codec/src/integrations/honor/cloud/auth.ts",
+    "packages/health-codec/src/integrations/honor/cloud/provider.ts",
+    "packages/health-codec/src/integrations/honor/account-source.json",
+    "packages/health-codec/src/cloud/honor-account.ts",
+    "packages/health-codec/src/cloud/engine.ts",
+    "packages/health-codec/docs/wearables/HONOR-ACCOUNT.md",
+    "packages/health-codec/evidence/audits/honor-step2-audit.json",
+    "packages/health-codec/tests/honor-account.test.mjs",
+    "packages/health-codec/tests/consumer-honor-account.ts",
+    "packages/health-codec/tests/honor-account-proof.mjs",
+    "packages/health-codec/tests/honor-account-installed.mjs",
+    "packages/health-codec/scripts/check-honor-step2.mjs",
+    "packages/health-codec/scripts/check-honor-account-browser.mjs",
+    "packages/health-codec/scripts/check-honor-account-installed.mjs",
+    "packages/health-codec/scripts/check-honor-account-bundle.mjs"
+  ],
+  "remaining": [
+    "Step3:review exact Android Health Kit realtime/native SDK workflows and model/store/export access contracts;no BLE/raw optical/Huawei compatibility inference.",
+    "Approved production app/platform/scope eligibility remains required:REST health examples and the scope table disagree on some categories;weight/height scope-list entries remain absent.",
+    "Non-HR sample/non-steps statistic schemas remain unknown until exact public/approved response contracts or deidentified captures are available.",
+    "Process-local introspection cache restarts require fresh verification;host must reuse its provider,own retention/authorization/rate policy and appropriate per-feed first-link/calendar history floor.",
+    "Native remote revocation and local disconnect/purge remain explicit host actions;partial scope changes require user reauthorization rather than an invented revoke API.",
+    "Actual HONOR account/phone/watch/model/firmware/region and production entitlement acceptance remains priority1,last."
+  ],
+  "next": "Priority10 / HONOR step3/3:native realtime/model/store/export/access closeout."
+}

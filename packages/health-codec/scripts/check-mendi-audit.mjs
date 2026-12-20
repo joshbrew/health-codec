@@ -8,7 +8,7 @@ const root = new URL("../", import.meta.url),
   workspace = new URL("../../", root);
 const read = async (base, p) =>
   JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read(root, "mendi-step1-audit.json"),
+const a = await read(root, "evidence/audits/mendi-step1-audit.json"),
   pkg = await read(root, "package.json"),
   manifest = await read(root, "src/integrations/mendi/integration.json"),
   catalog = await read(root, "integration-catalog.json");

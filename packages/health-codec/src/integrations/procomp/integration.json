@@ -3,7 +3,7 @@
   "id": "procomp",
   "name": "Thought Technology ProComp / BioGraph selected text exports",
   "kind": "integration",
-  "guide": "../../../PROCOMP-BIOGRAPH.md",
+  "guide": "../../../docs/biofeedback/PROCOMP-BIOGRAPH.md",
   "routes": [
     {
       "kind": "file",
@@ -59,12 +59,16 @@
     {
       "name": "bioGraphDevice",
       "source": "biograph/device.ts",
-      "import": "health-codec/files/biograph"
+      "import": "health-codec/files/biograph",
+      "example": {"args": ["options"], "start": "setup"},
+      "usage": {"inputs":{"options":"BioGraphDeviceOptions { source, metric, unit, parser }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","headerBytes","readBytes","read","close"],"reads":"selected"}
     },
     {
       "name": "bioGraphFileDevice",
       "source": "../../../../health-codec-node/src/integrations/procomp/biograph.mjs",
-      "import": "health-codec-node/procomp/biograph"
+      "import": "health-codec-node/procomp/biograph",
+      "example": {"args": ["options"], "start": "{}"},
+      "usage": {"inputs":{"options":"BioGraphFileOptions { source, parser, unit, metric, path }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","headerBytes","readBytes","read","close"],"reads":"selected"}
     }
   ]
 }

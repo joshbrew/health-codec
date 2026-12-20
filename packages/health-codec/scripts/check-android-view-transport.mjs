@@ -3,9 +3,9 @@ import { readFile, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 const root = new URL("../../../", import.meta.url),
   read = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
-const a = await read("packages/health-codec/android-view-transport-audit.json"),
-  main = await read("packages/health-codec/android-haptics-audit.json"),
-  parent = await read("packages/health-codec/browser-haptics-audit.json");
+const a = await read("packages/health-codec/evidence/audits/android-view-transport-audit.json"),
+  main = await read("packages/health-codec/evidence/audits/android-haptics-audit.json"),
+  parent = await read("packages/health-codec/evidence/audits/browser-haptics-audit.json");
 assert.equal(a.status, "source-implemented");
 assert.equal(a.validation.focusedTests, 22);
 assert.equal(a.validation.affectedTests, 51);

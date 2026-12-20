@@ -3,7 +3,7 @@ import { readFile, stat } from "node:fs/promises";
 const core = new URL("../", import.meta.url),
   workspace = new URL("../../../", import.meta.url);
 const json = async (url) => JSON.parse(await readFile(url, "utf8"));
-const a = await json(new URL("moxy-step2-audit.json", core)),
+const a = await json(new URL("evidence/audits/moxy-step2-audit.json", core)),
   b = await json(
     new URL("docs/health-codec-integration-backlog.json", workspace),
   );
@@ -43,9 +43,9 @@ assert.deepEqual(
 );
 assert.equal(manifest.commonHandles[0].name, "moxyDevice");
 const pkg = await json(new URL("package.json", core));
-assert.ok(pkg.files.includes("moxy-step2-audit.json"));
+assert.ok(pkg.files.includes("evidence/audits/moxy-step2-audit.json"));
 assert.deepEqual(pkg.dependencies ?? {}, {});
-const guide = await readFile(new URL("MOXY.md", core), "utf8");
+const guide = await readFile(new URL("docs/optical/MOXY.md", core), "utf8");
 for (const text of [
   "selected baseline 2/3",
   "moxyDevice",

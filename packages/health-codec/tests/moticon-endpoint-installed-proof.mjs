@@ -63,7 +63,7 @@ await assert.rejects(
 const audit = JSON.parse(
   await readFile(
     new URL(
-      "../../moticon-endpoint-step1-audit.json",
+      "../../evidence/audits/moticon-endpoint-step1-audit.json",
       import.meta.resolve("health-codec/local/moticon-endpoint"),
     ),
     "utf8",

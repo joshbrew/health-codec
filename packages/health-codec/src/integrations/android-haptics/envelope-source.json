@@ -114,5 +114,5 @@
     "Then Meta/OpenXR haptic rendering and parent ownership/resource/server source review",
     "Priority1,last:Gradle/AAR/APK/Android runtime/OEM/phone/watch/settings/background/lifecycle/topology/clock/output/latency acceptance"
   ],
-  "currentTransportGuide": "../../../ANDROID-FINAL.md"
+  "currentTransportGuide": "../../../docs/haptics/ANDROID-FINAL.md"
 }

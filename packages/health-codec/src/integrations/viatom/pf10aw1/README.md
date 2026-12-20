@@ -1,6 +1,6 @@
 # PF10AW1 branch / Bluetooth A5 and native files
 
-Public entry:`health-codec/local/viatom/pf10aw1`;[complete model/setup/I/O/live/file/stored/clock/bounds guide](../../../../VIATOM-PF10AW1.md).
+Public entry:`health-codec/local/viatom/pf10aw1`;[complete model/setup/I/O/live/file/stored/clock/bounds guide](../../../../docs/home-health/viatom/VIATOM-PF10AW1.md).
 
 - `native.ts`:five explicit SDK selections and custom E8FB GATT,full INFO pin,explicit reply-counter policy,optional feed writes,one bounded passive queue,read-only config/battery/list and canonical F2/F3/F4 download.
 - `codec.ts`:selected command vocabulary and canonical A5 framing;typed INFO38/config18/parameters/wave/status/count-and-slot file list. Native raw/extensions/unknown codes survive.

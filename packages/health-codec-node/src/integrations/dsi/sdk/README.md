@@ -15,6 +15,6 @@
   Python3.11+. Independent of LSL;no raw BLE/serial framing or SDK download.
 
 Selected baseline3/3 complete;physical/current runtime/export acceptance remains
-explicit. Full I/O and limits: [runtime](../../../../../health-codec/DSI-SDK.md),
-[acquisition](../../../../../health-codec/DSI-NATIVE.md),
-[management/final audit](../../../../../health-codec/DSI-MANAGEMENT.md).
+explicit. Full I/O and limits: [runtime](../../../../../health-codec/docs/eeg/DSI-SDK.md),
+[acquisition](../../../../../health-codec/docs/eeg/DSI-NATIVE.md),
+[management/final audit](../../../../../health-codec/docs/eeg/DSI-MANAGEMENT.md).

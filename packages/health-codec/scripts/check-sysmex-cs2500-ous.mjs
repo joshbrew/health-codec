@@ -4,7 +4,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url);
 const read = async (p, base = core) =>
   JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("sysmex-cs2500-ous-audit.json");
+const a = await read("evidence/audits/sysmex-cs2500-ous-audit.json");
 const meta = await read("src/integrations/sysmex-cs2500/profiles/ous302.json");
 const b = await read("docs/health-codec-integration-backlog.json", root);
 assert.equal(a.status, "implemented");
@@ -115,8 +115,8 @@ assert.equal(
 assert.notEqual(t.active_model_group, "sysmex-cs2500-ous302");
 const pkg = await read("package.json");
 for (const p of [
-  "SYSMEX-CS2500-OUS.md",
-  "sysmex-cs2500-ous-audit.json",
+  "docs/clinical/SYSMEX-CS2500-OUS.md",
+  "evidence/audits/sysmex-cs2500-ous-audit.json",
   "src/integrations/sysmex-cs2500/profiles/ous302.json",
 ])
   assert.ok(pkg.files.includes(p), p);

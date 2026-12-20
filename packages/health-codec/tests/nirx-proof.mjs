@@ -20,12 +20,12 @@ await d.disconnect();
 assert.equal(f.closes(), 1);
 const entry = import.meta.resolve("health-codec/local/nirx");
 assert.match(
-  await readFile(new URL("../../NIRX.md", entry), "utf8"),
+  await readFile(new URL("../../docs/optical/NIRX.md", entry), "utf8"),
   /selected baseline 1\/3/,
 );
 assert.equal(
   JSON.parse(
-    await readFile(new URL("../../nirx-step1-audit.json", entry), "utf8"),
+    await readFile(new URL("../../evidence/audits/nirx-step1-audit.json", entry), "utf8"),
   ).completedSteps,
   1,
 );

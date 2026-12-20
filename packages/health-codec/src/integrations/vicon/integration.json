@@ -3,7 +3,7 @@
   "id": "vicon",
   "name": "Vicon Tracker OSC",
   "kind": "integration",
-  "guide": "../../../VICON.md",
+  "guide": "../../../docs/motion/VICON.md",
   "routes": [
     {
       "kind": "codec",
@@ -52,12 +52,16 @@
     {
       "name": "viconOscDevice",
       "source": "device.ts",
-      "import": "health-codec/local/vicon"
+      "import": "health-codec/local/vicon",
+      "example": {"args": ["input"], "start": "{}"},
+      "usage": {"inputs":{"input":"{ profile, source }"},"streams":"selected","api":["connection","stats"],"connection":["read","write","stats","close"],"reads":"selected"}
     },
     {
       "name": "viconOscUdpDevice",
       "source": "../../../../health-codec-node/src/integrations/vicon/device.mjs",
-      "import": "health-codec-node/vicon"
+      "import": "health-codec-node/vicon",
+      "example": {"args": ["options"], "start": "{}"},
+      "usage": {"inputs":{"options":"{ udp, profile, source }"},"streams":"selected","api":["connection","stats","udp"],"connection":["read","write","stats","close"],"reads":"selected"}
     }
   ]
 }

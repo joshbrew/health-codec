@@ -3,7 +3,7 @@
   "id": "plux",
   "name": "PLUX / biosignalsplux / OpenSignals",
   "kind": "integration",
-  "guide": "../../../PLUX.md",
+  "guide": "../../../docs/biofeedback/PLUX.md",
   "routes": [
     {
       "kind": "native",
@@ -56,7 +56,9 @@
     {
       "name": "pluxDevice",
       "source": "../../../../health-codec-node/src/integrations/plux/device.mjs",
-      "import": "health-codec-node/plux"
+      "import": "health-codec-node/plux",
+      "example": {"args": ["metrics", "options"], "start": "{}", "read": "getPpg()"},
+      "usage": {"inputs":{"metrics":"PluxMetricMap","options":"PluxDeviceOptions { path, pythonPath, modulePath, source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getPpg()","getNirs()","getAccelerometer()","getPressure()","getEda()","getTemperature()","getOxygenSaturation()","getRespiration()","getEvents()"],"streams":["eeg","emg","ecg","eog","ppg","nirs","accelerometer","pressure","eda","temperature","oxygenSaturation","respiration","events"],"commands":["setDOut(input)","setTime(input)","addSchedule(input)","deleteSchedule(input)","deleteAllSchedules","deleteAllSessions","stopSessionAcq","reset","start","stop","read","describe","getBattery"],"api":["connection","stats"],"connection":["diagnostics","start","stop","startReplay","read","getProperties","getSensors","getBattery","getNumChannels","getTime","getSchedules","getSessions","getMemoryUsed","close","setDOut","setTime","addSchedule","deleteSchedule","deleteAllSchedules","deleteAllSessions","stopSessionAcq","reset"]}
     }
   ]
 }

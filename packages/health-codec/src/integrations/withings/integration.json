@@ -3,7 +3,7 @@
   "id": "withings",
   "name": "withings",
   "kind": "integration",
-  "guide": "../../../WITHINGS.md",
+  "guide": "../../../docs/health-services/WITHINGS.md",
   "routes": [
     {
       "kind": "cloud",

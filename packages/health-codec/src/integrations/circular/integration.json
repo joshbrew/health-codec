@@ -1,13 +1,21 @@
 {
-  "schemaVersion":1,"id":"circular","name":"Circular selected phone-store history","kind":"integration","guide":"../../../CIRCULAR.md",
+  "schemaVersion":1,"id":"circular","name":"Circular selected phone-store history","kind":"integration","guide":"../../../docs/wearables/CIRCULAR.md",
   "routes":[
     {"kind":"native-history","status":"Publisher-scoped Health Connect/HealthKit common workflow:exact store-native HRV,exercise/sleep/respiration/SpO2/heart-rate/steps. Temperature getter requires a host-selected observed native record type. Canonical pages and .api remain available;no ECG,raw PPG or proprietary scores inferred.","sources":["types.ts","device.ts","source.json","README.md"],"entrypoints":["health-codec/local/circular"]},
-    {"kind":"cloud","status":"Current business API/SDK remains scoped to approved projects. Public dashboard/CSV offer is not a published auth,subject,pagination,rate-limit or production-export schema;no fake client is exposed.","sources":["source.json","../../../CIRCULAR.md"],"entrypoints":[]}
+    {"kind":"cloud","status":"Current business API/SDK remains scoped to approved projects. Public dashboard/CSV offer is not a published auth,subject,pagination,rate-limit or production-export schema;no fake client is exposed.","sources":["source.json","../../../docs/wearables/CIRCULAR.md"],"entrypoints":[]}
   ],
   "shared":[
     {"path":"../../api/health-store-profile.ts","description":"Single strict source-profile coordinator shared with RingConn;typed reader object trees,setup,scope and profile workflow."},
     {"path":"../../api/native-health.ts","description":"Canonical availability/permissions and selected native-page operation."},
     {"path":"../../local/health/client.ts","description":"Canonical publisher-filtered history/changes/cursors,normalization,cancellation and budgets."}
   ],
-  "commonHandles":[{"name":"circularDevice","source":"device.ts","import":"health-codec/local/circular"}]
+  "commonHandles":[
+    {
+      "name": "circularDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/circular",
+      "example": {"args": ["input"], "start": "setup", "read": "getSleep(request)"},
+      "usage": {"inputs":{"input":"CircularOptions { targetUserId, connectionId, bridge, deviceId, provider, originAppIds }"},"query":"{ fromTimeMs, toTimeMs }","reads":["getSleep(request)","getHeartRate(request)","getSteps(request)","getOxygenSaturation(request)","getRespiration(request)","getActivity(request)","getHrv(request)","getProfile()"],"api":["close","availability","readAccess","requestReadAccess","historyPage","changesPage","history","changes"]}
+    }
+  ]
 }

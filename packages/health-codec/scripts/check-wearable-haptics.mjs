@@ -5,7 +5,7 @@ import {assertPriorityReached} from './assert-priority-reached.mjs';
 
 const root = new URL('../../../', import.meta.url);
 const read = async path => JSON.parse(await readFile(new URL(path, root), 'utf8'));
-const audit = await read('packages/health-codec/wearable-haptics-audit.json');
+const audit = await read('packages/health-codec/evidence/audits/wearable-haptics-audit.json');
 assert.equal(audit.status, 'selected-source-review-complete');
 assert.equal(audit.routes.length, 8);
 assert.equal(audit.routes.filter(route => route.selectedBaselineComplete).length, 6);
@@ -40,7 +40,7 @@ if (plan.active_priority === 10) {
   assert.ok(next >= 0 && targets.findIndex(target => target.id === plan.active_target) >= next);
 }
 const pkg = await read('packages/health-codec/package.json');
-assert.ok(pkg.files.includes('WEARABLE-HAPTICS.md'));
-assert.ok(pkg.files.includes('wearable-haptics-audit.json'));
+assert.ok(pkg.files.includes('docs/haptics/WEARABLE-HAPTICS.md'));
+assert.ok(pkg.files.includes('evidence/audits/wearable-haptics-audit.json'));
 console.log(JSON.stringify({priority: 10, reviewedRoutes: 8, selectedSoftwareBaselines: 6, vendorGated: 2,
   newOwnershipTests: 6, passed: audit.validation.passed, physicalOutput: false, next: plan.active_target}));

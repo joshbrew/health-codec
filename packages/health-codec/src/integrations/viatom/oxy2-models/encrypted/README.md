@@ -1,6 +1,6 @@
 # OxyII automatic key-reply workflow
 
-Public entry:`health-codec/local/viatom/oxy2-models`;tools `createViatomOxy2EncryptedAutomatic` and `viatomOxy2EncryptedAutomaticDevice`. [Complete setup,I/O,provider,threading and limits](../../../../../VIATOM-OXY2-ENCRYPTED.md).
+Public entry:`health-codec/local/viatom/oxy2-models`;tools `createViatomOxy2EncryptedAutomatic` and `viatomOxy2EncryptedAutomaticDevice`. [Complete setup,I/O,provider,threading and limits](../../../../../docs/home-health/viatom/oximetry/VIATOM-OXY2-ENCRYPTED.md).
 
 `types.ts` owns exact model/security/authentication/cleanup hints. `native.ts` validates the explicit declared key-reply contract,composes INFO/AUTH/readback and encrypted frame hooks around the one canonical automatic engine. `device.ts` keeps familiar selected getters and concrete security metadata on that engine's shared projection. The parent model table remains authoritative.
 

@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "id": "mendi-final",
+  "reviewedAt": "2026-11-01",
+  "status": "partial_gated",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "adapterImplemented": true,
+  "scope": "Selected Mendi V4 baseline3/3 complete:full six-message codec,pinned BLE/Capacitor/common/native/server workflow and final source/model/resource audit. Hardened shared close budget,late I/O/clock fences,descriptor-based command snapshots and pre-copy list bounds. Overall partial/access-gated for official Neurosight API/SDK and approved research JSON contracts;physical current-device acceptance remains priority1,last.",
+  "publicEntries": [
+    "health-codec/local/mendi"
+  ],
+  "sources": [
+    {
+      "file": "device_v4.proto",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/proto/device_v4.proto",
+      "bytes": 2341,
+      "sha256": "94da93a7d6737cc794c630fa4d66bc2135325cc5c4a6e89ac01fb65fe4f19cb4",
+      "boundary": "33field declarations across six messages;all fields retained. Community V4 contract,not manufacturer attestation.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "protocol.rs",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/src/protocol.rs",
+      "bytes": 5745,
+      "sha256": "9f9c4b29041e1b072b36d2b903de3f9f72339329768f258f98c1b78c37e2b723",
+      "boundary": "Explicit six-characteristic vendor UUID namespace and standard revision-service distinction.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "parse.rs",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/src/parse.rs",
+      "bytes": 3515,
+      "sha256": "70ee4353e46b6d46274abd77d82e7459a452423cf2306802e94b15af63914fc5",
+      "boundary": "Parser cross-check,empty Frame handling. No receipt-time fabrication or sensor flag loss copied.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "mendi_client.rs",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/src/mendi_client.rs",
+      "bytes": 24671,
+      "sha256": "3d79fcdfc9f1f463bdc92b5c330160ed3a4ec80caedf5c6ed1bfa26fe751106c",
+      "boundary": "Acquisition/control reference for next step only;not executed or adopted as an automatic workflow.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/LICENSE",
+      "bytes": 1056,
+      "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+      "boundary": "MIT reference license retained in NOTICE;no dependency on the upstream package.",
+      "executed": false,
+      "packaged": false
+    }
+  ],
+  "additionalReviewedSources": [
+    {
+      "url": "https://www.mendi.io/pages/science",
+      "boundary": "Official Neurosight research platform/API/SDK access candidate;no endpoint/runtime/export schema inferred."
+    },
+    {
+      "url": "https://help.mendi.io/hc/en-gb/articles/23428952336028-Raw-Data-for-Research-Partners",
+      "boundary": "Explicit proposal-reviewed raw JSON research access;not a publicly established parser contract."
+    },
+    {
+      "url": "https://help.mendi.io/hc/en-gb/articles/23407503222684-Mendi-Won-t-Connect-Bluetooth-Connectivity",
+      "boundary": "Vendor app/mobile permission workflow,not a wire/protobuf/firmware contract."
+    },
+    {
+      "url": "https://bluetooth.spec.whatwg.org/#dom-bluetoothremotegattcharacteristic-startnotifications",
+      "boundary": "Web Bluetooth notification lifecycle;no direct native BLE permission in browser worker inferred."
+    }
+  ],
+  "historicalEvidence": {
+    "step1": "evidence/audits/mendi-step1-audit.json",
+    "step2": "evidence/audits/mendi-step2-audit.json",
+    "step2InstalledPackageProof": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "installedCommonAndNativeSession": true,
+        "typedRawAndIdentity": true,
+        "explicitOpticalAndBalancedDisable": true,
+        "cleanClose": true,
+        "authenticatedWorkerHttp": true,
+        "hostSetupAndOwnerPinned": true,
+        "canonicalTypedRaw": true,
+        "hostReceiptClock": true,
+        "explicitReadCommand": true,
+        "unregisteredControlForbidden": true,
+        "cleanHostClose": true,
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false
+      }
+    },
+    "historicalCountsNotAddedToCurrentTotal": true
+  },
+  "contract": {
+    "expected": "Exact selected platform ID,firmware and hardware strings;all6V4 characteristics discovered before subscription/writes",
+    "source": "Host-pinned user/connection/device;bounded strings,not authenticated ownership",
+    "getters": [
+      "nirs",
+      "ppg",
+      "accelerometer",
+      "gyroscope",
+      "temperature",
+      "power",
+      "events"
+    ],
+    "defaultNotificationSubset": [
+      "frame"
+    ],
+    "nativeReads": [
+      "frame",
+      "sensor",
+      "imu",
+      "adc",
+      "diagnostics",
+      "calibration"
+    ],
+    "commands": [
+      "readMessage",
+      "setOpticalEnabled",
+      "sensor",
+      "imu",
+      "calibration"
+    ],
+    "remoteCommandRegistration": "explicit host allowlist in addition to native grants",
+    "defaultMaxWriteBytes": 20,
+    "writeMode": "GATT write-with-response;no implicit fragmentation/no-response fallback",
+    "defaultTimeoutMs": 10000,
+    "defaultCloseTimeoutMs": 2000,
+    "defaultOutstandingReadings": 4,
+    "defaultRetainedAccountingBytes": 262144,
+    "projection": "Relevant encoded fields only;raw counts and full native packet retained;no native clock/rate or hemoglobin conversion",
+    "cleanup": "Sequential unsubscribe and owned disable-write when possible;bounded close,late native fence;forced/unconfirmed cleanup explicit",
+    "physicalAcquisitionStopAcknowledged": false,
+    "backends": "No eager backend import/install;existing optional host adapter seam",
+    "closeBudget": "one total default2000ms monotonic budget for shutdown and link closure,plus scheduler overhead",
+    "commandInputs": "descriptor-value snapshot;optical grant/bookkeeping derived from encoded Sensor words",
+    "cancellation": "late read/subscription/receipt-clock callbacks cannot decode/deliver/enable after close",
+    "listBounds": "array/count validation before copying;max6notification kinds/4control grants",
+    "modelSupport": "observed selected V4 schema/ID/revisions,not blanket manufacturer/Pro/current/future compatibility"
+  },
+  "validation": {
+    "coreCodecChecks": 24,
+    "existingSessionChecks": 23,
+    "newFinalRegressions": 8,
+    "sharedGattRegressionChecks": 18,
+    "resourceProofs": 1,
+    "actualBrowserWorkerProofs": 1,
+    "authenticatedWorkerHttpProofs": 1,
+    "offlineTarballChecks": 1,
+    "totalFocusedChecksThisIncrement": 77,
+    "strictCoreAndNodeHints": true,
+    "physicalHardware": false,
+    "vendorRuntimeExecuted": false,
+    "newRuntimeDownloads": 0,
+    "optionalBackendsInstalled": 0
+  },
+  "resourceProof": {
+    "syntheticStructuralGatt": true,
+    "native": {
+      "frames": 100000,
+      "valuesPerFrame": 16,
+      "comparedNativeValues": 1600000,
+      "rawBytesPerFrame": 91,
+      "totalRawBytes": 9100000,
+      "readinessWaveformReads": 0,
+      "idleExtraGattReads": 0,
+      "waveformPollingCalls": 0,
+      "peakOutstandingReadings": 1,
+      "peakRetainedAccountingBytes": 6235,
+      "configuredOutstandingLimit": 4,
+      "configuredRetainedAccountingLimit": 262144,
+      "afterPumpOutstanding": 0,
+      "afterPumpAccountingBytes": 0,
+      "postStopAdditionalReadings": 0,
+      "gattIdentityReads": 2,
+      "automaticWrites": 0,
+      "starts": 1,
+      "stops": 1,
+      "firstRawUnchanged": true,
+      "eventLoopHeartbeats": 389,
+      "elapsedMs": 698.8239,
+      "close": {
+        "notificationsStopped": true,
+        "opticalDisableWriteCompleted": false,
+        "nativeAcquisitionStopped": false,
+        "forced": false,
+        "linkClosed": true
+      }
+    },
+    "common": {
+      "frames": 4096,
+      "peakBufferedReadings": 2,
+      "configuredDefaultBufferLimit": 4,
+      "afterReturnBufferedReadings": 0,
+      "afterReturnRetainedBytes": 0,
+      "afterReturnNativeOutstanding": 0,
+      "selectedSubscriptions": 1,
+      "acknowledgedUnsubscribes": 1,
+      "opticalEnableDisableWrites": 2,
+      "postReturnAdditionalReadings": 0,
+      "stopReceipt": {
+        "notificationsStopped": true,
+        "opticalDisableWriteCompleted": true,
+        "nativeAcquisitionStopped": false
+      },
+      "close": {
+        "notificationsStopped": true,
+        "opticalDisableWriteCompleted": false,
+        "nativeAcquisitionStopped": false,
+        "forced": false,
+        "linkClosed": true
+      }
+    },
+    "totalProcessRamBoundClaim": false,
+    "physicalBleThroughputClaim": false,
+    "realTimeLatencyGuarantee": false,
+    "physicalHardware": false,
+    "vendorRuntimeExecuted": false,
+    "optionalBackendsInstalled": 0
+  },
+  "browserProof": {
+    "actualModuleWorker": true,
+    "syntheticSelectedGatt": true,
+    "nativeCount": 2147483647,
+    "rawKind": "frame",
+    "rawBytes": [
+      64,
+      255,
+      255,
+      255,
+      255,
+      7
+    ],
+    "clock": "host-receipt",
+    "firmware": "fixture-v4",
+    "writeConfirmed": true,
+    "deviceStateConfirmed": false,
+    "directKind": "adc",
+    "starts": 1,
+    "stops": 1,
+    "opticalWords": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "closed": true,
+    "linkClosed": true,
+    "optionalBackends": 0,
+    "physicalHardware": false,
+    "browserVersion": "156.0.4314.50",
+    "physicalNeon": false
+  },
+  "httpProof": {
+    "authenticatedWorkerHttp": true,
+    "hostSetupAndOwnerPinned": true,
+    "canonicalTypedRaw": true,
+    "hostReceiptClock": true,
+    "explicitReadCommand": true,
+    "unregisteredControlForbidden": true,
+    "cleanHostClose": true,
+    "optionalBackendsInstalled": 0,
+    "physicalHardware": false
+  },
+  "installedPackageProof": {
+    "offlineTarballInstall": "passed",
+    "installedPackages": [
+      "health-codec",
+      "health-codec-node"
+    ],
+    "optionalBackendsInstalled": false,
+    "workspaceLinks": false,
+    "proof": {
+      "installedCommonAndNativeSession": true,
+      "typedRawAndIdentity": true,
+      "explicitOpticalAndBalancedDisable": true,
+      "cleanClose": true,
+      "authenticatedWorkerHttp": true,
+      "hostSetupAndOwnerPinned": true,
+      "canonicalTypedRaw": true,
+      "hostReceiptClock": true,
+      "explicitReadCommand": true,
+      "unregisteredControlForbidden": true,
+      "cleanHostClose": true,
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false
+    }
+  },
+  "followups": [
+    {
+      "id": "mendi-neurosight-api",
+      "name": "Mendi Neurosight official API/SDK",
+      "status": "access_gated",
+      "reason": "Manufacturer offers research access/API docs/SDK integration support;complete usable contracts were not available in the reviewed public page.",
+      "next_requirement": "Approved documentation/access plus exact versioned runtime,auth/participant/tenant/permission,raw/processed/log/time/quality and lifecycle contracts and authorized vectors.",
+      "evidence_ref": "packages/health-codec/evidence/audits/mendi-final-audit.json",
+      "url": "https://www.mendi.io/pages/science"
+    },
+    {
+      "id": "mendi-research-json",
+      "name": "Mendi approved research JSON exports",
+      "status": "access_gated",
+      "reason": "Manufacturer explicitly describes proposal-reviewed raw JSON access through its science team.",
+      "next_requirement": "Approved versioned JSON export schema,all fields/units/participant/session ownership/clocks/missing/quality/processing semantics and authorized vectors;no inferred parser.",
+      "evidence_ref": "packages/health-codec/evidence/audits/mendi-final-audit.json",
+      "url": "https://help.mendi.io/hc/en-gb/articles/23428952336028-Raw-Data-for-Research-Partners"
+    }
+  ],
+  "implementationRefs": [
+    "packages/health-codec/docs/optical/MENDI-AUDIT.md",
+    "packages/health-codec/evidence/audits/mendi-final-audit.json",
+    "packages/health-codec/src/integrations/mendi/client.ts",
+    "packages/health-codec/src/integrations/mendi/commands.ts",
+    "packages/health-codec/src/integrations/mendi/session-types.ts",
+    "packages/health-codec/tests/mendi-final.test.mjs",
+    "packages/health-codec/scripts/check-mendi-resources.mjs",
+    "packages/health-codec/scripts/check-mendi-final-audit.mjs",
+    "packages/health-codec/tests/fixtures/mendi-gatt.mjs",
+    "packages/health-codec/scripts/check-mendi-session-browser.mjs",
+    "packages/health-codec/scripts/check-mendi-session-installed.mjs",
+    "docs/health-codec-moxy-source-audit.md"
+  ],
+  "next": "Priority7 Moxy source/protocol audit;physical/account acceptance stays priority1,last."
+}

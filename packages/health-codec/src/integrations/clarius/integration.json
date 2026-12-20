@@ -3,7 +3,7 @@
   "id": "clarius",
   "name": "Clarius Research playback and Cast13.1 receive/native SDK host",
   "kind": "integration",
-  "guide": "../../../CLARIUS-NATIVE.md",
+  "guide": "../../../docs/imaging/CLARIUS-NATIVE.md",
   "routes": [
     {
       "kind": "file",
@@ -66,27 +66,37 @@
     {
       "name": "clariusRawDevice",
       "source": "device.ts",
-      "import": "health-codec/files/clarius"
+      "import": "health-codec/files/clarius",
+      "example": {"args": ["input"], "start": "setup", "read": "getImaging()"},
+      "usage": {"inputs":{"input":"ClariusRawDeviceOptions"},"reads":["getImaging()","getProfile()"],"streams":["imaging","profile"],"api":["connection","stats"],"connection":["read","readFrame","seek","stats","close"]}
     },
     {
       "name": "clariusSidecarDevice",
       "source": "sidecar-device.ts",
-      "import": "health-codec/files/clarius"
+      "import": "health-codec/files/clarius",
+      "example": {"args": ["kind", "input"], "start": "setup"},
+      "usage": {"inputs":{"input":"ClariusSidecarDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","close"],"reads":"selected"}
     },
     {
       "name": "clariusCastDevice",
       "source": "cast-device.ts",
-      "import": "health-codec/local/clarius"
+      "import": "health-codec/local/clarius",
+      "example": {"args": ["options"], "start": "setup", "read": "getEvents()"},
+      "usage": {"inputs":{"options":"ClariusCastDeviceOptions"},"reads":["getEvents()","getImaging()","getAccelerometer()","getGyroscope()","getMagnetometer()"],"streams":["events","imaging","accelerometer","gyroscope","magnetometer"],"api":["connection","bufferStats"],"connection":["close"]}
     },
     {
       "name": "clariusCastSourceDevice",
       "source": "cast-source.ts",
-      "import": "health-codec/local/clarius"
+      "import": "health-codec/local/clarius",
+      "example": {"args": ["options"], "start": "setup", "read": "getEvents()"},
+      "usage": {"reads":["getEvents()","getImaging()","getAccelerometer()","getGyroscope()","getMagnetometer()"],"streams":["events","imaging","accelerometer","gyroscope","magnetometer"],"api":["connection","stats"],"connection":["read","close"]}
     },
     {
       "name": "clariusCastNativeDevice",
       "source": "../../../../health-codec-node/src/integrations/clarius/client.mjs",
-      "import": "health-codec-node/clarius"
+      "import": "health-codec-node/clarius",
+      "example": {"args": ["input"], "start": "{}", "read": "getEvents()"},
+      "usage": {"inputs":{"input":"{ source, libraryPath, port, pythonExecutable, librarySha256, address, certificate, storeDir }"},"reads":["getEvents()","getImaging()","getAccelerometer()","getGyroscope()","getMagnetometer()"],"streams":["events","imaging","accelerometer","gyroscope","magnetometer"],"api":["connection","stats"],"connection":["read","probeInfo","status","stats","close"]}
     }
   ]
 }

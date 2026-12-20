@@ -2,21 +2,110 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../PIEEG.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/PIEEG.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **PiEEG → versioned BrainFlow**
 
 Actual SDK playback and typed channel bindings checked. Pi platform, native runtime and physical acquisition acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Node host** · `health-codec-node` requires koffi@3.3.3 and the BrainFlow BoardController library for your platform.
+
+Match the exact board model below. Supply the BoardController path, source identity and the connection settings for that model. Include `source`, `libraryPath` in `setup` (`BrainFlowProfileSetup`).
 
 ~~~js
-import { brainFlowProfileDevice } from "health-codec-node/profiles"
+import { createHealthApi } from 'health-codec/api';
+import { brainFlowProfileDevice } from 'health-codec-node/profiles';
+
+const sensor = brainFlowProfileDevice('pieeg');
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `brainFlowProfileDevice` |
+| --- | --- |
+| Read once | `getEeg()` |
+| Stream names | `eeg` |
+| Commands | `device.command('describe')`, `device.command('insertMarker', input)` |
+| `device.api` | `connection`, `stats`, `profile` |
+| `device.api.connection()` | `insertMarker`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+To receive batches of 100 samples for up to ten seconds, use this version with numeric data.
+
+~~~js
+const recording = device.record('eeg', {
+  batchSize: 100,
+  onBatch(batch) {
+    console.log(batch);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+Request `describe` through the shared command API.
+
+~~~js
+const response = await device.command('describe');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[integration.json](integration.json) records the native protocol source and common factory. [Detailed data/access guide](../../../PIEEG.md) documents complete native rows,selector/platform requirements,SDK transformations and remaining physical/control/wire gates.
+[integration.json](integration.json) records the native protocol source and common factory. [Detailed data/access guide](../../../docs/eeg/PIEEG.md) documents complete native rows,selector/platform requirements,SDK transformations and remaining physical/control/wire gates.
 
 Model-specific definitions live in the optional Node package's matching folder. Shared native acquisition/ownership stays in the existing coordinator;no SDK binary or vendor JavaScript runtime is bundled.
 
@@ -80,12 +169,12 @@ unused. Health-codec preserves these SDK outputs without claiming that they
 are original counts, signed microvolts or calibrated physical measurements.
 Units therefore remain `unknown` by default.
 
-For raw signed ADC fidelity, the independent [ADS1299 decoder](../../../ADS1299.md) now
+For raw signed ADC fidelity, the independent [ADS1299 decoder](../../../docs/sensors/ADS1299.md) now
 accepts original SPI transactions, with a common host-source adapter. A real
 Linux SPI/GPIO capture bridge and physical calibration remain separate work.
 Do not repair the missing sign from this SDK matrix or
 reuse a generic serial/ADS decoder without verifying the exact board protocol.
-The limitation is recorded in the [machine inventory](../../../medical-profiles-coverage.json)
+The limitation is recorded in the [machine inventory](../../../evidence/coverage/medical-profiles-coverage.json)
 so it cannot be mistaken for a physically validated raw electrical path.
 
 The timestamp is host receive/event-processing time and the packet counter is
@@ -94,7 +183,7 @@ driver; native loss remains unknown. Full original SPI bytes and driver logs
 are not exposed by this profile. No inferred ECG/EMG or calibration operations
 are added. `.api.connection()` retains native matrix reads, descriptors,
 software markers and cleanup; `.api.profile()` supplies checked row/rate
-bindings. Existing [server](../../../SERVER.md), deadlines, bounded rings and worker
+bindings. Existing [server](../../../docs/api/SERVER.md), deadlines, bounded rings and worker
 processing remain shared.
 
 Metadata, selectors, row/rate binding, types and actual SDK5.23 **synthetic

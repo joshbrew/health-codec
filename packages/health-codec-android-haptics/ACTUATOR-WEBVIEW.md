@@ -40,7 +40,7 @@ On normal shutdown await client disconnect/native cancel receipt before
 transport close and session disposal. Failed cancellation quarantines the owner;
 do not discard it and claim release.
 
-The [core contract](../health-codec/ANDROID-FINAL.md) specifies framing,credits,
+The [core contract](../health-codec/docs/haptics/ANDROID-FINAL.md) specifies framing,credits,
 budgets,IEEE754/native-long representations and non-preemptible SDK calls.
 Canonical header admission stays on main;actuator JSON preflight,capture,effect
 construction,support/frequency queries and reply serialization use the existing

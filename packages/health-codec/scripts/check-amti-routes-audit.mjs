@@ -4,7 +4,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("amti-step2-audit.json", core),
+const a = await read("evidence/audits/amti-step2-audit.json", core),
   b = await read("docs/health-codec-integration-backlog.json");
 assert.equal(a.completedSteps, 2);
 assert.equal(a.totalSteps, 3);
@@ -93,11 +93,11 @@ for (const p of [...a.implementationRefs, ...t.implementation_refs])
   await stat(new URL(p, root));
 const pkg = await read("package.json", core),
   node = await read("packages/health-codec-node/package.json");
-assert.ok(pkg.files.includes("AMTI-ROUTES.md"));
-assert.ok(pkg.files.includes("amti-step2-audit.json"));
+assert.ok(pkg.files.includes("docs/motion/AMTI-ROUTES.md"));
+assert.ok(pkg.files.includes("evidence/audits/amti-step2-audit.json"));
 assert.ok(node.exports["./amti"]);
 assert.deepEqual(pkg.dependencies ?? {}, {});
-const guide = await readFile(new URL("AMTI-ROUTES.md", core), "utf8");
+const guide = await readFile(new URL("docs/motion/AMTI-ROUTES.md", core), "utf8");
 for (const text of [
   "step2/3",
   "amtiBsfDevice",

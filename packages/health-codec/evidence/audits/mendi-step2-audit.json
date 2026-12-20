@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "id": "mendi-step2",
+  "reviewedAt": "2026-11-01",
+  "status": "selected-ble-common-native-route-implemented",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "adapterImplemented": true,
+  "scope": "Mendi2/3:exact selected-device/revision-pinned V4 BLE/host session,all six native message reads/selected notifications,explicit bounded write-with-response controls and typed common optical/motion/temperature/power/events. Existing shared GATT/Capacitor/callback/wire/server reused;credit/deadline/late ownership fencing and awaited unsubscribe/close. No optical calibration,device clock,HbO/HbR/HR/SpO2 or physical model acceptance inferred.",
+  "publicEntries": [
+    "health-codec/local/mendi"
+  ],
+  "sources": [
+    {
+      "file": "device_v4.proto",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/proto/device_v4.proto",
+      "bytes": 2341,
+      "sha256": "94da93a7d6737cc794c630fa4d66bc2135325cc5c4a6e89ac01fb65fe4f19cb4",
+      "boundary": "33field declarations across six messages;all fields retained. Community V4 contract,not manufacturer attestation.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "protocol.rs",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/src/protocol.rs",
+      "bytes": 5745,
+      "sha256": "9f9c4b29041e1b072b36d2b903de3f9f72339329768f258f98c1b78c37e2b723",
+      "boundary": "Explicit six-characteristic vendor UUID namespace and standard revision-service distinction.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "parse.rs",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/src/parse.rs",
+      "bytes": 3515,
+      "sha256": "70ee4353e46b6d46274abd77d82e7459a452423cf2306802e94b15af63914fc5",
+      "boundary": "Parser cross-check,empty Frame handling. No receipt-time fabrication or sensor flag loss copied.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "mendi_client.rs",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/src/mendi_client.rs",
+      "bytes": 24671,
+      "sha256": "3d79fcdfc9f1f463bdc92b5c330160ed3a4ec80caedf5c6ed1bfa26fe751106c",
+      "boundary": "Acquisition/control reference for next step only;not executed or adopted as an automatic workflow.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://github.com/eugenehp/mendi/blob/6810bd1cc99f3deaece28206eaf0ef7975595562/LICENSE",
+      "bytes": 1056,
+      "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+      "boundary": "MIT reference license retained in NOTICE;no dependency on the upstream package.",
+      "executed": false,
+      "packaged": false
+    }
+  ],
+  "historicalEvidence": {
+    "step1": "evidence/audits/mendi-step1-audit.json",
+    "step1ReferenceProof": {
+      "independentPythonStruct": true,
+      "syntheticVectors": 28,
+      "comparedFields": 73,
+      "messageKinds": [
+        "frame",
+        "adc",
+        "sensor",
+        "imu",
+        "calibration",
+        "diagnostics"
+      ],
+      "vendorCodeExecuted": false,
+      "physicalHardware": false
+    },
+    "step1BrowserProof": {
+      "actualModuleWorker": true,
+      "values": [
+        -1,
+        36.5
+      ],
+      "voltage": 3900,
+      "imuBytes": [
+        0,
+        128,
+        255
+      ],
+      "inputCopied": true,
+      "present": [
+        "acc_x",
+        "temp"
+      ],
+      "capacity": true,
+      "format": true,
+      "service": "fc3eabb0-c6c4-49e6-922a-6e551c455af5",
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.50",
+      "physicalNeon": false
+    },
+    "step1InstalledPackageProof": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "nativeCounts": true,
+        "allSixMessageKinds": true,
+        "sourceNoticePackaged": true,
+        "guideAndAuditPackaged": true,
+        "radioOpened": false,
+        "optionalPackagesInstalled": 0,
+        "physicalHardware": false
+      }
+    },
+    "historicalProofsNotAddedToCurrentTotal": true
+  },
+  "contract": {
+    "expected": "Exact selected platform ID,firmware and hardware strings;all6V4 characteristics discovered before subscription/writes",
+    "source": "Host-pinned user/connection/device;bounded strings,not authenticated ownership",
+    "getters": [
+      "nirs",
+      "ppg",
+      "accelerometer",
+      "gyroscope",
+      "temperature",
+      "power",
+      "events"
+    ],
+    "defaultNotificationSubset": [
+      "frame"
+    ],
+    "nativeReads": [
+      "frame",
+      "sensor",
+      "imu",
+      "adc",
+      "diagnostics",
+      "calibration"
+    ],
+    "commands": [
+      "readMessage",
+      "setOpticalEnabled",
+      "sensor",
+      "imu",
+      "calibration"
+    ],
+    "remoteCommandRegistration": "explicit host allowlist in addition to native grants",
+    "defaultMaxWriteBytes": 20,
+    "writeMode": "GATT write-with-response;no implicit fragmentation/no-response fallback",
+    "defaultTimeoutMs": 10000,
+    "defaultCloseTimeoutMs": 2000,
+    "defaultOutstandingReadings": 4,
+    "defaultRetainedAccountingBytes": 262144,
+    "projection": "Relevant encoded fields only;raw counts and full native packet retained;no native clock/rate or hemoglobin conversion",
+    "cleanup": "Sequential unsubscribe and owned disable-write when possible;bounded close,late native fence;forced/unconfirmed cleanup explicit",
+    "physicalAcquisitionStopAcknowledged": false,
+    "backends": "No eager backend import/install;existing optional host adapter seam"
+  },
+  "validation": {
+    "coreCodecChecks": 24,
+    "newSessionChecks": 23,
+    "sharedGattRegressionChecks": 18,
+    "actualBrowserWorkerProofs": 1,
+    "authenticatedWorkerHttpProofs": 1,
+    "offlineTarballChecks": 1,
+    "totalFocusedChecksThisIncrement": 68,
+    "strictCoreAndNodeHints": true,
+    "actualBrowserEngine": true,
+    "syntheticCapacitorBleClient": true,
+    "physicalHardware": false,
+    "newRuntimeDownloads": 0,
+    "optionalBackendsInstalled": 0
+  },
+  "browserProof": {
+    "actualModuleWorker": true,
+    "syntheticSelectedGatt": true,
+    "nativeCount": 2147483647,
+    "rawKind": "frame",
+    "rawBytes": [
+      64,
+      255,
+      255,
+      255,
+      255,
+      7
+    ],
+    "clock": "host-receipt",
+    "firmware": "fixture-v4",
+    "writeConfirmed": true,
+    "deviceStateConfirmed": false,
+    "directKind": "adc",
+    "starts": 1,
+    "stops": 1,
+    "opticalWords": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "closed": true,
+    "linkClosed": true,
+    "optionalBackends": 0,
+    "physicalHardware": false,
+    "browserVersion": "156.0.4314.50",
+    "physicalNeon": false
+  },
+  "httpProof": {
+    "authenticatedWorkerHttp": true,
+    "hostSetupAndOwnerPinned": true,
+    "canonicalTypedRaw": true,
+    "hostReceiptClock": true,
+    "explicitReadCommand": true,
+    "unregisteredControlForbidden": true,
+    "cleanHostClose": true,
+    "optionalBackendsInstalled": 0,
+    "physicalHardware": false
+  },
+  "installedPackageProof": {
+    "offlineTarballInstall": "passed",
+    "installedPackages": [
+      "health-codec",
+      "health-codec-node"
+    ],
+    "optionalBackendsInstalled": false,
+    "workspaceLinks": false,
+    "proof": {
+      "installedCommonAndNativeSession": true,
+      "typedRawAndIdentity": true,
+      "explicitOpticalAndBalancedDisable": true,
+      "cleanClose": true,
+      "authenticatedWorkerHttp": true,
+      "hostSetupAndOwnerPinned": true,
+      "canonicalTypedRaw": true,
+      "hostReceiptClock": true,
+      "explicitReadCommand": true,
+      "unregisteredControlForbidden": true,
+      "cleanHostClose": true,
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false
+    }
+  },
+  "implementationRefs": [
+    "packages/health-codec/docs/optical/MENDI-BLE.md",
+    "packages/health-codec/evidence/audits/mendi-step2-audit.json",
+    "packages/health-codec/src/local/mendi.ts",
+    "packages/health-codec/src/integrations/mendi/client.ts",
+    "packages/health-codec/src/integrations/mendi/commands.ts",
+    "packages/health-codec/src/integrations/mendi/device.ts",
+    "packages/health-codec/src/integrations/mendi/session-types.ts",
+    "packages/health-codec/src/integrations/mendi/types.ts",
+    "packages/health-codec/src/integrations/mendi/integration.json",
+    "packages/health-codec/src/integrations/mendi/README.md",
+    "packages/health-codec/src/transports/bluetooth/command-gatt.ts",
+    "packages/health-codec/src/transports/bluetooth/capacitor.ts",
+    "packages/health-codec/src/api/callback.ts",
+    "packages/health-codec/tests/mendi-session.test.mjs",
+    "packages/health-codec/tests/fixtures/mendi-gatt.mjs",
+    "packages/health-codec/tests/consumer-mendi.ts",
+    "packages/health-codec/tests/mendi-session-proof.mjs",
+    "packages/health-codec/scripts/check-mendi-session-browser.mjs",
+    "packages/health-codec/scripts/check-mendi-session-installed.mjs",
+    "packages/health-codec/scripts/check-mendi-session-audit.mjs",
+    "packages/health-codec-node/tests/mendi-http-proof.mjs",
+    "packages/health-codec-node/tests/mendi-server-fixture.mjs",
+    "packages/health-codec-node/scripts/check-mendi-http.mjs"
+  ],
+  "remaining": [
+    "Step3 final source/model/native/runtime/resource/access audit.",
+    "Physical current Mendi firmware/model/platform,including any Pro compatibility,remains priority1,last.",
+    "No vendor cloud/app algorithms or proprietary calibration/hemoglobin/HR/saturation processing claimed."
+  ]
+}

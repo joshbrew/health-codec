@@ -2,8 +2,8 @@
 
 The bounded observed BSF105 reader,common/native handles and optional readonly
 Node worker/HTTP route have completed the selected final source/model/resource
-audit. Overall AMTI remains partial/contract-gated. [Final audit](../packages/health-codec/AMTI-AUDIT.md)
-and [39-test evidence](../packages/health-codec/amti-final-audit.json) record exact
+audit. Overall AMTI remains partial/contract-gated. [Final audit](../packages/health-codec/docs/motion/AMTI-AUDIT.md)
+and [39-test evidence](../packages/health-codec/evidence/audits/amti-final-audit.json) record exact
 coverage,source pins,buffer/metadata hardening and remaining SDK/export/server
 contracts. Priority8 now targets Kistler step1/3;physical acceptance is priority1,last.
 Historical route evidence remains in AMTI-ROUTES.md and amti-step2-audit.json.

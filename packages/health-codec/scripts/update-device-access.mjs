@@ -39,10 +39,10 @@ for (const e of (await readdir(base, { withFileTypes: true }))
     // Optional Node and Zepp packages retain their own backend/acquisition lifecycles.
     handles.set(key, h);
   }
-  const md = (p) => relative(core, p).replaceAll("\\", "/");
+  const md = (p) => relative(resolve(core, "docs/reference"), p).replaceAll("\\", "/");
   const line = (s) => String(s).replaceAll("|", "\\|").replaceAll("\n", " ");
   rows.push(
-    `| [${line(m.name)}](src/integrations/${m.id}/README.md) | ${kind} | ${common.map((h) => "`" + h.name + "` from `" + h.import + "`").join("<br>") || line(m.access.description)} | [setup](${md(resolve(folder, m.guide))}) |`,
+    `| [${line(m.name)}](../../src/integrations/${m.id}/README.md) | ${kind} | ${common.map((h) => "`" + h.name + "` from `" + h.import + "`").join("<br>") || line(m.access.description)} | [setup](${md(resolve(folder, m.guide))}) |`,
   );
 }
 const imports = [],
@@ -69,7 +69,7 @@ type CheckDelivery<D extends HealthDeviceDefinition> =
     Parameters<RemoteHealthDevice<D>['record']>[0] &
     Parameters<RemoteHealthDevice<D>['subscribe']>[0]
   ] ? true : false;\ntype Assert<T extends true>=T;\ntype IsAny<T>=0 extends (1 & T)?true:false;\n${imports.join("\n")}\n${assertions.join("\n")}\n`;
-const report = `# Device access coverage\n\nThis directory covers ${rows.length} integrations. ${kinds.device} register device factories with ${handles.size} distinct imports. The type check covers every factory and the local and remote callback methods for its declared streams. See [hardware and access limits](SUPPORT.md) for testing status.\n\n[Start a device](DEVICE-ACCESS.md), then check the stream list with (await device.capabilities()).stream. [Receive individual readings or batches](RECORDING.md) on any listed route. Use select for custom numeric formats. Each driver keeps its own setup options, data and native methods.\n\nOther entries include ${Object.entries(
+const report = `# Device access coverage\n\nThis directory covers ${rows.length} integrations. ${kinds.device} register device factories with ${handles.size} distinct imports. The type check covers every factory and the local and remote callback methods for its declared streams. See [hardware and access limits](SUPPORT.md) for testing status.\n\n[Start a device](../api/DEVICE-ACCESS.md), then check the stream list with (await device.capabilities()).stream. [Receive individual readings or batches](../api/RECORDING.md) on any listed route. Use select for custom numeric formats. Each driver keeps its own setup options, data and native methods.\n\nOther entries include ${Object.entries(
   kinds,
 )
   .filter(([k]) => k !== "device")
@@ -78,7 +78,7 @@ const report = `# Device access coverage\n\nThis directory covers ${rows.length}
     ", ",
   )}. A codec,job/import pipeline,protocol toolbox or access gate is not a working device handle. Shared-family/standards entries point to their concrete adapters.\n\n| Integration | Access kind | Common factory or required workflow | Guide |\n| --- | --- | --- | --- |\n${rows.join("\n")}\n`;
 for (const [path, contents] of [
-  [resolve(core, "DEVICE-ACCESS-COVERAGE.md"), report],
+  [resolve(core, "docs/reference/DEVICE-ACCESS-COVERAGE.md"), report],
   [
     resolve(
       root,

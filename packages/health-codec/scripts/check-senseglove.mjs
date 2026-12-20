@@ -75,7 +75,7 @@ if (process.argv.includes("--bundles")) {
     );
   console.log(JSON.stringify(result));
 } else {
-  const a = await read("packages/health-codec/senseglove-audit.json");
+  const a = await read("packages/health-codec/evidence/audits/senseglove-audit.json");
   assert.equal(a.status, "source-implemented");
   assert.equal(a.validation.tests.newFocusedTests, 33);
   assert.equal(a.validation.tests.totalPassed, 97);

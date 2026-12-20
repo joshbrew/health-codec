@@ -1,6 +1,6 @@
 # OpenHaptics optional native monitor
 
-The optional native HDAPI monitor supports the [common device handle](../health-codec/OPENHAPTICS-DEVICE.md) and [authenticated server/resource handling](../health-codec/OPENHAPTICS-SERVER.md) in the selected4/4 software baseline. The [pure HD/HL contracts](../health-codec/OPENHAPTICS.md) remain browser compatible and independent. No physical device or vendor DLL/SO has been executed by these software checks.
+The optional native HDAPI monitor supports the [common device handle](../health-codec/docs/haptics/OPENHAPTICS-DEVICE.md) and [authenticated server/resource handling](../health-codec/docs/haptics/OPENHAPTICS-SERVER.md) in the selected4/4 software baseline. The [pure HD/HL contracts](../health-codec/docs/haptics/OPENHAPTICS.md) remain browser compatible and independent. No physical device or vendor DLL/SO has been executed by these software checks.
 
 ```js
 import { createOpenHaptics } from 'health-codec-node/openhaptics';

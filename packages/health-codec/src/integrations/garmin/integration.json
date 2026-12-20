@@ -3,7 +3,7 @@
   "id": "garmin",
   "name": "garmin",
   "kind": "integration",
-  "guide": "../../../GARMIN-PERSONAL.md",
+  "guide": "../../../docs/wearables/GARMIN-PERSONAL.md",
   "routes": [
     {
       "kind": "cloud",
@@ -25,7 +25,9 @@
     {
       "name": "garminPersonalDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/garmin",
+      "example": {"args": ["client"], "read": "getSleep(request)"},
+      "usage": {"query":"{ date }","reads":["getSleep(request)","getHeartRate(request)","getHrv(request)","getActivity()","getProfile()","getNutrition(request)"],"api":["read","downloadActivity"],"client":{"from":"health-codec/cloud/garmin/personal","make":"createGarminPersonalClient","fields":["request","accessToken"]}}
     }
   ]
 }

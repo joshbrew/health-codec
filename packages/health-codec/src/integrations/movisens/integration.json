@@ -3,7 +3,7 @@
   "id": "movisens",
   "name": "Movisens selected BLE attributes",
   "kind": "integration",
-  "guide": "../../../MOVISENS.md",
+  "guide": "../../../docs/biofeedback/MOVISENS.md",
   "routes": [
     {
       "kind": "codec",
@@ -61,7 +61,9 @@
     {
       "name": "movisensDevice",
       "source": "device.ts",
-      "import": "health-codec/local/movisens"
+      "import": "health-codec/local/movisens",
+      "example": {"args": ["mapping", "options"], "start": "{}"},
+      "usage": {"inputs":{"mapping":"MovisensMapping","options":"{ source, expectedDeviceId, protocol }"},"streams":"selected","api":["connection","stats"],"connection":["read","pull","next","stats","close"],"reads":"selected"}
     }
   ]
 }

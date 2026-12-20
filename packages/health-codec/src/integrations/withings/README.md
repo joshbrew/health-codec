@@ -2,17 +2,31 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../WITHINGS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../docs/health-services/WITHINGS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Cloud OAuth/REST, raw/history/log records and subscriptions**
 
 Native read/poll/storage fixtures checked. Live account, scopes, subscription and device acceptance pending.
 
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Run the import or sync job
+
+Register createWithingsProvider in CloudEngine with host authorization, credentials/store and scheduling; consume typed provider records. No configured-client common factory exists for this ingestion-only route.
+
+[Requirements and supported operations](../../../docs/health-services/WITHINGS.md)
+
 Entry points · `health-codec/cloud/withings`
 
 <!-- end overview -->
 
-Integration ID: `withings`. [Full guide](../../../WITHINGS.md). [Machine-readable routes](integration.json).
+Integration ID: `withings`. [Full guide](../../../docs/health-services/WITHINGS.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
@@ -29,9 +43,9 @@ Imports remain inert. Real account access, hardware support and validation limit
 Import `createWithingsProvider` from `health-codec/cloud/withings` and pass the
 returned object to `createCloudEngine`. This is an independent implementation of
 the documented Withings Health Data API, with no Withings/earlier wrapper dependency.
-The core [cloud guide](../../../CLOUD.md) covers host authorization, encryption, workers,
+The core [cloud guide](../../../docs/api/CLOUD.md) covers host authorization, encryption, workers,
 leases, schedules and storage. The dated, endpoint-by-endpoint audit is
-[withings-coverage.json](../../../withings-coverage.json).
+[withings-coverage.json](../../../evidence/coverage/withings-coverage.json).
 
 **Validation:** synthetic provider responses, actual Node SQLite workers and public
 consumer typechecking. No real Withings credentials, demo account, physical device,

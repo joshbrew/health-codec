@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "id": "nirx-final",
+  "reviewedAt": "2026-11-01",
+  "priority": 7,
+  "target": "nirx-depth",
+  "status": "partial_gated",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "adapterImplemented": true,
+  "scope": "Selected NIRx baseline3/3 complete:typed observed LSL,host-pinned native/browser gateway,scoped standard SNIRF/readonly worker HTTP and final source/model/resource/access audit. Hardened native UID data-property pins and gateway control-character validation;16384-frame structural and actual browser/native proofs. Overall partial/gated for versioned native folders/.nirs,current accessory/control/TCP/API contracts and physical/current vendor acceptance. Public older-version native-file reader work is queued separately from access gates.",
+  "publicEntries": [
+    "health-codec/local/nirx",
+    "health-codec/files/nirx",
+    "health-codec-node/nirx",
+    "health-codec-node/nirx/snirf"
+  ],
+  "sources": [
+    {
+      "url": "https://nirx.net/file-formats",
+      "boundary": "Manufacturer separates native/.nirs/SNIRF/live LSL and directs exact layouts to software-specific manuals."
+    },
+    {
+      "url": "https://nirx.net/software",
+      "boundary": "Distinct Aurora/NIRStar acquisition contexts,not firmware or geometry attestation."
+    },
+    {
+      "url": "https://support.nirx.de/",
+      "boundary": "Returned sign-in page;no login/private manual accessed."
+    },
+    {
+      "url": "https://nirx.net/nirxwings1",
+      "boundary": "Accessory physiology route context;no inferred labels/units/rates/getters."
+    },
+    {
+      "url": "https://nirx.net/wings",
+      "boundary": "Combined Aurora accessory route context;full raw native channels retained."
+    },
+    {
+      "url": "https://github.com/mne-tools/mne-python/blob/a91b108a3f2f18327cc952f5ca24bf1abd7868f1/mne/io/nirx/nirx.py",
+      "commit": "a91b108a3f2f18327cc952f5ca24bf1abd7868f1",
+      "gitBlob": "d16bed6fa4ee6772723d1b4d2891ebc1b06c1451",
+      "reviewedLines": [
+        80,
+        180
+      ],
+      "boundary": "Original-author native reader version/saturation context only;no code copied,executed,installed or bundled;no default value substitution adopted."
+    },
+    {
+      "url": "https://github.com/fNIRS/snirf/blob/811c16ee730275d196b0ad910157ee632460bd57/snirf_specification.md",
+      "commit": "811c16ee730275d196b0ad910157ee632460bd57",
+      "gitBlob": "bb0e6b559707379905876da42a2d0730557f74ef",
+      "boundary": "Canonical shared standard SNIRF1.0/1.1 reader contract;not a native NIRx folder/.nirs parser or current vendor recording acceptance."
+    },
+    {
+      "url": "https://nirx.net/nirsport",
+      "boundary": "Manufacturer NIRSport2/Aurora route and configuration context;no default geometry or physical model attestation."
+    },
+    {
+      "url": "https://nirx.net/nirscout",
+      "boundary": "NIRScout family context;not universal firmware or direct-acquisition protocol."
+    },
+    {
+      "url": "https://nirx.net/",
+      "boundary": "Current product context including NIRScoutX+;no new hardware profile or inferred publisher schema."
+    },
+    {
+      "url": "https://nirx.de/downloads/NIRStar14-1_Manual_R15_2015-06-23.pdf",
+      "version": "NIRStar14.1 revision15,2015-06-23",
+      "reviewedSections": [
+        "5.6",
+        "13"
+      ],
+      "boundary": "Public versioned TCP/SDK and native-file descriptions;older-file implementation queued,not universally unavailable or current Aurora attestation. Not redistributed."
+    },
+    {
+      "url": "https://pstnet.com/wp-content/uploads/2023/10/E-Prime-Extensions-for-NIRx-3.0-User-Manual.pdf",
+      "version": "3.0.1.108",
+      "boundary": "Original-publisher Aurora API-mode integration workflow;not a complete independent wire/SDK contract. No software/manual bundled."
+    }
+  ],
+  "selectedNative": {
+    "emptySetup": true,
+    "hostPinned": [
+      "libraryPath",
+      "source",
+      "uid",
+      "includeXml",
+      "native limits"
+    ],
+    "oneExistingNativeChild": true,
+    "publisherPinsPreserved": true,
+    "nativeTools": [
+      "read",
+      "readFrame",
+      "clockCorrection",
+      "close"
+    ],
+    "backendLoadedOnImport": false
+  },
+  "selectedGateway": {
+    "emptySetup": true,
+    "hostPinned": [
+      "url",
+      "token",
+      "streamId",
+      "workerUrl"
+    ],
+    "oneExistingBrowserWorker": true,
+    "publisherPinsPreserved": true,
+    "inletHintsOnly": true,
+    "actualBrowserUdpClaim": false,
+    "maxCredentialAndUrlCodeUnits": 8192,
+    "maxStreamIdCodeUnits": 1024,
+    "maxTimeoutMs": 120000,
+    "dataOnlySnapshot": true,
+    "shutdownAcknowledgment": "Client worker terminates;native host owns source cleanup and lease. Actual proof separately awaits native acknowledgment."
+  },
+  "selectedRecording": {
+    "standardVersions": [
+      "1.0",
+      "1.1"
+    ],
+    "expectedSubjectIdRequired": true,
+    "exactTagsOptional": true,
+    "nativeApiSubjectScoped": true,
+    "hostPathAndLimitsFixed": true,
+    "emptyNodeSetup": true,
+    "readonlyWorker": true,
+    "optionalHdf5Lazy": true,
+    "finiteNoPrefetch": true,
+    "rawTimeUnitsAndProcessedTypesPreserved": true,
+    "arbitraryNativeOtherSubjectAccess": false,
+    "nativeFolderOrNirsParser": false
+  },
+  "modelBoundaries": [
+    {
+      "route": "NIRStar/Aurora observed LSL",
+      "status": "implemented"
+    },
+    {
+      "route": "Optional isolated liblsl inlet",
+      "status": "implemented"
+    },
+    {
+      "route": "Authenticated browser module-worker gateway",
+      "status": "implemented"
+    },
+    {
+      "route": "Scoped standard SNIRF1.0/1.1/core/HDF5/HTTP",
+      "status": "implemented"
+    },
+    {
+      "route": "NIRSport2/NIRScout/NIRScoutX/NIRSport1/current NIRScoutX+",
+      "status": "route_context_not_model_attestation"
+    },
+    {
+      "route": "WINGS1/WINGS2/BioLink physiology",
+      "status": "raw_or_explicit_auxiliary_only"
+    },
+    {
+      "route": "Separate markers/source clocks",
+      "status": "separately_authorized_not_silently_merged"
+    },
+    {
+      "route": "Public older-version native files",
+      "status": "queued_implementation_not_access_gate"
+    },
+    {
+      "route": "Current native folders/.nirs/accessory contracts",
+      "status": "contract_required"
+    },
+    {
+      "route": "Vendor TCP/SDK/Aurora API/direct radio",
+      "status": "contract_required"
+    },
+    {
+      "route": "Unannounced processing changes",
+      "status": "not_detectable_from_unchanged_metadata"
+    }
+  ],
+  "resources": {
+    "maxPublisherChannels": 4096,
+    "maxPublisherTextCodeUnits": 131072,
+    "maxGatewayUrlCodeUnits": 8192,
+    "maxWorkerUrlCodeUnits": 8192,
+    "maxTokenCodeUnits": 8192,
+    "maxStreamIdCodeUnits": 1024,
+    "dataOnlyGatewaySettings": true,
+    "gatewayControlCharactersRejected": true,
+    "nativeUidOwnDataProperty": true,
+    "workerUrlCopied": true,
+    "lateReadyFenced": true,
+    "publisherChecksPerFrame": 0,
+    "addedWaveformCopies": 0,
+    "backgroundWaveformPolling": 0,
+    "perFrameWorkers": 0,
+    "structuralFrames": 16384,
+    "totalProcessRamBoundClaim": false,
+    "physicalThroughputClaim": false,
+    "physicalModelProfilesAdded": 0
+  },
+  "shared": {
+    "corePinnedGateway": "packages/health-codec/src/integrations/nirs/pinned-gateway.ts",
+    "nodePinnedNative": "packages/health-codec-node/src/integrations/nirs/pinned-device.mjs",
+    "pinnedFamilies": [
+      "Artinis",
+      "NIRx"
+    ],
+    "coreScopedFactory": "packages/health-codec/src/integrations/snirf/scoped-device.ts",
+    "nodePinnedFileFactory": "packages/health-codec-node/src/integrations/snirf/scoped-device.mjs",
+    "recordingFamilies": [
+      "Artinis",
+      "OBELAB",
+      "NIRx"
+    ],
+    "canonicalSnirfErrorIdentity": true,
+    "perFrameWorkers": 0,
+    "addedWaveformCopies": 0,
+    "backgroundPolling": 0,
+    "optionalBackendDependencies": 0
+  },
+  "validation": {
+    "historicalRouteTests": 33,
+    "newFinalCoreTests": 5,
+    "newSharedNativePinTests": 2,
+    "newFinalTests": 7,
+    "totalFocusedTests": 40,
+    "strictCoreAndNodeHints": true,
+    "actualBrowserNativeGateway": {
+      "actualBrowserGateway": true,
+      "vendor": "NIRx",
+      "software": "Aurora",
+      "rawChannels": 2,
+      "selectedChannels": 1,
+      "values": [
+        0,
+        123.25,
+        -1
+      ],
+      "timestamps": [
+        130512.4204418,
+        130512.5454418,
+        130512.6714418
+      ],
+      "nan": true,
+      "infinity": true,
+      "typed": true,
+      "sameSelectedArray": true,
+      "source": "synthetic-authorized-person",
+      "xml": true,
+      "clockEvidence": true,
+      "setupWaveformPulls": 0,
+      "idleExtraPulls": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.50"
+    },
+    "actualStructuralBrowser": {
+      "frames": 16384,
+      "closes": 1,
+      "setupReads": 0,
+      "idleReads": 0,
+      "rawChannels": 4,
+      "selectedChannels": 2,
+      "xml": "<desc><original>Zoë 東京</original><opaque>native processing</opaque></desc>",
+      "zero": 0,
+      "nan": true,
+      "infinity": true,
+      "nativeLossUnknown": true,
+      "offset": 0.125,
+      "physicalHardware": false,
+      "backendsInstalled": 0,
+      "browserVersion": "156.0.4314.50"
+    },
+    "actualNativeCloseAcknowledged": true,
+    "forcedNativeClose": false,
+    "actualReadonlyHdf5Worker": true,
+    "authenticatedWorkerHttp": true,
+    "fileHashUnchanged": true,
+    "offlineCoreNodeInstall": true,
+    "optionalBackendsInstalled": 0,
+    "workspaceLinks": false,
+    "physicalHardware": false,
+    "vendorRecording": false
+  },
+  "followups": [
+    {
+      "id": "nirx-radio-controls",
+      "name": "NIRx direct device radio/acquisition controls",
+      "status": "access_gated",
+      "reason": "No complete exact-model/version USB/Wi-Fi/Bluetooth framing,identity,command/ack,calibration/processing and lifecycle contract established;app connectivity is not that contract.",
+      "next_requirement": "Published or authorized exact supported runtime/firmware protocols and vectors;no blanket approval requirement asserted.",
+      "url": "https://nirx.net/software"
+    },
+    {
+      "id": "nirx-vendor-tcp-api",
+      "name": "NIRx vendor TCP/SDK and Aurora acquisition API",
+      "status": "access_gated",
+      "reason": "Public integration/setup documentation establishes distinct interfaces but not a complete independently implementable request/response,compression,data/metadata,authorization and lifetime contract.",
+      "next_requirement": "Exact SDK/API version and complete public or authorized wire/runtime declarations plus permitted examples. Keep separate from LSL/gateway.",
+      "url": "https://nirx.de/downloads/NIRStar14-1_Manual_R15_2015-06-23.pdf"
+    },
+    {
+      "id": "nirx-current-native-recordings",
+      "name": "NIRx current native-folder/.nirs/accessory contracts",
+      "status": "access_gated",
+      "reason": "A public older-version manual does not establish all current Aurora/NIRStar native/MATLAB export,accessory/marker timing,saturation and ownership contracts;no corresponding parser is shipped.",
+      "next_requirement": "Exact supported current version schemas,all data/log/probe/unit/time/subject/processing fields and authorized examples. Public older-version work remains separately queued.",
+      "url": "https://nirx.net/file-formats"
+    }
+  ],
+  "implementationFollowups": [
+    {
+      "id": "nirx-nirstar141-native-files",
+      "name": "Bounded NIRStar14.1 native-file reader",
+      "status": "queued",
+      "reason": "Public versioned material was located;implementation and independent complete-file vectors are still needed. This is not an access gate.",
+      "next_requirement": "Implement only the explicitly supported version,with all header,source/detector,owner,clock,event,saturation and raw provenance requirements plus bounded parsing and typed native access.",
+      "url": "https://nirx.de/downloads/NIRStar14-1_Manual_R15_2015-06-23.pdf"
+    }
+  ],
+  "implementationRefs": [
+    "packages/health-codec/docs/optical/NIRX.md",
+    "packages/health-codec/evidence/audits/nirx-step2-audit.json",
+    "packages/health-codec/src/local/nirx.ts",
+    "packages/health-codec/src/files/nirx.ts",
+    "packages/health-codec/src/integrations/nirx/gateway.ts",
+    "packages/health-codec/src/integrations/nirx/snirf.ts",
+    "packages/health-codec/src/integrations/nirs/pinned-gateway.ts",
+    "packages/health-codec/src/integrations/snirf/scoped-device.ts",
+    "packages/health-codec/tests/nirx-routes.test.mjs",
+    "packages/health-codec-node/src/nirx.mjs",
+    "packages/health-codec-node/src/nirx.d.ts",
+    "packages/health-codec-node/src/nirx-snirf.mjs",
+    "packages/health-codec-node/src/nirx-snirf.d.ts",
+    "packages/health-codec-node/src/integrations/nirx/device.mjs",
+    "packages/health-codec-node/src/integrations/nirx/snirf.mjs",
+    "packages/health-codec-node/src/integrations/nirs/pinned-device.mjs",
+    "packages/health-codec-node/src/integrations/nirs/pinned-device.d.ts",
+    "packages/health-codec-node/src/integrations/snirf/scoped-device.mjs",
+    "packages/health-codec-node/tests/nirx-types.ts",
+    "packages/health-codec-node/tests/nirx-native.test.mjs",
+    "packages/health-codec-node/tests/nirx-snirf.test.mjs",
+    "packages/health-codec-node/tests/nirs-native-route-tests.mjs",
+    "packages/health-codec-node/tests/nirs-snirf-route-tests.mjs",
+    "packages/health-codec-node/tests/nirs-snirf-http-proof.mjs",
+    "packages/health-codec-node/tests/nirs-snirf-server-fixture.mjs",
+    "packages/health-codec-node/tests/nirx-installed-proof.mjs",
+    "packages/health-codec-node/scripts/check-nirx-installed.mjs",
+    "packages/health-codec-node/scripts/check-nirx-browser-gateway.mjs",
+    "packages/health-codec-node/scripts/browser-nirs-gateway-proof.mjs",
+    "packages/health-codec/scripts/check-nirx-routes-audit.mjs",
+    "packages/health-codec/docs/optical/NIRX-AUDIT.md",
+    "packages/health-codec/evidence/audits/nirx-final-audit.json",
+    "packages/health-codec/tests/nirx-final.test.mjs",
+    "packages/health-codec-node/tests/nirs-pinned-final.test.mjs",
+    "packages/health-codec/scripts/check-nirx-browser.mjs",
+    "packages/health-codec/scripts/check-nirx-final-audit.mjs"
+  ]
+}

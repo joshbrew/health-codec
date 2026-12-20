@@ -2,41 +2,424 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../MENTALAB.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/MENTALAB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Explore direct BLE/USB, raw files, LSL and BrainFlow**
 
 Independent 29-ID packet/control baseline, native liblsl and worker proofs. Actual model/current firmware/radio acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
 
-<details>
-<summary>Show all 6 factory imports</summary>
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Node host** · `health-codec-node` requires koffi@3.3.3 and the BrainFlow BoardController library for your platform.
+
+Match the exact board model below. Supply the BoardController path, source identity and the connection settings for that model. Include `source`, `libraryPath` in `setup` (`BrainFlowProfileSetup`).
 
 ~~~js
-import { brainFlowProfileDevice } from "health-codec-node/profiles"
-import { mentalabLslDevice } from "health-codec/local/mentalab"
-import { mentalabDevice } from "health-codec-node/mentalab"
-import { mentalabWireDevice } from "health-codec/local/mentalab/wire"
-import { mentalabRecordingDevice } from "health-codec/local/mentalab/wire"
-import { mentalabNativeDevice } from "health-codec/local/mentalab/wire"
+import { createHealthApi } from 'health-codec/api';
+import { brainFlowProfileDevice } from 'health-codec-node/profiles';
+
+const sensor = brainFlowProfileDevice('mentalab-explore-4');
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `brainFlowProfileDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getAccelerometer()`, `getGyroscope()`, `getTemperature()` |
+| Stream names | `eeg`, `accelerometer`, `gyroscope`, `temperature` |
+| Commands | `device.command('describe')`, `device.command('insertMarker', input)` |
+| `device.api` | `connection`, `stats`, `profile` |
+| `device.api.connection()` | `insertMarker`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+To receive batches of 100 samples for up to ten seconds, use this version with numeric data.
+
+~~~js
+const recording = device.record('eeg', {
+  batchSize: 100,
+  onBatch(batch) {
+    console.log(batch);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+Request `describe` through the shared command API.
+
+~~~js
+const response = await device.command('describe');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>mentalabLslDevice · health-codec/local/mentalab</summary>
+
+Supply `input`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/MENTALAB.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/MENTALAB.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `MentalabConfig { kind, uid, deviceName }`. `options` uses `MentalabDeviceOptions`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { mentalabLslDevice } from 'health-codec/local/mentalab';
+
+const sensor = mentalabLslDevice(input, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `mentalabLslDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>mentalabDevice · health-codec-node/mentalab</summary>
+
+**Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
+
+Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/MENTALAB.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`config` uses `MentalabConfig { kind, uid, deviceName }`. `options` uses `MentalabNativeOptions { source, libraryPath }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { mentalabDevice } from 'health-codec-node/mentalab';
+
+const sensor = mentalabDevice(config, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `mentalabDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>mentalabWireDevice · health-codec/local/mentalab/wire</summary>
+
+Supply `selection`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/MENTALAB.md) for the accepted values.
+
+`selection` uses `MentalabWireSelection`. `options` uses `{ profile, source, timestampBytes }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { mentalabWireDevice } from 'health-codec/local/mentalab/wire';
+
+const sensor = mentalabWireDevice(selection, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `mentalabWireDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
+| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `metadata`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>mentalabRecordingDevice · health-codec/local/mentalab/wire</summary>
+
+Supply `selection`, `options` when creating the driver. See the [driver guide](../../../docs/eeg/MENTALAB.md) for the accepted values.
+
+`selection` uses `MentalabWireSelection`. `options` uses `{ profile, source, timestampBytes, bytes }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { mentalabRecordingDevice } from 'health-codec/local/mentalab/wire';
+
+const sensor = mentalabRecordingDevice(selection, options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `mentalabRecordingDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
+| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `metadata`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>mentalabNativeDevice · health-codec/local/mentalab/wire</summary>
+
+Supply `selection`, `input` when creating the driver. See the [driver guide](../../../docs/eeg/MENTALAB.md) for the accepted values.
+
+`selection` uses `MentalabWireSelection`. `input` uses `{ profile, transport, source, timestampBytes }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { mentalabNativeDevice } from 'health-codec/local/mentalab/wire';
+
+const sensor = mentalabNativeDevice(selection, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `mentalabNativeDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEmg()`, `getEcg()`, `getEog()`, `getProfile()` |
+| Stream names | `eeg`, `emg`, `ecg`, `eog`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `metadata`, `close`, `setSamplingRate`, `setImpedanceMode`, `setTestSignal`, `formatMemory`, `resetSettings` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
 
 </details>
 
 <!-- end overview -->
 
-Integration ID: `mentalab`. [Full guide](../../../MENTALAB.md). [Machine-readable routes](integration.json).
+Integration ID: `mentalab`. [Full guide](../../../docs/eeg/MENTALAB.md). [Machine-readable routes](integration.json).
 
 Owned explorepy profile: [types](types.ts), [metadata](metadata.ts), [common factory](device.ts). Public `health-codec/local/mentalab` and optional `health-codec-node/mentalab`. Exact ExG,motion and canonical string-marker contracts use shared LSL XML/ownership/batch and pull mechanisms. Native tools use only `.api`.
 
-Existing BrainFlow4/8 model metadata remains in the [Node integration folder](../../../../health-codec-node/src/integrations/mentalab/README.md) through `health-codec-node/profiles`;see [BrainFlow profiles](../../../BRAINFLOW-PROFILES.md). The two acquisition routes do not imply blanket model/physical acceptance.
+Existing BrainFlow4/8 model metadata remains in the [Node integration folder](../../../../health-codec-node/src/integrations/mentalab/README.md) through `health-codec-node/profiles`;see [BrainFlow profiles](../../../docs/eeg/BRAINFLOW-PROFILES.md). The two acquisition routes do not imply blanket model/physical acceptance.
 
 Imports are inert. No vendor SDK/runtime/code or device recordings are bundled. Physical/current publisher/firmware/platform acceptance and remaining verified-contract gates remain separate.
 
-[Independent packet/file/host-feed guide](../../../MENTALAB-WIRE.md): `health-codec/local/mentalab/wire` owns [types](wire/types.ts), [decoder](wire/codec.ts), [passive client](wire/client.ts), [recording cursor](wire/recording.ts) and [common handles](wire/device.ts). The selected direct Mentalab baseline is complete 3/3 with all 29 pinned public packet IDs, owned BLE/USB acquisition/control receipts and the [final audit](../../../mentalab-native-audit.json). Source clocks/raw samples stay distinct from LSL publisher clocks and rounded values. Exact reduced-channel/time/marker/memory-transfer contracts and physical acceptance remain explicit limits in the native guide.
+[Independent packet/file/host-feed guide](../../../docs/eeg/MENTALAB-WIRE.md): `health-codec/local/mentalab/wire` owns [types](wire/types.ts), [decoder](wire/codec.ts), [passive client](wire/client.ts), [recording cursor](wire/recording.ts) and [common handles](wire/device.ts). The selected direct Mentalab baseline is complete 3/3 with all 29 pinned public packet IDs, owned BLE/USB acquisition/control receipts and the [final audit](../../../evidence/audits/mentalab-native-audit.json). Source clocks/raw samples stay distinct from LSL publisher clocks and rounded values. Exact reduced-channel/time/marker/memory-transfer contracts and physical acceptance remain explicit limits in the native guide.
 
-[Native BLE/USB/control guide](../../../MENTALAB-NATIVE.md) covers [native types](wire/native-types.ts), [configuration](wire/native-config.ts), [transport bindings](wire/native-port.ts), [live owner](wire/native.ts), [common factory](wire/native-device.ts) and [command encoder](wire/commands.ts). Literal grants expose only their native methods; the existing byte owner fences writes before releasing transport ownership.
+[Native BLE/USB/control guide](../../../docs/eeg/MENTALAB-NATIVE.md) covers [native types](wire/native-types.ts), [configuration](wire/native-config.ts), [transport bindings](wire/native-port.ts), [live owner](wire/native.ts), [common factory](wire/native-device.ts) and [command encoder](wire/commands.ts). Literal grants expose only their native methods; the existing byte owner fences writes before releasing transport ownership.
 
 <!-- generated driver guide -->
 
@@ -44,11 +427,11 @@ Imports are inert. No vendor SDK/runtime/code or device recordings are bundled. 
 
 <img src="../../../assets/icons/mentalab.svg" width="28" height="28" alt="Mentalab Explore">
 
-[Independent raw packet/recording/host-feed API](../../../MENTALAB-WIRE.md) is implemented for the pinned 29-ID packet grammar, with exact ADC/status/metadata/motion/environment/calibration/events and device ticks. The selected Mentalab direct baseline is complete 3/3: [owned BLE/USB acquisition and explicit control receipts](../../../MENTALAB-NATIVE.md) reuse the raw decoder and common/native API, and the [final audit](../../../mentalab-native-audit.json) records exact scope and remaining contracts. No SDK/backend is bundled. Physical acceptance remains priority 1, last. The rest of this guide describes the existing LSL acquisition route.
+[Independent raw packet/recording/host-feed API](../../../docs/eeg/MENTALAB-WIRE.md) is implemented for the pinned 29-ID packet grammar, with exact ADC/status/metadata/motion/environment/calibration/events and device ticks. The selected Mentalab direct baseline is complete 3/3: [owned BLE/USB acquisition and explicit control receipts](../../../docs/eeg/MENTALAB-NATIVE.md) reuse the raw decoder and common/native API, and the [final audit](../../../evidence/audits/mentalab-native-audit.json) records exact scope and remaining contracts. No SDK/backend is bundled. Physical acceptance remains priority 1, last. The rest of this guide describes the existing LSL acquisition route.
 
 The checked publisher profile adds typed ExG, orientation and marker handles to the existing isolated LSL backend. Existing BrainFlow Explore4/8 profiles remain available through `health-codec-node/profiles`; they are separate acquisition routes. The new route checks the publisher schema, rather than assuming a marketing model, electrode montage, radio transport or hardware identity.
 
-Public imports: `health-codec/local/mentalab` for browser/host gateways and `health-codec-node/mentalab` for an explicitly installed Node/liblsl host. All source-specific implementation lives in `src/integrations/mentalab/`. [Coverage and evidence](../../../mentalab-coverage.json), [route manifest](../../../src/integrations/mentalab/integration.json), [shared LSL setup](../../../BRIDGES.md).
+Public imports: `health-codec/local/mentalab` for browser/host gateways and `health-codec-node/mentalab` for an explicitly installed Node/liblsl host. All source-specific implementation lives in `src/integrations/mentalab/`. [Coverage and evidence](../../../evidence/coverage/mentalab-coverage.json), [route manifest](integration.json), [shared LSL setup](../../../docs/api/BRIDGES.md).
 
 ## Quick start
 
@@ -165,7 +548,7 @@ The explicit native session remains available at `board.api.connection()`, inclu
 
 In a browser, use `mentalabLslDevice(config,{connect:(input,signal)=>ownedLslConnection})` from `health-codec/local/mentalab`. The structural connection supplies `source`, `ready:{descriptors}`, `read()`, `closed` and `close()`. It must match the existing LSL bridge batch contract. Browser metadata parsing and projections are dependency-free and worker-safe; browsers do not acquire a native liblsl inlet themselves.
 
-For remote applications, export `createDevices()` from a host module returning `{board:{device:mentalabDevice(config,hostOptions),setup:{}}}`, then use the existing `startHealthDemoWorker` and authenticated `connectHealthServer` workflow in [SERVER.md](../../../SERVER.md). The host pins UID/device name/source ownership; client setup cannot replace them. No separate Mentalab server or wire format is necessary.
+For remote applications, export `createDevices()` from a host module returning `{board:{device:mentalabDevice(config,hostOptions),setup:{}}}`, then use the existing `startHealthDemoWorker` and authenticated `connectHealthServer` workflow in [SERVER.md](../../../docs/api/SERVER.md). The host pins UID/device name/source ownership; client setup cannot replace them. No separate Mentalab server or wire format is necessary.
 
 Imports/registration are inert. Acquisition runs in the existing isolated native backend after explicit setup. The shared reader adds no prefetch/background drain or keepalive; empty reads use demand-driven10–250ms backoff. Getters/streams share the existing consumer lease and support its cancellation/deadline cleanup. A single-use inlet cannot be borrowed across profiles.
 
@@ -173,6 +556,6 @@ Default pull limits:4096 samples,262144 values and8MiB retained/owned storage; c
 
 ## Verification and remaining work
 
-19 new core tests,2 Node tests and4 actual liblsl outlet/inlet tests pass.45 existing DSI/TMSi/BrainAccess core tests plus the actual BrainAccess native test pass after the shared metadata/batch changes. Strict public compiler consumers verify exact getters, native tools, string markers and quaternion presence. Actual browser module workers exercise all four layouts; authenticated worker HTTP preserves all three outlet kinds without optional backends. A development-only probe executes the pinned vendor LslServer definitions against synthetic settings/pylsl sinks:36 configurations confirm masked/custom channel names,9/13-row motion and omitted push timestamps. It imports no vendor SDK and performs no hardware acquisition. Installed-archive evidence is tracked in [mentalab-coverage.json](../../../mentalab-coverage.json).
+19 new core tests,2 Node tests and4 actual liblsl outlet/inlet tests pass.45 existing DSI/TMSi/BrainAccess core tests plus the actual BrainAccess native test pass after the shared metadata/batch changes. Strict public compiler consumers verify exact getters, native tools, string markers and quaternion presence. Actual browser module workers exercise all four layouts; authenticated worker HTTP preserves all three outlet kinds without optional backends. A development-only probe executes the pinned vendor LslServer definitions against synthetic settings/pylsl sinks:36 configurations confirm masked/custom channel names,9/13-row motion and omitted push timestamps. It imports no vendor SDK and performs no hardware acquisition. Installed-archive evidence is tracked in [mentalab-coverage.json](../../../evidence/coverage/mentalab-coverage.json).
 
-Physical headsets, current application/firmware variations, sustained throughput, Bluetooth/USB/platform behavior and device-level timing remain unverified. Independent raw packet decoding, finite binary recordings and passive host feeds are now implemented in [MENTALAB-WIRE.md](../../../MENTALAB-WIRE.md). Selected [owned BLE/USB acquisition and explicit controls](../../../MENTALAB-NATIVE.md) are now implemented. Full physical pairing/firmware/platform acceptance, computed impedance, remaining device storage/SDK/clock/marker contracts and publisher launch/stop remain separate work. No blanket Explore/Explore+/ExplorePro model support or medical validation is asserted. [SMARTING's separate access audit](../../../SMARTING.md) records why it has no guessed vendor profile.
+Physical headsets, current application/firmware variations, sustained throughput, Bluetooth/USB/platform behavior and device-level timing remain unverified. Independent raw packet decoding, finite binary recordings and passive host feeds are now implemented in [MENTALAB-WIRE.md](../../../docs/eeg/MENTALAB-WIRE.md). Selected [owned BLE/USB acquisition and explicit controls](../../../docs/eeg/MENTALAB-NATIVE.md) are now implemented. Full physical pairing/firmware/platform acceptance, computed impedance, remaining device storage/SDK/clock/marker contracts and publisher launch/stop remain separate work. No blanket Explore/Explore+/ExplorePro model support or medical validation is asserted. [SMARTING's separate access audit](../../../docs/eeg/SMARTING.md) records why it has no guessed vendor profile.

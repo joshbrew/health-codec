@@ -1,4 +1,4 @@
-/** Exact selected English STR label facts from the pinned source in RESMED.md.
+/** Exact selected English STR label facts from the pinned source in docs/home-health/RESMED.md.
  * All matching channels survive in header order, including repeated Max PS/Min PS.
  * Labels are not a model, mode, generation, UTC or clinical compatibility detector.
  * Every setting is a reported native numeric field: no enum remapping, sentinel repair,

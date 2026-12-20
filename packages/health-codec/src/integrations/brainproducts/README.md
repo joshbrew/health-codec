@@ -2,22 +2,87 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../BRAINPRODUCTS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/BRAINPRODUCTS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **BrainVision RDA signed16/float32 → TCP/worker**
 
 Independent framing, markers and worker/HTTP checks. Physical Recorder/amplifier/current release acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/eeg/BRAINPRODUCTS.md) for the accepted values.
+
+`options` uses `{ source }`.
 
 ~~~js
-import { brainProductsDevice } from "health-codec/local/brainproducts"
+import { createHealthApi } from 'health-codec/api';
+import { brainProductsDevice } from 'health-codec/local/brainproducts';
+
+const sensor = brainProductsDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `brainProductsDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getEvents()` |
+| Stream names | `eeg`, `events` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `metadata`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
 Owned selected float32/signed16 TCP protocol implementation: [integration.json](integration.json).
-Setup, typed getters, native I/O, boundaries and validation: [../../../BRAINPRODUCTS.md](../../../BRAINPRODUCTS.md).
+Setup, typed getters, native I/O, boundaries and validation: [../../../BRAINPRODUCTS.md](../../../docs/eeg/BRAINPRODUCTS.md).
 
 - `codec.ts`: independent browser-compatible bounded RDA envelope/Start/Data16/Data32/marker parser.
 - `session.ts`: owned passive byte-port lifecycle, source pins, deadlines and cleanup.
@@ -217,7 +282,7 @@ The session snapshots host chunks, pins source metadata, reserves each port once
 
 ## Source audit and validation
 
-The route was independently implemented from the [official Brain Products RDA client](https://github.com/brain-products/LSL-BrainVisionRDA), pinned at `dbc27fed53b73803c1944e8b22dd5131e1e19639`, particularly `rda_message.h` and its data32/resolution handling. The vendor-authored [Recorder 1.23.0003 manual, revision027 (2020-11-09), pages180–182](https://www.nmr.mgh.harvard.edu/~tatiana/BrainVisionManuals/Recorder_and_VideoRecorder/20201109_Recorder.pdf) explicitly defines signed16 Data16 and the matching Data32 layout. That public manual is source evidence for this implementation, not a claim that current Recorder releases are identical. File hashes, scope and access gates are recorded in [coverage](../../../brainproducts-coverage.json). Vendor code, manuals, SDKs and binaries are not redistributed. The current [vendor download page](https://www.brainproducts.com/downloads/recorder-1/) links newer examples/manuals behind account access; those were not accessed or assumed equivalent.
+The route was independently implemented from the [official Brain Products RDA client](https://github.com/brain-products/LSL-BrainVisionRDA), pinned at `dbc27fed53b73803c1944e8b22dd5131e1e19639`, particularly `rda_message.h` and its data32/resolution handling. The vendor-authored [Recorder 1.23.0003 manual, revision027 (2020-11-09), pages180–182](https://www.nmr.mgh.harvard.edu/~tatiana/BrainVisionManuals/Recorder_and_VideoRecorder/20201109_Recorder.pdf) explicitly defines signed16 Data16 and the matching Data32 layout. That public manual is source evidence for this implementation, not a claim that current Recorder releases are identical. File hashes, scope and access gates are recorded in [coverage](../../../evidence/coverage/brainproducts-coverage.json). Vendor code, manuals, SDKs and binaries are not redistributed. The current [vendor download page](https://www.brainproducts.com/downloads/recorder-1/) links newer examples/manuals behind account access; those were not accessed or assumed equivalent.
 
 Validation uses ten original independent Python `struct` vectors for both formats across 1/2/3/8/32-channel streams, exact sample and scaled values, uint32 wrap, marker duration and extension bytes. Focused tests cover every byte split, one-byte fragments, coalescence, native float words, malformed dimensions/strings/markers/GUIDs, budgets, source ownership, cancellation, whole deadlines, late opening, forced cleanup and precise TypeScript hints. Actual local TCP sources also pass through the acquisition module worker and authenticated HTTP to typed arrays/canonical events, with zero source writes and no optional backend installed.
 

@@ -3,7 +3,7 @@
   "id": "senso",
   "name": "Senso DK3 and Data Provider source protocols",
   "kind": "integration",
-  "guide": "../../../SENSO.md",
+  "guide": "../../../docs/haptics/SENSO.md",
   "routes": [
     {
       "kind": "codec",
@@ -29,7 +29,7 @@
       "sources": [
         "source.json",
         "native-source.json",
-        "../../../SENSO.md",
+        "../../../docs/haptics/SENSO.md",
         "../../../../health-codec-node/src/senso.mjs",
         "../../../../health-codec-node/src/senso.d.ts",
         "../../../../health-codec-node/src/integrations/senso/client.mjs",
@@ -37,14 +37,14 @@
         "../../../../health-codec-node/src/integrations/senso/options.mjs",
         "../../../../health-codec-node/src/integrations/senso/README.md",
         "device-source.json",
-        "../../../SENSO-DEVICE.md",
+        "../../../docs/haptics/SENSO-DEVICE.md",
         "../../../../health-codec-node/src/senso-device.mjs",
         "../../../../health-codec-node/src/senso-device.d.ts",
         "../../../../health-codec-node/src/integrations/senso/device.mjs",
         "output-source.json",
         "../../../../health-codec-node/src/integrations/senso/output.mjs",
         "server-source.json",
-        "../../../SENSO-SERVER.md",
+        "../../../docs/haptics/SENSO-SERVER.md",
         "../../../../health-codec-node/src/integrations/senso/server.mjs",
         "../../../../health-codec-node/src/integrations/senso/server.d.ts"
       ],
@@ -59,7 +59,7 @@
       "status": "Direct BLE gated:older source repeats UUIDs and lacks complete signedness/scales;DK3 Android is not a verified browser/Capacitor GATT profile.",
       "sources": [
         "source.json",
-        "../../../SENSO.md"
+        "../../../docs/haptics/SENSO.md"
       ],
       "entrypoints": []
     }
@@ -86,7 +86,9 @@
     {
       "name": "sensoDevice",
       "import": "health-codec-node/senso/device",
-      "source": "../../../../health-codec-node/src/integrations/senso/device.mjs"
+      "source": "../../../../health-codec-node/src/integrations/senso/device.mjs",
+      "example": {"args": ["options"], "start": "setup", "read": "getEvents()"},
+      "usage": {"inputs":{"options":"SensoCommonOptions { protocol, remote, selection, source, transport }"},"reads":["getEvents()","getActivity()","getProfile()"],"streams":["events","activity"],"commands":["status"],"api":["connection","currentNative","inspect","stats"],"connection":["read","sendQuery","vibrate","stopVibration","inspect","stats","close"]}
     }
   ]
 }

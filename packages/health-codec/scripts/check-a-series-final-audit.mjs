@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 const root = new URL("../../../", import.meta.url),
   read = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
-const a = await read("packages/health-codec/mindray-a-series-final-audit.json"),
+const a = await read("packages/health-codec/evidence/audits/mindray-a-series-final-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json"),
   w = b.ventilator_work,
   v = a.validation,
@@ -98,7 +98,7 @@ for (const key of [
 assert.equal(v.isolatedCoreInstall.proof.serialFeed.zeroWrites, true);
 assert.equal(
   w.audit,
-  "packages/health-codec/mindray-a-series-final-audit.json",
+  "packages/health-codec/evidence/audits/mindray-a-series-final-audit.json",
 );
 for (const key of [
   "status",
@@ -141,7 +141,7 @@ assert.equal(
     (e) => e.import?.endsWith(".js") && !e.import.startsWith("./dist/workers/"),
   ).length,
 );
-assert.ok(pkg.files.includes("mindray-a-series-final-audit.json"));
+assert.ok(pkg.files.includes("evidence/audits/mindray-a-series-final-audit.json"));
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
 console.log(

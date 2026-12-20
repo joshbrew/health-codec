@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("datex-step3-active-audit.json", core),
+const a = await read("evidence/audits/datex-step3-active-audit.json", core),
   b = await read("docs/health-codec-integration-backlog.json"),
   w = b.ge_bedside_work,
   v = a.validation,
@@ -90,17 +90,17 @@ assert.equal(
 if (w.finalAuditComplete)
   assert.equal(
     w.activeAudit,
-    "packages/health-codec/datex-step3-active-audit.json",
+    "packages/health-codec/evidence/audits/datex-step3-active-audit.json",
   );
 else {
   assert.equal(w.scope, a.scope);
   assert.deepEqual(w.validation, v);
-  assert.equal(w.audit, "packages/health-codec/datex-step3-active-audit.json");
+  assert.equal(w.audit, "packages/health-codec/evidence/audits/datex-step3-active-audit.json");
 }
 await checkDatexAuditState(b, w, read);
 for (const p of a.implementationRefs) await stat(new URL(p, root));
 const pkg = await read("package.json", core);
-for (const f of ["DATEX-ACTIVE.md", "datex-step3-active-audit.json"])
+for (const f of ["docs/clinical/DATEX-ACTIVE.md", "evidence/audits/datex-step3-active-audit.json"])
   assert.ok(pkg.files.includes(f));
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});

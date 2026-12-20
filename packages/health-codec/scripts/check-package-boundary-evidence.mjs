@@ -5,9 +5,9 @@ import { boundaryPackages, declarationResolutionModes, isBoundaryImport, package
 const core = new URL('../', import.meta.url);
 const docs = new URL('../../docs/', core);
 const integrations = new URL('src/integrations/', core);
-const reportPath = 'packages/health-codec/package-boundary-evidence.json';
+const reportPath = 'packages/health-codec/evidence/reports/package-boundary-evidence.json';
 const evidenceFields = new Set(['archiveBoundary', 'archiveEvidence', 'packageBoundaryEvidence', 'packageEvidence']);
-const report = JSON.parse(await readFile(new URL('package-boundary-evidence.json', core), 'utf8'));
+const report = JSON.parse(await readFile(new URL('evidence/reports/package-boundary-evidence.json', core), 'utf8'));
 assert.equal(report.installedPackages, boundaryPackages.length);
 assert.equal(report.optionalBackends, 0);
 assert.equal(report.implicitDownloads, 0);
@@ -22,7 +22,7 @@ const browserWorkerEntries = [];
 for (const name of boundaryPackages) {
   const manifest = JSON.parse(await readFile(new URL(`../${name}/package.json`, core), 'utf8'));
   const current = packageExportInventory(manifest.exports);
-  assert.deepEqual(report.exportInventory[name], current, `Package exports changed for ${name}. Refresh the report using BACKENDS.md.`);
+  assert.deepEqual(report.exportInventory[name], current, `Package exports changed for ${name}. Refresh the report using docs/start/BACKENDS.md.`);
   const targets = packageExportTargets(manifest.exports);
   assert.equal(report.verifiedExportTargets[name], targets.length, `Package export target count changed for ${name}`);
   declarationImports += targets.filter(({ condition }) => condition === 'types').length;
@@ -33,9 +33,9 @@ for (const name of boundaryPackages) {
 }
 assert.equal(report.imports, imports);
 assert.deepEqual(report.strictDeclarations, { imports: declarationImports, moduleResolution: declarationResolutionModes },
-  'Missing strict installed declaration verification. Refresh the report using BACKENDS.md.');
+  'Missing strict installed declaration verification. Refresh the report using docs/start/BACKENDS.md.');
 assert.deepEqual(report.browserWorkers?.publicEntries, browserWorkerEntries.sort(),
-  'Missing installed browser worker verification. Refresh the report using BACKENDS.md.');
+  'Missing installed browser worker verification. Refresh the report using docs/start/BACKENDS.md.');
 
 let references = 0;
 function checkReferences(value, file) {

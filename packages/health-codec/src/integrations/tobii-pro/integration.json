@@ -3,7 +3,7 @@
   "id": "tobii-pro",
   "name": "Tobii Pro screen tracker SDK dictionaries",
   "kind": "integration",
-  "guide": "../../../TOBII-PRO.md",
+  "guide": "../../../docs/motion/TOBII-PRO.md",
   "routes": [
     {
       "kind": "codec",
@@ -56,12 +56,16 @@
     {
       "name": "tobiiProSourceDevice",
       "source": "device.ts",
-      "import": "health-codec/local/tobii-pro"
+      "import": "health-codec/local/tobii-pro",
+      "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"{ source, serial, address, streams }"},"reads":["getGaze()","getPupil()","getVideo()","getEvents()","getProfile()"],"streams":["gaze","pupil","video","events","profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
     },
     {
       "name": "tobiiProDevice",
       "source": "../../../../health-codec-node/src/integrations/tobii-pro/client.mjs",
-      "import": "health-codec-node/tobii-pro"
+      "import": "health-codec-node/tobii-pro",
+      "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"{ serial, source, pythonExecutable, address }"},"reads":["getGaze()","getPupil()","getVideo()","getEvents()","getProfile()"],"streams":["gaze","pupil","video","events","profile"],"api":["connection","stats"],"connection":["stats","close","metadata","read","getSystemTimeStamp","getAllGazeOutputFrequencies","getGazeOutputFrequency","setGazeOutputFrequency","getAllEyeTrackingModes","getEyeTrackingMode","setEyeTrackingMode","getDisplayArea","setDisplayArea","setDeviceName","retrieveCalibrationData","applyCalibrationData","applyLicenses","clearAppliedLicenses"]}
     }
   ]
 }

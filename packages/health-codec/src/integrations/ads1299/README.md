@@ -2,21 +2,81 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [Guide](../../../ADS1299.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#bluetooth-and-sensor-boards) · [Guide](../../../docs/sensors/ADS1299.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Host SPI/GPIO frames → signed ADC decoder/common handle**
 
 Frame/bulk decoding implemented. Host supplies acquisition and transport.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `'eeg'`, `options` when creating the driver. See the [driver guide](../../../docs/sensors/ADS1299.md) for the accepted values. Pass the [connection or input settings](../../../docs/sensors/ADS1299.md) as `setup`.
+
+`options` uses `Ads1299DeviceOptions { channels }`.
 
 ~~~js
-import { ads1299Device } from "health-codec/local/ads1299"
+import { createHealthApi } from 'health-codec/api';
+import { ads1299Device } from 'health-codec/local/ads1299';
+
+const sensor = ads1299Device('eeg', options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `ads1299Device` |
+| --- | --- |
+| Read once | `getEeg()` |
+| Stream names | `eeg` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `start`, `stop`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[integration.json](integration.json) records the independent conversion decoder and common host-source adapter. [Exact format,types,timing and access boundary](../../../ADS1299.md).
+[integration.json](integration.json) records the independent conversion decoder and common host-source adapter. [Exact format,types,timing and access boundary](../../../docs/sensors/ADS1299.md).
 
 `decoder.ts` owns signed/status/optional nominal-voltage and allocation-efficient bulk parsing;`device.ts` owns the typed raw capture input and common getter binding. Native SPI/GPIO access must be supplied by an owned host bridge;no device transport is fabricated.
 
@@ -143,7 +203,7 @@ browser SPI API, capture DRDY timestamps, infer daisy-chain layouts or merge
 two chips into a synchronized16-channel record. Dual-chip boards need explicit
 host chip/clock identity and acquisition coordination. A worker/Node/Pi service
 must provide raw transactions before any lossy SDK conversion. This route cannot
-repair the transformed values from the [PiEEG native SDK](../../../PIEEG.md) or rounded
+repair the transformed values from the [PiEEG native SDK](../../../docs/eeg/PIEEG.md) or rounded
 server JSON. The separately audited PiEEG-server protocol is not implemented by
 this decoder or silently treated as raw ADC access.
 
@@ -155,5 +215,5 @@ reference/gain or calibration acceptance is claimed.
 
 Reference: [TI ADS1299 SBAS499C](https://www.ti.com/lit/ds/symlink/ads1299.pdf),
 conversion data/status format and nominal-voltage equation. The
-[machine inventory](../../../ads1299-coverage.json) distinguishes the complete independent
+[machine inventory](../../../evidence/coverage/ads1299-coverage.json) distinguishes the complete independent
 decoder/common host adapter from remaining physical transport work.

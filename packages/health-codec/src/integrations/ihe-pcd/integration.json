@@ -3,7 +3,7 @@
   "id": "ihe-pcd",
   "name": "IHE DEV/PCD-01 observations / WCM integer waveforms",
   "kind": "integration",
-  "guide": "../../../IHE-PCD.md",
+  "guide": "../../../docs/clinical/IHE-PCD.md",
   "routes": [
     {
       "kind": "codec",
@@ -59,12 +59,16 @@
     {
       "name": "pcdDevice",
       "source": "device.ts",
-      "import": "health-codec/clinical/ihe-pcd"
+      "import": "health-codec/clinical/ihe-pcd",
+      "example": {"args": ["options"], "start": "setup", "read": "getEvents()"},
+      "usage": {"streams":["events"],"api":["connection"]}
     },
     {
       "name": "pcdDevice",
       "source": "../../../../health-codec-node/src/integrations/ihe-pcd/client.mjs",
-      "import": "health-codec-node/ihe-pcd"
+      "import": "health-codec-node/ihe-pcd",
+      "example": {"start": "setup", "fields": ["endpoint"], "inputType": "PcdNodeOptions", "read": "getEvents()"},
+      "usage": {"streams":["events"],"api":["connection"]}
     }
   ]
 }

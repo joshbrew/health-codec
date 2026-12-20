@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "integration": "smarting",
+  "reviewedAt": "2026-10-31",
+  "status": "implemented-selected-marker-standard-recording-and-contract-audit",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "sources": [
+    {
+      "url": "https://support.mbraintrain.com/how-to-visualize-markers-in-the-smarting-streamer-sent-from-another-pc-via-lsl-protocol",
+      "file": "step2-0.html",
+      "bytes": 105226,
+      "sha256": "8b71edee7437449e3653dd79b93b9020232c2d2f3de7118a8c63e4afed7fe4fd",
+      "redistributed": false
+    },
+    {
+      "url": "https://support.mbraintrain.com/faq/file-format-data-storage",
+      "file": "step2-1.html",
+      "bytes": 104729,
+      "sha256": "2283c263906f849f873a47bc9e98e4bf44359c622ff9afd908b91e47caba19d2",
+      "redistributed": false
+    },
+    {
+      "url": "https://support.mbraintrain.com/faq/data-loss-monitoring",
+      "file": "step2-2.html",
+      "bytes": 107139,
+      "sha256": "00c03b0136776018cb54e9842bfec25da0b60df33fc43d5c54467027f5c48e08",
+      "redistributed": false
+    },
+    {
+      "url": "https://support.mbraintrain.com/can-xdf-or-bdf-files-be-converted-to-edf-format",
+      "file": "step2-3.html",
+      "bytes": 104942,
+      "sha256": "638e0066e1bf2aaae17bb13c2db9dafba4ab9f8df161856516b973ab6a55457b",
+      "redistributed": false
+    },
+    {
+      "url": "https://support.mbraintrain.com/what-type-of-triggers/markers-can-i-record-with-eeg-data-from-smarting",
+      "file": "step2-4.html",
+      "bytes": 104398,
+      "sha256": "df3a675df529fd96fbd29e51fc534f0cff47b7539847789d91bb93c012dcd9d8",
+      "redistributed": false
+    },
+    {
+      "url": "https://support.mbraintrain.com/how-tos/sd-card-data-transfer",
+      "file": "step2-5.html",
+      "bytes": 105846,
+      "sha256": "d4d04b24226294ee4e91c1305f61c1b5c38c50836da1d65086fb2544236f4b23",
+      "redistributed": false
+    }
+  ],
+  "contract": {
+    "coreEntry": "health-codec/local/smarting",
+    "nativeEntry": "health-codec-node/smarting",
+    "coreFactory": "smartingLslMarkerSourceDevice",
+    "nodeFactory": "smartingLslMarkerDevice",
+    "helper": "smartingLslEvents",
+    "pins": "Exact observed UID/sourceId/name/typeMarkers/0Hz/string-or-int32/singlechannel:0/native label/unit;strict original XML and optional native row metadata,not authenticated headset/wearer",
+    "vendorScope": "Classic functional MATLAB example specifies one irregular cf_string Markers stream with arbitrary name;prose differs,so actual observed pins authoritative. Int32 is explicit interoperability,not blanket vendor acceptance. Selected publisher may be experiment software.",
+    "events": "Canonical HealthEvent per native sample,precise string/number code hints,original source seconds/clockId,opaque codes:no trim/JSON/number parsing/translation/edge filtering/deduplication. Empty/zero/held/Unicode/NUL/all signed int32 codes retained.",
+    "raw": "Owned original string array or Int32Array,Float64 timestamps with repeats/regressions,full checked descriptor/XML and native queue evidence. No source UTC or measured loss invented.",
+    "capabilities": "Only getEvents/streams.events on marker handle;concrete native inlet tools remain .api.connection(). Numeric outlets retain separate clocks/cursors.",
+    "bounds": {
+      "maxEventsDefault": 4096,
+      "maxEventsMax": 65536,
+      "samplesDefault": 4096,
+      "samplesMax": 65536,
+      "valuesDefault": 262144,
+      "valuesMax": 1048576,
+      "retainedBytesDefault": 8388608,
+      "retainedBytesMax": 67108864,
+      "xmlCharactersMax": 32768,
+      "backingAndOutputChargedSeparately": true,
+      "overflow": "Failure before publication;native pull may already consume batch,no truncation or automatic replay",
+      "nativeUtf8Budget": "Existing liblsl1MiB batch limit remains independent of JS UTF16 snapshot cap",
+      "callerHistoryOsNativeQueuesBounded": false
+    },
+    "ownership": "Existing canonical cross-profile claim/shared pull owner,abort/late-ready/close receipts and optional existing isolated liblsl host;no new backend/queue/globalpoller/per-event worker messages",
+    "node": "Numeric/marker definitions share one inert native registration helper;host-fixed UID/source/options,empty remote setup,no DSP or hardware commands",
+    "wire": "Existing canonical health wire v1,authenticated acquisition worker HTTP/socket;no new application format"
+  },
+  "recordings": {
+    "implementation": "Existing canonical health-codec/files/edf-device,files/edf andfiles/xdf;no new SMARTING-specific parser/file format",
+    "bdf": {
+      "common": "edfDevice with format:bdf and explicit signalIndex/label mapping;finite shared record cursor and typed generic getters",
+      "raw": "Original signed24 digital counts/all record rows/header bytes,unequal rates and native prefilter/calibration/record-time/TAL declarations. Optional physical values use only explicit file affine calibration.",
+      "markers": "Standard TAL text when actually present;ordinary status words remain native rawdata,no guessed SMARTING status masks or trigger width",
+      "validation": "Original generic reference BDF fixture,counts extrema/rates/rawheader/finite EOF/owned close checked;not vendor recording acceptance"
+    },
+    "xdf": {
+      "reader": "readXdf with explicit budgets/requireFooters policy,existing recording worker available",
+      "raw": "Typed heterogeneous native stream samples/string arrays/int64 bigint,original header/footer XML/unknown chunks/clock-offset observations and EOF completeness",
+      "clock": "Original source seconds;missing stamps remain NaN with timestampPresent0,no interpolation/dejitter/correction/UTC/remapping/stream dropping",
+      "validation": "Original generic reference XDF fixture,all native formats/clock observations/missing timestamp mask/completeness checked;not vendor recording acceptance"
+    },
+    "source": "https://support.mbraintrain.com/faq/file-format-data-storage",
+    "conversion": "EDF conversion can reduce precision and alter marker representation/timing;no new converter or lossless claim",
+    "conversionSource": "https://support.mbraintrain.com/can-xdf-or-bdf-files-be-converted-to-edf-format"
+  },
+  "directContracts": {
+    "nativeSdk": {
+      "status": "access_required",
+      "source": "https://mbraintrain.com/download/",
+      "reason": "Existing public download email form/detailed-guide role checks observed. Exact current C/CLI/architecture/callback/lifetime/error ABI and runtime unavailable;no form submitted or SDK stub claimed."
+    },
+    "radioAndCommands": {
+      "status": "specification_required",
+      "reason": "Reviewed public COM/Bluetooth setup guidance does not supply exact serial/BLE frames,CRC,counters/control commands or callback/lifecycle semantics. No native decoder/commands guessed."
+    },
+    "udpMarkers": {
+      "status": "specification_required",
+      "source": "https://support.mbraintrain.com/what-type-of-triggers/markers-can-i-record-with-eeg-data-from-smarting",
+      "reason": "Vendor identifies UDP use but reviewed source does not supply complete payload/port/endianness/ack schema;no guessed sender/default endpoint."
+    },
+    "storedVendorStatus": {
+      "status": "specification_required",
+      "source": "https://support.mbraintrain.com/faq/file-format-data-storage",
+      "reason": "Containers specified,but actual model/version status bits,loss counters,fill provenance and capture-clock semantics not independently specified. Standard readers retain all raw rows/chunks."
+    },
+    "lossInterpretation": {
+      "status": "explicit_limit",
+      "source": "https://support.mbraintrain.com/faq/data-loss-monitoring",
+      "reason": "Vendor describes Android repeated-last-sample filling and app counters. Duplicated values/flatlines alone do not establish lost count or validity mask;all repeats retained,not inferred as loss."
+    }
+  },
+  "validation": {
+    "coreMarkerChecks": 11,
+    "coreNumericRegressions": 13,
+    "existingCanonicalRecordingInterop": 2,
+    "nodeMarkerAndNumericWorkerChecks": 4,
+    "actualNativeLiblslFormats": 4,
+    "browserModuleWorker": 1,
+    "offlineTwoPackageInstall": 1,
+    "totalFocusedChecks": 36,
+    "strictCoreAndNodeConsumerHints": "passed",
+    "packagePointers": "passed",
+    "credentialArtifactBoundary": "passed",
+    "optionalBackendsBundled": false,
+    "vendorCodeExecuted": false,
+    "vendorSdkLoaded": false,
+    "physicalHardware": false,
+    "vendorRecordingUsed": false,
+    "fullSuiteRerun": false,
+    "corePackageFiles": 2007,
+    "nodePackageFiles": 371,
+    "integrationFolders": 146,
+    "inertCoreImports": 203,
+    "hardwareSelectors": 23,
+    "nativeBoardProfiles": 42
+  },
+  "browserProof": {
+    "actualModuleWorker": true,
+    "outputs": {
+      "string": {
+        "codes": [
+          "",
+          "0",
+          "0",
+          " 01 ",
+          "\u03b1\u0000\ud83d\ude42",
+          "{\"x\":1}"
+        ],
+        "timestamps": [
+          15.5,
+          15.25,
+          15.25,
+          14,
+          14,
+          14
+        ],
+        "rawType": true,
+        "xml": true
+      },
+      "int32": {
+        "codes": [
+          0,
+          16777217,
+          -2147483648,
+          2147483647,
+          9,
+          9
+        ],
+        "timestamps": [
+          15.5,
+          15.25,
+          15.25,
+          14,
+          14,
+          14
+        ],
+        "rawType": true,
+        "xml": true
+      }
+    },
+    "optionalBackendsInstalled": 0,
+    "physicalHardware": false,
+    "browserVersion": "156.0.4314.50"
+  },
+  "nativeLslProof": {
+    "actualLiblsl": "1.17.7",
+    "profiles": {
+      "float32": {
+        "originalFirst": 16777216,
+        "sampleCount": 3,
+        "nativeRows": 12,
+        "originalTimestamps": true,
+        "ownedCleanup": true
+      },
+      "double64": {
+        "originalFirst": 16777217,
+        "sampleCount": 3,
+        "nativeRows": 12,
+        "originalTimestamps": true,
+        "ownedCleanup": true
+      },
+      "string": {
+        "originalFirst": "",
+        "sampleCount": 6,
+        "nativeRows": 1,
+        "originalTimestamps": true,
+        "ownedCleanup": true
+      },
+      "int32": {
+        "originalFirst": 0,
+        "sampleCount": 6,
+        "nativeRows": 1,
+        "originalTimestamps": true,
+        "ownedCleanup": true
+      }
+    },
+    "physicalHardware": false,
+    "vendorSdkLoaded": false
+  },
+  "remaining": [
+    "native-sdk:Authorized exact versioned declarations/runtime and permitted use before optional isolated direct binding.",
+    "radio-frames:Exact selected model/radio frame/control/lifecycle schema and reference vectors.",
+    "udp-ttl-utc:Versioned usable command/payload/timing contracts with fixtures and explicit owned transport setup.",
+    "stored-vendor-status:Exact vendor version/schema/deidentified fixture before interpreting status/loss/clock fields.",
+    "vendor-management:Exact SDK/control schemas and accepted fixtures;no automatic storage formatting or hardware control.",
+    "loss-processing-clock:Preserve original values/times and require explicit source evidence for additional interpretation.",
+    "model-acceptance:Actual chosen model/firmware/runtime/OS/metadata/units/calibration/processing/clock/loss/sustained throughput checks priority1,last."
+  ],
+  "installedPackageProof": {
+    "offlineTarballInstall": "passed",
+    "installedPackages": [
+      "health-codec",
+      "health-codec-node"
+    ],
+    "optionalBackendsInstalled": false,
+    "workspaceLinks": false,
+    "proof": {
+      "authenticatedWorkerHttp": true,
+      "bothNativeFloatFormats": true,
+      "mixedMotionRows": true,
+      "allNativeRowsAndXml": true,
+      "originalTimestamps": true,
+      "canonicalWireOnly": true,
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false,
+      "authenticatedMarkerWorkerHttp": true,
+      "opaqueStringAndInt32": true,
+      "emptyZeroHeldUnicodeNulPreserved": true
+    }
+  },
+  "finalScopeAudit": "evidence/audits/smarting-final-audit.json"
+}

@@ -2,22 +2,170 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../NEUROSITY.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../docs/eeg/NEUROSITY.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Crown/Notion official SDK, selected BLE codec and BrainFlow**
 
 Owned SDK/native adapter and actual playback proof. Account, transport and physical/current firmware acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/eeg/NEUROSITY.md) for the accepted values. Pass the [connection or input settings](../../../docs/eeg/NEUROSITY.md) as `setup`.
 
 ~~~js
-import { neurosityDevice } from "health-codec/local/neurosity"
-import { brainFlowProfileDevice } from "health-codec-node/profiles"
+import { createHealthApi } from 'health-codec/api';
+import { neurosityDevice } from 'health-codec/local/neurosity';
+
+const sensor = neurosityDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `neurosityDevice` |
+| --- | --- |
+| Read once | `getEeg()`, `getAccelerometer()`, `getEvents()` |
+| Stream names | `eeg`, `accelerometer`, `events` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `start`, `stop`, `close`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>brainFlowProfileDevice · health-codec-node/profiles</summary>
+
+**Node host** · `health-codec-node` requires koffi@3.3.3 and the BrainFlow BoardController library for your platform.
+
+Match the exact board model below. Supply the BoardController path, source identity and the connection settings for that model. Include `source`, `libraryPath` in `setup` (`BrainFlowProfileSetup`).
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { brainFlowProfileDevice } from 'health-codec-node/profiles';
+
+const sensor = brainFlowProfileDevice('neurosity-crown');
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEeg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `brainFlowProfileDevice` |
+| --- | --- |
+| Read once | `getEeg()` |
+| Stream names | `eeg` |
+| Commands | `device.command('describe')`, `device.command('insertMarker', input)` |
+| `device.api` | `connection`, `stats`, `profile` |
+| `device.api.connection()` | `insertMarker`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('eeg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+To receive batches of 100 samples for up to ten seconds, use this version with numeric data.
+
+~~~js
+const recording = device.record('eeg', {
+  batchSize: 100,
+  onBatch(batch) {
+    console.log(batch);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+Request `describe` through the shared command API.
+
+~~~js
+const response = await device.command('describe');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Integration ID: `neurosity`. [Full guide](../../../NEUROSITY.md). [Machine-readable routes](integration.json).
+Integration ID: `neurosity`. [Full guide](../../../docs/eeg/NEUROSITY.md). [Machine-readable routes](integration.json).
 
 - native: owned official SDK read adapter implemented; account/hardware validation pending. Sources: [sdk/client.ts](sdk/client.ts), [sdk/models.ts](sdk/models.ts), [sdk/validate.ts](sdk/validate.ts), [device.ts](device.ts). Imports: `health-codec/local/neurosity`.
 - bluetooth: SDK transport adapter and independent binary codec; physical validation pending. Sources: [bluetooth/codec.ts](bluetooth/codec.ts), [sdk/client.ts](sdk/client.ts). Imports: `health-codec/local/neurosity`.
@@ -32,7 +180,7 @@ Imports are inert. See the guide for scope, clocks, permissions and validation l
 
 ## Neurosity Crown / Notion
 
-Public import: `health-codec/local/neurosity`. Integration-owned [SDK boundary](../../../src/integrations/neurosity/sdk/client.ts), [expected native models](../../../src/integrations/neurosity/sdk/models.ts), [independent Bluetooth decoder](../../../src/integrations/neurosity/bluetooth/codec.ts), [route metadata](../../../src/integrations/neurosity/integration.json) and [coverage audit](../../../neurosity-coverage.json).
+Public import: `health-codec/local/neurosity`. Integration-owned [SDK boundary](sdk/client.ts), [expected native models](sdk/models.ts), [independent Bluetooth decoder](bluetooth/codec.ts), [route metadata](integration.json) and [coverage audit](../../../evidence/coverage/neurosity-coverage.json).
 
 The implementation is an independent coordinator around an **explicitly supplied, owned official SDK**, plus an independent binary decoder. It does not import the SDK, rxjs, Firebase or old device-decoder packages. Importing this module performs no login, scan, network request or acquisition. The caller chooses and installs `@neurosity/sdk` separately.
 
@@ -117,7 +265,7 @@ SDK observable callbacks have no producer credit/ACK. The adapter allows four pe
 
 ## BrainFlow / LSL and validation
 
-BrainFlow supports Notion 1/2 and Crown through its native OSC/network route; this is not Web Bluetooth. Use the existing isolated native process and browser gateway described in [BRIDGES.md](../../../BRIDGES.md), or the model profiles in [BRAINFLOW-PROFILES.md](../../../BRAINFLOW-PROFILES.md). LSL is a separately configured source: select exact UID/source ID, inspect channel/rate/clock metadata and preserve corrections as evidence rather than overwriting timestamps. Do not enable LSL/OSC device settings automatically.
+BrainFlow supports Notion 1/2 and Crown through its native OSC/network route; this is not Web Bluetooth. Use the existing isolated native process and browser gateway described in [BRIDGES.md](../../../docs/api/BRIDGES.md), or the model profiles in [BRAINFLOW-PROFILES.md](../../../docs/eeg/BRAINFLOW-PROFILES.md). LSL is a separately configured source: select exact UID/source ID, inspect channel/rate/clock metadata and preserve corrections as evidence rather than overwriting timestamps. Do not enable LSL/OSC device settings automatically.
 
 Audited source: official SDK **7.5.1**, commit `fe0fe332bf6cb9d3954cc12b2358becbcd264f06`. Nineteen focused tests cover selection, host-pinned backend login, ownership/cancellation, fallback metadata, selected shapes, malformed output, overload, synchronous callbacks, lossless binary words and real worker DSP. Public types compile against the published SDK using Bundler resolution. That SDK's current declaration barrel uses extensionless ESM paths; strict NodeNext cannot resolve its named exports without an upstream/package configuration adjustment. Health-codec's own declaration imports remain NodeNext-compatible; no `any` cast is needed to hide the SDK issue.
 

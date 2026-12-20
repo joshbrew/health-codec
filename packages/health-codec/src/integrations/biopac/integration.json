@@ -3,7 +3,7 @@
   "id": "biopac",
   "name": "BIOPAC AcqKnowledge NDT",
   "kind": "integration",
-  "guide": "../../../BIOPAC.md",
+  "guide": "../../../docs/biofeedback/BIOPAC.md",
   "routes": [
     {
       "kind": "codec",
@@ -48,17 +48,23 @@
     {
       "name": "biopacSnapshotDevice",
       "source": "device.ts",
-      "import": "health-codec/local/biopac"
+      "import": "health-codec/local/biopac",
+      "example": {"args": ["mapping", "options"], "start": "setup"},
+      "usage": {"streams":"selected","api":["connection","stats"],"connection":["close","stats","getMPUnitType","getEnabledChannels","getChannelScaling","getSamplingRate","getDownsamplingDivider","getDataConnectionMethod","getDataConnectionHostname","getTransportType","getUDPPacketSize","getUDPBroadcastEnabled","getSingleConnectionModePort","getDataDeliveryEnabled","getMostRecentSampleValueDeliveryEnabled","getDataConnectionPort","getDataType","getMostRecentSampleValue","getMostRecentSampleValueArray","getAcquisitionInProgress"],"reads":"selected"}
     },
     {
       "name": "biopacStreamDevice",
       "source": "stream-device.ts",
-      "import": "health-codec/local/biopac"
+      "import": "health-codec/local/biopac",
+      "example": {"args": ["mapping", "options"], "start": "setup"},
+      "usage": {"streams":"selected","api":["connection","stats"],"connection":["read","close"],"reads":"selected"}
     },
     {
       "name": "biopacDevice",
       "source": "../../../../health-codec-node/src/integrations/biopac/receiver.mjs",
-      "import": "health-codec-node/biopac"
+      "import": "health-codec-node/biopac",
+      "example": {"args": ["mapping", "options"], "start": "{}"},
+      "usage": {"inputs":{"options":"{ transport, streams, source, localAddress, remoteAddress }"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","inspect","close"],"reads":"selected"}
     }
   ]
 }

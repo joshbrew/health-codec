@@ -2,31 +2,370 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../PHILIPS-PAP.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/PHILIPS-PAP.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected plaintext PAP report/event/signal files**
 
 Source-backed CRC/EOF/common/worker baseline checked. DreamStation2 decryption, ambiguous semantics and physical/current files remain gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
 
-<details>
-<summary>Show all 6 factory imports</summary>
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `inputOptions` when creating the driver. See the [driver guide](../../../docs/home-health/PHILIPS-PAP.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/PHILIPS-PAP.md) as `setup`.
+
+`inputOptions` uses `PhilipsPrs1DeviceOptions { source }`.
 
 ~~~js
-import { philipsPrs1Device } from "health-codec/files/philips-pap"
-import { philipsPropertiesDevice } from "health-codec/files/philips-pap"
-import { philipsSignalsDevice } from "health-codec/files/philips-pap"
-import { philipsReportsDevice } from "health-codec/files/philips-pap"
-import { philipsEventsDevice } from "health-codec/files/philips-pap"
-import { philipsSessionsDevice } from "health-codec/files/philips-pap"
+import { createHealthApi } from 'health-codec/api';
+import { philipsPrs1Device } from 'health-codec/files/philips-pap';
+
+const sensor = philipsPrs1Device(inputOptions);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `philipsPrs1Device` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Stream names | `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>philipsPropertiesDevice · health-codec/files/philips-pap</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `inputOptions` when creating the driver. See the [driver guide](../../../docs/home-health/PHILIPS-PAP.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/PHILIPS-PAP.md) as `setup`.
+
+`inputOptions` uses `PhilipsPropertiesDeviceOptions { source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { philipsPropertiesDevice } from 'health-codec/files/philips-pap';
+
+const sensor = philipsPropertiesDevice(inputOptions);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `philipsPropertiesDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Stream names | `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>philipsSignalsDevice · health-codec/files/philips-pap</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `kind`, `profile`, `inputOptions` when creating the driver. See the [driver guide](../../../docs/home-health/PHILIPS-PAP.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/PHILIPS-PAP.md) as `setup`.
+
+`kind` uses `PhilipsSignalKind`. `inputOptions` uses `PhilipsSignalDeviceOptions { source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { philipsSignalsDevice } from 'health-codec/files/philips-pap';
+
+const sensor = philipsSignalsDevice(kind, profile, inputOptions);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `philipsSignalsDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Stream names | `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>philipsReportsDevice · health-codec/files/philips-pap</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `kind`, `profile`, `inputOptions` when creating the driver. See the [driver guide](../../../docs/home-health/PHILIPS-PAP.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/PHILIPS-PAP.md) as `setup`.
+
+`kind` uses `PhilipsReportKind`. `inputOptions` uses `PhilipsReportDeviceOptions { source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { philipsReportsDevice } from 'health-codec/files/philips-pap';
+
+const sensor = philipsReportsDevice(kind, profile, inputOptions);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `philipsReportsDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Stream names | `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>philipsEventsDevice · health-codec/files/philips-pap</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `profile`, `inputOptions` when creating the driver. See the [driver guide](../../../docs/home-health/PHILIPS-PAP.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/PHILIPS-PAP.md) as `setup`.
+
+`inputOptions` uses `PhilipsEventDeviceOptions { source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { philipsEventsDevice } from 'health-codec/files/philips-pap';
+
+const sensor = philipsEventsDevice(profile, inputOptions);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `philipsEventsDevice` |
+| --- | --- |
+| Read once | `getProfile()`, `getEvents()` |
+| Stream names | `profile`, `events` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>philipsSessionsDevice · health-codec/files/philips-pap</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/home-health/PHILIPS-PAP.md) for the accepted values.
+
+`options` uses `PhilipsSessionsDeviceOptions { source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { philipsSessionsDevice } from 'health-codec/files/philips-pap';
+
+const sensor = philipsSessionsDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `philipsSessionsDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Stream names | `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
 
 </details>
 
 <!-- end overview -->
 
-Integration ID: `philips-pap`. [Guide](../../../PHILIPS-PAP.md). [Route inventory](integration.json). [Coverage](../../../philips-pap-coverage.json).
+Integration ID: `philips-pap`. [Guide](../../../docs/home-health/PHILIPS-PAP.md). [Route inventory](integration.json). [Coverage](../../../evidence/coverage/philips-pap-coverage.json).
 
 `health-codec/files/philips-pap` owns [one PRS1 V2/V3 envelope reader](reader.ts),[independent payload checksums](checksum.ts),[explicit native types/literal selector hints](types.ts),[finite common/native handles](device.ts),[bounded plaintext properties](properties.ts),[lazy exact-path card selection](card.ts) and [selected waveform/oximetry decoding](signals.ts) with [mode-specific I/O types](signal-types.ts). Header checksum and body-only KERMIT/word-expanded MPEG-2 CRC are verified before their respective evidence is delivered. Duplicate/unknown header pairs,interval hints,raw body and original chunk bytes remain native. Properties retain all18 documented aliases,unknown fields,ordered duplicates,conflicts,raw lines/endings and reported identity without assigning an owner or guessing a model.
 
@@ -48,13 +387,13 @@ Selected [ventilator summaries](ventilator-reports.ts),[fixed/TLV settings](vent
 
 Selected [F3 interval/timed events](ventilator-events.ts) and [profile-specific interval/event types](ventilator-event-types.ts) complete the F3branch through the same getProfile/getEvents/native/card API. Interval headerType1profiles retain no-prefix16byte aggregates/full16bit pressure words,version-specific counts/alarm masks/candidates/absence and nominal-only120s boundaries. Records have code:null and no synthetic point-event expansion. F3V6normal records retain distinct statistical fields,explicit delta-only alarms,unknown-candidate bytes and shared100ms timed-breath/projection helpers. [Canonical interval/record framing](records.ts) remains bounded and owned with CRC,source,abort/deadline/close/path leases intact.
 
-Selected plaintext baseline6/6 audited with explicit gates. [Session association](sessions.ts)/[I/O types](session-types.ts) add card.sessions()/sessionsDevice() and finite getProfile/native api. All selected CRC/EOF/cleanup,raw bytes/source/candidate clocks retained;no first-wins,implicit merging or verified clinical duration.21new+205focused regressions+12worker HTTP=238checks,25independent session vectors,strict hints and9primary hashes. [Final audit](../../../philips-format-audit.json) retains format/semantics/DS2decryption/real-acceptance gates. Priority4 Tobii Pro,then EyeLink next.
+Selected plaintext baseline6/6 audited with explicit gates. [Session association](sessions.ts)/[I/O types](session-types.ts) add card.sessions()/sessionsDevice() and finite getProfile/native api. All selected CRC/EOF/cleanup,raw bytes/source/candidate clocks retained;no first-wins,implicit merging or verified clinical duration.21new+205focused regressions+12worker HTTP=238checks,25independent session vectors,strict hints and9primary hashes. [Final audit](../../../evidence/audits/philips-format-audit.json) retains format/semantics/DS2decryption/real-acceptance gates. Priority4 Tobii Pro,then EyeLink next.
 
 <!-- generated driver guide -->
 
 ## Philips PAP: PRS1 chunk files
 
-`health-codec/files/philips-pap` reads selected **plaintext PRS1 envelope versions2/3**,properties/card selection,waveform/oximetry,12family/version report profiles and10event/interval profiles. F0V2/V4/V6,F5V0/V1/V2/V3 and F3V0/V3/V6 have their own explicit body types. F0V3event timing remains ambiguous;F0V5 has no active event parser in the source. [Coverage](../../../philips-pap-coverage.json). [Owned integration](../../../src/integrations/philips-pap/README.md).
+`health-codec/files/philips-pap` reads selected **plaintext PRS1 envelope versions2/3**,properties/card selection,waveform/oximetry,12family/version report profiles and10event/interval profiles. F0V2/V4/V6,F5V0/V1/V2/V3 and F3V0/V3/V6 have their own explicit body types. F0V3event timing remains ambiguous;F0V5 has no active event parser in the source. [Coverage](../../../evidence/coverage/philips-pap-coverage.json). [Owned integration](README.md).
 
 Original chunks,header/body/CRC bytes,all fields/candidates/unknowns and host ownership remain available. Older F3intervals retain aggregate counts and nominal-only timing without invented point events;timestamped F0/F5/F3V6records share one canonical event projection. **The selected plaintext baseline is audited6/6 with explicit gates**,including conservative selected session evidence and the final profile/integrity audit. DS2decryption remains unimplemented. A valid decoded envelope does not establish model/firmware,physical or clinical acceptance.
 
@@ -863,7 +1202,7 @@ Header-only readiness,demanded CRC and decoding all use the existing owned file 
 
 ## Remaining-family and encrypted-wrapper audit
 
-[Machine-readable format audit](../../../philips-format-audit.json) records all12existing waveform family/version branches,their report/event source functions,implemented versus queued routes,9pinned primary sources and exact remaining requirements. Source availability is not marked as an external approval gate. Step5 is **complete for selected source-backed body formats and the DS2 contract audit**. Unknown semantics/header variants and unimplemented decryption remain explicit follow-ups;session/final integrity audit is step6.
+[Machine-readable format audit](../../../evidence/audits/philips-format-audit.json) records all12existing waveform family/version branches,their report/event source functions,implemented versus queued routes,9pinned primary sources and exact remaining requirements. Source availability is not marked as an external approval gate. Step5 is **complete for selected source-backed body formats and the DS2 contract audit**. Unknown semantics/header variants and unimplemented decryption remain explicit follow-ups;session/final integrity audit is step6.
 
 - Mainstream F0V2/V4/V6 selected events are implemented. Actual F0V3 timing ambiguity and F0V5's absent event parser remain explicit.
 - Older F0V2/V3/V4/V5 selected reports/settings are implemented through the same factory,with exact fixed widths,combined equipment-on settings and bounded handling of the audited source size/index hazards.
@@ -1041,7 +1380,7 @@ Exact paths may span P directories within the same selected machine directory;cr
 
 ## Final selected-scope audit and remaining gates
 
-The six selected plaintext implementation steps are audited complete. [The format audit](../../../philips-format-audit.json) reconciles raw envelopes,12report/10event/12signal profiles,source/body offsets,clock barriers,selected association,cleanup/resource ownership and inert optional-backend packaging. This closes the planned baseline,while these contracts remain explicit gates:
+The six selected plaintext implementation steps are audited complete. [The format audit](../../../evidence/audits/philips-format-audit.json) reconciles raw envelopes,12report/10event/12signal profiles,source/body offsets,clock barriers,selected association,cleanup/resource ownership and inert optional-backend packaging. This closes the planned baseline,while these contracts remain explicit gates:
 
 - Actual-header F0V3 event timing and the unobserved F3V3 fileVersion3 interval branch need independently verified contracts/vectors.
 - Unknown descriptors/firmware and uncertain statistics,counters,pressure/mode defaults and clinical meanings remain raw or rejected.
@@ -1086,7 +1425,7 @@ export function createDevices() {
 }
 ```
 
-Register that trusted module with the existing [worker/server](../../../SERVER.md). A client uses `await client.start('pap')` then `getProfile()`/profile stream. File selection,source owner and expected format stay in host code. Actual acquisition-worker HTTP checks cover v2/v3/interval output,UInt32 fields,raw byte arrays,duplicate headers,unknown interval hints,corruption rejection,and card/properties identity/raw/source transport. Signal worker checks additionally cover signed flow,pressure gains,Float64 NaN masks,SpO2 out-of-range evidence and card-pinned ownership. No Philips SDK,Node backend,firmware tool or runtime dependency is downloaded by import. Browser file providers and optional Node/server providers use the same parser;no renderer/charting dependency is added.
+Register that trusted module with the existing [worker/server](../../../docs/api/SERVER.md). A client uses `await client.start('pap')` then `getProfile()`/profile stream. File selection,source owner and expected format stay in host code. Actual acquisition-worker HTTP checks cover v2/v3/interval output,UInt32 fields,raw byte arrays,duplicate headers,unknown interval hints,corruption rejection,and card/properties identity/raw/source transport. Signal worker checks additionally cover signed flow,pressure gains,Float64 NaN masks,SpO2 out-of-range evidence and card-pinned ownership. No Philips SDK,Node backend,firmware tool or runtime dependency is downloaded by import. Browser file providers and optional Node/server providers use the same parser;no renderer/charting dependency is added.
 
 Format facts were audited in the pinned public [OSCAR PRS1 parser](https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser.cpp) and [loader](https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_loader.cpp). Channel units are checked against the same commit's [schema](https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/schema.cpp). Report/tag/width facts are audited in the same commit's [F0 parser](https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser_xpap.cpp). Only structural/polynomial/scale/unit facts inform this independent implementation;no source/tables,Qt,vendor SDK,model whitelist or patient file is redistributed. The parser code,despite a nearby broader comment,computes payload CRC over the body after reading the header;the scope is independently tested here by changing and re-summing a header without changing the body CRC.
 

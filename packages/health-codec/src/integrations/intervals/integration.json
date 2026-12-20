@@ -3,7 +3,7 @@
   "id": "intervals",
   "name": "intervals",
   "kind": "integration",
-  "guide": "../../../INTERVALS.md",
+  "guide": "../../../docs/health-services/INTERVALS.md",
   "routes": [
     {
       "kind": "cloud",
@@ -24,7 +24,9 @@
     {
       "name": "intervalsDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/intervals",
+      "example": {"args": ["client"], "read": "getSleep(request)"},
+      "usage": {"reads":["getSleep()","getHeartRate()","getHrv()","getActivity(request)","getProfile()"],"api":["read"],"client":{"from":"health-codec/cloud/intervals","make":"createIntervalsDataClient","fields":["request","authentication"]}}
     }
   ]
 }

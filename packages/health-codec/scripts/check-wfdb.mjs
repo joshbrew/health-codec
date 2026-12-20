@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {wfdbSampleFormats,wfdbFlacFormats,wfdbAnnotationLabels} from '../dist/files/wfdb.js';
-const root=new URL('../',import.meta.url),hash=b=>createHash('sha256').update(b).digest('hex'),e=JSON.parse(await readFile(new URL('wfdb-coverage.json',root),'utf8'));
+const root=new URL('../',import.meta.url),hash=b=>createHash('sha256').update(b).digest('hex'),e=JSON.parse(await readFile(new URL('evidence/coverage/wfdb-coverage.json',root),'utf8'));
 assert.deepEqual([...wfdbSampleFormats],[e.signals.nullFormat,...e.signals.storedFormats]);
 assert.deepEqual([...wfdbFlacFormats],e.signals.optionalFlacFormats);
 assert.equal(e.sourceAudit.files.length,10);

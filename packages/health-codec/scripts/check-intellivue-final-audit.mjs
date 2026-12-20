@@ -6,7 +6,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("intellivue-final-audit.json", core),
+const a = await read("evidence/audits/intellivue-final-audit.json", core),
   b = await read("docs/health-codec-integration-backlog.json"),
   w = b.bedside_monitor_work,
   v = a.validation;
@@ -73,7 +73,7 @@ assert.equal(w.selectedBaselineComplete, true);
 assert.equal(w.currentStep, 3);
 assert.equal(w.scope, a.scope);
 assert.deepEqual(w.validation, v);
-assert.equal(w.audit, "packages/health-codec/intellivue-final-audit.json");
+assert.equal(w.audit, "packages/health-codec/evidence/audits/intellivue-final-audit.json");
 for (const name of [
   "device-coverage-inventory",
   "device-api-progress",
@@ -99,7 +99,7 @@ assert.equal(t.other_model_audits.length, 3);
 if (b.ge_bedside_work) await checkDatexAuditState(b, b.ge_bedside_work, read);
 else assert.ok(t.other_model_audits.every((m) => m.status === "queued"));
 for (const p of a.implementationRefs) await stat(new URL(p, root));
-for (const f of ["INTELLIVUE-AUDIT.md", "intellivue-final-audit.json"])
+for (const f of ["docs/clinical/INTELLIVUE-AUDIT.md", "evidence/audits/intellivue-final-audit.json"])
   assert.ok((await read("package.json", core)).files.includes(f));
 console.log(
   JSON.stringify({

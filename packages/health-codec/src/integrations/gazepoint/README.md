@@ -2,21 +2,96 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../GAZEPOINT.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/GAZEPOINT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Open Gaze XML/TCP with selected gaze and biometrics**
 
 Synthetic command/ACK, timing and worker/HTTP proof. Licensed runtime, tracker identity and physical acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `metrics`, `input` when creating the driver. See the [driver guide](../../../docs/motion/GAZEPOINT.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`metrics` uses `readonly GazepointMetric[]`. `input` uses `GazepointDeviceOptions { source }`.
 
 ~~~js
-import { gazepointDevice } from "health-codec/local/gazepoint"
+import { createHealthApi } from 'health-codec/api';
+import { gazepointDevice } from 'health-codec/local/gazepoint';
+
+const sensor = gazepointDevice(metrics, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `gazepointDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `get`, `set`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[Route manifest](integration.json) · [Full API/transport guide](../../../GAZEPOINT.md)
+[Route manifest](integration.json) · [Full API/transport guide](../../../docs/motion/GAZEPOINT.md)
 
 - `types.ts`: exact source record/control/calibration I/O types and lifecycle contracts.
 - `codec.ts`: bounded UTF-8/CRLF XML boundary and checked native commands/replies.
@@ -34,7 +109,7 @@ Public import: `health-codec/local/gazepoint`. TCP/browser access uses the exist
 
 `health-codec/local/gazepoint` independently implements the manufacturer’s Open Gaze API through revision 2021-02-09 (2.7): all 43 GET IDs, 36 writable IDs, 66 native REC fields, three calibration record kinds and active-tracker UPDATE notices. The module imports no vendor library, Node API or optional backend. Vendor Control software, a licensed/compatible tracker and an authorized source binding remain host requirements. Physical device/firmware acceptance is pending.
 
-The original [2013 manufacturer manual](https://www.gazept.com/dl/Gazepoint_API_v2.0.pdf) remains audited, and the manufacturer-authored [2021 manual on Clemson’s mirror](http://andrewd.ces.clemson.edu/courses/cpsc881/manuals/Gazepoint/Gazepoint%20API.pdf) has now been retrieved and audited in full: 28 PDF pages / 27 numbered pages, SHA256 `75694731bcf1a5b13c4f0f9058d1ae298a57a303a2ba73ce3c8e405bac3f6b1f`. The public mirror was retrieved over HTTP because its HTTPS certificate was expired; this source hash records the reviewed copy, not authenticated vendor provenance. The original 2013 file hash remains in [machine coverage](../../../gazepoint-coverage.json). No PDF/vendor runtime is redistributed. API_ID alone is not capability negotiation; native unsupported commands still NACK without automatic fallback.
+The original [2013 manufacturer manual](https://www.gazept.com/dl/Gazepoint_API_v2.0.pdf) remains audited, and the manufacturer-authored [2021 manual on Clemson’s mirror](http://andrewd.ces.clemson.edu/courses/cpsc881/manuals/Gazepoint/Gazepoint%20API.pdf) has now been retrieved and audited in full: 28 PDF pages / 27 numbered pages, SHA256 `75694731bcf1a5b13c4f0f9058d1ae298a57a303a2ba73ce3c8e405bac3f6b1f`. The public mirror was retrieved over HTTP because its HTTPS certificate was expired; this source hash records the reviewed copy, not authenticated vendor provenance. The original 2013 file hash remains in [machine coverage](../../../evidence/coverage/gazepoint-coverage.json). No PDF/vendor runtime is redistributed. API_ID alone is not capability negotiation; native unsupported commands still NACK without automatic fallback.
 
 ## A familiar handle
 
@@ -207,7 +282,7 @@ Disconnect sends no global stop/calibration/window commands and makes no claim t
 
 ## Existing worker and browser server
 
-The trusted registration example is [`gazepoint-devices.mjs`](../../../../health-codec-node/examples/gazepoint-devices.mjs). Set HEALTH_CODEC_GAZEPOINT_OWNER and HEALTH_CODEC_GAZEPOINT_DEVICE; optionally set the explicit HOST/PORT. It selects only built-in TCP and the dependency-free decoder. Pass its module URL to the existing `startHealthDemoWorker` with `deviceIds:['eyes']`, an authorized owner and exact allowed origins; no vendor SDK, serial backend, WebSocket library or Python is installed. Browser clients use `connectHealthServer(url,{token})`, then `start('eyes')` and the same getters. [Server lifecycle and policy](../../../SERVER.md).
+The trusted registration example is [`gazepoint-devices.mjs`](../../../../health-codec-node/examples/gazepoint-devices.mjs). Set HEALTH_CODEC_GAZEPOINT_OWNER and HEALTH_CODEC_GAZEPOINT_DEVICE; optionally set the explicit HOST/PORT. It selects only built-in TCP and the dependency-free decoder. Pass its module URL to the existing `startHealthDemoWorker` with `deviceIds:['eyes']`, an authorized owner and exact allowed origins; no vendor SDK, serial backend, WebSocket library or Python is installed. Browser clients use `connectHealthServer(url,{token})`, then `start('eyes')` and the same getters. [Server lifecycle and policy](../../../docs/api/SERVER.md).
 
 ## Validation and remaining work
 

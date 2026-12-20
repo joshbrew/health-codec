@@ -2,17 +2,87 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../DATEX-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/DATEX-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected earlier DRI serial observation/waveform feed**
 
 Independent frames and passive/reviewed active session checked. Exact monitor/firmware/site and physical acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/clinical/DATEX-AUDIT.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`mapping` uses `DatexMapping`. `input` uses `DatexDeviceOptions`.
 
 ~~~js
-import { datexDevice } from "health-codec/clinical/datex"
+import { createHealthApi } from 'health-codec/api';
+import { datexDevice } from 'health-codec/clinical/datex';
+
+const sensor = datexDevice(mapping, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `datexDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
@@ -22,28 +92,28 @@ Owned modules: `types.ts`, `validation.ts`, `codec.ts`, `framing.ts`,
 Protocol: binary DRI records and serial framing/authorized byte feeds,with an
 explicit host-reviewed active observation request/stop route.
 
-[Setup, native types, source boundaries and remaining coverage](../../../DATEX.md)
+[Setup, native types, source boundaries and remaining coverage](../../../docs/clinical/DATEX.md)
 explain the selected reference-based foundation. [integration.json](integration.json)
 records the exact route and [NOTICE.md](NOTICE.md) records source attribution.
 No Node/Python/serial backend, SDK or live-device startup is pulled in by this import.
 
-[Typed native physiology and common handles](../../../DATEX-COMMON.md) documents
+[Typed native physiology and common handles](../../../docs/clinical/DATEX-COMMON.md) documents
 the selected earlier observational layouts:four separate native classes,
 getters/streams and canonical `.api` over shared byte/pull ownership. The host
 supplies its explicitly authorized transmitting port;no requests are sent.
 
-[Native request codecs](../../../DATEX-CONTROL.md) documents `control-types.ts`
+[Native request codecs](../../../docs/clinical/DATEX-CONTROL.md) documents `control-types.ts`
 and `commands.ts`:pure49/72-byte request encoders,explicit native inspection,
 canonical serial formatting and immutable UART settings. Step3 wire part1/3 is
-complete. [Active observation sessions](../../../DATEX-ACTIVE.md) documents
+complete. [Active observation sessions](../../../docs/clinical/DATEX-ACTIVE.md) documents
 `active-types.ts` and `active.ts`:explicit reviewed plans,declared waveform
 budget,accepted native IDs,one demand cursor and bounded startup/stop/cleanup.
 All3 baseline steps and all3 step3 parts are implemented. The
-[final model/resource audit](../../../DATEX-AUDIT.md) records native wrap windows,
+[final model/resource audit](../../../docs/clinical/DATEX-AUDIT.md) records native wrap windows,
 late-open cleanup,immutable receipts,cross-subject leases and the exact remaining
 model/protocol/physical boundaries. Importing the module opens nothing and
 installs no backend. See the numbered queue for current bedside work and
-[Dräger's separate source/access audit](../../../DRAEGER.md).
+[Dräger's separate source/access audit](../../../docs/clinical/DRAEGER.md).
 
 <!-- generated driver guide -->
 
@@ -55,9 +125,9 @@ sessions with the final resource audit. This completion describes the library's
 selected wire profile, not every GE monitor, firmware, interface or clinical use.
 Physical/current-firmware acceptance remains priority 1, last.
 
-Use [DATEX-ACTIVE.md](../../../DATEX-ACTIVE.md) for active startup and server setup,
-[DATEX-COMMON.md](../../../DATEX-COMMON.md) for passive feeds/getters, and
-[DATEX-CONTROL.md](../../../DATEX-CONTROL.md) for native request shapes. All routes share
+Use [DATEX-ACTIVE.md](../../../docs/clinical/DATEX-ACTIVE.md) for active startup and server setup,
+[DATEX-COMMON.md](../../../docs/clinical/DATEX-COMMON.md) for passive feeds/getters, and
+[DATEX-CONTROL.md](../../../docs/clinical/DATEX-CONTROL.md) for native request shapes. All routes share
 `health-codec/clinical/datex`, the canonical `datexDevice` factory and `.api`.
 Only the host's selected transport is needed. No SDK, Python runtime, Node
 serial driver or optional acquisition backend is installed by this import.
@@ -156,11 +226,11 @@ types, actual browser module workers, simulated Web Serial, acquisition-worker
 HTTP and isolated offline core-only/core+Node installations pass. The browser
 also verifies a 1,025-record native wrap window. Exhaustive independent wire,
 class-layout and request vectors remain checked. No optional backend is needed.
-See [datex-final-audit.json](../../../datex-final-audit.json) for the evidence and limits.
+See [datex-final-audit.json](../../../evidence/audits/datex-final-audit.json) for the evidence and limits.
 
 The broader bedside-monitor group remains in progress. The
-[Dräger interface audit](../../../DRAEGER.md) records its access-gated routes; the active
-queue has also [reviewed Mindray](../../../MINDRAY.md) and proceeds to ventilator/anesthesia
+[Dräger interface audit](../../../docs/clinical/DRAEGER.md) records its access-gated routes; the active
+queue has also [reviewed Mindray](../../../docs/clinical/MINDRAY.md) and proceeds to ventilator/anesthesia
 source work. GE follow-ups above and physical/live-account
 acceptance remain tracked; completing this selected software baseline does not
 close them.

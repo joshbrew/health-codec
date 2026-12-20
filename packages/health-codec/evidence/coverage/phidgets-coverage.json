@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-27",
+  "integration": "phidgets",
+  "publicImports": [
+    "health-codec/local/phidgets"
+  ],
+  "profile": "phidget22-js-3.26.1",
+  "sources": [
+    {
+      "package": "phidget22",
+      "version": "3.26.1",
+      "tarball": "https://registry.npmjs.org/phidget22/-/phidget22-3.26.1.tgz",
+      "integrity": "sha512-C+3VNBYo07QMlP+WfYrbc5jHf810GEw9bhXxAVMI4ikXUMZaIF1pRcVOt/YuieBBAbzbc36Zr9W6uxd9f1r7XA==",
+      "sha256": "3bd84d30cd82b108fdd5e33a3b9f3dcdccdecf43c65cdebeb855f664cfc76fe9",
+      "declarationsSha256": "4d60ac0ddd440b83717fda4a163d4896a4d497e82de43397d363f9c7f5063cad"
+    },
+    {
+      "package": "phidget22-net",
+      "version": "3.26.1",
+      "tarball": "https://registry.npmjs.org/phidget22-net/-/phidget22-net-3.26.1.tgz",
+      "integrity": "sha512-jt8dRr9kRt2uhrBiv54+Z6OgcY6Idy8Vn+x28vrDIxgPG90W8UFv1512hIZtnL977iud3IYw6JO9E7usN9V5Jg==",
+      "sha256": "6001e389f326f6860f6fb417e2da98e17ff1811e88ee6f7bbb0f57c4f36c5ad2",
+      "declarationsSha256": "0f46507e6693c7a42dff8eaa371ce791e7d8dcee12c8dca745266256929c6bae"
+    }
+  ],
+  "documentation": [
+    "https://www.phidgets.com/docs/Language_-_JavaScript",
+    "https://www.phidgets.com/?view=api&lang=JavaScript",
+    "https://cdn.phidgets.com/docs/Addressing_Phidgets",
+    "https://cdn.phidgets.com/docs/Calibrating_Load_Cells",
+    "https://www.npmjs.com/package/phidget22/v/3.26.1",
+    "https://www.npmjs.com/package/phidget22-net/v/3.26.1"
+  ],
+  "channelFamilies": [
+    "VoltageRatioInput",
+    "VoltageInput",
+    "CurrentInput",
+    "TemperatureSensor",
+    "PressureSensor",
+    "Accelerometer",
+    "Gyroscope",
+    "Magnetometer",
+    "Spatial"
+  ],
+  "implemented": [
+    "Lazy host SDK adapter with one canonical common factory,nine exact channel families and concrete inferred native SDK methods/JSDoc",
+    "Exact selected serial/hubPort/channel/isHubPortDevice and owned connection,class name/readback/configuration guards",
+    "Native scalar/sensor UnitInfo/motion/Spatial/XYZW event tuple snapshots and explicit affine force/weight/torque/physical/electrical projections",
+    "Single fixed-capacity event ring,bounded demand batches,abort/deadline/late-open cleanup,ownership fencing and disconnect closure instead of SDK auto-resume",
+    "Existing browser-worker/canonical HTTP server routing;no SDK/backend automatic download or package dependency"
+  ],
+  "contractDecisions": [
+    "SDK-backed integration,not independent USB/network packet protocol;only host supplies runtime",
+    "phidget22-net3.26.1 constructors need no USB;full phidget22 Node entry eagerly requires usb despite optional dependency metadata",
+    "Electrical-to-physical metric assignments require explicit zero/scale;native values and sensor UnitInfo remain alongside calibrated outputs",
+    "Spatial quaternion XYZW and all native tuple/clock shapes preserved;no sensor timestamp for scalar callbacks,no UTC/native-unit inference",
+    "One SDK channel and exclusively owned connection per handle;shared multi-channel groups and physical acceptance remain",
+    "Contract profile is host-declared;actual SDK declaration/constructor checks do not authenticate installed hardware or later SDK behavior",
+    "SDK connection/device matching is global to its module context;foreign-connection attachments are rejected before configuration. Concurrent channels require isolated SDK contexts until shared-connection groups are implemented."
+  ],
+  "validation": {
+    "coreTests": 28,
+    "nodeWorkerHttpTests": 1,
+    "focusedTests": 29,
+    "sharedApiRegressions": 45,
+    "totalFocusedTests": 74,
+    "nativeTupleForms": 11,
+    "strictCorePublicTypes": true,
+    "strictNodePublicTypes": true,
+    "officialSdkDeclarationConsumer": true,
+    "realSdkProof": {
+      "package": "phidget22-net",
+      "version": "3.26.1",
+      "realSdkConstructors": 9,
+      "physicalBridgeGain128Enum": 8,
+      "nativeRatioEnum": 0,
+      "networkConstructedWithoutConnect": true,
+      "hardwareOpened": false,
+      "usbModuleLoaded": false
+    },
+    "browserProof": {
+      "actualModuleWorker": true,
+      "typedForceCalibration": true,
+      "nativeSpatialTuples": true,
+      "nativeQuaternionOrder": "xyzw",
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "authenticatedAcquisitionWorkerHttp": true,
+    "physicalHardware": false,
+    "fullSuiteRerun": false,
+    "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+    "isolatedImports": 182,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 42,
+    "phidgetsWorkerHttp": true,
+    "phidgetsMissingSdkGate": true,
+    "optionalBackendsInstalledInConsumer": 0,
+    "explicitMissingBackendChecks": 17,
+    "implicitDownloads": 0,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 102
+  },
+  "runtimeDependencies": [],
+  "implicitDownloads": 0,
+  "sourceRedistribution": {
+    "originalAdapter": true,
+    "vendorSdk": false,
+    "vendorSource": false,
+    "vendorDeclarations": false,
+    "recordings": false
+  },
+  "notImplemented": [
+    "Physical sensor/model/firmware/driver/Network Server/WebUSB/mobile acceptance and sustained-rate tests",
+    "Shared multi-channel USB/network ownership groups,synchronized hardware clocks and model-specific calibration/quality workflows",
+    "Other Phidget classes/actuators and independent native USB/network protocol",
+    "Commercial dynamometer,pressure-mat and instrumented-insole device contracts beyond host transducer assignments"
+  ]
+}

@@ -3,7 +3,7 @@
   "id": "enophone",
   "name": "Enophone EEG headphones",
   "kind": "integration",
-  "guide": "../../../ENOPHONE.md",
+  "guide": "../../../docs/eeg/ENOPHONE.md",
   "routes": [
     {
       "kind": "native",
@@ -26,7 +26,9 @@
     {
       "name": "brainFlowProfileDevice",
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
-      "import": "health-codec-node/profiles"
+      "import": "health-codec-node/profiles",
+      "example": {"args": ["'enophone'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getEeg()"},
+      "usage": {"streams":["eeg"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     }
   ]
 }

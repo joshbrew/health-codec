@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "bedside-monitors",
+  "selectedProfile": "draeger-infinity",
+  "status": "partial_gated",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "currentStep": 2,
+  "sourceAuditImplemented": true,
+  "commonDeviceImplemented": false,
+  "liveTransportImplemented": false,
+  "increments": [
+    {
+      "id": "Exact model/interface and public/approved source contract",
+      "status": "implemented"
+    },
+    {
+      "id": "Independent typed native/common observational workflow",
+      "status": "access_gated"
+    },
+    {
+      "id": "Final model/resource/lifecycle audit",
+      "status": "queued"
+    }
+  ],
+  "scope": "Dräger bedside source/interface audit1/3 complete. Six distinct Infinity export/gateway routes documented; exact vendor/site contracts and any licensed runtime remain unavailable. No Dräger-specific implementation or hardware support added. Remaining implementation/final validation are access-gated; actionable bedside queue advances to Mindray.",
+  "guide": "packages/health-codec/docs/clinical/DRAEGER.md",
+  "audit": "packages/health-codec/evidence/audits/draeger-source-audit.json",
+  "requirements": [
+    {
+      "id": "infinity-rs232",
+      "route": "serial",
+      "needs": [
+        "Matching Export Protocol Reference Booklet and exact model/dock/software",
+        "Authorized endpoint,cable/connector,UART settings,message/wave/alarm/clock layouts and stop behavior"
+      ],
+      "status": "access_gated"
+    },
+    {
+      "id": "infinity-network",
+      "route": "native",
+      "needs": [
+        "Approved native Infinity network specification and deployment authorization",
+        "Version/security/discovery/association and exact native observation layouts"
+      ],
+      "status": "access_gated"
+    },
+    {
+      "id": "gateway-hl7",
+      "route": "native",
+      "needs": [
+        "Matching vendor/site HL7 interface specification and configured licensed gateway profile",
+        "Exact transport/encoding/ACK and code/unit/status/correction/identity/clock contracts"
+      ],
+      "status": "access_gated"
+    },
+    {
+      "id": "gateway-winaccess",
+      "route": "native",
+      "needs": [
+        "Licensed matching SDK/header/runtime or full socket protocol",
+        "Native ABI/packing/architecture,initialization/termination,per-connection thread ownership,capacity and loss handling"
+      ],
+      "status": "access_gated"
+    },
+    {
+      "id": "gateway-fileaccess",
+      "route": "file",
+      "needs": [
+        "Authorized configured FileAccess export and full ASCII schema",
+        "Encoding,identity,timestamps,snapshot/update/rotation and complete-record semantics"
+      ],
+      "status": "access_gated"
+    },
+    {
+      "id": "sdc-connected",
+      "route": "native",
+      "needs": [
+        "Exact approved device/gateway/software/topology and profile",
+        "SDC security provisioning,applicable native MDIB/wave/alarm layouts and authorized acceptance fixtures"
+      ],
+      "status": "access_gated"
+    }
+  ],
+  "indexedManufacturerSources": [
+    {
+      "title": "Infinity Gateway HL7 Reference Guide VF9.1",
+      "document": "3728215",
+      "url": "https://www.draeger.com/Content/Documents/Products/infinity-ifu-3728215-en.pdf",
+      "review": "Indexed manufacturer excerpt;web and direct HTTP returned404",
+      "fullRetrieved": false,
+      "fullRead": false
+    },
+    {
+      "title": "Infinity Gateway Protocol Handbook VF9.0",
+      "document": "3703522",
+      "url": "https://www.draeger.com/Content/Documents/Products/infinity-gateway-suite-protocol-handbook-sw-vf9n-ifu-3703522-en.pdf",
+      "review": "Indexed manufacturer excerpt;web/direct HTTP returned404;not an ABI/socket specification in hand",
+      "fullRetrieved": false,
+      "fullRead": false
+    },
+    {
+      "title": "Infinity Gateway Protocol Handbook VF9.1",
+      "document": "3728218",
+      "url": "https://www.draeger.com/Content/Documents/Products/infinity-ifu-3728218-en.pdf",
+      "review": "Indexed manufacturer usage/lifecycle excerpt only;full document not retrieved",
+      "fullRetrieved": false,
+      "fullRead": false
+    },
+    {
+      "title": "Infinity Gateway Installation/Setup VF9.0",
+      "document": "3703521",
+      "url": "https://www.draeger.com/Content/Documents/Products/infinity-gateway-suite-installation-and-setup-guide-sw-vf9n-ifu-3703521-en.pdf",
+      "review": "Indexed capabilities overview only;no SDK/runtime or full contract retrieved",
+      "fullRetrieved": false,
+      "fullRead": false
+    },
+    {
+      "title": "IACS Monitoring Applications VG8.0",
+      "document": "3722117",
+      "url": "https://www.draeger.com/Content/Documents/Products/iacs-ifu-3722117-en.pdf",
+      "review": "Indexed manufacturer export-connector/model excerpt;web retrieval404",
+      "fullRetrieved": false,
+      "fullRead": false
+    },
+    {
+      "title": "IACS Monitoring Applications VG9.0",
+      "document": "3736518",
+      "url": "https://www.draeger.com/Content/Documents/Products/infinity-ifu-3736518-en.pdf",
+      "review": "Indexed manufacturer model/topology excerpt;web retrieval404",
+      "fullRetrieved": false,
+      "fullRead": false
+    },
+    {
+      "title": "MEDIBUS.X Rules and Standards",
+      "document": "9052607",
+      "url": "https://www.draeger.com/Content/Documents/Products/medibusx-rules-and-standards-for-implementation-ifu-9052607-en.pdf",
+      "review": "Indexed separate therapy-protocol references;web retrieval404",
+      "fullRetrieved": false,
+      "fullRead": false
+    },
+    {
+      "title": "MEDIBUS.X Profile Definition edition22 March2024",
+      "document": "9052608",
+      "url": "https://www.draeger.com/Content/Documents/TDoc/MEDIBUS.X_ProfileDefinition_9052608_edition22_202403.pdf",
+      "review": "Indexed separate therapy-protocol references;web retrieval404",
+      "fullRetrieved": false,
+      "fullRead": false
+    }
+  ],
+  "selectedBaselineComplete": false,
+  "validation": {
+    "primaryPublicPages": [
+      {
+        "url": "https://www.draeger.com/en-us_us/Hospital/Data-Communication-Protocols",
+        "status": 200,
+        "bytes": 344290,
+        "sha256": "0d1e491d020814a1e36558a3ed2346ab4e4896ff82b6f2efff44301fd5ef423d",
+        "reviewedAt": "2026-11-01"
+      },
+      {
+        "url": "https://www.draeger.com/en-us_us/Products/Infinity-Gateway-Suite",
+        "status": 200,
+        "bytes": 447209,
+        "sha256": "0f9bdf2b8c096ae24c5faf60f6dbe5b907e1262bff4a18f92546639c4078e7cb",
+        "reviewedAt": "2026-11-01"
+      }
+    ],
+    "knownGuideDirectHttp404": 2,
+    "fullManufacturerGuidesObtained": 0,
+    "nativeSdkOrHeaderObtained": false,
+    "vendorBindingsImplemented": false,
+    "publicDeviceFactoryImplemented": false,
+    "physicalHardware": false,
+    "newRuntimeDependencies": 0,
+    "newPublicImports": 0,
+    "newIntegrationFolders": 1,
+    "unmodifiedGenericHl7Example": "checked-with-synthetic-message",
+    "optionalBackendsInstalled": 0
+  },
+  "remaining": [
+    "infinity-rs232: Matching Export Protocol Reference Booklet and exact model/dock/software; Authorized endpoint,cable/connector,UART settings,message/wave/alarm/clock layouts and stop behavior",
+    "infinity-network: Approved native Infinity network specification and deployment authorization; Version/security/discovery/association and exact native observation layouts",
+    "gateway-hl7: Matching vendor/site HL7 interface specification and configured licensed gateway profile; Exact transport/encoding/ACK and code/unit/status/correction/identity/clock contracts",
+    "gateway-winaccess: Licensed matching SDK/header/runtime or full socket protocol; Native ABI/packing/architecture,initialization/termination,per-connection thread ownership,capacity and loss handling",
+    "gateway-fileaccess: Authorized configured FileAccess export and full ASCII schema; Encoding,identity,timestamps,snapshot/update/rotation and complete-record semantics",
+    "sdc-connected: Exact approved device/gateway/software/topology and profile; SDC security provisioning,applicable native MDIB/wave/alarm layouts and authorized acceptance fixtures"
+  ],
+  "next": "Priority9 bedside monitors: audit Mindray exact model/interface and approved observational contracts. Dräger source/interface audit1/3 is complete; six routes remain access-gated until matching vendor/site documentation and any required runtime are available. No Dräger device handle is implied.",
+  "implementationRefs": [
+    "packages/health-codec/docs/clinical/DRAEGER.md",
+    "packages/health-codec/evidence/audits/draeger-source-audit.json",
+    "packages/health-codec/src/integrations/draeger-infinity/integration.json",
+    "packages/health-codec/src/integrations/draeger-infinity/README.md",
+    "packages/health-codec/assets/icons/draeger-infinity.svg",
+    "packages/health-codec/scripts/check-draeger-audit.mjs"
+  ]
+}

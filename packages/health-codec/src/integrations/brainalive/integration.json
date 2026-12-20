@@ -3,7 +3,7 @@
   "id": "brainalive",
   "name": "BrainAlive BA_FLEX raw notifications",
   "kind": "integration",
-  "guide": "../../../BRAINALIVE.md",
+  "guide": "../../../docs/eeg/BRAINALIVE.md",
   "routes": [
     {
       "kind": "codec",
@@ -31,7 +31,9 @@
     {
       "name": "brainAliveDevice",
       "source": "device.ts",
-      "import": "health-codec/local/brainalive"
+      "import": "health-codec/local/brainalive",
+      "example": {"args": ["options"], "start": "setup", "read": "getEeg()"},
+      "usage": {"reads":["getEeg()","getAccelerometer()","getGyroscope()","getEvents()"],"streams":["eeg","accelerometer","gyroscope","events"],"api":["connection","bufferStats"],"connection":["start","stop","close"]}
     }
   ]
 }

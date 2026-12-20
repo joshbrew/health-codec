@@ -21,8 +21,8 @@ Build with `npm install --ignore-scripts` and `npm run build`, after building
 Install/sync the peer plugin in the host app. Construction is passive; initialization
 can request permissions. Native setup, examples, bounds, MTU, timeout quarantine,
 ownership and validation limits are documented in
-[CAPACITOR-BLE.md](../health-codec/CAPACITOR-BLE.md). Supported device fields/firmware
-contracts are in [DEVICE-PROFILES.md](../health-codec/DEVICE-PROFILES.md).
+[CAPACITOR-BLE.md](../health-codec/docs/sensors/CAPACITOR-BLE.md). Supported device fields/firmware
+contracts are in [DEVICE-PROFILES.md](../health-codec/docs/sensors/DEVICE-PROFILES.md).
 
 No publication/release license has been assigned. External plugin/framework licenses
 remain their own. Physical sensor and iOS/Xcode validation are pending.

@@ -2,21 +2,98 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../FORCE-DIMENSION-SERVER.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/FORCE-DIMENSION-SERVER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected DHD native monitoring and HTTP/socket worker**
 
 Synthetic ABI/SDK, browser and installed-package proof. Vendor runtime, physical hardware and managed output pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Node host** · `health-codec-node` requires Python and the Force Dimension runtime.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/FORCE-DIMENSION-SERVER.md) for the accepted values. Pass the [connection or input settings](../../../docs/haptics/FORCE-DIMENSION-SERVER.md) as `setup`.
+
+`options` uses `ForceDimensionDeviceOptions { pythonExecutable, libraryPath, selection, mode }`.
 
 ~~~js
-import { forceDimensionDevice } from "health-codec-node/force-dimension/device"
+import { createHealthApi } from 'health-codec/api';
+import {
+  forceDimensionDevice,
+} from 'health-codec-node/force-dimension/device';
+
+const sensor = forceDimensionDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getActivity();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `forceDimensionDevice` |
+| --- | --- |
+| Read once | `getForce()`, `getTorque()`, `getActivity()`, `getProfile()` |
+| Stream names | `activity`, `force`, `torque` |
+| Commands | `device.command('status')` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `readBatch`, `close`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('activity', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Request `status` through the shared command API.
+
+~~~js
+const response = await device.command('status');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Owned protocol/native contract folder. [integration.json](integration.json) lists source ownership and routes. See [selected baseline/server setup](../../../FORCE-DIMENSION-SERVER.md),[common device workflow](../../../FORCE-DIMENSION-DEVICE.md),[native monitoring](../../../FORCE-DIMENSION-MONITORING.md) and [pure contract scope](../../../FORCE-DIMENSION.md).
+Owned protocol/native contract folder. [integration.json](integration.json) lists source ownership and routes. See [selected baseline/server setup](../../../docs/haptics/FORCE-DIMENSION-SERVER.md),[common device workflow](../../../docs/haptics/FORCE-DIMENSION-DEVICE.md),[native monitoring](../../../docs/haptics/FORCE-DIMENSION-MONITORING.md) and [pure contract scope](../../../docs/haptics/FORCE-DIMENSION.md).
 
 `native-catalog.ts` contains generated SDK3.17.7 ABI facts. `reads.ts` owns selected typed native-read receipt validation. The public import is `health-codec/local/force-dimension`. It does not connect to hardware or supply an FFI backend.
 
@@ -28,7 +105,7 @@ Owned protocol/native contract folder. [integration.json](integration.json) list
 
 ## Force Dimension: selected monitoring baseline4/4
 
-The selected software monitoring baseline is complete:the [pure contract toolbox](../../../FORCE-DIMENSION.md),[optional DHD native host](../../../FORCE-DIMENSION-MONITORING.md),[typed common workflow](../../../FORCE-DIMENSION-DEVICE.md),and authenticated HTTP/socket hosting are independently selected. This is the21-reader DHD3.17.7 BRAKE-monitoring route,not a full233-call native executor or actuator controller. Vendor SDK/ABI and physical acceptance remain separate priority1 work.
+The selected software monitoring baseline is complete:the [pure contract toolbox](../../../docs/haptics/FORCE-DIMENSION.md),[optional DHD native host](../../../docs/haptics/FORCE-DIMENSION-MONITORING.md),[typed common workflow](../../../docs/haptics/FORCE-DIMENSION-DEVICE.md),and authenticated HTTP/socket hosting are independently selected. This is the21-reader DHD3.17.7 BRAKE-monitoring route,not a full233-call native executor or actuator controller. Vendor SDK/ABI and physical acceptance remain separate priority1 work.
 
 ```js
 import { forceDimensionServerModule } from 'health-codec-node/force-dimension/server';

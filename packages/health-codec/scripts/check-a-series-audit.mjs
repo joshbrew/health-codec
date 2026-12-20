@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("mindray-a-series-step1-audit.json", core),
+const a = await read("evidence/audits/mindray-a-series-step1-audit.json", core),
   b = await read("docs/health-codec-integration-backlog.json"),
   w = b.ventilator_work,
   c = a.contract,
@@ -77,11 +77,11 @@ assert.equal(install.proof.serialCrcSuffix, true);
 assert.equal(install.proof.ownedNativeViews, true);
 assert.equal(install.proof.deviceOpened, false);
 // Historical step1 evidence remains fixed as later increments advance the live queue.
-if (w.audit === "packages/health-codec/mindray-a-series-step1-audit.json") {
+if (w.audit === "packages/health-codec/evidence/audits/mindray-a-series-step1-audit.json") {
   assert.equal(w.scope, a.scope);
   assert.equal(
     w.audit,
-    "packages/health-codec/mindray-a-series-step1-audit.json",
+    "packages/health-codec/evidence/audits/mindray-a-series-step1-audit.json",
   );
   assert.deepEqual(w.validation, v);
   assert.deepEqual(w.increments, a.increments);
@@ -90,7 +90,7 @@ if (w.audit === "packages/health-codec/mindray-a-series-step1-audit.json") {
 } else {
   assert.equal(
     w.step1Audit,
-    "packages/health-codec/mindray-a-series-step1-audit.json",
+    "packages/health-codec/evidence/audits/mindray-a-series-step1-audit.json",
   );
   assert.equal(w.sourceAuditImplemented, true);
   assert.equal(w.passiveCodecImplemented, true);
@@ -122,7 +122,7 @@ assert.equal(
 assert.ok(pkg.exports["./clinical/mindray-a-series"]);
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
-for (const f of ["MINDRAY-A-SERIES.md", "mindray-a-series-step1-audit.json"])
+for (const f of ["docs/clinical/MINDRAY-A-SERIES.md", "evidence/audits/mindray-a-series-step1-audit.json"])
   assert.ok(pkg.files.includes(f));
 for (const p of a.implementationRefs) await stat(new URL(p, root));
 console.log(

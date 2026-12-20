@@ -3,7 +3,7 @@
   "id": "google-health",
   "name": "Google Health / Fitbit",
   "kind": "integration",
-  "guide": "../../../GOOGLE-HEALTH.md",
+  "guide": "../../../docs/health-services/GOOGLE-HEALTH.md",
   "routes": [
     {
       "kind": "cloud",
@@ -27,7 +27,9 @@
     {
       "name": "googleHealthDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/google-health",
+      "example": {"args": ["client"], "read": "getSleep()"},
+      "usage": {"reads":["getSleep()","getHeartRate()","getHrv()","getSteps()","getActivity()","getGlucose()","getWeight()","getNutrition()","getHydration()","getProfile()","getDevices()"],"api":["identity","profile","settings","irnProfile","list","reconcile","get","rollUp","dailyRollUp"],"client":{"from":"health-codec/cloud/google-health","make":"createGoogleHealthDataClient","fields":["request","accessToken","scopes"]}}
     }
   ]
 }

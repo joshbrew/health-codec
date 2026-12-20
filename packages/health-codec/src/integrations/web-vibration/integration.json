@@ -3,7 +3,7 @@
   "id": "web-vibration",
   "name": "Browser Web Vibration",
   "kind": "integration",
-  "guide": "../../../WEB-VIBRATION.md",
+  "guide": "../../../docs/haptics/WEB-VIBRATION.md",
   "routes": [
     {
       "kind": "native",
@@ -36,7 +36,9 @@
     {
       "name": "webVibrationDevice",
       "source": "device.ts",
-      "import": "health-codec/local/web-vibration"
+      "import": "health-codec/local/web-vibration",
+      "example": {"args": ["input"], "start": "{}", "read": "getProfile()"},
+      "usage": {"inputs":{"input":"WebVibrationOptions { targetUserId, connectionId }"},"commands":["play(input)","stop"],"api":["connection"],"connection":["profile","play","stop","close","stats"]}
     }
   ]
 }

@@ -62,7 +62,7 @@ assert.equal(closed, 0);
 assert.equal(one.api.nativeTool(), 7);
 await health.close();
 assert.equal(closed, 1);
-for (const path of ["DEVICE-ACCESS.md", "DEVICE-ACCESS-COVERAGE.md", "RECORDING.md"]) {
+for (const path of ["docs/api/DEVICE-ACCESS.md", "docs/reference/DEVICE-ACCESS-COVERAGE.md", "docs/api/RECORDING.md"]) {
   const coreEntry = import.meta.resolve("health-codec");
   await readFile(new URL("../../" + path, coreEntry), "utf8");
 }

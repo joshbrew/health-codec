@@ -3,7 +3,7 @@
   "id": "snirf",
   "name": "SNIRF optical recordings",
   "kind": "integration",
-  "guide": "../../../SNIRF.md",
+  "guide": "../../../docs/files/SNIRF.md",
   "routes": [
     {
       "kind": "file",
@@ -31,7 +31,9 @@
     {
       "name": "snirfDevice",
       "source": "device.ts",
-      "import": "health-codec/files/snirf"
+      "import": "health-codec/files/snirf",
+      "example": {"args": ["options"], "start": "setup", "read": "getNirs()"},
+      "usage": {"inputs":{"options":"SnirfDeviceOptions"},"streams":["nirs"],"api":["connection"]}
     }
   ]
 }

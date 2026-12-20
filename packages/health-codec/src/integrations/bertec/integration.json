@@ -3,7 +3,7 @@
   "id": "bertec",
   "name": "Bertec force plates SDK2.57",
   "kind": "integration",
-  "guide": "../../../BERTEC-AUDIT.md",
+  "guide": "../../../docs/motion/BERTEC-AUDIT.md",
   "routes": [
     {
       "kind": "codec",
@@ -60,12 +60,16 @@
     {
       "name": "bertecSourceDevice",
       "source": "device.ts",
-      "import": "health-codec/local/bertec"
+      "import": "health-codec/local/bertec",
+      "example": {"args": ["mapping", "input"], "start": "{}"},
+      "usage": {"inputs":{"mapping":"BertecMapping","input":"BertecSourceOptions { source, serialNumbers }"},"streams":"selected","api":["connection","stats"],"connection":["read","metadata","command","close"],"reads":"selected"}
     },
     {
       "name": "bertecDevice",
       "source": "../../../../health-codec-node/src/integrations/bertec/client.mjs",
-      "import": "health-codec-node/bertec"
+      "import": "health-codec-node/bertec",
+      "example": {"args": ["mapping", "input"], "start": "{}"},
+      "usage": {"inputs":{"mapping":"BertecMapping","input":"{ profile, source, libraryPath, serialNumbers, pythonExecutable }"},"streams":"selected","api":["connection","stats"],"connection":["close","stats","read","metadata","command"],"reads":"selected"}
     }
   ]
 }

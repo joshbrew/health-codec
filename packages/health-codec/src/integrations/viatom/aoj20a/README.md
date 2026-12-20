@@ -1,6 +1,6 @@
 # AOJ-20A
 
-Owned protocol: [integration.json](../integration.json). Full setup, expected I/O, bounds, source evidence and server pointers: [VIATOM-AOJ20A.md](../../../../VIATOM-AOJ20A.md).
+Owned protocol: [integration.json](../integration.json). Full setup, expected I/O, bounds, source evidence and server pointers: [VIATOM-AOJ20A.md](../../../../docs/home-health/viatom/VIATOM-AOJ20A.md).
 
 - `codec.ts`: independent AA01/XOR framing and typed info,temperature,error and extended history-record codecs.
 - `native.ts`: selected BLE/Capacitor/host connection using canonical owned command/queue/calendar primitives;INFO-only setup,passive reads and explicit D1/D3 requests.

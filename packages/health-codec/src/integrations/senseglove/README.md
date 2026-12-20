@@ -2,21 +2,86 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../SENSEGLOVE.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/SENSEGLOVE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Supplied DK1/Nova/Nova2 SDK transport and native worker**
 
 Typed glove/IMU/pose/raw and finite feedback workflow. Host SDK/SenseCom/SGConnect, R1 and physical output acceptance required.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+Connect the vendor runtime through your own bridge or health-codec-senseglove.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/SENSEGLOVE.md) for the accepted values. Include `deviceId`, `hand` in `setup`.
+
+`options` uses `SenseGloveOptions { host, model }`.
 
 ~~~js
-import { senseGloveDevice } from "health-codec/local/senseglove"
+import { createHealthApi } from 'health-codec/api';
+import { senseGloveDevice } from 'health-codec/local/senseglove';
+
+const sensor = senseGloveDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `senseGloveDevice` |
+| --- | --- |
+| Read once | `getProfile()`, `getDevices()`, `getActivity()` |
+| Stream names | `activity` |
+| Commands | `device.command('output', input)`, `device.command('stop')`, `device.command('calibration', input)`, `device.command('sensorMode', input)` |
+| `device.api` | `connection` |
+| `device.api.connection()` | `close`, `read`, `output`, `stop`, `devices`, `calibration`, `sensorMode` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`. Pass the options for `activity` as `streamRequest`.
+
+~~~js
+let count = 0;
+const live = device.subscribe(
+  'activity',
+  (data) => {
+    console.log(data);
+    return ++count < 10;
+  },
+  streamRequest,
+);
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[Setup, expected I/O, model differences and native ownership](../../../SENSEGLOVE.md).
+[Setup, expected I/O, model differences and native ownership](../../../docs/haptics/SENSEGLOVE.md).
 
 integration.json owns routes and common-handle pointers. source.json pins the public headers. Runtime files: types.ts, input.ts, host.ts, client.ts, device.ts; public entry health-codec/local/senseglove. Separate optional source package: health-codec-senseglove, never imported by core. No SDK/driver/backend is automatically installed. Selected SDK scope is DK1/Nova/Nova2; R1 and physical/platform acceptance remain explicit.
 

@@ -3,7 +3,7 @@
   "id": "ads131m08",
   "name": "ads131m08",
   "kind": "integration",
-  "guide": "../../../DEVICE-PROFILES.md",
+  "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "routes": [
     {
       "kind": "codec",

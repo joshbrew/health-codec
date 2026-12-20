@@ -1,0 +1,1150 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "scope": "Consumer ecosystem baseline and access audit,not a market-share ranking,exhaustive retail SKU list,physical compatibility certification or claim that all rows are supported.",
+  "integrationCatalog": "integration-catalog.json",
+  "guide": "docs/reference/CONSUMER-COVERAGE.md",
+  "families": [
+    {
+      "id": "apple",
+      "name": "Apple Watch / Apple Health",
+      "status": "native-source-platform-validation-pending",
+      "guide": "docs/health-services/HEALTH-HISTORY.md",
+      "implemented": "HealthKit native bridge source plus Apple XML import; typed common history getters.",
+      "missing": "Swift remains uncompiled on this Windows host; no watchOS raw-sensor app or complete HealthKit catalog.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "samsung-watch",
+      "name": "Samsung Galaxy Watch / Galaxy Fit",
+      "status": "shared-history-plus-optional-live-sdk",
+      "guide": "docs/wearables/SAMSUNG-HISTORY.md",
+      "implemented": "Selected public software3/3:17-family phone-store source and12 configured Sensor SDK tracker routes,including explicit host-fed running/cadence/final sweat prediction. Typed native/common commands,original data and bounded owned lifecycle;actual Samsung binary/watch validation not claimed.",
+      "missing": "Direct phone Data SDK approval/native runtime;actual Sensor SDK/model/firmware/paired-link/physical acceptance. Host owns its cadence source and clock mapping;no automatic Health Services backend or Galaxy Fit proprietary BLE decoder.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": [
+        {
+          "title": "Samsung Health Connect mapping",
+          "url": "https://developer.samsung.com/health/blog/en/accessing-samsung-health-data-through-health-connect",
+          "reviewed_at": "2026-11-01"
+        },
+        {
+          "title": "Samsung Health Connect FAQ",
+          "url": "https://developer.samsung.com/health/health-connect-faq.html",
+          "reviewed_at": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "id": "samsung-ring",
+      "name": "Samsung Galaxy Ring",
+      "status": "shared-history-only",
+      "guide": "docs/wearables/SAMSUNG-HISTORY.md",
+      "implemented": "Step1/3:typed samsungHealthDevice pins explicitly observed Samsung Health publishers and exposes17 documented Health Connect native families,common getters and original scoped pages/changes;actual wearable data sharing varies. Separate Wear SensorManager/Samsung bridge remains runtime-validation pending.",
+      "missing": "Samsung step2 live-watch coverage/lifecycle and step3 final audit;direct Data SDK approval/runtime,watch AAR/firmware/model acceptance. No direct Galaxy Ring/Galaxy Fit BLE decoder or inferred raw PPG/HRV store mapping.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": [
+        {
+          "title": "Samsung Health Connect mapping",
+          "url": "https://developer.samsung.com/health/blog/en/accessing-samsung-health-data-through-health-connect",
+          "reviewed_at": "2026-11-01"
+        },
+        {
+          "title": "Samsung Health Connect FAQ",
+          "url": "https://developer.samsung.com/health/health-connect-faq.html",
+          "reviewed_at": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "id": "google-fitbit",
+      "name": "Google Pixel Watch / Fitbit trackers",
+      "status": "cloud-and-platform-routes-implemented",
+      "guide": "docs/health-services/GOOGLE-HEALTH.md",
+      "implemented": "Current Google Health/Fitbit read/polling adapters; generic Wear sensor and Health Connect routes.",
+      "missing": "Live OAuth/scopes/device/model acceptance; Wear SensorManager is not a complete Health Services implementation; no raw proprietary Fitbit BLE.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "garmin",
+      "name": "Garmin watches / Garmin Connect",
+      "status": "personal-cloud-implemented-business-data-gated",
+      "guide": "docs/wearables/GARMIN-PERSONAL.md",
+      "implemented": "Personal read/polling client,FIT import,Business account control client.",
+      "missing": "Business sensor feeds/approved schemas,physical model/firmware and complete live data acceptance; no generic direct watch waveform route.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "whoop",
+      "name": "WHOOP bands",
+      "status": "cloud-implemented",
+      "guide": "docs/wearables/WHOOP.md",
+      "implemented": "Consumer cycles/recovery/sleep/workouts/profile and durable polling; separate partner reads.",
+      "missing": "Live OAuth/contract/device acceptance; no direct band BLE/raw PPG stream claim.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "oura",
+      "name": "Oura rings",
+      "status": "cloud-implemented",
+      "guide": "docs/wearables/OURA.md",
+      "implemented": "Typed OAuth/data/subscription/polling client and public sandbox checks.",
+      "missing": "Real ring/OAuth/subscriptions and model-specific metrics; no direct BLE/raw PPG access.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "polar",
+      "name": "Polar watches / H10 / H9 / Verity Sense / OH1",
+      "status": "cloud-plus-selected-local-formats",
+      "guide": "docs/wearables/POLAR.md",
+      "implemented": "AccessLink cloud;raw/tagged PMD ECG,PPI with quality,motion,temperature/pressure,wider PPG/status/metadata,explicit SDK-mode control;separate standard BLE HR/RR.",
+      "missing": "Physical model/firmware/transport acceptance;location/derived/offline/device filesystem/time writes;combined standard HR and PMD on one GATT session.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "withings",
+      "name": "Withings watches / scales / sleep / BP devices",
+      "status": "cloud-implemented-with-contract-subsets",
+      "guide": "docs/health-services/WITHINGS.md",
+      "implemented": "Measurement/activity/sleep/device/recording reads and polling; selected contracted reads.",
+      "missing": "Physical/model/app entitlements; advertised sensor capabilities do not imply API/raw-waveform access.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "suunto",
+      "name": "Suunto watches",
+      "status": "cloud-implemented",
+      "guide": "docs/wearables/SUUNTO.md",
+      "implemented": "Workout extensions,24/7 activity/sleep/recovery,files,OAuth and polling.",
+      "missing": "Partner/live product grants,physical watch/export acceptance; direct BLE not implemented.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "coros",
+      "name": "COROS watches",
+      "status": "cloud-read-client-implemented",
+      "guide": "docs/wearables/COROS.md",
+      "implemented": "Official MCP/OAuth read and export client with typed common getters.",
+      "missing": "Live account/model/server acceptance; no proprietary watch BLE/raw sensor route.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "amazfit-watches",
+      "name": "Amazfit / Zepp OS watches",
+      "status": "selected-software-reviewed-physical-model-gated",
+      "guide": "docs/wearables/ZEPP-MODELS.md",
+      "implemented": "Selected3/3:typed canonical watch/Google snapshot client,foreground/native and passive background source,owned permission lifecycle,phone/host queues and sharing.52 focused checks;optional backend isolation.",
+      "missing": "Actual watch/firmware/API/round-layout/background/reboot/service replacement/battery/delivery and live Google owner/recipient/public-account acceptance remain priority1,last;simulator stays paused. Other watch models/shapes and API levels need exact eligibility/layout/firmware acceptance;API<3.0 cannot run the current app. Native SDK boolean Result typedef conflicts with documented numeric0/error codes and requires actual firmware confirmation. Partner cloud requires enterprise/application/data approval and exact authorized schemas. Existing models are research,not a runnable client;retain the user-selected Google bypass.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": [
+        {
+          "title": "Current model/API_LEVEL/shape table; GTR4 latest API3.6/OS3.5 is not a guarantee for older installed firmware or another model.",
+          "url": "https://docs.zepp.com/docs/reference/related-resources/device-list/",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "Check actual firmware API_LEVEL against app minVersion; OS version/model marketing alone is insufficient.",
+          "url": "https://docs.zepp.com/docs/guides/framework/device/compatibility/",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "Return0 waits for callback, return2 permits immediate use, other results do not grant permission. Delayed/duplicate results need one owned setup attempt.",
+          "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app/requestPermission/",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "Query values0/1/2 mean unauthorized/unknown/authorized respectively.",
+          "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app/queryPermission/",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "App Service requires API3.0 and dynamic permission; reload is API4.0. Documented numeric return codes conflict with the boolean Result typedef; preserve explicit documented0 success and defer actual SDK behavior acceptance.",
+          "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app-service/start/",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "Asynchronous completion with boolean result; immediate return is documented0 success despite the boolean typedef. Disable acquisition intent before teardown.",
+          "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app-service/stop/",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "Array of running service filenames, distinct from persisted user intent or a successful permission prompt.",
+          "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app-service/getAllAppServices/",
+          "checkedAt": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "id": "amazfit-helio-ring",
+      "name": "Amazfit Helio Ring",
+      "status": "reviewed-gated-no-dedicated-adapter",
+      "guide": "docs/wearables/ZEPP-MODELS.md",
+      "implemented": "Generic authorized phone-store infrastructure only;no dedicated ring radio/history adapter or verified Zepp field map. Phone app can fuse multiple physical sources.",
+      "missing": "Helio Ring has no dedicated radio/history adapter or verified Zepp store mapping;retain phone-store provenance and do not infer ring identity from fused app/account data.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": [
+        {
+          "title": "Phone/app pairing and ring/watch data fusion. App summaries may differ from physical device display; no public BLE/raw/export contract established by this manual.",
+          "url": "https://support.amazfit.com/us/amazfit_helio_ring/files/user-manual.pdf.pdf",
+          "checkedAt": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "id": "amazfit-helio-strap",
+      "name": "Amazfit Helio Strap",
+      "status": "standard-broadcast-software-workflow-implemented",
+      "guide": "docs/wearables/HELIO-STRAP.md",
+      "implemented": "Dedicated helioStrapDevice over canonical standard heart-rate broadcast;actionable push-setting guidance,typed common/native access and browser/injected Capacitor seams. Synthetic software proofs only.",
+      "missing": "Physical/firmware/receiver/mobile acceptance;private history/raw PPG/BioCharge and Strap Pro/Ring equivalence are not implemented.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": [
+        {
+          "title": "Vendor confirms standard Bluetooth heart-rate broadcast;actual receiver/model compatibility still requires testing. Does not publish private BLE/history/raw PPG.",
+          "url": "https://support.amazfit.com/us/amazfit_helio_strap/docs/ZRrmdW46GoiwizxBLUacJ6XQn4d",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "User explicitly enables Heart Rate Push in Zepp's device health settings,then connects the third-party receiver.",
+          "url": "https://support.amazfit.com/us/amazfit_helio_strap/docs/GyUIdtHLvoMqNUxOkuNcQB4hn4d",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "Zepp pairing/workout/history app workflow is distinct from standard broadcast and from installable watch apps.",
+          "url": "https://support.amazfit.com/us/amazfit_helio_strap/files/user-manual.pdf.pdf",
+          "checkedAt": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "id": "amazfit-helio-strap-pro",
+      "name": "Amazfit Helio Strap Pro",
+      "status": "reviewed-hr-push-candidate-motion-gated",
+      "guide": "docs/wearables/ZEPP-MODELS.md",
+      "implemented": "Source/access review only;existing generic standard heart-rate service probing can be selected explicitly. HR and waist-motion components are separate;no dedicated Pro decoder claimed.",
+      "missing": "Exact service/firmware/physical acceptance;proprietary waist-motion/history and model-specific phone-store mappings. No equivalence to the base Strap or watch app is inferred.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": [
+        {
+          "title": "Vendor separate HR/waist components and third-party heart-rate push with connection limits",
+          "url": "https://support.amazfit.com/en/amazfit_helio_strap_pro/docs/XAqjduUc8oe5NUx2HoMcv38RnJb",
+          "checkedAt": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "id": "ultrahuman",
+      "name": "Ultrahuman rings",
+      "status": "cloud-implemented",
+      "guide": "docs/wearables/ULTRAHUMAN.md",
+      "implemented": "Vision/UltraSignal personal/OAuth,daily metrics,bounded raw PPG recordings and polling.",
+      "missing": "Approved/live token/account/sharing/raw-recording and physical model acceptance.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "ringconn",
+      "name": "RingConn rings",
+      "status": "typed-publisher-scoped-phone-store-workflow-implemented",
+      "guide": "docs/wearables/RINGCONN.md",
+      "implemented": "Dedicated compact typed RingConn shared-store workflow over canonical Health Connect/HealthKit,explicit publisher scope,native pages/changes/cursors and Android feature-gated skin delta records. Selected software scope3/3 complete;no blanket model acceptance.",
+      "missing": "Dedicated cloud/BLE access needs an approved usable endpoint or wire contract;no private calls or raw PPG are invented. A faithful RingConn export importer needs documented/versioned CSV columns or an authorized representative sample. HealthKit compilation and physical RingConn4.5.0+ writes,model/region behavior and live permissions remain priority1,last. The shared publisher is an app,not a ring serial.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": [
+        {
+          "title": "Baseline sharing categories,setup chain and HRV limitation;older category list omits the newer4.5.0 additions.",
+          "url": "https://ringconn.com/blogs/guides/health-connect-sync",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "2026-10-26 official4.5.0 release:respiratory rate to both platforms,skin temperature to Android only.",
+          "url": "https://ringconn.com/zh/blogs/%E6%B6%88%E6%81%AF/ringconn-v4-5-0-is-here",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "Shared-store setup;store data is a subset of app data,not a direct ring/cloud protocol.",
+          "url": "https://ringconn.com/blogs/guides/how-sync-health-and-sleep-tracker-data",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "Authorized platform sharing/access/portability;not a published versioned CSV schema or developer API.",
+          "url": "https://ringconn.com/pages/ringconn-app-privacy-policy",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "Feature gate and read permission;optional baseline,delta samples and measurement location are not core body temperature.",
+          "url": "https://developer.android.com/health-and-fitness/health-connect/features/skin-temperature",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "Exact native record shape;compiled against installed connect-client1.1.0.",
+          "url": "https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/SkinTemperatureRecord",
+          "checkedAt": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "id": "xiaomi-redmi",
+      "name": "Xiaomi Smart Band / Redmi / Mi Fitness",
+      "status": "selected-software-reviewed-overall-partial-gated",
+      "guide": "docs/wearables/XIAOMI-FINAL.md",
+      "implemented": "Selected3/3:observed native-store profile,six-model standard HR broadcast,isolated existing Wear common route,and canonical TCX finite replay with typed native/raw XML/worker access. Synthetic software/schema proofs;no physical vendor capture claim.",
+      "missing": "Real Mi Fitness/other publisher/type/units/clocks and sharing observations remain model/app/region-specific;HealthKit source still requires Apple compilation/device acceptance. Six-model HR GATT/firmware/receiver/Capacitor and paired Watch2/Pro app/signing/permission/sensor/rate/stop/battery acceptance remain priority1,last;names/platform/marketing do not authenticate hardware identity. Actual Xiaomi TCX file/model/firmware export acceptance remains separate. Runtime TCX projection is not a full XSD validator;early getters validate only their consumed prefix. Mi Fitness account archive member/column/unit/clock schema remains unestablished;TCX route files are not full account health history. No guessed CSV/JSON parser. Partner/legacy Health Cloud requires current approved entitlement and production auth/refresh/subjects/scopes/delivery/rate-limit/expected-response contracts before a vendor client/poller. Other Xiaomi/Redmi/Smart Band/S-series private pairing/history/raw optical/HyperOS APIs and unsupported native types require exact accessible contracts/captures;no all-model inheritance.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": [
+        {
+          "title": "S5 46mm My route exports TCX;named format is separate from full account history or a captured sample.",
+          "url": "https://www.mi.com/global/support/faq/details/KA-703529/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Primary TCXv2 activity/course structure,optional sensor fields and source time;synthetic reference independently validated,not runtime full schema validation.",
+          "url": "https://www8.garmin.com/xmlschemas/TrainingCenterDatabasev2.xsd",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Primary known speed/power extensions;other field meanings remain in raw XML rather than being guessed.",
+          "url": "https://www8.garmin.com/xmlschemas/ActivityExtensionv2.xsd",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Documented account export request flow with no exact archive schema supplied.",
+          "url": "https://www.mi.com/sg/support/article/KA-11566/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Historical partner/ecosystem access restriction and app registration;not an approved modern Mi Fitness production client contract.",
+          "url": "https://dev.mi.com/docs/micloud/health/android_sdk/",
+          "checkedAt": "2026-11-02"
+        }
+      ]
+    },
+    {
+      "id": "huawei",
+      "name": "Huawei Watch / Band / Health Service Kit",
+      "status": "dedicated-public-spec-cloud-adapter-implemented",
+      "guide": "docs/wearables/HUAWEI.md",
+      "implemented": "23 native read operations,50 shared models,104 data types/454 fields,14 common getters,identity-bound confidential OAuth,window polling and enterprise subscription controls/verified tuple hints.",
+      "missing": "Live app approval/grants/region/history/device acceptance,special score routes,native HarmonyOS/Android and raw proprietary watch streams remain separate gates.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": [
+        {
+          "title": "Huawei Health Kit",
+          "url": "https://developer.huawei.com/consumer/en/hms/huaweihealth?ha_source=hms1",
+          "checkedAt": "2026-10-22"
+        },
+        {
+          "title": "Huawei sign-in/scopes",
+          "url": "https://developer.huawei.com/consumer/en/doc/HMS-Plugin-Guides-V1/signing-in-and-pplying-for-permissions-0000001074001642-V1",
+          "checkedAt": "2026-10-22"
+        }
+      ]
+    },
+    {
+      "id": "honor",
+      "name": "HONOR watches / bands",
+      "status": "selected-software-reviewed-overall-partial-gated",
+      "guide": "docs/wearables/HONOR-FINAL.md",
+      "implemented": "Selected3/3:four signed cloud reads,ten typed common getters,seventeen observed-collection native row projections,and optional exact confidential account/cached verification/refresh/revoke/canonical owner-bound polling. Native SDK/model/store/export/push access reviewed separately;no native acquisition backend or live acceptance claimed.",
+      "missing": "Registered enterprise native app/agreements/approved scopes/configuration and exact SDK/runtime validation are required before a real native acquisition backend;SDK/scope/clock/tuple-cleanup discrepancies stay explicit. Production cloud approval and real account/phone/watch/model/firmware/region data must be accepted separately;public global hardware marketing is not a mainland-China Health Kit API entitlement. Other top-level sample/statistic collection names must be observed in approved responses;all published row contracts are typed,not guessed JSON collection names. No authoritative universal HONOR HealthKit/Health Connect publisher/type matrix or versioned account archive member/field/unit/clock schema established;no unsupported brand profile/parser. Workout push needs an approved authenticity/freshness/replay/registration/removal contract before targeted-user enqueue;existing authorized polling remains available. Private BLE/history/raw PPG/RR/ECG/other waveform protocols,partner/legacy/Huawei app generations and actual data provenance need their own exact contracts/captures.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": [
+        {
+          "title": "Sample endpoint, nine selectors, HMAC, seven-day window and 180-day horizon; only HR response is described",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sampleData",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Daily statistics, eight selectors, seven-day horizon; only steps response is described",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-statisticdata",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Sleep and menstrual-cycle response, mixed clocks, 30-day horizon, initial authorization today-only",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-health-record",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Five workout kinds, native nested shapes/units, seven-day requests, 90-day horizon",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sports-record",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Approval, consent/revocation; Android/Web eligibility table disagrees with REST pages on some health categories",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/scope",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Account token introspection exists; deferred to authentication increment, never substitute a Huawei endpoint",
+          "url": "https://developer.honor.com/cn/docs/11001/reference/web-parse-at",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "App availability depends on country/platform; not a model sensor or API guarantee",
+          "url": "https://www.honor.com/uk/support/content/en-us15824237/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "User-controlled health/exercise cloud-sync settings; does not imply third-party entitlement",
+          "url": "https://www.honor.com/uk/support/content/en-us15824238/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Exact authorize endpoint, required openid, space-separated scopes, offline refresh, callback/state fields; PKCE not specified",
+          "url": "https://developer.honor.com/cn/docs/11001/reference/web-authorize",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Exact authorization_code POST form, secret, redirect binding and native token output",
+          "url": "https://developer.honor.com/cn/docs/11001/reference/web-code2at",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Exact refresh_token POST and output, omission/rotation handling, error codes; sample includes redirect but parameter table does not require it",
+          "url": "https://developer.honor.com/cn/docs/11001/reference/web-rt2at",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "App/subject/scopes verification; cache same access-token result rather than repeated introspection; NSP_STATUS header",
+          "url": "https://developer.honor.com/cn/docs/11001/reference/web-parse-at",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Revocation AT-only form invalidates AT/RT pair; success is empty JSON object, not an empty HTTP body",
+          "url": "https://developer.honor.com/cn/docs/11001/reference/web-revoke",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Account service body and NSP_STATUS errors",
+          "url": "https://developer.honor.com/cn/docs/11001/guides/errorcode",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Account-domain transition from cloud.hihonor.com to cloud.honor.com documented in 2024; do not use a portal-login redirect as an API contract",
+          "url": "https://developer.honor.com/cn/docs/11001/guides/update-instructions",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Health REST versus app/platform scope eligibility remains inconsistent; native/data access review still separate",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/scope",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Glucose row:measureValue mmol/L,timeRange,measureTime ms",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-blood-glucose",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Oxygen row:bloodOxygen percent",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-blood-oxygen",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "BP row:highPressure/lowPressure mmHg,pulse/min",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-blood-pressure",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Height row:height cm,no specified endTime",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-height",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Weight row:weightKilo,bmiAverage,bodyFatRate percent;no specified endTime",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-weight",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Stress row:score,grade,measureType",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-stress",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "VO2 row:maxVO2;web units unspecified",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-oxygen-max",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Temperature row:value,unit,measurement,body/ear codes",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/sample-data/sample-temperature",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Daily strength durations,seconds",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-strength-statistic",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Daily run/walk/climb/other distances,meters",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-distance-statistic",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Daily calories,kcal;native calorieExcise spelling",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-calories-statistic",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Daily altitudeValue,decimeters",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-altitude-statistic",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Daily HR/resting native max/min/mean",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-heart-rate-statistic",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Daily stress native max/min/mean",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-stress-statistic",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Daily oxygen native max/min/mean",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/data-type/web/daily-statistics-data/sample-blood-oxygen-statistic",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Realtime register/unregister,Task acknowledgement,URN permission mismatch",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/android/realtimedata",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Exact native no-listener unregister signature;tuple ownership requirement",
+          "url": "https://developer.honor.com/cn/docs/11005/reference/com.hihonor.mcs.fitness.health.realtimedata/Interface/RealTimeDataClient",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Native onResult(SampleData)/onFail(int,String) callbacks",
+          "url": "https://developer.honor.com/cn/docs/11005/reference/com.hihonor.mcs.fitness.health.realtimedata/Interface/RealTimeDataListener",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Native SampleData getter/private-map discrepancy",
+          "url": "https://developer.honor.com/cn/docs/11005/reference/com.hihonor.mcs.fitness.health.data/Class/SampleData",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Boxed atomic Integer/Long/Float/Double methods",
+          "url": "https://developer.honor.com/cn/docs/11005/reference/com.hihonor.mcs.fitness.health.data/Class/AtomicPointValue",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Java-long source intervals;realtime clock units unspecified",
+          "url": "https://developer.honor.com/cn/docs/11005/reference/com.hihonor.mcs.fitness.health.data/Class/HealthData",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Native realtime selectors21/23/26;history HR4 distinct",
+          "url": "https://developer.honor.com/cn/docs/11005/reference/com.hihonor.mcs.fitness.health.constants/Class/DataType",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Version page current1.1.0.300/SHA256,Health app17.5.0.302+;download page still names1.0.0.302",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/version-history",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Enterprise app/scope/fingerprint review",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/permission-apply",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Registered signed app,mcs-services.json,Maven/asplugin setup",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/intergrate",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Separate enterprise agreements,not signed by the library",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/agreement-sign",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Supported SDK device classes are Android8+ phones/tablets,not a watch matrix",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/support-devices",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Published Health Kit support scope lists mainland China only",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/support-regions",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "SDK/public permission scope inconsistency",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/scope",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "App/user consent intersection and Health-app authorization",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/android/request-permission",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Current/legacy watch,band,scale candidates;marketing is not API compatibility",
+          "url": "https://www.honor.com/global/wearables/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Workout notification fields/ack only;authenticity/replay/registration/removal contract absent",
+          "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/order-sport-record",
+          "checkedAt": "2026-11-02"
+        }
+      ]
+    },
+    {
+      "id": "oneplus",
+      "name": "OnePlus / OHealth watches",
+      "status": "selected-software-reviewed-overall-partial-gated",
+      "guide": "docs/wearables/ONEPLUS.md",
+      "implemented": "Selected3/3:isolated observed-publisher/type Health Connect profile with typed common getters and full canonical native pages/API;existing isolated Wear companion/callback route and independent user-enabled Strava route. Watch Lite iOS pairing separated from Apple Health/Wear claims.",
+      "missing": "Actual OHealth publisher/native-type/units/clocks/sharing/model/app/region observations remain required;ten possible native mapping keys are not a universal vendor sync matrix. Actual paired Wear watch/foreground arming,permissions,SensorManager stream availability/rate/drop/stop/battery/firmware acceptance remains priority1,last. No in-app ECG/SpO2/temperature/raw-PPG or RTOS/background continuity inferred. Watch Lite iOS14+pairing and OxygenOSWatch7.1 are separate from Apple Health sharing and Wear OS capability;no authoritative HealthKit publisher/type contract established. Direct OHealth cloud needs approved auth/refresh/subject/scopes/read/polling contracts;existing Strava transfer is indirect workout access only. Private GATT/history/raw optical/RR/ECG and versioned account/workout archive member/field/unit/clock formats require exact model/source contracts or original deidentified vectors. Original OnePlus Health/RTOS/Band/other region/OEM/OPPO device coverage is not inherited from selected OnePlus Wear/OHealth model names.",
+      "physicalValidation": "No actual OHealth store/OnePlus paired watch acceptance;priority1,last.",
+      "sources": [
+        {
+          "title": "Watch2 Wear OS4+RTOS and third-party Wear apps",
+          "url": "https://www.oneplus.com/us/oneplus-watch-2/specs",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch2 OHealth Health Connect sharing",
+          "url": "https://www.oneplus.com/mt/oneplus-watch-2/specs",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch2R Health Connect and user-enabled Strava4.23.8+;model sensor list",
+          "url": "https://www.oneplus.com/us/oneplus-watch-2r/specs",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch2R OHealth/Android/GMS requirements and seven-day standalone display note;not an API retention guarantee",
+          "url": "https://www.oneplus.com/us/oneplus-watch-2r",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch3 OHealth Health Connect/Strava,Wear OS+RTOS and listed sensors;not public raw optical API",
+          "url": "https://www.oneplus.com/us/oneplus-watch-3/specs",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch3 43mm OHealth4.20.23+ Health Connect and Android9+/GMS23.45.23+;no iOS/Go",
+          "url": "https://www.oneplus.com/us/oneplus-watch-3-43mm",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch3 43mm sensor/features differ from larger Watch3;do not inherit ECG/temperature claims",
+          "url": "https://www.oneplus.com/us/oneplus-watch-3-43mm/specs",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch4 Wear OS6.0/OxygenOSWatch8,actual model sensor/region notes",
+          "url": "https://www.oneplus.com/mm/oneplus-watch-4/specs",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch4 OHealth pairing,Android9+/GMS23.45.23+,no iOS/Go,distinct Smart/Power Saver modes",
+          "url": "https://www.oneplus.com/global/oneplus-watch-4",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch Lite explicitly documents Health Connect/Strava and Android9+/iOS14+pairing;pairing does not establish Apple Health sharing",
+          "url": "https://www.oneplus.com/ee/oneplus-watch-lite",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch Lite OxygenOSWatch7.1/MCU model differs from Wear OS watches;advertised Bluetooth profiles are not acquisition wire contracts",
+          "url": "https://www.oneplus.com/sg/oneplus-watch-lite/specs",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Original Watch uses OnePlus Health app,not automatically current OHealth model coverage",
+          "url": "https://www.oneplus.com/ca_en/oneplus-watch",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Vendor's model/region-dependent ECG/Health Check-In activation matrix;feature availability is not a raw API contract",
+          "url": "https://www.oneplus.com/eg/oneplus-watch-3-key-features-available-time",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Official OnePlus product manager on OHealth migration to Health Connect;historical Google Fit flow is not a new integration target",
+          "url": "https://community.oneplus.com/thread/1595284620985761795",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Official OnePlus launch AMA identifies original watch RTOS;do not inherit Wear OS companion compatibility",
+          "url": "https://community.oneplus.com/thread/1403926",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Current Wear permissions across API/target36 and legacy BODY_SENSORS;existing native backend already selects the actual permission",
+          "url": "https://developer.android.com/health-and-fitness/health-services/permissions",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Canonical Health Connect native record types and explicit permissions;not a OnePlus sync matrix",
+          "url": "https://developer.android.com/health-and-fitness/health-connect/data-types",
+          "checkedAt": "2026-11-02"
+        }
+      ]
+    },
+    {
+      "id": "oppo",
+      "name": "OPPO / OHealth / HeyTap watches",
+      "status": "selected-software-reviewed-overall-partial-gated",
+      "guide": "docs/wearables/OPPO.md",
+      "implemented": "Priority10 / OPPO selected public software/source review3/3 complete;overall partial/gated. Isolated health-codec/local/oppo exports oppoHealthDevice over the canonical Health Connect/HealthKit coordinator;exact observed publisher/native mappings create concrete common getters,canonical untouched native pages and full .api access. Apple app listing distinguishes steps written from calories read;no calorie write or universal model/type sharing inferred. Preserve zeros,source offsets,typed deltas,SDNN/RMSSD and exercise/energy distinctions,scoped cursors,bounds and cancellation. Existing isolated foreground Wear route and indirect Strava route remain independent;global X/X2/X2 Mini/X3 versus S/legacy/China generations reviewed separately.38 focused checks (12 new+26 affected),strict hints and core build pass;real module-worker,authenticated HTTP and offline core-only proofs pass for both native providers. History43086bytes/four modules,existing Wear11842bytes/three;no optional backend/cloud/other profile forced. Approved direct cloud,private radio/archive schemas and actual publisher/model/firmware/region acceptance remain gated. Advance to Aranet;physical/live accounts priority1,last.",
+      "missing": "Actual OHealth/HeyTap publisher/native types/units/clocks/app/region/model sharing must be observed;ten possible mapping keys are not a universal vendor sync matrix. Apple listing documents steps written and calories read;other actual HealthKit writes need observation. Native read permission remains unknown;no Swift build/real iPhone acceptance. Actual paired Wear foreground arming/permissions/capabilities/rates/drop/stop/power/firmware acceptance remains priority1,last;no private raw PPG/ECG/SpO2/temperature or RTOS/background continuity inferred. Approved direct OHealth/HeyTap/China OPPO Health authentication/refresh/subject/read/polling/webhook contract required;Strava is an indirect authorized workout route only. Private GATT/history/waveforms and versioned account/workout archive members/fields/units/clocks require exact authorized specs or original deidentified vectors. Watch S/Free/Band/original and China OPPO Health/ColorOS generations require independent app/runtime/publisher contracts;OnePlus/OEM or international GMS compatibility is not inherited.",
+      "physicalValidation": "No actual OHealth phone or paired OPPO watch acceptance;priority1,last.",
+      "sources": [
+        {
+          "title": "OPPO developer's current iPhone app listing:steps written to Apple Health,calories read from it;HeyTap Health renamed OHealth",
+          "url": "https://apps.apple.com/nz/app/ohealth/id1508479031",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch X official Health Connect sharing and selected Wear OS route",
+          "url": "https://www.oppo.com/sg/newsroom/press/oppo-watch-x-launch-in-sg/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Global Watch X Wear OS4+RTOS/Android8+/GMS23.45.23+,no iOS/Go",
+          "url": "https://www.oppo.com/au/accessories/watch-x/specs/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Global Watch X2 OHealth Health Connect/Strava,Wear OS5/ColorOSWatch7,Android9+/GMS23.45.23+,no iOS/Go;region-dependent ECG",
+          "url": "https://www.oppo.com/en/accessories/watch-x2/specs/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Global Watch X2 native dual Wear/RTOS engine is not proof of companion execution in power-saving mode",
+          "url": "https://www.oppo.com/en/newsroom/press/oppo-unveils-oppo-watch-x-2/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "X2 Mini is a separate sensor/model;OHealth Health Connect/Strava,selected Wear OS+RTOS",
+          "url": "https://www.oppo.com/en/accessories/watch-x2-mini/specs/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "X2 Mini documented OHealth4.20.23+ Health Connect note,not a universal version for every app/model",
+          "url": "https://www.oppo.com/fr/accessories/watch-x2-mini/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Global Watch X3 OHealth Health Connect/Strava and model health features,not raw physiological SDK methods",
+          "url": "https://www.oppo.com/en/accessories/watch-x3/specs/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch X3 Wear OS6/ColorOSWatch8 regional spec",
+          "url": "https://www.oppo.com/de/accessories/watch-x3/specs/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Official X3 release2026-04-21 confirms Wear OS6 and ECG limited by market",
+          "url": "https://www.oppo.com/sg/newsroom/press/oppo-watch-x3-lightweight-titanium-battery/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch S Android9+/iOS14+pairing and dual-phone notification/call scope;not Wear/HealthKit type equivalence",
+          "url": "https://www.oppo.com/mx/accessories/watch-s/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Watch S separate product specification;no inherited X-series Wear/raw-sensor contract",
+          "url": "https://www.oppo.com/nz/accessories/watch-s/specs/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Legacy Watch Free HeyTap Health pairing and platform-specific restrictions;historical OS minimum is not current app compatibility",
+          "url": "https://www.oppo.com/jp/accessories/watch-free/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "China OPPO Health/ColorOS ecosystem names S/S2,X2/X3,Watch3/4Pro and version-specific behavior;not international OHealth/GMS equivalence",
+          "url": "https://www.oppo.com/cn/intelligent-ecosystem/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Existing Android API36/target36 versus legacy health permission selection",
+          "url": "https://developer.android.com/health-and-fitness/health-services/permissions",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Native Health Connect types/permission families,not a vendor's actual sync matrix",
+          "url": "https://developer.android.com/health-and-fitness/health-connect/data-types",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Apple read authorization remains unknown;prompt completion is not proof of access",
+          "url": "https://developer.apple.com/documentation/healthkit/authorizing-access-to-health-data",
+          "checkedAt": "2026-11-02"
+        }
+      ]
+    },
+    {
+      "id": "cmf",
+      "name": "Nothing / CMF watches",
+      "status": "research-only",
+      "guide": "docs/health-services/HEALTH-HISTORY.md",
+      "implemented": "No dedicated CMF app/cloud/BLE decoder.",
+      "missing": "Official app features are not evidence of a public API or Wear OS compatibility; verify sharing/exports and exact protocol before implementation.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": [
+        {
+          "title": "CMF monitoring features",
+          "url": "https://support.cmf.tech/hc/en-us/articles/26428711252369-What-health-monitoring-features-does-the-Watch-Pro-2-support",
+          "checkedAt": "2026-10-22"
+        }
+      ]
+    },
+    {
+      "id": "other-wearos",
+      "name": "Mobvoi TicWatch / legacy Fossil / other Wear OS",
+      "status": "generic-platform-route-conditional",
+      "guide": "docs/wearables/WEAR.md",
+      "implemented": "Existing Wear SensorManager companion and Health Connect store code.",
+      "missing": "No exact model physical compatibility or vendor-cloud/full-history claim; audit Android/Wear version,sensors,permissions and app availability separately.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "circular",
+      "name": "Circular rings",
+      "status": "typed-publisher-scoped-phone-store-workflow-implemented;business-api-separately-gated",
+      "guide": "docs/wearables/CIRCULAR.md",
+      "implemented": "Typed Circular phone-store workflow over the shared source-profile coordinator;native HRV/session/sleep/respiration/steps/SpO2 and explicit observed temperature routes. Exact publisher scope and native .api retained.",
+      "missing": "Business API/SDK requires approved auth,subject consent,schemas,pagination,refresh/rate limits and entitlement. A current dashboard offer is not that contract. Production CSV access requires exact versioned columns/units/time zones or an authorized representative export;no demo UI is treated as the production schema. Direct BLE,raw ECG/PPG,proprietary scores and unsupported period/mood/BP/glucose store families remain explicit gaps. Physical/model/region/app-version ingestion and HealthKit compilation remain priority1,last.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": [
+        {
+          "title": "Current business dashboard and CSV offer;API/SDK project-scoped via business contact. Supersedes old unreleased-dashboard wording.",
+          "url": "https://www.circular-ring.com/professionals",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "2025-11-24 support article:API/SDK selected projects and Apple/Android syncing. Its dashboard roadmap is historical,not current availability.",
+          "url": "https://circular.crisp.help/en/article/do-you-have-any-api-sdk-web-dashboard-integration-riqxgu/",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "27.61.5 sports-session export;28.44.0 intraday temperature/SpO2/respiration sharing;29.14.2 HRV sync fixes and Women's Health sharing. These do not publish native temperature IDs or an ECG/PPG export contract.",
+          "url": "https://www.circular-ring.com/release-notes",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "Current official setup guide;physical model/runtime acceptance remains separate.",
+          "url": "https://www.circular-ring.com/user-guide",
+          "checkedAt": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "id": "evie",
+      "name": "Movano Evie rings",
+      "status": "source-audit-complete;access-gated;no-adapter",
+      "guide": "docs/wearables/EVIE.md",
+      "implemented": "Source/access audit and explicit per-route requirements only. No Evie device factory or data adapter.",
+      "missing": "Cloud access requires approved authentication,subject/consent,endpoint/payload,refresh/history/paging/change and allowed polling/rate-limit contracts. Apple/Android store sharing needs a vendor-supported write contract or actual authorized exact publisher/native-record evidence;no app IDs,HRV statistics or native metrics are guessed. Exports require versioned columns/units/time zones or an authorized representative sample;local BLE requires exact model/firmware,pairing,GATT/framing/data/clock/cleanup contracts. EvieMED requires its own clinical model/runtime/SDK/interface and authorized subject/data/log contract;the consumer ring and medical label are not interchangeable. Current retail/service state remains unconfirmed. Physical/live-account/platform/model validation remains priority1,last.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": [
+        {
+          "title": "consumer-app:page-reviewed",
+          "url": "https://apps.apple.com/us/app/evie-ring/id1636846759",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "consumer-product:search-indexed-primary-copy;direct-fetch-failed",
+          "url": "https://eviering.com/products/evie-ring",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "app-privacy:linked-by-developer;direct-fetch-failed",
+          "url": "https://support.eviering.com/hc/en-us/articles/20369378690573-Privacy-Policy",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "evie-med-label:page-reviewed",
+          "url": "https://accessgudid.nlm.nih.gov/devices/00850047602282",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "title": "vendor-security:search-indexed-primary-copy;direct-fetch-failed",
+          "url": "https://movanohealth.com/security/",
+          "checkedAt": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "id": "regional",
+      "name": "Noise / Luna / boAt / Fire-Boltt and regional watches/rings",
+      "status": "research-backlog",
+      "guide": "docs/reference/GATED-INTEGRATIONS.md",
+      "implemented": "Only independent generic store/standard-BLE infrastructure; no brand-specific compatibility claim.",
+      "missing": "Audit current public API/SDK/export/source formats per exact product; white-label hardware/app naming cannot establish compatibility.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "hr-belts",
+      "name": "Garmin HRM / Wahoo TRACKR,TICKR / COROS HR / Suunto belt / Scosche / Myzone / COOSPO / Magene",
+      "status": "standard-ble-conditional",
+      "guide": "docs/sensors/STANDARD-BLE.md",
+      "implemented": "Existing BLE Heart Rate/RR driver; Wahoo and Polar have separate cloud/PMD adapters.",
+      "missing": "Confirm documented standard services,each exact model and transport; no proprietary memory/offline/ANT+ profile support or physical acceptance inferred.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "vitals",
+      "name": "Popular connected scales / BP / pulse oximeters",
+      "status": "standard-ble-or-existing-cloud-conditional",
+      "guide": "docs/sensors/STANDARD-BLE.md",
+      "implemented": "Standard weight/body-composition/BP/SpO2 formats and Withings cloud implementation.",
+      "missing": "No universal RENPHO/eufy/OMRON/Qardio/Xiaomi proprietary cloud/BLE compatibility; model services and official entitlements require review.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "glucose",
+      "name": "Dexcom / Abbott FreeStyle Libre",
+      "status": "dexcom-implemented-libre-approval-gated",
+      "guide": "docs/home-health/DEXCOM.md",
+      "implemented": "Dexcom regional cloud/polling; Nightscout user-owned reads and generic read-only BLE CGM format infrastructure.",
+      "missing": "Libre official partner route remains a skeleton/approval gate; sensor therapy controls excluded and generic GATT is not device compatibility.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "sleep-hardware",
+      "name": "Eight Sleep / other connected sleep hardware",
+      "status": "approved-reference-gated",
+      "guide": "docs/reference/GATED-INTEGRATIONS.md",
+      "implemented": "Withings sleep route separately implemented; no Eight Sleep data client claimed.",
+      "missing": "Approved current reference needed for Eight Sleep; no undocumented account scraping or assumptions from Wi-Fi connectivity.",
+      "physicalValidation": "Not established for this family by this inventory",
+      "sources": []
+    },
+    {
+      "id": "aranet",
+      "name": "Aranet Home environmental sensors",
+      "status": "selected-software-reviewed-overall-partial-gated",
+      "guide": "docs/environment/ARANET.md",
+      "implemented": "Priority10 / Aranet selected public software/source review3/3 complete,overall partial/gated. Five current/passive layouts and eight exact v2 history parameters retain native bytes,zeros,relative clocks,invalid words and exact uint64s. V2 now resets native cursor per demand as corroborated by second primary source. Adds explicit opt-in Aranet4/2 v1 command-before-subscribe windows:real4-byte frames,metadata separate,bounded unpausable queue,contiguous indices/observable rollover checks and unsubscribe before yield. No prefetch/listener/deadline timer while consumer pauses;overflow/error/abort closes/quarantines. Native settings/log metadata validate state tags;only reviewed radio/integration and Aranet4/2 intervals expose original command/previous/observed/readback verification. Mismatch is verified:false without retry/rollback;radon/radiation do not inherit interval or wider-v1 controls.79 focused checks (22 new+57 affected),strict concrete/installed/downstream declarations,core build,actual module-worker,explicit Capacitor notifications/readback,offline core-only and authenticated bounded v1/v2 HTTP proofs pass;remote settings stay denied.55293bytes/four selected modules,no optional backend/cloud/other device forced. Physical/firmware/subzero/header-version/wider-v1 acceptance and separate public Cloud/PRO/CSV contracts remain explicit follow-ups. Advance to Airthings;physical/accounts priority1,last.",
+      "missing": "Exact firmware/model signed/subzero temperature and firmware-header encodings still differ between primary sources;retain raw/null/raw bytes until exact specs or original deidentified vectors establish semantics. Actual five model pairing/service/characteristic/permissions/rates/retention/rollover/v1 termination/radio/settings readback/battery/firmware acceptance remains priority1,last;no clinical accuracy or authenticated physical identity claim. Wider radiation/radon notification-v1 payload contracts and fixed-cadence interval control are not inferred from Aranet4/2. V1 frames lack atomic clock/log metadata;observable checks cannot guarantee an indistinguishable full-ring snapshot. Aranet Cloud is a separate public workspace-key JSON/UTC adapter candidate,not approval-only. PRO/base MQTT needs independently configured broker/auth/topics/format;versioned CSV/export schema needs actual representative samples. These are not implemented by Home BLE.",
+      "physicalValidation": "No physical Aranet model/firmware acceptance;priority1,last.",
+      "sources": [
+        {
+          "title": "Manufacturer recommends third-party DIY BLE implementations;linked Python code is wire evidence,not an official stable GATT specification",
+          "url": "https://forum.aranet.com/aranet-home-devices-aranet4-aranet2-aranet-radiation-aranet-radon/is-there-any-kind-of-developer-specification-available-which-explains-how-to-interact-with-the-aranet4-via-bluetooth/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Manufacturer integration setup,Smart Home Integration,selected five Home models;Home Assistant route does not establish PRO/cloud support",
+          "url": "https://help.aranet.com/aranet-home-app/aranet-home-app/integrations.md",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Vendor-linked MIT reference:exact current GATT field order,UUIDs,model tags,invalid masks,radon averages and uint64 radiation fields",
+          "url": "https://github.com/Anrijs/Aranet4-Python/blob/414079ccb3abc6baf95ce32a919a6be3226d6c39/aranet4/client.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Attribution/license for wire-reference implementation;no Python/Bleak runtime dependency",
+          "url": "https://github.com/Anrijs/Aranet4-Python/blob/414079ccb3abc6baf95ce32a919a6be3226d6c39/LICENSE",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Manufacturer Aranet4 firmware1.2.0 service/advertisement change and version-specific history updates",
+          "url": "https://forum.aranet.com/aranet-home-devices-aranet4-aranet2-aranet-radiation-aranet-radon/aranet4-firmware-change-log/",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Independent primary implementation has signed-temperature tests that conflict with the vendor-linked unsigned/invalid-flag contract;used to identify a boundary,not infer universal subzero support",
+          "url": "https://github.com/cameronrye/aranet/blob/e6410de96e2189dbda436c917f25863ff55d8e8d/crates/aranet-core/src/readings.rs",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Second primary MIT implementation corroborates advertisement offsets,counter and smaller radiation field widths;firmware major-width interpretations differ,so raw firmware bytes retained",
+          "url": "https://github.com/Anrijs/Aranet4-ESP32/blob/3cf3386dd297f0e9e6d0736bb7e5b51cbafe6600/src/Aranet4.h",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Pinned second primary source resets v2 cursor per chunk and documents native v1 command-before-subscribe and bounded requested indices",
+          "url": "https://github.com/Anrijs/Aranet4-ESP32/blob/3cf3386dd297f0e9e6d0736bb7e5b51cbafe6600/src/Aranet4.cpp",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Manufacturer Aranet4 default controls context;community wire settings are not an official stable GATT SDK guarantee",
+          "url": "https://help.aranet.com/aranet4/aranet4-home/usage-and-measurements/default-settings.md",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Separate public Cloud API uses workspace-scoped API keys/JSON/UTC;not implemented here and not falsely labeled approval-only",
+          "url": "https://help.aranet.com/aranet-cloud-page/aranet-cloud-landing-page/integrations-and-extensions/cloud-api.md",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Separate PRO/base MQTT broker/topic/format/permission setup,not implied by Home BLE",
+          "url": "https://help.aranet.com/base-stations/base-stations/integrations-and-3rd-party-systems/mqtt/general-mqtt-structure.md",
+          "checkedAt": "2026-11-02"
+        }
+      ]
+    },
+    {
+      "id": "airthings",
+      "name": "Airthings environmental sensors",
+      "status": "selected-review-complete-partial-gated",
+      "guide": "docs/environment/AIRTHINGS.md",
+      "implemented": "Selected review3/3 complete:Wave/Atom local,current Consumer/Business read-only cloud,confidential grants/durable polling/history,current Publisher and seven webhook contracts. Overall partial_gated for explicit contract gaps;physical/live acceptance priority1,last.",
+      "missing": "Consumer historical download: No historical endpoint in the current Consumer specification;local archives start at polling. Local Wave/Atom historical archive: Reviewed current/Atom request contracts do not establish a local historical-download path. Renew control write: Current authorization documentation says read-only while OpenAPI documents PUT;needs authoritative scope/permission clarification. Business thresholds URL: Current schema contains //v1/thresholds;needs a corrected authoritative route. Business authorization-code callback: Use the host approved state/callback/PKCE policy;documented token rotation is supported,not an invented public redirect adapter. MQTT Publisher management: Native dashboard configures broker credentials,locations,event types and units;no unpublished private management calls. Retired hosted MQTT / deprecated Airly event: Use current Publisher and current webhook contract;no invented legacy aliases.",
+      "physicalValidation": "Deferred to priority1:actual BLE/accounts/broker TLS/ACL/WebSocket/Publisher/webhook acceptance.",
+      "sources": [
+        {
+          "title": "Manufacturer-maintained MIT BLE supported/unsupported model boundaries",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/README.md",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Exact Wave signed/offset/scaling/missing-dependency contracts",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/sensor_decoders.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Fixed UUIDs/model markers and validation limits",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/const.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Wave versus Atom model codes/regions",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/device_type.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Manufacturer enumerates discovered characteristics across services;Gen1 service bindings are not guessed",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/parser.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Passive manufacturer metadata:serial ranges,SmartLink and coarse battery policy;no sensor packets inferred",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/advertisement.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Manufacturer primary sensor-vector tests;software examples,not our physical capture",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_wave_gen_1.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Manufacturer primary sensor-vector tests;software examples,not our physical capture",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_wave_plus.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Manufacturer primary sensor-vector tests;software examples,not our physical capture",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_wave_mini.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Manufacturer primary sensor-vector tests;software examples,not our physical capture",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_wave_radon.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "MIT attribution;no reference package dependency",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/LICENSE",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Older manufacturer Gen1 characteristic-only reader;does not define a fixed service placement for all characteristics",
+          "url": "https://github.com/Airthings/wave-reader/blob/master/read_wave.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Older manufacturer packed Wave Plus version1 validation reference",
+          "url": "https://github.com/Airthings/waveplus-reader/blob/master/read_waveplus.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Atom request framing and two-byte correlation",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/atom/request.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Only documented latest/connectivity paths;no history path established",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/atom/request_path.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Correlated response envelope and direct/nested CBOR map",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/atom/response.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Fragment assembly and exact Wave diagnostic/chip contracts",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/command_decode.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Manufacturer verbatim Atom vectors",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_atom_response.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Model-specific Atom fields,missing values and zero radon",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_atom_update.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Out-of-order fragment behavior",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_notifications.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Manufacturer Wave self-check/chip vectors",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_command_decode.py",
+          "checkedAt": "2026-11-02"
+        },
+        {
+          "title": "Manufacturer passive metadata vectors",
+          "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_advertisement.py",
+          "checkedAt": "2026-11-02"
+        }
+      ]
+    }
+  ],
+  "priority": [
+    {
+      "id": "shared-watch-ring",
+      "work": "RingConn,Xiaomi,OHealth and Helio setup/metric/source matrices with exact shared-store evidence; no pretend vendor login/BLE adapters."
+    },
+    {
+      "id": "gated-vendors",
+      "work": "Samsung direct Data SDK,Circular and other partner routes only against authorized current references; preserve existing user-approved skeleton policy."
+    }
+  ],
+  "invariants": [
+    "No blanket model compatibility from brand names",
+    "No full raw sensor access inferred from summarized store records",
+    "No Google Fit resurrection; current platform/provider routes stay separate",
+    "No generic shared-store route relabeled as direct vendor implementation",
+    "Existing contracts/source clocks/raw/native tools remain canonical",
+    "Live accounts/hardware/approvals always reported separately"
+  ],
+  "sourceSelection": {
+    "guide": "docs/api/HEALTH-ORIGINS.md",
+    "implemented": "Native publisher app predicates,capability checks,bounded observed-origin groups and version2 checkpoint scopes",
+    "android": "16 SDK-native +3 actual bridge tests",
+    "apple": "Swift implemented,uncompiled/unvalidated"
+  }
+}

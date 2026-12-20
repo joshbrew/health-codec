@@ -169,7 +169,7 @@ if (
     "HEALTH_CODEC_HAPTX_BUNDLE_EVIDENCE",
   );
 } else {
-  const a = await read("packages/health-codec/haptx-audit.json");
+  const a = await read("packages/health-codec/evidence/audits/haptx-audit.json");
   assert.equal(a.completedSteps, 4);
   assert.equal(a.activeStep, null);
   assert.equal(a.deviceBaselineComplete, true);

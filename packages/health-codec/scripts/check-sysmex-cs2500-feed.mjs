@@ -4,7 +4,7 @@ const workspace = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = core) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("sysmex-cs2500-feed-audit.json"),
+const a = await read("evidence/audits/sysmex-cs2500-feed-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", workspace),
   w = b.sysmex_cs2500_work,
   m = await read("src/integrations/sysmex-cs2500/integration.json"),
@@ -65,7 +65,7 @@ assert.deepEqual(
   ["codec", "serial", "native"],
 );
 assert.equal(m.access, undefined);
-assert.ok(pkg.files.includes("sysmex-cs2500-feed-audit.json"));
+assert.ok(pkg.files.includes("evidence/audits/sysmex-cs2500-feed-audit.json"));
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
 const astm = await readFile(new URL("dist/clinical/astm.d.ts", core), "utf8");
@@ -87,7 +87,7 @@ if (w.completedSteps === 2) {
 } else {
   assert.equal(
     w.feedAudit,
-    "packages/health-codec/sysmex-cs2500-feed-audit.json",
+    "packages/health-codec/evidence/audits/sysmex-cs2500-feed-audit.json",
   );
   assert.deepEqual(w.increments.slice(0, 2), a.increments.slice(0, 2));
 }
@@ -107,7 +107,7 @@ assert.ok(
   target.model_groups
     .find((m) => m.id === "sysmex-cs2500-us301")
     .implementation_refs.includes(
-      "packages/health-codec/sysmex-cs2500-feed-audit.json",
+      "packages/health-codec/evidence/audits/sysmex-cs2500-feed-audit.json",
     ),
 );
 console.log(

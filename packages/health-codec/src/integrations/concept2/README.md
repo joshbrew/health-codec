@@ -2,27 +2,87 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../CONCEPT2.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../docs/health-services/CONCEPT2.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Logbook REST, personal tokens/OAuth and CSV/FIT/TCX**
 
 Public catalogs read live. Private accounts, results, exports and hardware remain fixture-validated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/health-services/CONCEPT2.md) for grants and query limits.
+
+Pass `environment`, `request`, `accessToken` in `clientOptions`. Supply the HTTP request function from your host.
 
 ~~~js
-import { concept2Device } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { concept2Device } from 'health-codec/api/sources/concept2';
+import { createConcept2DataClient } from 'health-codec/cloud/concept2';
+
+const client = createConcept2DataClient(clientOptions);
+const sensor = concept2Device(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getActivity();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `concept2Device` |
+| --- | --- |
+| Read once | `getActivity()`, `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `user`, `results`, `result`, `strokes` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  activity: undefined,
+  profile: undefined,
+});
+
+console.log(batch.results.activity);
+console.log(batch.results.profile);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `concept2`. [Full guide](../../../CONCEPT2.md). [Machine-readable routes](integration.json).
+Integration ID: `concept2`. [Full guide](../../../docs/health-services/CONCEPT2.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [concept2.ts](cloud/concept2.ts), [expected-concept2.ts](cloud/expected-concept2.ts), [device.ts](device.ts) | `health-codec/cloud/concept2` |
 
-Common handles: [concept2Device](device.ts) (`health-codec/api/sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [concept2Device](device.ts) (`health-codec/api/sources/concept2`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
@@ -34,7 +94,7 @@ Reviewed **2026-10-21**. Independent `health-codec/cloud/concept2` implementatio
 zero third-party runtime dependencies. All **11 published data GETs** are covered:
 four private JSON routes, one CSV/FIT/TCX export route and six public challenge/event
 routes. The full **23-operation** inventory includes OAuth and explicitly excluded
-writes/account messages: [concept2-coverage.json](../../../concept2-coverage.json).
+writes/account messages: [concept2-coverage.json](../../../evidence/coverage/concept2-coverage.json).
 
 ## Access and setup
 
@@ -296,7 +356,7 @@ cookies. The host must enforce byte/deadline/quota bounds before buffering.
 Returned bytes are copied into caller ownership; default cap 8 MiB, maximum 32 MiB.
 An export 404 can mean no stroke data and must not be treated as result deletion.
 
-FIT bytes can go to the independent [FIT reader/worker](../../../FIT.md), imported explicitly
+FIT bytes can go to the independent [FIT reader/worker](../../../docs/files/FIT.md), imported explicitly
 from `health-codec/files/fit` or `/worker`. Its raw wire/semantic limits still apply.
 CSV is returned as bytes without spreadsheet execution; TCX is opaque XML bytes,
 with no entity parsing. No format is automatically downloaded, charted or uploaded.

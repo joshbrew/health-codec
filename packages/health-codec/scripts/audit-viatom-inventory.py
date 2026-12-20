@@ -19,7 +19,7 @@ parser.add_argument('--javap', required=True)
 parser.add_argument('--output', required=True)
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
-coverage = json.loads((root / 'viatom-coverage.json').read_text(encoding='utf-8'))
+coverage = json.loads((root / 'evidence/coverage/viatom-coverage.json').read_text(encoding='utf-8'))
 sha = lambda b: hashlib.sha256(b).hexdigest()
 readme = Path(args.readme).read_bytes()
 blob = hashlib.sha1(b'blob ' + str(len(readme)).encode() + b'\0' + readme).hexdigest()

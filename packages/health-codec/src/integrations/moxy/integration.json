@@ -3,7 +3,7 @@
   "id": "moxy",
   "name": "Moxy Rev A converter codec and owned serial/common route",
   "kind": "integration",
-  "guide": "../../../MOXY-AUDIT.md",
+  "guide": "../../../docs/optical/MOXY-AUDIT.md",
   "routes": [
     {
       "kind": "codec",
@@ -36,7 +36,9 @@
     {
       "name": "moxyDevice",
       "source": "device.ts",
-      "import": "health-codec/local/moxy"
+      "import": "health-codec/local/moxy",
+      "example": {"args": ["channel", "input"], "start": "{}", "read": "getNirs()"},
+      "usage": {"inputs":{"channel":"number","input":"MoxyDeviceOptions { source }"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","stats","close"]}
     }
   ]
 }

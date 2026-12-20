@@ -3,7 +3,7 @@
   "id": "dicomweb",
   "name": "DICOMweb / PACS imaging and waveform bytes",
   "kind": "integration",
-  "guide": "../../../DICOMWEB.md",
+  "guide": "../../../docs/imaging/DICOMWEB.md",
   "routes": [
     {
       "kind": "cloud",

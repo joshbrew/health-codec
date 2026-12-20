@@ -2,7 +2,7 @@
 
 Selected plaintext SDK1.3.9 BP3 data route. Public entry: `health-codec/local/viatom/bp3`;aggregate re-export: `health-codec/local/viatom`. Manufacturer model labels BP3A/B/C/D/E/F/G/H/K/L/Z are explicitly selected configuration,not independent physical acceptance claims.
 
-See [complete API and layouts](../../../../VIATOM-BP3.md), parent [integration.json](../integration.json) and [remaining model queue](../../../../VIATOM-SUPPORT.md).
+See [complete API and layouts](../../../../docs/home-health/viatom/blood-pressure/VIATOM-BP3.md), parent [integration.json](../integration.json) and [remaining model queue](../../../../docs/home-health/viatom/VIATOM-SUPPORT.md).
 
 - `types.ts`: model/pin policies,combined live parameters,full index/native outputs,ECG/pressure file shapes and association/clock limits.
 - `codec.ts`: shared live125Hz primitives plus combined type4,BP38/ECG46/user indexes,ECG10 and pressure138/v3 variable-width words.

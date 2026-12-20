@@ -13,6 +13,16 @@ void api.device('optical').getPpg({samples:128}).then(r=>{if(r.status==='ok'){co
 void api.device('cloud').getSleep({date:'2026-10-21'}).then(r=>{if(r.status==='ok'){const stage:string=r.data.sleep.stages[0];void stage;}});
 void api.device('cloud').getData({sleep:{date:'2026-10-21'}}).then(r=>{const stage:string|undefined=r.data.sleep?.stages[0];void stage;});
 void api.device('optical').stream('ppg',{samples:32});
+
+const opticalHandle = api.device('optical');
+const available = opticalHandle.capabilities();
+declare const selectedOptions: unknown;
+void opticalHandle.read(available.read[0], selectedOptions);
+void opticalHandle.stream(available.stream[0], selectedOptions);
+// @ts-expect-error A known metric keeps its request type.
+void opticalHandle.read('ppg', { samples: '32' });
+// @ts-expect-error A named stream requires the driver's actual request.
+void opticalHandle.stream('ppg', { samples: '32' });
 // @ts-expect-error The selected device retains its exact setup options.
 void api.device('optical').setup({code:'oauth-code'});
 // @ts-expect-error No unknown device key.

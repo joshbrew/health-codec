@@ -1,6 +1,6 @@
 # Checkme Monitor / CheckADV fixed stream
 
-Owned modules exported from `health-codec/local/viatom`. [Full guide](../../../../VIATOM-CHECKME-MONITOR.md);[transport/source manifest](../integration.json).
+Owned modules exported from `health-codec/local/viatom`. [Full guide](../../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-MONITOR.md);[transport/source manifest](../integration.json).
 
 - `types.ts`: exact43-byte profile,raw ECG/pulse/analysis/status shapes,explicit calibration/header/startup policies and native diagnostics.
 - `codec.ts`: strict bounded A55A framing and on-demand full native projection;no checksum/identity guess.

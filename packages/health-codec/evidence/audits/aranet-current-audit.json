@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "priority": 10,
+  "candidate": "aranet",
+  "status": "in_progress",
+  "selectedBaselineComplete": false,
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "scope": "Priority10 / Aranet step1/3 implemented;target remains in progress. New isolated health-codec/local/aranet provides five explicit selected GATT current contracts:Aranet4,Aranet2,Radiation,Radon Plus and Radon One. Concrete common ambient temperature/pressure/profile getters coexist with complete native current/information tools on .api.connection(). Exact raw bytes,statuses,relative interval/age,host zero receipt time,radon progress/averages and radiation uint64 totals/duration survive. Plus zero readings retained;One channels separate. Invalid and ambiguous high-bit temperature words stay raw/null;negative-temperature firmware evidence remains required. Setup guides Smart Home Integration before chooser/radio;explicit service/basic/extended selection,no guessing/fallback. Existing bounded command-GATT lease and pull coordinator reused;no implicit read/write/notify/reconnect or backend. Demand-only spacing,transaction exclusion,cancellation/timeout/late completion fencing and forced-close quarantine tested.32 focused checks (16 new+16 pull regressions),strict hints/core build,real module-worker,injected Capacitor boundary,authenticated worker HTTP and offline core-only proof pass.29767bytes/four selected modules,zero optional backend/cloud/other profile forced. History/passive advertisements and final model/settings/source review are next;hardware/accounts priority1,last.",
+  "increments": [
+    {
+      "id": "aranet-current",
+      "name": "Five explicit current GATT layouts and owned browser/Capacitor common/native workflow",
+      "status": "implemented"
+    },
+    {
+      "id": "aranet-history-advertisements",
+      "name": "Bounded history acquisition and explicit passive advertisement decoders",
+      "status": "in_progress"
+    },
+    {
+      "id": "aranet-final",
+      "name": "Model/firmware/settings/source and final package/server closeout",
+      "status": "queued"
+    }
+  ],
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "aranet",
+    "scope": "Increment1:five explicit model GATT current formats,standard information reads and common owned pull lifecycle. History,advertisements and settings are separate pending increments;no live hardware acceptance.",
+    "sources": [
+      {
+        "role": "Manufacturer recommends third-party DIY BLE implementations;linked Python code is wire evidence,not an official stable GATT specification",
+        "url": "https://forum.aranet.com/aranet-home-devices-aranet4-aranet2-aranet-radiation-aranet-radon/is-there-any-kind-of-developer-specification-available-which-explains-how-to-interact-with-the-aranet4-via-bluetooth/"
+      },
+      {
+        "role": "Manufacturer integration setup,Smart Home Integration,selected five Home models;Home Assistant route does not establish PRO/cloud support",
+        "url": "https://help.aranet.com/aranet-home-app/aranet-home-app/integrations.md"
+      },
+      {
+        "role": "Vendor-linked MIT reference:exact current GATT field order,UUIDs,model tags,invalid masks,radon averages and uint64 radiation fields",
+        "url": "https://github.com/Anrijs/Aranet4-Python/blob/414079ccb3abc6baf95ce32a919a6be3226d6c39/aranet4/client.py",
+        "commit": "414079ccb3abc6baf95ce32a919a6be3226d6c39"
+      },
+      {
+        "role": "Attribution/license for wire-reference implementation;no Python/Bleak runtime dependency",
+        "url": "https://github.com/Anrijs/Aranet4-Python/blob/414079ccb3abc6baf95ce32a919a6be3226d6c39/LICENSE"
+      },
+      {
+        "role": "Manufacturer Aranet4 firmware1.2.0 service/advertisement change and version-specific history updates",
+        "url": "https://forum.aranet.com/aranet-home-devices-aranet4-aranet2-aranet-radiation-aranet-radon/aranet4-firmware-change-log/"
+      },
+      {
+        "role": "Independent primary implementation has signed-temperature tests that conflict with the vendor-linked unsigned/invalid-flag contract;used to identify a boundary,not infer universal subzero support",
+        "url": "https://github.com/cameronrye/aranet/blob/e6410de96e2189dbda436c917f25863ff55d8e8d/crates/aranet-core/src/readings.rs",
+        "commit": "e6410de96e2189dbda436c917f25863ff55d8e8d"
+      }
+    ],
+    "layouts": [
+      {
+        "model": "aranet4",
+        "bytes": 13,
+        "basicBytes": 9,
+        "tag": null,
+        "common": [
+          "profile",
+          "temperature",
+          "pressure"
+        ]
+      },
+      {
+        "model": "aranet2",
+        "bytes": 12,
+        "tag": 2,
+        "common": [
+          "profile",
+          "temperature"
+        ]
+      },
+      {
+        "model": "radiation",
+        "bytes": 28,
+        "tag": 4,
+        "common": [
+          "profile"
+        ]
+      },
+      {
+        "model": "radon-plus",
+        "bytes": 47,
+        "tag": 3,
+        "common": [
+          "profile",
+          "temperature",
+          "pressure"
+        ]
+      },
+      {
+        "model": "radon-one",
+        "bytes": 47,
+        "tag": 3,
+        "common": [
+          "profile",
+          "pressure"
+        ]
+      }
+    ],
+    "decisions": [
+      "Model/service/Aranet4 basic versus extended are explicit;no name inference,private service discovery or silent fallback.",
+      "Current radiation uint64 total/duration retained as bigint;current dose-rate is uint32 nSv/h and is not the history encoding.",
+      "Invalid flags retain the raw integer with value:null;zero radon/Plus temperature/humidity are not discarded. One omits unsupported Plus channels.",
+      "Radon native average time/progress fields are not Unix clocks or normalized percentages;unknown tail bytes retained in raw.",
+      "Temperature wire resolution1/20 degree and pressure/humidity2 resolution1/10 retained without reference-client display rounding.",
+      "Only host receipt time is Unix milliseconds;interval/age are relative seconds,not guaranteed sensor acquisition timestamps.",
+      "Common temperature/pressure getters are ambient;CO2/humidity/radon/radiation remain on the complete native current API without fake physiological metrics.",
+      "Shared command-GATT ownership/pull machinery reused unchanged;no backend/notification subscription/setting write/polling until consumer demand.",
+      "High-bit temperature words remain raw/null pending exact firmware/model signed-temperature vectors;never guessed as subzero or enormous positive quantities."
+    ],
+    "claims": {
+      "physicalAranet": false,
+      "officialStableGattSpec": false,
+      "allFirmwareAccepted": false,
+      "historyImplemented": false,
+      "advertisementsImplemented": false,
+      "settingsImplemented": false,
+      "cloudImplemented": false,
+      "proBaseStationImplemented": false,
+      "clinicalMeasurement": false,
+      "newBackend": false
+    }
+  },
+  "modelGroups": [
+    {
+      "id": "aranet4",
+      "name": "aranet4",
+      "status": "in_progress",
+      "scope": "Current selected GATT layout implemented (13bytes;basic9bytes);history/advertisements/firmware acceptance remain.",
+      "implementation_refs": [
+        "packages/health-codec/docs/environment/ARANET.md",
+        "packages/health-codec/src/integrations/aranet/source.json"
+      ]
+    },
+    {
+      "id": "aranet2",
+      "name": "aranet2",
+      "status": "in_progress",
+      "scope": "Current selected GATT layout implemented (12bytes);history/advertisements/firmware acceptance remain.",
+      "implementation_refs": [
+        "packages/health-codec/docs/environment/ARANET.md",
+        "packages/health-codec/src/integrations/aranet/source.json"
+      ]
+    },
+    {
+      "id": "radiation",
+      "name": "radiation",
+      "status": "in_progress",
+      "scope": "Current selected GATT layout implemented (28bytes);history/advertisements/firmware acceptance remain.",
+      "implementation_refs": [
+        "packages/health-codec/docs/environment/ARANET.md",
+        "packages/health-codec/src/integrations/aranet/source.json"
+      ]
+    },
+    {
+      "id": "radon-plus",
+      "name": "radon-plus",
+      "status": "in_progress",
+      "scope": "Current selected GATT layout implemented (47bytes);history/advertisements/firmware acceptance remain.",
+      "implementation_refs": [
+        "packages/health-codec/docs/environment/ARANET.md",
+        "packages/health-codec/src/integrations/aranet/source.json"
+      ]
+    },
+    {
+      "id": "radon-one",
+      "name": "radon-one",
+      "status": "in_progress",
+      "scope": "Current selected GATT layout implemented (47bytes);history/advertisements/firmware acceptance remain.",
+      "implementation_refs": [
+        "packages/health-codec/docs/environment/ARANET.md",
+        "packages/health-codec/src/integrations/aranet/source.json"
+      ]
+    }
+  ],
+  "contract": {
+    "entry": "health-codec/local/aranet",
+    "factory": "aranetDevice",
+    "currentModels": 5,
+    "explicitModelServiceFormat": true,
+    "concreteHints": true,
+    "nativeApi": true,
+    "rawTypedBytes": true,
+    "exactRadiationUint64": true,
+    "radonModelsSeparated": true,
+    "radonProgressAndZero": true,
+    "invalidAndAmbiguousRawNull": true,
+    "hostReceiptAndRelativeAge": true,
+    "sourceOwnership": true,
+    "sharedGattAndPull": true,
+    "demandOnly": true,
+    "boundedNativeOperations": true,
+    "lateCompletionFence": true,
+    "forcedCloseQuarantine": true,
+    "awaitedCallbacks": true,
+    "injectedCapacitor": true,
+    "physicalAranet": false,
+    "officialStableGattSpec": false,
+    "allFirmwareAccepted": false,
+    "historyImplemented": false,
+    "advertisementsImplemented": false,
+    "settingsImplemented": false,
+    "cloudImplemented": false,
+    "proBaseStationImplemented": false,
+    "clinicalMeasurement": false,
+    "newBackend": false
+  },
+  "validation": {
+    "newTests": 16,
+    "affectedTests": 16,
+    "totalTests": 32,
+    "failures": 0,
+    "skipped": 0,
+    "strictProfileHints": true,
+    "coreBuild": true,
+    "browser": {
+      "fiveModelLayouts": true,
+      "nativeRawBytes": true,
+      "exactRadiationUint64": true,
+      "radonProgressAndZeros": true,
+      "radonModelsSeparated": true,
+      "hostSourceAndReceipt": true,
+      "noImplicitReadWriteOrNotify": true,
+      "commonAmbientGetters": true,
+      "awaitedDemandCallback": true,
+      "injectedCapacitorRoute": true,
+      "ownedCloseReceipt": true,
+      "physicalAranet": false,
+      "nativeBackendInstalled": false,
+      "historyImplemented": false,
+      "advertisementsImplemented": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "http": {
+      "authenticatedWorkerHttp": true,
+      "unauthorizedRejected": true,
+      "hostPinnedDevices": true,
+      "ambientAndNativeRaw": true,
+      "nativeZerosAndReceipt": true,
+      "rawTypedBytes": true,
+      "radonProgress": true,
+      "cleanClose": true,
+      "physicalAranet": false
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "fiveModelLayouts": true,
+        "nativeRawBytes": true,
+        "exactRadiationUint64": true,
+        "radonProgressAndZeros": true,
+        "radonModelsSeparated": true,
+        "hostSourceAndReceipt": true,
+        "noImplicitReadWriteOrNotify": true,
+        "commonAmbientGetters": true,
+        "awaitedDemandCallback": true,
+        "injectedCapacitorRoute": true,
+        "ownedCloseReceipt": true,
+        "physicalAranet": false,
+        "nativeBackendInstalled": false,
+        "historyImplemented": false,
+        "advertisementsImplemented": false,
+        "strictInstalledDeclarations": true
+      }
+    },
+    "bundle": {
+      "bytes": 29767,
+      "modules": [
+        "dist/api/index.js",
+        "dist/api/local.js",
+        "dist/local/command-gatt.js",
+        "dist/local/aranet.js"
+      ],
+      "otherDeviceProfiles": false,
+      "vendorCloud": false,
+      "nativeBackends": false,
+      "capacitorRuntime": false,
+      "thirdPartyRuntime": false
+    },
+    "physicalAranet": false,
+    "nativeBackendInstalled": false,
+    "strictDownstreamFactoryDeclarations": true
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/integrations/aranet/types.ts": "9e32db12e6937138addf9fe80f33177d23b686d90b70cda7287310cefe03a6a0",
+    "packages/health-codec/src/integrations/aranet/codec.ts": "a5690f687de060f5c2e4a5e9169b772be445562ee41079aa8edd143a48f453ce",
+    "packages/health-codec/src/integrations/aranet/client.ts": "1e979ae5f2903af9f19180518a8c76852b96f11f45af5f93c2456f4d3fde90f3",
+    "packages/health-codec/src/integrations/aranet/device.ts": "f3e1cc9be369e0d3b7e2abeb91e3028f543f0f4ce73e18270b5e5f30329739bc",
+    "packages/health-codec/src/local/aranet.ts": "1f0d282f5734a7ef7b734cc1df0f05a6572a906d371e1f3653812c753bdb5d41"
+  },
+  "reusedRuntimeHashes": {
+    "packages/health-codec/src/transports/bluetooth/command-gatt.ts": "f1f2a991568ec16915ff6bcf58df58c1263b635ba2b3fcc0c886cfd106b85ba1",
+    "packages/health-codec/src/api/pull.ts": "9c779731daf108e797785a8cac7e6779f8918b88d9af417359c14d17eb7a29b7",
+    "packages/health-codec/src/transports/bluetooth/capacitor.ts": "ac85dd09a585f0afed550da0e4c8c8906e5c6afa522b1dd7bc34855c8d10978f"
+  },
+  "sourceManifestHashes": {
+    "packages/health-codec/src/integrations/aranet/source.json": "39b58e4840206437afdecea60eeb3dc02cbc9b5f3fd03ff6624807a9a9e3ea04",
+    "packages/health-codec/src/integrations/aranet/integration.json": "bad3df7e3373ca46feb604e0817169a8e4ad0d41e04b49d67ac87c0f0ae5e451",
+    "packages/health-codec/src/integrations/aranet/NOTICE": "8a0cba3003c556da2dc0b3bf3ad416318d26d238ba72e77903653274dfce8c94"
+  },
+  "implementationRefs": [
+    "packages/health-codec/src/integrations/aranet/types.ts",
+    "packages/health-codec/src/integrations/aranet/codec.ts",
+    "packages/health-codec/src/integrations/aranet/client.ts",
+    "packages/health-codec/src/integrations/aranet/device.ts",
+    "packages/health-codec/src/integrations/aranet/integration.json",
+    "packages/health-codec/src/integrations/aranet/README.md",
+    "packages/health-codec/src/integrations/aranet/source.json",
+    "packages/health-codec/src/integrations/aranet/NOTICE",
+    "packages/health-codec/src/local/aranet.ts",
+    "packages/health-codec/docs/environment/ARANET.md",
+    "packages/health-codec/evidence/audits/aranet-audit.json",
+    "packages/health-codec/tests/aranet.test.mjs",
+    "packages/health-codec/tests/aranet-fixture.mjs",
+    "packages/health-codec/tests/consumer-aranet.ts",
+    "packages/health-codec/tests/aranet-proof.mjs",
+    "packages/health-codec/tests/aranet-installed.mjs",
+    "packages/health-codec/scripts/check-aranet.mjs",
+    "packages/health-codec/scripts/check-aranet-browser.mjs",
+    "packages/health-codec/scripts/check-aranet-http.mjs",
+    "packages/health-codec/scripts/check-aranet-installed.mjs",
+    "packages/health-codec/scripts/check-aranet-bundle.mjs",
+    "packages/health-codec-node/tests/aranet-server-fixture.mjs"
+  ],
+  "remaining": [
+    "Step2:implement bounded history headers/chunks/parameters/raw validity/ring indices/relative clocks and cancellation with exact supported protocol versions;explicit passive manufacturer advertisement formats remain pending.",
+    "Step3:review settings commands/verification and model/firmware/private PRO/cloud/CSV boundaries;never claim unreviewed routes from Home BLE support.",
+    "Exact signed/subzero temperature encoding disagrees between primary implementations;high-bit words retain raw/null until authorized model/firmware vectors establish semantics.",
+    "Actual five model firmware/service/characteristic/permissions/pairing/range/measurement/power acceptance remains priority1,last. No clinical measurement,calibration,authenticated physical identity or universal firmware acceptance claim."
+  ],
+  "next": "Priority10 / Aranet step2:bounded history and explicit passive advertisements."
+}

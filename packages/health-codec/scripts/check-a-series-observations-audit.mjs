@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("mindray-a-series-observations-audit.json", core),
+const a = await read("evidence/audits/mindray-a-series-observations-audit.json", core),
   b = await read("docs/health-codec-integration-backlog.json"),
   w = b.ventilator_work,
   pkg = await read("package.json", core);
@@ -32,7 +32,7 @@ for (const key of [
   assert.equal(a[key], false);
 assert.equal(
   a.step1Audit,
-  "packages/health-codec/mindray-a-series-step1-audit.json",
+  "packages/health-codec/evidence/audits/mindray-a-series-step1-audit.json",
 );
 assert.deepEqual(
   a.increments[1].substeps.map((s) => s.status),
@@ -98,7 +98,7 @@ assert.deepEqual(
 );
 assert.equal(a.sourceReview.manufacturerGuide.fullRead, false);
 if (
-  w.audit === "packages/health-codec/mindray-a-series-observations-audit.json"
+  w.audit === "packages/health-codec/evidence/audits/mindray-a-series-observations-audit.json"
 ) {
   for (const key of [
     "scope",
@@ -117,7 +117,7 @@ if (
 } else {
   assert.equal(
     w.observationAudit,
-    "packages/health-codec/mindray-a-series-observations-audit.json",
+    "packages/health-codec/evidence/audits/mindray-a-series-observations-audit.json",
   );
   assert.equal(w.nativeObservationsImplemented, true);
   assert.equal(w.waveformSemanticsImplemented, true);
@@ -132,7 +132,7 @@ const t = b.priority_plan.priorities
   .find((p) => p.number === 9)
   .targets.find((t) => t.id === "ventilators");
 if (
-  w.audit === "packages/health-codec/mindray-a-series-observations-audit.json"
+  w.audit === "packages/health-codec/evidence/audits/mindray-a-series-observations-audit.json"
 )
   assert.deepEqual(t.increments, a.increments);
 else assert.deepEqual(t.increments[1].substeps[0], a.increments[1].substeps[0]);
@@ -144,7 +144,7 @@ if (!w.selectedBaselineComplete)
   assert.equal(b.priority_plan.active_target, "ventilators");
 if (!w.selectedBaselineComplete)
   assertPriorityReached(b.priority_plan, 9);
-assert.ok(pkg.files.includes("mindray-a-series-observations-audit.json"));
+assert.ok(pkg.files.includes("evidence/audits/mindray-a-series-observations-audit.json"));
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
 for (const p of a.implementationRefs) await stat(new URL(p, root));

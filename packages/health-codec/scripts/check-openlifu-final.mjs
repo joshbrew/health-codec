@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, b = core) =>
     JSON.parse(await readFile(new URL(p, b), "utf8"));
-const a = await read("openlifu-final-audit.json"),
+const a = await read("evidence/audits/openlifu-final-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   m = await read("src/integrations/openlifu/integration.json"),
   pkg = await read("package.json"),
@@ -107,7 +107,7 @@ const t = b.priority_plan.priorities
   .targets.find((t) => t.id === "ultrasound-exporters");
 assert.ok(
   t.implementation_refs.includes(
-    "packages/health-codec/openlifu-final-audit.json",
+    "packages/health-codec/evidence/audits/openlifu-final-audit.json",
   ),
 );
 assert.ok(
@@ -117,7 +117,7 @@ assert.ok(
       h.import === "health-codec/files/openlifu",
   ),
 );
-assert.equal(m.guide, "../../../OPENLIFU-AUDIT.md");
+assert.equal(m.guide, "../../../docs/imaging/OPENLIFU-AUDIT.md");
 assert.ok(pkg.exports["./files/openlifu"]);
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});

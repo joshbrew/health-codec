@@ -1,0 +1,1058 @@
+{
+  "schemaVersion": 1,
+  "id": "neon",
+  "reviewedAt": "2026-10-26",
+  "implemented": true,
+  "physicalValidation": false,
+  "publicImports": [
+    "health-codec/local/neon",
+    "health-codec-node/neon"
+  ],
+  "nativeMethods": [
+    "status",
+    "startRecording",
+    "stopRecording",
+    "cancelRecording",
+    "sendEvent",
+    "getTemplate",
+    "getTemplateData",
+    "setTemplateData",
+    "getCameraControl",
+    "setCameraControl",
+    "getCalibration"
+  ],
+  "statusComponents": [
+    "Phone",
+    "Hardware",
+    "Sensor",
+    "Recording",
+    "NetworkDevice",
+    "Event",
+    "unknown raw"
+  ],
+  "sensorRoutes": [
+    "gaze",
+    "imu",
+    "world",
+    "eyes",
+    "eye_events",
+    "audio"
+  ],
+  "gazeByteLengths": [
+    9,
+    17,
+    25,
+    65,
+    89,
+    105
+  ],
+  "eyeEventTypes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "imu": {
+    "schema": "published generated ImuPacket descriptor",
+    "fields": [
+      "tsNs",
+      "accelData",
+      "gyroData",
+      "rotVecData"
+    ],
+    "uint64": "bigint",
+    "unknownFields": "encoded bytes retained",
+    "missingScalars": "absent,not fabricated zero"
+  },
+  "clocks": {
+    "rtp": "SDP-specific rate,matching RTCP SR,explicit NTP era,exact rational bigint nanoseconds",
+    "imu": "separate native tsNs",
+    "timeEcho": "exact uint64 milliseconds,half-ms rational offset,no automatic correction"
+  },
+  "transports": {
+    "browser": [
+      "explicit HTTP",
+      "status WebSocket",
+      "injected verified stream port",
+      "Native binary WebSocket RTSP/interleaved RTP/RTCP source;explicit WEBSOCKET selection"
+    ],
+    "node": [
+      "RTSP1 control over TCP",
+      "UDP RTP/RTCP",
+      "status WebSocket",
+      "TCP time echo",
+      "Node worker",
+      "Native Node22 WebSocket data source without ws peer;shared core RTSP parser for UDP control"
+    ]
+  },
+  "nativeResponse": "parsed data,original JSON text and owned raw bytes",
+  "authorization": "pinned origin/Phone/source device identity,host checks before native requests/status updates/emitted batches",
+  "validation": {
+    "coreTests": 40,
+    "nodeNetworkWorkerTests": 8,
+    "independentClockVectors": 128,
+    "gazeFormats": 6,
+    "eyeEventFormats": 6,
+    "independentProtobuf": "Google protobuf7.36.2 with actual published generated descriptor",
+    "physicalDevice": false,
+    "fullSuiteRerun": false,
+    "h264": {
+      "newCoreTests": 20,
+      "existingCoreTests": 40,
+      "existingNodeNetworkTests": 8,
+      "newRtspWorkerHttpTests": 1,
+      "focusedTotal": 69,
+      "independentPythonVectors": 68,
+      "independentPythonPackets": 138,
+      "strictCoreAndNodeConsumers": true,
+      "browserCodec": {
+        "actualModuleWorker": true,
+        "realBrowserH264Encoder": true,
+        "realBrowserH264Decoder": true,
+        "encodedChunks": 2,
+        "decodedFrames": 2,
+        "rtpPackets": 23,
+        "packetization": {
+          "single": 1,
+          "stapA": 1,
+          "fragmentedNals": 1
+        },
+        "exactNalBytes": true,
+        "exactDecodedPixels": true,
+        "inferredSourceUtc": false,
+        "productionBackendsInstalled": 0,
+        "browserVersion": "156.0.4314.42",
+        "physicalNeon": false
+      },
+      "fullSuiteRerun": false,
+      "physicalNeon": false,
+      "sustainedThroughput": false,
+      "optionalBackendsInstalled": 0,
+      "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+      "isolatedImports": 146,
+      "selectedInstalledPackages": 3,
+      "httpHosts": 17,
+      "neonH264WorkerHttp": true,
+      "neonH264RtspUdp": true,
+      "allSixArchivesClean": true,
+      "credentialScan": "passed",
+      "iconHashesChecked": 80
+    },
+    "h264AccessUnits": {
+      "newAccessUnitTests": 19,
+      "existingNalTests": 20,
+      "existingCoreTests": 40,
+      "existingNodeNetworkTests": 8,
+      "rtspWorkerHttpTests": 1,
+      "focusedTotal": 88,
+      "strictCoreAndNodeConsumers": true,
+      "browserCodec": {
+        "actualModuleWorker": true,
+        "realBrowserH264Encoder": true,
+        "realBrowserH264Decoder": true,
+        "encodedChunks": 2,
+        "decodedFrames": 2,
+        "rtpPackets": 47,
+        "packetization": {
+          "single": 1,
+          "stapA": 1,
+          "fragmentedNals": 1
+        },
+        "exactNalBytes": true,
+        "exactDecodedPixels": true,
+        "inferredAccessUnitBoundaries": true,
+        "reliedOnRtpMarker": false,
+        "visibleSize": {
+          "width": 34,
+          "height": 30
+        },
+        "spsCodedSize": {
+          "width": 48,
+          "height": 32
+        },
+        "inferredSourceUtc": false,
+        "productionBackendsInstalled": 0,
+        "browserVersion": "156.0.4314.42",
+        "physicalNeon": false
+      },
+      "fullSuiteRerun": false,
+      "physicalNeon": false,
+      "sustainedThroughput": false,
+      "optionalBackendsInstalled": 0,
+      "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+      "isolatedImports": 146,
+      "selectedInstalledPackages": 3,
+      "httpHosts": 17,
+      "neonH264WorkerHttp": true,
+      "neonH264RtspUdp": true,
+      "neonH264AccessUnits": true,
+      "allSixArchivesClean": true,
+      "credentialScan": "passed",
+      "iconHashesChecked": 80
+    },
+    "streamingVideo": {
+      "newDecoderTests": 19,
+      "existingAccessUnitTests": 19,
+      "existingNalTests": 20,
+      "existingCoreTests": 40,
+      "existingNodeNetworkTests": 8,
+      "rtspWorkerHttpTests": 1,
+      "focusedTotal": 107,
+      "strictCoreAndNodeConsumers": true,
+      "browserCodec": {
+        "actualModuleWorker": true,
+        "realBrowserH264Encoder": true,
+        "realBrowserH264Decoder": true,
+        "shippedStreamingDecoder": true,
+        "streamingDecodedFrames": 2,
+        "encodedChunks": 2,
+        "decodedFrames": 2,
+        "rtpPackets": 47,
+        "packetization": {
+          "single": 1,
+          "stapA": 1,
+          "fragmentedNals": 1
+        },
+        "exactNalBytes": true,
+        "exactDecodedPixels": true,
+        "inferredAccessUnitBoundaries": true,
+        "reliedOnRtpMarker": false,
+        "visibleSize": {
+          "width": 34,
+          "height": 30
+        },
+        "spsCodedSize": {
+          "width": 48,
+          "height": 32
+        },
+        "inferredSourceUtc": false,
+        "productionBackendsInstalled": 0,
+        "browserVersion": "156.0.4314.42",
+        "physicalNeon": false
+      },
+      "fullSuiteRerun": false,
+      "physicalNeon": false,
+      "sustainedThroughput": false,
+      "optionalBackendsInstalled": 0,
+      "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+      "isolatedImports": 146,
+      "selectedInstalledPackages": 3,
+      "httpHosts": 17,
+      "neonH264WorkerHttp": true,
+      "neonH264RtspUdp": true,
+      "neonH264AccessUnits": true,
+      "neonVideoDecoderInert": true,
+      "allSixArchivesClean": true,
+      "credentialScan": "passed",
+      "iconHashesChecked": 80
+    },
+    "aac": {
+      "newCoreTests": 19,
+      "existingCoreTests": 40,
+      "existingNodeNetworkTests": 8,
+      "newRtspWorkerHttpTests": 1,
+      "focusedTotal": 68,
+      "independentAscConfigurations": 93,
+      "independentPacketVectors": 33,
+      "independentRtpPackets": 93,
+      "strictCoreAndNodeConsumers": true,
+      "browserCodec": {
+        "actualModuleWorker": true,
+        "realBrowserAacEncoder": false,
+        "independentPyavReference": true,
+        "referencePyavVersion": "18.1.0",
+        "realBrowserAacDecoder": true,
+        "sampleRate": 8000,
+        "channels": 1,
+        "ascHex": "158856e500",
+        "encodedAccessUnits": 9,
+        "decodedFrames": 9,
+        "decodedSamples": 9216,
+        "rtpPackets": 51,
+        "packetization": {
+          "single": 6,
+          "aggregated": 1,
+          "fragmented": 1
+        },
+        "exactAccessUnitBytes": true,
+        "exactReferencePcm": true,
+        "inferredSourceUtc": false,
+        "productionBackendsInstalled": 0,
+        "browserVersion": "156.0.4314.42",
+        "physicalNeon": false
+      },
+      "developmentEncoder": {
+        "pyavVersion": "18.1.0",
+        "libraries": {
+          "libavutil": [
+            60,
+            26,
+            102
+          ],
+          "libavcodec": [
+            62,
+            28,
+            102
+          ],
+          "libavformat": [
+            62,
+            12,
+            102
+          ],
+          "libavdevice": [
+            62,
+            3,
+            102
+          ],
+          "libavfilter": [
+            11,
+            14,
+            102
+          ],
+          "libswscale": [
+            9,
+            5,
+            102
+          ],
+          "libswresample": [
+            6,
+            3,
+            102
+          ]
+        },
+        "productionDependency": false,
+        "location": ".temp/health-codec-aac-reference"
+      },
+      "fullSuiteRerun": false,
+      "physicalNeon": false,
+      "sustainedThroughput": false,
+      "optionalBackendsInstalled": 0,
+      "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+      "isolatedImports": 146,
+      "selectedInstalledPackages": 3,
+      "httpHosts": 18,
+      "neonAacWorkerHttp": true,
+      "neonAacRtspUdp": true,
+      "allSixArchivesClean": true,
+      "credentialScan": "passed",
+      "iconHashesChecked": 80
+    },
+    "streamingAudio": {
+      "newCoreTests": 22,
+      "existingAacTests": 19,
+      "existingCoreTests": 40,
+      "existingNodeNetworkTests": 8,
+      "existingRtspWorkerHttpTests": 1,
+      "focusedTotal": 90,
+      "strictCoreAndNodeConsumers": true,
+      "browserCodec": {
+        "actualModuleWorker": true,
+        "realBrowserAacEncoder": false,
+        "independentPyavReference": true,
+        "referencePyavVersion": "18.1.0",
+        "realBrowserAacDecoder": true,
+        "sampleRate": 8000,
+        "channels": 1,
+        "ascHex": "158856e500",
+        "encodedAccessUnits": 9,
+        "decodedFrames": 9,
+        "decodedSamples": 9216,
+        "rtpPackets": 51,
+        "packetization": {
+          "single": 6,
+          "aggregated": 1,
+          "fragmented": 1
+        },
+        "exactAccessUnitBytes": true,
+        "exactReferencePcm": true,
+        "shippedStreamingAudioHelper": true,
+        "streamingExactReferencePcm": true,
+        "streamingPendingUnitsAfterClose": 0,
+        "inferredSourceUtc": false,
+        "productionBackendsInstalled": 0,
+        "browserVersion": "156.0.4314.42",
+        "physicalNeon": false
+      },
+      "fullSuiteRerun": false,
+      "physicalNeon": false,
+      "sustainedThroughput": false,
+      "optionalBackendsInstalled": 0,
+      "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+      "isolatedImports": 146,
+      "selectedInstalledPackages": 3,
+      "httpHosts": 18,
+      "neonAudioDecoderInert": true,
+      "neonAacWorkerHttp": true,
+      "neonAacRtspUdp": true,
+      "allSixArchivesClean": true,
+      "credentialScan": "passed",
+      "iconHashesChecked": 80
+    },
+    "webSocketStream": {
+      "newCoreTests": 19,
+      "newNodeWebSocketTests": 10,
+      "newWorkerHttpTests": 1,
+      "existingCoreTests": 40,
+      "existingNodeNetworkTests": 8,
+      "existingAacTests": 19,
+      "existingAacWorkerHttpTests": 1,
+      "focusedTotal": 98,
+      "strictCoreAndNodeConsumers": true,
+      "browserProof": {
+        "actualModuleWorker": true,
+        "browserNativeWebSocket": true,
+        "commonNeonHandle": true,
+        "selectedWebSocketSensor": true,
+        "wsFrameFragmentation": true,
+        "mixedRtspAndMedia": true,
+        "negotiatedNonconsecutiveChannels": true,
+        "nativeBigintClocks": true,
+        "prePlayMedia": true,
+        "sourceOwnership": true,
+        "rawRtpBytes": true,
+        "readings": 2,
+        "optionalBackendsInstalled": 0,
+        "browserVersion": "156.0.4314.42",
+        "physicalNeon": false
+      },
+      "fullSuiteRerun": false,
+      "physicalNeon": false,
+      "sustainedThroughput": false,
+      "optionalBackendsInstalled": 0,
+      "sourcePeer": "Original Node builtins-only RFC6455/RTSP simulator,not a production server/backend",
+      "archiveBoundary": "packages/health-codec/evidence/reports/package-boundary-evidence.json",
+      "isolatedImports": 146,
+      "selectedInstalledPackages": 3,
+      "httpHosts": 19,
+      "neonWebSocketWorkerHttp": true,
+      "neonWebSocketNative": true,
+      "allSixArchivesClean": true,
+      "credentialScan": "passed",
+      "iconHashesChecked": 80
+    }
+  },
+  "notImplemented": [
+    "Invisible compatibility",
+    "Pupil Cloud/recording file reader",
+    "mDNS discovery",
+    "Direct non-WebSocket RTSP interleaved TCP media/authentication",
+    "SRTP/NAT traversal",
+    "outgoing RTCP receiver reports/retransmission",
+    "interleaved/other AAC variants and broader unsupported AVC variants"
+  ],
+  "remainingAcceptance": [
+    "Actual Neon/Companion firmware and ownership",
+    "Physical radio/network sustained throughput and clocks",
+    "Camera/calibration/native recording outputs",
+    "Browser/mobile local-network permission,CORS and mixed content"
+  ],
+  "sources": [
+    {
+      "repo": "realtime-network-api",
+      "commit": "489f4871ac20b5d565f60f92d3200dd4524e77de",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/pupil-labs/realtime-network-api/489f4871ac20b5d565f60f92d3200dd4524e77de/LICENSE",
+      "bytes": 1050,
+      "sha256": "db3f0246b1f9278f15845b99fec478b8b506eb76487993722f8c6e254285faf8"
+    },
+    {
+      "repo": "realtime-network-api",
+      "commit": "489f4871ac20b5d565f60f92d3200dd4524e77de",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/pupil-labs/realtime-network-api/489f4871ac20b5d565f60f92d3200dd4524e77de/README.md",
+      "bytes": 1148,
+      "sha256": "f18fef01e982a8a29fa45f9e157064c4471048e327b5732e6abf6cf5174ad04e"
+    },
+    {
+      "repo": "realtime-network-api",
+      "commit": "489f4871ac20b5d565f60f92d3200dd4524e77de",
+      "path": "invisible/v1.1.0.yml",
+      "url": "https://raw.githubusercontent.com/pupil-labs/realtime-network-api/489f4871ac20b5d565f60f92d3200dd4524e77de/invisible/v1.1.0.yml",
+      "bytes": 8136,
+      "sha256": "5d825263e2b4ee41a352f69180c41356c8f9ec4dc089727bf523bab8e18e5bed"
+    },
+    {
+      "repo": "realtime-network-api",
+      "commit": "489f4871ac20b5d565f60f92d3200dd4524e77de",
+      "path": "neon/v2.1.0.yml",
+      "url": "https://raw.githubusercontent.com/pupil-labs/realtime-network-api/489f4871ac20b5d565f60f92d3200dd4524e77de/neon/v2.1.0.yml",
+      "bytes": 13297,
+      "sha256": "bc9b53c895972b8f1e856edc2c21a27cc237ced4c3d35419f86740affeeff343"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/LICENSE",
+      "bytes": 1072,
+      "sha256": "91ce7eef478b46584179693ecea437f8ed5e4c0264d7f201794afe64217d3e9c"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/__init__.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/__init__.py",
+      "bytes": 1649,
+      "sha256": "67923b47df26841e5745a413eeec6b81262735ac8aaccf4a45360f9116090145"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/audio_player.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/audio_player.py",
+      "bytes": 5664,
+      "sha256": "195a4e6aee8f7bd252fc8a634d85ef42d603f8042af773f7eeda8817c10e4681"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/base.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/base.py",
+      "bytes": 3708,
+      "sha256": "ba97c87a382e443709a7b0485456bcf3c9a807251058ad64696fbde265b3493d"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/camera_control.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/camera_control.py",
+      "bytes": 2232,
+      "sha256": "adf850416f2937d436087e94aa7e19a462a4716e3496857821415f4e2e2f7938"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/device.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/device.py",
+      "bytes": 23284,
+      "sha256": "b7ef187c6d0dfc343cbf3bc0d33b5b1b8a4843035fc941147fda009e4f9ceb6a"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/discovery.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/discovery.py",
+      "bytes": 7434,
+      "sha256": "bd080895c575e070c1851630a58b0bbd91f96def699c5adb77f08c83db9bac2b"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/models.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/models.py",
+      "bytes": 32443,
+      "sha256": "291dcbde967fa5d69dd2322e8bb58b9f33519b02eb3f63ce1c572b98dbf82436"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/streaming/__init__.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/streaming/__init__.py",
+      "bytes": 1495,
+      "sha256": "35ea9149b06c7845747e9bc7157f3950afc9c0d1e9099fb6e26c1b354b261aac"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/streaming/au_unit.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/streaming/au_unit.py",
+      "bytes": 2531,
+      "sha256": "ba2aacb2df36def5e3250ff51f3915ffd6a2c2bad02903080fff79576ada4e33"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/streaming/audio.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/streaming/audio.py",
+      "bytes": 7544,
+      "sha256": "3e56aee64448db14896359091cea3824088082707dbb5266ace4d6bdb4003d98"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/streaming/base.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/streaming/base.py",
+      "bytes": 9569,
+      "sha256": "b94778fc3a2b318035ae217c0ae32f9522564d247d9875a01ea2e8e4a5357cb2"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/streaming/eye_events.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/streaming/eye_events.py",
+      "bytes": 7300,
+      "sha256": "b28911729b5790ca007002bda0f871c94eaa44e46d53140c3ed281f197d0c165"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/streaming/gaze.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/streaming/gaze.py",
+      "bytes": 22189,
+      "sha256": "0056ad78072b0dfe83d770c8a4c29f9df03efaf66c6332bc3a054779ccb72bac"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/streaming/imu.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/streaming/imu.py",
+      "bytes": 4313,
+      "sha256": "dc7d2757b6ae67fa1f393aad4203602a39cc5405706c0cd48eefe124e44626a6"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/streaming/nal_unit.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/streaming/nal_unit.py",
+      "bytes": 2519,
+      "sha256": "3971efda34f42e26ca725156144a00e6fa70645899102885be4543cccb628d30"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/streaming/video.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/streaming/video.py",
+      "bytes": 5963,
+      "sha256": "aba6439dc212efb640f8987b0b5a029e5f337479701c1e2ec163dc377c4aea0f"
+    },
+    {
+      "repo": "pl-realtime-api",
+      "commit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "path": "src/pupil_labs/realtime_api/time_echo.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-realtime-api/ddc80abd17f1932f23fcf2f8e4289721adeb2890/src/pupil_labs/realtime_api/time_echo.py",
+      "bytes": 9156,
+      "sha256": "f218d9941608b82e11373acc640671f7997ac524ff698763c70c74cae8d49785"
+    },
+    {
+      "repo": "pl-neon-recording",
+      "commit": "48481fd26cc8ff1715fc171e903d11c71b50acbd",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-neon-recording/48481fd26cc8ff1715fc171e903d11c71b50acbd/LICENSE",
+      "bytes": 1072,
+      "sha256": "91ce7eef478b46584179693ecea437f8ed5e4c0264d7f201794afe64217d3e9c"
+    },
+    {
+      "repo": "pl-neon-recording",
+      "commit": "48481fd26cc8ff1715fc171e903d11c71b50acbd",
+      "path": "src/pupil_labs/neon_recording/timeseries/imu/imu_pb2.py",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-neon-recording/48481fd26cc8ff1715fc171e903d11c71b50acbd/src/pupil_labs/neon_recording/timeseries/imu/imu_pb2.py",
+      "bytes": 2100,
+      "sha256": "2352784871bcdfd540e6e7919766f53800b1da3d9e02870eeb1735bd0c34a079"
+    },
+    {
+      "repo": "pl-neon-recording",
+      "commit": "48481fd26cc8ff1715fc171e903d11c71b50acbd",
+      "path": "tests/data/demo_recording/imu.proto",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-neon-recording/48481fd26cc8ff1715fc171e903d11c71b50acbd/tests/data/demo_recording/imu.proto",
+      "bytes": 545,
+      "sha256": "a9f50282bc3226a9169bd20d1f8b114930fe0c8f5e7734a111abedd0f1f1b3b3"
+    },
+    {
+      "repo": "pl-neon-recording",
+      "commit": "48481fd26cc8ff1715fc171e903d11c71b50acbd",
+      "path": "tests/data/multi_part/imu.proto",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-neon-recording/48481fd26cc8ff1715fc171e903d11c71b50acbd/tests/data/multi_part/imu.proto",
+      "bytes": 545,
+      "sha256": "a9f50282bc3226a9169bd20d1f8b114930fe0c8f5e7734a111abedd0f1f1b3b3"
+    }
+  ],
+  "h264": {
+    "configuration": "parseNeonH264Configuration",
+    "depacketizer": "createNeonH264Depacketizer",
+    "annexB": "neonH264AnnexB",
+    "source": "src/integrations/neon/h264.ts",
+    "packetizationModes": [
+      0,
+      1
+    ],
+    "defaultMode": 0,
+    "supported": [
+      "Single NAL1-23",
+      "STAP-A24 in mode1",
+      "FU-A28 in mode1,empty payloads and ignored reserved R bit"
+    ],
+    "output": "Complete encoded NAL units or explicit discard records;not pictures/access units",
+    "ownership": "Pinned owner/connection/device/transport/sensor/descriptor/PT/SSRC,owned raw packets and private duplicate bytes",
+    "loss": "No reorder/retransmit/partial-NAL delivery;gaps,duplicates,orphan/expired/interrupted fragments and forbidden/reserved packets are visible",
+    "clock": "First contributing native timestampUnixNs or undefined;all native anchors/receipt times remain raw",
+    "authoritativeModel": "Existing data/raw and health-codec/rpc/wire v1",
+    "nalBytes": {
+      "default": 8388608,
+      "max": 33554432
+    },
+    "retainedFragmentRtpBytes": {
+      "default": 8388608,
+      "max": 33554432
+    },
+    "fragments": {
+      "default": 4096,
+      "max": 65536
+    },
+    "aggregationUnits": {
+      "default": 128,
+      "max": 4096
+    },
+    "wholeFragmentAgeMs": {
+      "default": 2000,
+      "max": 120000
+    },
+    "backgroundTimers": 0,
+    "entropyDecode": false,
+    "automaticParameterSetInsertion": false,
+    "parameterSets": "Owned strict-base64 SDP SPS/PPS/extension NALs;full fmtp preserved",
+    "fixture": "tests/fixtures/neon/h264-reference.json",
+    "fixtureSha256": "d3088fb0cf024b7f39115360c65f266c6fa828eada400cea8c3d601035a5b337",
+    "sourceAudit": {
+      "rfc": {
+        "document": "RFC6184,May2011",
+        "url": "https://www.rfc-editor.org/rfc/rfc6184.txt",
+        "sha256": "6a78cf97bb1aadc36b47ceb14825d4a61c75196c0c7fee7e9c7af4d22152c2be",
+        "sections": [
+          "5.1",
+          "5.4",
+          "5.7.1",
+          "5.8"
+        ],
+        "redistributed": false
+      },
+      "sdkNalHelperSha256": "3971efda34f42e26ca725156144a00e6fa70645899102885be4543cccb628d30",
+      "independentImplementation": true,
+      "tunnel": {
+        "reference": "https://pupil-labs.github.io/pl-realtime-api/v1.6.1/guides/under-the-hood/",
+        "finding": "WEBSOCKET described as RTSP tunnel,but the audited sources do not establish handshake/subprotocol/message framing;no implementation guessed",
+        "statusWebSocketIsSeparate": true
+      }
+    },
+    "accessUnits": {
+      "factory": "createNeonH264AccessUnitAssembler",
+      "sources": [
+        "src/integrations/neon/h264-headers.ts",
+        "src/integrations/neon/h264-access-units.ts"
+      ],
+      "subset": "Progressive8-bit4:2:0 Baseline/Main/Extended/High,in-order primary slices,no FMO/redundancy/extensions",
+      "headers": [
+        "SPS prefix/scaling/POC/crop",
+        "PPS prefix",
+        "Slice prefix/frame/PPS/reference/POC/IDR identity"
+      ],
+      "boundary": "Syntax only;never RTP marker/timestamp;first VCL native clock",
+      "recovery": "Initially IDR first slice with active sets;after observed loss/expiry,fresh in-band SPS/PPS plus IDR",
+      "completion": "Boundary-delimited observed NALs;not entropy or all-macroblock validation;live finish discards unterminated picture",
+      "raw": "Unique contributing readings plus separate boundaryReadings;owned packet/NAL/parameter buffers",
+      "automaticParameterSetInsertion": false,
+      "maxAccessUnitBytes": {
+        "default": 16777216,
+        "max": 67108864
+      },
+      "nals": {
+        "default": 1024,
+        "max": 4096
+      },
+      "readings": {
+        "default": 8192,
+        "max": 65536
+      },
+      "wholeAgeMs": {
+        "default": 2000,
+        "max": 120000
+      },
+      "parameterSetBytes": {
+        "default": 65536,
+        "max": 1048576
+      },
+      "eachParameterSetBytes": 8192,
+      "prefixBitBudget": 32768,
+      "backgroundTimers": 0,
+      "fixture": "tests/fixtures/neon/h264-pictures.json",
+      "fixtureSha256": "e80666b49bd513e98f46d4c45eb3572978d8c76b16ac2810f1bfd4d7cb9ba9f2",
+      "fixtureScope": "Original independent Python header-prefix vectors,not entropy-coded images",
+      "sourceAudit": {
+        "document": "ITU-T H264(08/2021)",
+        "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-H.264-202108-S!!PDF-E&type=items",
+        "sha256": "d6e09bcc94e5d095e1b2d6d16bf96d82a593d67915a963336ada082a775e9cdf",
+        "bytes": 16426192,
+        "sections": [
+          "7.3.1",
+          "7.3.2.1.1",
+          "7.3.2.2",
+          "7.3.3",
+          "7.4.1.2.3",
+          "7.4.1.2.4",
+          "7.4.1.2.5"
+        ],
+        "redistributed": false
+      },
+      "pixelDecoder": "Separate explicit createNeonVideoDecoder"
+    }
+  },
+  "streamingVideo": {
+    "factory": "createNeonVideoDecoder",
+    "source": "src/integrations/neon/video-decoder.ts",
+    "input": "Original native world/eyes RTP readings;includes existing NAL/AU helpers",
+    "backend": "Lazy host-supplied standard VideoDecoder/EncodedVideoChunk;optional injected constructors;no download",
+    "output": "Owned visible RGBA or typed discard;raw exact RTP/NAL/parameter/header evidence",
+    "representation": "Explicit normalized IDR AnnexB with active SPS/PPS after optional AUD;native units remain unchanged",
+    "timeline": "Signed unwrapped RTP delta ticks and exact bigint-floor relative microseconds;native UTC stays bigint/undefined",
+    "presentation": "Timestamp-correlated strictly increasing output;bounded native reorder delay;no per-picture flush",
+    "recovery": "Drain valid previously delimited AUs before loss/config reset;new prediction context requires IDR;missing native outputs journaled",
+    "pendingPictures": {
+      "default": 8,
+      "max": 32
+    },
+    "pendingEncodedBytes": {
+      "default": 33554432,
+      "max": 268435456
+    },
+    "visibleOutputBytes": {
+      "default": 67108864,
+      "max": 268435456
+    },
+    "deadlineMs": {
+      "default": 10000,
+      "max": 120000
+    },
+    "codedDimensionMax": 8192,
+    "consumerCredit": "Serialized onResult with lifetime AbortSignal;one caller operation,no operation queue",
+    "cleanup": "Close native frames after copy,before sink credit;abort/deadline closes pending resources;stale generations fenced",
+    "sourceAudit": [
+      {
+        "url": "https://www.w3.org/TR/2026/WD-webcodecs-20261019/",
+        "sections": [
+          "4.5",
+          "4.6",
+          "9.4"
+        ],
+        "revision": "2026-10-19"
+      },
+      {
+        "url": "https://w3c.github.io/webcodecs/avc_codec_registration.html",
+        "revision": "2026-06-08",
+        "sections": [
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    ],
+    "physicalValidation": false
+  },
+  "aac": {
+    "configuration": {
+      "parser": "parseNeonAacConfiguration",
+      "description": "Owned exact ASC,indexed/explicit rate,channel config1-7,960/1024frames,optional explicit SBR-disabled sync extension"
+    },
+    "asc": "readNeonAacAudioSpecificConfig",
+    "depacketizer": "createNeonAacDepacketizer",
+    "sources": [
+      "src/integrations/neon/aac-config.ts",
+      "src/integrations/neon/aac.ts"
+    ],
+    "subset": "MPEG4-GENERIC AAC-hbr,non-interleaved,AAC-LC audioObjectType2,13/3/3-bit headers,RTP clock equals ASC sample rate",
+    "output": "Complete raw encoded AAC units or typed discard;no PCM/ADTS addition/resample/playback",
+    "clocks": "Native first contributing RTP/UTC evidence;per-unit explicit duration/offsetTicks and modulo2^32 projected RTP;no new measured UTC",
+    "ownership": "Pinned source/descriptor/PT/SSRC,owned complete RTP snapshots,private duplicate/config bytes",
+    "loss": "No jitter/deinterleave/retransmit queue;poison affected fragmented timestamp after gap/expiry;no partial frame delivery",
+    "budgets": {
+      "auBytes": {
+        "default": 8191,
+        "max": 8191
+      },
+      "aggregationUnits": {
+        "default": 128,
+        "max": 4095
+      },
+      "retainedFragmentRtpBytes": {
+        "default": 1048576,
+        "max": 8388608
+      },
+      "fragments": {
+        "default": 1024,
+        "max": 65536
+      },
+      "wholeFragmentAgeMs": {
+        "default": 2000,
+        "max": 120000
+      },
+      "ascBytes": 64,
+      "backgroundTimers": 0
+    },
+    "sourceAudit": {
+      "rfc": {
+        "document": "RFC3640,November2003",
+        "url": "https://www.rfc-editor.org/rfc/rfc3640.txt",
+        "sha256": "64ad95a0c3aca15d835f3caa82c26c4e695b420e00fa32dadf6f8951ff7a4059",
+        "sections": [
+          "3.1",
+          "3.2.1",
+          "3.2.3.1",
+          "3.2.3.2",
+          "3.3.6",
+          "4.1"
+        ],
+        "redistributed": false
+      },
+      "webCodecs": {
+        "url": "https://www.w3.org/TR/2026/DNOTE-webcodecs-aac-codec-registration-20260924/",
+        "sections": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "ascPrimarySources": [
+        "https://www.ffmpeg.org/doxygen/7.1/mpeg4audio_8c_source.html",
+        "https://github.com/videolan/vlc/blob/master/modules/packetizer/mpeg4audio.c"
+      ],
+      "sdkCommit": "ddc80abd17f1932f23fcf2f8e4289721adeb2890",
+      "sdkAudioSha256": "3e56aee64448db14896359091cea3824088082707dbb5266ace4d6bdb4003d98",
+      "sdkAuSha256": "ba2aacb2df36def5e3250ff51f3915ffd6a2c2bad02903080fff79576ada4e33",
+      "independentImplementation": true
+    },
+    "fixtures": {
+      "packetLayout": {
+        "path": "tests/fixtures/neon/aac-reference.json",
+        "sha256": "d802c0bba9816706ad6c000e2735ae2dcb8fe565889c7f5a09c74a8c99cabb7b",
+        "scope": "Original independent Python stdlib ASC/RTP vectors,not encoded media"
+      },
+      "encodedMedia": {
+        "path": "tests/fixtures/neon/aac-media.json",
+        "sha256": "0a6baa878f516bfef7d3a2ac37f63a0070675d47a2836df6712f0a3f3ad53220",
+        "scope": "Original synthetic tone encoded/decoded by isolated PyAV18.1.0;no backend binary shipped"
+      }
+    },
+    "physicalValidation": false
+  },
+  "streamingAudio": {
+    "factory": "createNeonAudioDecoder",
+    "source": "src/integrations/neon/audio-decoder.ts",
+    "input": "Original native audio RTP readings;uses existing AAC configuration/depacketizer",
+    "backend": "Lazy host standard AudioDecoder/EncodedAudioChunk or explicit injected constructors;no import/install/fallback",
+    "output": "Owned f32-planar PCM or typed discard with exact native encoded/RTP/clock provenance",
+    "grouping": "Split/grouped/partially primed outputs correlated by sample ranges;unrepresented input is explicit,not inferred silent or encoder delay",
+    "timeline": "Bigint-floor generation-relative sample ticks to microseconds;native output bounded to submitted intervals with at most1microsecond rounding;no PCM UTC invention",
+    "recovery": "Drain before observed loss/fragment interruption/timestamp discontinuity;replace codec;late generations fenced",
+    "budgets": {
+      "pendingUnits": {
+        "default": 32,
+        "max": 256
+      },
+      "pendingEncodedBytes": {
+        "default": 8388608,
+        "max": 67108864
+      },
+      "pendingOutputs": {
+        "default": 32,
+        "max": 256
+      },
+      "pendingPcmBytes": {
+        "default": 8388608,
+        "max": 67108864
+      },
+      "outputBytes": {
+        "default": 4194304,
+        "max": 67108864
+      },
+      "deadlineMs": {
+        "default": 10000,
+        "max": 120000
+      }
+    },
+    "consumerCredit": "Serialized onResult for PCM and discard;one public operation;native output quota exhaustion is terminal capacity",
+    "cleanup": "Synchronous AudioData copy/close before consumer;per-input idle deadline;close clears queued references,signals consumers and interrupts blocked operations",
+    "sourceAudit": [
+      {
+        "url": "https://www.w3.org/TR/2026/WD-webcodecs-20261019/",
+        "revision": "2026-10-19",
+        "sections": [
+          "3.5",
+          "3.6",
+          "9.2"
+        ]
+      },
+      {
+        "url": "https://www.w3.org/TR/2026/DNOTE-webcodecs-aac-codec-registration-20260924/",
+        "revision": "2026-09-24",
+        "sections": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "physicalValidation": false,
+    "maximumSampleRate": 384000
+  },
+  "vendorTunnelAudit": {
+    "guide": "src/integrations/neon/tunnel-audit.json",
+    "reviewedAt": "2026-10-26",
+    "implemented": true,
+    "sourceContractLocated": true,
+    "currentNeonCompatibility": false,
+    "summary": "Independent bounded browser/Node-native WebSocket RTSP source and shared RTSP parser implemented;real browser,local peer and worker HTTP verified;physical/current firmware acceptance pending"
+  },
+  "webSocketStream": {
+    "factory": "createNeonWebSocketStreamFactory",
+    "parser": "One bounded incremental RTSP1 response/interleaved implementation shared with Node UDP control;single-pass headers and copy-on-completion;raw decimal text retained",
+    "sources": [
+      "src/integrations/neon/websocket-stream.ts",
+      "src/integrations/neon/rtsp-interleaved.ts"
+    ],
+    "nativeHost": "Browser/Node22 WebSocket or explicit fresh compatible host socket;no backend install",
+    "data": "Original RTP/RTCP to existing session;native source/codec/sequence/clock evidence retained;audio/video decode stays opt-in",
+    "ownership": "Connected WEBSOCKET sensor,canonical exact host/port,root URL and binary subprotocol,SDP controls/session/CSeq and negotiated channels;common authorize before each published batch",
+    "budgets": {
+      "retainedInputBytes": {
+        "default": 1048576,
+        "max": 8388608
+      },
+      "headerScratchBytes": {
+        "default": 32768,
+        "max": 65536
+      },
+      "bodyBytes": {
+        "default": 262144,
+        "max": 1048576
+      },
+      "packetBytes": {
+        "default": 65535,
+        "max": 65535
+      },
+      "fragments": {
+        "default": 1024,
+        "max": 65536
+      },
+      "recordsPerPush": {
+        "default": 256,
+        "max": 4096
+      },
+      "queuedPackets": {
+        "default": 128,
+        "max": 4096
+      },
+      "queuedPacketBytes": {
+        "default": 1048576,
+        "max": 67108864
+      },
+      "sendBytes": {
+        "default": 65536,
+        "max": 1048576
+      },
+      "startupRequestAndPartialDeadlineMs": {
+        "default": 10000,
+        "max": 120000
+      },
+      "closeMs": {
+        "default": 2000,
+        "max": 30000
+      }
+    },
+    "keepalive": "Half session lifetime,capped30s,no overlap and stopped on close;no retries",
+    "cleanup": "Exclusive reads,woken on stop/abort;TEARDOWN and native close confirmation share monotonic total budget;unconfirmed resources quarantined",
+    "sourceAudit": "src/integrations/neon/tunnel-audit.json",
+    "physicalValidation": false
+  }
+}

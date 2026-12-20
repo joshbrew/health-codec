@@ -1,6 +1,6 @@
 # Classic Oxy model selections / Bluetooth
 
-Public entry:`health-codec/local/viatom/oxy-models`;[complete setup,I/O,identity,files,bounds and remaining-path guide](../../../../VIATOM-OXY-MODELS.md).
+Public entry:`health-codec/local/viatom/oxy-models`;[complete setup,I/O,identity,files,bounds and remaining-path guide](../../../../docs/home-health/viatom/oximetry/VIATOM-OXY-MODELS.md).
 
 - `profiles.ts`:one immutable35-label/SDK-ID table,explicit classic14839 GATT policy;O2Ring4 and OxyRing63 remain distinct.
 - `types.ts`:required stable native INFO pins,concrete model/profile/SDK-ID metadata and canonical classic native method types.
@@ -14,4 +14,4 @@ This selected classic branch and distinct nominal150Hz raw optical demand path a
 
 The pinned model-policy expansion is complete:35 shared classic/FE60 selections and9 OxyII demand/plaintext automatic selections. Exact source labels have one canonical spelling. Encrypted automatic access and the bounded alternate radio/file audit remain in group12;physical acceptance stays priority1.
 
-`a5/` now owns the explicit common-Oxy A5/E8FB plaintext demand selection,SDK12 config/02 native parameter codecs and native/common factories. It shares the35-selector table but uses binary INFO and A5 envelopes;finalized common Oxy files remain classic Oxy bodies. [Complete A5 setup and expected I/O](../../../../VIATOM-OXY-A5.md). Parent `a5-binding.ts`/`client.ts`/`device.ts` own shared snapshot/session/common projection primitives.
+`a5/` now owns the explicit common-Oxy A5/E8FB plaintext demand selection,SDK12 config/02 native parameter codecs and native/common factories. It shares the35-selector table but uses binary INFO and A5 envelopes;finalized common Oxy files remain classic Oxy bodies. [Complete A5 setup and expected I/O](../../../../docs/home-health/viatom/oximetry/VIATOM-OXY-A5.md). Parent `a5-binding.ts`/`client.ts`/`device.ts` own shared snapshot/session/common projection primitives.

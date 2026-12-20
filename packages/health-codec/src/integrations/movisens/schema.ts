@@ -1,4 +1,4 @@
-/** Public wire facts only. Independent codec; see MOVISENS.md for pinned references, protocol differences and security boundary. */
+/** Public wire facts only. Independent codec; see docs/biofeedback/MOVISENS.md for pinned references, protocol differences and security boundary. */
 export const movisensServices = {
   ambient: "d0f0f790-66c9-4e1f-bf48-1628a7ad89f9",
   eda: "eb08670d-f244-4511-b43e-04bba968b693",

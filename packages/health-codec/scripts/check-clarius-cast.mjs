@@ -4,7 +4,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, b = core) =>
     JSON.parse(await readFile(new URL(p, b), "utf8"));
-const a = await read("clarius-cast-receive-audit.json"),
+const a = await read("evidence/audits/clarius-cast-receive-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   m = await read("src/integrations/clarius/integration.json"),
   pkg = await read("package.json");
@@ -15,7 +15,7 @@ assert.equal(a.nativeHostBindingImplemented, false);
 assert.equal(a.castLiveImplemented, false);
 assert.equal(a.solumLiveImplemented, false);
 assert.equal(a.selectedBaselineComplete, false);
-assert.equal(a.previousAudit, "packages/health-codec/clarius-step2-audit.json");
+assert.equal(a.previousAudit, "packages/health-codec/evidence/audits/clarius-step2-audit.json");
 assert.equal(a.sdkRelease.available, true);
 const c = a.receiveContract;
 assert.equal(c.headerVersion, "13.1.0");
@@ -50,7 +50,7 @@ const current = b.clarius_work;
 if (current.finalAudit)
   assert.equal(
     current.receiveAudit,
-    "packages/health-codec/clarius-cast-receive-audit.json",
+    "packages/health-codec/evidence/audits/clarius-cast-receive-audit.json",
   );
 else assert.deepEqual(current, a);
 for (const n of [

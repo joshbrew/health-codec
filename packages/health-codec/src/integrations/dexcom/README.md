@@ -2,27 +2,73 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../DEXCOM.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/DEXCOM.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Official v3 REST with regional OAuth and incremental polling**
 
 Six reads and upload-watermark logic fixture-checked. Approved live account, scopes and CGM acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/home-health/DEXCOM.md) for grants and query limits.
+
+Pass `request`, `accessToken` in `clientOptions`. Supply the HTTP request function from your host. Use `DexcomWindow { startDate, endDate }` for `request`.
 
 ~~~js
-import { dexcomDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { dexcomDevice } from 'health-codec/api/sources/dexcom';
+import { createDexcomDataClient } from 'health-codec/cloud/dexcom';
+
+const client = createDexcomDataClient(clientOptions);
+const sensor = dexcomDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getGlucose(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `dexcomDevice` |
+| --- | --- |
+| Read once | `getGlucose(request)`, `getEvents(request)`, `getDevices()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `egvs`, `events`, `calibrations`, `alerts`, `devices`, `dataRange` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `dexcom`. [Full guide](../../../DEXCOM.md). [Machine-readable routes](integration.json).
+Integration ID: `dexcom`. [Full guide](../../../docs/home-health/DEXCOM.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [dexcom-node.d.ts](cloud/dexcom-node.d.ts), [dexcom-node.mjs](cloud/dexcom-node.mjs), [dexcom.ts](cloud/dexcom.ts), [expected-dexcom.ts](cloud/expected-dexcom.ts), [device.ts](device.ts) | `health-codec/cloud/dexcom` |
 
-Common handles: [dexcomDevice](device.ts) (`health-codec/api/sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [dexcomDevice](device.ts) (`health-codec/api/sources/dexcom`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
@@ -30,7 +76,7 @@ Imports remain inert. Real account access, hardware support and validation limit
 
 ## Dexcom v3
 
-Independent `health-codec/cloud/dexcom` acquisition client and optional scheduled cloud provider. No dependency on device-decoder, a Dexcom SDK, Share/Follow login packages or a cloud broker. Six data GETs, confidential OAuth and an optional built-in Node TLS 1.3 transport are implemented. [Machine-readable audit](../../../dexcom-coverage.json): eight method/path operations, nine logical operations including the two token grants, 21 schemas and 128 property entries. Reviewed 2026-10-21.
+Independent `health-codec/cloud/dexcom` acquisition client and optional scheduled cloud provider. No dependency on device-decoder, a Dexcom SDK, Share/Follow login packages or a cloud broker. Six data GETs, confidential OAuth and an optional built-in Node TLS 1.3 transport are implemented. [Machine-readable audit](../../../evidence/coverage/dexcom-coverage.json): eight method/path operations, nine logical operations including the two token grants, 21 schemas and 128 property entries. Reviewed 2026-10-21.
 
 ## Access and setup
 

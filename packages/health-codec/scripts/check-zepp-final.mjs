@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { assertPriorityReached } from './assert-priority-reached.mjs';
 const root = new URL('../../../', import.meta.url), read = async p => JSON.parse(await readFile(new URL(p, root), 'utf8'));
-const a = await read('packages/health-codec/zepp-final-audit.json'), previous = await read(a.previous), source = await read('packages/health-codec/src/integrations/zepp/final-source.json');
+const a = await read('packages/health-codec/evidence/audits/zepp-final-audit.json'), previous = await read(a.previous), source = await read('packages/health-codec/src/integrations/zepp/final-source.json');
 assert.equal(a.status, 'partial_gated');assert.equal(a.completedSteps, 3);assert.equal(a.totalSteps, 3);assert.equal(a.selectedBaselineComplete, true);assert.ok(a.increments.every(i => i.status === 'implemented'));assert.deepEqual(a.source, source);assert.ok(a.remaining.length >= 6);
 for (const [p, digest] of Object.entries({ ...a.runtimeContractHashes, ...a.sourceManifestHashes })) assert.equal(createHash('sha256').update(await readFile(new URL(p, root))).digest('hex'), digest, p);
 for (const [p, digest] of Object.entries(previous.runtimeContractHashes)) assert.equal(a.runtimeContractHashes[p], digest, 'Do not reuse browser/bundle proof after changing the adapter runtime: ' + p);
@@ -21,5 +21,5 @@ for (const name of ['health-codec-integration-backlog', 'device-coverage-invento
 const backlog = await read('docs/health-codec-integration-backlog.json');assertPriorityReached(backlog.priority_plan, 10);
 const target = backlog.priority_plan.priorities.find(p => p.number === 10).targets.find(t => t.id === 'zepp-depth');assert.equal(target.status, 'partial_gated');assert.equal(target.work_ref, 'zepp_final_work');assert.ok(target.increments.every(i => i.status === 'implemented'));assert.deepEqual(target.model_groups, a.modelGroups);
 const core = await read('packages/health-codec/package.json'), zepp = await read('packages/health-codec-zepp/package.json');
-assert.ok(core.files.includes('zepp-final-audit.json'));assert.deepEqual(core.dependencies ?? {}, {});assert.deepEqual(core.optionalDependencies ?? {}, {});assert.deepEqual(zepp.dependencies ?? {}, {});assert.deepEqual(zepp.optionalDependencies ?? {}, {});for (const p of ['health-codec', 'google-auth-library']) assert.equal(zepp.peerDependenciesMeta[p].optional, true);
+assert.ok(core.files.includes('evidence/audits/zepp-final-audit.json'));assert.deepEqual(core.dependencies ?? {}, {});assert.deepEqual(core.optionalDependencies ?? {}, {});assert.deepEqual(zepp.dependencies ?? {}, {});assert.deepEqual(zepp.optionalDependencies ?? {}, {});for (const p of ['health-codec', 'google-auth-library']) assert.equal(zepp.peerDependenciesMeta[p].optional, true);
 console.log(JSON.stringify({ priority: 10, target: 'zepp-depth', selectedReview: '3/3', overall: a.status, checks: v.totalTests, simulatorOpened: false, physicalWatch: false, next: backlog.priority_plan.active_target }));

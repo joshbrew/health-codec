@@ -3,7 +3,7 @@
   "id": "arrus",
   "name": "ARRUS ultrasound RF/IQ host-output bridge",
   "kind": "integration",
-  "guide": "../../../ARRUS.md",
+  "guide": "../../../docs/imaging/ARRUS.md",
   "routes": [
     {
       "kind": "codec",
@@ -48,12 +48,16 @@
     {
       "name": "arrusDevice",
       "source": "device.ts",
-      "import": "health-codec/clinical/arrus"
+      "import": "health-codec/clinical/arrus",
+      "example": {"args": ["options"], "start": "setup", "read": "getImaging()"},
+      "usage": {"streams":["imaging"],"api":["connection"]}
     },
     {
       "name": "arrusDevice",
       "source": "../../../../health-codec-node/src/integrations/arrus/client.mjs",
-      "import": "health-codec-node/arrus"
+      "import": "health-codec-node/arrus",
+      "example": {"start": "setup", "fields": ["endpoint"], "inputType": "ArrusConnectOptions", "read": "getImaging()"},
+      "usage": {"streams":["imaging"],"api":["connection"]}
     }
   ]
 }

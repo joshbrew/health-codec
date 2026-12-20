@@ -3,7 +3,7 @@
   "id": "ironbci",
   "name": "IronBCI32",
   "kind": "integration",
-  "guide": "../../../SERIAL-EEG-PROFILES.md",
+  "guide": "../../../docs/eeg/SERIAL-EEG-PROFILES.md",
   "routes": [
     {
       "kind": "native",
@@ -31,7 +31,9 @@
     {
       "name": "brainFlowProfileDevice",
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
-      "import": "health-codec-node/profiles"
+      "import": "health-codec-node/profiles",
+      "example": {"args": ["'ironbci-32'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getEeg()"},
+      "usage": {"reads":["getEeg()","getEmg()","getEcg()"],"streams":["eeg","emg","ecg"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     }
   ]
 }

@@ -3,7 +3,7 @@
   "id": "openlifu",
   "name": "Openwater Open-LIFU UART,read-only serial/common and native exports",
   "kind": "integration",
-  "guide": "../../../OPENLIFU-AUDIT.md",
+  "guide": "../../../docs/imaging/OPENLIFU-AUDIT.md",
   "routes": [
     {
       "kind": "codec",
@@ -61,12 +61,16 @@
     {
       "name": "openLifuDevice",
       "source": "device.ts",
-      "import": "health-codec/local/openlifu"
+      "import": "health-codec/local/openlifu",
+      "example": {"args": ["input", "mapping"], "start": "{}"},
+      "usage": {"inputs":{"input":"{ source, component }","mapping":"OpenLifuMapping"},"streams":"selected","api":["connection","stats"],"connection":["read","query","stats","close"],"reads":"selected"}
     },
     {
       "name": "openLifuExportDevice",
       "source": "export-device.ts",
-      "import": "health-codec/files/openlifu"
+      "import": "health-codec/files/openlifu",
+      "example": {"args": ["kind"], "start": "setup", "fields": ["text"], "read": "getProfile()"},
+      "usage": {"streams":["profile"],"api":["connection","stats"],"connection":["read","close"]}
     }
   ]
 }

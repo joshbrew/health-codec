@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-23",
+  "guide": "docs/imaging/ISMRMRD-HDF5.md",
+  "entrypoints": [
+    "health-codec/files/ismrmrd-hdf5",
+    "health-codec-node/ismrmrd/hdf5"
+  ],
+  "format": "Established ISMRMRD HDF5 containers;not binary protocol captures or newer Yardl MRD",
+  "backend": {
+    "runtime": "Explicit existing Python>=3.11",
+    "testedPython": "3.11.0",
+    "testedH5py": "3.15.1",
+    "testedHdf5": "1.14.6",
+    "testedHost": "Windows",
+    "implementation": "Owned process,isolated interpreter,direct HDF5 C calls through its bundled library;no ismrmrd package",
+    "automaticInstall": false,
+    "browserNative": false,
+    "otherPlatformsAccepted": false
+  },
+  "datasets": {
+    "acquisitions": "rank1 compound head340 + float32 VLEN trajectory + float32 VLEN interleaved complex data",
+    "waveforms": "rank1 compound head40 + uint32 VLEN data",
+    "images": "rank1 typed header/attribute arrays and rank5 records/channels/z/y/x data;all8 native datatypes",
+    "arrays": "Additional supported real/complex datasets,one leading record index,no inferred axis convention",
+    "text": "VLEN ASCII/UTF8 or bounded fixed strings at xml/config/config_file;raw bytes,not command execution"
+  },
+  "headerOnly": [
+    "readAcquisitionHeader",
+    "readWaveformHeader",
+    "readImageHeader"
+  ],
+  "functions": [
+    "openIsmrmrdHdf5File",
+    "ismrmrdHdf5Device",
+    "decodeIsmrmrdHdf5Record",
+    "ismrmrdHdf5Values",
+    "ismrmrdHdf5Trajectory",
+    "ismrmrdHdf5Text"
+  ],
+  "representation": "HDF5 decoded logical named-field/sample values converted to canonical LE buffers;not compressed file bytes or unchanged native wire headers;response padding zero;uint64 values exact bigint",
+  "common": {
+    "getter": "getImaging",
+    "stream": "imaging",
+    "native": ".api.connection()",
+    "familySelection": "explicit acquisition/waveform/image/array/text;no cross-dataset timestamp/order merge",
+    "prefetch": false
+  },
+  "limits": {
+    "maxReadBytes": {
+      "default": 8388608,
+      "max": 67108864
+    },
+    "maxMetadataBytes": {
+      "default": 1048576,
+      "max": 16777216,
+      "vlenTerminatorExtraBytes": 1
+    },
+    "maxChunkBytes": {
+      "default": 16777216,
+      "max": 67108864
+    },
+    "maxEntries": {
+      "default": 256,
+      "max": 4096,
+      "scope": "total visited catalog names"
+    },
+    "maxDimensions": {
+      "default": 16,
+      "max": 32
+    },
+    "maxFileBytes": {
+      "default": 34359738368,
+      "max": 1099511627776
+    },
+    "timeoutMs": {
+      "default": 30000,
+      "max": 120000
+    },
+    "readTimeoutMs": {
+      "default": "timeoutMs",
+      "max": 120000,
+      "deliveryElapsedTimeCheck": true
+    },
+    "catalogJsonBytes": 1048576,
+    "pendingRequests": 1,
+    "wholeProcessMemoryHardLimit": false
+  },
+  "allocation": {
+    "fixedHeaderProjectionFirst": true,
+    "nativeVlenAllocatorBudget": true,
+    "actualLengthEquality": true,
+    "partialFailureFreeTrackedAllocations": true,
+    "chunkReadBudget": true,
+    "nativeStats": [
+      "peakVlenBytes",
+      "deniedVlenAllocations"
+    ],
+    "perSampleJsonOrPythonLoops": false,
+    "base64Data": false,
+    "numericalThreadPools": 1
+  },
+  "storagePolicy": {
+    "dynamicPlugins": false,
+    "softExternalLinks": false,
+    "externalRawStorage": false,
+    "virtualDatasets": false,
+    "builtinFilterIds": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "fileMutationOrSwmr": false
+  },
+  "sourceAudit": {
+    "pins": {
+      "legacy": "98dfbbf43e6d8d9d689effc54a451690e1d832b9",
+      "python": "e09d2e1285affa948f826a63caccdad86232c52b",
+      "current": "5ca61525e776a2b374c0350ac4a5f2fd46ccb827"
+    },
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/include/ismrmrd/ismrmrd.h",
+        "sha256": "58093fa39dd5133aa1d0367c78b9bb0a35b10ecbda52b8b77bc6be7d02f1ae7b",
+        "bytes": 40399
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/include/ismrmrd/waveform.h",
+        "sha256": "7ad216f0cc10d2fc706dcbc70ca11755cdd44b06db15f410857b0c6fa432e0e1",
+        "bytes": 4385
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/schema/ismrmrd.xsd",
+        "sha256": "4959ef96d60d674ccc53e39a795b0422c2ac1ea646a96460d83f8639fe6c9366",
+        "bytes": 17972
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/CMakeLists.txt",
+        "sha256": "b2401ba8ce142016dbc43ff08f69607219798d7322a319600c6ead51ab7ef4ef",
+        "bytes": 14181
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd/98dfbbf43e6d8d9d689effc54a451690e1d832b9/libsrc/dataset.c",
+        "snapshotFile": "dataset.c",
+        "sha256": "2bebf9c822c5fcf4d727eedab94e04c3b494e55bd427f2cfb82c2e9176fec39e",
+        "bytes": 56579
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ismrmrd/ismrmrd-python/e09d2e1285affa948f826a63caccdad86232c52b/ismrmrd/hdf5.py",
+        "snapshotFile": "hdf5.py",
+        "sha256": "dc1dcce4701e04e241ff1ccfb0fa163500f387ed7fe473860d480844f0b7046b",
+        "bytes": 15009
+      },
+      {
+        "url": "https://support.hdfgroup.org/documentation/hdf5/latest/group___d_x_p_l.html",
+        "snapshotFile": "hdf5-dxpl.html",
+        "sha256": "6d04e10ffd2883bae069dbb0efa9db8044f95fd33c1305b697222341c0b0d40b",
+        "bytes": 160086
+      },
+      {
+        "url": "https://support.hdfgroup.org/documentation/hdf5/latest/group___h5_p_l.html",
+        "snapshotFile": "hdf5-plugins.html",
+        "sha256": "9ffb48e47498b3998d0f4097d2c542b47064f0164332f534801093f89630235a",
+        "bytes": 32001
+      }
+    ],
+    "h5wasmAudit": {
+      "package": "h5wasm",
+      "version": "0.10.3",
+      "path": "src/hdf5_util.cc",
+      "sha256": "2768a3d5a23b6c9062a8f98dff467d75a9d581407f056b9fe9dd5b6d11ea311f",
+      "finding": "Dataset reads use H5P_DEFAULT,not an exposed custom VLEN allocation transfer manager;not used by this container route"
+    },
+    "notes": [
+      "Independent native layouts and bridge;no old decoder/Fitbit/ismrmrd runtime dependency",
+      "HDF5 named member conversion handles file offsets/endian;C struct padding is not logical storage data",
+      "Header-only reads avoid VLEN loading;actual payload lengths checked under callback allocation limits",
+      "Metadata and chunk budgets are separate from process-wide memory;not an untrusted-file or clinical certification",
+      "Native HDF5 library must be uniquely bundled with selected h5py;not guessed through PATH",
+      "No XML schema interpretation or source identity/clinical calibration inferred"
+    ]
+  },
+  "validation": {
+    "syntheticContainers": 14,
+    "independentWireOraclePackets": 98,
+    "coreChecks": 9,
+    "nodeChecks": 15,
+    "actualHdf5": true,
+    "actualNativeAllocationRefusals": true,
+    "strictPublicTypes": "passed",
+    "physicalScanner": false,
+    "producerFiles": false,
+    "realPatientData": false,
+    "focusedTotalChecks": 73,
+    "affectedChecks": 49,
+    "nativePlatformsAccepted": [
+      "Windows/Python3.11.0/h5py3.15.1/HDF5-1.14.6 synthetic files"
+    ],
+    "sourceAndIconDigests": "passed",
+    "guideAndCatalogPointers": "passed",
+    "packageArtifactCredentialAndPythonCacheChecks": "passed",
+    "isolatedOfflineInstall": {
+      "imports": 124,
+      "installedPackages": 3,
+      "optionalBackends": 0,
+      "httpHosts": 2,
+      "isolatedNativeDrivers": 2,
+      "explicitMissingBackendChecks": 6,
+      "niftiFileWorkers": 2,
+      "ismrmrdFileWorkers": 1,
+      "ismrmrdTcpWorkers": 1,
+      "explicitHdf5RuntimeGate": true,
+      "hdf5NativeContainers": 1,
+      "implicitDownloads": 0,
+      "evidence": ".temp/ismrmrd-hdf5-isolated-install.txt"
+    }
+  },
+  "implementationFiles": [
+    {
+      "path": "src/integrations/ismrmrd/hdf5-types.ts",
+      "sha256": "7f0e24111110bc0609268d5bb3e5ebb794d94fe0e14895186ad8a557f779561c"
+    },
+    {
+      "path": "src/integrations/ismrmrd/hdf5-model.ts",
+      "sha256": "cf08e3b12ea79c06853cf454e7f807e61f86df0123176d6c281c461c438da0cd"
+    },
+    {
+      "path": "src/integrations/ismrmrd/hdf5-device.ts",
+      "sha256": "f6a0665d146abca317e50778b6a2fc7cf025236f0826e92b0892a803450580ff"
+    },
+    {
+      "path": "src/files/ismrmrd-hdf5.ts",
+      "sha256": "ae5e1cd83b05886bcd12d86906a4d08df01504f349ff930bfa25ce960480392e"
+    },
+    {
+      "path": "src/integrations/ismrmrd/codec.ts",
+      "sha256": "fa863f900b944ccfcdf09791c7f21a35399c53fa1da76e3d99558b6150c39bee"
+    },
+    {
+      "path": "../health-codec-node/src/ismrmrd-hdf5.mjs",
+      "sha256": "9712fdfb5d2899e32a35d40e3d37fe6c217410a2fcdb66de836a0ebd6f551b9c"
+    },
+    {
+      "path": "../health-codec-node/src/ismrmrd-hdf5.d.ts",
+      "sha256": "d2f2dad320db91a89c7cca02db2cd22659a3f0c4cc2793508769884e5b1e3d98"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/ismrmrd/hdf5-client.mjs",
+      "sha256": "2a6db1cd40843eaa10c13c1c8854815922bba1656903656c612f7164f40392b7"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/ismrmrd/hdf5-device.mjs",
+      "sha256": "ec7545619f6b33365d94f4be0c8cdbb3590b39f1db7432793230d37752f0518e"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/ismrmrd/hdf5_bridge.py",
+      "sha256": "26daf42f0a7a5be03b35f488203bd6e6d4b7cec45dd9627d784ca0e5984cf98b"
+    },
+    {
+      "path": "../health-codec-node/examples/ismrmrd-hdf5-read.mjs",
+      "sha256": "3c1bee9679c6b81d8c396127c1678db5d8810ce74835c5eea06679bebcf42711"
+    }
+  ],
+  "remaining": [
+    "Browser-native backend exposing bounded VLEN allocation control",
+    "Linux/macOS/system-linked native ABI discovery and acceptance",
+    "Real scanner/vendor-exported containers,custom storage profiles and physical/clinical calibration",
+    "Live SWMR changes,writing,reconstruction and vendor control"
+  ],
+  "relatedXmlEvidence": "evidence/coverage/ismrmrd-xml-coverage.json",
+  "relatedMrdEvidence": "evidence/coverage/mrd-coverage.json"
+}

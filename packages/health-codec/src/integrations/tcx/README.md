@@ -2,21 +2,76 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#streams-and-recordings) · [Guide](../../../TCX.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#streams-and-recordings) · [Guide](../../../docs/files/TCX.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Canonical TCXv2 recording file and finite device replay**
 
 Typed raw XML/activity/HR/cadence/power and EOF checks. Actual vendor export acceptance remains per producer.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
 ~~~js
-import { tcxDevice } from "health-codec/files/tcx"
+import { createHealthApi } from 'health-codec/api';
+import { tcxDevice } from 'health-codec/files/tcx';
+
+const sensor = tcxDevice();
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', xml);
+
+  const result = await device.getActivity();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `tcxDevice` |
+| --- | --- |
+| Read once | `getActivity()`, `getHeartRate()`, `getCadence()`, `getSpeed()`, `getPower()` |
+| Stream names | `activity`, `heartRate`, `cadence`, `speed`, `power` |
+| `device.api` | `readTcx`, `readXml` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('activity', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[integration.json](integration.json) owns route pointers. [Common/native I/O and limits](../../../TCX.md). [Primary schema and fixture evidence](source.json).
+[integration.json](integration.json) owns route pointers. [Common/native I/O and limits](../../../docs/files/TCX.md). [Primary schema and fixture evidence](source.json).
 
 `tcxDevice` and `readTcx` import independently from `health-codec/files/tcx`. The common handle reuses the existing `files/health-xml.ts` reader; streams replay to finite EOF, getters return the first matching record, and exact raw point/metadata XML remains available. No second TCX schema/format,full XSD validator or proprietary Xiaomi archive decoder is introduced.
 
@@ -24,7 +79,7 @@ import { tcxDevice } from "health-codec/files/tcx"
 
 ## TCXv2 file replay
 
-`health-codec/files/tcx` exports the existing canonical `readTcx` parser and `tcxDevice`, a finite common handle. The owned [route metadata](../../../src/integrations/tcx/integration.json) points to the same parser used by `health-codec/files/health-xml` and the existing recording worker. This entry adds no second XML/record format, DOM, SDK, network fetch or worker download.
+`health-codec/files/tcx` exports the existing canonical `readTcx` parser and `tcxDevice`, a finite common handle. The owned [route metadata](integration.json) points to the same parser used by `health-codec/files/health-xml` and the existing recording worker. This entry adds no second XML/record format, DOM, SDK, network fetch or worker download.
 
 ```js
 import { createHealthApi } from 'health-codec/api';
@@ -64,8 +119,8 @@ Native `.api.readTcx(input,options)` and `.api.readXml(input,options)` remain av
 
 Default common limits:64MiB input,1MiB token,depth64,256attributes,2million events,256KiB per selected subtree and8192nodes per subtree. They can be explicitly changed within finite checked bounds. UTF-8 text is supported;element/attribute names use the existing engine's ASCII XML-name subset. DTD execution is not a device option; external entity/schema references are never fetched. XML errors are sanitized to code/offset. Parsing is linear in input/events plus bounded subtree work; no global route/history index is retained.
 
-For threaded imports, existing `readRecordingInWorker(file,{format:'tcx',batchSize,onBatch,workerFactory})` from `health-codec/files/recording-worker` uses the same parser and acknowledges each bounded batch before granting more work. Supply the existing packaged worker or your own worker factory; no worker/backend starts from a TCX import. See [recording workers](../../../FILES.md). The isolated TCX entry itself does not load the multi-format worker bundle. A host HTTP/socket server may register the same common handle with its own authentication and pinned file selection.
+For threaded imports, existing `readRecordingInWorker(file,{format:'tcx',batchSize,onBatch,workerFactory})` from `health-codec/files/recording-worker` uses the same parser and acknowledges each bounded batch before granting more work. Supply the existing packaged worker or your own worker factory; no worker/backend starts from a TCX import. See [recording workers](../../../docs/files/FILES.md). The isolated TCX entry itself does not load the multi-format worker bundle. A host HTTP/socket server may register the same common handle with its own authentication and pinned file selection.
 
 The synthetic reference combines activity and course tracks,missing sensors,zero position/cadence/speed/power,an explicit offset and an unknown extension. It passes independent validation against Garmin's [TCXv2](https://www8.garmin.com/xmlschemas/TrainingCenterDatabasev2.xsd) and [ActivityExtension/v2](https://www8.garmin.com/xmlschemas/ActivityExtensionv2.xsd) schemas. This does not turn the runtime projection into a full validator: for example,the native reader retains supplied numeric zero HR even though the XSD requires positive HR. Tests distinguish that preservation from XSD validity. No schemas or XML validation backend are bundled.
 
-Xiaomi's [S5 46mm support page](https://www.mi.com/global/support/faq/details/KA-703529/) names TCX for My route export. A named route file is not a complete Mi Fitness account-health archive; actual Xiaomi capture/model/firmware/format acceptance remains untested. [Xiaomi model/access matrix](../../../XIAOMI-FINAL.md), [primary source evidence](../../../src/integrations/tcx/source.json).
+Xiaomi's [S5 46mm support page](https://www.mi.com/global/support/faq/details/KA-703529/) names TCX for My route export. A named route file is not a complete Mi Fitness account-health archive; actual Xiaomi capture/model/firmware/format acceptance remains untested. [Xiaomi model/access matrix](../../../docs/wearables/XIAOMI-FINAL.md), [primary source evidence](source.json).

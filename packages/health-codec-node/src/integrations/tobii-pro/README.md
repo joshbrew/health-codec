@@ -1,6 +1,6 @@
 # Optional Tobii Pro SDK helper
 
-Public entry:`health-codec-node/tobii-pro`. [Core guide](../../../../health-codec/TOBII-PRO.md).
+Public entry:`health-codec-node/tobii-pro`. [Core guide](../../../../health-codec/docs/motion/TOBII-PRO.md).
 
 `client.mjs` pins the executable,serial,address,source,streams and limits before starting the existing bounded canonical-wire process transport. `bridge.py` imports host-installed tobii-research2.1.0 only on explicit startup,owns exact callback subscriptions and native cleanup,and preserves SDK dictionary data/int64/nonfinite/image bytes. A raw command-reader thread avoids buffered-stdin finalization deadlock on idle expiry. No vendor binary,Python runtime,radio decoder or alternate wire format is shipped.
 

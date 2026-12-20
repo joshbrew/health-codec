@@ -14,7 +14,7 @@ if (process.argv.includes('--tests') || process.argv.includes('--final-tests')) 
   if (evidence) await writeFile(evidence, JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify(result));
 } else {
-  const a = JSON.parse(await readFile(new URL('packages/health-codec/haptx-audit.json', root), 'utf8'));
+  const a = JSON.parse(await readFile(new URL('packages/health-codec/evidence/audits/haptx-audit.json', root), 'utf8'));
   assert.equal(a.completedSteps, 4);
   assert.equal(a.activeStep, null);
   assert.equal(a.deviceBaselineComplete, true);

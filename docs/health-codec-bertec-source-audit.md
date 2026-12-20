@@ -5,12 +5,12 @@ Active target is now AMTI. This expands
 the existing SDK2.57 route; it does not replace or rename it. The numbered queue
 is authoritative. Physical acceptance remains priority1,last.
 
-Current [control workflow and native I/O](../packages/health-codec/BERTEC-CONTROLS.md)
-and [selected implementation evidence](../packages/health-codec/bertec-controls-audit.json)
+Current [control workflow and native I/O](../packages/health-codec/docs/motion/BERTEC-CONTROLS.md)
+and [selected implementation evidence](../packages/health-codec/evidence/audits/bertec-controls-audit.json)
 record nine selected native SYNC modes,five AUX modes,startup-only filters,
 four readonly diagnostics,pre/post batch drift checks and actual process-exit
-cleanup. The [final audit](../packages/health-codec/BERTEC-AUDIT.md) and
-[final evidence](../packages/health-codec/bertec-final-audit.json) add complete
+cleanup. The [final audit](../packages/health-codec/docs/motion/BERTEC-AUDIT.md) and
+[final evidence](../packages/health-codec/evidence/audits/bertec-final-audit.json) add complete
 metadata/range checks,the actual-exit server cleanup owner,failed-launch lease
 fences and4096 structural batches.42 focused tests plus5 shared-process
 regressions,strict core/Node hints,actual browser codec/HTTP/native-value/
@@ -18,8 +18,8 @@ denied-command and isolated package checks pass. Further generator/layout/
 calibration/log/server-budget work remains separately named;physical acceptance
 stays priority1,last.
 
-Existing implementation: [usage and native I/O](../packages/health-codec/BERTEC.md),
-[pinned source audit](../packages/health-codec/bertec-coverage.json),
+Existing implementation: [usage and native I/O](../packages/health-codec/docs/motion/BERTEC.md),
+[pinned source audit](../packages/health-codec/evidence/coverage/bertec-coverage.json),
 [core types](../packages/health-codec/src/integrations/bertec/types.ts),
 [optional native owner](../packages/health-codec-node/src/integrations/bertec/bridge.py).
 

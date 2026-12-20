@@ -3,7 +3,7 @@
   "id": "health-connect",
   "name": "Android Health Connect",
   "kind": "integration",
-  "guide": "../../../HEALTH-HISTORY.md",
+  "guide": "../../../docs/health-services/HEALTH-HISTORY.md",
   "routes": [
     {
       "kind": "native",
@@ -24,7 +24,9 @@
     {
       "name": "nativeHealthDevice",
       "source": "../../api/native-health.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/native-health",
+      "example": {"args": ["client"], "start": "{ metrics: ['sleep'] }", "read": "getSleep(request)"},
+      "usage": {"query":"{ fromTimeMs, toTimeMs }","reads":["getSleep(request)","getHeartRate(request)","getHrv(request)","getSteps(request)","getWeight(request)","getOxygenSaturation(request)","getRespiration(request)","getGlucose(request)","getHydration(request)","getNutrition(request)","getBloodPressure(request)","getTemperature(request)","getBodyComposition(request)","getActivity(request)","getPower(request)","getSpeed(request)","getCadence(request)"],"api":["close","availability","readAccess","requestReadAccess","historyPage","changesPage","history","changes"]}
     }
   ]
 }

@@ -29,7 +29,7 @@ const board = (selection, c, opts = {}) =>
 test("SDK source facts and native IDs match pinned public source without an SDK import", async () => {
   const audit = JSON.parse(
     await readFile(
-      new URL("../brainaccess-sdk-source-audit.json", import.meta.url),
+      new URL("../evidence/audits/brainaccess-sdk-source-audit.json", import.meta.url),
       "utf8",
     ),
   );

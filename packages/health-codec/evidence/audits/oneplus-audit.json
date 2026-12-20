@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "priority": 10,
+  "candidate": "oneplus",
+  "status": "partial_gated",
+  "selectedBaselineComplete": true,
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "scope": "Priority10 / OnePlus selected public software/source review3/3 complete;overall partial/gated. New isolated health-codec/local/oneplus exports oneplusHealthDevice over the existing canonical source-profile/Health Connect client. Exact observed publisher IDs/native mappings required;only configured keys create typed common getters. Native pages,zero/repeated times,source metadata/offsets,RMSSD versus SDNN,scalar versus skin-delta temperatures,exercise/energy distinctions and scoped version2 history/change cursors remain exact. No inferred Apple profile,publisher IDs,raw optical or new vendor format. Selected Watch2/2R/3/3-43mm/4 Wear OS models use the existing isolated wearDevice/companion/SensorManager route;existing API36/target36 permission handling,HandlerThread callbacks and bounded queue reviewed without changing/rebuilding native backend. Real module-worker and offline core-only proof exercise exact Wear bigint ticks,zero/accuracy/drop counters,awaited callback demand and single owned stop/report. Watch Lite separately documents Health Connect/Strava and iOS14+pairing;that does not imply Apple Health or Wear companion access. Legacy OnePlus Health/RTOS/Band/OEM models,region-dependent ECG,private radio/waveforms,direct cloud and archive schema remain explicit. Documented user-enabled Strava transfer points to the existing independent adapter.26 focused checks pass (12 new+14 affected),strict profile/Wear editor hints and core build pass;authenticated worker HTTP preserves scoped native RMSSD/skin arrays and clean close. History42823bytes/four modules;existing Wear11842bytes/three modules,no other profile,cloud,native backend or Capacitor runtime forced. Advance to OPPO;actual phone/watch/account/firmware/region/paired acceptance remains priority1,last.",
+  "increments": [
+    {
+      "id": "oneplus-observed-store",
+      "name": "Observed Health Connect common profile and concrete native I/O",
+      "status": "implemented"
+    },
+    {
+      "id": "oneplus-existing-wear",
+      "name": "Existing isolated Wear route,model permissions and awaited callback workflow",
+      "status": "implemented"
+    },
+    {
+      "id": "oneplus-source-closeout",
+      "name": "Model/region/cloud/export/private-sensor and modularity closeout",
+      "status": "implemented"
+    }
+  ],
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "oneplus",
+    "scope": "Selected public software/source review:observed OHealth Health Connect profile,existing isolated Wear companion route,and explicit model/region/cloud/export/private-sensor boundaries. No real OnePlus hardware/account acceptance.",
+    "sources": [
+      {
+        "role": "Watch2 Wear OS4+RTOS and third-party Wear apps",
+        "url": "https://www.oneplus.com/us/oneplus-watch-2/specs"
+      },
+      {
+        "role": "Watch2 OHealth Health Connect sharing",
+        "url": "https://www.oneplus.com/mt/oneplus-watch-2/specs"
+      },
+      {
+        "role": "Watch2R Health Connect and user-enabled Strava4.23.8+;model sensor list",
+        "url": "https://www.oneplus.com/us/oneplus-watch-2r/specs"
+      },
+      {
+        "role": "Watch2R OHealth/Android/GMS requirements and seven-day standalone display note;not an API retention guarantee",
+        "url": "https://www.oneplus.com/us/oneplus-watch-2r"
+      },
+      {
+        "role": "Watch3 OHealth Health Connect/Strava,Wear OS+RTOS and listed sensors;not public raw optical API",
+        "url": "https://www.oneplus.com/us/oneplus-watch-3/specs"
+      },
+      {
+        "role": "Watch3 43mm OHealth4.20.23+ Health Connect and Android9+/GMS23.45.23+;no iOS/Go",
+        "url": "https://www.oneplus.com/us/oneplus-watch-3-43mm"
+      },
+      {
+        "role": "Watch3 43mm sensor/features differ from larger Watch3;do not inherit ECG/temperature claims",
+        "url": "https://www.oneplus.com/us/oneplus-watch-3-43mm/specs"
+      },
+      {
+        "role": "Watch4 Wear OS6.0/OxygenOSWatch8,actual model sensor/region notes",
+        "url": "https://www.oneplus.com/mm/oneplus-watch-4/specs"
+      },
+      {
+        "role": "Watch4 OHealth pairing,Android9+/GMS23.45.23+,no iOS/Go,distinct Smart/Power Saver modes",
+        "url": "https://www.oneplus.com/global/oneplus-watch-4"
+      },
+      {
+        "role": "Watch Lite explicitly documents Health Connect/Strava and Android9+/iOS14+pairing;pairing does not establish Apple Health sharing",
+        "url": "https://www.oneplus.com/ee/oneplus-watch-lite"
+      },
+      {
+        "role": "Watch Lite OxygenOSWatch7.1/MCU model differs from Wear OS watches;advertised Bluetooth profiles are not acquisition wire contracts",
+        "url": "https://www.oneplus.com/sg/oneplus-watch-lite/specs"
+      },
+      {
+        "role": "Original Watch uses OnePlus Health app,not automatically current OHealth model coverage",
+        "url": "https://www.oneplus.com/ca_en/oneplus-watch"
+      },
+      {
+        "role": "Vendor's model/region-dependent ECG/Health Check-In activation matrix;feature availability is not a raw API contract",
+        "url": "https://www.oneplus.com/eg/oneplus-watch-3-key-features-available-time"
+      },
+      {
+        "role": "Official OnePlus product manager on OHealth migration to Health Connect;historical Google Fit flow is not a new integration target",
+        "url": "https://community.oneplus.com/thread/1595284620985761795"
+      },
+      {
+        "role": "Official OnePlus launch AMA identifies original watch RTOS;do not inherit Wear OS companion compatibility",
+        "url": "https://community.oneplus.com/thread/1403926"
+      },
+      {
+        "role": "Current Wear permissions across API/target36 and legacy BODY_SENSORS;existing native backend already selects the actual permission",
+        "url": "https://developer.android.com/health-and-fitness/health-services/permissions"
+      },
+      {
+        "role": "Canonical Health Connect native record types and explicit permissions;not a OnePlus sync matrix",
+        "url": "https://developer.android.com/health-and-fitness/health-connect/data-types"
+      }
+    ],
+    "boundaries": [
+      {
+        "id": "observed-health-connect",
+        "status": "implemented",
+        "scope": "Explicit native publisher/type profile,typed conditional getters,canonical scoped pages/full API;only actually present authorized records,no guessed publisher or exact all-model sync matrix."
+      },
+      {
+        "id": "existing-wear-route",
+        "status": "implemented",
+        "scope": "Existing foreground Wear/SensorManager common handle,explicit selected node and discovered supported/granted streams. API36/target36 permission logic already present. No new vendor backend or physical acceptance."
+      },
+      {
+        "id": "indirect-strava",
+        "status": "implemented",
+        "scope": "Source-documented user-enabled OHealth workout transfer can use existing independent Strava authorization/client/provider. Not all health history,raw waveforms or automatic OnePlus model provenance."
+      },
+      {
+        "id": "model-region-firmware",
+        "status": "partial_gated",
+        "scope": "Watch2/2R/3/3-43mm/4 distinguished from Watch Lite/original RTOS/other models. Sensor/ECG/app/region/firmware/power-mode behavior needs actual acceptance;OHealth branding is not cross-OEM API equivalence."
+      },
+      {
+        "id": "direct-cloud",
+        "status": "access_gated",
+        "scope": "No approved current direct OHealth auth/token/scoped-user/read/refresh/polling contracts established;no scraping or guessed cloud endpoints."
+      },
+      {
+        "id": "private-radio-waveforms",
+        "status": "access_gated",
+        "scope": "No exact-model private BLE/history/raw PPG/RR/ECG/SpO2/temperature API contract established;standard advertised sensor presence is not public acquisition."
+      },
+      {
+        "id": "account-exports",
+        "status": "access_gated",
+        "scope": "No original versioned OHealth account archive/member/field/units/clocks or workout-file export contract established;existing standard file codecs are not advertised as unverified vendor exports."
+      },
+      {
+        "id": "apple-legacy-oem",
+        "status": "partial_gated",
+        "scope": "Selected Wear OS OnePlus models are Android-only;Watch Lite separately supports iOS14+pairing,but no authoritative Apple Health sharing/native type matrix is established. No inferred HealthKit profile. Original OnePlus Health/RTOS,Band/other region/OEM/OPPO models need separate contracts."
+      }
+    ],
+    "modelGroups": [
+      {
+        "id": "watch2-2r",
+        "models": [
+          "Watch 2",
+          "Watch 2R"
+        ],
+        "route": "documented Health Connect plus selected existing Wear companion",
+        "limits": "Actual model/firmware permissions and discovered streams;2R Strava footnote4.23.8+,not a universal OHealth version."
+      },
+      {
+        "id": "watch3-large",
+        "models": [
+          "Watch 3"
+        ],
+        "route": "documented Health Connect plus selected existing Wear companion",
+        "limits": "ECG/vascular/sleep/temperature features are not raw SDK contracts or native store field guarantees;region-dependent features remain separate."
+      },
+      {
+        "id": "watch3-43mm",
+        "models": [
+          "Watch 3 43mm"
+        ],
+        "route": "documented OHealth4.20.23+Health Connect plus selected existing Wear companion",
+        "limits": "Do not inherit large-model sensor list;Android9+/GMS23.45.23+,no iOS/Go."
+      },
+      {
+        "id": "watch4",
+        "models": [
+          "Watch 4"
+        ],
+        "route": "OHealth pairing and Wear OS6.0 candidate;observed store records only",
+        "limits": "Exact regional OHealth sharing/record observation and firmware/permission/capability acceptance;no powersaver/background continuity inferred."
+      },
+      {
+        "id": "watch-lite",
+        "models": [
+          "Watch Lite"
+        ],
+        "route": "Explicitly documented Health Connect/Strava;OxygenOSWatch7.1 model with Android9+/iOS14+pairing",
+        "limits": "No Wear OS companion or Apple Health sharing inferred;exact data/publisher/firmware/region still requires observation."
+      },
+      {
+        "id": "legacy-other",
+        "models": [
+          "Original OnePlus Watch",
+          "OnePlus Band",
+          "other models/regions/OEM partners"
+        ],
+        "route": "separate contracts required",
+        "limits": "No inherited Wear OS/OHealth/Health Connect/Apple compatibility."
+      }
+    ],
+    "claims": {
+      "exactPublisherIdsGuessed": false,
+      "exactSyncMatrixEstablished": false,
+      "physicalOnePlus": false,
+      "nativePhoneStoreCaptured": false,
+      "newRecordFormat": false,
+      "directCloudClient": false,
+      "newBleDecoder": false,
+      "appleSupportInferred": false,
+      "newNativeBackend": false
+    }
+  },
+  "modelGroups": [
+    {
+      "id": "observed-health-connect",
+      "status": "implemented",
+      "scope": "Explicit native publisher/type profile,typed conditional getters,canonical scoped pages/full API;only actually present authorized records,no guessed publisher or exact all-model sync matrix.",
+      "name": "Observed OHealth Health Connect profile",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/ONEPLUS.md",
+        "packages/health-codec/src/integrations/oneplus/source.json"
+      ]
+    },
+    {
+      "id": "existing-wear-route",
+      "status": "implemented",
+      "scope": "Existing foreground Wear/SensorManager common handle,explicit selected node and discovered supported/granted streams. API36/target36 permission logic already present. No new vendor backend or physical acceptance.",
+      "name": "Existing selected Wear companion route",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/ONEPLUS.md",
+        "packages/health-codec/src/integrations/oneplus/source.json"
+      ]
+    },
+    {
+      "id": "indirect-strava",
+      "status": "implemented",
+      "scope": "Source-documented user-enabled OHealth workout transfer can use existing independent Strava authorization/client/provider. Not all health history,raw waveforms or automatic OnePlus model provenance.",
+      "name": "Existing indirect Strava route",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/ONEPLUS.md",
+        "packages/health-codec/src/integrations/oneplus/source.json"
+      ]
+    },
+    {
+      "id": "model-region-firmware",
+      "status": "partial_gated",
+      "scope": "Watch2/2R/3/3-43mm/4 distinguished from Watch Lite/original RTOS/other models. Sensor/ECG/app/region/firmware/power-mode behavior needs actual acceptance;OHealth branding is not cross-OEM API equivalence.",
+      "name": "Actual model/region/firmware acceptance",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/ONEPLUS.md",
+        "packages/health-codec/src/integrations/oneplus/source.json"
+      ]
+    },
+    {
+      "id": "direct-cloud",
+      "status": "access_gated",
+      "scope": "No approved current direct OHealth auth/token/scoped-user/read/refresh/polling contracts established;no scraping or guessed cloud endpoints.",
+      "name": "Approved direct OHealth cloud",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/ONEPLUS.md",
+        "packages/health-codec/src/integrations/oneplus/source.json"
+      ]
+    },
+    {
+      "id": "private-radio-waveforms",
+      "status": "access_gated",
+      "scope": "No exact-model private BLE/history/raw PPG/RR/ECG/SpO2/temperature API contract established;standard advertised sensor presence is not public acquisition.",
+      "name": "Private radio and waveforms",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/ONEPLUS.md",
+        "packages/health-codec/src/integrations/oneplus/source.json"
+      ]
+    },
+    {
+      "id": "account-exports",
+      "status": "access_gated",
+      "scope": "No original versioned OHealth account archive/member/field/units/clocks or workout-file export contract established;existing standard file codecs are not advertised as unverified vendor exports.",
+      "name": "Versioned account/workout exports",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/ONEPLUS.md",
+        "packages/health-codec/src/integrations/oneplus/source.json"
+      ]
+    },
+    {
+      "id": "apple-legacy-oem",
+      "status": "partial_gated",
+      "scope": "Selected Wear OS OnePlus models are Android-only;Watch Lite separately supports iOS14+pairing,but no authoritative Apple Health sharing/native type matrix is established. No inferred HealthKit profile. Original OnePlus Health/RTOS,Band/other region/OEM/OPPO models need separate contracts.",
+      "name": "Lite Apple/legacy/OEM distinctions",
+      "implementation_refs": [
+        "packages/health-codec/docs/wearables/ONEPLUS.md",
+        "packages/health-codec/src/integrations/oneplus/source.json"
+      ]
+    }
+  ],
+  "contract": {
+    "entry": "health-codec/local/oneplus",
+    "factory": "oneplusHealthDevice",
+    "provider": "health-connect",
+    "possibleMappedMetrics": 10,
+    "configuredGettersOnly": true,
+    "observedPublisherRequired": true,
+    "observedRecordTypesRequired": true,
+    "sharedProfileCoordinator": true,
+    "canonicalPagesAndCursors": true,
+    "nativeApi": true,
+    "nativeZeroAndClocks": true,
+    "nativeRmssdAndSkinDeltas": true,
+    "scopeFence": true,
+    "recordBounds": true,
+    "cancellationFence": true,
+    "existingWearRoute": true,
+    "awaitedWearCallbacks": true,
+    "exactWearClock": true,
+    "existingApi36PermissionSelection": true,
+    "watchLiteIosPairingReviewed": true,
+    "newWearWrapper": false,
+    "newRecordFormat": false,
+    "guessedPublisherIds": false,
+    "exactVendorSyncMatrix": false,
+    "appleHealthSharingInferred": false,
+    "privateBleDecoder": false,
+    "directCloudClient": false,
+    "exportSchemaEstablished": false,
+    "allModelsAccepted": false,
+    "nativeBackendRebuilt": false,
+    "physicalValidation": false
+  },
+  "validation": {
+    "newTests": 12,
+    "affectedTests": 14,
+    "totalTests": 26,
+    "failures": 0,
+    "skipped": 0,
+    "strictProfileHints": true,
+    "strictWearCallbackHints": true,
+    "coreBuild": true,
+    "browser": {
+      "observedRecordMapping": true,
+      "configuredGettersOnly": true,
+      "nativePublisherScope": true,
+      "canonicalPage": true,
+      "nativeZeroAndClock": true,
+      "nativeHrvStatistic": true,
+      "typedSkinDeltas": true,
+      "fullNativeApi": true,
+      "noImplicitDataOrPrompt": true,
+      "existingWearRoute": true,
+      "explicitWearCapabilities": true,
+      "exactWearTicks": true,
+      "awaitedCallback": true,
+      "singleOwnedWearStop": true,
+      "cleanDisconnect": true,
+      "physicalOnePlus": false,
+      "nativePhoneStore": false,
+      "pairedWatch": false,
+      "newBackend": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "http": {
+      "authenticatedWorkerHttp": true,
+      "unauthorizedRejected": true,
+      "hostPinnedPublisher": true,
+      "nativeZeroAndClock": true,
+      "nativeHrvStatistic": true,
+      "typedSkinDeltas": true,
+      "cleanClose": true,
+      "physicalOnePlus": false,
+      "nativePhoneStore": false
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "observedRecordMapping": true,
+        "configuredGettersOnly": true,
+        "nativePublisherScope": true,
+        "canonicalPage": true,
+        "nativeZeroAndClock": true,
+        "nativeHrvStatistic": true,
+        "typedSkinDeltas": true,
+        "fullNativeApi": true,
+        "noImplicitDataOrPrompt": true,
+        "existingWearRoute": true,
+        "explicitWearCapabilities": true,
+        "exactWearTicks": true,
+        "awaitedCallback": true,
+        "singleOwnedWearStop": true,
+        "cleanDisconnect": true,
+        "physicalOnePlus": false,
+        "nativePhoneStore": false,
+        "pairedWatch": false,
+        "newBackend": false
+      }
+    },
+    "bundle": {
+      "history": {
+        "bytes": 42823,
+        "modules": [
+          "dist/local/health/index.js",
+          "dist/api/index.js",
+          "dist/api/health-store-profile.js",
+          "dist/local/oneplus.js"
+        ]
+      },
+      "wear": {
+        "bytes": 11842,
+        "modules": [
+          "dist/api/index.js",
+          "dist/api/local.js",
+          "dist/local/wear/device.js"
+        ]
+      },
+      "otherDeviceProfiles": false,
+      "vendorCloud": false,
+      "nativeBackends": false,
+      "capacitorRuntime": false,
+      "newWearWrapper": false
+    },
+    "nativePhoneStoreCaptured": false,
+    "pairedOnePlusWatch": false,
+    "nativeBackendRebuilt": false
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/integrations/oneplus/device.ts": "f6423a9cd6dd5693317a4fc42e4b17af69e8f64e68ef325ba8076fe7f4327c2e",
+    "packages/health-codec/src/integrations/oneplus/types.ts": "a0c8b3563900342f4b0c48de6f9ff74dcaf3346f273978fc0e91658c1eb73f62",
+    "packages/health-codec/src/local/oneplus.ts": "f506d79d48bca44a826fe080d477b5fc9a7f6473b729c61cc3a75441da3b3634"
+  },
+  "reusedRuntimeHashes": {
+    "packages/health-codec/src/api/health-store-profile.ts": "9a2db9326526f8a1aff2183585af7a8b1a89754a09a08197f6caf1b008e65239",
+    "packages/health-codec/src/local/health/client.ts": "cc53a581db6d3e8dbcf5e373cbb23f6117f340fb4629e6c4c969b86b0a848da3",
+    "packages/health-codec/src/integrations/wear-os/device.ts": "f71c9d2b0d528eb6f120819b1423f3d34e6343e83c32507fd4aa45f94d3183c3",
+    "packages/health-codec/src/integrations/wear-os/native/index.ts": "d37001ef0ab681443e106e6862993ff8229fb572509ab603657ae485a88d6bba",
+    "packages/health-codec-wear/core/src/main/java/org/healthcodec/wear/AndroidSensors.kt": "0ecfbc9f2ac2968f6f20382a9d77a18803b7c7eb86351e0d89ae5abea9e9e448",
+    "packages/health-codec-wear/core/src/main/AndroidManifest.xml": "b02502289e0eca0ed8a81929af3b8dfca00dab062e9f68fb0702e5a1138e886b"
+  },
+  "sourceManifestHashes": {
+    "packages/health-codec/src/integrations/oneplus/source.json": "23d19ec38c40c140cff4437616343d74646b3f3df487eb7c4b582fdf6d0f26cf",
+    "packages/health-codec/src/integrations/oneplus/integration.json": "6541bafcc474c26aa15bedf07ba6735620c67478440f348064ab82d0fc206fc3"
+  },
+  "implementationRefs": [
+    "packages/health-codec/src/integrations/oneplus/device.ts",
+    "packages/health-codec/src/integrations/oneplus/types.ts",
+    "packages/health-codec/src/integrations/oneplus/integration.json",
+    "packages/health-codec/src/integrations/oneplus/README.md",
+    "packages/health-codec/src/integrations/oneplus/source.json",
+    "packages/health-codec/src/local/oneplus.ts",
+    "packages/health-codec/docs/wearables/ONEPLUS.md",
+    "packages/health-codec/evidence/audits/oneplus-audit.json",
+    "packages/health-codec/tests/oneplus.test.mjs",
+    "packages/health-codec/tests/oneplus-fixture.mjs",
+    "packages/health-codec/tests/consumer-oneplus.ts",
+    "packages/health-codec/tests/consumer-oneplus-wear.ts",
+    "packages/health-codec/tests/oneplus-proof.mjs",
+    "packages/health-codec/tests/oneplus-installed.mjs",
+    "packages/health-codec/scripts/check-oneplus.mjs",
+    "packages/health-codec/scripts/check-oneplus-browser.mjs",
+    "packages/health-codec/scripts/check-oneplus-http.mjs",
+    "packages/health-codec/scripts/check-oneplus-installed.mjs",
+    "packages/health-codec/scripts/check-oneplus-bundle.mjs",
+    "packages/health-codec-node/tests/oneplus-server-fixture.mjs"
+  ],
+  "remaining": [
+    "Actual OHealth publisher/native-type/units/clocks/sharing/model/app/region observations remain required;ten possible native mapping keys are not a universal vendor sync matrix.",
+    "Actual paired Wear watch/foreground arming,permissions,SensorManager stream availability/rate/drop/stop/battery/firmware acceptance remains priority1,last. No in-app ECG/SpO2/temperature/raw-PPG or RTOS/background continuity inferred.",
+    "Watch Lite iOS14+pairing and OxygenOSWatch7.1 are separate from Apple Health sharing and Wear OS capability;no authoritative HealthKit publisher/type contract established.",
+    "Direct OHealth cloud needs approved auth/refresh/subject/scopes/read/polling contracts;existing Strava transfer is indirect workout access only.",
+    "Private GATT/history/raw optical/RR/ECG and versioned account/workout archive member/field/unit/clock formats require exact model/source contracts or original deidentified vectors.",
+    "Original OnePlus Health/RTOS/Band/other region/OEM/OPPO device coverage is not inherited from selected OnePlus Wear/OHealth model names."
+  ],
+  "next": "Priority10 / OPPO:separate OHealth/HeyTap/model/region/native/store/export access review."
+}

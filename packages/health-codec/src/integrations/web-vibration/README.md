@@ -2,21 +2,65 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../WEB-VIBRATION.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/WEB-VIBRATION.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Explicit Window navigator.vibrate pattern or cancel**
 
 Native boolean and browser/injected-pattern checks. Browser policy, actuator availability and physical output acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/haptics/WEB-VIBRATION.md) for the accepted values.
+
+`input` uses `WebVibrationOptions { targetUserId, connectionId }`.
 
 ~~~js
-import { webVibrationDevice } from "health-codec/local/web-vibration"
+import { createHealthApi } from 'health-codec/api';
+import { webVibrationDevice } from 'health-codec/local/web-vibration';
+
+const sensor = webVibrationDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `webVibrationDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('play', input)`, `device.command('stop')` |
+| `device.api` | `connection` |
+| `device.api.connection()` | `profile`, `play`, `stop`, `close`, `stats` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[integration.json](integration.json) owns this optional Window-native route. [../../../WEB-VIBRATION.md](../../../WEB-VIBRATION.md) covers setup,patterns/native booleans,limits,original API access and cleanup. [source.json](source.json) pins normative and implementation differences;[NOTICE](NOTICE) records attribution. No hardware availability or physical output is inferred from API presence or fixtures.
+[integration.json](integration.json) owns this optional Window-native route. [../../../WEB-VIBRATION.md](../../../docs/haptics/WEB-VIBRATION.md) covers setup,patterns/native booleans,limits,original API access and cleanup. [source.json](source.json) pins normative and implementation differences;[NOTICE](NOTICE) records attribution. No hardware availability or physical output is inferred from API presence or fixtures.
 
 <!-- generated driver guide -->
 
@@ -54,7 +98,7 @@ Patterns alternate vibration and pause,starting with vibration. A scalar request
 | Requested versus applied | Receipts preserve the scalar/array requested by the host. Reference limits are reported separately. No `appliedPattern` is invented;the browser may normalize,deny or produce no physical vibration. |
 | Browser support | The reviewed specification describes Chromium implementation,WebKit opposition and Firefox removal. Check actual API presence. Native presence and a true result still do not establish physical hardware output. |
 
-[Pinned source manifest](../../../src/integrations/web-vibration/source.json) records the published specification and actual Chromium controller/IDL revisions separately. The10/99 difference is deliberate evidence,not two library formats. Adapter limits are application bounds,not a claim about every browser. The sum budget includes requested pauses and a trailing pause even when a particular browser would ignore it. Each segment is bounded at10000ms. Unknown native coercion or truncation is never reconstructed as measured output.
+[Pinned source manifest](source.json) records the published specification and actual Chromium controller/IDL revisions separately. The10/99 difference is deliberate evidence,not two library formats. Adapter limits are application bounds,not a claim about every browser. The sum budget includes requested pauses and a trailing pause even when a particular browser would ignore it. Each segment is bounded at10000ms. Unknown native coercion or truncation is never reconstructed as measured output.
 
 Owned requests reject fractions,negative/nonfinite values,strings,booleans,sparse arrays,index accessors,extra/symbol array properties and unbounded iterables. This avoids implicit WebIDL wrapping/coercion and iterator work. A typed array is not an owned pattern array. Applications needing another native input form can call the original native navigator explicitly and own its conversion/lifetime themselves.
 
@@ -88,14 +132,14 @@ Defaults allow four outstanding wrappers,maximum64,with1000ms grace/reset-close 
 
 Boolean play results leave conservative owned activity set until an explicit stop/cleanup;even true may arrive before playback finishes. Stop sends native `vibrate(0)`,without converting its result into an effect enum. Visibility loss,pagehide,lifecycle abort or operation abort close ownership and request zero cancellation when output may remain. Idle close sends nothing. Browsers may reject cancellation after visibility loss even though their own visibility policy has stopped output;the original false receipt remains visible.
 
-Close is idempotent,removes owned listeners,fences pending delivery and returns `{forced,pendingRequests,reset}`. Reset is the native boolean or not-needed/failed/deadline. An unacknowledged stop or unresolved owned work is not relabeled clean physical shutdown and retains its lease. A settled false cancellation does not permit automatic reacquisition. Common `.api.lastCloseResult` retains cleanup. See [the shared cleanup review](../../../HAPTICS.md). Complete physical stop,enabled state and actual pattern timing require device acceptance,not a boolean or wrapper timer.
+Close is idempotent,removes owned listeners,fences pending delivery and returns `{forced,pendingRequests,reset}`. Reset is the native boolean or not-needed/failed/deadline. An unacknowledged stop or unresolved owned work is not relabeled clean physical shutdown and retains its lease. A settled false cancellation does not permit automatic reacquisition. Common `.api.lastCloseResult` retains cleanup. See [the shared cleanup review](../../../docs/haptics/HAPTICS.md). Complete physical stop,enabled state and actual pattern timing require device acceptance,not a boolean or wrapper timer.
 
 The canonical common coordinator handles setup/profile/commands/disconnect and host authorization. An incoming health signal does not itself authorize feedback. There is no remote output endpoint enabled by this import;parent haptics work retains the final cross-platform/server audit. Native browser objects stay in their Window;analysis can use independently chosen workers without transferring the navigator or pretending browser output is hard realtime.
 
 ## Evidence and remaining work
 
-32 focused checks cover scalar/array/zero/trailing-pause preservation,bounds,noncoercion,activation/visibility,raw booleans,native errors,identity,reentrant limits,cleanup and common authorization. Browser checks use injected positive patterns. The real browser path requests only zero cancellation after activating its local test page;no positive native vibration is requested. Offline core-only installation compiles concrete consumer types and exercises the same fixture workflow. [Audit](../../../web-vibration-audit.json) records source/runtime hashes and the selected graph,which excludes other haptic drivers and backends.
+32 focused checks cover scalar/array/zero/trailing-pause preservation,bounds,noncoercion,activation/visibility,raw booleans,native errors,identity,reentrant limits,cleanup and common authorization. Browser checks use injected positive patterns. The real browser path requests only zero cancellation after activating its local test page;no positive native vibration is requested. Offline core-only installation compiles concrete consumer types and exercises the same fixture workflow. [Audit](../../../evidence/audits/web-vibration-audit.json) records source/runtime hashes and the selected graph,which excludes other haptic drivers and backends.
 
-Actual phones,browsers,user settings,hardware output,pattern truncation,timing,visibility and stop acceptance remain priority1,last. [Capacitor Haptics](../../../CAPACITOR-HAPTICS.md) is independently implemented;Apple,Android/Wear,Windows and Meta/OpenXR remain queued.
+Actual phones,browsers,user settings,hardware output,pattern truncation,timing,visibility and stop acceptance remain priority1,last. [Capacitor Haptics](../../../docs/haptics/CAPACITOR-HAPTICS.md) is independently implemented;Apple,Android/Wear,Windows and Meta/OpenXR remain queued.
 
-[Integration ownership](../../../src/integrations/web-vibration/integration.json) · [Queue](../../../../../docs/health-codec-priority-queue.md)
+[Integration ownership](integration.json) · [Queue](../../../../../docs/health-codec-priority-queue.md)

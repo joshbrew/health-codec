@@ -4,8 +4,8 @@ import { createHash } from "node:crypto";
 import { assertPriorityReached } from "./assert-priority-reached.mjs";
 const root = new URL("../../../", import.meta.url),
   read = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
-const a = await read("packages/health-codec/apple-haptics-audit.json"),
-  parent = await read("packages/health-codec/browser-haptics-audit.json");
+const a = await read("packages/health-codec/evidence/audits/apple-haptics-audit.json"),
+  parent = await read("packages/health-codec/evidence/audits/browser-haptics-audit.json");
 assert.equal(a.status, "implemented");
 assert.equal(a.selectedBaselineComplete, true);
 assert.equal(a.ahapCodecComplete, true);

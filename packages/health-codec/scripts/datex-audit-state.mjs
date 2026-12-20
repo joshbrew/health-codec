@@ -10,10 +10,10 @@ export async function checkDatexAuditState(b, w, read) {
   assert.equal(w.liveTransportImplemented, Boolean(w.activeStartupImplemented));
   if (final) {
     assert.equal(w.status, "implemented");
-    assert.equal(w.audit, "packages/health-codec/datex-final-audit.json");
+    assert.equal(w.audit, "packages/health-codec/evidence/audits/datex-final-audit.json");
     assert.equal(
       w.activeAudit,
-      "packages/health-codec/datex-step3-active-audit.json",
+      "packages/health-codec/evidence/audits/datex-step3-active-audit.json",
     );
     assert.equal(w.step3CompletedParts, 3);
     assert.ok(parts.every((p) => p.status === "implemented"));

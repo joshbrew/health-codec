@@ -4,8 +4,8 @@ const core = new URL("../", import.meta.url),
   root = new URL("../../../", import.meta.url),
   read = async (p, b = core) =>
     JSON.parse(await readFile(new URL(p, b), "utf8"));
-const a = await read("interson-step2-audit.json"),
-  old = await read("interson-step1-audit.json"),
+const a = await read("evidence/audits/interson-step2-audit.json"),
+  old = await read("evidence/audits/interson-step1-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
   m = await read("src/integrations/interson/integration.json"),
   pkg = await read("package.json"),
@@ -18,7 +18,7 @@ assert.equal(a.commonSourceImplemented, true);
 assert.equal(a.gatewayReceiveImplemented, true);
 assert.equal(a.directAccessImplemented, false);
 assert.equal(a.nativeSdkImplemented, false);
-assert.equal(a.sourceAudit, "packages/health-codec/interson-step1-audit.json");
+assert.equal(a.sourceAudit, "packages/health-codec/evidence/audits/interson-step1-audit.json");
 assert.deepEqual(a.source, old.source);
 assert.deepEqual(a.validation, old.validation);
 assert.deepEqual(a.contract, old.contract);

@@ -3,7 +3,7 @@
   "id": "bids",
   "name": "BIDS dataset metadata and provenance",
   "kind": "integration",
-  "guide": "../../../BIDS.md",
+  "guide": "../../../docs/files/BIDS.md",
   "routes": [
     {
       "kind": "file",
@@ -39,7 +39,9 @@
     {
       "name": "bidsDevice",
       "source": "device.ts",
-      "import": "health-codec/files/bids"
+      "import": "health-codec/files/bids",
+      "example": {"start": "files", "read": "getImaging(request)"},
+      "usage": {"query":"BidsImagingRequest { path }","streams":["imaging"],"needsRequest":true,"api":["connection"]}
     }
   ]
 }

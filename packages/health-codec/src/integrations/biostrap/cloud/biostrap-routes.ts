@@ -1,4 +1,4 @@
-/** Fixed current Sensor Bio/Biostrap read routes; source/omissions: biostrap-coverage.json. */
+/** Fixed current Sensor Bio/Biostrap read routes; source/omissions: evidence/coverage/biostrap-coverage.json. */
 export const biostrapReads=Object.freeze({
   "getActivities": {
     "path": "/v1/activities",

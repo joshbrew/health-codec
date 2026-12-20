@@ -2,29 +2,99 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../SENSEL.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/SENSEL.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected Morph CDC serial and native contact/force frames**
 
 515 public frames compared with pinned reference. Owned browser/host serial checked. Physical descriptor/platform acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`mapping` uses `SenselMapping`. `input` uses `{ profile, source, detail, contentMask, contactMask }`.
 
 ~~~js
-import { senselDevice } from "health-codec/local/sensel"
+import { createHealthApi } from 'health-codec/api';
+import { senselDevice } from 'health-codec/local/sensel';
+
+const sensor = senselDevice(mapping, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `senselDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `readRegister`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
 Owned independent USB CDC request/reply session,frame/contact/pressure-RLE/label decoder and common selected handles. Stable import:`health-codec/local/sensel`. No SDK or optional runtime is downloaded or bundled. Browser Web Serial and host-provided serial links remain explicit.
 
-See [../../../SENSEL.md](../../../SENSEL.md) for native types,SDK-versus-raw units/clocks,compact setup,serial ownership,cleanup receipts,worker/server reuse and physical/other-interface limits. [integration.json](integration.json) points to protocol sources and shared common/serial boundaries.
+See [../../../SENSEL.md](../../../docs/motion/SENSEL.md) for native types,SDK-versus-raw units/clocks,compact setup,serial ownership,cleanup receipts,worker/server reuse and physical/other-interface limits. [integration.json](integration.json) points to protocol sources and shared common/serial boundaries.
 
 <!-- generated driver guide -->
 
 ## Sensel Morph: independent USB CDC and force-image decoding
 
-`health-codec/local/sensel` provides a browser-safe decoder and an owned synchronous serial session. It uses the public Sensel register/frame layout and separately documented pressure/label compression. No Sensel SDK,decompression DLL,Python package or Node serial backend is imported or downloaded. [Coverage](../../../sensel-coverage.json) and the [integration folder](../../../src/integrations/sensel/README.md) identify the checked boundary.
+`health-codec/local/sensel` provides a browser-safe decoder and an owned synchronous serial session. It uses the public Sensel register/frame layout and separately documented pressure/label compression. No Sensel SDK,decompression DLL,Python package or Node serial backend is imported or downloaded. [Coverage](../../../evidence/coverage/sensel-coverage.json) and the [integration folder](README.md) identify the checked boundary.
 
 ## Start a selected device
 
@@ -128,4 +198,4 @@ Against the independent Python decoder pinned at `486b2804ec51c7cab3da2f648e4f40
 
 Remaining: physical/current firmware/platform/USB/driver and sustained-rate validation;other compression grids/stale-grid transition recovery;optional explicit full-sensor interpolation and calibrated physical acceleration/pressure;LED/control APIs,async/buffered acquisition,raw Bluetooth/HID and an optional Node USB serial provider. The empirical compression reference reports limited hardware validation;it is not an official vendor conformance specification. Other pressure-mat vendors remain separate integrations.
 
-Primary references: [Sensel SDK source](https://github.com/sensel/sensel-api/tree/ad66eab0abff1e64cf334f4bf62b87750edf0dd8), [SDK packed protocol fields](https://github.com/sensel/sensel-api/blob/ad66eab0abff1e64cf334f4bf62b87750edf0dd8/sensel-lib/src/sensel_protocol.h), [official API guide](https://guide.sensel.com/api/), [independent protocol/decoder/captures](https://github.com/CreativeInquiry/Sensel-Morph-Liberation/tree/486b2804ec51c7cab3da2f648e4f40588ac5f1e3), [empirical protocol notes](https://github.com/CreativeInquiry/Sensel-Morph-Liberation/blob/486b2804ec51c7cab3da2f648e4f40588ac5f1e3/docs/communications_protocol.md). Both source projects publish MIT licenses;this is an original implementation with provenance retained in [reference audit](../../../reference-audit.json).
+Primary references: [Sensel SDK source](https://github.com/sensel/sensel-api/tree/ad66eab0abff1e64cf334f4bf62b87750edf0dd8), [SDK packed protocol fields](https://github.com/sensel/sensel-api/blob/ad66eab0abff1e64cf334f4bf62b87750edf0dd8/sensel-lib/src/sensel_protocol.h), [official API guide](https://guide.sensel.com/api/), [independent protocol/decoder/captures](https://github.com/CreativeInquiry/Sensel-Morph-Liberation/tree/486b2804ec51c7cab3da2f648e4f40588ac5f1e3), [empirical protocol notes](https://github.com/CreativeInquiry/Sensel-Morph-Liberation/blob/486b2804ec51c7cab3da2f648e4f40588ac5f1e3/docs/communications_protocol.md). Both source projects publish MIT licenses;this is an original implementation with provenance retained in [reference audit](../../../evidence/audits/reference-audit.json).

@@ -12,8 +12,8 @@ const core = new URL("../", import.meta.url),
   workspace = new URL("../../", core),
   read = async (base, p) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read(core, "mendi-step2-audit.json"),
-  first = await read(core, "mendi-step1-audit.json"),
+const a = await read(core, "evidence/audits/mendi-step2-audit.json"),
+  first = await read(core, "evidence/audits/mendi-step1-audit.json"),
   pkg = await read(core, "package.json"),
   m = await read(core, "src/integrations/mendi/integration.json"),
   catalog = await read(core, "integration-catalog.json");
@@ -92,7 +92,7 @@ assert.deepEqual(
     entrypoints,
   })),
 );
-for (const p of ["MENDI-BLE.md", "mendi-step2-audit.json"])
+for (const p of ["docs/optical/MENDI-BLE.md", "evidence/audits/mendi-step2-audit.json"])
   assert.ok(pkg.files.includes(p));
 for (const p of a.implementationRefs)
   assert.ok((await stat(new URL(p, workspace))).isFile(), p);

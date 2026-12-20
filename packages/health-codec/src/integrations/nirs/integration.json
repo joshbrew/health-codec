@@ -3,7 +3,7 @@
   "id": "nirs",
   "name": "Near-infrared / fNIRS LSL",
   "kind": "integration",
-  "guide": "../../../NIRS.md",
+  "guide": "../../../docs/optical/NIRS.md",
   "routes": [
     {
       "kind": "native",
@@ -22,7 +22,9 @@
     {
       "name": "nirsDevice",
       "source": "lsl.ts",
-      "import": "health-codec/local/nirs"
+      "import": "health-codec/local/nirs",
+      "example": {"args": ["input", "options"], "start": "setup", "read": "getNirs()"},
+      "usage": {"inputs":{"input":"NirsConfig { uid, channels }","options":"NirsDeviceOptions"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","close"]}
     }
   ]
 }

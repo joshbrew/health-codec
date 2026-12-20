@@ -3,7 +3,7 @@
   "id": "coros",
   "name": "COROS",
   "kind": "integration",
-  "guide": "../../../COROS.md",
+  "guide": "../../../docs/wearables/COROS.md",
   "routes": [
     {
       "kind": "cloud",
@@ -24,7 +24,9 @@
     {
       "name": "corosDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/coros",
+      "example": {"args": ["client"], "read": "getSleep(request)"},
+      "usage": {"reads":["getSleep()","getHrv()","getHeartRate()","getActivity()","getProfile()","getDevices()"],"api":["call","listTools","close"],"client":{"from":"health-codec/cloud/coros","make":"createCorosClient","fields":["rpc"]}}
     }
   ]
 }

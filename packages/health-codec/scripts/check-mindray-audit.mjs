@@ -5,7 +5,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("mindray-source-audit.json", core),
+const a = await read("evidence/audits/mindray-source-audit.json", core),
   b = await read("docs/health-codec-integration-backlog.json"),
   w = b.mindray_bedside_work,
   pkg = await read("package.json", core),
@@ -125,7 +125,7 @@ assert.equal(
     (e) => e.import?.endsWith(".js") && !e.import.startsWith("./dist/workers/"),
   ).length,
 );
-for (const f of ["MINDRAY.md", "mindray-source-audit.json"])
+for (const f of ["docs/clinical/MINDRAY.md", "evidence/audits/mindray-source-audit.json"])
   assert.ok(pkg.files.includes(f));
 for (const p of a.implementationRefs) await stat(new URL(p, root));
 console.log(

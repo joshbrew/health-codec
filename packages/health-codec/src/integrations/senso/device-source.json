@@ -5,7 +5,7 @@
   "factory": "sensoDevice",
   "source": "../../../../health-codec-node/src/integrations/senso/device.mjs",
   "declarations": "../../../../health-codec-node/src/senso-device.d.ts",
-  "guide": "../../../SENSO-DEVICE.md",
+  "guide": "../../../docs/haptics/SENSO-DEVICE.md",
   "commonReadBaselineComplete": true,
   "stage3Complete": true,
   "finiteDriverControls": "implemented:explicit host policy,worker timers,fresh pose,ordered own-stop and sticky uncertainty",

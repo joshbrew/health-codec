@@ -67,7 +67,7 @@ Request deadlines and aborts close the owned session. A late open is closed when
 
 On a Mac with Xcode selected, run `swift test --package-path packages/health-codec-apple-haptics` from the workspace. This compiles the actual macOS APIs and runs the two hardware-independent native contract tests. In an iOS host build this package for its actual target and verify entitlements/app state/audio session/hardware support. Both native build routes and physical settings/output/latency/interruption acceptance remain pending under priority 1, last. `node scripts/check.mjs` only checks source ownership/contracts; it does not compile Swift.
 
-See the [core guide](../health-codec/APPLE-HAPTICS.md), [source snapshots](source.json) and [NOTICE](NOTICE).
+See the [core guide](../health-codec/docs/haptics/APPLE-HAPTICS.md), [source snapshots](source.json) and [NOTICE](NOTICE).
 
 An independently selected [UIKit feedback](UIKIT.md) product is also available. Selecting it does not link the Core Haptics product;UIKit requires its own actual iOS SDK build.
 

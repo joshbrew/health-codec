@@ -3,7 +3,7 @@
   "id": "freeeeg32-optical",
   "name": "freeeeg32-optical",
   "kind": "integration",
-  "guide": "../../../DEVICE-PROFILES.md",
+  "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "routes": [
     {
       "kind": "serial",
@@ -36,7 +36,9 @@
     {
       "name": "profileSerialDevice",
       "source": "../../api/local-profile-serial.ts",
-      "import": "health-codec/api/local/profile-serial"
+      "import": "health-codec/api/local/profile-serial",
+      "example": {"args":["'freeeeg32-optical'","['eeg']"],"start":"{ targetUserId, connectionId: crypto.randomUUID() }","fields":["targetUserId","connectionId"],"inputType":"ProfileSerialSetup","read":"getEeg()"},
+      "usage": {"streams":["eeg"],"api":["connection","bufferStats"],"connection":["write","start","stop","close"]}
     }
   ]
 }

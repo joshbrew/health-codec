@@ -2,105 +2,4176 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../VIATOM.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/viatom/VIATOM.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected Wellue BLE, host links, plaintext sessions and saved recordings**
 
 126 human source labels plus38 extra SDK selections mapped. Extensive source/fixture/worker checks. Physical/firmware and encrypted-session gates remain.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
 
-<details>
-<summary>Show all 73 factory imports</summary>
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ source, family, expectedDeviceId }`.
 
 ~~~js
-import { viatomDevice } from "health-codec/local/viatom"
-import { viatomRecordingDevice } from "health-codec/local/viatom"
-import { viatomEcgDevice } from "health-codec/local/viatom"
-import { viatomEcgRecordingDevice } from "health-codec/local/viatom"
-import { viatomEcgLogDevice } from "health-codec/local/viatom"
-import { viatomPc80Device } from "health-codec/local/viatom"
-import { viatomPc80RecordingDevice } from "health-codec/local/viatom"
-import { viatomCheckmeLeLogDevice } from "health-codec/local/viatom"
-import { viatomCheckmeLeRecordingDevice } from "health-codec/local/viatom"
-import { viatomCheckmePodDevice } from "health-codec/local/viatom"
-import { viatomCheckmePodLogDevice } from "health-codec/local/viatom"
-import { viatomCheckmeMonitorDevice } from "health-codec/local/viatom"
-import { viatomCheckmeProLogDevice } from "health-codec/local/viatom"
-import { viatomCheckmeProLiveDevice } from "health-codec/local/viatom"
-import { viatomCheckmeProRecordingDevice } from "health-codec/local/viatom"
-import { viatomCheckmeProSleepDevice } from "health-codec/local/viatom"
-import { viatomBp2Device } from "health-codec/local/viatom"
-import { viatomBp2RecordingDevice } from "health-codec/local/viatom"
-import { viatomBp2wDevice } from "health-codec/local/viatom/bp2w"
-import { viatomBp2wRecordingDevice } from "health-codec/local/viatom/bp2w"
-import { viatomLpBp2wDevice } from "health-codec/local/viatom/lpbp2w"
-import { viatomLpBp2wIndexDevice } from "health-codec/local/viatom/lpbp2w"
-import { viatomLpBp2wRecordingDevice } from "health-codec/local/viatom/lpbp2w"
-import { viatomAirBpDevice } from "health-codec/local/viatom/airbp"
-import { viatomBp3Device } from "health-codec/local/viatom/bp3"
-import { viatomBp3IndexDevice } from "health-codec/local/viatom/bp3"
-import { viatomBp3RecordingDevice } from "health-codec/local/viatom/bp3"
-import { viatomBpm188Device } from "health-codec/local/viatom/bpm188"
-import { viatomBpm188HistoryDevice } from "health-codec/local/viatom/bpm188"
-import { viatomPc60Device } from "health-codec/local/viatom/pc60"
-import { viatomPc66Device } from "health-codec/local/viatom/pc66"
-import { viatomPc68Device } from "health-codec/local/viatom/pc68"
-import { viatomPc68RecordingDevice } from "health-codec/local/viatom/pc68"
-import { viatomPfPodDevice } from "health-codec/local/viatom/pf-pod"
-import { viatomPf10Aw1Device } from "health-codec/local/viatom/pf10aw1"
-import { viatomPf10Aw1RecordingDevice } from "health-codec/local/viatom/pf10aw1"
-import { viatomOxySmartDevice } from "health-codec/local/viatom/oxysmart"
-import { viatomSp20Device } from "health-codec/local/viatom/sp20"
-import { viatomOxyModelDevice } from "health-codec/local/viatom/oxy-models"
-import { viatomS3Device } from "health-codec/local/viatom/oxy-s3"
-import { viatomS2Device } from "health-codec/local/viatom/oxy-s2"
-import { viatomSiDevice } from "health-codec/local/viatom/oxy-si"
-import { viatomFe60Device } from "health-codec/local/viatom/oxy-fe60"
-import { viatomOxy2ModelDevice } from "health-codec/local/viatom/oxy2-models"
-import { viatomOxy2AutomaticDevice } from "health-codec/local/viatom/oxy2-models"
-import { viatomOxy2EncryptedAutomaticDevice } from "health-codec/local/viatom/oxy2-models"
-import { viatomOxy2PpgRecordingDevice } from "health-codec/local/viatom/oxy2-models"
-import { viatomOxyA5Device } from "health-codec/local/viatom/oxy-models"
-import { viatomS3RecordingDevice } from "health-codec/local/viatom/oxy-s3"
-import { viatomS2RecordingDevice } from "health-codec/local/viatom/oxy-s2"
-import { viatomS2SleepRecordingDevice } from "health-codec/local/viatom/oxy-s2"
-import { viatomSiRecordingDevice } from "health-codec/local/viatom/oxy-si"
-import { viatomEcgModelDevice } from "health-codec/local/viatom/ecg-models"
-import { viatomPulsebitRecordingDevice } from "health-codec/local/viatom/pulsebit"
-import { viatomEcnDevice } from "health-codec/local/viatom/ecn"
-import { viatomEcnStreamDevice } from "health-codec/local/viatom/ecn"
-import { viatomAoj20aDevice } from "health-codec/local/viatom/aoj20a"
-import { viatomAp20Device } from "health-codec/local/viatom/ap20"
-import { viatomBiolandDevice } from "health-codec/local/viatom/bioland"
-import { viatomPc100Device } from "health-codec/local/viatom/pc100"
-import { viatomPc300Device } from "health-codec/local/viatom/pc300"
-import { viatomPoctorDevice } from "health-codec/local/viatom/poctor"
-import { viatomAd5Device } from "health-codec/local/viatom/ad5"
-import { viatomMd1000Device } from "health-codec/local/viatom/md1000"
-import { viatomFhr666Device } from "health-codec/local/viatom/fhr666"
-import { viatomVcominDevice } from "health-codec/local/viatom/vcomin"
-import { viatomVtm20fDevice } from "health-codec/local/viatom/vtm20f"
-import { viatomLemDevice } from "health-codec/local/viatom/lem"
-import { viatomLpm311Device } from "health-codec/local/viatom/lpm311"
-import { viatomVentilatorDevice } from "health-codec/local/viatom/ventilator"
-import { viatomVentilatorStatisticsDevice } from "health-codec/local/viatom/ventilator"
-import { viatomBs1Device } from "health-codec/local/viatom/bbsm-bs1"
-import { viatomBs1FileDevice } from "health-codec/local/viatom/bbsm-bs1"
+import { createHealthApi } from 'health-codec/api';
+import { viatomDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomDevice({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `viatomDevice` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>viatomRecordingDevice · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomRecordingOptions { source, family }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomRecordingDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomRecordingDevice({ heartRate: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomRecordingDevice` |
+| --- | --- |
+| Metric choices by model | `heartRate`, `activity`, `oxygenSaturation`, `events`, `profile` |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `bytes`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomEcgDevice · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ source, family, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomEcgDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomEcgDevice({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomEcgDevice` |
+| --- | --- |
+| Metric choices by model | `ecg`, `heartRate`, `activity`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `getInfo`, `getConfig`, `readFile`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomEcgRecordingDevice · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomEcgRecordingOptions { source, family, profile, expectedVersion, expectedMagic, checksum }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomEcgRecordingDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomEcgRecordingDevice({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomEcgRecordingDevice` |
+| --- | --- |
+| Metric choices by model | `ecg`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `metadata`, `bytes`, `readBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomEcgLogDevice · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, family, expectedVersion, checksum, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomEcgLogDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomEcgLogDevice({ heartRate: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomEcgLogDevice` |
+| --- | --- |
+| Metric choices by model | `heartRate`, `events`, `profile`, `activity` |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `metadata`, `bytes`, `readBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomPc80Device · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomPc80DeviceOptions { profile, source, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc80Device } from 'health-codec/local/viatom';
+
+const sensor = viatomPc80Device({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomPc80Device` |
+| --- | --- |
+| Metric choices by model | `ecg`, `heartRate`, `events`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomPc80RecordingDevice · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomPc80RecordingOptions { source, profile, waveCodec }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc80RecordingDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomPc80RecordingDevice({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomPc80RecordingDevice` |
+| --- | --- |
+| Metric choices by model | `ecg`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `metadata`, `bytes`, `section`, `readBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomCheckmeLeLogDevice · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomCheckmeLeLogDeviceOptions { profile, kind, checksum, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomCheckmeLeLogDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomCheckmeLeLogDevice({ events: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomCheckmeLeLogDevice` |
+| --- | --- |
+| Metric choices by model | `events`, `profile` |
+| Read once | `getEvents()` |
+| Stream names | `events` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomCheckmeLeRecordingDevice · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomCheckmeLeRecordingDeviceOptions { profile, checksum, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomCheckmeLeRecordingDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomCheckmeLeRecordingDevice({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomCheckmeLeRecordingDevice` |
+| --- | --- |
+| Metric choices by model | `ecg`, `heartRate`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomCheckmePodDevice · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, expectedInfo, expectedDeviceId, responseCounter, sizeReplyBytes }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomCheckmePodDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomCheckmePodDevice({ heartRate: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomCheckmePodDevice` |
+| --- | --- |
+| Metric choices by model | `heartRate`, `oxygenSaturation`, `temperature`, `ppg`, `events`, `profile` |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `getInfo`, `metadata`, `read`, `readLog`, `close`, `stats`, `readFile`, `syncTime` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomCheckmePodLogDevice · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomCheckmePodLogDeviceOptions { profile, checksum, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomCheckmePodLogDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomCheckmePodLogDevice({ heartRate: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomCheckmePodLogDevice` |
+| --- | --- |
+| Metric choices by model | `heartRate`, `temperature`, `oxygenSaturation`, `events`, `profile` |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomCheckmeMonitorDevice · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, expectedDeviceId, startup, headerByte3 }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomCheckmeMonitorDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomCheckmeMonitorDevice({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomCheckmeMonitorDevice` |
+| --- | --- |
+| Metric choices by model | `ecg`, `ppg`, `heartRate`, `oxygenSaturation`, `events`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `requestStream`, `metadata`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomCheckmeProLogDevice · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomCheckmeProLogDeviceOptions { profile, selection, checksum, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomCheckmeProLogDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomCheckmeProLogDevice({ sleep: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getSleep();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomCheckmeProLogDevice` |
+| --- | --- |
+| Metric choices by model | `sleep`, `heartRate`, `steps`, `activity`, `glucose`, `temperature`, `oxygenSaturation`, `bloodPressure`, `events`, `profile` |
+| Read once | `getSleep()` |
+| Stream names | `sleep` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('sleep', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomCheckmeProLiveDevice · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, expectedDeviceId, startup, headerByte3 }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomCheckmeProLiveDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomCheckmeProLiveDevice({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomCheckmeProLiveDevice` |
+| --- | --- |
+| Metric choices by model | `ecg`, `ppg`, `heartRate`, `oxygenSaturation`, `events`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `metadata`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomCheckmeProRecordingDevice · health-codec/local/viatom</summary>
+
+Supply `selected`, `input` when creating the driver. See the [driver guide](../../../docs/home-health/viatom/VIATOM.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `ViatomCheckmeProRecordingDeviceOptions { profile, checksum, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomCheckmeProRecordingDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomCheckmeProRecordingDevice(selected, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomCheckmeProRecordingDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomCheckmeProSleepDevice · health-codec/local/viatom</summary>
+
+Supply `selected`, `input` when creating the driver. See the [driver guide](../../../docs/home-health/viatom/VIATOM.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `ViatomCheckmeProSleepDeviceOptions { profile, checksum, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomCheckmeProSleepDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomCheckmeProSleepDevice(selected, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomCheckmeProSleepDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomBp2Device · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, expectedInfo, expectedDeviceId, responseCounter, responseStatus }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomBp2Device } from 'health-codec/local/viatom';
+
+const sensor = viatomBp2Device({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomBp2Device` |
+| --- | --- |
+| Metric choices by model | `ecg`, `heartRate`, `bloodPressure`, `events`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `getStatus`, `getInfo`, `getConfig`, `listFiles`, `readFile`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomBp2RecordingDevice · health-codec/local/viatom</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomBp2RecordingDeviceOptions { profile, kind, expectedVersion, checksum, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomBp2RecordingDevice } from 'health-codec/local/viatom';
+
+const sensor = viatomBp2RecordingDevice({ heartRate: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomBp2RecordingDevice` |
+| --- | --- |
+| Metric choices by model | `heartRate`, `profile` |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomBp2wDevice · health-codec/local/viatom/bp2w</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, expectedInfo, expectedDeviceId, responseCounter, responseStatus }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomBp2wDevice } from 'health-codec/local/viatom/bp2w';
+
+const sensor = viatomBp2wDevice({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomBp2wDevice` |
+| --- | --- |
+| Metric choices by model | `ecg`, `heartRate`, `bloodPressure`, `events`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `read`, `getStatus`, `getConfig`, `readFile`, `close`, `stats`, `listFiles` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomBp2wRecordingDevice · health-codec/local/viatom/bp2w</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomBp2wRecordingDeviceOptions { profile, kind, expectedVersion, checksum, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomBp2wRecordingDevice } from 'health-codec/local/viatom/bp2w';
+
+const sensor = viatomBp2wRecordingDevice({ heartRate: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomBp2wRecordingDevice` |
+| --- | --- |
+| Metric choices by model | `heartRate`, `profile` |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `metadata`, `close`, `bytes`, `readBlock`, `readHeartRateBlock` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomLpBp2wDevice · health-codec/local/viatom/lpbp2w</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, expectedInfo, expectedDeviceId, responseCounter, responseStatus }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomLpBp2wDevice } from 'health-codec/local/viatom/lpbp2w';
+
+const sensor = viatomLpBp2wDevice({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomLpBp2wDevice` |
+| --- | --- |
+| Metric choices by model | `ecg`, `heartRate`, `bloodPressure`, `events`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `read`, `getStatus`, `getConfig`, `readIndex`, `readFile`, `close`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomLpBp2wIndexDevice · health-codec/local/viatom/lpbp2w</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `Input { kind, profile, expectedVersion, expectedType, source, expectedUid }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomLpBp2wIndexDevice } from 'health-codec/local/viatom/lpbp2w';
+
+const sensor = viatomLpBp2wIndexDevice({ heartRate: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomLpBp2wIndexDevice` |
+| --- | --- |
+| Metric choices by model | `heartRate`, `profile` |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `profile`, `readBlock`, `index`, `acquisition`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomLpBp2wRecordingDevice · health-codec/local/viatom/lpbp2w</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomLpBp2wRecordingDeviceOptions { expectedUid, profile, expectedVersion, expectedType, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  viatomLpBp2wRecordingDevice,
+} from 'health-codec/local/viatom/lpbp2w';
+
+const sensor = viatomLpBp2wRecordingDevice({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomLpBp2wRecordingDevice` |
+| --- | --- |
+| Metric choices by model | `ecg`, `heartRate`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomAirBpDevice · health-codec/local/viatom/airbp</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, expectedInfo, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomAirBpDevice } from 'health-codec/local/viatom/airbp';
+
+const sensor = viatomAirBpDevice({ pressure: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getPressure();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomAirBpDevice` |
+| --- | --- |
+| Metric choices by model | `pressure`, `bloodPressure`, `heartRate`, `events`, `profile` |
+| Read once | `getPressure()` |
+| Stream names | `pressure` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `getBattery`, `getConfig`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('pressure', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomBp3Device · health-codec/local/viatom/bp3</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, model, expectedInfo, expectedDeviceId, responseCounter, responseStatus }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomBp3Device } from 'health-codec/local/viatom/bp3';
+
+const sensor = viatomBp3Device({ pressure: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getPressure();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomBp3Device` |
+| --- | --- |
+| Metric choices by model | `pressure`, `ecg`, `heartRate`, `bloodPressure`, `events`, `profile` |
+| Read once | `getPressure()` |
+| Stream names | `pressure` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `read`, `getStatus`, `getConfig`, `getBattery`, `readIndex`, `readFile`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('pressure', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomBp3IndexDevice · health-codec/local/viatom/bp3</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `Input { kind, profile, expectedVersion, expectedType, source, expectedUid }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomBp3IndexDevice } from 'health-codec/local/viatom/bp3';
+
+const sensor = viatomBp3IndexDevice({ heartRate: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomBp3IndexDevice` |
+| --- | --- |
+| Metric choices by model | `heartRate`, `profile` |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `profile`, `readBlock`, `index`, `acquisition`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomBp3RecordingDevice · health-codec/local/viatom/bp3</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomBp3RecordingDeviceOptions { kind, context, profile, expectedVersion, expectedType, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomBp3RecordingDevice } from 'health-codec/local/viatom/bp3';
+
+const sensor = viatomBp3RecordingDevice({ profile: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomBp3RecordingDevice` |
+| --- | --- |
+| Metric choices by model | `profile` |
+| Read once | `getProfile()` |
+| Stream names | `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `metadata`, `bytes`, `readBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomBpm188Device · health-codec/local/viatom/bpm188</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, expectedDeviceId, expectedVersion, deviceUserId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomBpm188Device } from 'health-codec/local/viatom/bpm188';
+
+const sensor = viatomBpm188Device({ pressure: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getPressure();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomBpm188Device` |
+| --- | --- |
+| Metric choices by model | `pressure`, `bloodPressure`, `heartRate`, `events`, `profile` |
+| Read once | `getPressure()` |
+| Stream names | `pressure` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `getState`, `readHistory`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('pressure', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomBpm188HistoryDevice · health-codec/local/viatom/bpm188</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomBpm188HistoryDeviceOptions { profile, source, expectedDeviceId, expectedVersion, deviceUserId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  viatomBpm188HistoryDevice,
+} from 'health-codec/local/viatom/bpm188';
+
+const sensor = viatomBpm188HistoryDevice({ bloodPressure: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getBloodPressure();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomBpm188HistoryDevice` |
+| --- | --- |
+| Metric choices by model | `bloodPressure`, `heartRate`, `profile` |
+| Read once | `getBloodPressure()` |
+| Stream names | `bloodPressure` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `profile`, `readBlock`, `history`, `acquisition`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('bloodPressure', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomPc60Device · health-codec/local/viatom/pc60</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomPc60DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc60Device } from 'health-codec/local/viatom/pc60';
+
+const sensor = viatomPc60Device({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomPc60Device` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomPc66Device · health-codec/local/viatom/pc66</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc66Device } from 'health-codec/local/viatom/pc66';
+
+const sensor = viatomPc66Device({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomPc66Device` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomPc68Device · health-codec/local/viatom/pc68</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomPc68DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc68Device } from 'health-codec/local/viatom/pc68';
+
+const sensor = viatomPc68Device({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomPc68Device` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `getSerial`, `getConfig`, `getTime`, `setStreaming`, `heartbeat`, `listFiles`, `readFile`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomPc68RecordingDevice · health-codec/local/viatom/pc68</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomPc68RecordingDeviceOptions`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc68RecordingDevice } from 'health-codec/local/viatom/pc68';
+
+const sensor = viatomPc68RecordingDevice({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomPc68RecordingDevice` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `profile`, `readBlock`, `bytes`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomPfPodDevice · health-codec/local/viatom/pf-pod</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomPfPodDevice } from 'health-codec/local/viatom/pf-pod';
+
+const sensor = viatomPfPodDevice({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomPfPodDevice` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomPf10Aw1Device · health-codec/local/viatom/pf10aw1</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomPf10Aw1DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomPf10Aw1Device } from 'health-codec/local/viatom/pf10aw1';
+
+const sensor = viatomPf10Aw1Device({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomPf10Aw1Device` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `getBattery`, `getConfig`, `listFiles`, `readFile`, `setStreaming`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomPf10Aw1RecordingDevice · health-codec/local/viatom/pf10aw1</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomPf10Aw1RecordingDeviceOptions { profile, expectedVersion, expectedFileType, expectedDeviceModel, expectedMagic, checksum, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  viatomPf10Aw1RecordingDevice,
+} from 'health-codec/local/viatom/pf10aw1';
+
+const sensor = viatomPf10Aw1RecordingDevice(
+  { oxygenSaturation: true },
+  input,
+);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomPf10Aw1RecordingDevice` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `profile`, `readBlock`, `bytes`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomOxySmartDevice · health-codec/local/viatom/oxysmart</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomOxySmartDevice } from 'health-codec/local/viatom/oxysmart';
+
+const sensor = viatomOxySmartDevice({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomOxySmartDevice` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomSp20Device · health-codec/local/viatom/sp20</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomSp20DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomSp20Device } from 'health-codec/local/viatom/sp20';
+
+const sensor = viatomSp20Device({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomSp20Device` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `temperature`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `getSerial`, `getBattery`, `getConfig`, `setStreaming`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomOxyModelDevice · health-codec/local/viatom/oxy-models</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomOxyModelDeviceOptions { profile, source, model, expectedInfo, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomOxyModelDevice } from 'health-codec/local/viatom/oxy-models';
+
+const sensor = viatomOxyModelDevice({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomOxyModelDevice` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomS3Device · health-codec/local/viatom/oxy-s3</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomS3Device } from 'health-codec/local/viatom/oxy-s3';
+
+const sensor = viatomS3Device({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomS3Device` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomS2Device · health-codec/local/viatom/oxy-s2</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomS2Device } from 'health-codec/local/viatom/oxy-s2';
+
+const sensor = viatomS2Device({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomS2Device` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomSiDevice · health-codec/local/viatom/oxy-si</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomSiDevice } from 'health-codec/local/viatom/oxy-si';
+
+const sensor = viatomSiDevice({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomSiDevice` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomFe60Device · health-codec/local/viatom/oxy-fe60</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomFe60DeviceOptions { profile, source, model, expectedInfo, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomFe60Device } from 'health-codec/local/viatom/oxy-fe60';
+
+const sensor = viatomFe60Device({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomFe60Device` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomOxy2ModelDevice · health-codec/local/viatom/oxy2-models</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomOxy2ModelDeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  viatomOxy2ModelDevice,
+} from 'health-codec/local/viatom/oxy2-models';
+
+const sensor = viatomOxy2ModelDevice({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomOxy2ModelDevice` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg`, `getConfig` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomOxy2AutomaticDevice · health-codec/local/viatom/oxy2-models</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  viatomOxy2AutomaticDevice,
+} from 'health-codec/local/viatom/oxy2-models';
+
+const sensor = viatomOxy2AutomaticDevice({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomOxy2AutomaticDevice` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomOxy2EncryptedAutomaticDevice · health-codec/local/viatom/oxy2-models</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload, responseCounter, authentication }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  viatomOxy2EncryptedAutomaticDevice,
+} from 'health-codec/local/viatom/oxy2-models';
+
+const sensor = viatomOxy2EncryptedAutomaticDevice(
+  { oxygenSaturation: true },
+  input,
+);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomOxy2EncryptedAutomaticDevice` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `accelerometer`, `sleep`, `activity`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `stats`, `close`, `read`, `getInfo`, `setStreaming` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomOxy2PpgRecordingDevice · health-codec/local/viatom/oxy2-models</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomOxy2PpgRecordingDeviceOptions { source, profile, expectedVersion, expectedType }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  viatomOxy2PpgRecordingDevice,
+} from 'health-codec/local/viatom/oxy2-models';
+
+const sensor = viatomOxy2PpgRecordingDevice({ ppg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getPpg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomOxy2PpgRecordingDevice` |
+| --- | --- |
+| Metric choices by model | `ppg`, `profile` |
+| Read once | `getPpg()` |
+| Stream names | `ppg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `bytes`, `readBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ppg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomOxyA5Device · health-codec/local/viatom/oxy-models</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, model, expectedDeviceId, expectedInfoPayload }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomOxyA5Device } from 'health-codec/local/viatom/oxy-models';
+
+const sensor = viatomOxyA5Device({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomOxyA5Device` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `activity`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getConfig`, `getParameters`, `close`, `read`, `stats`, `getBattery`, `listFiles`, `getInfo`, `readFile`, `getRawPpg` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomS3RecordingDevice · health-codec/local/viatom/oxy-s3</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomS3RecordingDeviceOptions { profile, expectedVersion, expectedType, layout, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomS3RecordingDevice } from 'health-codec/local/viatom/oxy-s3';
+
+const sensor = viatomS3RecordingDevice({ sleep: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getSleep();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomS3RecordingDevice` |
+| --- | --- |
+| Metric choices by model | `sleep`, `oxygenSaturation`, `heartRate`, `activity`, `profile` |
+| Read once | `getSleep()` |
+| Stream names | `sleep` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `metadata`, `bytes`, `readBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('sleep', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomS2RecordingDevice · health-codec/local/viatom/oxy-s2</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomS2RecordingDeviceOptions { profile, expectedVersion, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomS2RecordingDevice } from 'health-codec/local/viatom/oxy-s2';
+
+const sensor = viatomS2RecordingDevice({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomS2RecordingDevice` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `activity`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `bytes`, `readBlock`, `acquisition`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomS2SleepRecordingDevice · health-codec/local/viatom/oxy-s2</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomS2SleepRecordingDeviceOptions { profile, expectedVersion, expectedType, layout, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  viatomS2SleepRecordingDevice,
+} from 'health-codec/local/viatom/oxy-s2';
+
+const sensor = viatomS2SleepRecordingDevice({ sleep: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getSleep();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomS2SleepRecordingDevice` |
+| --- | --- |
+| Metric choices by model | `sleep`, `oxygenSaturation`, `heartRate`, `activity`, `profile` |
+| Read once | `getSleep()` |
+| Stream names | `sleep` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `metadata`, `bytes`, `readBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('sleep', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomSiRecordingDevice · health-codec/local/viatom/oxy-si</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomSiRecordingDeviceOptions { profile, expectedVersion, source, model }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomSiRecordingDevice } from 'health-codec/local/viatom/oxy-si';
+
+const sensor = viatomSiRecordingDevice({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomSiRecordingDevice` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `activity`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `bytes`, `readBlock`, `acquisition`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomEcgModelDevice · health-codec/local/viatom/ecg-models</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, model, expectedSerial, expectedDeviceId, expectedBranch, expectedFirmware }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomEcgModelDevice } from 'health-codec/local/viatom/ecg-models';
+
+const sensor = viatomEcgModelDevice({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomEcgModelDevice` |
+| --- | --- |
+| Metric choices by model | `ecg`, `heartRate`, `activity`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `getInfo`, `getConfig`, `readFile`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomPulsebitRecordingDevice · health-codec/local/viatom/pulsebit</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomPulsebitRecordingDeviceOptions { profile, model, checksum, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  viatomPulsebitRecordingDevice,
+} from 'health-codec/local/viatom/pulsebit';
+
+const sensor = viatomPulsebitRecordingDevice({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomPulsebitRecordingDevice` |
+| --- | --- |
+| Metric choices by model | `ecg`, `heartRate`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomEcnDevice · health-codec/local/viatom/ecn</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, expectedDeviceId, responseCounter }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomEcnDevice } from 'health-codec/local/viatom/ecn';
+
+const sensor = viatomEcnDevice({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomEcnDevice` |
+| --- | --- |
+| Metric choices by model | `ecg`, `activity`, `events`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `getCollectData`, `getState`, `getDiagnosisResult`, `listFiles`, `readFile`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomEcnStreamDevice · health-codec/local/viatom/ecn</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, expectedDeviceId, responseCounter }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomEcnStreamDevice } from 'health-codec/local/viatom/ecn';
+
+const sensor = viatomEcnStreamDevice({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomEcnStreamDevice` |
+| --- | --- |
+| Metric choices by model | `ecg`, `activity`, `events`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `startRtData`, `stopRtData`, `startCollect`, `stopCollect`, `stats`, `close`, `listFiles`, `readFile`, `getState`, `getDiagnosisResult` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomAoj20aDevice · health-codec/local/viatom/aoj20a</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `{ profile, source, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomAoj20aDevice } from 'health-codec/local/viatom/aoj20a';
+
+const sensor = viatomAoj20aDevice({ temperature: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getTemperature();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomAoj20aDevice` |
+| --- | --- |
+| Metric choices by model | `temperature`, `events`, `profile` |
+| Read once | `getTemperature()` |
+| Stream names | `temperature` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `read`, `requestTemperature`, `readHistory`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('temperature', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomAp20Device · health-codec/local/viatom/ap20</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomAp20DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, expectedSerialPayload }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomAp20Device } from 'health-codec/local/viatom/ap20';
+
+const sensor = viatomAp20Device({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomAp20Device` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `respiration`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `getSerial`, `getBattery`, `getConfig`, `setStreaming`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomBiolandDevice · health-codec/local/viatom/bioland</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomBiolandDeviceOptions { profile, source, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomBiolandDevice } from 'health-codec/local/viatom/bioland';
+
+const sensor = viatomBiolandDevice({ glucose: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getGlucose();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomBiolandDevice` |
+| --- | --- |
+| Metric choices by model | `glucose`, `events`, `profile` |
+| Read once | `getGlucose()` |
+| Stream names | `glucose` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `getGlucose`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('glucose', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomPc100Device · health-codec/local/viatom/pc100</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomPc100DeviceOptions { profile, source, expectedDeviceId, expectedInfoPayload, expectedIdentityPayload, expectedNativeIdPayload }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc100Device } from 'health-codec/local/viatom/pc100';
+
+const sensor = viatomPc100Device({ bloodPressure: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getBloodPressure();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomPc100Device` |
+| --- | --- |
+| Metric choices by model | `bloodPressure`, `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
+| Read once | `getBloodPressure()` |
+| Stream names | `bloodPressure` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `getBpUnit`, `startBloodPressure`, `stopBloodPressure`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('bloodPressure', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomPc300Device · health-codec/local/viatom/pc300</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomPc300DeviceOptions { profile, source, model, expectedDeviceId, expectedInfoPayload, expectedIdentityPayload, expectedNativeIdPayload, infoEdition }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomPc300Device } from 'health-codec/local/viatom/pc300';
+
+const sensor = viatomPc300Device({ ecg: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEcg();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomPc300Device` |
+| --- | --- |
+| Metric choices by model | `ecg`, `glucose`, `temperature`, `bloodPressure`, `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
+| Read once | `getEcg()` |
+| Stream names | `ecg` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `getInfo`, `getBpMode`, `setBpMode`, `getTempMode`, `setTempMode`, `getGlucometerType`, `getEcgStatus`, `startEcg`, `stopEcg`, `startBloodPressure`, `stopBloodPressure`, `setEcgDigit`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomPoctorDevice · health-codec/local/viatom/poctor</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomPoctorDeviceOptions { profile, source, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomPoctorDevice } from 'health-codec/local/viatom/poctor';
+
+const sensor = viatomPoctorDevice({ glucose: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getGlucose();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomPoctorDevice` |
+| --- | --- |
+| Metric choices by model | `glucose`, `events`, `profile` |
+| Read once | `getGlucose()` |
+| Stream names | `glucose` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('glucose', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomAd5Device · health-codec/local/viatom/ad5</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomAd5DeviceOptions { profile, source, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomAd5Device } from 'health-codec/local/viatom/ad5';
+
+const sensor = viatomAd5Device({ heartRate: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomAd5Device` |
+| --- | --- |
+| Metric choices by model | `heartRate`, `events`, `profile` |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `startRealtime`, `stopRealtime`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomMd1000Device · health-codec/local/viatom/md1000</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomMd1000DeviceOptions { profile, source, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomMd1000Device } from 'health-codec/local/viatom/md1000';
+
+const sensor = viatomMd1000Device({ heartRate: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomMd1000Device` |
+| --- | --- |
+| Metric choices by model | `heartRate`, `events`, `profile` |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `startRealtime`, `stopRealtime`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomFhr666Device · health-codec/local/viatom/fhr666</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomFhr666DeviceOptions { profile, source, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomFhr666Device } from 'health-codec/local/viatom/fhr666';
+
+const sensor = viatomFhr666Device({ heartRate: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomFhr666Device` |
+| --- | --- |
+| Metric choices by model | `heartRate`, `audio`, `events`, `profile` |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomVcominDevice · health-codec/local/viatom/vcomin</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomVcominDeviceOptions { profile, source, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomVcominDevice } from 'health-codec/local/viatom/vcomin';
+
+const sensor = viatomVcominDevice({ heartRate: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomVcominDevice` |
+| --- | --- |
+| Metric choices by model | `heartRate`, `events`, `profile` |
+| Read once | `getHeartRate()` |
+| Stream names | `heartRate` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomVtm20fDevice · health-codec/local/viatom/vtm20f</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomVtm20fDeviceOptions { profile, source, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomVtm20fDevice } from 'health-codec/local/viatom/vtm20f';
+
+const sensor = viatomVtm20fDevice({ oxygenSaturation: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getOxygenSaturation();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomVtm20fDevice` |
+| --- | --- |
+| Metric choices by model | `oxygenSaturation`, `heartRate`, `ppg`, `events`, `profile` |
+| Read once | `getOxygenSaturation()` |
+| Stream names | `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `readBatch`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomLemDevice · health-codec/local/viatom/lem</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomLemDeviceOptions { profile, source, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomLemDevice } from 'health-codec/local/viatom/lem';
+
+const sensor = viatomLemDevice({ events: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomLemDevice` |
+| --- | --- |
+| Metric choices by model | `events`, `profile` |
+| Read once | `getEvents()` |
+| Stream names | `events` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `getInfo`, `getBattery`, `read`, `readBatch`, `metadata`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomLpm311Device · health-codec/local/viatom/lpm311</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomLpm311DeviceOptions { profile, source, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomLpm311Device } from 'health-codec/local/viatom/lpm311';
+
+const sensor = viatomLpm311Device({ lipids: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getLipids();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomLpm311Device` |
+| --- | --- |
+| Metric choices by model | `lipids`, `events`, `profile` |
+| Read once | `getLipids()` |
+| Stream names | `lipids` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `requestData`, `read`, `readBatch`, `metadata`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('lipids', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomVentilatorDevice · health-codec/local/viatom/ventilator</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomVentilatorDeviceOptions { profile, source, model, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  viatomVentilatorDevice,
+} from 'health-codec/local/viatom/ventilator';
+
+const sensor = viatomVentilatorDevice({ respiration: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getRespiration();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomVentilatorDevice` |
+| --- | --- |
+| Metric choices by model | `respiration`, `heartRate`, `oxygenSaturation`, `events`, `profile` |
+| Read once | `getRespiration()` |
+| Stream names | `respiration` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `getFileList`, `readFile`, `readStatisticsFile`, `getInfo`, `getVersionInfo`, `getSystemSetting`, `getMeasureSetting`, `getVentilationSetting`, `getWarningSetting`, `getRtParam`, `getRtState`, `read`, `readBatch`, `metadata`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('respiration', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomVentilatorStatisticsDevice · health-codec/local/viatom/ventilator</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomVentilatorStatisticsDeviceOptions`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import {
+  viatomVentilatorStatisticsDevice,
+} from 'health-codec/local/viatom/ventilator';
+
+const sensor = viatomVentilatorStatisticsDevice({ respiration: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getRespiration();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomVentilatorStatisticsDevice` |
+| --- | --- |
+| Metric choices by model | `respiration`, `heartRate`, `oxygenSaturation`, `profile` |
+| Read once | `getRespiration()` |
+| Stream names | `respiration` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('respiration', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomBs1Device · health-codec/local/viatom/bbsm-bs1</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomBs1DeviceOptions { profile, source, expectedDeviceId }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomBs1Device } from 'health-codec/local/viatom/bbsm-bs1';
+
+const sensor = viatomBs1Device({ respiration: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getRespiration();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomBs1Device` |
+| --- | --- |
+| Metric choices by model | `respiration`, `temperature`, `events`, `profile` |
+| Read once | `getRespiration()` |
+| Stream names | `respiration` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `getFileList`, `readFile`, `readFileContent`, `getInfo`, `getBattery`, `getConfig`, `getRtData`, `read`, `readBatch`, `metadata`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('respiration', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>viatomBs1FileDevice · health-codec/local/viatom/bbsm-bs1</summary>
+
+This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
+
+`input` uses `ViatomBs1FileDeviceOptions`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viatomBs1FileDevice } from 'health-codec/local/viatom/bbsm-bs1';
+
+const sensor = viatomBs1FileDevice({ events: true }, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viatomBs1FileDevice` |
+| --- | --- |
+| Metric choices by model | `events`, `profile` |
+| Read once | `getEvents()` |
+| Stream names | `events` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
 
 </details>
 
 <!-- end overview -->
 
-[Original127-label inventory](../../../VIATOM-MODEL-INVENTORY.md) is reconciled:126 selected human bindings,1 separate veterinary label,38 additional SDK selections. All15 selected Wellue groups complete. BS1 [live/stored/access](../../../VIATOM-BBSM-BS1.md) is explicit plaintext only;native BS1/ventilator encryption and unknown stored sensor schemas remain gated/unspecified. Active queue advances to priority3 ResMed;physical acceptance priority1,last.
-[Ventilator data](../../../VIATOM-VENTILATOR.md) has a reconciled selected plaintext telemetry/metadata/stored-data baseline (5/5 resolved);native encryption remains a separate gated follow-up;[LPM311](../../../VIATOM-LPM311.md) provides native lipid panels and getLipids;[LEM1](../../../VIATOM-LEM.md) provides readonly status/battery and observed settings;[VTM 20F](../../../VIATOM-VTM20F.md) adds passive oxygen/pulse/PI/PPG with full native records and bounded batches;[VCOMIN](../../../VIATOM-VCOMIN.md) adds native HR with full source tuples;[FHR-666(BLE)](../../../VIATOM-FHR666.md) provides native status/unedited audio,and [MD1000AF4](../../../VIATOM-MD1000.md) has its own duplex transport over the shared AD5 engine. See the [support audit](../../../VIATOM-SUPPORT.md) for the current ordered queue.
+[Original127-label inventory](../../../docs/home-health/viatom/VIATOM-MODEL-INVENTORY.md) is reconciled:126 selected human bindings,1 separate veterinary label,38 additional SDK selections. All15 selected Wellue groups complete. BS1 [live/stored/access](../../../docs/home-health/viatom/VIATOM-BBSM-BS1.md) is explicit plaintext only;native BS1/ventilator encryption and unknown stored sensor schemas remain gated/unspecified. Active queue advances to priority3 ResMed;physical acceptance priority1,last.
+[Ventilator data](../../../docs/home-health/viatom/VIATOM-VENTILATOR.md) has a reconciled selected plaintext telemetry/metadata/stored-data baseline (5/5 resolved);native encryption remains a separate gated follow-up;[LPM311](../../../docs/home-health/viatom/VIATOM-LPM311.md) provides native lipid panels and getLipids;[LEM1](../../../docs/home-health/viatom/VIATOM-LEM.md) provides readonly status/battery and observed settings;[VTM 20F](../../../docs/home-health/viatom/VIATOM-VTM20F.md) adds passive oxygen/pulse/PI/PPG with full native records and bounded batches;[VCOMIN](../../../docs/home-health/viatom/VIATOM-VCOMIN.md) adds native HR with full source tuples;[FHR-666(BLE)](../../../docs/home-health/viatom/VIATOM-FHR666.md) provides native status/unedited audio,and [MD1000AF4](../../../docs/home-health/viatom/VIATOM-MD1000.md) has its own duplex transport over the shared AD5 engine. See the [support audit](../../../docs/home-health/viatom/VIATOM-SUPPORT.md) for the current ordered queue.
 
-Current additional home-vitals routes include [VTM AD5](../../../VIATOM-AD5.md) and [PoctorM3102](../../../VIATOM-POCTOR.md),each in its own protocol folder/isolated entry with full native I/O and explicit source limits. Current ordered progress is reported in the support audit linked above.
+Current additional home-vitals routes include [VTM AD5](../../../docs/home-health/viatom/VIATOM-AD5.md) and [PoctorM3102](../../../docs/home-health/viatom/VIATOM-POCTOR.md),each in its own protocol folder/isolated entry with full native I/O and explicit source limits. Current ordered progress is reported in the support audit linked above.
 
-Independent Oxy/OxyII live/transfer/file API,including selected O2Ring-S HID64/report0 with a USB-specific native preparation profile. No SDK/backend;explicit [key-reply/cipher contracts](../../../VIATOM-CIPHER.md) are implemented. [ER1/ER2 ECG](../../../VIATOM-ECG.md) adds distinct signed live data and opaque native downloads. Other ECG/file profiles and physical/platform acceptance remain.
+Independent Oxy/OxyII live/transfer/file API,including selected O2Ring-S HID64/report0 with a USB-specific native preparation profile. No SDK/backend;explicit [key-reply/cipher contracts](../../../docs/home-health/viatom/VIATOM-CIPHER.md) are implemented. [ER1/ER2 ECG](../../../docs/home-health/viatom/ecg/VIATOM-ECG.md) adds distinct signed live data and opaque native downloads. Other ECG/file profiles and physical/platform acceptance remain.
 
-See [../../../VIATOM.md](../../../VIATOM.md) for exact formats,typed common/native handles,compact setup,units/clocks,bounds,owned lifecycle,thread/server integration and remaining work. [integration.json](integration.json) records source and shared-protocol pointers.
+See [../../../VIATOM.md](../../../docs/home-health/viatom/VIATOM.md) for exact formats,typed common/native handles,compact setup,units/clocks,bounds,owned lifecycle,thread/server integration and remaining work. [integration.json](integration.json) records source and shared-protocol pointers.
 
 - `types.ts`: complete native responses,record blocks,live/recording profile and family-specific native tools.
 - `codec.ts`: bounded Oxy/OxyII CRC/envelopes and native INFO/live/config/battery decoding.
@@ -110,37 +4181,37 @@ See [../../../VIATOM.md](../../../VIATOM.md) for exact formats,typed common/nati
 - `recording.ts`: exact finalized profiles,checksum policy and bounded raw blocks.
 - `device.ts`: canonical `viatomDevice` / `viatomRecordingDevice` common handles.
 
-See [USB HID guide](../../../VIATOM-HID.md). `hid.ts` owns strict report/descriptor decoding,shared native ownership,passive event input,optional awaited trace and host receipt clocks.
+See [USB HID guide](../../../docs/home-health/viatom/VIATOM-HID.md). `hid.ts` owns strict report/descriptor decoding,shared native ownership,passive event input,optional awaited trace and host receipt clocks.
 
 `auth.ts` also decodes bounded XOR key replies. `client.ts` owns exact branch/firmware pins,encrypted command policy,separate raw/decoded payloads and exclusive cipher lifecycle. Optional Node provider: `health-codec-node/viatom`,owned in `packages/health-codec-node/src/integrations/viatom`. No browser cipher dependency is bundled.
 
-`ecg/` owns the canonical four-family ECG/monitor session factory,modern bounded wave codecs and explicit ER1/ER2 recording reader/factory plus ER1/VBeat HR and ER2 analysis log profiles. Shared internal policy and gain helpers avoid duplicate decoding rules. See [ECG sources](ecg/README.md),[direct monitor guide](../../../VIATOM-MONITOR.md) and [recording guide](../../../VIATOM-ECG-RECORDINGS.md). `ownership.ts` is shared by ECG and oximetry;framing/CRC/GATT/filenames/pull/RPC stay canonical. Transport pointers remain in the parent manifest.
+`ecg/` owns the canonical four-family ECG/monitor session factory,modern bounded wave codecs and explicit ER1/ER2 recording reader/factory plus ER1/VBeat HR and ER2 analysis log profiles. Shared internal policy and gain helpers avoid duplicate decoding rules. See [ECG sources](ecg/README.md),[direct monitor guide](../../../docs/home-health/viatom/monitors/VIATOM-MONITOR.md) and [recording guide](../../../docs/home-health/viatom/ecg/VIATOM-ECG-RECORDINGS.md). `ownership.ts` is shared by ECG and oximetry;framing/CRC/GATT/filenames/pull/RPC stay canonical. Transport pointers remain in the parent manifest.
 
-`pc80/` owns the distinct PC80 CRC/framing/payload and typed host-feed factory. See [PC80 sources](pc80/README.md) and [guide](../../../VIATOM-PC80.md);PC80 native continuous mode is implemented in its own client and reused by the canonical common factory;fixed SCP files/transfers are explicit in the same client;other SCP/handshakes remain open and are not merged into the ER client.
+`pc80/` owns the distinct PC80 CRC/framing/payload and typed host-feed factory. See [PC80 sources](pc80/README.md) and [guide](../../../docs/home-health/viatom/ecg/VIATOM-PC80.md);PC80 native continuous mode is implemented in its own client and reused by the canonical common factory;fixed SCP files/transfers are explicit in the same client;other SCP/handshakes remain open and are not merged into the ER client.
 
-`checkme-le/` owns explicit fixed list and21-byte ECG file profiles. See [owned sources](checkme-le/README.md) and [guide](../../../VIATOM-CHECKME-LE.md). Pure file/codec transport uses existing pull/wire/workers;[Explicit native transfers](../../../VIATOM-CHECKME-LE-NATIVE.md) now use the same common factories with pinned INFO,counter/size policy and acknowledged download/close receipts;other Checkme families remain distinct follow-up work.
+`checkme-le/` owns explicit fixed list and21-byte ECG file profiles. See [owned sources](checkme-le/README.md) and [guide](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-LE.md). Pure file/codec transport uses existing pull/wire/workers;[Explicit native transfers](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-LE-NATIVE.md) now use the same common factories with pinned INFO,counter/size policy and acknowledged download/close receipts;other Checkme families remain distinct follow-up work.
 
-`checkme-pod/` owns selected native live pulse-ox/temperature/wave and oxi_T list profiles with exact branch pins. [Pod sources](checkme-pod/README.md),[guide](../../../VIATOM-CHECKME-POD.md). `checkme/` owns the canonical classic session/acquisition/calendar reused by LE and Pod;Pro/Monitor remain explicit follow-up work.
+`checkme-pod/` owns selected native live pulse-ox/temperature/wave and oxi_T list profiles with exact branch pins. [Pod sources](checkme-pod/README.md),[guide](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-POD.md). `checkme/` owns the canonical classic session/acquisition/calendar reused by LE and Pod;Pro/Monitor remain explicit follow-up work.
 
-`checkme-monitor/` owns selected A55A43 framing/raw ECG-pulse/status decoding and bounded passive/explicit-request native/common handles. [Monitor sources](checkme-monitor/README.md),[guide](../../../VIATOM-CHECKME-MONITOR.md). No checksum/serial/continuity is inferred;Pro/other Monitor variants remain follow-up work.
+`checkme-monitor/` owns selected A55A43 framing/raw ECG-pulse/status decoding and bounded passive/explicit-request native/common handles. [Monitor sources](checkme-monitor/README.md),[guide](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-MONITOR.md). No checksum/serial/continuity is inferred;Pro/other Monitor variants remain follow-up work.
 
-`checkme-pro/` owns nine selected fixed-record list-file codecs,explicit device-local user selection and finite common/native-reader handles. [Pro route and sources](checkme-pro/README.md),[list contract](../../../VIATOM-CHECKME-PRO.md),[selected native files](../../../VIATOM-CHECKME-PRO-NATIVE.md). Native files,passive live and selected ECG/sleep recording bodies are implemented;other control/name/firmware contracts remain open.
+`checkme-pro/` owns nine selected fixed-record list-file codecs,explicit device-local user selection and finite common/native-reader handles. [Pro route and sources](checkme-pro/README.md),[list contract](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO.md),[selected native files](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-NATIVE.md). Native files,passive live and selected ECG/sleep recording bodies are implemented;other control/name/firmware contracts remain open.
 
-[Pro native files](../../../VIATOM-CHECKME-PRO-NATIVE.md) now use the same classic engine/acquisition composition as LE/Pod,with separate six-field pins. Existing list factory supports compact native setup and acquisition evidence;Pro live controls/alternate recording editions remain separate work.
+[Pro native files](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-NATIVE.md) now use the same classic engine/acquisition composition as LE/Pod,with separate six-field pins. Existing list factory supports compact native setup and acquisition evidence;Pro live controls/alternate recording editions remain separate work.
 
-[Pro passive live](../../../VIATOM-CHECKME-PRO-LIVE.md) provides ECG125Hz/raw pulse/native vitals with zero writes. Monitor and Pro now share `checkme/stream-*.ts`;rates/calibration/control policy remain explicit per family. Selected full ECG/sleep recording bodies are now implemented;unestablished Pro controls and alternate recording editions remain open.
+[Pro passive live](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-LIVE.md) provides ECG125Hz/raw pulse/native vitals with zero writes. Monitor and Pro now share `checkme/stream-*.ts`;rates/calibration/control policy remain explicit per family. Selected full ECG/sleep recording bodies are now implemented;unestablished Pro controls and alternate recording editions remain open.
 
-[Pro stored ECG/sleep](../../../VIATOM-CHECKME-PRO-RECORDINGS.md) now has strict pure readers/typed finite getters and compact native known-filename acquisition. Pro and LE share21-byte ECG machinery while metadata/HR policies remain separate. Remaining Pro editions/name/control contracts and BP2/vendor audit stay open.
+[Pro stored ECG/sleep](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-RECORDINGS.md) now has strict pure readers/typed finite getters and compact native known-filename acquisition. Pro and LE share21-byte ECG machinery while metadata/HR policies remain separate. Remaining Pro editions/name/control contracts and BP2/vendor audit stay open.
 
-`bp2/` owns the selected pure BP2 realtime/status profile;shared A5 framing lives in `codec.ts`. [BP2 scope and I/O](../../../VIATOM-BP2.md). [Selected native/common access](../../../VIATOM-BP2-NATIVE.md) is now implemented;[Selected BP2 stored files](../../../VIATOM-BP2-RECORDINGS.md) are now implemented;other editions/integrity remain.
+`bp2/` owns the selected pure BP2 realtime/status profile;shared A5 framing lives in `codec.ts`. [BP2 scope and I/O](../../../docs/home-health/viatom/blood-pressure/VIATOM-BP2.md). [Selected native/common access](../../../docs/home-health/viatom/blood-pressure/VIATOM-BP2-NATIVE.md) is now implemented;[Selected BP2 stored files](../../../docs/home-health/viatom/blood-pressure/VIATOM-BP2-RECORDINGS.md) are now implemented;other editions/integrity remain.
 
-`request-session.ts` is the single internal A5 demand transport/lifecycle for BP2 and ER clients;family modules own payloads,INFO/file policies. [BP2 native/common guide](../../../VIATOM-BP2-NATIVE.md). Pinned selected BLE/Capacitor/host access,no automatic polling or write controls;[Selected stored BP/ECG](../../../VIATOM-BP2-RECORDINGS.md) is now implemented.
+`request-session.ts` is the single internal A5 demand transport/lifecycle for BP2 and ER clients;family modules own payloads,INFO/file policies. [BP2 native/common guide](../../../docs/home-health/viatom/blood-pressure/VIATOM-BP2-NATIVE.md). Pinned selected BLE/Capacitor/host access,no automatic polling or write controls;[Selected stored BP/ECG](../../../docs/home-health/viatom/blood-pressure/VIATOM-BP2-RECORDINGS.md) is now implemented.
 
-`file-transfer.ts` is the single bounded F2/F3/F4 engine for reviewed BP2/ER profiles;family size/counter/body policies stay separate. [BP2 stored guide](../../../VIATOM-BP2-RECORDINGS.md).
+`file-transfer.ts` is the single bounded F2/F3/F4 engine for reviewed BP2/ER profiles;family size/counter/body policies stay separate. [BP2 stored guide](../../../docs/home-health/viatom/blood-pressure/VIATOM-BP2-RECORDINGS.md).
 
-[Pro names](../../../VIATOM-CHECKME-PRO-NAMES.md) connect selected ECG/daily-check/sleep list rows to recording bodies. [Support audit](../../../VIATOM-SUPPORT.md) inventories127 SDK labels without treating them as implemented model claims;BP2W and LP-BP2W selected baselines are implemented;BPM188 selected live/history is implemented;PC60 selected live data is implemented;PC66 selected live data is implemented;PC68 selected live/query/stored data is implemented;PF/POD selected data-access baseline is implemented;OxySmart and other relevant model audits remain.
+[Pro names](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-NAMES.md) connect selected ECG/daily-check/sleep list rows to recording bodies. [Support audit](../../../docs/home-health/viatom/VIATOM-SUPPORT.md) inventories127 SDK labels without treating them as implemented model claims;BP2W and LP-BP2W selected baselines are implemented;BPM188 selected live/history is implemented;PC60 selected live data is implemented;PC66 selected live data is implemented;PC68 selected live/query/stored data is implemented;PF/POD selected data-access baseline is implemented;OxySmart and other relevant model audits remain.
 
-[BP2W selected plaintext native/stored](bp2w/README.md) has an isolated import and canonical shared native ownership. The remaining relevant human-model expansion is active;see [support queue](../../../VIATOM-SUPPORT.md).
+[BP2W selected plaintext native/stored](bp2w/README.md) has an isolated import and canonical shared native ownership. The remaining relevant human-model expansion is active;see [support queue](../../../docs/home-health/viatom/VIATOM-SUPPORT.md).
 
 [LP-BP2W selected plaintext data](lpbp2w/README.md) owns separate multi-user indexes and LP56 ECG records,sharing reviewed protocol primitives. Common UID-selected results preserve native raw data;AirBP selected sensors are implemented;BP3 selected data is implemented;BPM188 selected live/history is implemented;PC60 selected live data is implemented;PC66 selected live data is implemented;PC68 selected live/query/stored data is implemented;PF/POD selected data-access baseline is implemented;OxySmart selected live data is implemented;SP20 selected sensor/query data is implemented;ring/overnight variants are next.
 
@@ -164,60 +4235,60 @@ See [USB HID guide](../../../VIATOM-HID.md). `hid.ts` owns strict report/descrip
 
 [SP20 selected three-model sensor/query data](sp20/README.md) adds complete BE16 temperature,check-probe/status and exact echoed threshold queries with typed common/native tools. Canonical AA55/hex INFO/scalar/wave/queue/lifecycle remain shared;ring/overnight variants are next.
 
-`oxy-models/` owns35 explicit classic ring/overnight model policies and concrete public hints;[sources](oxy-models/README.md),[complete guide](../../../VIATOM-OXY-MODELS.md). Parent `identity.ts` owns stable native scalar pins,rechecked by the canonical client at setup/INFO/list. Native/common/file engines remain shared. Raw optical1C demand is now implemented through explicit ppg:raw-optical/native getRawPpg with full raw fields and one linear parser/zero-copy signed views. Selected automatic S3/XYZ is now implemented separately;group12 additional model/transport/file editions remain unfinished.
+`oxy-models/` owns35 explicit classic ring/overnight model policies and concrete public hints;[sources](oxy-models/README.md),[complete guide](../../../docs/home-health/viatom/oximetry/VIATOM-OXY-MODELS.md). Parent `identity.ts` owns stable native scalar pins,rechecked by the canonical client at setup/INFO/list. Native/common/file engines remain shared. Raw optical1C demand is now implemented through explicit ppg:raw-optical/native getRawPpg with full raw fields and one linear parser/zero-copy signed views. Selected automatic S3/XYZ is now implemented separately;group12 additional model/transport/file editions remain unfinished.
 
-`oxy-s3/` owns the selected model199 A5/E8FB plaintext automatic parameter/sleep/wave/optical/XYZ route;[sources](oxy-s3/README.md),[complete guide](../../../VIATOM-OXY-S3.md). Stable INFO pins,explicit full feed mask and bounded FIFO/allocation budgets compose canonical parent command/framing/INFO/lease/pull/wire and optical-row helpers. Other Si/S2/model/transport/encrypted/file editions remain explicit group12 work.
+`oxy-s3/` owns the selected model199 A5/E8FB plaintext automatic parameter/sleep/wave/optical/XYZ route;[sources](oxy-s3/README.md),[complete guide](../../../docs/home-health/viatom/oximetry/VIATOM-OXY-S3.md). Stable INFO pins,explicit full feed mask and bounded FIFO/allocation budgets compose canonical parent command/framing/INFO/lease/pull/wire and optical-row helpers. Other Si/S2/model/transport/encrypted/file editions remain explicit group12 work.
 
-`oxy-s2/` owns the selected model65 E8FB/A5 automatic baseline;[sources](oxy-s2/README.md),[guide and Si audit](../../../VIATOM-OXY-S2.md). `oxy-auto/` now owns the one native/common engine shared by independent S2/S3 policies. Selected Si dual-service classic29 INFO/A5 automatic routing is now implemented separately,with explicit provenance and no single-service alias.
+`oxy-s2/` owns the selected model65 E8FB/A5 automatic baseline;[sources](oxy-s2/README.md),[guide and Si audit](../../../docs/home-health/viatom/oximetry/VIATOM-OXY-S2.md). `oxy-auto/` now owns the one native/common engine shared by independent S2/S3 policies. Selected Si dual-service classic29 INFO/A5 automatic routing is now implemented separately,with explicit provenance and no single-service alias.
 
-`oxy-si/` owns the selected SDK120/130/174 dual-service hybrid workflow;[sources](oxy-si/README.md),[guide](../../../VIATOM-OXY-SI.md). Classic INFO29 and A5 feeds retain separate characteristic provenance/decoders under one shared GATT lease. The canonical automatic engine supplies controls/identity/queues/getters,with audited Si hooks;other radio/model/encrypted/file editions remain group12 work.
+`oxy-si/` owns the selected SDK120/130/174 dual-service hybrid workflow;[sources](oxy-si/README.md),[guide](../../../docs/home-health/viatom/oximetry/VIATOM-OXY-SI.md). Classic INFO29 and A5 feeds retain separate characteristic provenance/decoders under one shared GATT lease. The canonical automatic engine supplies controls/identity/queues/getters,with audited Si hooks;other radio/model/encrypted/file editions remain group12 work.
 
-`oxy-fe60/` owns the explicit classic FE60/61/62 transport binding and literal model/radio hints;[sources](oxy-fe60/README.md),[guide](../../../VIATOM-OXY-FE60.md). `classic-binding.ts` snapshots options/source/stable pins for both classic facades;one shared35-model table,client/common/file/ownership/GATT engine remains authoritative. Seven newer classic-dispatcher labels are included. Separate A5 models219/220/221/226 and other FE60/A5/encrypted/file editions remain group12 work.
+`oxy-fe60/` owns the explicit classic FE60/61/62 transport binding and literal model/radio hints;[sources](oxy-fe60/README.md),[guide](../../../docs/home-health/viatom/oximetry/VIATOM-OXY-FE60.md). `classic-binding.ts` snapshots options/source/stable pins for both classic facades;one shared35-model table,client/common/file/ownership/GATT engine remains authoritative. Seven newer classic-dispatcher labels are included. Separate A5 models219/220/221/226 and other FE60/A5/encrypted/file editions remain group12 work.
 
-`oxy2-models/` owns exact SF/MP/SP/SC registry219/220/221/226 demand selections and typed metadata;[sources](oxy2-models/README.md),[guide](../../../VIATOM-OXY2-MODELS.md). Parent `binary-identity.ts` pins stable native INFO across setup/readback/refresh/list. Canonical client/common/file/auth/cipher/ownership engines now expose family-specific raw optical demand through one getRawPpg;shared optical-row parsing preserves unsigned/signed views and raw bytes. Their selected plaintext automatic feeds are now implemented in `oxy2-models/automatic/`;declared key-reply encrypted automatic is implemented separately.
+`oxy2-models/` owns exact SF/MP/SP/SC registry219/220/221/226 demand selections and typed metadata;[sources](oxy2-models/README.md),[guide](../../../docs/home-health/viatom/oximetry/VIATOM-OXY2-MODELS.md). Parent `binary-identity.ts` pins stable native INFO across setup/readback/refresh/list. Canonical client/common/file/auth/cipher/ownership engines now expose family-specific raw optical demand through one getRawPpg;shared optical-row parsing preserves unsigned/signed views and raw bytes. Their selected plaintext automatic feeds are now implemented in `oxy2-models/automatic/`;declared key-reply encrypted automatic is implemented separately.
 
-`oxy2-models/automatic/` owns the nine-model plaintext push selection and expected native/common hints;[sources](oxy2-models/automatic/README.md),[guide](../../../VIATOM-OXY2-AUTOMATIC.md). One shared model table and automatic FIFO/INFO/mask/decoder/projection/ownership engine remain authoritative. The pinned35/9 model tables are complete;encrypted automatic and independently established edition contracts stay separate.
+`oxy2-models/automatic/` owns the nine-model plaintext push selection and expected native/common hints;[sources](oxy2-models/automatic/README.md),[guide](../../../docs/home-health/viatom/oximetry/VIATOM-OXY2-AUTOMATIC.md). One shared model table and automatic FIFO/INFO/mask/decoder/projection/ownership engine remain authoritative. The pinned35/9 model tables are complete;encrypted automatic and independently established edition contracts stay separate.
 
 The pinned model-policy expansion is complete:35 shared classic/FE60 selections and9 OxyII demand/plaintext automatic selections. Exact source labels have one canonical spelling. Encrypted automatic access and the bounded alternate radio/file audit remain in group12;physical acceptance stays priority1.
 
 The selected key-reply encrypted automatic workflow is implemented in `oxy2-models/encrypted/` under the parent Viatom folder. `cipher-owner.ts` supplies one cross-bundle provider lease,serialized methods,key erasure and late-result/disposal cleanup for demand and streaming;`command-session.ts` supplies optional bounded asynchronous transformation and sensitive scratch cleanup. Plaintext admission remains synchronous.
 
-Selected [OxyII PpgFile138 stored access](../../../VIATOM-OXY2-PPG-FILES.md) adds typed finite common/native tools. `native-word-file.ts` owns canonical native138 config/scalar conversion for both BP3 pressure and OxyII PPG. Common-Oxy A5 demand and S3 stored sleep remain group12 work;no automatic route is inferred from shared radio UUIDs.
+Selected [OxyII PpgFile138 stored access](../../../docs/home-health/viatom/oximetry/VIATOM-OXY2-PPG-FILES.md) adds typed finite common/native tools. `native-word-file.ts` owns canonical native138 config/scalar conversion for both BP3 pressure and OxyII PPG. Common-Oxy A5 demand and S3 stored sleep remain group12 work;no automatic route is inferred from shared radio UUIDs.
 
-Selected [common Oxy A5 demand](../../../VIATOM-OXY-A5.md) uses the35-selector table,explicit E8FB/binary INFO/config12/02 parameters and common Oxy stored bodies. Parent `a5-binding.ts` deduplicates demand identity/options;`client.ts` keeps one canonical owned session with internal source-specific readonly codecs. Public generic methods remain unchanged. S3 stored sleep is next in group12.
+Selected [common Oxy A5 demand](../../../docs/home-health/viatom/oximetry/VIATOM-OXY-A5.md) uses the35-selector table,explicit E8FB/binary INFO/config12/02 parameters and common Oxy stored bodies. Parent `a5-binding.ts` deduplicates demand identity/options;`client.ts` keeps one canonical owned session with internal source-specific readonly codecs. Public generic methods remain unchanged. S3 stored sleep is next in group12.
 
-[Selected S3 stored sleep/oximetry](../../../VIATOM-OXY-S3-RECORDINGS.md) is implemented in `oxy-s3/recording*.ts` and `oxy-s3/file-client.ts`:one explicit two-layout/four-byte-row reader and native/common finite workflows over shared owned file acquisition/calendar primitives. No backend or alternate public alias is added. S2/Si own known-format file bindings remain next in group12.
+[Selected S3 stored sleep/oximetry](../../../docs/home-health/viatom/oximetry/VIATOM-OXY-S3-RECORDINGS.md) is implemented in `oxy-s3/recording*.ts` and `oxy-s3/file-client.ts`:one explicit two-layout/four-byte-row reader and native/common finite workflows over shared owned file acquisition/calendar primitives. No backend or alternate public alias is added. S2/Si own known-format file bindings remain next in group12.
 
-[Selected S2/Si file bindings](../../../VIATOM-OXY-S2-SI-FILES.md) complete group12 ring/overnight baseline. `oxy-file.ts` owns S3/S2/Si readonly native file policy/session composition;`oxy-classic-device.ts` and `oxy-sleep-device.ts` own shared finite projections with native data/model identity intact. Device folders retain their exact model/identity/wire/body choices.12/15 vendor groups complete;group13 ECG/monitor variants next.
+[Selected S2/Si file bindings](../../../docs/home-health/viatom/oximetry/VIATOM-OXY-S2-SI-FILES.md) complete group12 ring/overnight baseline. `oxy-file.ts` owns S3/S2/Si readonly native file policy/session composition;`oxy-classic-device.ts` and `oxy-sleep-device.ts` own shared finite projections with native data/model identity intact. Device folders retain their exact model/identity/wire/body choices.12/15 vendor groups complete;group13 ECG/monitor variants next.
 
-[Concrete ECG model bindings](../../../VIATOM-ECG-MODELS.md) supply17 exact product policies and12 additional named variants using the same session/file engines and `ecg/device-core.ts` common projection. Pulsebit/HHM4 and the remaining group13 audit stay open.
+[Concrete ECG model bindings](../../../docs/home-health/viatom/ecg/VIATOM-ECG-MODELS.md) supply17 exact product policies and12 additional named variants using the same session/file engines and `ecg/device-core.ts` common projection. Pulsebit/HHM4 and the remaining group13 audit stay open.
 
-[Pulsebit/HHM4 stored files](../../../VIATOM-PULSEBIT-FILES.md) use their own17-byte index/44-byte recording codecs and explicit source-vs-SDK-display policy. Shared low11 result flags/civil filename formatting remain canonical;native acquisition is next.
+[Pulsebit/HHM4 stored files](../../../docs/home-health/viatom/ecg/VIATOM-PULSEBIT-FILES.md) use their own17-byte index/44-byte recording codecs and explicit source-vs-SDK-display policy. Shared low11 result flags/civil filename formatting remain canonical;native acquisition is next.
 
-[Pulsebit/HHM4 native files](../../../VIATOM-PULSEBIT-NATIVE.md) now implement selected INFO/list/download/manual-clock and compact acquisition on the shared classic session/file/END/close primitives. Remaining group13 ECG/monitor audit is next.
+[Pulsebit/HHM4 native files](../../../docs/home-health/viatom/ecg/VIATOM-PULSEBIT-NATIVE.md) now implement selected INFO/list/download/manual-clock and compact acquisition on the shared classic session/file/END/close primitives. Remaining group13 ECG/monitor audit is next.
 
-[ER1 axis/extra-model increment](../../../VIATOM-ECG-AXIS.md) expands the selected ECG table to23 and adds canonical `axis.ts` signed flat-word parser/native/common demand handles. Source rate/header/count/unknown XYZ order and shared request/data-index/close behavior remain explicit;ECN110 is next.
+[ER1 axis/extra-model increment](../../../docs/home-health/viatom/ecg/VIATOM-ECG-AXIS.md) expands the selected ECG table to23 and adds canonical `axis.ts` signed flat-word parser/native/common demand handles. Source rate/header/count/unknown XYZ order and shared request/data-index/close behavior remain explicit;ECN110 is next.
 
-ECN110 selected read-only demand state/live/collect-buffer/diagnosis/UTF-8 files and common handles: [VIATOM-ECN.md](../../../VIATOM-ECN.md), [owned ECN folder](ecn/README.md). Selected explicit realtime/collection controls and bounded native push now share the same ECN engine/projection;selected ER/monitor config/data audit is complete.
+ECN110 selected read-only demand state/live/collect-buffer/diagnosis/UTF-8 files and common handles: [VIATOM-ECN.md](../../../docs/home-health/viatom/VIATOM-ECN.md), [owned ECN folder](ecn/README.md). Selected explicit realtime/collection controls and bounded native push now share the same ECN engine/projection;selected ER/monitor config/data audit is complete.
 
-[Typed ER/monitor configuration and finite audit](../../../VIATOM-ECG-CONFIG.md): original native frame plus concrete decoded settings;group13 complete,13/15 groups,next AOJ-20A/home vitals.
+[Typed ER/monitor configuration and finite audit](../../../docs/home-health/viatom/ecg/VIATOM-ECG-CONFIG.md): original native frame plus concrete decoded settings;group13 complete,13/15 groups,next AOJ-20A/home vitals.
 
-[AOJ-20A selected temperature/history](../../../VIATOM-AOJ20A.md):owned [AOJ folder](aoj20a/README.md),own AA01/XOR protocol and shared command/queue/calendar/common/RPC primitives. Group14 active,next AP-20/AP-20-WPS.
+[AOJ-20A selected temperature/history](../../../docs/home-health/viatom/VIATOM-AOJ20A.md):owned [AOJ folder](aoj20a/README.md),own AA01/XOR protocol and shared command/queue/calendar/common/RPC primitives. Group14 active,next AP-20/AP-20-WPS.
 
 <!-- generated driver guide -->
 
 ## Wellue / Viatom oximetry
 
-[Original127-label inventory](../../../VIATOM-MODEL-INVENTORY.md) is reconciled:126 selected human bindings,1 separate veterinary label,38 additional SDK selections. All15 selected Wellue groups complete. BS1 [live/stored/access](../../../VIATOM-BBSM-BS1.md) is explicit plaintext only;native BS1/ventilator encryption and unknown stored sensor schemas remain gated/unspecified. Active queue advances to priority3 ResMed;physical acceptance priority1,last.
-[Ventilator data](../../../VIATOM-VENTILATOR.md) has a reconciled selected plaintext telemetry/metadata/stored-data baseline (5/5 resolved);native encryption remains a separate gated follow-up;[LPM311](../../../VIATOM-LPM311.md) provides native lipid panels and getLipids;[LEM1](../../../VIATOM-LEM.md) provides readonly status/battery and observed settings;[VTM 20F](../../../VIATOM-VTM20F.md) adds passive oxygen/pulse/PI/PPG with full native records and bounded batches;[VCOMIN](../../../VIATOM-VCOMIN.md) adds native HR with full source tuples;[FHR-666(BLE)](../../../VIATOM-FHR666.md) provides native status/unedited audio,and [MD1000AF4](../../../VIATOM-MD1000.md) has its own duplex transport over the shared AD5 engine. See the [support audit](../../../VIATOM-SUPPORT.md) for the current ordered queue.
+[Original127-label inventory](../../../docs/home-health/viatom/VIATOM-MODEL-INVENTORY.md) is reconciled:126 selected human bindings,1 separate veterinary label,38 additional SDK selections. All15 selected Wellue groups complete. BS1 [live/stored/access](../../../docs/home-health/viatom/VIATOM-BBSM-BS1.md) is explicit plaintext only;native BS1/ventilator encryption and unknown stored sensor schemas remain gated/unspecified. Active queue advances to priority3 ResMed;physical acceptance priority1,last.
+[Ventilator data](../../../docs/home-health/viatom/VIATOM-VENTILATOR.md) has a reconciled selected plaintext telemetry/metadata/stored-data baseline (5/5 resolved);native encryption remains a separate gated follow-up;[LPM311](../../../docs/home-health/viatom/VIATOM-LPM311.md) provides native lipid panels and getLipids;[LEM1](../../../docs/home-health/viatom/VIATOM-LEM.md) provides readonly status/battery and observed settings;[VTM 20F](../../../docs/home-health/viatom/VIATOM-VTM20F.md) adds passive oxygen/pulse/PI/PPG with full native records and bounded batches;[VCOMIN](../../../docs/home-health/viatom/VIATOM-VCOMIN.md) adds native HR with full source tuples;[FHR-666(BLE)](../../../docs/home-health/viatom/VIATOM-FHR666.md) provides native status/unedited audio,and [MD1000AF4](../../../docs/home-health/viatom/VIATOM-MD1000.md) has its own duplex transport over the shared AD5 engine. See the [support audit](../../../docs/home-health/viatom/VIATOM-SUPPORT.md) for the current ordered queue.
 
-Current additional home-vitals routes include [VTM AD5](../../../VIATOM-AD5.md) and [PoctorM3102](../../../VIATOM-POCTOR.md),each in its own protocol folder/isolated entry with full native I/O and explicit source limits. Current ordered progress is reported in the support audit linked above.
+Current additional home-vitals routes include [VTM AD5](../../../docs/home-health/viatom/VIATOM-AD5.md) and [PoctorM3102](../../../docs/home-health/viatom/VIATOM-POCTOR.md),each in its own protocol folder/isolated entry with full native I/O and explicit source limits. Current ordered progress is reported in the support audit linked above.
 
-`health-codec/local/viatom` implements independent Oxy/OxyII live reads,transfers and finalized readers with selected Bluetooth/host links and [O2Ring-S USB HID](../../../VIATOM-HID.md). BLE and USB have distinct opt-in preparation profiles and typed transport receipts. Explicit [key-reply/cipher sessions](../../../VIATOM-CIPHER.md) use caller-pinned firmware and an injected provider. [ER1/ER2 ECG](../../../VIATOM-ECG.md) and [ER3/Lepod monitors](../../../VIATOM-MONITOR.md) use the canonical ECG factories with family-specific readonly live/opaque-download profiles on the shared envelope/transport. Other ECG/file profiles and physical/platform acceptance remain;the selected Wellue/Viatom priority2 scope is reconciled and its remaining access/firmware limits are tracked separately.
+`health-codec/local/viatom` implements independent Oxy/OxyII live reads,transfers and finalized readers with selected Bluetooth/host links and [O2Ring-S USB HID](../../../docs/home-health/viatom/VIATOM-HID.md). BLE and USB have distinct opt-in preparation profiles and typed transport receipts. Explicit [key-reply/cipher sessions](../../../docs/home-health/viatom/VIATOM-CIPHER.md) use caller-pinned firmware and an injected provider. [ER1/ER2 ECG](../../../docs/home-health/viatom/ecg/VIATOM-ECG.md) and [ER3/Lepod monitors](../../../docs/home-health/viatom/monitors/VIATOM-MONITOR.md) use the canonical ECG factories with family-specific readonly live/opaque-download profiles on the shared envelope/transport. Other ECG/file profiles and physical/platform acceptance remain;the selected Wellue/Viatom priority2 scope is reconciled and its remaining access/firmware limits are tracked separately.
 
-No runtime dependencies,SDKs,background polls or implicit downloads. Choose one granted Bluetooth device,USB HID selection or explicit host provider. See [VIATOM-HID.md](../../../VIATOM-HID.md) for report/descriptor/identity limits,USB-specific setup,raw tracing and Node/worker use.
+No runtime dependencies,SDKs,background polls or implicit downloads. Choose one granted Bluetooth device,USB HID selection or explicit host provider. See [VIATOM-HID.md](../../../docs/home-health/viatom/VIATOM-HID.md) for report/descriptor/identity limits,USB-specific setup,raw tracing and Node/worker use.
 
-[Explicit classic ring/overnight model selections](../../../VIATOM-OXY-MODELS.md) add required stable native INFO pins and literal model/SDK-ID hints over this same engine. Classic generic clients may also supply optional `expectedInfo` pins;dynamic battery/time/file-list fields are not identity pins.
+[Explicit classic ring/overnight model selections](../../../docs/home-health/viatom/oximetry/VIATOM-OXY-MODELS.md) add required stable native INFO pins and literal model/SDK-ID hints over this same engine. Classic generic clients may also supply optional `expectedInfo` pins;dynamic battery/time/file-list fields are not identity pins.
 
 ## Compact live use
 
@@ -266,7 +4337,7 @@ The chooser is illustrative, not model discovery. Some devices advertise no serv
 
 For classic Oxy, pass `family:'oxy', waveform:true` when selecting `ppg`. Literal family types expose only that family's native tools. Construction of `viatomDevice` is inert; `start({})` claims the link and reads identity. Direct `createViatom(options)` starts immediately; await `.ready` and close in `finally`.
 
-Classic `ppg:'raw-optical'` explicitly selects command1C paired raw IR/red32-bit words plus motion instead. Native `.api.connection().getRawPpg()` exposes the same typed demand response,including short acknowledgements,full raw frame and receipt/delivered-row clocks. See the [raw optical contract](../../../VIATOM-OXY-MODELS.md#raw-optical-ppg-demand-path). This selection does not require `waveform:true`,does not enable automatic feeds. OxyII now has its own [typed05/0701 raw optical contract](../../../VIATOM-OXY2-MODELS.md);finite recording handles do not expose raw optical acquisition.
+Classic `ppg:'raw-optical'` explicitly selects command1C paired raw IR/red32-bit words plus motion instead. Native `.api.connection().getRawPpg()` exposes the same typed demand response,including short acknowledgements,full raw frame and receipt/delivered-row clocks. See the [raw optical contract](../../../docs/home-health/viatom/oximetry/VIATOM-OXY-MODELS.md#raw-optical-ppg-demand-path). This selection does not require `waveform:true`,does not enable automatic feeds. OxyII now has its own [typed05/0701 raw optical contract](../../../docs/home-health/viatom/oximetry/VIATOM-OXY2-MODELS.md);finite recording handles do not expose raw optical acquisition.
 
 ## Common and native handles
 
@@ -523,38 +4594,38 @@ Blocks expose SpO2 `Uint8Array`,pulse `Uint16Array`,independent invalid masks,`U
 - Bluetooth writes are bounded to20 bytes or the smaller host limit;selected USB HID writes use63 stream bytes per64-byte report;default inter-chunk pause is20ms for Oxy and0 for OxyII. Default payload capacity8192 bytes,maximum65535;notification maximum65536;at most64 complete frames per decoder push. More than64 unsolicited frames closes the session.
 - Per-stage/command deadline defaults5s,max300s. Close defaults2s,max30s. Aborting releases the caller promptly even if a native write is blocked;late/pending work stays tracked for owned cleanup. A forced/unconfirmed close does not advertise successful release.
 - File input defaults4MiB/1million samples;explicit maxima64MiB/8million samples. Each read block is at most4096 samples;common batches default256. Only the requested block is decoded into typed arrays. Native file bytes are held once;returned raw bytes and metadata are snapshots. SharedArrayBuffer input is rejected to prevent concurrent mutation.
-- Reuse the existing acquisition-worker HTTP/socket server. Register `viatomDevice` or `viatomRecordingDevice` with pinned server-side options. Remote setup must not select a different user/device or supply executable providers. See [SERVER.md](../../../SERVER.md). The worker HTTP proof exercises both native families and file routes with exact typed-array transport and authentication.
+- Reuse the existing acquisition-worker HTTP/socket server. Register `viatomDevice` or `viatomRecordingDevice` with pinned server-side options. Remote setup must not select a different user/device or supply executable providers. See [SERVER.md](../../../docs/api/SERVER.md). The worker HTTP proof exercises both native families and file routes with exact typed-array transport and authentication.
 - Browser Web Bluetooth is generally a window-owned permission surface. A worker can run the codec/file reader or a host-provided bridge;do not assume `navigator.bluetooth` exists inside every worker. A previously granted structural Capacitor BLE facade can use `device`;the native Capacitor plugin/platform still needs explicit installation and physical acceptance. No new Node BLE library is selected or downloaded for the host.
 
 ## Evidence and remaining work
 
 Primary manufacturer API/model guide:[LepuDemo pinned commit](https://github.com/viatom-develop/LepuDemo/tree/c6b54051b44bf4cbc106d03477f252e7964a0b5c). Additional empirical wire research:[MIT O2Ring-S protocol](https://github.com/nglessner/o2ring-s-protocol/tree/8a1d60367f79f97af68177242657954b0462963a),[MIT classic O2Ring transfer notes](https://github.com/farolone/wellue-o2ring-protocol/tree/b2694237a63f0ae620f11126202d8cfba5c32b45),[independent browser implementation/protocol notes](https://github.com/khromov/wellue-o2ring-web-ui/tree/90f238f56239b2432ae2426417b922be0f657aa2). The latter has no license in the audited tree;only protocol facts informed this original implementation. No third-party source,SDK,AAR,recording or secret is redistributed. Different sources/firmwares disagree on parts of INFO and finalized-file metadata;this guide states the chosen profile and preserves raw bytes rather than claiming universal Viatom compatibility.
 
-Current focused checks:10 new Pro names +24 Pro lists +35 Pro native +20 Pro recordings +21 LE lists/files +25 Pod =135 core,+1 authenticated acquisition-worker HTTP =136. Strict core/Node types,browser-worker/list-derived native lookup/HTTP and239976 independent Gregorian rows/119988 names;current188 isolated imports/46 HTTP proof hosts/3 installed packages,zero optional backends/downloads. No full integration suite rerun. See [Pro names](../../../VIATOM-CHECKME-PRO-NAMES.md) and [support audit](../../../VIATOM-SUPPORT.md). Next BP2W→LP-BP2W;Wellue remains in progress.
+Current focused checks:10 new Pro names +24 Pro lists +35 Pro native +20 Pro recordings +21 LE lists/files +25 Pod =135 core,+1 authenticated acquisition-worker HTTP =136. Strict core/Node types,browser-worker/list-derived native lookup/HTTP and239976 independent Gregorian rows/119988 names;current188 isolated imports/46 HTTP proof hosts/3 installed packages,zero optional backends/downloads. No full integration suite rerun. See [Pro names](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-NAMES.md) and [support audit](../../../docs/home-health/viatom/VIATOM-SUPPORT.md). Next BP2W→LP-BP2W;Wellue remains in progress.
 
 Before this target is complete:
 
 - Additional native file-list/download dialects,including non-echoing classic counters,other filename encodings or padded replies,only against exact specifications.
-- Exact encrypted product/firmware acceptance,alternative key/auth/ack policies,additional branch/handshake profiles and actual transport/MTU negotiation. [Key-reply/cipher contracts](../../../VIATOM-CIPHER.md) are implemented without claiming verified encrypted product models.
+- Exact encrypted product/firmware acceptance,alternative key/auth/ack policies,additional branch/handshake profiles and actual transport/MTU negotiation. [Key-reply/cipher contracts](../../../docs/home-health/viatom/VIATOM-CIPHER.md) are implemented without claiming verified encrypted product models.
 - Other HID VID/PID/report/firmware profiles and actual browser/native USB driver/permission/throughput acceptance;no implicit native HID backend.
-- Other ECG families/variants,additional INFO/config layouts and other stored ECG dialects. Explicit ER1/ER2 recording decoding is described in the [recording guide](../../../VIATOM-ECG-RECORDINGS.md). [ER1/ER2 live/opaque downloads](../../../VIATOM-ECG.md) are implemented with distinct protocol/data contracts.
+- Other ECG families/variants,additional INFO/config layouts and other stored ECG dialects. Explicit ER1/ER2 recording decoding is described in the [recording guide](../../../docs/home-health/viatom/ecg/VIATOM-ECG-RECORDINGS.md). [ER1/ER2 live/opaque downloads](../../../docs/home-health/viatom/ecg/VIATOM-ECG.md) are implemented with distinct protocol/data contracts.
 - Further finalized/unfinalized firmware dialects only against pinned usable specifications or authorized sample files.
 - Physical device,firmware,current mobile/native/BLE/HID providers and sustained-rate/recovery acceptance,tracked under deferred priority1.
 
 No whole priority or vendor target is marked complete for these oximetry increments.
 
-[Modern ER3/Lepod sessions](../../../VIATOM-MONITOR.md) use the existing canonical ECG factories with mandatory branch/firmware pins,typed common vitals,mode/config and known-name opaque downloads. The [pure codecs](../../../VIATOM-MONITOR-CODECS.md) remain independently usable;raw waveform preservation is default.
+[Modern ER3/Lepod sessions](../../../docs/home-health/viatom/monitors/VIATOM-MONITOR.md) use the existing canonical ECG factories with mandatory branch/firmware pins,typed common vitals,mode/config and known-name opaque downloads. The [pure codecs](../../../docs/home-health/viatom/monitors/VIATOM-MONITOR-CODECS.md) remain independently usable;raw waveform preservation is default.
 
-[ER1/VBeat heart-rate and ER2 analysis logs](../../../VIATOM-ECG-LOGS.md) now provide exact fixed-row readers and finite HR/activity/canonical-event handles. Native result flags and record-index clocks survive without inferred cadence,validity or UTC.
+[ER1/VBeat heart-rate and ER2 analysis logs](../../../docs/home-health/viatom/ecg/VIATOM-ECG-LOGS.md) now provide exact fixed-row readers and finite HR/activity/canonical-event handles. Native result flags and record-index clocks survive without inferred cadence,validity or UTC.
 
-[PC80 packet codecs and common host feeds](../../../VIATOM-PC80.md) use a separate CRC/header/payload branch under `pc80/`. Host-feed mode keeps provider-owned ACKs. The same factory now supports [explicit native continuous sessions](../../../VIATOM-PC80-NATIVE.md);explicit [fixed SCP recording transfer/reading](../../../VIATOM-PC80-RECORDINGS.md) is available;other SCP dialects remain open.
+[PC80 packet codecs and common host feeds](../../../docs/home-health/viatom/ecg/VIATOM-PC80.md) use a separate CRC/header/payload branch under `pc80/`. Host-feed mode keeps provider-owned ACKs. The same factory now supports [explicit native continuous sessions](../../../docs/home-health/viatom/ecg/VIATOM-PC80-NATIVE.md);explicit [fixed SCP recording transfer/reading](../../../docs/home-health/viatom/ecg/VIATOM-PC80-RECORDINGS.md) is available;other SCP dialects remain open.
 
-[BP2 realtime/status codec](../../../VIATOM-BP2.md) adds selected typed native payloads and shared A5 framing. It preserves unsigned pressure,all32-bit fields and original32767 waveform markers. Explicit modern pulse semantics;selected [native/common access](../../../VIATOM-BP2-NATIVE.md) is now implemented. Selected [stored BP/ECG recordings](../../../VIATOM-BP2-RECORDINGS.md) are now implemented too;BP2W/LeBP2W and other editions/integrity remain open.
+[BP2 realtime/status codec](../../../docs/home-health/viatom/blood-pressure/VIATOM-BP2.md) adds selected typed native payloads and shared A5 framing. It preserves unsigned pressure,all32-bit fields and original32767 waveform markers. Explicit modern pulse semantics;selected [native/common access](../../../docs/home-health/viatom/blood-pressure/VIATOM-BP2-NATIVE.md) is now implemented. Selected [stored BP/ECG recordings](../../../docs/home-health/viatom/blood-pressure/VIATOM-BP2-RECORDINGS.md) are now implemented too;BP2W/LeBP2W and other editions/integrity remain open.
 
-[BP2 native/common API](../../../VIATOM-BP2-NATIVE.md) now adds pinned INFO,demand08/status06/raw-config00 and typed ECG/HR/BP/events/profile getters. BP2 and ER1/ER2/ER3/Lepod share canonical `request-session.ts`;family data/file policies remain separate. [Stored BP/ECG](../../../VIATOM-BP2-RECORDINGS.md) is now implemented;[Pro names](../../../VIATOM-CHECKME-PRO-NAMES.md) are now implemented;remaining family audits start BP2W→LP-BP2W.
+[BP2 native/common API](../../../docs/home-health/viatom/blood-pressure/VIATOM-BP2-NATIVE.md) now adds pinned INFO,demand08/status06/raw-config00 and typed ECG/HR/BP/events/profile getters. BP2 and ER1/ER2/ER3/Lepod share canonical `request-session.ts`;family data/file policies remain separate. [Stored BP/ECG](../../../docs/home-health/viatom/blood-pressure/VIATOM-BP2-RECORDINGS.md) is now implemented;[Pro names](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-NAMES.md) are now implemented;remaining family audits start BP2W→LP-BP2W.
 
-[BP2 stored API](../../../VIATOM-BP2-RECORDINGS.md):BP19 prefix/ECG48 header125Hz,raw local seconds and diagnostic flags,finite ECG/BP/summary-HR getters,loader or compact native END/close. Canonical `file-transfer.ts` is shared by BP2/ER clients.
+[BP2 stored API](../../../docs/home-health/viatom/blood-pressure/VIATOM-BP2-RECORDINGS.md):BP19 prefix/ECG48 header125Hz,raw local seconds and diagnostic flags,finite ECG/BP/summary-HR getters,loader or compact native END/close. Canonical `file-transfer.ts` is shared by BP2/ER clients.
 
-[Support audit](../../../VIATOM-SUPPORT.md) separates implemented selected routes from127 manufacturer SDK labels and records remaining mainstay/research families. [Pro recording names](../../../VIATOM-CHECKME-PRO-NAMES.md) now connect ECG/daily-check/sleep lists to body downloads;shared civil validation performs no per-row Date/Intl work.
+[Support audit](../../../docs/home-health/viatom/VIATOM-SUPPORT.md) separates implemented selected routes from127 manufacturer SDK labels and records remaining mainstay/research families. [Pro recording names](../../../docs/home-health/viatom/monitors/VIATOM-CHECKME-PRO-NAMES.md) now connect ECG/daily-check/sleep lists to body downloads;shared civil validation performs no per-row Date/Intl work.
 
-[Selected newer OxyII model bindings](../../../VIATOM-OXY2-MODELS.md) now cover exact SDK219/220/221/226 policies over the same canonical client. Optional generic `expectedInfoPayload` pins stable binary hardware/version/branch/file/device/protocol/serial fields,excluding changing calendar,packet/reserved/extension fields. The model facade requires this independently known payload;setup,prepared readback,INFO and pinned file-list refresh share the check.
+[Selected newer OxyII model bindings](../../../docs/home-health/viatom/oximetry/VIATOM-OXY2-MODELS.md) now cover exact SDK219/220/221/226 policies over the same canonical client. Optional generic `expectedInfoPayload` pins stable binary hardware/version/branch/file/device/protocol/serial fields,excluding changing calendar,packet/reserved/extension fields. The model facade requires this independently known payload;setup,prepared readback,INFO and pinned file-list refresh share the check.

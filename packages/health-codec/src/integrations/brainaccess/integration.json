@@ -3,7 +3,7 @@
   "id": "brainaccess",
   "name": "BrainAccess SDK callback data and Mobile / Kotlin LSL profile",
   "kind": "integration",
-  "guide": "../../../BRAINACCESS.md",
+  "guide": "../../../docs/eeg/BRAINACCESS.md",
   "routes": [
     {
       "kind": "codec",
@@ -76,22 +76,30 @@
     {
       "name": "brainAccessLslDevice",
       "source": "device.ts",
-      "import": "health-codec/local/brainaccess"
+      "import": "health-codec/local/brainaccess",
+      "example": {"args": ["input", "options"], "start": "setup", "read": "getEeg()"},
+      "usage": {"inputs":{"input":"BrainAccessConfig { uid, sourceId, eeg }","options":"BrainAccessDeviceOptions"},"streams":["eeg"],"api":["connection","stats"],"connection":["read","close"]}
     },
     {
       "name": "brainAccessDevice",
       "source": "../../../../health-codec-node/src/integrations/brainaccess/device.mjs",
-      "import": "health-codec-node/brainaccess"
+      "import": "health-codec-node/brainaccess",
+      "example": {"args": ["config", "options"], "start": "{}", "read": "getEeg()"},
+      "usage": {"inputs":{"config":"BrainAccessConfig { uid, sourceId, eeg }","options":"BrainAccessNativeOptions { source, libraryPath }"},"streams":["eeg"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     },
     {
       "name": "brainAccessSdkSourceDevice",
       "source": "sdk/device.ts",
-      "import": "health-codec/local/brainaccess/sdk"
+      "import": "health-codec/local/brainaccess/sdk",
+      "example": {"args": ["selection", "input"], "start": "{}", "read": "getEcg()"},
+      "usage": {"inputs":{"selection":"BrainAccessSdkSelection","input":"BrainAccessSdkSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"]}
     },
     {
       "name": "brainAccessSdkDevice",
       "source": "../../../../health-codec-node/src/integrations/brainaccess/sdk-client.mjs",
-      "import": "health-codec-node/brainaccess/sdk"
+      "import": "health-codec-node/brainaccess/sdk",
+      "example": {"args": ["selection", "options"], "start": "{}", "read": "getEcg()"},
+      "usage": {"inputs":{"selection":"BrainAccessSdkSelection","options":"{ source, expectedSerial, channels, libraryPath, pythonExecutable, deviceName }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","metadata","runtime","getCapturePlan","getChargingSettings","getStatus","getBattery","getCoreConfig","getAnnotations","readLog","stats","close","annotate","clearAnnotations","setChargingSettings","pause","resume"]}
     }
   ]
 }

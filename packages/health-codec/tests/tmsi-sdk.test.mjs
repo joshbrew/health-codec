@@ -27,7 +27,7 @@ const snapshot = (m = metadata(), r = chunk(m), limits = {}, previous) =>
 test("SDK enum/data layouts match pinned source facts without importing a vendor module", async () => {
   const audit = JSON.parse(
     await readFile(
-      new URL("../tmsi-sdk-source-audit.json", import.meta.url),
+      new URL("../evidence/audits/tmsi-sdk-source-audit.json", import.meta.url),
       "utf8",
     ),
   );

@@ -2,27 +2,87 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../NIGHTSCOUT.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/NIGHTSCOUT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **User-owned REST plus optional Socket.IO hints**
 
 Typed incremental reads and actual local Socket.IO proof. Actual deployment, uploader, CGM and account acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/home-health/NIGHTSCOUT.md) for grants and query limits.
+
+Pass `request`, `session` in `clientOptions`. Supply the HTTP request function from your host.
 
 ~~~js
-import { nightscoutDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { nightscoutDevice } from 'health-codec/api/sources/nightscout';
+import { createNightscoutDataClient } from 'health-codec/cloud/nightscout';
+
+const client = createNightscoutDataClient(clientOptions);
+const sensor = nightscoutDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getGlucose();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `nightscoutDevice` |
+| --- | --- |
+| Read once | `getGlucose()`, `getEvents()`, `getProfile()`, `getDevices()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `search`, `get`, `history`, `historySinceHeader`, `version`, `status`, `lastModified` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  glucose: undefined,
+  events: undefined,
+});
+
+console.log(batch.results.glucose);
+console.log(batch.results.events);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `nightscout`. [Full guide](../../../NIGHTSCOUT.md). [Machine-readable routes](integration.json).
+Integration ID: `nightscout`. [Full guide](../../../docs/home-health/NIGHTSCOUT.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [expected-nightscout-v1.ts](cloud/expected-nightscout-v1.ts), [expected-nightscout-v3.ts](cloud/expected-nightscout-v3.ts), [nightscout-storage.ts](cloud/nightscout-storage.ts), [nightscout.ts](cloud/nightscout.ts), [device.ts](device.ts) | `health-codec/cloud/nightscout` |
 
-Common handles: [nightscoutDevice](device.ts) (`health-codec/api/sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [nightscoutDevice](device.ts) (`health-codec/api/sources/nightscout`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
@@ -75,7 +135,7 @@ The example above assumes a configured coordinator and host secret store. The ru
 
 ## Reference and validation
 
-Reviewed 2026-10-21 against Nightscout **15.0.9**, source commit [c6a0d8e](https://github.com/nightscout/cgm-remote-monitor/tree/c6a0d8ed65637bc90d3090e6e7a0f752041c57fd). The [machine audit](../../../nightscout-coverage.json) inventories all **29 operations** in the v1/v3 OpenAPI specifications, **52 schemas / 195 schema-property entries**, complete declared operation parameters/responses, plus additional food/activity, v2 derived/auth and Socket.IO protocol surfaces. Inline response schemas remain in operation definitions. Example credentials are omitted from this inventory. No Nightscout source code is bundled; its upstream license is AGPL-3.0.
+Reviewed 2026-10-21 against Nightscout **15.0.9**, source commit [c6a0d8e](https://github.com/nightscout/cgm-remote-monitor/tree/c6a0d8ed65637bc90d3090e6e7a0f752041c57fd). The [machine audit](../../../evidence/coverage/nightscout-coverage.json) inventories all **29 operations** in the v1/v3 OpenAPI specifications, **52 schemas / 195 schema-property entries**, complete declared operation parameters/responses, plus additional food/activity, v2 derived/auth and Socket.IO protocol surfaces. Inline response schemas remain in operation definitions. Example credentials are omitted from this inventory. No Nightscout source code is bundled; its upstream license is AGPL-3.0.
 
 Validation uses synthetic HTTP fixtures, the real encrypted SQLite worker and an actual Socket.IO **4.8.3** client/server pair on loopback, including a reverse-proxy mount path, partial grant and forced transport reconnect. A real Nightscout/MongoDB deployment, actual subject credentials, uploader/CGM data, browser CORS and production proxy configuration remain unvalidated. This is an acquisition API, not a direct Dexcom/Libre hardware integration or a clinical decision system.
 

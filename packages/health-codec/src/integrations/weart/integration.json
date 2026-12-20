@@ -3,7 +3,7 @@
   "id": "weart",
   "name": "WEART TouchDIVER",
   "kind": "integration",
-  "guide": "../../../WEART.md",
+  "guide": "../../../docs/haptics/WEART.md",
   "routes": [
     {
       "kind": "codec",
@@ -103,7 +103,9 @@
     {
       "name": "weartDevice",
       "import": "health-codec-node/weart/device",
-      "source": "../../../../health-codec-node/src/integrations/weart/device.mjs"
+      "source": "../../../../health-codec-node/src/integrations/weart/device.mjs",
+      "example": {"args": ["options"], "read": "getAccelerometer()"},
+      "usage": {"inputs":{"options":"WeartCommonDeviceOptions { endpointRawAccess, source, model, macAddress, handSide }"},"reads":["getAccelerometer()","getGyroscope()","getActivity()","getEvents()","getProfile()","getDevices()"],"streams":["accelerometer","gyroscope","activity","events"],"commands":["output(input)","stop","sendControl(input)"],"api":["connection","bufferStats","sendQuery","sendControl","controlState","currentNative"],"connection":["close","output","stop","snapshot","current","stats"]}
     }
   ]
 }

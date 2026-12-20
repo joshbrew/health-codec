@@ -3,7 +3,7 @@
   "id": "resmed",
   "name": "ResMed selected file baseline",
   "kind": "integration",
-  "guide": "../../../RESMED.md",
+  "guide": "../../../docs/home-health/RESMED.md",
   "routes": [
     {
       "kind": "file",
@@ -22,7 +22,7 @@
         "calendar.ts",
         "sidecar.ts",
         "../../files/gzip.ts",
-        "../../../resmed-format-audit.json"
+        "../../../evidence/audits/resmed-format-audit.json"
       ],
       "entrypoints": [
         "health-codec/files/resmed"
@@ -59,22 +59,30 @@
     {
       "name": "resmedEdfDevice",
       "source": "device.ts",
-      "import": "health-codec/files/resmed"
+      "import": "health-codec/files/resmed",
+      "example": {"args": ["kind", "channels", "options"], "start": "setup"},
+      "usage": {"inputs":{"options":"ResmedEdfOptions { source }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","container","read","close"],"reads":"selected"}
     },
     {
       "name": "resmedIdentificationDevice",
       "source": "identification.ts",
-      "import": "health-codec/files/resmed"
+      "import": "health-codec/files/resmed",
+      "example": {"args": ["kind", "inputOptions"], "start": "setup", "read": "getProfile()"},
+      "usage": {"inputs":{"kind":"ResmedIdentificationKind","inputOptions":"ResmedIdentificationDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","close"]}
     },
     {
       "name": "resmedStrDevice",
       "source": "str.ts",
-      "import": "health-codec/files/resmed"
+      "import": "health-codec/files/resmed",
+      "example": {"args": ["options"], "start": "setup", "read": "getProfile()"},
+      "usage": {"inputs":{"options":"ResmedStrOptions { source }"},"reads":["getProfile()","getRespiration()","getPressure()"],"streams":["profile","respiration","pressure"],"api":["connection","stats"],"connection":["metadata","container","schema","read","close"]}
     },
     {
       "name": "resmedSessionsDevice",
       "source": "sessions.ts",
-      "import": "health-codec/files/resmed"
+      "import": "health-codec/files/resmed",
+      "example": {"args": ["options"], "read": "getProfile()"},
+      "usage": {"inputs":{"options":"ResmedSessionsDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","close"]}
     }
   ]
 }

@@ -2,21 +2,69 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../ULTRAHUMAN.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/ULTRAHUMAN.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Authorized cloud connector**
 
 Typed adapter and fixtures implemented. Live account, entitlements, ring and data acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/wearables/ULTRAHUMAN.md) for grants and query limits.
+
+Pass `request`, `token` in `clientOptions`. Supply the HTTP request function from your host. Use `UltrahumanDayQuery` for `request`.
 
 ~~~js
-import { ultrahumanDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { ultrahumanDevice } from 'health-codec/api/sources/ultrahuman';
+import {
+  createUltrahumanPersonalClient,
+} from 'health-codec/cloud/ultrahuman';
+
+const client = createUltrahumanPersonalClient(clientOptions);
+const sensor = ultrahumanDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getSleep(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `ultrahumanDevice` |
+| --- | --- |
+| Read once | `getSleep(request)`, `getHeartRate(request)`, `getHrv(request)`, `getSteps(request)`, `getActivity(request)`, `getTemperature(request)`, `getGlucose(request)`, `getOxygenSaturation(request)`, `getPpg()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `daily`, `home`, `ppgRecordings`, `bloodReports`, `bloodReport` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `ultrahuman`. [Full guide](../../../ULTRAHUMAN.md). [Machine-readable routes](integration.json).
+Integration ID: `ultrahuman`. [Full guide](../../../docs/wearables/ULTRAHUMAN.md). [Machine-readable routes](integration.json).
 
 - cloud: implemented; live account validation pending. Sources: [cloud/client.ts](cloud/client.ts), [cloud/provider.ts](cloud/provider.ts), [cloud/models.ts](cloud/models.ts), [device.ts](device.ts). Imports: `health-codec/cloud/ultrahuman`, `health-codec/api/sources`.
 
@@ -90,7 +138,7 @@ Without a verified identity hook, use explicitly authorized direct reads; do not
 
 ## Audit and validation
 
-The [machine-readable audit](../../../ultrahuman-coverage.json) records all seven read endpoints plus code/refresh/revoke and public conflicts. Native models cover all five personal response families and the published metric objects. Fields inferred from examples are optional/nullable, null-only/unpublished fields remain unknown, and integer IDs may be lossless decimal strings. Models are expected contracts, not complete runtime schema validation.
+The [machine-readable audit](../../../evidence/coverage/ultrahuman-coverage.json) records all seven read endpoints plus code/refresh/revoke and public conflicts. Native models cover all five personal response families and the published metric objects. Fields inferred from examples are optional/nullable, null-only/unpublished fields remain unknown, and integer IDs may be lossless decimal strings. Models are expected contracts, not complete runtime schema validation.
 
 Focused synthetic protocol, parser, authorization/download, common type and real encrypted-worker engine tests are used. No personal account/OAuth token, ring/PPG recording, Home device, blood report, live sharing grant, actual file download or provider quota has been validated. No account keys or source examples are distributed.
 

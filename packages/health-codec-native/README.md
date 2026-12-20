@@ -1,6 +1,6 @@
 # health-codec-native
 
-[Source-app selection](../health-codec/HEALTH-ORIGINS.md) applies native predicates to history and changes,binds opaque checkpoints and reports bridge capabilities. Current Android validation:16 native record tests plus three actual app checks;filtered change-token behavior uses the official fake's documented override where its implementation is absent. Apple Swift remains uncompiled/unvalidated here.
+[Source-app selection](../health-codec/docs/api/HEALTH-ORIGINS.md) applies native predicates to history and changes,binds opaque checkpoints and reports bridge capabilities. Current Android validation:16 native record tests plus three actual app checks;filtered change-token behavior uses the official fake's documented override where its implementation is absent. Apple Swift remains uncompiled/unvalidated here.
 
 Optional, read-only Capacitor 8 plugin for the local HealthKit and Health Connect APIs in `health-codec`. It is separate from Bluetooth, serial, live signal processing and cloud accounts. No cloud keys, old device-decoder packages or automatic collection are required.
 
@@ -39,7 +39,7 @@ The device's store belongs to its local owner. `targetUserId` is a host-authoriz
 
 ## Record coverage
 
-The [expanded history guide](../health-codec/HEALTH-HISTORY.md) documents all 32 Health Connect and 66 cataloged HealthKit families, structured nutrition, paired pressure and workout data, provider differences and current platform limits. The initial common set below remains supported.
+The [expanded history guide](../health-codec/docs/health-services/HEALTH-HISTORY.md) documents all 32 Health Connect and 66 cataloged HealthKit families, structured nutrition, paired pressure and workout data, provider differences and current platform limits. The initial common set below remains supported.
 
 | Metric | HealthKit | Health Connect | Canonical unit/shape |
 | --- | --- | --- | --- |
@@ -139,4 +139,4 @@ The Windows preflight built the TypeScript bridge and example bundle. It passed 
 
 ## Feature-gated skin temperature
 
-The current Health Connect catalog has33 record families. SkinTemperatureRecord is a separate structured shape:optional baselineCelsius,native measurementLocation,and owned timestampsMs/deltasCelsius arrays. No absolute/core temperature is synthesized. Android feature availability is checked before permission/history/change operations;every delta counts toward whole-page limits. The earlier32-family SDK fixture stays intact and a separate new SDK fixture covers skin records. Two new SDK-fake emulator tests and three actual app bridge smoke checks pass without personal records or health prompts. Rebuild/sync the native and JavaScript pieces together. See [RingConn](../health-codec/RINGCONN.md) for the selected source workflow and documented app4.5.0 additions.
+The current Health Connect catalog has33 record families. SkinTemperatureRecord is a separate structured shape:optional baselineCelsius,native measurementLocation,and owned timestampsMs/deltasCelsius arrays. No absolute/core temperature is synthesized. Android feature availability is checked before permission/history/change operations;every delta counts toward whole-page limits. The earlier32-family SDK fixture stays intact and a separate new SDK fixture covers skin records. Two new SDK-fake emulator tests and three actual app bridge smoke checks pass without personal records or health prompts. Rebuild/sync the native and JavaScript pieces together. See [RingConn](../health-codec/docs/wearables/RINGCONN.md) for the selected source workflow and documented app4.5.0 additions.

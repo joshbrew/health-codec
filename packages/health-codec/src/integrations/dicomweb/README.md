@@ -2,17 +2,31 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../DICOMWEB.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/DICOMWEB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **QIDO/WADO metadata, instances, frames and bulk bytes**
 
 Read-only protocol client and multipart/VR checks. PACS/site/vendor acceptance pending.
 
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Open the protocol session
+
+Use the typed QIDO/WADO client for searches, metadata and byte streams; select explicit image/waveform projections rather than treating every PACS result as one sensor batch.
+
+[Requirements and supported operations](../../../docs/imaging/DICOMWEB.md)
+
 Entry points · `health-codec/clinical/dicomweb`
 
 <!-- end overview -->
 
-[Guide](../../../DICOMWEB.md) · [route manifest](integration.json) · public import `health-codec/clinical/dicomweb`.
+[Guide](../../../docs/imaging/DICOMWEB.md) · [route manifest](integration.json) · public import `health-codec/clinical/dicomweb`.
 
 `model.ts` owns all 34 native JSON VR shapes, common tag hints, UID syntax and bounded envelope validation. `multipart.ts` owns independent binary MIME framing. `client.ts` owns the read-only QIDO/WADO method tree, requested-resource identity binding and privately issued bulk URI access. Shared HTTP ownership remains canonical in the clinical transfer module.
 
@@ -178,7 +192,7 @@ The supported MIME subset uses CRLF delimiters, quoted or token boundary values,
 
 Binary bounds apply to received/decompressed bytes as well as declared lengths. One part is buffered before it is yielded; this is not constant-memory streaming within a single arbitrarily large instance. Configure the part budget for your workload and place parsing in a worker where appropriate. The standalone JSON parser also caps supplied text at 64 MiB characters; HTTP applies its byte budget first. Returned native objects/text and host-retained yielded parts add their own memory cost.
 
-The shared clinical transfer owner is also used by [Bulk Data exports](../../../BULK-DATA.md), so HTTP deadlines, token callback boundaries, concurrency credit, late-response cleanup and cancellation stay canonical. Imports/factories start no network, polling loop, worker or renewal timer. Breaking an iterator cancels its body; caller abort/client close also cancel a paused reader. There is no automatic retry, replay, hidden archive traversal, background prefetch task or file persistence. Native Fetch/stream buffering can still prefetch within their own transport implementation.
+The shared clinical transfer owner is also used by [Bulk Data exports](../../../docs/clinical/BULK-DATA.md), so HTTP deadlines, token callback boundaries, concurrency credit, late-response cleanup and cancellation stay canonical. Imports/factories start no network, polling loop, worker or renewal timer. Breaking an iterator cancels its body; caller abort/client close also cancel a paused reader. There is no automatic retry, replay, hidden archive traversal, background prefetch task or file persistence. Native Fetch/stream buffering can still prefetch within their own transport implementation.
 
 Errors expose stable `code`/HTTP status. `DicomWebError.report`, when supplied, retains bounded native report media/bytes and UTF-8 text where decodable. A Warning status-report URL is returned as native text, not automatically fetched or treated as another authorization grant. No patient/device control or chart write occurs.
 
@@ -188,4 +202,4 @@ Focused tests cover every VR, raw native/null/sequence/private values, all two-w
 
 This is a read-only protocol subset, not a complete DICOM conformance statement. STOW-RS store/update/delete, rendered/thumbnail resources, MPR/volume rendering, XML metadata, DIMSE/DICOM networking, Part 10 decoding, compressed pixel/video codecs, automatic paging/import checkpoints and per-vendor acceptance remain separate work. Access to waveform/pixel BulkDataURI bytes does not establish real-time EEG, ultrasound, optical/NIR acquisition or clinical calibration support.
 
-Reviewed against DICOM PS3.18 **2026d**: [Studies service](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/chapter_10.html), [QIDO search](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_10.6.html), [WADO retrieval](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_10.4.html), [JSON object structure](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_F.2.2.html), [VR mapping](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_F.2.3.html), [null values](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_F.2.5.html), [transfer syntax parameters](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_8.7.3.5.2.html), and [RFC 2046 MIME framing](https://www.rfc-editor.org/rfc/rfc2046.html#section-5.1.1). Implementations and representative artwork are original; no vendor runtime, dictionary or standards text is bundled. [Machine evidence](../../../dicomweb-coverage.json) and [the clinical inventory](../../../CLINICAL.md) separate implementation from live site/model acceptance.
+Reviewed against DICOM PS3.18 **2026d**: [Studies service](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/chapter_10.html), [QIDO search](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_10.6.html), [WADO retrieval](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_10.4.html), [JSON object structure](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_F.2.2.html), [VR mapping](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_F.2.3.html), [null values](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_F.2.5.html), [transfer syntax parameters](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_8.7.3.5.2.html), and [RFC 2046 MIME framing](https://www.rfc-editor.org/rfc/rfc2046.html#section-5.1.1). Implementations and representative artwork are original; no vendor runtime, dictionary or standards text is bundled. [Machine evidence](../../../evidence/coverage/dicomweb-coverage.json) and [the clinical inventory](../../../docs/clinical/CLINICAL.md) separate implementation from live site/model acceptance.

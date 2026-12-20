@@ -122,7 +122,7 @@
   "optionalNative": {
     "package": "health-codec-manus",
     "sourceOnly": true,
-    "guide": "../../../MANUS-NATIVE.md",
+    "guide": "../../../docs/haptics/MANUS-NATIVE.md",
     "sdkRuntimeExecuted": false,
     "coreImportsBackend": false
   },
@@ -130,13 +130,13 @@
     "dataBridgeComplete": true,
     "finiteHapticsComplete": true,
     "stockNativeGatewayComplete": true,
-    "guide": "../../../MANUS-DEVICE.md",
+    "guide": "../../../docs/haptics/MANUS-DEVICE.md",
     "nativeFiniteHapticsComplete": true,
     "javascriptCommandsComplete": true,
-    "commandGuide": "../../../MANUS-COMMANDS.md"
+    "commandGuide": "../../../docs/haptics/MANUS-COMMANDS.md"
   },
   "nativeHaptics": {
-    "guide": "../../../MANUS-HAPTICS.md",
+    "guide": "../../../docs/haptics/MANUS-HAPTICS.md",
     "sourceOnly": true,
     "explicitHostPolicy": true,
     "maxAuthorizedGloves": 32,
@@ -145,7 +145,7 @@
     "physicalConfirmation": "not-reported"
   },
   "gateway": {
-    "guide": "../../../MANUS-GATEWAY.md",
+    "guide": "../../../docs/haptics/MANUS-GATEWAY.md",
     "nodeImport": "health-codec-node/manus",
     "factory": "createManusProcessHost",
     "executable": "health_codec_manus_gateway",

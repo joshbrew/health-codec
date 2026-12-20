@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {assertPriorityReached} from './assert-priority-reached.mjs';
 const core=new URL('../',import.meta.url),root=new URL('../../../',import.meta.url);
 const read=async(p,b=core)=>JSON.parse(await readFile(new URL(p,b),'utf8'));
-const a=await read('samsung-history-audit.json'),s=await read('src/integrations/samsung/source.json'),pkg=await read('package.json'),b=await read('docs/health-codec-integration-backlog.json',root);
+const a=await read('evidence/audits/samsung-history-audit.json'),s=await read('src/integrations/samsung/source.json'),pkg=await read('package.json'),b=await read('docs/health-codec-integration-backlog.json',root);
 assert.equal(a.completedSteps,1);assert.equal(a.totalSteps,3);assert.equal(a.status,'in_progress');assert.equal(a.selectedBaselineComplete,false);
 assert.equal(a.increments[0].status,'implemented');assert.equal(a.increments[1].status,'in_progress');assert.equal(a.increments[2].status,'queued');
 assert.deepEqual(a.source,s);assert.equal(Object.keys(s.healthConnectRecords).length,17);
@@ -25,6 +25,6 @@ for(const[p,h]of Object.entries(a.runtimeContractHashes))assert.equal(createHash
 for(const name of ['health-codec-integration-backlog','device-coverage-inventory','device-api-progress','health-codec-typed-unified-progress'])assert.deepEqual((await read('docs/'+name+'.json',root)).samsung_depth_work,a);
 assertPriorityReached(b.priority_plan,10);
 const target=b.priority_plan.priorities.find(p=>p.number===10).targets.find(t=>t.id==='samsung-depth');assert.ok(['in_progress','implemented','partial_gated'].includes(target.status));assert.equal(target.increments.find(i=>i.id==='history-and-source-access').status,'implemented');
-assert.ok(pkg.exports['./local/samsung']);assert.ok(pkg.files.includes('samsung-history-audit.json'));assert.deepEqual(pkg.dependencies??{},{});assert.deepEqual(pkg.optionalDependencies??{},{});
+assert.ok(pkg.exports['./local/samsung']);assert.ok(pkg.files.includes('evidence/audits/samsung-history-audit.json'));assert.deepEqual(pkg.dependencies??{},{});assert.deepEqual(pkg.optionalDependencies??{},{});
 for(const p of a.implementationRefs)await stat(new URL(p,root));
 console.log(JSON.stringify({priority:10,target:'samsung-depth',completed:'1/3',checks:86,directDataSdk:false,physicalSamsung:false,next:a.next}));

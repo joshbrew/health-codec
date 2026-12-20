@@ -3,7 +3,7 @@
   "id": "haptx",
   "name": "HaptX research ROS2 codec,common device and optional remote host",
   "kind": "integration",
-  "guide": "../../../HAPTX.md",
+  "guide": "../../../docs/haptics/HAPTX.md",
   "routes": [
     {
       "kind": "codec",
@@ -26,7 +26,7 @@
         "ros/device-types.ts",
         "ros/device.ts",
         "source.json",
-        "../../../HAPTX.md",
+        "../../../docs/haptics/HAPTX.md",
         "../../../../health-codec-node/src/haptx.mjs",
         "../../../../health-codec-node/src/haptx.d.ts",
         "../../../../health-codec-node/src/integrations/haptx/process.mjs",
@@ -49,7 +49,7 @@
       "status": "Vendor C++ SDK/runtime documentation-gated;no SDK ABI,binding or pneumatic output implemented.",
       "sources": [
         "source.json",
-        "../../../HAPTX.md"
+        "../../../docs/haptics/HAPTX.md"
       ],
       "entrypoints": []
     }
@@ -80,7 +80,9 @@
     {
       "name": "haptxRosDevice",
       "import": "health-codec/local/haptx",
-      "source": "ros/device.ts"
+      "source": "ros/device.ts",
+      "example": {"args": ["options"], "read": "getEvents()"},
+      "usage": {"inputs":{"options":"HaptxRosDeviceOptions { host, sourceId, bindings }"},"reads":["getEvents()","getActivity()","getProfile()"],"streams":["events","activity"],"api":["connection","stats"],"connection":["close"]}
     }
   ]
 }

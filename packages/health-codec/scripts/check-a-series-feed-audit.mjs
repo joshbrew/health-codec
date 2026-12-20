@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 const root = new URL("../../../", import.meta.url),
   read = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
-const a = await read("packages/health-codec/mindray-a-series-feed-audit.json"),
+const a = await read("packages/health-codec/evidence/audits/mindray-a-series-feed-audit.json"),
   b = await read("docs/health-codec-integration-backlog.json"),
   w = b.ventilator_work,
   v = a.validation;
@@ -67,7 +67,7 @@ for (const [key, names] of [
 assert.equal(v.isolatedNodeInstall.proof.rawIdentity, true);
 assert.equal(v.isolatedNodeInstall.proof.explicitEof, true);
 assert.equal(v.isolatedCoreInstall.proof.common.closeReceipt, true);
-if (w.audit === "packages/health-codec/mindray-a-series-feed-audit.json") {
+if (w.audit === "packages/health-codec/evidence/audits/mindray-a-series-feed-audit.json") {
   for (const key of [
     "scope",
     "increments",
@@ -85,7 +85,7 @@ if (w.audit === "packages/health-codec/mindray-a-series-feed-audit.json") {
 } else {
   assert.equal(
     w.ethernetFeedAudit,
-    "packages/health-codec/mindray-a-series-feed-audit.json",
+    "packages/health-codec/evidence/audits/mindray-a-series-feed-audit.json",
   );
   assert.equal(w.ethernetFeedImplemented, true);
 }
@@ -98,7 +98,7 @@ for (const name of [
 const target = b.priority_plan.priorities
   .find((p) => p.number === 9)
   .targets.find((t) => t.id === "ventilators");
-if (w.audit === "packages/health-codec/mindray-a-series-feed-audit.json")
+if (w.audit === "packages/health-codec/evidence/audits/mindray-a-series-feed-audit.json")
   assert.deepEqual(target.increments, a.increments);
 else
   assert.deepEqual(

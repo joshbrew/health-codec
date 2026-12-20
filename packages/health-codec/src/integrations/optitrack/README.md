@@ -2,22 +2,165 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../OPTITRACK.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/OPTITRACK.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected NatNet4.2 UDP/multicast frames and model descriptions**
 
 Independent full-frame codec and passive worker/HTTP proof. Actual Motive/runtime, other versions and hardware pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/motion/OPTITRACK.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `{ profile, source }`.
 
 ~~~js
-import { natNetDevice } from "health-codec/local/optitrack"
-import { natNetUdpDevice } from "health-codec-node/optitrack"
+import { createHealthApi } from 'health-codec/api';
+import { natNetDevice } from 'health-codec/local/optitrack';
+
+const sensor = natNetDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `natNetDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `write`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>natNetUdpDevice · health-codec-node/optitrack</summary>
+
+**Node host** · `health-codec-node`.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/motion/OPTITRACK.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `{ udp, profile, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { natNetUdpDevice } from 'health-codec-node/optitrack';
+
+const sensor = natNetUdpDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `natNetUdpDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats`, `udp` |
+| `device.api.connection()` | `read`, `write`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Integration ID: `optitrack`. [Full guide](../../../OPTITRACK.md). [Route manifest](integration.json).
+Integration ID: `optitrack`. [Full guide](../../../docs/motion/OPTITRACK.md). [Route manifest](integration.json).
 
 Owned [types](types.ts),[codec](codec.ts),[passive client](client.ts),[common factory](device.ts). Public `health-codec/local/optitrack`;optional selected UDP/IPv4 multicast `health-codec-node/optitrack`. Native tools use `.api`.
 
@@ -31,7 +174,7 @@ Checked4.2 frames,seven model-description types,server metadata/logs/responses a
 
 <img src="../../../assets/icons/optitrack.svg" width="28" height="28" alt="Optical pose and analog acquisition">
 
-This is a specific4.2 packet contract,not a claim of automatic compatibility with every Motive/NatNet version. Current vendor documentation also describes4.5;that profile was not implemented from the older sample. [Coverage/source pins](../../../optitrack-coverage.json),[owned source](../../../src/integrations/optitrack/README.md).
+This is a specific4.2 packet contract,not a claim of automatic compatibility with every Motive/NatNet version. Current vendor documentation also describes4.5;that profile was not implemented from the older sample. [Coverage/source pins](../../../evidence/coverage/optitrack-coverage.json),[owned source](README.md).
 
 ## Minimal setup
 
@@ -134,13 +277,13 @@ Limits: datagram65,507bytes;aggregate records/strings/channels/samples4,096 by d
 
 The shared feed owns open/read deadlines (default15seconds,max300seconds),close acknowledgment (default2seconds,max30seconds),late-open cleanup and cross-vendor transport leases. The shared Node UDP ring defaults256datagrams/1MiB (max4,096/16MiB),with constant-time enqueue/dequeue. Overflow/oversize fails visibly and clears retained bytes;there is no silent eviction or claim of network backpressure. Closing a passive listener cannot stop Motive/cameras,so `nativeAcquisitionStopped:false` stays explicit. Native error messages contain codes rather than source names/samples.
 
-The existing [acquisition-worker server](../../../SERVER.md) runs this same factory for request/response or streaming application access. Real UDP/multicast,parsing and common reads can run in that worker while the existing authorization layer pins device/target-user access. Client setup cannot override the host's source,channel or transport selection. No new backend/server is bundled.
+The existing [acquisition-worker server](../../../docs/api/SERVER.md) runs this same factory for request/response or streaming application access. Real UDP/multicast,parsing and common reads can run in that worker while the existing authorization layer pins device/target-user access. Client setup cannot override the host's source,channel or transport selection. No new backend/server is bundled.
 
 ## Source audit and validation
 
 Primary protocol guidance: [vendor NatNet documentation](https://docs.optitrack.com/developer-tools/natnet-sdk/natnet-4.5),[data types](https://docs.optitrack.com/developer-tools/natnet-sdk/natnet-data-types),and the vendor-authored4.2 headers/PacketClient/PythonClient files in [this pinned public sample snapshot](https://github.com/whoenig/NatNetSDKCrossplatform/tree/4218ed0668d8bba7d566dac5794f5ad16734a1c9). The repository's older README version/license summary does not replace the individual file headers;the audit uses their actual4.2 definitions. The Python sample contains an incomplete clock-suffix path and display conversions,so it is not used as a runtime or clock authority. Unsigned clocks and packed server metadata follow the C++ wire definitions.
 
-The implementation and fixtures are original. Vendor source files were read only in development;no SDK code,headers,library,manual or vendor test recording is redistributed or required. The newer archive was not obtained in this audit;there is no4.5 claim. Exact reference blobs and implementation limitations are listed in [coverage](../../../optitrack-coverage.json).
+The implementation and fixtures are original. Vendor source files were read only in development;no SDK code,headers,library,manual or vendor test recording is redistributed or required. The newer archive was not obtained in this audit;there is no4.5 claim. Exact reference blobs and implementation limitations are listed in [coverage](../../../evidence/coverage/optitrack-coverage.json).
 
 Validation includes27 new tests,18 independently generated Python struct vectors,all seven description kinds,eight frame sections,malformed/oversized/truncated packets,exact clocks/nonfinite data,leases,cancellation and version-change cleanup. Real loopback UDP and explicit loopback multicast are tested. Multicast acquisition/model/sensor data travel through the existing authenticated worker HTTP path with no optional backend. An actual browser module worker parses the vectors and runs typed common getters. Strict public positive/negative type examples and installed-package checks cover both entry points;focused shared-transport regressions run without the full suite.
 

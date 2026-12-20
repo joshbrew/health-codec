@@ -65,7 +65,7 @@ if (
   console.log(JSON.stringify(result));
 } else {
   const a = JSON.parse(
-    await readFile(new URL("../manus-audit.json", import.meta.url), "utf8"),
+    await readFile(new URL("../evidence/audits/manus-audit.json", import.meta.url), "utf8"),
   );
   assert.equal(a.completedSteps, 4);
   assert.equal(a.deviceBaselineComplete, true);

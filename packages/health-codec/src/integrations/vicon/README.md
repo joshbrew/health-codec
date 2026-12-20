@@ -2,22 +2,165 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../VICON.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/VICON.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected Tracker4.3 OSC over UDP**
 
 Independent frame/model/event codec and passive worker proof. Actual Tracker/model/timecode/network acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/motion/VICON.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `{ profile, source }`.
 
 ~~~js
-import { viconOscDevice } from "health-codec/local/vicon"
-import { viconOscUdpDevice } from "health-codec-node/vicon"
+import { createHealthApi } from 'health-codec/api';
+import { viconOscDevice } from 'health-codec/local/vicon';
+
+const sensor = viconOscDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `viconOscDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `write`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>viconOscUdpDevice · health-codec-node/vicon</summary>
+
+**Node host** · `health-codec-node`.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/motion/VICON.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`options` uses `{ udp, profile, source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { viconOscUdpDevice } from 'health-codec-node/vicon';
+
+const sensor = viconOscUdpDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `viconOscUdpDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats`, `udp` |
+| `device.api.connection()` | `read`, `write`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Integration ID: `vicon`. [Full guide](../../../VICON.md). [Route manifest](integration.json).
+Integration ID: `vicon`. [Full guide](../../../docs/motion/VICON.md). [Route manifest](integration.json).
 
 Owned [types](types.ts),[codec](codec.ts),[passive feed projection](client.ts),[common factory](device.ts). Public `health-codec/local/vicon`;optional built-in UDP `health-codec-node/vicon`. Native tools use only `.api`.
 
@@ -31,7 +174,7 @@ All six checked Tracker4.3 OSC families,exact native integer/float/timecode fiel
 
 <img src="../../../assets/icons/vicon.svg" width="28" height="28" alt="Optical motion and device data">
 
-This is the six-family OSC contract checked against the Tracker4.3 manual. It does not imply full Vicon DataStream SDK,Nexus,Shogun,VRPN,remote control or binary UDP Object Stream coverage. [Coverage and verification](../../../vicon-coverage.json),[owned integration](../../../src/integrations/vicon/README.md).
+This is the six-family OSC contract checked against the Tracker4.3 manual. It does not imply full Vicon DataStream SDK,Nexus,Shogun,VRPN,remote control or binary UDP Object Stream coverage. [Coverage and verification](../../../evidence/coverage/vicon-coverage.json),[owned integration](README.md).
 
 ## Minimal setup
 
@@ -125,7 +268,7 @@ The canonical datagram feed shares physical ownership/deadline/late-close handli
 
 Node uses the existing selected-peer UDP receiver:one256-datagram/1MiB constant-time ring by default,up to4,096datagrams/16MiB. Wrong peers are counted before protocol parsing. Oversize/overflow closes visibly and releases retained bytes;there is no silent eviction or network-backpressure claim. Closing this passive listener cannot stop Tracker/cameras;`nativeAcquisitionStopped:false` remains explicit. Kernel/network loss is outside this application queue bound.
 
-Register the same factory in an existing device-module and use [the acquisition-worker server](../../../SERVER.md) for HTTP/socket integrations. The real UDP socket and decoder then run in that worker;the existing authorization rules own device/target-user access. Browsers can parse explicitly supplied host feeds in module workers or use the existing authenticated remote client. This implementation adds no browser UDP API or separate gateway/server.
+Register the same factory in an existing device-module and use [the acquisition-worker server](../../../docs/api/SERVER.md) for HTTP/socket integrations. The real UDP socket and decoder then run in that worker;the existing authorization rules own device/target-user access. Browsers can parse explicitly supplied host feeds in module workers or use the existing authenticated remote client. This implementation adds no browser UDP API or separate gateway/server.
 
 Validation includes25 new focused tests,20 independently generated Python struct vectors,positive/negative public TypeScript consumers,actual loopback UDP,authenticated worker HTTP and an actual browser module worker. Frame int64,timetags,NaN payload bits,signed zero,infinity,source ownership and sensor/raw hints survive the installed-package path without an optional backend. Focused EmotiBit/MVN regressions cover the extracted framing/transport boundaries;the full suite was not rerun. An original representative icon is included in the README and icon manifest.
 

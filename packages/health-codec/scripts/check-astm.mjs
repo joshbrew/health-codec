@@ -3,9 +3,9 @@ import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 const root = new URL("../", import.meta.url),
   read = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
-const astm = await read("astm-coverage.json"),
-  atellica = await read("atellica-coverage.json"),
-  cobas = await read("cobas-c311-coverage.json"),
+const astm = await read("evidence/coverage/astm-coverage.json"),
+  atellica = await read("evidence/coverage/atellica-coverage.json"),
+  cobas = await read("evidence/coverage/cobas-c311-coverage.json"),
   fields = await read("src/integrations/atellica/fields.json"),
   pkg = await read("package.json");
 assert.equal(Object.keys(fields.records).length, 13);
@@ -39,7 +39,7 @@ assert.equal(
 );
 for (const id of ["astm", "atellica", "cobas-c311"]) {
   assert.ok(pkg.exports["./clinical/" + id]);
-  for (const f of [id.toUpperCase() + ".md", id + "-coverage.json"])
+  for (const f of ["docs/clinical/" + id.toUpperCase() + ".md", "evidence/coverage/" + id + "-coverage.json"])
     assert.ok(pkg.files.includes(f));
   for (const f of [
     "dist/clinical/" + id + ".js",

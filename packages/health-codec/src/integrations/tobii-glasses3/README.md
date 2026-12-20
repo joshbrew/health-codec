@@ -2,21 +2,91 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../TOBII-GLASSES3.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/TOBII-GLASSES3.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Glasses3 HTTP/WebSocket g3api**
 
 283 typed native paths and common gaze/pupil/motion/events implemented. Physical/current firmware and media acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/motion/TOBII-GLASSES3.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `{ source, serial, url }`.
 
 ~~~js
-import { glasses3Device } from "health-codec/local/tobii-glasses3"
+import { createHealthApi } from 'health-codec/api';
+import { glasses3Device } from 'health-codec/local/tobii-glasses3';
+
+const sensor = glasses3Device(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `glasses3Device` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `start`, `stop`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `tobii-glasses3`. [Full guide](../../../TOBII-GLASSES3.md). [Machine-readable routes](integration.json).
+Integration ID: `tobii-glasses3`. [Full guide](../../../docs/motion/TOBII-GLASSES3.md). [Machine-readable routes](integration.json).
 
 Owned [types](types.ts), [native signatures](api-types.ts), [protocol metadata](protocol.ts), [wire validation](wire.ts), [native client](client.ts) and [common factory](device.ts). Public `health-codec/local/tobii-glasses3`;native tools use only `.api`.
 
@@ -26,11 +96,11 @@ Browser/worker/Node22 standard WebSocket/fetch;no vendor SDK,Python,FFI or socke
 
 ## Tobii Pro Glasses 3
 
-The independent JavaScript client supplies typed native G3API calls and familiar gaze, pupil, motion and event handles. Public import: `health-codec/local/tobii-glasses3`. It works with standard browser/worker WebSocket and fetch APIs, including Node22's built-in implementations. No Tobii SDK, Python, FFI, LSL, Node gateway or third-party socket backend is needed for direct acquisition. Optional server applications reuse [SERVER.md](../../../SERVER.md).
+The independent JavaScript client supplies typed native G3API calls and familiar gaze, pupil, motion and event handles. Public import: `health-codec/local/tobii-glasses3`. It works with standard browser/worker WebSocket and fetch APIs, including Node22's built-in implementations. No Tobii SDK, Python, FFI, LSL, Node gateway or third-party socket backend is needed for direct acquisition. Optional server applications reuse [SERVER.md](../../../docs/api/SERVER.md).
 
 <img src="../../../assets/icons/tobii-glasses3.svg" width="28" height="28" alt="Wearable gaze and motion">
 
-This route is **Glasses3's direct network API**. It does not imply support for screen-based Tobii Pro Spectrum/Fusion/Spark or consumer Tobii Stream Engine devices. Those products use different APIs. [Coverage/evidence](../../../tobii-glasses3-coverage.json), [all283 native wire signatures](../../../TOBII-GLASSES3-API.md), [owned source folder](../../../src/integrations/tobii-glasses3/README.md).
+This route is **Glasses3's direct network API**. It does not imply support for screen-based Tobii Pro Spectrum/Fusion/Spark or consumer Tobii Stream Engine devices. Those products use different APIs. [Coverage/evidence](../../../evidence/coverage/tobii-glasses3-coverage.json), [all283 native wire signatures](../../../docs/motion/TOBII-GLASSES3-API.md), [owned source folder](README.md).
 
 ## Minimal common workflow
 
@@ -105,7 +175,7 @@ const result = await client.call('/rudimentary!send-event', [
 
 The native client types cover **173 properties (51 writable),54 actions and56 signals across30 object templates**. They include recorder/recording metadata, battery/storage/head-unit/scenecamera status, network, calibration, settings, firmware-upgrade and WebRTC control endpoints. Read/write distinction and action argument order are checked. Dynamic UUID/serial path segments cannot inject a second path or operation. Native `get`, `set` and `call` return `{data,raw,text}`; signal callbacks receive `{path,signalId,body,raw,text}`.
 
-The independently generated [signature reference](../../../TOBII-GLASSES3-API.md) lists every checked path and positional input/output. Completion/JSDoc expose precise primitives/enums/tuples plus sensor records. Where the source snapshot specifies only `object` or `array`, the deeper contents deliberately remain JSON; no unpublished structure is invented. Metadata lookup preserves Base64 strings/null and count sentinels such as-1 are not normalized away. Known frequency/key lists are typed and checked as numeric/string arrays. Unknown returned enum strings remain visible for firmware extensions.
+The independently generated [signature reference](../../../docs/motion/TOBII-GLASSES3-API.md) lists every checked path and positional input/output. Completion/JSDoc expose precise primitives/enums/tuples plus sensor records. Where the source snapshot specifies only `object` or `array`, the deeper contents deliberately remain JSON; no unpublished structure is invented. Metadata lookup preserves Base64 strings/null and count sentinels such as-1 are not normalized away. Known frequency/key lists are typed and checked as numeric/string arrays. Unknown returned enum strings remain visible for firmware extensions.
 
 ```js
 import { connectGlasses3 } from 'health-codec/local/tobii-glasses3';
@@ -153,6 +223,6 @@ Retention uses conservative estimates: native callbacks charge8bytes per source-
 
 The primary source is Tobii's [official SDK repository](https://github.com/tobii/tobii-glasses3-sdk/tree/37aa0a8831bd4fcef0980e400bfe4b02424fbe80), especially its [2.2.4 API snapshot](https://github.com/tobii/tobii-glasses3-sdk/blob/37aa0a8831bd4fcef0980e400bfe4b02424fbe80/examples/G3DocumentExtractor/miniweb/htdocs/2.2.4.json), [record parser](https://github.com/tobii/tobii-glasses3-sdk/blob/37aa0a8831bd4fcef0980e400bfe4b02424fbe80/source/ParserHelpers.cs) and [native request implementation](https://github.com/tobii/tobii-glasses3-sdk/blob/37aa0a8831bd4fcef0980e400bfe4b02424fbe80/source/G3ApiBase.cs). The official [Python WebSocket client](https://github.com/tobiipro/g3pylib/blob/1798de90a827401ef3aeacd8476cd9d3524ed076/src/g3pylib/websocket/__init__.py) confirms scalar writes, action argument arrays and null/numeric subscriptions. The independent generator consumes an explicitly supplied source snapshot and emits factual wire signatures plus original JSDoc; it copies no vendor implementation, help prose or observed device IDs. No SDK assets/licenses/binaries are redistributed.
 
-Validation:23 core tests,1 actual Node-native WebSocket/HTTP simulator test,1 authenticated acquisition-worker HTTP test,77 BIDS/MRD regressions,strict positive/negative public compiler cases,and an actual browser module worker using real local WebSockets/HTTP. The keepalive lifecycle is also checked with controlled time. Firmware help retains out-of-range lexical integer limits as exact native bigint through the shared bounded JSON parser; ordinary sensor messages retain strict safe-number validation. Original description text remains available for byte-faithful storage. All sensor/network data is synthetic;physical glasses and firmware acceptance remain untested. [Installed package/import/icon evidence](../../../tobii-glasses3-coverage.json).
+Validation:23 core tests,1 actual Node-native WebSocket/HTTP simulator test,1 authenticated acquisition-worker HTTP test,77 BIDS/MRD regressions,strict positive/negative public compiler cases,and an actual browser module worker using real local WebSockets/HTTP. The keepalive lifecycle is also checked with controlled time. Firmware help retains out-of-range lexical integer limits as exact native bigint through the shared bounded JSON parser; ordinary sensor messages retain strict safe-number validation. Original description text remains available for byte-faithful storage. All sensor/network data is synthetic;physical glasses and firmware acceptance remain untested. [Installed package/import/icon evidence](../../../evidence/coverage/tobii-glasses3-coverage.json).
 
 Remaining work includes physical/current firmware and sustained throughput; calibrated units/frames and trustworthy cross-stream clocks; RTSP/WebRTC media pipelines and scene/eye-video/audio decode; robust large recording/log streaming and SD-card formats; application-specific control/readback workflows and broader screen-based Tobii Pro SDK coverage. The older App-TobiiPro LSL connector's six fields, hard-coded600Hz and direct SDK-system-time stamps are a separate narrow contract and are not used as this route's data model.

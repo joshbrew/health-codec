@@ -2,21 +2,63 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../RINGCONN.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/RINGCONN.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Observed publisher-scoped Health Connect/HealthKit records**
 
 Canonical history, changes and native provenance implemented. Direct ring BLE/cloud/export and physical acceptance unresolved.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/wearables/RINGCONN.md) for the accepted values. Pass the [connection or input settings](../../../docs/wearables/RINGCONN.md) as `setup`.
+
+`input` uses `RingConnOptions { targetUserId, connectionId, bridge, deviceId, provider, originAppIds }`. Use `{ fromTimeMs, toTimeMs }` for `request`.
 
 ~~~js
-import { ringConnDevice } from "health-codec/local/ringconn"
+import { createHealthApi } from 'health-codec/api';
+import { ringConnDevice } from 'health-codec/local/ringconn';
+
+const sensor = ringConnDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getSleep(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `ringConnDevice` |
+| --- | --- |
+| Read once | `getSleep(request)`, `getHeartRate(request)`, `getSteps(request)`, `getWeight(request)`, `getOxygenSaturation(request)`, `getRespiration(request)`, `getActivity(request)`, `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `close`, `availability`, `readAccess`, `requestReadAccess`, `historyPage`, `changesPage`, `history`, `changes` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[Setup and data guide](../../../RINGCONN.md) · [routes](integration.json) · [primary sources](source.json).
+[Setup and data guide](../../../docs/wearables/RINGCONN.md) · [routes](integration.json) · [primary sources](source.json).
 
 `types.ts` declares RingConn scope/profile types;canonical HealthHistoryPage/HealthRecordFor provide page hints. `device.ts` configures the shared api/health-store-profile.ts coordinator as one inert `ringConnDevice` definition over the existing native health client and common workflow. The exact observed publisher IDs are mandatory;they identify an app,not a physical ring or serial.
 
@@ -26,7 +68,7 @@ Health Connect and HealthKit remain separate providers. Android adds the feature
 
 ## RingConn selected phone-store history
 
-`health-codec/local/ringconn` supplies a small,typed RingConn workflow through an explicitly selected Health Connect or HealthKit publisher. It reuses the canonical [native-store client](../../../HEALTH-HISTORY.md),[source predicates](../../../HEALTH-ORIGINS.md) and common device workflow. It does not connect directly to the ring or log into RingConn's cloud.
+`health-codec/local/ringconn` supplies a small,typed RingConn workflow through an explicitly selected Health Connect or HealthKit publisher. It reuses the canonical [native-store client](../../../docs/health-services/HEALTH-HISTORY.md),[source predicates](../../../docs/api/HEALTH-ORIGINS.md) and common device workflow. It does not connect directly to the ring or log into RingConn's cloud.
 
 ```js
 import { createHealthApi } from 'health-codec/api';
@@ -107,7 +149,7 @@ For HTTP/socket applications,use the existing [device server registry](../../../
 
 ## Validation and remaining gates
 
-Strict build and positive/negative consumers cover concrete skin/sleep shapes,provider-specific APIs and unsupported metric/setup hints. Twelve focused JavaScript checks plus52 affected source/history/common checks pass. Two native SDK tests run on the installed read-only Android17/API37 emulator,using only the official Health Connect fake and a feature-status test double. The generated SDK fixture also passes the public JavaScript normalizer. The optional bridge compiles against connect-client1.1.0;the three real JavaScript/Capacitor smoke checks test availability/permission status without prompting or reading personal health records. Browser-worker,authenticated worker-HTTP and core-only offline-package proofs are tracked in [the audit](../../../ringconn-audit.json).
+Strict build and positive/negative consumers cover concrete skin/sleep shapes,provider-specific APIs and unsupported metric/setup hints. Twelve focused JavaScript checks plus52 affected source/history/common checks pass. Two native SDK tests run on the installed read-only Android17/API37 emulator,using only the official Health Connect fake and a feature-status test double. The generated SDK fixture also passes the public JavaScript normalizer. The optional bridge compiles against connect-client1.1.0;the three real JavaScript/Capacitor smoke checks test availability/permission status without prompting or reading personal health records. Browser-worker,authenticated worker-HTTP and core-only offline-package proofs are tracked in [the audit](../../../evidence/audits/ringconn-audit.json).
 
 The official export/privacy material does not provide the versioned CSV columns needed for a faithful dedicated importer. No CSV schema,developer endpoint or BLE wire protocol is invented. A documented schema or authorized representative export is needed for that route. Raw PPG,proprietary scores,full vendor-account history,direct BLE/cloud access and additional native types remain separate. HealthKit compilation,real RingConn4.5.0 ingestion,model/region/permission behavior and physical data acceptance remain priority1,last.
 
@@ -115,4 +157,4 @@ Rebuild native and JavaScript pieces together when updating the record catalog. 
 
 ## Shared profile coordinator
 
-RingConn and [Circular](../../../CIRCULAR.md) now use one internal api/health-store-profile.ts coordinator for strict route choices,setup,source scope and typed getter generation. Canonical HealthHistoryPage<M>/HealthRecordFor<M> types replace brand-specific page type names;the runtime page and cursor format are unchanged. Neither profile imports the other. The RingConn regressions,browser/HTTP and offline-package proofs pass after consolidation;the selected graph is recorded in its current audit.
+RingConn and [Circular](../../../docs/wearables/CIRCULAR.md) now use one internal api/health-store-profile.ts coordinator for strict route choices,setup,source scope and typed getter generation. Canonical HealthHistoryPage<M>/HealthRecordFor<M> types replace brand-specific page type names;the runtime page and cursor format are unchanged. Neither profile imports the other. The RingConn regressions,browser/HTTP and offline-package proofs pass after consolidation;the selected graph is recorded in its current audit.

@@ -3,7 +3,7 @@
   "id": "emotibit",
   "name": "EmotiBit",
   "kind": "integration",
-  "guide": "../../../EMOTIBIT.md",
+  "guide": "../../../docs/biofeedback/EMOTIBIT.md",
   "routes": [
     {
       "kind": "native",
@@ -114,27 +114,37 @@
     {
       "name": "brainFlowProfileDevice",
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
-      "import": "health-codec-node/profiles"
+      "import": "health-codec-node/profiles",
+      "example": {"args": ["'emotibit'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getPpg()"},
+      "usage": {"reads":["getPpg()","getAccelerometer()","getGyroscope()","getMagnetometer()","getEda()","getTemperature()"],"streams":["ppg","accelerometer","gyroscope","magnetometer","eda","temperature"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
     },
     {
       "name": "emotiBitDevice",
       "source": "device.ts",
-      "import": "health-codec/local/emotibit"
+      "import": "health-codec/local/emotibit",
+      "example": {"args": ["metrics", "input"], "start": "{}"},
+      "usage": {"inputs":{"metrics":"readonly EmotiBitMetric[]","input":"{ source }"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","close"],"reads":"selected"}
     },
     {
       "name": "emotiBitWifiDevice",
       "source": "../../../../health-codec-node/src/integrations/emotibit/wifi.mjs",
-      "import": "health-codec-node/emotibit"
+      "import": "health-codec-node/emotibit",
+      "example": {"args": ["metrics", "options"], "start": "{}"},
+      "usage": {"inputs":{"metrics":"readonly EmotiBitMetric[]","options":"EmotiBitWifiDeviceOptions { source, wifi }"},"streams":"selected","commands":["setPower(input)","startRecording(input)","stopRecording"],"api":["connection","stats","wifi"],"connection":["read","stats","close"],"reads":"selected"}
     },
     {
       "name": "emotiBitOscDevice",
       "source": "osc.ts",
-      "import": "health-codec/local/emotibit"
+      "import": "health-codec/local/emotibit",
+      "example": {"args": ["metrics", "input"], "start": "{}"},
+      "usage": {"inputs":{"input":"{ source }"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","close"],"reads":"selected"}
     },
     {
       "name": "emotiBitOscUdpDevice",
       "source": "../../../../health-codec-node/src/integrations/emotibit/osc.mjs",
-      "import": "health-codec-node/emotibit"
+      "import": "health-codec-node/emotibit",
+      "example": {"args": ["metrics", "input"], "start": "{}"},
+      "usage": {"inputs":{"input":"EmotiBitOscUdpOptions { source, udp }"},"streams":"selected","api":["connection","stats","udp"],"connection":["read","stats","close"],"reads":"selected"}
     }
   ]
 }

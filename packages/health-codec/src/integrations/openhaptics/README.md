@@ -2,21 +2,96 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../OPENHAPTICS-SERVER.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/OPENHAPTICS-SERVER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected HD/HL native monitoring and worker HTTP/socket**
 
 Pinned ABI contracts and synthetic SDK/browser/package proofs. Real SDK/platform/hardware and managed output pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Node host** · `health-codec-node` requires Python, the bridge library and OpenHaptics runtime.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/OPENHAPTICS-SERVER.md) for the accepted values. Pass the [connection or input settings](../../../docs/haptics/OPENHAPTICS-SERVER.md) as `setup`.
+
+`options` uses `OpenHapticsDeviceOptions { pythonExecutable, bridgeLibraryPath, libraryPath, profile, selection, mode }`.
 
 ~~~js
-import { openHapticsDevice } from "health-codec-node/openhaptics/device"
+import { createHealthApi } from 'health-codec/api';
+import { openHapticsDevice } from 'health-codec-node/openhaptics/device';
+
+const sensor = openHapticsDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getActivity();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `openHapticsDevice` |
+| --- | --- |
+| Read once | `getForce()`, `getTorque()`, `getActivity()`, `getProfile()` |
+| Stream names | `activity`, `force`, `torque` |
+| Commands | `device.command('status')` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `readBatch`, `close`, `stats` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('activity', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Request `status` through the shared command API.
+
+~~~js
+const response = await device.command('status');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Owned native-contract and monitoring workflow folder. [integration.json](integration.json) lists routes and source ownership. See [native contracts](../../../OPENHAPTICS.md),[common setup/getters/streams](../../../OPENHAPTICS-DEVICE.md),and [server setup / selected4/4 baseline](../../../OPENHAPTICS-SERVER.md).
+Owned native-contract and monitoring workflow folder. [integration.json](integration.json) lists routes and source ownership. See [native contracts](../../../docs/haptics/OPENHAPTICS.md),[common setup/getters/streams](../../../docs/haptics/OPENHAPTICS-DEVICE.md),and [server setup / selected4/4 baseline](../../../docs/haptics/OPENHAPTICS-SERVER.md).
 
 `native-catalog.ts` contains independently extracted ABI facts for the official Windows3.5.0 and Linux3.4-0 artifacts. `reads.ts` owns49 selected typed HD read receipt formats and bounded validation. `source.json` pins inspected headers/manuals/license hashes. Public import:`health-codec/local/openhaptics`.
 
@@ -28,7 +103,7 @@ Optional native monitoring lives in [the Node owner](../../../../health-codec-no
 
 ## OpenHaptics selected monitoring baseline4/4
 
-The selected software route now includes [pure HD/HL contracts](../../../OPENHAPTICS.md),the [optional native monitor](../../../../health-codec-node/OPENHAPTICS.md),the [typed common workflow](../../../OPENHAPTICS-DEVICE.md),and authenticated HTTP/socket hosting. It executes the49 selected HD getter formats through a stopped-scheduler monitor. The122 HD/HL ABI descriptors per reviewed profile are references,not a full native executor. Vendor SDK/driver/device/Linux-runtime acceptance and wider HDU/QuickHaptics/HL rendering/managed output remain separate work.
+The selected software route now includes [pure HD/HL contracts](../../../docs/haptics/OPENHAPTICS.md),the [optional native monitor](../../../../health-codec-node/OPENHAPTICS.md),the [typed common workflow](../../../docs/haptics/OPENHAPTICS-DEVICE.md),and authenticated HTTP/socket hosting. It executes the49 selected HD getter formats through a stopped-scheduler monitor. The122 HD/HL ABI descriptors per reviewed profile are references,not a full native executor. Vendor SDK/driver/device/Linux-runtime acceptance and wider HDU/QuickHaptics/HL rendering/managed output remain separate work.
 
 ```js
 import { openHapticsServerModule } from 'health-codec-node/openhaptics/server';

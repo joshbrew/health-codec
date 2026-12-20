@@ -2,27 +2,87 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../INTERVALS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../docs/health-services/INTERVALS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Intervals.icu REST, API keys/OAuth and exports**
 
 Native read/poll contracts and synthetic storage checks. Actual athlete/account/scopes acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/health-services/INTERVALS.md) for grants and query limits. Supply the query for `getSleep` as `request`.
+
+Pass `request`, `authentication` in `clientOptions`. Supply the HTTP request function from your host.
 
 ~~~js
-import { intervalsDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { intervalsDevice } from 'health-codec/api/sources/intervals';
+import { createIntervalsDataClient } from 'health-codec/cloud/intervals';
+
+const client = createIntervalsDataClient(clientOptions);
+const sensor = intervalsDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getSleep(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `intervalsDevice` |
+| --- | --- |
+| Read once | `getSleep()`, `getHeartRate()`, `getHrv()`, `getActivity(request)`, `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `read` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  sleep: undefined,
+  heartRate: undefined,
+});
+
+console.log(batch.results.sleep);
+console.log(batch.results.heartRate);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `intervals`. [Full guide](../../../INTERVALS.md). [Machine-readable routes](integration.json).
+Integration ID: `intervals`. [Full guide](../../../docs/health-services/INTERVALS.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [expected-intervals.ts](cloud/expected-intervals.ts), [intervals-routes.ts](cloud/intervals-routes.ts), [intervals.ts](cloud/intervals.ts), [device.ts](device.ts) | `health-codec/cloud/intervals` |
 
-Common handles: [intervalsDevice](device.ts) (`health-codec/api/sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [intervalsDevice](device.ts) (`health-codec/api/sources/intervals`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
@@ -42,7 +102,7 @@ Reviewed **2026-10-21** against the [official OpenAPI reference](https://interva
 [OAuth guide](https://forum.intervals.icu/t/intervals-icu-oauth-support/2759),
 [integration cookbook](https://forum.intervals.icu/t/intervals-icu-api-integration-cookbook/80090)
 and [API terms](https://forum.intervals.icu/t/intervals-icu-api-terms-and-conditions/114087).
-[intervals-coverage.json](../../../intervals-coverage.json) accounts for **149 schema operations
+[intervals-coverage.json](../../../evidence/coverage/intervals-coverage.json) accounts for **149 schema operations
 across 117 paths**, all **111 schemas / 2,310 schema field entries**, request
 parameters, response references, exclusions and access/validation limits. Referenced
 schemas retain their names instead of expanding recursive trees indefinitely.
@@ -147,7 +207,7 @@ const curve = await client.read('getActivityPowerCurve', {
 // Generic reads return {data, headers}; convenience tree methods return data.
 ```
 
-`boundedHostRequest` follows [CloudContext.request](../../../CLOUD.md): allow only the fixed
+`boundedHostRequest` follows [CloudContext.request](../../../docs/api/CLOUD.md): allow only the fixed
 HTTPS origin, reject redirects, omit cookies, enforce body/node/depth/deadline
 limits and account/app quotas before buffering/parsing, and preserve large JSON
 integers with `numericMode: 'lossless-integers'`. These are required host transport
@@ -290,7 +350,7 @@ timestamp clock or physical unit is invented. Intervals.icu documents that
 requesting `raw_watts` (or omitting types) can rename original watts, while fixed
 watts may be returned as `watts`; choose explicit types and preserve names.
 Streams are recorded workout history, not browser/BLE real-time streams. For raw
-local processing use the separate [device/processing APIs](../../../COVERAGE.md).
+local processing use the separate [device/processing APIs](../../../docs/reference/COVERAGE.md).
 
 Known credential/invitation keys are removed recursively before JSON is returned
 or stored: `icu_api_key`, `icu_friend_invite_token`, `shareToken`, `password`,

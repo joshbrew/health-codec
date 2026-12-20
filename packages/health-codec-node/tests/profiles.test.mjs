@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHealthApi } from 'health-codec/api';
 import { brainFlowProfiles, bindBrainFlowProfile, groupBrainFlowProfileBatch, brainFlowProfileDevice } from '../src/profiles.mjs';
-const audit = JSON.parse(await readFile(new URL('../../health-codec/brainflow-profiles-coverage.json', import.meta.url), 'utf8'));
+const audit = JSON.parse(await readFile(new URL('../../health-codec/evidence/coverage/brainflow-profiles-coverage.json', import.meta.url), 'utf8'));
 const source = { targetUserId: 'synthetic-owner', connectionId: 'profiles', deviceId: 'synthetic-device', transport: 'fixture' };
 export function descriptorFixture(profileId, presets, boardId = brainFlowProfiles[profileId].boardId) {
   return audit.models.find(m => m.id === profileId).descriptors.filter(d => presets.includes(d.preset)).map(description => ({ id: `brainflow:${description.preset}`, kind: 'brainflow', name: description.name, sampleRateHz: description.sampling_rate, clockId: `fixture:${description.preset}`,

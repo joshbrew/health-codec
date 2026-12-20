@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "id": "obelab-step2",
+  "reviewedAt": "2026-11-01",
+  "status": "selected-scoped-snirf-recording-route-implemented",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "adapterImplemented": true,
+  "scope": "OBELAB2/3:host-attested standardSNIRF recording/core/common and host-fixed Node HDF5 worker route implemented. Required exact native SubjectID/optional observed tag pins,explicit ambiguous subject/series selection and scoped manifest/data/aux/stim/dataset APIs prevent other-subject/native bypass before I/O. All canonical raw matrices/types/units/clocks/probe/measurement/opaque extensions retained. Existing SNIRF owner/worker/wire/server reused;optional h5wasm loads only on start. Proprietary DB/MAT/XLSX/CSV layouts and current vendor file/model acceptance remain explicit gates,not guessed parsers.",
+  "publicEntries": [
+    "health-codec/files/obelab",
+    "health-codec-node/obelab/snirf"
+  ],
+  "sharedEntry": "health-codec/files/snirf",
+  "historicalEvidence": {
+    "step1": "evidence/audits/obelab-step1-audit.json",
+    "installedPackageProof": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "coreObservedProfile": true,
+        "nodeImportAndConstructionWithoutPeers": true,
+        "physicalHardware": false,
+        "vendorRuntimeLoaded": false,
+        "nativeBackendLoaded": false,
+        "rawIdentity": true,
+        "allNativeChannels": true,
+        "literalReferenceUncertainty": true,
+        "cleanClose": true,
+        "optionalPackagesInstalled": 0
+      }
+    }
+  },
+  "sources": [
+    {
+      "file": "tmp/pdfs/lite-channels.pdf",
+      "url": "https://www.obelab.com/upload_file/notice/editor/NIRSIT_LITE_Channel_Information%2812%29.pdf",
+      "bytes": 1447337,
+      "sha256": "d86dbf55e01534839a6df6281ceeb188a0ad81f1e4361cdc6a5c36ef52ceddac",
+      "boundary": "2022 channel table/page20 and Kids diagram/page18 checked visually;21pairings,model/auxiliary spacing/availability differences,not actual stream order or physical probe coordinates.",
+      "packaged": false,
+      "executed": false
+    },
+    {
+      "file": "tmp/pdfs/lite-analysis-3.1.0.pdf",
+      "url": "https://obelab.com/upload_file/down/%5BOBELAB%5DNIRSIT_Lite_Analysis_Tool_Manual_v3.1.0_ENG.pdf",
+      "bytes": 5985063,
+      "sha256": "eb350564cfcc7cdea50c7c7a8b1544b18166b2e2c98416624f99503b9dd3fa04",
+      "boundary": "Analysis3.1.0 DB/MAT/raw and processed Excel/conversion workflows;not complete versioned parser contracts.",
+      "packaged": false,
+      "executed": false
+    },
+    {
+      "file": "tmp/pdfs/lite-user-3.5.pdf",
+      "url": "https://obelab.com/upload_file/down/%5BOBELAB%5DNIRSIT_Lite_Manual_v3.5ENG.pdf",
+      "bytes": 2150642,
+      "sha256": "29b11467247039f38baa161413746c7545c92f174e274c206d7309acf65d352e",
+      "boundary": "User3.5 BLED112/OBELAB serial-dongle workflows and nominal optical specifications;no complete BLE/serial framing/control contract.",
+      "packaged": false,
+      "executed": false
+    },
+    {
+      "file": "lsl_demo_code.py",
+      "url": "https://github.com/CognitiveAutonomy/Site_Visit_2024_ITSDemo/blob/f90538bdb883fde5cd9473ecd53f16b4e8d39c46/QuadrotorEnv/lsl_demo_code.py",
+      "bytes": 2110,
+      "sha256": "1a46ef3a6b05c9153922e6a7064ad8369e082cf04acb6c72a6616dae477ae0ce",
+      "boundary": "Original research observed-source example only;cached UTF8/LF with final newline,not run/copied into API. First-stream selection/subsetting/rebased timestamps/unbounded history not copied.",
+      "packaged": false,
+      "executed": false
+    },
+    {
+      "file": "snirf-1.1.md",
+      "url": "https://github.com/fNIRS/snirf/blob/811c16ee730275d196b0ad910157ee632460bd57/snirf_specification.md",
+      "bytes": 60553,
+      "sha256": "8a34a932f63fa47d1e4b29be3914be22db30328d8d7144c5d44a5ead8dbda178",
+      "boundary": "Pinned public-domain stable1.1 hierarchy/metadata/optical/aux/stim/measurement/probe contract. Reuses the existing canonical parser,not an OBELAB proprietary export schema. Cached UTF8 with final newline.",
+      "executed": false,
+      "packaged": false
+    }
+  ],
+  "contract": {
+    "formatVersions": [
+      "1.0",
+      "1.1"
+    ],
+    "expectedSubjectId": "exact native SubjectID,not account authorization",
+    "expectedMetadata": "optional observed string tags only,no guessed manufacturer/model names",
+    "subjectSelection": "explicit when ambiguous,no automatic ID/first-subject fallback",
+    "nativeScope": "one selected subject;root formatVersion only;immutable captured allowlist;no other-subject/series/path/traversal backend reads",
+    "waveforms": "original Float32/Float64 and time/probe/measurement/aux/stim/extension shapes;no waveform copy or Lite reference substitution",
+    "ownershipFailure": "closes owned recording;cleanup failure surfaces sanitized backend error",
+    "runtime": "existing optional h5wasm file worker,lazy until explicit empty setup",
+    "snapshot": "host supplies an authorized immutable recording;no concurrent-writer snapshot guarantee"
+  },
+  "formatDispositions": [
+    {
+      "id": "snirf",
+      "status": "implemented-selected-standard-route",
+      "scope": "Canonical1.0/1.1 parser/scoped common/native/API/worker routes;synthetic route proof,not accepted current vendor files."
+    },
+    {
+      "id": "proprietary-db",
+      "status": "contract-required",
+      "requirement": "Exact tables/version/storage/endian/owner/session/clock/units and authorized vectors;extension alone not evidence of SQLite."
+    },
+    {
+      "id": "native-converted-mat",
+      "status": "contract-required",
+      "requirement": "Exact variable/struct/rank/optical/marker/identity/unit/time and exporter-version contract."
+    },
+    {
+      "id": "raw-xlsx-csv",
+      "status": "contract-required",
+      "requirement": "Full sheet/header/row/cell/missing-value/quality/wavelength/time/owner/version grammar and vectors."
+    },
+    {
+      "id": "processed-xlsx-csv",
+      "status": "contract-required",
+      "requirement": "Processing provenance/labels/units/rejection and independent timing;blank cells not zero/raw data."
+    }
+  ],
+  "validation": {
+    "newCoreChecks": 12,
+    "sharedCoreSnirfChecks": 17,
+    "newNodeChecks": 7,
+    "sharedNodeSnirfChecks": 10,
+    "offlineTarballChecks": 1,
+    "totalFocusedChecksThisIncrement": 47,
+    "strictCoreAndNodeHints": true,
+    "actualHdf5Worker": true,
+    "authenticatedWorkerHttp": true,
+    "readonlyFileHash": true,
+    "scopedNativeApi": true,
+    "physicalHardware": false,
+    "vendorRecording": false,
+    "newVendorRuntimeDownloads": 0
+  },
+  "installedPackageProof": {
+    "offlineTarballInstall": "passed",
+    "installedPackages": [
+      "health-codec",
+      "health-codec-node"
+    ],
+    "optionalBackendsInstalled": false,
+    "workspaceLinks": false,
+    "proof": {
+      "coreScopedRecording": true,
+      "nodeImportAndConstructionWithoutHdf5Peer": true,
+      "actualHdf5BackendLoaded": false,
+      "canonicalRawMatrices": true,
+      "exactNativeSubjectPin": true,
+      "otherSubjectDenied": true,
+      "originalNativeTimeUnits": true,
+      "cleanClose": true,
+      "optionalPackagesInstalled": 0,
+      "physicalHardware": false,
+      "vendorRecording": false
+    }
+  },
+  "implementationRefs": [
+    "packages/health-codec/docs/optical/OBELAB-SNIRF.md",
+    "packages/health-codec/evidence/audits/obelab-step2-audit.json",
+    "packages/health-codec/src/files/obelab.ts",
+    "packages/health-codec/src/integrations/obelab/snirf.ts",
+    "packages/health-codec/src/integrations/snirf/selection.ts",
+    "packages/health-codec/src/integrations/snirf/reader.ts",
+    "packages/health-codec/src/files/snirf.ts",
+    "packages/health-codec/tests/obelab-snirf.test.mjs",
+    "packages/health-codec/tests/fixtures/snirf.mjs",
+    "packages/health-codec/tests/consumer-obelab-snirf.ts",
+    "packages/health-codec/scripts/check-obelab-recording-audit.mjs",
+    "packages/health-codec-node/src/obelab-snirf.mjs",
+    "packages/health-codec-node/src/obelab-snirf.d.ts",
+    "packages/health-codec-node/src/integrations/obelab/snirf.mjs",
+    "packages/health-codec-node/examples/obelab-snirf-devices.mjs",
+    "packages/health-codec-node/tests/obelab-snirf.test.mjs",
+    "packages/health-codec-node/tests/obelab-snirf-types.ts",
+    "packages/health-codec-node/tests/obelab-snirf-http-proof.mjs",
+    "packages/health-codec-node/tests/obelab-snirf-server-fixture.mjs",
+    "packages/health-codec-node/tests/obelab-snirf-proof.mjs",
+    "packages/health-codec-node/scripts/check-obelab-snirf.mjs"
+  ],
+  "remaining": [
+    "Step3 final cross-route/model/native/runtime/resource audit.",
+    "Direct BLE/USBserial/SDK framing/identity/controls/clocks and proprietary recording contracts still require exact sources/vectors.",
+    "Actual current exporter/model/firmware/OS/runtime/permissions/immutable-file and sustained acceptance stays priority1,last."
+  ]
+}

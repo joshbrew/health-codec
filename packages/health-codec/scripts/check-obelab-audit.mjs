@@ -9,7 +9,7 @@ const core = new URL("../", import.meta.url),
   workspace = new URL("../../", core),
   read = async (base, p) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const audit = await read(core, "obelab-step1-audit.json"),
+const audit = await read(core, "evidence/audits/obelab-step1-audit.json"),
   pkg = await read(core, "package.json"),
   manifest = await read(core, "src/integrations/obelab/integration.json"),
   catalog = await read(core, "integration-catalog.json"),
@@ -94,7 +94,7 @@ assert.equal(installed.proof.nativeBackendLoaded, false);
 assert.equal(installed.proof.cleanClose, true);
 for (const p of audit.implementationRefs)
   assert.ok((await stat(new URL(p, workspace))).isFile(), p);
-for (const p of ["OBELAB.md", "obelab-step1-audit.json"])
+for (const p of ["docs/optical/OBELAB.md", "evidence/audits/obelab-step1-audit.json"])
   assert.ok(pkg.files.includes(p));
 let hashed = 0;
 if (process.argv.includes("--sources")) {
@@ -132,8 +132,8 @@ if (process.argv.includes("--work-state")) {
       : await read(
           core,
           work.completedSteps === 3
-            ? "obelab-final-audit.json"
-            : "obelab-step2-audit.json",
+            ? "evidence/audits/obelab-final-audit.json"
+            : "evidence/audits/obelab-step2-audit.json",
         );
   assert.deepEqual(work.validation, current.validation);
   assert.deepEqual(work.installedPackageProof, current.installedPackageProof);

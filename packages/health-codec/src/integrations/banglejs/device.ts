@@ -22,7 +22,7 @@ const bangleRoute = <S extends BangleStream>(stream: S) => ({
  * PPG includes raw/filt counts and vendor bpm/confidence; no inferred HRV or physical-voltage scale.
  * Reads return one full native batch; streams hold companion credit until the consumer advances.
  * Native ping, capabilities and controls remain on api.connection(); lastStopResult preserves discardedSamples.
- * @see ../../../BANGLE.md
+ * @see ../../../docs/wearables/BANGLE.md
  */
 export function bangleDevice(bounds: LocalBufferOptions = {}) {
   return callbackDevice({

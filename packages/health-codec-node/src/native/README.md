@@ -10,4 +10,4 @@
 
 Drivers and session factories live in [LSL](../integrations/lsl/) and [BrainFlow](../integrations/brainflow/). Choose `health-codec-node/lsl` or `health-codec-node/brainflow`. Each subpath imports its own factory and the shared session. Starting an operation requires the corresponding host-supplied shared library and Koffi.
 
-[Session APIs, clocks and filtering](../../../health-codec/BRIDGES.md)
+[Session APIs, clocks and filtering](../../../health-codec/docs/api/BRIDGES.md)

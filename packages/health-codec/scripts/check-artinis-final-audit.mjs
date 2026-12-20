@@ -3,8 +3,8 @@ import { readFile, stat } from "node:fs/promises";
 const core = new URL("../", import.meta.url),
   workspace = new URL("../../../", import.meta.url),
   json = async (u) => JSON.parse(await readFile(u, "utf8"));
-const a = await json(new URL("artinis-final-audit.json", core)),
-  prev = await json(new URL("artinis-step2-audit.json", core)),
+const a = await json(new URL("evidence/audits/artinis-final-audit.json", core)),
+  prev = await json(new URL("evidence/audits/artinis-step2-audit.json", core)),
   b = await json(
     new URL("docs/health-codec-integration-backlog.json", workspace),
   );
@@ -55,7 +55,7 @@ for (const f of a.followups) {
   assert.equal(f.status, "access_gated");
   assert.equal(
     b.priority_plan.access_followups.find((x) => x.id === f.id).evidence_ref,
-    "packages/health-codec/artinis-final-audit.json",
+    "packages/health-codec/evidence/audits/artinis-final-audit.json",
   );
 }
 for (const path of [
@@ -77,12 +77,12 @@ const meta = await json(
     new URL("src/integrations/artinis/integration.json", core),
   ),
   pkg = await json(new URL("package.json", core));
-assert.equal(meta.guide, "../../../ARTINIS-AUDIT.md");
-assert.ok(pkg.files.includes("ARTINIS-AUDIT.md"));
-assert.ok(pkg.files.includes("artinis-final-audit.json"));
+assert.equal(meta.guide, "../../../docs/optical/ARTINIS-AUDIT.md");
+assert.ok(pkg.files.includes("docs/optical/ARTINIS-AUDIT.md"));
+assert.ok(pkg.files.includes("evidence/audits/artinis-final-audit.json"));
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.match(
-  await readFile(new URL("ARTINIS-AUDIT.md", core), "utf8"),
+  await readFile(new URL("docs/optical/ARTINIS-AUDIT.md", core), "utf8"),
   /Overall Artinis remains partial\/contract-gated/,
 );
 console.log(

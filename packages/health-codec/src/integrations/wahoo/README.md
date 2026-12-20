@@ -2,27 +2,87 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../WAHOO.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#health-records-and-fitness-services) · [Guide](../../../docs/health-services/WAHOO.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Cloud REST, recorded files, OAuth and polling**
 
 Typed reads, callback/export and storage fixtures checked. Approved app/plan entitlements and physical/live data pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/health-services/WAHOO.md) for grants and query limits. Supply the query for `getActivity` as `request`.
+
+Pass `request`, `accessToken` in `clientOptions`. Supply the HTTP request function from your host.
 
 ~~~js
-import { wahooDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { wahooDevice } from 'health-codec/api/sources/wahoo';
+import { createWahooDataClient } from 'health-codec/cloud/wahoo';
+
+const client = createWahooDataClient(clientOptions);
+const sensor = wahooDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getActivity(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `wahooDevice` |
+| --- | --- |
+| Read once | `getActivity()`, `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `user`, `workouts`, `workout`, `workoutSummary`, `plans`, `plan`, `plansForWorkout`, `routes`, `route`, `powerZones`, `powerZone` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Read two metrics in sequence. Check the result for each metric separately.
+
+~~~js
+const batch = await device.getData({
+  activity: undefined,
+  profile: undefined,
+});
+
+console.log(batch.results.activity);
+console.log(batch.results.profile);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `wahoo`. [Full guide](../../../WAHOO.md). [Machine-readable routes](integration.json).
+Integration ID: `wahoo`. [Full guide](../../../docs/health-services/WAHOO.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [expected-wahoo.ts](cloud/expected-wahoo.ts), [wahoo.ts](cloud/wahoo.ts), [device.ts](device.ts) | `health-codec/cloud/wahoo` |
 
-Common handles: [wahooDevice](device.ts) (`health-codec/api/sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [wahooDevice](device.ts) (`health-codec/api/sources/wahoo`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
@@ -35,7 +95,7 @@ zero third-party runtime dependencies. This covers all **11 read-only
 health/training GETs**, six scheduled data branches, OAuth, explicit revocation,
 callback hints and explicit file downloads. The write-grant upload-status GET and
 all acquisition-external writes are excluded. All **28 REST operations** and
-their sample fields are accounted for in [wahoo-coverage.json](../../../wahoo-coverage.json).
+their sample fields are accounted for in [wahoo-coverage.json](../../../evidence/coverage/wahoo-coverage.json).
 Public examples are not a complete formal schema; future JSON fields are preserved.
 
 ## Access and setup
@@ -251,7 +311,7 @@ do not accept arbitrary sample hosts or wildcard storage domains. Signed URLs ca
 be secrets: do not log full URLs. Files can expire or be unavailable. A host should
 retrieve fresh metadata rather than retrying a saved URL indefinitely.
 
-Pass FIT bytes to the independent [FIT reader/worker](../../../FIT.md), imported explicitly
+Pass FIT bytes to the independent [FIT reader/worker](../../../docs/files/FIT.md), imported explicitly
 from `health-codec/files/fit` or `/worker`; semantic FIT Profile translation and
 actual device-channel availability remain that reader's documented limitations.
 Cloud JSON summaries do not supply a raw sample stream by themselves.

@@ -2,22 +2,143 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../NONIN.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/NONIN.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **OEM III formats 1/2/7,7500-family serial and explicit TCP bridge**
 
 Independent readonly packets/quality and worker/reference checks. Exact hardware, firmware and UART acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `format` when creating the driver. See the [driver guide](../../../docs/home-health/NONIN.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/NONIN.md) as `setup`.
+
+`format` uses `NoninFormat`.
 
 ~~~js
-import { noninDevice } from "health-codec/local/nonin"
-import { nonin7500Device } from "health-codec/local/nonin"
+import { createHealthApi } from 'health-codec/api';
+import { noninDevice } from 'health-codec/local/nonin';
+
+const sensor = noninDevice(format);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `noninDevice` |
+| --- | --- |
+| Read once | `getHeartRate()`, `getOxygenSaturation()` |
+| Stream names | `heartRate`, `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>nonin7500Device · health-codec/local/nonin</summary>
+
+Supply `selectedModel`, `input` when creating the driver. See the [driver guide](../../../docs/home-health/NONIN.md) for the accepted values.
+
+`selectedModel` uses `Nonin7500Model`. `input` uses `{ source }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { nonin7500Device } from 'health-codec/local/nonin';
+
+const sensor = nonin7500Device(selectedModel, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `nonin7500Device` |
+| --- | --- |
+| Read once | `getHeartRate()`, `getOxygenSaturation()`, `getEvents()` |
+| Stream names | `heartRate`, `oxygenSaturation`, `events` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Read-only OEM III Rev J formats1/2/7 and independently audited7500/7500FO ASCII. See [integration.json](integration.json) for owned route pointers and [the full guide](../../../NONIN.md) for native field/quality tables, timing, source restrictions and examples.
+Read-only OEM III Rev J formats1/2/7 and independently audited7500/7500FO ASCII. See [integration.json](integration.json) for owned route pointers and [the full guide](../../../docs/home-health/NONIN.md) for native field/quality tables, timing, source restrictions and examples.
 
 - `types.ts`: exact format-specific native packets, measurement metadata, structural read port and close report.
 - `codec.ts`: fixed-state standalone packet and incremental decoders.
@@ -34,7 +155,7 @@ The ASCII factory is `nonin7500Device` from the same public import;no OEM missin
 
 ## Nonin OEM III and 7500-family serial
 
-<img src="../../../assets/icons/nonin.svg" width="28" height="28" alt="Pulse oximetry waveform"> Independent, read-only decoding of the **OEM III 4518-001-10 Rev J** serial formats **1, 2 and 7**. Source: [Nonin's manufacturer specification](https://www.nonin.com/wp-content/uploads/2018/09/OEM-III-Module-Specifications.pdf), pages 6–9. [Machine-readable scope and evidence](../../../nonin-coverage.json).
+<img src="../../../assets/icons/nonin.svg" width="28" height="28" alt="Pulse oximetry waveform"> Independent, read-only decoding of the **OEM III 4518-001-10 Rev J** serial formats **1, 2 and 7**. Source: [Nonin's manufacturer specification](https://www.nonin.com/wp-content/uploads/2018/09/OEM-III-Module-Specifications.pdf), pages 6–9. [Machine-readable scope and evidence](../../../evidence/coverage/nonin-coverage.json).
 
 | Selected external UART format | Pulse / SpO2                                                                | PPG                                           | Integrity                                        |
 | ----------------------------- | --------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------ |
@@ -46,7 +167,7 @@ These are external device wire modes. Applications receive the existing authorit
 
 ## 7500 and 7500FO ASCII serial
 
-The same public import now also owns a separate read-only **7500/7500FO ASCII route**. It does not reinterpret either model as an OEM III binary device. The manufacturer’s [7500 manual](https://www.nonin.com/wp-content/uploads/7500-English.pdf), PDF page 28 / numbered 22, and [7500FO manual](https://www.nonin.com/wp-content/uploads/Model-7500FO_Operators-Manual_11MAR24.pdf), PDF page 31 / numbered 25, specify 9600 baud, 8 data bits, 2 stop bits, CRLF lines, one reported reading per second and a trailing asterisk event marker. Their model/date/time startup header is mentioned without a complete grammar. Exact source hashes/pages are in [machine coverage](../../../nonin-coverage.json); PDFs/rendered pages remain temporary research material.
+The same public import now also owns a separate read-only **7500/7500FO ASCII route**. It does not reinterpret either model as an OEM III binary device. The manufacturer’s [7500 manual](https://www.nonin.com/wp-content/uploads/7500-English.pdf), PDF page 28 / numbered 22, and [7500FO manual](https://www.nonin.com/wp-content/uploads/Model-7500FO_Operators-Manual_11MAR24.pdf), PDF page 31 / numbered 25, specify 9600 baud, 8 data bits, 2 stop bits, CRLF lines, one reported reading per second and a trailing asterisk event marker. Their model/date/time startup header is mentioned without a complete grammar. Exact source hashes/pages are in [machine coverage](../../../evidence/coverage/nonin-coverage.json); PDFs/rendered pages remain temporary research material.
 
 ```js
 import { createHealthApi } from 'health-codec/api';
@@ -180,7 +301,7 @@ const host = await startHealthDemoWorker({
 // The browser uses connectHealthServer(host.url, {token: host.token}).
 ```
 
-This runs the acquisition/decoder outside the UI and HTTP control thread. The [existing server guide](../../../SERVER.md) covers HTTP/socket mounting, authorization, trusted device setup, read cancellation and session cleanup. Remote requests cannot choose an arbitrary IP/port, source identity or wire mode. Raw TCP has no TLS; an appropriate trusted local tunnel/secure host transport is the application's responsibility. No connection or tunnel is supplied automatically.
+This runs the acquisition/decoder outside the UI and HTTP control thread. The [existing server guide](../../../docs/api/SERVER.md) covers HTTP/socket mounting, authorization, trusted device setup, read cancellation and session cleanup. Remote requests cannot choose an arbitrary IP/port, source identity or wire mode. Raw TCP has no TLS; an appropriate trusted local tunnel/secure host transport is the application's responsibility. No connection or tunnel is supplied automatically.
 
 ## Exact native fields and quality
 
@@ -232,4 +353,4 @@ The current focused run passes **78 checks**: 34 OEM protocol/lifecycle checks, 
 
 **Physical OEM III/7500/7500FO, actual UART/cable adapters and firmware acceptance remain pending.** Onyx II 9560, WristOx2 3150,9650, newer OEM III/HRPO, proprietary Nonin BLE GATT/cloud and additional analyzer profiles still require their own audited specifications and acceptance. The [manufacturer’s 3150 BLE feature matrix](https://www.nonin.com/wp-content/uploads/2018/10/M-18-032-01-WristOx2-3150-with-BLE-Key-FABs-Matrix.pdf) distinguishes standard PLX Continuous Measurement from proprietary pleth/PIT characteristics; this serial implementation does not turn either into an unverified BLE device profile. This increment supplies no control/alarm/medical decision system and makes no blanket Nonin model claim.
 
-Fresh offline archives pass 145 public imports and 14 HTTP hosts, including both new model workers and the existing OEM route, with zero optional backends installed. All six archives exclude vendor PDFs/binaries/runtimes/caches; credential and 80 icon hashes pass. The exact evidence path is recorded in [machine coverage](../../../nonin-coverage.json).
+Fresh offline archives pass 145 public imports and 14 HTTP hosts, including both new model workers and the existing OEM route, with zero optional backends installed. All six archives exclude vendor PDFs/binaries/runtimes/caches; credential and 80 icon hashes pass. The exact evidence path is recorded in [machine coverage](../../../evidence/coverage/nonin-coverage.json).

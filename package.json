@@ -10,7 +10,7 @@
     "test": "npm run check",
     "release:local": "node scripts/repo.mjs pack",
     "check:release": "node scripts/check-release.mjs",
-    "docs": "node scripts/navigation.mjs",
+    "docs": "node packages/health-codec/scripts/update-device-access.mjs && node scripts/navigation.mjs",
     "zepp:build": "npm --prefix packages/health-codec-zepp run build",
     "zepp:google": "npm --prefix packages/health-codec-zepp run google",
     "zepp:preview": "npm --prefix packages/health-codec-zepp run preview",

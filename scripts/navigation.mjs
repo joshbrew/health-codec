@@ -1,3 +1,4 @@
+import { driverGuide } from './driver-guides.mjs';
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, relative, dirname, sep } from 'node:path';
 import assert from 'node:assert/strict';
@@ -21,8 +22,8 @@ const catalog = json(resolve(core,'integration-catalog.json')).integrations;
 const listed = Object.values(sections).flat();
 assert.deepEqual(listed.sort(),catalog.map(i=>i.id).sort(),'Each driver needs one category');
 const summary = new Map();
-for(const row of read(resolve(core,'SUPPORT.md')).split('\n')) {
-  const match = row.match(/^\| \[(.+?)\]\(src\/integrations\/([^/]+)\/README.md\).*? \| (.*?) \| (.*?) \|$/);
+for(const row of read(resolve(core,'docs/reference/SUPPORT.md')).split('\n')) {
+  const match = row.replace('](../../src/integrations/', '](src/integrations/').match(/^\| \[(.+?)\]\(src\/integrations\/([^/]+)\/README.md\).*? \| (.*?) \| (.*?) \|$/);
   if(match) summary.set(match[2],{title:match[1],path:match[3],limits:match[4]});
 }
 const packageDirs = readdirSync(resolve(root,'packages'),{withFileTypes:true}).filter(e=>e.isDirectory());
@@ -32,7 +33,8 @@ const byId = new Map(records.map(m=>[m.id,m]));
 const slug = title => title.toLowerCase().replaceAll(' ','-');
 const unique = values => [...new Set(values)];
 const nav = ['# Driver directory',
-  'Choose a family below or use the [support table](../../SUPPORT.md) to compare validation and access limits. [Recipes](../../RECIPES.md) · [Installation](../../BACKENDS.md) · [Typed methods](../../DEVICE-ACCESS-COVERAGE.md)',
+  '[Application examples](../../examples/README.md) · [Shared API and driver settings](../../examples/README.md#what-changes-when-you-switch-devices) · [All guides](../../docs/README.md)',
+  'Choose a family below or use the [support table](../../docs/reference/SUPPORT.md) to compare validation and access limits. [Recipes](../../docs/start/RECIPES.md) · [Installation](../../docs/start/BACKENDS.md) · [Typed methods](../../docs/reference/DEVICE-ACCESS-COVERAGE.md)',
   Object.keys(sections).map(s=>'['+s+'](#'+slug(s)+')').join(' · ')];
 const begin = '<!-- generated overview -->', end = '<!-- end overview -->';
 const guideMarker = '<!-- generated driver guide -->';
@@ -42,7 +44,7 @@ for (const [section,ids] of Object.entries(sections)) {
   const rows = ['| Driver | Pathways | Packages |','| --- | --- | --- |'];
   for(const id of [...ids].sort()) {
     const m=byId.get(id), facts=summary.get(id);
-    assert(facts,'Missing SUPPORT.md entry for '+id);
+    assert(facts,'Missing docs/reference/SUPPORT.md entry for '+id);
     const name=facts.title.replace(/^[a-z]/,c=>c.toUpperCase());
     const imports=unique([...m.routes.flatMap(r=>r.entrypoints),...(m.commonHandles??[]).map(h=>h.import)]);
     const owners=unique(imports.map(i=>i.split('/')[0]));
@@ -55,14 +57,12 @@ for (const [section,ids] of Object.entries(sections)) {
     const file=resolve(drivers,id,'README.md');
     const current=read(file).split(guideMarker)[0];
     const notes=(current.includes(end)?current.split(end)[1]:current.slice(current.indexOf('\n')+1)).trim();
-    const info=['# '+name,begin,'[Driver directory](../README.md#'+slug(section)+') · [Guide]('+m.guide+') · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)'+(recipes[id]?' · [Example](../../../RECIPES.md#'+recipes[id]+')':''),
+    const rebase = (text, chapter) => text.replace(/(\]\(|src=")(?![a-z]+:|#|\/)([^)"\s#?]+)/gi,
+      (_, open, path) => open + relative(dirname(file), resolve(dirname(chapter),path)).split(sep).join('/'));
+    const info=['# '+name,begin,'[Driver directory](../README.md#'+slug(section)+') · [Guide]('+m.guide+') · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)'+(recipes[id]?' · [Example](../../../docs/start/RECIPES.md#'+recipes[id]+')':''),
       '**'+facts.path+'**',facts.limits];
-    const handles=unique((m.commonHandles??[]).map(h=>'import { '+h.name+' } from '+JSON.stringify(h.import)));
-    if(handles.length) {
-      info.push('[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)');
-      const code='~~~js\n'+handles.join('\n')+'\n~~~';
-      info.push(handles.length>5?'<details>\n<summary>Show all '+handles.length+' factory imports</summary>\n\n'+code+'\n\n</details>':code);
-    } else if (imports.length) info.push('Entry points · '+imports.map(s=>'`'+s+'`').join(' · '));
+    info.push(driverGuide(m));
+    if (!m.commonHandles?.length && imports.length) info.push('Entry points · '+imports.map(s=>'`'+s+'`').join(' · '));
     const ble=m.profile?.bluetooth, serial=m.profile?.serial;
     if(serial) info.push('Serial profile `'+id+'` · '+serial.baudRate+' baud · `'+serial.framing+'` framing');
     if(ble?.streams) info.push('Bluetooth streams · '+Object.keys(ble.streams).map(k=>'`'+k+'`').join(', '));
@@ -70,13 +70,12 @@ for (const [section,ids] of Object.entries(sections)) {
     // Keep handwritten notes between the markers. Render a full, driver-specific
     // guide from its canonical chapter without duplicating shared tutorials.
     if (['lsl','brainflow','apple-health','health-connect'].includes(id)) {
-      const recipe = read(resolve(core,'RECIPES.md')).split(/^### /m).find(part=>slug(part.split('\n')[0])===recipes[id]);
+      const recipe = read(resolve(core,'docs/start/RECIPES.md')).split(/^### /m).find(part=>slug(part.split('\n')[0])===recipes[id]);
       assert(recipe,'Missing recipe for '+id);
-      info.push(guideMarker,'## '+recipe.trim().replace(/\]\((?![a-z]+:|#)/gi,'](../../../').replace('](#brainflow-model-profiles)','](../../../SUPPORT.md#brainflow-model-profiles)'));
+      info.push(guideMarker,'## '+rebase(recipe.trim(), resolve(core,'docs/start/RECIPES.md')).replace('](#brainflow-model-profiles)','](../../../docs/reference/SUPPORT.md#brainflow-model-profiles)'));
     } else if (records.filter(r=>r.guide===m.guide).length===1 || id==='google-health') {
       const guide=resolve(dirname(file),m.guide);
-      const body=read(guide).trim().replace(/^# /,'## ')
-        .replace(/(\]\(|src=")(?![a-z]+:|#|\/)([^)"\s]+)/gi,(_,open,path)=>open+m.guide.slice(0,m.guide.lastIndexOf('/')+1)+path);
+      const body=rebase(read(guide).trim().replace(/^# /,'## '), guide);
       info.push(guideMarker,body);
     }
     render(file,info.join('\n\n'));
@@ -84,6 +83,50 @@ for (const [section,ids] of Object.entries(sections)) {
   nav.push('## '+section,rows.join('\n'));
 }
 render(resolve(drivers,'README.md'),nav.join('\n\n'));
+const docs = resolve(core, 'docs');
+const topics = {
+  start: 'Getting started',
+  api: 'Device API, streaming and servers',
+  processing: 'Signal processing',
+  wearables: 'Watches and rings',
+  'health-services': 'Health stores and fitness accounts',
+  sensors: 'Bluetooth and sensor boards',
+  eeg: 'EEG and brain interfaces',
+  biofeedback: 'Biosignals and biofeedback',
+  optical: 'Optical sensors and NIRS',
+  motion: 'Gaze and movement',
+  'home-health': 'Home health and sleep',
+  'home-health/viatom': 'Wellue and Viatom',
+  clinical: 'Clinical and laboratory systems',
+  imaging: 'Imaging and ultrasound',
+  files: 'Files and playback',
+  environment: 'Environment and home automation',
+  haptics: 'Haptics and input devices',
+  reference: 'Coverage and access requirements',
+};
+const guides = readdirSync(docs, { recursive: true })
+  .map(p => p.split(sep).join('/')).filter(p => p.endsWith('.md') && p !== 'README.md').sort();
+const browse = [
+  '# Guides',
+  '[Quick start](start/QUICKSTART.md) · [Application examples](../examples/README.md) · [Driver directory](../src/integrations/README.md) · [Installation](start/BACKENDS.md)',
+  'Open a topic to see its guides. For a specific model, start with the driver directory. Each driver page lists the inputs it needs and the calls it supports.',
+  '[Shared API](api/DEVICE-ACCESS.md) · [Callbacks and batches](api/RECORDING.md) · [Recipes](start/RECIPES.md) · [Supported pathways](reference/SUPPORT.md)',
+];
+for (const [topic, title] of Object.entries(topics)) {
+  const pages = guides.filter(p => p.startsWith(topic + '/') &&
+    (topic !== 'home-health' || !p.startsWith('home-health/viatom/')));
+  assert(pages.length, 'Empty topic ' + topic);
+  const links = pages.map(p => {
+    const heading = read(resolve(docs,p)).match(/^# (.+)$/m)?.[1];
+    const label = (heading ?? p.split('/').at(-1).slice(0,-3)).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/[\[\]]/g, '').trim();
+    return '- [' + label + '](' + p + ')';
+  });
+  browse.push('<details>\n<summary>' + title + ' (' + pages.length + ')</summary>\n\n' +
+    links.join('\n') + '\n\n</details>');
+}
+for (const guide of guides) assert(browse.some(b => b.includes('](' + guide + ')')), guide);
+render(resolve(docs,'README.md'), browse.join('\n\n'));
 const hosts = resolve(root,'packages/health-codec-node/src/integrations');
 const hostRows = readdirSync(hosts,{withFileTypes:true}).filter(e=>e.isDirectory()).map(({name})=>{
   assert(byId.has(name),'Unlisted Node host '+name);

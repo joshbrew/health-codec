@@ -3,7 +3,7 @@
   "id": "draeger-infinity",
   "name": "Dräger Infinity bedside interface audit",
   "kind": "integration",
-  "guide": "../../../DRAEGER.md",
+  "guide": "../../../docs/clinical/DRAEGER.md",
   "access": {
     "kind": "access-gated",
     "description": "Source/interface audit only. Matching approved vendor/site specifications and any licensed SDK/runtime are required; no Dräger device factory or native protocol implementation is implied."
@@ -12,37 +12,37 @@
     {
       "kind": "serial",
       "status": "Infinity RS-232 Export Protocol: exact model/dock/software,cabling and full export contract required; not MEDIBUS",
-      "sources": ["../../../DRAEGER.md", "../../../draeger-source-audit.json"],
+      "sources": ["../../../docs/clinical/DRAEGER.md", "../../../evidence/audits/draeger-source-audit.json"],
       "entrypoints": []
     },
     {
       "kind": "native",
       "status": "Native Infinity network: full approved protocol/security/association and data layouts required",
-      "sources": ["../../../DRAEGER.md"],
+      "sources": ["../../../docs/clinical/DRAEGER.md"],
       "entrypoints": []
     },
     {
       "kind": "native",
       "status": "Infinity Gateway HL7: configured site/version/encoding/ACK and semantic profile required; existing generic transport is not vendor implementation",
-      "sources": ["../../../DRAEGER.md"],
+      "sources": ["../../../docs/clinical/DRAEGER.md"],
       "entrypoints": []
     },
     {
       "kind": "native",
       "status": "WinAccess DLL/socket: full matching header/runtime or socket specification required; no inferred FFI bindings or bundled SDK",
-      "sources": ["../../../DRAEGER.md"],
+      "sources": ["../../../docs/clinical/DRAEGER.md"],
       "entrypoints": []
     },
     {
       "kind": "file",
       "status": "Gateway FileAccess: full ASCII snapshot/schema/encoding/identity and rotation contract required",
-      "sources": ["../../../DRAEGER.md"],
+      "sources": ["../../../docs/clinical/DRAEGER.md"],
       "entrypoints": []
     },
     {
       "kind": "native",
       "status": "SDC-connected gateway/device: exact approved profile/topology and security provisioning required; no blanket Dräger SDC compatibility claim",
-      "sources": ["../../../DRAEGER.md"],
+      "sources": ["../../../docs/clinical/DRAEGER.md"],
       "entrypoints": []
     }
   ],
@@ -52,11 +52,11 @@
       "purpose": "Existing generic native HL7 field/message reader,without Dräger semantics"
     },
     {
-      "path": "../../../HL7-V2.md",
+      "path": "../../../docs/clinical/HL7-V2.md",
       "purpose": "Existing optional owned TCP/TLS/MLLP and explicit ACK/site setup contract"
     },
     {
-      "path": "../../../SDC.md",
+      "path": "../../../docs/clinical/SDC.md",
       "purpose": "Existing standard SDC route,without implied vendor/device approval"
     }
   ],

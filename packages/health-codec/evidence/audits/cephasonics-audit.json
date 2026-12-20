@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "ultrasound-exporters",
+  "candidate": "cephasonics",
+  "status": "partial_gated",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "currentStep": 3,
+  "selectedBaselineComplete": true,
+  "implementedScope": "observed-packed-payload-decoder",
+  "codecImplemented": true,
+  "directAccessImplemented": false,
+  "nativeSdkImplemented": false,
+  "usServerImplemented": false,
+  "scope": "Priority9 / ultrasound / Cephasonics:source review,selected observed CHCAP12 decoder and final audit3/3 complete;overall partial/gated. Reviewed manufacturer CuSDK/US-Server/synchronization pages and pinned10SUPRA primary sources. Exact current C++ SDK and server transport/auth/schema contracts remain unavailable in reviewed sources;no ABI/endpoint/clock is guessed. Independent browser-native64-channel signed12 payload decode restores the observed physical block permutation into beam/channel/sample-fast rows,preserves owned packed bytes and supports explicit reusable/overlapping signed16 output. Bigint shape/capacity arithmetic,full backing retention bounds,empty-axis guards and strict hints pass.10focused checks cover all4096patterns in all4positions/across64channels and4097reused-output packets. A separately compiled pinned SUPRA kernel agrees on312896values/eight inputs;actual browser module worker and isolated offline core-only install pass. Selected3468-byte module has no SDK/CUDA/upstream runtime/other profiles. Decoder does not connect,assemble platforms/subframes,calibrate or invent timestamps. Direct CuSDK/US-Server access stays gated pending exact contracts;physical acceptance remains priority1,last. Advance within priority9 to TELEMED source/data access review.",
+  "increments": [
+    {
+      "id": "source-and-access-audit",
+      "name": "Manufacturer and pinned SUPRA source/access audit",
+      "status": "implemented"
+    },
+    {
+      "id": "observed-chcap12-decoder",
+      "name": "Independent exact observed64-channel packed12 decoder and typed outputs",
+      "status": "implemented"
+    },
+    {
+      "id": "final-contract-and-package-audit",
+      "name": "Reference/resource/browser/package audit and explicit direct-access gate",
+      "status": "implemented"
+    }
+  ],
+  "source": {
+    "manifestSha256": "bbf70722ba788877b4825d4c83c54c4d6eddf023f1047cf9d6665969602d90e1",
+    "upstreamCommit": "d960f9d344a60430ef2c24e62f67ac7331e092e1",
+    "upstreamLicense": "LGPL-2.1",
+    "primaryFiles": 10,
+    "manufacturerPages": 3,
+    "upstreamRuntimeCode": false,
+    "referenceSourceBundled": false
+  },
+  "contract": {
+    "publicEntry": "health-codec/local/cephasonics",
+    "decoder": "decodeCephasonicsChcap12",
+    "channels": 64,
+    "packedBits": 12,
+    "signed": true,
+    "physicalBlocks": [0, 32, 16, 48],
+    "outputAxes": ["beam", "physicalChannel", "sample"],
+    "nativeCountRange": [-2048, 2047],
+    "sourceHeaderParsed": false,
+    "platformsPerDecode": 1,
+    "platformAssembly": false,
+    "timestampsInvented": false,
+    "calibration": false,
+    "rawSnapshot": true,
+    "explicitOutputReuse": true,
+    "overlapSafe": true,
+    "defaultMaxValues": 4194304,
+    "maxValues": 67108864,
+    "defaultMaxRetainedBytes": 67108864,
+    "maxRetainedBytes": 268435456,
+    "fullOutputBackingBudgeted": true,
+    "sharedBuffers": false,
+    "emptyAxesConstantTime": true,
+    "history": false,
+    "automaticDeviceAccess": false
+  },
+  "validation": {
+    "focusedTests": 10,
+    "skipped": 0,
+    "strictBuildAndHints": true,
+    "allSigned12Patterns": 4096,
+    "allPhysicalChannels": 64,
+    "streamWindow": {
+      "packets": 4097,
+      "reusedOutput": true,
+      "retainedBytes": 224,
+      "cachedHistory": 0
+    },
+    "reference": {
+      "pinnedUpstreamKernelExecuted": true,
+      "scalarThreadAdapter": true,
+      "kernelExpressionsChanged": false,
+      "frames": 8,
+      "values": 312896,
+      "all12BitPatterns": 4096,
+      "allPhysicalChannels": 64,
+      "cudaRuntime": false,
+      "vendorSdk": false,
+      "sourceBundled": false
+    },
+    "browserWorker": {
+      "signed12": true,
+      "channelPermutation": true,
+      "rawOwned": true,
+      "explicitOutputReuse": true,
+      "retainedByteBudget": true,
+      "noInventedClock": true,
+      "nativeSdk": false,
+      "cudaBackend": false,
+      "physicalHardware": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58",
+      "physicalNeon": false
+    },
+    "isolatedInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": ["health-codec"],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "signed12": true,
+        "channelPermutation": true,
+        "rawOwned": true,
+        "explicitOutputReuse": true,
+        "retainedByteBudget": true,
+        "noInventedClock": true,
+        "nativeSdk": false,
+        "cudaBackend": false,
+        "physicalHardware": false
+      }
+    },
+    "selectedBundle": {
+      "bytes": 3468,
+      "modules": ["dist/local/cephasonics.js"],
+      "otherDeviceProfiles": false,
+      "nativeSdk": false,
+      "cudaBackend": false,
+      "upstreamRuntimeCode": false
+    },
+    "newRuntimeDependencies": 0,
+    "physicalHardware": false
+  },
+  "implementationRefs": [
+    "packages/health-codec/docs/imaging/CEPHASONICS.md",
+    "packages/health-codec/evidence/audits/cephasonics-audit.json",
+    "packages/health-codec/src/local/cephasonics.ts",
+    "packages/health-codec/src/integrations/cephasonics/integration.json",
+    "packages/health-codec/src/integrations/cephasonics/README.md",
+    "packages/health-codec/src/integrations/cephasonics/NOTICE.md",
+    "packages/health-codec/src/integrations/cephasonics/source.json",
+    "packages/health-codec/src/integrations/cephasonics/types.ts",
+    "packages/health-codec/src/integrations/cephasonics/packed12.ts",
+    "packages/health-codec/tests/cephasonics.test.mjs",
+    "packages/health-codec/tests/cephasonics-fixture.mjs",
+    "packages/health-codec/tests/consumer-cephasonics.ts",
+    "packages/health-codec/tests/cephasonics-proof.mjs",
+    "packages/health-codec/tests/cephasonics-installed.mjs",
+    "packages/health-codec/scripts/prepare-cephasonics-reference.py",
+    "packages/health-codec/scripts/check-cephasonics-reference.mjs",
+    "packages/health-codec/scripts/check-cephasonics-browser.mjs",
+    "packages/health-codec/scripts/check-cephasonics-installed.mjs",
+    "packages/health-codec/scripts/check-cephasonics-bundle.mjs",
+    "packages/health-codec/scripts/check-cephasonics.mjs"
+  ],
+  "remaining": [
+    "Direct CuSDK requires exact authorized vendor C++ headers/libraries/platform versions,ScanData/DataProcessor layouts and native pointer/release/thread/clock/error contracts. Public SUPRA client code is not a current SDK ABI declaration.",
+    "US-Server requires versioned transport/framing/authentication/owner-device targeting,data/measurement units,flow control and representative responses;historical cqlink/protobuf comments are not a current wire specification.",
+    "Physical/model/firmware/calibration/platform/subframe/encoder/trigger acceptance remains explicit;no live connection,platform assembly,SDK control or timestamps are provided by the selected decoder. SUPRA decoded-file playback is a separate future format route."
+  ],
+  "next": "Priority9 / ultrasound / TELEMED:primary source and exact SDK/data access review."
+}

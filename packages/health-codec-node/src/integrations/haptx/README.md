@@ -1,6 +1,6 @@
 # HaptX optional ROS2 host
 
-[Setup,types,queue bounds,cleanup,remote registry and remaining gates](../../../../health-codec/HAPTX.md).
+[Setup,types,queue bounds,cleanup,remote registry and remaining gates](../../../../health-codec/docs/haptics/HAPTX.md).
 
 `health-codec-node/haptx` is the canonical passive host entry. `host.mjs` owns configuration/native-process supervision;`types.d.ts` owns its public I/O shapes;`shared.mjs` owns bounded own-data validation and the24-byte RMW GID representation. `process.mjs` is private:it loads the explicitly selected rclnodejs2.2.0 client only after open/inspection and owns the ROS context,subscriptions,callback queue and parent-loss deadline.
 

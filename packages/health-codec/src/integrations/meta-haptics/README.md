@@ -2,21 +2,76 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../META-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/META-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **.haptic/ACF files, worker rendering and supplied OpenXR PCM host**
 
 Pinned native-C renderer comparison and synthetic host checks. Actual headset/runtime/output acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+Supply the OpenXR host and runtime. See health-codec-openxr for the bridge.
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/META-HAPTICS.md) for the accepted values.
+
+`options` uses `OpenXrPcmOptions { host }`.
 
 ~~~js
-import { openXrPcmDevice } from "health-codec/local/openxr-pcm"
+import { createHealthApi } from 'health-codec/api';
+import { openXrPcmDevice } from 'health-codec/local/openxr-pcm';
+
+const sensor = openXrPcmDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `openXrPcmDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('play', input)`, `device.command('getDeviceSampleRate')`, `device.command('stop')` |
+| `device.api` | `connection` |
+| `device.api.connection()` | `getDeviceSampleRate`, `submit`, `stop`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Request `getDeviceSampleRate` through the shared command API.
+
+~~~js
+const response = await device.command('getDeviceSampleRate');
+console.log(response);
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[integration.json](integration.json) owns the asset/DSP pipeline and selected native OpenXR host route. [../../../META-HAPTICS.md](../../../META-HAPTICS.md) documents assets and rendering; [../../../OPENXR-PCM.md](../../../OPENXR-PCM.md) covers the typed common/native host, demand pump, transport and C++ owner. [source.json](source.json) pins the renderer reference; [openxr-source.json](openxr-source.json) pins real header contracts. [NOTICE](NOTICE) includes the MIT renderer attribution. A file renderer is not an acquired device; OpenXR access requires an app-provided valid native context/transport.
+[integration.json](integration.json) owns the asset/DSP pipeline and selected native OpenXR host route. [../../../META-HAPTICS.md](../../../docs/haptics/META-HAPTICS.md) documents assets and rendering; [../../../OPENXR-PCM.md](../../../docs/haptics/OPENXR-PCM.md) covers the typed common/native host, demand pump, transport and C++ owner. [source.json](source.json) pins the renderer reference; [openxr-source.json](openxr-source.json) pins real header contracts. [NOTICE](NOTICE) includes the MIT renderer attribution. A file renderer is not an acquired device; OpenXR access requires an app-provided valid native context/transport.
 
 <!-- generated driver guide -->
 
@@ -24,7 +79,7 @@ import { openXrPcmDevice } from "health-codec/local/openxr-pcm"
 
 <img src="../../../assets/icons/meta-haptics.svg" width="36" height="36" alt="Haptic waveform">
 
-Selected stage 1: bounded .haptic 1.0.0 assets, actuator settings and pull-based browser/worker/Node DSP. The separate [OpenXR native host and common device route](../../../OPENXR-PCM.md) implements selected stage 2. This renderer remains usable independently of any device handle. No Meta, Unity, Unreal, OpenXR, WASM or native backend is downloaded, imported or installed by this entry.
+Selected stage 1: bounded .haptic 1.0.0 assets, actuator settings and pull-based browser/worker/Node DSP. The separate [OpenXR native host and common device route](../../../docs/haptics/OPENXR-PCM.md) implements selected stage 2. This renderer remains usable independently of any device handle. No Meta, Unity, Unreal, OpenXR, WASM or native backend is downloaded, imported or installed by this entry.
 
 ~~~js
 import {
@@ -80,4 +135,4 @@ Use this entry in an existing dedicated worker when CPU isolation is desired. Tr
 
 Focused tests cover malformed assets, native field preservation, clipping, all oscillator shapes, duplicate timing, block invariance, output bounds, EOF/reset/close and hostile objects. The explicit reference proof compiles the pinned native C sources and compares oscillator output, including percentage fade and multiplicative ducking. A browser module-worker proof checks real worker execution and transfer without a native backend. Strict consumer hints, inert import/bundle and package checks cover the selected entry.
 
-The selected [OpenXR source route](../../../OPENXR-PCM.md) adds native action ownership, rate/partial-write receipts, stop/focus/lifecycle behavior, a typed app-host/RPC boundary and common device commands. App-specific native context/transport glue remains explicit. Parent haptics resource/server review follows. A JS renderer/reference compile or simulated SDK dispatch is not headset or OpenXR runtime acceptance; physical testing remains priority 1, last.
+The selected [OpenXR source route](../../../docs/haptics/OPENXR-PCM.md) adds native action ownership, rate/partial-write receipts, stop/focus/lifecycle behavior, a typed app-host/RPC boundary and common device commands. App-specific native context/transport glue remains explicit. Parent haptics resource/server review follows. A JS renderer/reference compile or simulated SDK dispatch is not headset or OpenXR runtime acceptance; physical testing remains priority 1, last.

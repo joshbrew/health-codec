@@ -3,7 +3,7 @@
   "id": "dexcom",
   "name": "dexcom",
   "kind": "integration",
-  "guide": "../../../DEXCOM.md",
+  "guide": "../../../docs/home-health/DEXCOM.md",
   "routes": [
     {
       "kind": "cloud",
@@ -25,7 +25,9 @@
     {
       "name": "dexcomDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/dexcom",
+      "example": {"args": ["client"], "read": "getGlucose(request)"},
+      "usage": {"query":"DexcomWindow { startDate, endDate }","reads":["getGlucose(request)","getEvents(request)","getDevices()"],"api":["egvs","events","calibrations","alerts","devices","dataRange"],"client":{"from":"health-codec/cloud/dexcom","make":"createDexcomDataClient","fields":["request","accessToken"]}}
     }
   ]
 }

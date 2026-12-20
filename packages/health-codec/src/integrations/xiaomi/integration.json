@@ -3,7 +3,7 @@
   "id": "xiaomi",
   "name": "Xiaomi / Redmi",
   "kind": "integration",
-  "guide": "../../../XIAOMI.md",
+  "guide": "../../../docs/wearables/XIAOMI.md",
   "routes": [
     {
       "kind": "native-history",
@@ -24,8 +24,8 @@
       "sources": [
         "final-source.json",
         "../tcx/source.json",
-        "../../../TCX.md",
-        "../../../XIAOMI-FINAL.md"
+        "../../../docs/files/TCX.md",
+        "../../../docs/wearables/XIAOMI-FINAL.md"
       ],
       "entrypoints": [
         "health-codec/files/tcx"
@@ -46,7 +46,7 @@
       "sources": [
         "heart-rate.ts",
         "local-source.json",
-        "../../../XIAOMI-LOCAL.md",
+        "../../../docs/wearables/XIAOMI-LOCAL.md",
         "final-source.json"
       ],
       "entrypoints": [
@@ -59,7 +59,7 @@
       "sources": [
         "local-source.json",
         "../wear-os/device.ts",
-        "../../../XIAOMI-LOCAL.md",
+        "../../../docs/wearables/XIAOMI-LOCAL.md",
         "final-source.json"
       ],
       "entrypoints": [
@@ -94,12 +94,16 @@
     {
       "name": "xiaomiHealthDevice",
       "source": "device.ts",
-      "import": "health-codec/local/xiaomi"
+      "import": "health-codec/local/xiaomi",
+      "example": {"args": ["input"], "start": "setup", "read": "getSleep()"},
+      "usage": {"inputs":{"input":"XiaomiHealthOptions { targetUserId, connectionId, bridge, deviceId, provider, originAppIds, records }"},"reads":["getSleep(request)","getHeartRate(request)","getSteps(request)","getOxygenSaturation(request)","getActivity(request)","getWeight(request)","getBodyComposition(request)","getRespiration(request)","getHrv(request)","getTemperature(request)","getProfile()"],"api":["close","availability","readAccess","requestReadAccess","historyPage","changesPage","history","changes"]}
     },
     {
       "name": "xiaomiHeartRateDevice",
       "source": "heart-rate.ts",
-      "import": "health-codec/local/xiaomi/heart-rate"
+      "import": "health-codec/local/xiaomi/heart-rate",
+      "example": {"args": ["model"], "start": "setup", "fields": ["targetUserId", "connectionId"], "inputType": "XiaomiHeartRateSetup", "read": "getHeartRate()"},
+      "usage": {"streams":["heartRate"],"api":["connection","bufferStats"],"connection":["close"]}
     }
   ]
 }

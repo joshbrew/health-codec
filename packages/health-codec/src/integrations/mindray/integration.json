@@ -3,7 +3,7 @@
   "id": "mindray",
   "name": "Mindray bedside interface audit",
   "kind": "integration",
-  "guide": "../../../MINDRAY.md",
+  "guide": "../../../docs/clinical/MINDRAY.md",
   "access": {
     "kind": "access-gated",
     "description": "Source audit plus shared exact HL7 ISO-8859-1 support. Matching deployed vendor/site schemas and native contracts remain required; no Mindray-specific device factory or waveform compatibility is implied."
@@ -12,31 +12,31 @@
     {
       "kind": "native",
       "status": "Direct bedside HL7: exact configured model/software/profile,charset,ACK,identity and waveform/quality contract required",
-      "sources": ["../../../MINDRAY.md", "../../../mindray-source-audit.json"],
+      "sources": ["../../../docs/clinical/MINDRAY.md", "../../../evidence/audits/mindray-source-audit.json"],
       "entrypoints": []
     },
     {
       "kind": "native",
       "status": "eGateway/DMS/CMS HL7: matching gateway release/options and site semantic/transport/security contract required",
-      "sources": ["../../../MINDRAY.md"],
+      "sources": ["../../../docs/clinical/MINDRAY.md"],
       "entrypoints": []
     },
     {
       "kind": "native",
       "status": "Native monitor/CMS protocols: approved wire/security/session and observation layouts required; operator settings are not packet definitions",
-      "sources": ["../../../MINDRAY.md"],
+      "sources": ["../../../docs/clinical/MINDRAY.md"],
       "entrypoints": []
     },
     {
       "kind": "file",
       "status": "CMS XML/export files: exact release/view/schema/packing/clock contract required; sampling/bit-depth differ across documented editions",
-      "sources": ["../../../MINDRAY.md"],
+      "sources": ["../../../docs/clinical/MINDRAY.md"],
       "entrypoints": []
     },
     {
       "kind": "native",
       "status": "BeneLink ingress: approved upstream device and downstream host export required; no generic direct PC transport inferred",
-      "sources": ["../../../MINDRAY.md"],
+      "sources": ["../../../docs/clinical/MINDRAY.md"],
       "entrypoints": []
     }
   ],
@@ -54,7 +54,7 @@
       "purpose": "Same optional encoding for actually matching IHE PCD profiles"
     },
     {
-      "path": "../../../HL7-V2.md",
+      "path": "../../../docs/clinical/HL7-V2.md",
       "purpose": "Existing separate lazy Node TCP/TLS/MLLP setup and ownership"
     }
   ],

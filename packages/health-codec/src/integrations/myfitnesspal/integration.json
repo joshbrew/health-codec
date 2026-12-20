@@ -3,7 +3,7 @@
   "id": "myfitnesspal",
   "name": "myfitnesspal",
   "kind": "integration",
-  "guide": "../../../MYFITNESSPAL.md",
+  "guide": "../../../docs/health-services/MYFITNESSPAL.md",
   "routes": [
     {
       "kind": "cloud",
@@ -35,7 +35,9 @@
     {
       "name": "myFitnessPalDevice",
       "source": "device.ts",
-      "import": "health-codec/api/sources"
+      "import": "health-codec/api/sources/myfitnesspal",
+      "example": {"args": ["client"], "read": "getNutrition(request)"},
+      "usage": {"query":"MyFitnessPalCollectionOptions { date }","reads":["getNutrition(request)","getWeight(request)","getHydration(request)","getProfile()"],"api":["user","measurements","measurement","diary","entry","water","exercise","subscriptions","subscription"],"client":{"from":"health-codec/cloud/myfitnesspal","make":"createMyFitnessPalDataClient","fields":["request","clientId","accessToken","providerUserId","scopes"]}}
     }
   ]
 }

@@ -2,21 +2,85 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../NIFTI.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/NIFTI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **NIfTI1/2 files and optional positioned/gzip Node worker**
 
 All 16 native voxel types, metadata and finite reads. Actual producer/platform and clinical imaging acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/imaging/NIFTI.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/NIFTI.md) as `setup`.
+
+`options` uses `NiftiDeviceOptions`. Use `NiftiRead { count }` for `request`.
 
 ~~~js
-import { niftiDevice } from "health-codec/files/nifti"
+import { createHealthApi } from 'health-codec/api';
+import { niftiDevice } from 'health-codec/files/nifti';
+
+const sensor = niftiDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `niftiDevice` |
+| --- | --- |
+| Read once | `getImaging(request)` |
+| Stream names | `imaging` |
+| `device.api` | `connection` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[Guide](../../../NIFTI.md) · [integration.json](integration.json) · [reader.ts](reader.ts) · [device.ts](device.ts)
+[Guide](../../../docs/imaging/NIFTI.md) · [integration.json](integration.json) · [reader.ts](reader.ts) · [device.ts](device.ts)
 
 `health-codec/files/nifti` owns dependency-free NIfTI-1/2 parsing, range reads, exact native data, explicit conversion/affine helpers and the common imaging handle. The matching optional Node integration owns filesystem/gzip worker access; no scanner or reconstruction backend is imported.
 
@@ -130,6 +194,6 @@ Abort/close/deadline terminates the owned Node worker, closes its descriptors an
 
 From the workspace root, run `node packages/health-codec-node/examples/nifti-nibabel-preflight.mjs <python-executable>` with a Python environment that already has NiBabel 5.3.2 and NumPy 2.2.6. NiBabel writes a gzip NIfTI-1 volume and a big-endian NIfTI-2 header/image pair. The Node file worker reads both through the public imaging handle. The check compares all 48 synthetic voxels, exact stored bytes, scaled values, x-fastest ordering, and independently coded qform and sform matrices. It deletes the generated files after the run. Python is needed only for this optional preflight.
 
-The implementation follows the [official NIfTI reference headers](https://github.com/NIFTI-Imaging/nifti_clib), pinned in [the inventory](../../../nifti-coverage.json). Independent Python `struct` fixtures cover all 64 version/endian/datatype combinations. Focused tests cover native pairs/offsets, exact big integers, metadata, transforms, scaling, malformed/truncated headers/extensions/images, cancellation/busy/timeout/cleanup, real file workers, explicit gzip and a 256 MiB sparse-volume tail read. Strict public consumers verify setup, raw output, native tools, stream and typed-array narrowing.
+The implementation follows the [official NIfTI reference headers](https://github.com/NIFTI-Imaging/nifti_clib), pinned in [the inventory](../../../evidence/coverage/nifti-coverage.json). Independent Python `struct` fixtures cover all 64 version/endian/datatype combinations. Focused tests cover native pairs/offsets, exact big integers, metadata, transforms, scaling, malformed/truncated headers/extensions/images, cancellation/busy/timeout/cleanup, real file workers, explicit gzip and a 256 MiB sparse-volume tail read. Strict public consumers verify setup, raw output, native tools, stream and typed-array narrowing.
 
-No real patient/scanner file or physical platform has been accepted. [BIDS sidecar inheritance/provenance and nearest simple .bval/.bvec selection](../../../BIDS.md) are separately implemented. Full BIDS dataset validation, diffusion gradient interpretation and ASL semantics, CIFTI semantic parsing, image rendering/resampling/registration, compressed pixel backends, writing and MRD k-space/reconstruction remain separate work. Files with e.g. CIFTI extension payloads can retain those bytes, but this does not establish CIFTI support. [Imaging roadmap](../../../IMAGING.md) distinguishes reconstructed files, raw acquisitions and ultrasound RF/IQ research routes. Run the optional add-on's `examples/nifti-read.mjs` against a host-authorized file for a finite worker example.
+No real patient/scanner file or physical platform has been accepted. [BIDS sidecar inheritance/provenance and nearest simple .bval/.bvec selection](../../../docs/files/BIDS.md) are separately implemented. Full BIDS dataset validation, diffusion gradient interpretation and ASL semantics, CIFTI semantic parsing, image rendering/resampling/registration, compressed pixel backends, writing and MRD k-space/reconstruction remain separate work. Files with e.g. CIFTI extension payloads can retain those bytes, but this does not establish CIFTI support. [Imaging roadmap](../../../docs/imaging/IMAGING.md) distinguishes reconstructed files, raw acquisitions and ultrasound RF/IQ research routes. Run the optional add-on's `examples/nifti-read.mjs` against a host-authorized file for a finite worker example.

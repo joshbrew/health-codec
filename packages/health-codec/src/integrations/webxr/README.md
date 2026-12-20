@@ -2,21 +2,65 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../WEBXR.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/WEBXR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Borrowed XR input source and reported actuator/effect**
 
 Typed receipts and owned capability-driven workflow. Exact headset/browser actuator availability and output acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `kind`, `input` when creating the driver. See the [driver guide](../../../docs/haptics/WEBXR.md) for the accepted values.
+
+`kind` uses `WebXrHapticsKind`. `input` uses `WebXrHapticsOptions { session, inputSource, targetUserId, connectionId }`.
 
 ~~~js
-import { webXrHapticsDevice } from "health-codec/local/webxr"
+import { createHealthApi } from 'health-codec/api';
+import { webXrHapticsDevice } from 'health-codec/local/webxr';
+
+const sensor = webXrHapticsDevice(kind, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getProfile();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `webXrHapticsDevice` |
+| --- | --- |
+| Read once | `getProfile()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| Commands | `device.command('play', input)`, `device.command('stop')` |
+| `device.api` | `connection`, `discover` |
+| `device.api.connection()` | `profile`, `play`, `stop`, `close`, `stats` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[integration.json](integration.json) owns this independently selected native route. [../../../WEBXR.md](../../../WEBXR.md) covers borrowed session/input identity,explicit pulse/effect APIs,expected I/O,capability/runtime limits and cleanup. [source.json](source.json) pins contracts;[NOTICE](NOTICE) records attribution. No browser/headset/driver acceptance is inferred from source or fixture coverage.
+[integration.json](integration.json) owns this independently selected native route. [../../../WEBXR.md](../../../docs/haptics/WEBXR.md) covers borrowed session/input identity,explicit pulse/effect APIs,expected I/O,capability/runtime limits and cleanup. [source.json](source.json) pins contracts;[NOTICE](NOTICE) records attribution. No browser/headset/driver acceptance is inferred from source or fixture coverage.
 
 <!-- generated driver guide -->
 
@@ -80,7 +124,7 @@ The mode is fixed by registration. There is no pulse/effect substitution,first-a
 | Mozilla pulse source | Public IDL/native implementation defines a vibration pulse API. This establishes the callable contract,not universal WebXR availability or browser/headset support. |
 | Other browser/headset forks | Supported only when the selected runtime actually exposes one of the reviewed callable contracts. No Quest,Vision Pro,SteamVR,OpenXR driver or headset/firmware acceptance is inferred from a profile string or mocked test. |
 
-The WebXR Gamepads module does not itself establish a universal haptic API. [Pinned sources](../../../src/integrations/webxr/source.json) distinguish XR source/session behavior,Gamepad effect shapes and earlier browser pulse behavior. There is no SDK,driver,polyfill or private endpoint bundled or fetched to bypass a missing native API. Physical browser/headset/controller acceptance remains priority1,last. [Web Vibration](../../../WEB-VIBRATION.md) is independently implemented;mobile/native platform haptics and Meta/OpenXR rendering remain queued.
+The WebXR Gamepads module does not itself establish a universal haptic API. [Pinned sources](source.json) distinguish XR source/session behavior,Gamepad effect shapes and earlier browser pulse behavior. There is no SDK,driver,polyfill or private endpoint bundled or fetched to bypass a missing native API. Physical browser/headset/controller acceptance remains priority1,last. [Web Vibration](../../../docs/haptics/WEB-VIBRATION.md) is independently implemented;mobile/native platform haptics and Meta/OpenXR rendering remain queued.
 
 ## Native results and original APIs
 
@@ -111,12 +155,12 @@ The shared private actuator owner and effect-request validator are used by both 
 
 Defaults:5000ms requested duration+delay,1000ms promise grace/reset-close budget,four outstanding plays. Maximums are60000ms,10000ms and64. No queue,polling,auto-replay,reconnect,animation-frame loop or required worker is added. Timers exist only around pending calls. Native dispatch reserves credit before invoking the host method;even synchronous reentrant play consumes the limit. A reset promise is published before native reset invocation,so concurrent/reentrant stops share the same bounded work.
 
-Abort/deadline fences pending delivery and requests the selected API's stop. Close publishes one idempotent promise before cleanup/native reentry,removes listeners and reports `{forced,pendingRequests,reset}` with the native enum/boolean or failed/deadline/not-needed. Reacquisition requires settled native work and acknowledged stop;failed cancellation remains quarantined even after its promise settles. A late valid stop acknowledgement can release ownership without rewriting the original timeout receipt. See [the shared cleanup review](../../../HAPTICS.md). No browser promise or JavaScript deadline is a hard realtime/physical-output guarantee.
+Abort/deadline fences pending delivery and requests the selected API's stop. Close publishes one idempotent promise before cleanup/native reentry,removes listeners and reports `{forced,pendingRequests,reset}` with the native enum/boolean or failed/deadline/not-needed. Reacquisition requires settled native work and acknowledged stop;failed cancellation remains quarantined even after its promise settles. A late valid stop acknowledgement can release ownership without rewriting the original timeout receipt. See [the shared cleanup review](../../../docs/haptics/HAPTICS.md). No browser promise or JavaScript deadline is a hard realtime/physical-output guarantee.
 
 Window-side native objects are not transferred to workers. Application analysis can run in optional workers,while explicit actuator dispatch stays with its session. The existing common profile/command/disconnect,authorization and request/response vocabulary is reused. The adapter creates no remote actuator endpoint;parent haptics work retains the final cross-platform/server policy audit.
 
 ## Verification
 
-30 XR tests plus31 affected Gamepad regressions cover both result families,exact membership/actuator selection,anonymous native data,borrowed lifetime,visibility/removal/abort/deadline,reentrant limits,shared leases and common authorization. Actual browser Window and offline core-only installed-package proofs use injected session/actuator fixtures,not a real headset. Strict consumers check mode-specific requests/results and preservation of concrete native session/input-source hints. [Audit](../../../webxr-audit.json) records selected graph and source hashes.
+30 XR tests plus31 affected Gamepad regressions cover both result families,exact membership/actuator selection,anonymous native data,borrowed lifetime,visibility/removal/abort/deadline,reentrant limits,shared leases and common authorization. Actual browser Window and offline core-only installed-package proofs use injected session/actuator fixtures,not a real headset. Strict consumers check mode-specific requests/results and preservation of concrete native session/input-source hints. [Audit](../../../evidence/audits/webxr-audit.json) records selected graph and source hashes.
 
-[Integration ownership](../../../src/integrations/webxr/integration.json) · [Gamepad route](../../../GAMEPAD.md) · [Queue](../../../../../docs/health-codec-priority-queue.md)
+[Integration ownership](integration.json) · [Gamepad route](../../../docs/haptics/GAMEPAD.md) · [Queue](../../../../../docs/health-codec-priority-queue.md)

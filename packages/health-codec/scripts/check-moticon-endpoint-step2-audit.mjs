@@ -4,7 +4,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url);
 const read = async (p, base = root) =>
   JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("moticon-endpoint-step2-audit.json", core),
+const a = await read("evidence/audits/moticon-endpoint-step2-audit.json", core),
   v = a.validation;
 assert.equal(a.completedSteps, 2);
 assert.equal(a.totalSteps, 3);
@@ -83,7 +83,7 @@ if (w.completedSteps === 2) {
 } else
   assert.equal(
     w.step2Audit,
-    "packages/health-codec/moticon-endpoint-step2-audit.json",
+    "packages/health-codec/evidence/audits/moticon-endpoint-step2-audit.json",
   );
 for (const name of [
   "device-coverage-inventory",
@@ -111,12 +111,12 @@ assert.equal(
   "./src/moticon-endpoint.mjs",
 );
 for (const p of [
-  "MOTICON-ENDPOINT-TCP.md",
-  "moticon-endpoint-step2-audit.json",
+  "docs/motion/MOTICON-ENDPOINT-TCP.md",
+  "evidence/audits/moticon-endpoint-step2-audit.json",
 ])
   assert.ok(pkg.files.includes(p));
 assert.ok(node.files.includes("src") && node.files.includes("examples"));
-const guide = await readFile(new URL("MOTICON-ENDPOINT-TCP.md", core), "utf8");
+const guide = await readFile(new URL("docs/motion/MOTICON-ENDPOINT-TCP.md", core), "utf8");
 for (const s of [
   "17 new",
   "69related",

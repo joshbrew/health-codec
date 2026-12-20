@@ -3,7 +3,7 @@
   "id": "openigtlink",
   "name": "OpenIGTLink image/volume/transform streams",
   "kind": "integration",
-  "guide": "../../../OPENIGTLINK.md",
+  "guide": "../../../docs/imaging/OPENIGTLINK.md",
   "routes": [
     {
       "kind": "codec",

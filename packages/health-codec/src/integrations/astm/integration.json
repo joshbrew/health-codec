@@ -3,7 +3,7 @@
   "id": "astm",
   "name": "Laboratory ASTM link and application records",
   "kind": "integration",
-  "guide": "../../../ASTM.md",
+  "guide": "../../../docs/clinical/ASTM.md",
   "routes": [
     {
       "kind": "codec",

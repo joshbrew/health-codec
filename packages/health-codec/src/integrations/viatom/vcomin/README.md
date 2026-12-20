@@ -2,7 +2,7 @@
 
 Protocol:SDK21 local BLE FFF0 service/FFF2 command/FFF1 notify,fixed5-byte55AA command/HR1/HR2 reports. Passive zero-write;SDK publishes HR2 while full native bytes remain available.
 
-- [Complete public I/O,source projection,protocol,bounds and acceptance guide](../../../../VIATOM-VCOMIN.md).
+- [Complete public I/O,source projection,protocol,bounds and acceptance guide](../../../../docs/home-health/viatom/VIATOM-VCOMIN.md).
 - `types.ts`:native source tuple,raw frame/receipt/source,SDK21 metadata and explicit lifetime/resource limits.
 - `codec.ts`:5-byte55AA policy over canonical `../fixed-frame.ts`,full command/hr1/hr2 decoding.
 - `native.ts`:explicit fixed profile/FFF binding,one byte/count FIFO and shared owned lifetime;no invented queries/identity/writers.

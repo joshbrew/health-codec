@@ -1,6 +1,6 @@
 import assert from'node:assert/strict';import{readFile,stat}from'node:fs/promises';import{createHash}from'node:crypto';import{assertPriorityReached}from'./assert-priority-reached.mjs';
 const core=new URL('../',import.meta.url),root=new URL('../../../',import.meta.url),read=async(p,b=core)=>JSON.parse(await readFile(new URL(p,b),'utf8'));
-const a=await read('samsung-final-audit.json'),s=await read('src/integrations/samsung/final-source.json'),pkg=await read('package.json'),b=await read('docs/health-codec-integration-backlog.json',root);
+const a=await read('evidence/audits/samsung-final-audit.json'),s=await read('src/integrations/samsung/final-source.json'),pkg=await read('package.json'),b=await read('docs/health-codec-integration-backlog.json',root);
 assert.equal(a.completedSteps,3);assert.equal(a.totalSteps,3);assert.equal(a.selectedBaselineComplete,true);assert.equal(a.status,'partial_gated');assert.ok(a.increments.every(i=>i.status==='implemented'));assert.deepEqual(a.source,s);
 assert.equal(a.sourceManifestSha256,createHash('sha256').update(await readFile(new URL('src/integrations/samsung/final-source.json',core))).digest('hex'));
 const c=a.contract;assert.equal(c.configuredTrackerTypes,12);assert.equal(c.publicTrackerTypes,12);assert.equal(c.nativeCadenceMax,200);assert.equal(c.requestByteMax,16000);assert.equal(c.exerciseBodyByteMax,14000);assert.equal(c.finalWaitMsMax,30000);assert.equal(c.nativePredictionUnit,'mL');
@@ -14,5 +14,5 @@ assert.equal(v.bundle.bytes,29727);assert.deepEqual(v.bundle.modules.slice().sor
 for(const[p,h]of Object.entries(a.runtimeContractHashes))assert.equal(createHash('sha256').update(await readFile(new URL(p,root))).digest('hex'),h,p);
 for(const n of ['health-codec-integration-backlog','device-coverage-inventory','device-api-progress','health-codec-typed-unified-progress'])assert.deepEqual((await read('docs/'+n+'.json',root)).samsung_final_work,a);
 assertPriorityReached(b.priority_plan,10);const t=b.priority_plan.priorities.find(p=>p.number===10).targets.find(t=>t.id==='samsung-depth');assert.ok(['partial_gated','implemented'].includes(t.status));assert.ok(t.increments.every(i=>i.status==='implemented'));assert.ok(t.remaining.length);
-for(const p of a.implementationRefs)await stat(new URL(p,root));assert.ok(pkg.exports['./local/samsung/running']);assert.ok(pkg.files.includes('samsung-final-audit.json'));assert.deepEqual(pkg.dependencies??{},{});assert.deepEqual(pkg.optionalDependencies??{},{});
+for(const p of a.implementationRefs)await stat(new URL(p,root));assert.ok(pkg.exports['./local/samsung/running']);assert.ok(pkg.files.includes('evidence/audits/samsung-final-audit.json'));assert.deepEqual(pkg.dependencies??{},{});assert.deepEqual(pkg.optionalDependencies??{},{});
 console.log(JSON.stringify({priority:10,target:'samsung-depth',selectedScope:'3/3',overall:'partial_gated',configuredTrackers:12,checks:110,physicalSamsung:false,next:b.priority_plan.active_target}));

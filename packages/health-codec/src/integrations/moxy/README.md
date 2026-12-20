@@ -2,21 +2,81 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#optical-sensors-and-nirs) · [Guide](../../../MOXY-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#optical-sensors-and-nirs) · [Guide](../../../docs/optical/MOXY-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected Rev A converter serial feed and host TCP composition**
 
 Independent frame/common/browser/Node worker baseline checked. Broader ANT/BLE/runtime and physical acceptance remain.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `channel`, `input` when creating the driver. See the [driver guide](../../../docs/optical/MOXY-AUDIT.md) for the accepted values.
+
+`channel` uses `number`. `input` uses `MoxyDeviceOptions { source }`.
 
 ~~~js
-import { moxyDevice } from "health-codec/local/moxy"
+import { createHealthApi } from 'health-codec/api';
+import { moxyDevice } from 'health-codec/local/moxy';
+
+const sensor = moxyDevice(channel, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getNirs();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `moxyDevice` |
+| --- | --- |
+| Read once | `getNirs()` |
+| Stream names | `nirs` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-See [integration.json](integration.json) for owned files and routes, [../../../MOXY.md](../../../MOXY.md) for the public contract and [../../../MOXY-AUDIT.md](../../../MOXY-AUDIT.md) for final source/model/resource limits.
+See [integration.json](integration.json) for owned files and routes, [../../../MOXY.md](../../../docs/optical/MOXY.md) for the public contract and [../../../MOXY-AUDIT.md](../../../docs/optical/MOXY-AUDIT.md) for final source/model/resource limits.
 
 This folder owns the bounded Rev A codec, native connection, session types and canonical common factory. Shared byte-session/serial/pull tools supply ownership, deadlines and lifecycle; optional worker/HTTP/TCP composition does not force a backend install. Selected converter baseline3/3 complete;overall partial/contract-gated for direct radio/stored/cloud/native-export routes. No physical/current model acceptance,old device-decoder dependency or vendor backend is required.
 
@@ -24,7 +84,7 @@ This folder owns the bounded Rev A codec, native connection, session types and c
 
 ## Moxy: selected converter baseline 3/3
 
-The independent Rev A converter codec, owned native/common route and final source/model/resource audit are complete. **Overall Moxy remains partial/contract-gated**, not a claim that every generation, radio mode, stored export or cloud API is implemented. [MOXY.md](../../../MOXY.md) is the canonical developer workflow; [moxy-final-audit.json](../../../moxy-final-audit.json) records the checked scope and outstanding contracts. Physical/current firmware acceptance stays priority1,last.
+The independent Rev A converter codec, owned native/common route and final source/model/resource audit are complete. **Overall Moxy remains partial/contract-gated**, not a claim that every generation, radio mode, stored export or cloud API is implemented. [MOXY.md](../../../docs/optical/MOXY.md) is the canonical developer workflow; [moxy-final-audit.json](../../../evidence/audits/moxy-final-audit.json) records the checked scope and outstanding contracts. Physical/current firmware acceptance stays priority1,last.
 
 | Route or model boundary | Implemented scope / remaining evidence |
 | --- | --- |

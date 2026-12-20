@@ -1,4 +1,4 @@
-/** Generated factual API signatures with original JSDoc;full source audit in TOBII-GLASSES3.md. */
+/** Generated factual API signatures with original JSDoc;full source audit in docs/motion/TOBII-GLASSES3.md. */
 import type {
   Glasses3Json,
   Glasses3JsonObject,

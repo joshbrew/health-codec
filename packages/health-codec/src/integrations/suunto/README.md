@@ -2,27 +2,73 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../SUUNTO.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/SUUNTO.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Cloud REST, sample windows, FIT/GPX and notification hints**
 
 Typed read/poll/OAuth/signature fixtures checked. Approved live app, data and hardware acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
+
+Use the authorized account and check the [provider guide](../../../docs/wearables/SUUNTO.md) for grants and query limits.
+
+Pass `request`, `accessToken`, `subscriptionKey` in `clientOptions`. Supply the HTTP request function from your host. Use `{ fromMs, toMs }` for `request`.
 
 ~~~js
-import { suuntoDevice } from "health-codec/api/sources"
+import { createHealthApi } from 'health-codec/api';
+import { suuntoDevice } from 'health-codec/api/sources/suunto';
+import { createSuuntoDataClient } from 'health-codec/cloud/suunto';
+
+const client = createSuuntoDataClient(clientOptions);
+const sensor = suuntoDevice(client);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor');
+
+  const result = await device.getSleep(request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `suuntoDevice` |
+| --- | --- |
+| Read once | `getSleep(request)`, `getHeartRate(request)`, `getActivity()` |
+| Streaming | No stream on this handle. Request each update explicitly. |
+| `device.api` | `uploadStatus` |
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `suunto`. [Full guide](../../../SUUNTO.md). [Machine-readable routes](integration.json).
+Integration ID: `suunto`. [Full guide](../../../docs/wearables/SUUNTO.md). [Machine-readable routes](integration.json).
 
 | Protocol / route | Status | Implementation | Public import |
 | --- | --- | --- | --- |
 | cloud | implemented | [expected-suunto.ts](cloud/expected-suunto.ts), [suunto-extensions.ts](cloud/suunto-extensions.ts), [suunto-webhooks.ts](cloud/suunto-webhooks.ts), [suunto.ts](cloud/suunto.ts), [device.ts](device.ts) | `health-codec/cloud/suunto` |
 
-Common handles: [suuntoDevice](device.ts) (`health-codec/api/sources`). The native tools property is `.api`; common getters/streams remain on the handle.
+Common handles: [suuntoDevice](device.ts) (`health-codec/api/sources/suunto`). The native tools property is `.api`; common getters/streams remain on the handle.
 
 Imports remain inert. Real account access, hardware support and validation limits are documented in the guide. Source clocks, native units and missing values remain explicit.
 
@@ -81,7 +127,7 @@ The runnable [offline example](../../../examples/suunto.mjs) uses actual encrypt
 
 ## Coverage audit and validation
 
-Reviewed **2026-10-21** against Suunto's public developer catalog, all **10 API groups / 32 operations**, and **110 schema entries / 278 declared property entries** across nine schema documents. Repeated earlier/current schemas are counted as separate entries, not 110 unique health types. The [machine audit](../../../suunto-coverage.json) retains protocol facts, parameters, schema shapes, source hashes, all **37 workout extension selectors**, explicit write exclusions and documentation conflicts. Vendor prose, code examples and example credentials are omitted.
+Reviewed **2026-10-21** against Suunto's public developer catalog, all **10 API groups / 32 operations**, and **110 schema entries / 278 declared property entries** across nine schema documents. Repeated earlier/current schemas are counted as separate entries, not 110 unique health types. The [machine audit](../../../evidence/coverage/suunto-coverage.json) retains protocol facts, parameters, schema shapes, source hashes, all **37 workout extension selectors**, explicit write exclusions and documentation conflicts. Vendor prose, code examples and example credentials are omitted.
 
 Implemented **20 data-read operations**: 16 JSON and four explicit file routes. The three OAuth operations cover browser authorization, token exchange/refresh and separate remote deauthorization. Nine health/navigation/guide/upload writes are excluded. Two operation-detail resources return public HTTP 400; their earlier FIT/deauthorization methods remain documented in the public operation catalog and associated schemas. No authentication or access restriction was bypassed to retrieve these public references.
 
@@ -136,7 +182,7 @@ await api.workouts.get(workoutKey, [
 // Or use suuntoWorkoutExtensions for every published selector.
 ```
 
-The schema models extension payloads as an **open object**, not 37 complete typed waveform schemas. The API preserves exactly what Suunto returns, including native stream clocks, gaps, units, quality and developer fields. It does not fabricate a sampling rate, RR series from BPM, calibrated waveform or cross-device schema. Availability depends on watch/sport-mode recording and source data. For comprehensive recorded series/laps/developer data, Suunto also recommends FIT; use explicit FIT acquisition and the independent [FIT reader/worker](../../../FIT.md). No old decoder or Suunto SDK is imported.
+The schema models extension payloads as an **open object**, not 37 complete typed waveform schemas. The API preserves exactly what Suunto returns, including native stream clocks, gaps, units, quality and developer fields. It does not fabricate a sampling rate, RR series from BPM, calibrated waveform or cross-device schema. Availability depends on watch/sport-mode recording and source data. For comprehensive recorded series/laps/developer data, Suunto also recommends FIT; use explicit FIT acquisition and the independent [FIT reader/worker](../../../docs/files/FIT.md). No old decoder or Suunto SDK is imported.
 
 ## Explicit client and file API
 

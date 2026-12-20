@@ -46,7 +46,7 @@
     "physicalOutput": false
   },
   "validationRefs": [
-    "../../../bhaptics-audit.json",
+    "../../../evidence/audits/bhaptics-audit.json",
     "../../../tests/bhaptics.test.mjs",
     "../../../../health-codec-node/tests/bhaptics-types.ts"
   ]

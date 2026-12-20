@@ -5,7 +5,7 @@ const core = new URL("../", import.meta.url),
   root = new URL("../../../", import.meta.url),
   read = async (p, base = core) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("sysmex-cn-audit.json"),
+const a = await read("evidence/audits/sysmex-cn-audit.json"),
   s = await read("src/integrations/sysmex-cn/fields.json"),
   pkg = await read("package.json"),
   b = await read("docs/health-codec-integration-backlog.json", root),
@@ -73,7 +73,7 @@ assert.equal(v.selectedBrowserBundle.unusedTransportsRemoved, true);
 assert.equal(v.optionalBackendsInstalled, 0);
 assert.equal(v.physicalHardware, false);
 if (w.completedSteps === 1) assert.deepEqual(w, a);
-else assert.equal(w.sourceAudit, "packages/health-codec/sysmex-cn-audit.json");
+else assert.equal(w.sourceAudit, "packages/health-codec/evidence/audits/sysmex-cn-audit.json");
 for (const name of [
   "device-coverage-inventory",
   "device-api-progress",
@@ -94,8 +94,8 @@ assert.ok(pkg.exports["./clinical/sysmex-cn"]);
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
 for (const f of [
-  "SYSMEX-CN.md",
-  "sysmex-cn-audit.json",
+  "docs/clinical/SYSMEX-CN.md",
+  "evidence/audits/sysmex-cn-audit.json",
   "src/integrations/sysmex-cn/fields.json",
 ])
   assert.ok(pkg.files.includes(f));

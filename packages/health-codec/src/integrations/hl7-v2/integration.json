@@ -3,7 +3,7 @@
   "id": "hl7-v2",
   "name": "HL7 v2 ER7 / MLLP / explicit ACK",
   "kind": "integration",
-  "guide": "../../../HL7-V2.md",
+  "guide": "../../../docs/clinical/HL7-V2.md",
   "routes": [
     {
       "kind": "codec",

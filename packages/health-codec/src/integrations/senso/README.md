@@ -2,21 +2,98 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../SENSO.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#haptics-and-input-devices) · [Guide](../../../docs/haptics/SENSO.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected older-driver TCP/DK3 UDP and optional server**
 
 Synthetic driver, common/callback/finite-command and offline proof. Direct BLE and DK3 output timing contracts remain gated.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Node host** · `health-codec-node`.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/SENSO.md) for the accepted values. Pass the [connection or input settings](../../../docs/haptics/SENSO.md) as `setup`.
+
+`options` uses `SensoCommonOptions { protocol, remote, selection, source, transport }`.
 
 ~~~js
-import { sensoDevice } from "health-codec-node/senso/device"
+import { createHealthApi } from 'health-codec/api';
+import { sensoDevice } from 'health-codec-node/senso/device';
+
+const sensor = sensoDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `sensoDevice` |
+| --- | --- |
+| Read once | `getEvents()`, `getActivity()`, `getProfile()` |
+| Stream names | `events`, `activity` |
+| Commands | `device.command('status')` |
+| `device.api` | `connection`, `currentNative`, `inspect`, `stats` |
+| `device.api.connection()` | `read`, `sendQuery`, `vibrate`, `stopVibration`, `inspect`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Request `status` through the shared command API.
+
+~~~js
+const response = await device.command('status');
+console.log(response);
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-[Setup,packet fields,commands,budgets and remaining stages](../../../SENSO.md).
+[Setup,packet fields,commands,budgets and remaining stages](../../../docs/haptics/SENSO.md).
 
 integration.json owns codec/native-access pointers. source.json pins DK3 documentation/samples and earlier vendor protocols. types.ts describes expected I/O;reader.ts uses the shared strict bounded JSON parser;framer.ts handles LF-delimited TCP with geometric storage;writer.ts encodes native commands. options.ts/error.ts own one private validation/error implementation.
 
@@ -28,11 +105,11 @@ Stages1–4/4 are implemented:health-codec/local/senso owns the pure protocol to
 
 ![Senso protocol](../../../assets/icons/senso.svg)
 
-Priority10 / Senso **selected software baseline4/4 complete**:independent protocol toolbox,selected Node TCP/UDP acquisition,canonical common handles,opt-in finite older-driver output and [authenticated server registry](../../../SENSO-SERVER.md). DK3 pose/raw IMU/state and earlier driver pose/gesture retain original fields,clocks and bytes. The core opens no socket;optional Node modules supply only the selected backend. BLE/DK3 finite timing-stop remain gated;physical/model/firmware/runtime acceptance remains priority1,last.
+Priority10 / Senso **selected software baseline4/4 complete**:independent protocol toolbox,selected Node TCP/UDP acquisition,canonical common handles,opt-in finite older-driver output and [authenticated server registry](../../../docs/haptics/SENSO-SERVER.md). DK3 pose/raw IMU/state and earlier driver pose/gesture retain original fields,clocks and bytes. The core opens no socket;optional Node modules supply only the selected backend. BLE/DK3 finite timing-stop remain gated;physical/model/firmware/runtime acceptance remains priority1,last.
 
 For live externally configured feeds,use `connectSenso` from `health-codec-node/senso`. It observes the selected MAC/hand/version before returning,and offers typed `read`,async iteration,reserved `inspect`,query allowlists and checked close. TCP follows demand;UDP uses bounded queues and explicitly selected ping. No vendor runtime or optional dependency is loaded. See the [minimal connection examples,all bounds,metadata permissions and cleanup receipts](../../../../health-codec-node/src/integrations/senso/README.md).
 
-The [canonical common definition](../../../SENSO-DEVICE.md) is available from `health-codec-node/senso/device`:few-line `createHealthApi` registration,profile/events/activity,typed native `.api`,awaited callbacks and a bounded latest cache. Stage3 also supplies opt-in finite older-driver vibration and reserved own-effect stop with worker timers,pose freshness and checked output cleanup. The authenticated server/audience review is complete;see the hosting guide.
+The [canonical common definition](../../../docs/haptics/SENSO-DEVICE.md) is available from `health-codec-node/senso/device`:few-line `createHealthApi` registration,profile/events/activity,typed native `.api`,awaited callbacks and a bounded latest cache. Stage3 also supplies opt-in finite older-driver vibration and reserved own-effect stop with worker timers,pose freshness and checked output cleanup. The authenticated server/audience review is complete;see the hosting guide.
 
 ## Decode a packet or TCP stream
 
@@ -108,7 +185,7 @@ The [earlier vendor BLE contract](https://github.com/sensodevices/sdk-docs/blob/
 
 1. **Done:** source/protocol audit,expected I/O types,owned parsing/framing,pure commands.
 2. **Done:**optional Node TCP/UDP,peer/source identity,bounded queues/credits and shutdown.
-3. **Done:**canonical selected common handles,typed native `.api`,callbacks,bounded cache and opt-in worker-owned finite older-driver vibration/own-effect stop. Pose freshness,finite timers,write ordering and sticky cleanup uncertainty are explicit;DK3 timing/stop remains gated. [Common/control guide](../../../SENSO-DEVICE.md).
-4. **Done:**[authenticated server/setup/resource/source/package review](../../../SENSO-SERVER.md),including per-audience metadata/output admission and retained cross-session cleanup quarantine. Physical acceptance remains last.
+3. **Done:**canonical selected common handles,typed native `.api`,callbacks,bounded cache and opt-in worker-owned finite older-driver vibration/own-effect stop. Pose freshness,finite timers,write ordering and sticky cleanup uncertainty are explicit;DK3 timing/stop remains gated. [Common/control guide](../../../docs/haptics/SENSO-DEVICE.md).
+4. **Done:**[authenticated server/setup/resource/source/package review](../../../docs/haptics/SENSO-SERVER.md),including per-audience metadata/output admission and retained cross-session cleanup quarantine. Physical acceptance remains last.
 
-[`source.json`](../../../src/integrations/senso/source.json) pins references and exact gaps. Vendor sample implementation and documentation prose are not redistributed.
+[`source.json`](source.json) pins references and exact gaps. Vendor sample implementation and documentation prose are not redistributed.

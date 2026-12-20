@@ -170,7 +170,7 @@ const report = {
     vendorImports: false,
     optionalBackendsDownloaded: false,
     physicalHardware: false,
-    browserWorkerEvidence: "mentalab-wire-browser-validation.json",
+    browserWorkerEvidence: "evidence/reports/mentalab-wire-browser-validation.json",
   },
   syntheticThroughput: {
     method:
@@ -197,7 +197,7 @@ const report = {
   ],
 };
 await writeFile(
-  new URL("mentalab-native-audit.json", root),
+  new URL("evidence/audits/mentalab-native-audit.json", root),
   JSON.stringify(report, null, 2) + "\n",
 );
 console.log(
@@ -208,7 +208,7 @@ console.log(
     nativePackets: total,
     heartbeat,
     peakQueuedPackets: stats.peakQueuedPackets,
-    report: "mentalab-native-audit.json",
+    report: "evidence/audits/mentalab-native-audit.json",
     physicalHardware: false,
   }),
 );

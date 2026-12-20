@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "id": "shimmer",
+  "reviewedAt": "2026-10-23",
+  "route": "BrainFlow5.23 native Shimmer3 HW3 over OS-paired Bluetooth SPP",
+  "publicImport": "health-codec-node/profiles",
+  "profileId": "shimmer3",
+  "boardId": 68,
+  "minimumLibraryVersion": "5.23.0",
+  "requiredLiveSelector": "params.serial_port",
+  "discovery": false,
+  "metrics": [
+    "accelerometer",
+    "gyroscope",
+    "magnetometer",
+    "ecg",
+    "eda",
+    "temperature"
+  ],
+  "raw": "Unmodified20-row BoardController matrix;not original device wire bytes",
+  "semantics": {
+    "ecg": "SDK-named ExG ADC counts,no gain/volts assertion",
+    "eda": "SDK converts raw GSR to uS and clamps invalid/nonpositive values;original ADC word unavailable",
+    "temperature": "Uncompensated raw native counts",
+    "inactive": "SDK zero-fills unpopulated mapped rows",
+    "other": "Only the first additional field is retained by this native driver;no PPG inference",
+    "time": "SDK host-receive reconstruction;original device tick counter discarded",
+    "rate": "Static descriptor512Hz retained separately from integer nominal session readback",
+    "nativeLoss": "Unknown/null;SDK-generated counter does not prove hardware completeness"
+  },
+  "abi": {
+    "headerAuditedFamilies": [
+      "5.19",
+      "5.20",
+      "5.21",
+      "5.22",
+      "5.23"
+    ],
+    "descriptionChange": "5.22 adds fifth max_len argument",
+    "sessionRate": "5.22+ get_board_sampling_rate after prepare,before start;integer nominal only",
+    "unauditedVersions": "Rejected before description/preparation",
+    "minimumVersion": "Enforced before description/preparation",
+    "actualNativeValidated": [
+      "Windows5.19.0",
+      "Windows5.23.0"
+    ]
+  },
+  "validation": {
+    "newProfileTests": 6,
+    "newAbiTests": 4,
+    "newActualNativeTests": 3,
+    "newTotal": 32,
+    "affectedProfileUnitRegressions": 8,
+    "affectedNativeBrainFlowLslRegressions": 15,
+    "strictMainAndNodeTypes": true,
+    "physicalHardware": false,
+    "browserSdkAcceptance": false,
+    "fullSuiteRerun": false,
+    "directSdkNewTests": 19,
+    "selectedTotal": 95,
+    "affectedRegressions": 63
+  },
+  "remaining": [
+    "Verisense IMU/Pulse+ distinct BLE/USB/recording protocols",
+    "USB-C/BasicDock/SmartDock command protocols",
+    "Independent Shimmer3/3R wire decoder and direct/native configuration wrappers where justified",
+    "Physical model/radio/firmware/platform/Capacitor validation;no inferred RN4678 BLE route",
+    "SDK parser/calibration omissions and unavailable raw wire bytes remain explicit"
+  ],
+  "descriptor": {
+    "libraryVersion": "5.23.0",
+    "boardId": 68,
+    "descriptors": {
+      "0": {
+        "accel_channels": [
+          1,
+          2,
+          3
+        ],
+        "battery_channel": 16,
+        "ecg_channels": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "eda_channels": [
+          14
+        ],
+        "gyro_channels": [
+          4,
+          5,
+          6
+        ],
+        "magnetometer_channels": [
+          7,
+          8,
+          9
+        ],
+        "marker_channel": 19,
+        "name": "Shimmer3",
+        "num_rows": 20,
+        "other_channels": [
+          17
+        ],
+        "package_num_channel": 0,
+        "sampling_rate": 512,
+        "temperature_channels": [
+          15
+        ],
+        "timestamp_channel": 18
+      }
+    }
+  },
+  "sdkArtifact": {
+    "url": "https://github.com/brainflow-dev/brainflow/releases/download/5.23.0/brainflow.5.23.0.nupkg",
+    "sha256": "d505c493a643bec7007df4cd47b013c94301599b1c1b3bf083cf3da09e718a2e",
+    "upstreamDigestVerified": true,
+    "testLibrarySha256": "4090f9b2c3dd5cb1ee0a58ef9843eef4bee0451347e149d2c820e2dc4bc6880a",
+    "redistributed": false
+  },
+  "sources": [
+    {
+      "url": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/shimmer/shimmer3.cpp",
+      "sha256": "2145efc866e46da2cedeb939682a793e4a7138d121531266dc95a72da34153d8"
+    },
+    {
+      "url": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/shimmer/inc/shimmer3_defines.h",
+      "sha256": "54ffc22f778f0d283fd4814688ec75587b49da0d60d0a7f17b98f5d38c72bb84"
+    },
+    {
+      "url": "https://github.com/brainflow-dev/brainflow/blob/5.19.0/src/board_controller/inc/board_info_getter.h",
+      "sha256": "5a457636204ef16217a4a3f2c6c688a71a243c07b1c0a064165c8381aee02250"
+    },
+    {
+      "url": "https://github.com/brainflow-dev/brainflow/blob/5.20.0/src/board_controller/inc/board_info_getter.h",
+      "sha256": "5a457636204ef16217a4a3f2c6c688a71a243c07b1c0a064165c8381aee02250"
+    },
+    {
+      "url": "https://github.com/brainflow-dev/brainflow/blob/5.21.0/src/board_controller/inc/board_info_getter.h",
+      "sha256": "5a457636204ef16217a4a3f2c6c688a71a243c07b1c0a064165c8381aee02250"
+    },
+    {
+      "url": "https://github.com/brainflow-dev/brainflow/blob/5.22.0/src/board_controller/inc/board_info_getter.h",
+      "sha256": "c0a60f02f5cd7c56acdba60731e1007336bdcbc05c84cb6012c934d8645f42b6"
+    },
+    {
+      "url": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/inc/board_info_getter.h",
+      "sha256": "c0a60f02f5cd7c56acdba60731e1007336bdcbc05c84cb6012c934d8645f42b6"
+    },
+    {
+      "url": "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html#shimmer"
+    },
+    {
+      "url": "https://registry.npmjs.org/brainflow/latest",
+      "observedVersion": "5.19.0"
+    },
+    {
+      "url": "https://github.com/ShimmerResearch/shimmer-web-sdk/tree/0f4e5f7186b79de701b9b64d2916dd99db03a6f9",
+      "revision": "0f4e5f7186b79de701b9b64d2916dd99db03a6f9",
+      "auditedSourceFiles": 54,
+      "status": "Reference audit only;no code or SDK runtime bundled"
+    }
+  ],
+  "sdkInterop": {
+    "entry": "health-codec/local/shimmer",
+    "guide": "docs/biofeedback/SHIMMER-SDK.md",
+    "vendorSdkVersion": "0.5.9",
+    "revision": "0f4e5f7186b79de701b9b64d2916dd99db03a6f9",
+    "archiveSha256": "60035e9796b303fc57f5287da74feefdb15c29256821390e456391c36b029325",
+    "models": [
+      "shimmer3 HW3",
+      "shimmer3r HW10"
+    ],
+    "scope": "Host-supplied SDK/transport interoperability;no independent wire decoder or SDK runtime dependency",
+    "data": "All emitted ObjectCluster own data fields copied to plain bounded snapshots;raw/cal/status/CRC/timestamp validity/native units retained;packet raw bytes may be null",
+    "workflow": "One physical reader;explicit metric/name/kind mapping;cache-indexed same-frame projections",
+    "bounds": {
+      "batchFrames": {
+        "default": 16,
+        "max": 256
+      },
+      "maxBatchBytes": {
+        "default": 1048576,
+        "max": 16777216
+      },
+      "maxPendingBatches": 64,
+      "maxFrameFields": 256,
+      "maxRawFrameBytes": 4096,
+      "maxInquirySnapshotBytes": 262144
+    },
+    "stop": "SDK-resolved does not imply a hardware ACK",
+    "threads": "Host worker where vendor transport permits;no automatic worker or radio permission bypass",
+    "validation": {
+      "adapterTests": 17,
+      "actualVendorClientLoopbackTests": 2,
+      "actualVendorClassTypes": true,
+      "consumerTypes": true,
+      "physicalDevice": false,
+      "capacitorAndroidIos": false
+    },
+    "notBundled": true
+  }
+}

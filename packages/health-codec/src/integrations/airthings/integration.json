@@ -3,7 +3,7 @@
   "id": "airthings",
   "name": "Airthings environmental sensors",
   "kind": "integration",
-  "guide": "../../../AIRTHINGS.md",
+  "guide": "../../../docs/environment/AIRTHINGS.md",
   "routes": [
     {
       "kind": "bluetooth",
@@ -91,27 +91,37 @@
     {
       "name": "airthingsDevice",
       "source": "device.ts",
-      "import": "health-codec/local/airthings"
+      "import": "health-codec/local/airthings",
+      "example": {"args": ["model", "input"], "start": "setup", "inputType": "AirthingsSetup"},
+      "usage": {"inputs":{"model":"AirthingsWaveModel","input":"{ targetUserId, connectionId }"},"streams":"selected","api":["connection","stats"],"connection":["current","information","close"],"reads":"selected"}
     },
     {
       "name": "airthingsAtomDevice",
       "source": "atom-device.ts",
-      "import": "health-codec/local/airthings/atom"
+      "import": "health-codec/local/airthings/atom",
+      "example": {"args": ["model", "input"], "start": "setup", "inputType": "AirthingsSetup"},
+      "usage": {"inputs":{"model":"AirthingsAtomModel","input":"{ targetUserId, connectionId, service }"},"streams":"selected","api":["connection","stats"],"connection":["current","connectivity","information","close"],"reads":"selected"}
     },
     {
       "name": "airthingsConsumerDevice",
       "source": "cloud/devices.ts",
-      "import": "health-codec/cloud/airthings-consumer"
+      "import": "health-codec/cloud/airthings-consumer",
+      "example": {"args": ["client", "serialNumber", "bindings"], "read": "getDevices()"},
+      "usage": {"inputs":{"bindings":"AirthingsConsumerSensorBindings { temperature, pressure }"},"reads":["getDevices()","getProfile()","getTemperature()","getPressure()"],"api":["accounts","devices","sensors","remoteControlState"]}
     },
     {
       "name": "airthingsBusinessDevice",
       "source": "cloud/devices.ts",
-      "import": "health-codec/cloud/airthings-business"
+      "import": "health-codec/cloud/airthings-business",
+      "example": {"args": ["client", "serialNumber"], "read": "getDevices()"},
+      "usage": {"reads":["getDevices()","getProfile()","getTemperature()","getPressure()"],"api":["accounts","devices","device","battery","latestBattery","latestSamples","samples","hourlyRadon","mold","virusRisk","occupancy","ventilation","thresholdBreaches","segments","segment","segmentSamples","segmentMold","segmentVirusRisk","segmentOccupancy","segmentVentilation","segmentHourlyRadon","locations","location","locationLatestSamples","webhooks","organizations"]}
     },
     {
       "name": "airthingsPublisherDevice",
       "source": "cloud/publisher.ts",
-      "import": "health-codec/cloud/airthings-push"
+      "import": "health-codec/cloud/airthings-push",
+      "example": {"args": ["input"], "start": "{}"},
+      "usage": {"inputs":{"input":"AirthingsPublisherOptions { kind, client, accountId, locationId, serialNumber, targetUserId, connectionId }"},"streams":"selected","api":["connection","bufferStats"],"connection":["stats","close"],"reads":"selected"}
     }
   ]
 }

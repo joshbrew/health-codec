@@ -3,7 +3,7 @@
   "id": "home-assistant",
   "name": "Home Assistant",
   "kind": "integration",
-  "guide": "../../../HOME-ASSISTANT.md",
+  "guide": "../../../docs/environment/HOME-ASSISTANT.md",
   "routes": [
     {
       "kind": "native",
@@ -52,12 +52,16 @@
     {
       "name": "homeAssistantDevice",
       "source": "device.ts",
-      "import": "health-codec/local/home-assistant"
+      "import": "health-codec/local/home-assistant",
+      "example": {"args": ["bindings", "input"], "start": "setup", "inputType": "HomeAssistantSetup"},
+      "usage": {"inputs":{"input":"HomeAssistantDeviceOptions { targetUserId, connectionId, url }"},"streams":"selected","api":["connection","bufferStats"],"connection":["snapshot","entity","currentUser","getConfig","getStates","getServices","ping","close"],"reads":"selected"}
     },
     {
       "name": "homeAssistantRestDevice",
       "source": "rest-device.ts",
-      "import": "health-codec/local/home-assistant/rest"
+      "import": "health-codec/local/home-assistant/rest",
+      "example": {"args": ["bindings", "input"], "start": "setup", "inputType": "HomeAssistantRestSetup"},
+      "usage": {"inputs":{"input":"HomeAssistantRestDeviceOptions { targetUserId, connectionId, url }"},"api":["connection"],"connection":["close"],"reads":"selected"}
     }
   ]
 }

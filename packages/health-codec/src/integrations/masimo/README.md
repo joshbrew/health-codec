@@ -2,34 +2,94 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../MASIMO.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/home-health/MASIMO.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected Radical-7 ASCII1 serial feed and observed HealthKit records**
 
 Independent decoder/readonly owner and reference checks. Consumer BLE/cloud, firmware and hardware acceptance unresolved.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/home-health/MASIMO.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/MASIMO.md) as `setup`.
+
+`input` uses `{ profile, lineEnding }`.
 
 ~~~js
-import { masimoAscii1Device } from "health-codec/local/masimo"
+import { createHealthApi } from 'health-codec/api';
+import { masimoAscii1Device } from 'health-codec/local/masimo';
+
+const sensor = masimoAscii1Device(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getHeartRate();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `masimoAscii1Device` |
+| --- | --- |
+| Read once | `getHeartRate()`, `getOxygenSaturation()` |
+| Stream names | `heartRate`, `oxygenSaturation` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
 <!-- end overview -->
 
-Integration ID: `masimo`. [Full guide](../../../MASIMO.md). [Machine-readable routes](integration.json).
+Integration ID: `masimo`. [Full guide](../../../docs/home-health/MASIMO.md). [Machine-readable routes](integration.json).
 
 | Protocol | Scope | Owned implementation | Import |
 | --- | --- | --- | --- |
 | Selected Radical-7 service ASCII1 serial | Independent bounded read-only records, native clocks/status and common oxygen/pulse getters; physical acceptance pending | [types](types.ts), [codec](codec.ts), [client](client.ts), [device](device.ts) | `health-codec/local/masimo` |
 | MightySat HealthKit | Existing generic platform permission/history workflow for actually published records; exact native publisher chosen by host | [shared platform](../../local/health/index.ts) | `health-codec/local/health` |
 
-MightySat direct BLE/CSV schema, SafetyNet and partner SDK routes need their respective specified contracts. No invented cloud endpoints, SDK installation, waveform/quality inference or blanket brand compatibility. Canonical native tools live on `.api`; no aliases. See [coverage](../../../masimo-coverage.json) for access and validation boundaries.
+MightySat direct BLE/CSV schema, SafetyNet and partner SDK routes need their respective specified contracts. No invented cloud endpoints, SDK installation, waveform/quality inference or blanket brand compatibility. Canonical native tools live on `.api`; no aliases. See [coverage](../../../evidence/coverage/masimo-coverage.json) for access and validation boundaries.
 
 <!-- generated driver guide -->
 
 ## Masimo: selected serial records and access boundaries
 
-`health-codec/local/masimo` is an independent read-only adapter for the **Radical-7 service-manual13928/4649A-0307 ASCII1 record**. It is not a MightySat Bluetooth implementation or a SafetyNet cloud client. [Coverage inventory](../../../masimo-coverage.json). [Owned sources](../../../src/integrations/masimo/README.md).
+`health-codec/local/masimo` is an independent read-only adapter for the **Radical-7 service-manual13928/4649A-0307 ASCII1 record**. It is not a MightySat Bluetooth implementation or a SafetyNet cloud client. [Coverage inventory](../../../evidence/coverage/masimo-coverage.json). [Owned sources](README.md).
 
 ## Minimal common workflow
 
@@ -94,7 +154,7 @@ const server = await startHealthDemoWorker({
 // Supply the returned URL/token to your authorized client;never persist the token in package assets.
 ```
 
-Use the actual registration file URL relative to your host module. The server adds no vendor backend. HTTP callers use `connectHealthServer(server.url,{token:server.token})`, then `await health.start('monitor')` and the same getters. Its token/origin/owner policies remain the host's responsibility; see [server integration](../../../SERVER.md).
+Use the actual registration file URL relative to your host module. The server adds no vendor backend. HTTP callers use `connectHealthServer(server.url,{token:server.token})`, then `await health.start('monitor')` and the same getters. Its token/origin/owner policies remain the host's responsibility; see [server integration](../../../docs/api/SERVER.md).
 
 ## Expected output and native access
 
@@ -137,7 +197,7 @@ For an already authorized Masimo app's Apple Health records, reuse the generic p
 
 ```js
 import { createHealthKit } from 'health-codec/local/health';
-import { nativeHealthDevice } from 'health-codec/api/sources';
+import { nativeHealthDevice } from 'health-codec/api/sources/native-health';
 
 const device = nativeHealthDevice(
   createHealthKit({
@@ -152,7 +212,7 @@ const device = nativeHealthDevice(
 // then use getOxygenSaturation/getHeartRate with explicit history time bounds.
 ```
 
-Use publisher IDs observed from native records; none are guessed here. The bridge must acknowledge origin filtering. Availability depends on installed app/version, native permissions and records actually written. A HealthKit record does not imply raw pleth, PVi or every watch/app measurement is available. See [native health history](../../../HEALTH-HISTORY.md) for bridge/permission/history contracts. SafetyNet/partner cloud access and direct consumer BLE remain unresolved, so the priority target remains **partial/access-gated**, even though this local serial subset is implemented.
+Use publisher IDs observed from native records; none are guessed here. The bridge must acknowledge origin filtering. Availability depends on installed app/version, native permissions and records actually written. A HealthKit record does not imply raw pleth, PVi or every watch/app measurement is available. See [native health history](../../../docs/health-services/HEALTH-HISTORY.md) for bridge/permission/history contracts. SafetyNet/partner cloud access and direct consumer BLE remain unresolved, so the priority target remains **partial/access-gated**, even though this local serial subset is implemented.
 
 ## Sources and validation
 

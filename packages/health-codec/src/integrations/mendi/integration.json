@@ -3,7 +3,7 @@
   "id": "mendi",
   "name": "Mendi V4 selected BLE optical,IMU and status access",
   "kind": "integration",
-  "guide": "../../../MENDI-AUDIT.md",
+  "guide": "../../../docs/optical/MENDI-AUDIT.md",
   "routes": [
     {
       "kind": "codec",
@@ -36,7 +36,9 @@
     {
       "name": "mendiDevice",
       "source": "device.ts",
-      "import": "health-codec/local/mendi"
+      "import": "health-codec/local/mendi",
+      "example": {"args": ["options"], "start": "{}", "read": "getEvents()"},
+      "usage": {"inputs":{"options":"{ device, source, expected }"},"reads":["getPpg()","getNirs()","getAccelerometer()","getGyroscope()","getTemperature()","getPower()","getEvents()"],"streams":["ppg","nirs","accelerometer","gyroscope","temperature","power","events"],"commands":["readMessage(input)","setOpticalEnabled(input)","sensor(input)","imu(input)","calibration(input)"],"api":["connection","bufferStats"],"connection":["start","stop","close","readMessage","sensor","imu","calibration","setOpticalEnabled","stats"]}
     }
   ]
 }

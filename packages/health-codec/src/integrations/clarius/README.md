@@ -2,39 +2,336 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../CLARIUS-NATIVE.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#imaging-and-ultrasound) · [Guide](../../../docs/imaging/CLARIUS-NATIVE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Research recordings, supplied Cast callbacks, optional Cast13.1 native receive**
 
 Compiled peer and actual Windows SDK init/destroy checked. Physical probe, endpoint and current firmware acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/imaging/CLARIUS-NATIVE.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/CLARIUS-NATIVE.md) as `setup`.
+
+`input` uses `ClariusRawDeviceOptions`.
 
 ~~~js
-import { clariusRawDevice } from "health-codec/files/clarius"
-import { clariusSidecarDevice } from "health-codec/files/clarius"
-import { clariusCastDevice } from "health-codec/local/clarius"
-import { clariusCastSourceDevice } from "health-codec/local/clarius"
-import { clariusCastNativeDevice } from "health-codec-node/clarius"
+import { createHealthApi } from 'health-codec/api';
+import { clariusRawDevice } from 'health-codec/files/clarius';
+
+const sensor = clariusRawDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getImaging();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `clariusRawDevice` |
+| --- | --- |
+| Read once | `getImaging()`, `getProfile()` |
+| Stream names | `imaging`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `readFrame`, `seek`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('imaging', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>clariusSidecarDevice · health-codec/files/clarius</summary>
+
+**File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
+
+Supply `kind`, `input` when creating the driver. See the [driver guide](../../../docs/imaging/CLARIUS-NATIVE.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/CLARIUS-NATIVE.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+
+`input` uses `ClariusSidecarDeviceOptions`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { clariusSidecarDevice } from 'health-codec/files/clarius';
+
+const sensor = clariusSidecarDevice(kind, input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  if (!device.capabilities().read.includes(metric)) {
+    throw new Error('Choose a metric registered for this device');
+  }
+
+  const result = await device.read(metric, request);
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `clariusSidecarDevice` |
+| --- | --- |
+| Available readings | Choose from `device.capabilities().read` after setup |
+| Stream names | Choose from `device.capabilities().stream` after setup |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Choose a stream enabled in this configuration');
+}
+
+let count = 0;
+for await (const reading of device.stream(metric, request)) {
+  if (reading.status !== 'ok') {
+    console.error(reading.status);
+    break;
+  }
+
+  console.log(reading.data);
+  if (++count === 10) break;
+}
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>clariusCastDevice · health-codec/local/clarius</summary>
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/imaging/CLARIUS-NATIVE.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/CLARIUS-NATIVE.md) as `setup`.
+
+`options` uses `ClariusCastDeviceOptions`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { clariusCastDevice } from 'health-codec/local/clarius';
+
+const sensor = clariusCastDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `clariusCastDevice` |
+| --- | --- |
+| Read once | `getEvents()`, `getImaging()`, `getAccelerometer()`, `getGyroscope()`, `getMagnetometer()` |
+| Stream names | `events`, `imaging`, `accelerometer`, `gyroscope`, `magnetometer` |
+| `device.api` | `connection`, `bufferStats` |
+| `device.api.connection()` | `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>clariusCastSourceDevice · health-codec/local/clarius</summary>
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/imaging/CLARIUS-NATIVE.md) for the accepted values. Pass the [connection or input settings](../../../docs/imaging/CLARIUS-NATIVE.md) as `setup`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { clariusCastSourceDevice } from 'health-codec/local/clarius';
+
+const sensor = clariusCastSourceDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', setup);
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `clariusCastSourceDevice` |
+| --- | --- |
+| Read once | `getEvents()`, `getImaging()`, `getAccelerometer()`, `getGyroscope()`, `getMagnetometer()` |
+| Stream names | `events`, `imaging`, `accelerometer`, `gyroscope`, `magnetometer` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
+
+<details>
+<summary>clariusCastNativeDevice · health-codec-node/clarius</summary>
+
+**Node host** · `health-codec-node` requires Python 3.11+, the Cast library and the authorized scanner endpoint.
+
+Supply `input` when creating the driver. See the [driver guide](../../../docs/imaging/CLARIUS-NATIVE.md) for the accepted values.
+
+`input` uses `{ source, libraryPath, port, pythonExecutable, librarySha256, address, certificate, storeDir }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { clariusCastNativeDevice } from 'health-codec-node/clarius';
+
+const sensor = clariusCastNativeDevice(input);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `clariusCastNativeDevice` |
+| --- | --- |
+| Read once | `getEvents()`, `getImaging()`, `getAccelerometer()`, `getGyroscope()`, `getMagnetometer()` |
+| Stream names | `events`, `imaging`, `accelerometer`, `gyroscope`, `magnetometer` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `read`, `probeInfo`, `status`, `stats`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
 <img src="../../../assets/icons/serial.svg" width="28" height="28" alt="Native device protocol family">
 
-Owned [route manifest](integration.json) · [setup/data guide](../../../CLARIUS.md) · [source pins](source.json) · [provenance](NOTICE.md).
+Owned [route manifest](integration.json) · [setup/data guide](../../../docs/imaging/CLARIUS.md) · [source pins](source.json) · [provenance](NOTICE.md).
 
 **Selected baseline 3/3 complete:** native already-decompressed Research `.raw` recordings, metadata/geometry, complete recorded IMU and per-frame TGC, plus Cast13.1 callback/source and optional native SDK acquisition. `codec.ts`/`reader.ts`/`device.ts` own raw playback; `yaml.ts`/`sidecar.ts`/`sidecar-reader.ts`/`sidecar-device.ts` own the bounded native sidecar path. Both retain concrete source tools and share the owned input/pull lifecycle. Source IDs and clocks are preserved without firmware or epoch inference.
 
-See the [sidecar setup, complete data contracts and limits](../../../CLARIUS-SIDECARS.md), [published sidecar source pins](sidecar-source.json) and [step 2 audit](../../../clarius-step2-audit.json). Native unknown fields/source text remain available; conflicting magnetometer units require explicit host labels and never trigger conversion. Readers await callbacks with no record history.
+See the [sidecar setup, complete data contracts and limits](../../../docs/imaging/CLARIUS-SIDECARS.md), [published sidecar source pins](sidecar-source.json) and [step 2 audit](../../../evidence/audits/clarius-step2-audit.json). Native unknown fields/source text remain available; conflicting magnetometer units require explicit host labels and never trigger conversion. Readers await callbacks with no record history.
 
-Public Cast, Research, Solum and IMU sources are pinned separately. The [Cast receive guide](../../../CLARIUS-CAST.md) covers supplied-host callbacks. `cast-types.ts` owns pinned 13.1 structures, `cast.ts` owns synchronous snapshots/bounds, `cast-device.ts` composes the canonical callback bridge and `cast-source.ts` composes demand-driven sources using the same projections. The [native guide/final audit](../../../CLARIUS-NATIVE.md) points to the optional `health-codec-node/src/integrations/clarius` C declarations, callback queue, child bridge and client. Cast prose describes v12 while headers declare13.1; full source/compiled ABI checks and real WindowsSDK init/destroy without endpoint pass. Solum is a separate access-gated OEM/probe-certificate workflow. Import/construction opens no runtime; physical acceptance remains priority1,last.
+Public Cast, Research, Solum and IMU sources are pinned separately. The [Cast receive guide](../../../docs/imaging/CLARIUS-CAST.md) covers supplied-host callbacks. `cast-types.ts` owns pinned 13.1 structures, `cast.ts` owns synchronous snapshots/bounds, `cast-device.ts` composes the canonical callback bridge and `cast-source.ts` composes demand-driven sources using the same projections. The [native guide/final audit](../../../docs/imaging/CLARIUS-NATIVE.md) points to the optional `health-codec-node/src/integrations/clarius` C declarations, callback queue, child bridge and client. Cast prose describes v12 while headers declare13.1; full source/compiled ABI checks and real WindowsSDK init/destroy without endpoint pass. Solum is a separate access-gated OEM/probe-certificate workflow. Import/construction opens no runtime; physical acceptance remains priority1,last.
 
 <!-- generated driver guide -->
 
 ## Clarius Cast native host and selected baseline audit
 
-**Priority 9 / ultrasound / Clarius: selected receive/playback baseline 3/3 complete.** The optional `health-codec-node/clarius` entry owns a hash-pinned Cast 13.1 C runtime in an isolated Python process. It uses Python 3.11+ standard-library ctypes, not the reduced vendor Python wrapper, NumPy, Koffi or a bundled SDK. Importing/constructing the device opens nothing. Select this entry only when you need a native SDK; [file playback](../../../CLARIUS.md), [sidecars](../../../CLARIUS-SIDECARS.md) and [supplied-host callbacks](../../../CLARIUS-CAST.md) work independently. [Final evidence](../../../clarius-final-audit.json) · [owned folder](../../../src/integrations/clarius/README.md).
+**Priority 9 / ultrasound / Clarius: selected receive/playback baseline 3/3 complete.** The optional `health-codec-node/clarius` entry owns a hash-pinned Cast 13.1 C runtime in an isolated Python process. It uses Python 3.11+ standard-library ctypes, not the reduced vendor Python wrapper, NumPy, Koffi or a bundled SDK. Importing/constructing the device opens nothing. Select this entry only when you need a native SDK; [file playback](../../../docs/imaging/CLARIUS.md), [sidecars](../../../docs/imaging/CLARIUS-SIDECARS.md) and [supplied-host callbacks](../../../docs/imaging/CLARIUS-CAST.md) work independently. [Final evidence](../../../evidence/audits/clarius-final-audit.json) · [owned folder](README.md).
 
 ```js
 import { createHealthApi } from 'health-codec/api';
@@ -87,7 +384,7 @@ console.log(native.stats()); // Local pipe/process counters, no SDK request.
 
 All these methods/types and native event fields have concrete declaration/JSDoc hints. A single pipe request may operate at a time. Native read/status/probe queries that overlap reject `busy` without closing the current request. Do not mix native reads with an active common stream. Common cancellation closes its owned native session; a late result cannot resume delivery. Failures carry sanitized codes and, where available, exact `nativeStatus` and `closeResult`; native text is not embedded in thrown messages. SDK `errorFn` strings are retained as bounded diagnostic events and can be sensitive if your downstream app logs them.
 
-The host uses the same complete receive structures and units as [the Cast callback guide](../../../CLARIUS-CAST.md): processed/raw/spectral bytes, all ten TGC slots, all tagged positions, native IMU, image-ready/freeze/button/progress/error observations. Signed int64 clocks are bigint, even when they fit number. Spectral blocks have no invented source timestamp. No quaternion normalization, filtering, scaling, endian reinterpretation, scan conversion, decoding or calibration is introduced. The Cast-header earth-field-normalized magnetometer label is kept separate from the recorded-file unit conflict.
+The host uses the same complete receive structures and units as [the Cast callback guide](../../../docs/imaging/CLARIUS-CAST.md): processed/raw/spectral bytes, all ten TGC slots, all tagged positions, native IMU, image-ready/freeze/button/progress/error observations. Signed int64 clocks are bigint, even when they fit number. Spectral blocks have no invented source timestamp. No quaternion normalization, filtering, scaling, endian reinterpretation, scan conversion, decoding or calibration is introduced. The Cast-header earth-field-normalized magnetometer label is kept separate from the recorded-file unit conflict.
 
 ## Queue, process and performance contracts
 

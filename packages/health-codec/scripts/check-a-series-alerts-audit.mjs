@@ -9,7 +9,7 @@ const root = new URL("../../../", import.meta.url),
   core = new URL("../", import.meta.url),
   read = async (p, base = root) =>
     JSON.parse(await readFile(new URL(p, base), "utf8"));
-const a = await read("mindray-a-series-alerts-audit.json", core),
+const a = await read("evidence/audits/mindray-a-series-alerts-audit.json", core),
   b = await read("docs/health-codec-integration-backlog.json"),
   w = b.ventilator_work,
   pkg = await read("package.json", core),
@@ -43,7 +43,7 @@ assert.deepEqual(
 );
 assert.equal(
   a.observationAudit,
-  "packages/health-codec/mindray-a-series-observations-audit.json",
+  "packages/health-codec/evidence/audits/mindray-a-series-observations-audit.json",
 );
 assert.deepEqual(c.messageTypes, ["ORU^R01^ORU_R01", "ORU^R40^ORU_R40"]);
 assert.equal(c.alertProfileIdentifier, "IHE_PCD_ACM_001");
@@ -129,7 +129,7 @@ assert.equal(
   false,
 );
 assert.equal(a.sourceReview.manufacturerGuide.fullRead, false);
-if (w.audit === "packages/health-codec/mindray-a-series-alerts-audit.json") {
+if (w.audit === "packages/health-codec/evidence/audits/mindray-a-series-alerts-audit.json") {
   for (const key of [
     "scope",
     "increments",
@@ -146,7 +146,7 @@ if (w.audit === "packages/health-codec/mindray-a-series-alerts-audit.json") {
 } else {
   assert.equal(
     w.alertCatalogAudit,
-    "packages/health-codec/mindray-a-series-alerts-audit.json",
+    "packages/health-codec/evidence/audits/mindray-a-series-alerts-audit.json",
   );
   assert.equal(w.alertSemanticsImplemented, true);
   assert.equal(w.metricCatalogImplemented, true);
@@ -160,7 +160,7 @@ for (const name of [
 const target = b.priority_plan.priorities
   .find((p) => p.number === 9)
   .targets.find((t) => t.id === "ventilators");
-if (w.audit === "packages/health-codec/mindray-a-series-alerts-audit.json")
+if (w.audit === "packages/health-codec/evidence/audits/mindray-a-series-alerts-audit.json")
   assert.deepEqual(target.increments, a.increments);
 else
   assert.deepEqual(
@@ -175,7 +175,7 @@ if (!w.selectedBaselineComplete)
   assertPriorityReached(b.priority_plan, 9);
 if (!w.selectedBaselineComplete)
   assert.equal(b.priority_plan.active_target, "ventilators");
-assert.ok(pkg.files.includes("mindray-a-series-alerts-audit.json"));
+assert.ok(pkg.files.includes("evidence/audits/mindray-a-series-alerts-audit.json"));
 assert.deepEqual(pkg.dependencies ?? {}, {});
 assert.deepEqual(pkg.optionalDependencies ?? {}, {});
 for (const p of a.implementationRefs) await stat(new URL(p, root));

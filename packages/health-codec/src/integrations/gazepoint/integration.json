@@ -3,7 +3,7 @@
   "id": "gazepoint",
   "name": "Gazepoint Open Gaze API",
   "kind": "integration",
-  "guide": "../../../GAZEPOINT.md",
+  "guide": "../../../docs/motion/GAZEPOINT.md",
   "routes": [
     {
       "kind": "codec",
@@ -51,7 +51,9 @@
     {
       "name": "gazepointDevice",
       "source": "device.ts",
-      "import": "health-codec/local/gazepoint"
+      "import": "health-codec/local/gazepoint",
+      "example": {"args": ["metrics", "input"], "start": "{}"},
+      "usage": {"inputs":{"metrics":"readonly GazepointMetric[]","input":"GazepointDeviceOptions { source }"},"streams":"selected","api":["connection","stats"],"connection":["read","get","set","stats","close"],"reads":"selected"}
     }
   ]
 }

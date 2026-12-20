@@ -3,7 +3,7 @@
   "id": "neurosky",
   "name": "NeuroSky / ThinkGear",
   "kind": "integration",
-  "guide": "../../../NEUROSKY.md",
+  "guide": "../../../docs/eeg/NEUROSKY.md",
   "routes": [
     {
       "kind": "serial",
@@ -42,7 +42,9 @@
     {
       "name": "neuroskyDevice",
       "source": "device.ts",
-      "import": "health-codec/local/neurosky"
+      "import": "health-codec/local/neurosky",
+      "example": {"args": ["protocol", "mapping"], "start": "setup"},
+      "usage": {"inputs":{"protocol":"NeuroSkyProtocol"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","close"],"reads":"selected"}
     }
   ]
 }

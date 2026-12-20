@@ -3,7 +3,7 @@
   "id": "teslasuit",
   "name": "Teslasuit contracts,common handle and estimated native I/O",
   "kind": "integration",
-  "guide": "../../../TESLASUIT.md",
+  "guide": "../../../docs/haptics/TESLASUIT.md",
   "routes": [
     {
       "kind": "codec",
@@ -26,7 +26,7 @@
       "status": "Selected estimated software stages1–4/4 complete:138 raw bindings,nine-family copying,SDK/device/event owner,finite local output and fixed read-only process/server bootstrap.18 process/server+119 affected native synthetic checks pass. Vendor ABI/status/thread-affinity/quiescence and physical acceptance stay gated;no verified vendor device baseline claimed.",
       "sources": [
         "source.json",
-        "../../../TESLASUIT.md",
+        "../../../docs/haptics/TESLASUIT.md",
         "device.ts",
         "device-types.ts",
         "device-validation.ts",
@@ -90,7 +90,9 @@
     {
       "name": "teslasuitDevice",
       "import": "health-codec/local/teslasuit",
-      "source": "device.ts"
+      "source": "device.ts",
+      "example": {"args": ["options"], "read": "getProfile()"},
+      "usage": {"inputs":{"options":"TeslasuitDeviceOptions { host, streams, sourceId, selection, expectedSdkVersion }"},"reads":["getEmg()","getHeartRate()","getHrv()","getPpg()","getAccelerometer()","getGyroscope()","getMagnetometer()","getActivity()","getBodyComposition()","getEvents()","getProfile()"],"streams":["events","activity","accelerometer","gyroscope","magnetometer","ppg","heartRate","hrv","emg","bodyComposition"],"commands":["status"],"api":["connection","stats"],"connection":["close"]}
     }
   ]
 }

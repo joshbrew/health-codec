@@ -2,22 +2,145 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../REALSENSE.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#gaze-and-motion) · [Guide](../../../docs/motion/REALSENSE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Selected SDK2.59.1 live callbacks, recording and paused playback**
 
 Synthetic SDK, recording receipts, full-HD worker and offline package proof. Vendor runtime/model and physical acceptance pending.
 
-[Device setup](../../../DEVICE-ACCESS.md) · [Callbacks and recording for stream routes](../../../RECORDING.md)
+## What to install
+
+Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.md#build-the-local-packages). Run the install command in your app and adjust the path to the repository’s `release/` folder.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+
+# For the Node host, use this instead
+npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.tgz
+~~~
+
+Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
+
+## Set up and read once
+
+Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/motion/REALSENSE.md) for the accepted values.
+
+`options` uses `{ source, serial, streams }`.
 
 ~~~js
-import { realSenseSourceDevice } from "health-codec/local/realsense"
-import { realSenseDevice } from "health-codec-node/realsense"
+import { createHealthApi } from 'health-codec/api';
+import { realSenseSourceDevice } from 'health-codec/local/realsense';
+
+const sensor = realSenseSourceDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
 ~~~
+
+| While connected | `realSenseSourceDevice` |
+| --- | --- |
+| Read once | `getImaging()`, `getVideo()`, `getAccelerometer()`, `getGyroscope()`, `getEvents()`, `getProfile()` |
+| Stream names | `imaging`, `video`, `accelerometer`, `gyroscope`, `events`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `metadata`, `read`, `close` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
+
+Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
+
+### Other ways to connect or read
+
+<details>
+<summary>realSenseDevice · health-codec-node/realsense</summary>
+
+**Node host** · `health-codec-node` requires Python with pyrealsense2.
+
+Supply `options` when creating the driver. See the [driver guide](../../../docs/motion/REALSENSE.md) for the accepted values.
+
+`options` uses `{ serial, streams, source, pythonExecutable }`.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { realSenseDevice } from 'health-codec-node/realsense';
+
+const sensor = realSenseDevice(options);
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+
+  const result = await device.getEvents();
+
+  if (result.status === 'ok') {
+    console.log(result.data);
+  } else {
+    console.error(result.status);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+| While connected | `realSenseDevice` |
+| --- | --- |
+| Read once | `getImaging()`, `getVideo()`, `getAccelerometer()`, `getGyroscope()`, `getEvents()`, `getProfile()` |
+| Stream names | `imaging`, `video`, `accelerometer`, `gyroscope`, `events`, `profile` |
+| `device.api` | `connection`, `stats` |
+| `device.api.connection()` | `listOptions`, `getOption`, `setOption`, `playbackStatus`, `playbackPause`, `playbackResume`, `recordingPause`, `recordingResume`, `stats`, `close`, `metadata`, `read` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', (data) => {
+  console.log(data);
+  return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+Inspect the reader with `device.api.stats()` before closing the connection.
+
+</details>
 
 <!-- end overview -->
 
-Integration ID:`realsense`. [Guide](../../../REALSENSE.md). [Route inventory](integration.json).
+Integration ID:`realsense`. [Guide](../../../docs/motion/REALSENSE.md). [Route inventory](integration.json).
 
 [Types](types.ts),[strict codec](codec.ts) and [common handles](device.ts) remain
 browser-safe. The optional [Node client](../../../../health-codec-node/src/integrations/realsense/client.mjs),
@@ -447,7 +570,7 @@ sustained playback acceptance remain priority1,last.
 
 ## Pinned runtime and model audit
 
-The [machine-readable audit](../../../realsense-audit.json) distinguishes SDK capability,
+The [machine-readable audit](../../../evidence/audits/realsense-audit.json) distinguishes SDK capability,
 public distribution availability and exercised implementation. The exact PyPI
 release lists13 wheel files. Within this adapter's standard-GIL CPython3.11–3.14
 policy,Windows x64 and Linux glibc x64 wheels cover3.11–3.14;Linux AArch64 has a3.12
@@ -493,7 +616,7 @@ bytes even with a small frame/batch budget. No notification text is shortened.
 Close receipts include actual `exitCode` and `signal`;nonzero/signaled exit is
 forced for acquisition and finite inspection even after a close acknowledgment.
 
-[Benchmark output](../../../realsense-benchmark.json) records12 timed synthetic frames per
+[Benchmark output](../../../evidence/reports/realsense-benchmark.json) records12 timed synthetic frames per
 mode after warmup. The observed native path improved from13.50 to92.69MiB/s and
 common from12.37 to92.72MiB/s after replacing the canonical wire decoder's per-byte
 string iterator/callback with an indexed byte projection. This removes transient

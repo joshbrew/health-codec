@@ -2,15 +2,21 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [Guide](../../../EVIE.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../docs/wearables/EVIE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 **Evie/EvieMED access inventory**
 
 Cloud, BLE, native publisher and export schemas unestablished. Adapter deferred.
 
+## Access requirements
+
+Source/access review complete;no Evie factory,metric getter,SDK,export reader or radio/cloud connection is implemented.
+
+[Requirements and supported operations](../../../docs/wearables/EVIE.md)
+
 <!-- end overview -->
 
-[Access guide](../../../EVIE.md) · [route manifest](integration.json) · [primary-source observations](source.json).
+[Access guide](../../../docs/wearables/EVIE.md) · [route manifest](integration.json) · [primary-source observations](source.json).
 
 This folder records the source/access audit and exact missing contracts. It provides no public runtime entry,no factory and no invented sensor DTOs. Direct cloud,phone-store sharing,exports,BLE and EvieMED SDK access remain individually gated.
 
@@ -20,7 +26,7 @@ Generic HealthKit/Health Connect tools are available elsewhere for records actua
 
 ## Movano Evie and EvieMED: source/access audit
 
-**Priority10 / Evie:review complete;access-gated. No device adapter is implemented.** The audit separates consumer Evie,clinical EvieMED and the different possible data routes. [Owned folder](../../../src/integrations/evie/README.md) · [machine-readable source observations](../../../src/integrations/evie/source.json) · [audit](../../../evie-audit.json).
+**Priority10 / Evie:review complete;access-gated. No device adapter is implemented.** The audit separates consumer Evie,clinical EvieMED and the different possible data routes. [Owned folder](README.md) · [machine-readable source observations](source.json) · [audit](../../../evidence/audits/evie-audit.json).
 
 ## What the primary sources establish
 
@@ -47,11 +53,11 @@ There is no `evieDevice`,login helper,polling job or raw-signal getter. No crede
 
 ## Conditional use of existing generic tools
 
-If an application already has authorized native records and can identify their actual publisher and native type,the existing [source observation/predicate workflow](../../../HEALTH-ORIGINS.md) can inspect/select those records. It remains a generic store workflow until the relevant source behavior is established:
+If an application already has authorized native records and can identify their actual publisher and native type,the existing [source observation/predicate workflow](../../../docs/api/HEALTH-ORIGINS.md) can inspect/select those records. It remains a generic store workflow until the relevant source behavior is established:
 
 ```js
 import { createHealthKit } from 'health-codec/local/health';
-import { nativeHealthDevice } from 'health-codec/api/sources';
+import { nativeHealthDevice } from 'health-codec/api/sources/native-health';
 import { createHealthApi } from 'health-codec/api';
 
 // chosen.origin.appId and observedMetric come from actual authorized records.
