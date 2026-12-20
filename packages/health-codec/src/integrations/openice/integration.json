@@ -55,14 +55,14 @@
       "source": "device.ts",
       "import": "health-codec/clinical/openice",
       "example": {"args": ["options"], "start": "setup"},
-      "usage": {"inputs":{"options":"{ readers }"},"streams":"selected","api":["connection"],"reads":"selected"}
+      "usage": {"inputs":{"options":"{ readers }"},"streams":"selected","api":["connection"],"reads":"selected","delivery":"Network feed","layout":"Choose the DDS topic and reader. Each batch contains topic-specific samples. Keep numeric observations and waveform arrays separate."}
     },
     {
       "name": "openIceDevice",
       "source": "../../../../health-codec-node/src/integrations/openice/device.mjs",
       "import": "health-codec-node/openice",
       "example": {"args": ["options"], "start": "setup", "fields": ["pythonPath", "domainId", "partitions", "uniqueDeviceIdentifier"]},
-      "usage": {"inputs":{"options":"{ readers }"},"streams":"selected","api":["connection"],"reads":"selected"}
+      "usage": {"inputs":{"options":"{ readers }"},"streams":"selected","api":["connection"],"reads":"selected","delivery":"Network feed","layout":"Choose the DDS topic and reader. Each batch contains topic-specific samples. Keep numeric observations and waveform arrays separate."}
     }
   ]
 }

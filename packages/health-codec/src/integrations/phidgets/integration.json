@@ -45,7 +45,7 @@
       "source": "device.ts",
       "import": "health-codec/local/phidgets",
       "example": {"args": ["kind", "mapping", "input"], "start": "{}"},
-      "usage": {"inputs":{"kind":"PhidgetKind","mapping":"PhidgetMapping","input":"{ profile, source, connection, address, configuration }"},"streams":"selected","api":["connection","stats"],"connection":["read","metadata","nativeChannel","nativeSdk","nativeTransport","stats","lastNativeError","close"],"reads":"selected"}
+      "usage": {"inputs":{"kind":"PhidgetKind","mapping":"PhidgetMapping","input":"{ profile, source, connection, address, configuration }"},"streams":"selected","api":["connection","stats"],"connection":["read","metadata","nativeChannel","nativeSdk","nativeTransport","stats","lastNativeError","close"],"reads":"selected","delivery":"Host session","layout":"Choose a device channel and its SDK measurements. Keep the channel, timestamp and unit with each value."}
     }
   ]
 }

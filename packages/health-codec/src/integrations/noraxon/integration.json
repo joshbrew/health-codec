@@ -8,7 +8,7 @@
       "source": "device.ts",
       "import": "health-codec/local/noraxon",
       "example": {"args": ["mapping", "options"], "start": "{}"},
-      "usage": {"inputs":{"options":"NoraxonOpenOptions { source, channelControl, url }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected"}
+      "usage": {"inputs":{"options":"NoraxonOpenOptions { source, channelControl, url }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected","delivery":"App-supplied data","layout":"Match the selected MR channel list to your metric names. Keep its sampling rate and original channel identity with every signal."}
     }
   ]
 }

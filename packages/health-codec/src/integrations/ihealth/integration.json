@@ -48,14 +48,14 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/ihealth",
       "example": {"args": ["client"], "read": "getBloodPressure()"},
-      "usage": {"reads":["getBloodPressure()","getWeight()","getGlucose()","getOxygenSaturation()","getActivity()","getSleep()","getNutrition()","getTemperature()","getHeartRate()","getProfile()"],"api":["measurements","pages","profile"],"client":{"from":"health-codec/cloud/ihealth","make":"createIHealthDataClient","fields":["clientId","clientSecret","redirectUri","sc","sv","accessToken","providerUserId","apiNames","request","authorizeRead"]}}
+      "usage": {"reads":["getBloodPressure()","getWeight()","getGlucose()","getOxygenSaturation()","getActivity()","getSleep()","getNutrition()","getTemperature()","getHeartRate()","getProfile()"],"api":["measurements","pages","profile"],"client":{"from":"health-codec/cloud/ihealth","make":"createIHealthDataClient","fields":["clientId","clientSecret","redirectUri","sc","sv","accessToken","providerUserId","apiNames","request","authorizeRead"]},"delivery":"Cloud request","payloads":{"bloodPressure":["length"],"weight":["length"],"glucose":["length"],"oxygenSaturation":["length"],"activity":["length"],"sleep":["length"],"nutrition":["length"],"temperature":["length"],"heartRate":["length"],"profile":["HeightUnit","WeightUnit","dateofbirth","gender"]}}
     },
     {
       "name": "iHealthSdkDevice",
       "source": "native/device.ts",
       "import": "health-codec/local/ihealth",
       "example": {"args": ["model", "input"], "start": "setup", "fields": ["targetUserId", "connectionId"], "inputType": "IHealthSdkSetup", "read": "getEvents()"},
-      "usage": {"inputs":{"model":"IHealthSdkModel","input":"IHealthSdkDeviceOptions { deviceId }"},"streams":["events"],"api":["connection","bufferStats"],"connection":["getDeviceInfo","startMeasurement","getBattery","begin","close"]}
+      "usage": {"inputs":{"model":"IHealthSdkModel","input":"IHealthSdkDeviceOptions { deviceId }"},"streams":["events"],"api":["connection","bufferStats"],"connection":["getDeviceInfo","startMeasurement","getBattery","begin","close"],"delivery":"Host session","layout":"Choose one SDK model. Its model-specific events and measurements share the same adapter. Keep the event type and original native payload."}
     }
   ]
 }

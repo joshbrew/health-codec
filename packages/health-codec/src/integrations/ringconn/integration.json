@@ -43,7 +43,7 @@
       "source": "device.ts",
       "import": "health-codec/local/ringconn",
       "example": {"args": ["input"], "start": "setup", "read": "getSleep(request)"},
-      "usage": {"inputs":{"input":"RingConnOptions { targetUserId, connectionId, bridge, deviceId, provider, originAppIds }"},"query":"{ fromTimeMs, toTimeMs }","reads":["getSleep(request)","getHeartRate(request)","getSteps(request)","getWeight(request)","getOxygenSaturation(request)","getRespiration(request)","getActivity(request)","getProfile()"],"api":["close","availability","readAccess","requestReadAccess","historyPage","changesPage","history","changes"]}
+      "usage": {"inputs":{"input":"RingConnOptions { targetUserId, connectionId, bridge, deviceId, provider, originAppIds }"},"query":"{ fromTimeMs, toTimeMs }","reads":["getSleep(request)","getHeartRate(request)","getSteps(request)","getWeight(request)","getOxygenSaturation(request)","getRespiration(request)","getActivity(request)","getProfile()"],"api":["close","availability","readAccess","requestReadAccess","historyPage","changesPage","history","changes"],"delivery":"Phone health history","payloads":{"sleep":["changes","hasMore","nextCursor"],"heartRate":["changes","hasMore","nextCursor"],"steps":["changes","hasMore","nextCursor"],"weight":["changes","hasMore","nextCursor"],"oxygenSaturation":["changes","hasMore","nextCursor"],"respiration":["changes","hasMore","nextCursor"],"activity":["changes","hasMore","nextCursor"],"profile":["kind","brand","provider","originAppIds"]}}
     }
   ]
 }

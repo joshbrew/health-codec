@@ -28,7 +28,7 @@
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
       "import": "health-codec-node/profiles",
       "example": {"args": ["'oymotion-gforce-pro'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getEmg()"},
-      "usage": {"streams":["emg"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
+      "usage": {"streams":["emg"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"],"payloads":{"emg":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"BrainFlow board session"}
     }
   ]
 }

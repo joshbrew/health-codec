@@ -16,9 +16,13 @@ Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+### Cloud request · `trainingPeaksDevice`
+
+#### Setup
 
 **Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
 
@@ -38,14 +42,18 @@ import {
 const client = createTrainingPeaksDataClient(clientOptions);
 const sensor = trainingPeaksDevice(client);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor');
 
   const result = await device.getActivity(request);
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.activity);
   } else {
     console.error(result.status);
   }
@@ -54,11 +62,35 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `trainingPeaksDevice` |
 | --- | --- |
 | Read once | `getActivity(request)`, `getProfile()`, `getNutrition(request)` |
 | Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `read`, `identity`, `profile`, `zones`, `metrics`, `nutrition`, `availability`, `strength`, `planned`, `routes`, `subscriptions`, `wod`, `structure`, `events`, `nextEvent` |
+
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `activity` | `length` |
+| `nutrition` | `NutritionId`, `AthleteId`, `NutritionDate`, `Calories` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Save a response
+
+Call this from your sync job or Refresh button. Supply `saveBatch` to persist the decoded data, original response and receipt time. Use source record IDs and timestamps to handle repeated or late uploads.
+
+~~~js
+const page = await device.getActivity(request);
+if (page.status !== 'ok') throw page;
+await saveBatch([page]);
+~~~
+
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop any poller you started and close your own store or HTTP client. Closing the handle leaves the account grant in place.
 
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 

@@ -17,7 +17,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/omron",
       "example": {"args": ["client"], "read": "getBloodPressure(request)"},
-      "usage": {"reads":["getBloodPressure()","getActivity()","getWeight()"],"api":["measurements","pages"],"client":{"from":"health-codec/cloud/omron","make":"createOmronUsDataClient","fields":["environment","request","accessToken","providerUserId","authorizeRead"]}}
+      "usage": {"reads":["getBloodPressure()","getActivity()","getWeight()"],"api":["measurements","pages"],"client":{"from":"health-codec/cloud/omron","make":"createOmronUsDataClient","fields":["environment","request","accessToken","providerUserId","authorizeRead"]},"delivery":"Cloud request","payloads":{"bloodPressure":["length"],"activity":["length"],"weight":["length"]}}
     }
   ]
 }

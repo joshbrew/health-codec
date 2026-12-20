@@ -42,7 +42,7 @@
       "source": "device.ts",
       "import": "health-codec/local/webgazer",
       "example": {"args": ["input"], "start": "{}", "read": "getGaze()"},
-      "usage": {"inputs":{"input":"{ source, runtime }"},"reads":["getGaze()","getProfile()"],"streams":["gaze","profile"],"api":["connection","stats"],"connection":["getCurrentPrediction","recordScreenPosition","getCalibrationData","resetCalibration","metadata","stats","close"]}
+      "usage": {"inputs":{"input":"{ source, runtime }"},"reads":["getGaze()","getProfile()"],"streams":["gaze","profile"],"api":["connection","stats"],"connection":["getCurrentPrediction","recordScreenPosition","getCalibrationData","resetCalibration","metadata","stats","close"],"payloads":{"gaze":["prediction","kind","sequence","clockId","receivedTimeMs"],"profile":["kind","sdkContract","observedSdkVersion","runtime","regression"]},"recording":"gaze","delivery":"Live camera estimates"}
     }
   ]
 }

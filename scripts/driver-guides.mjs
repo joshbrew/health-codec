@@ -13,6 +13,16 @@ const accessTitles = {
 };
 
 const preparations = {
+  trignoDevice:
+    'Supply a connection function that opens the primary and auxiliary ports. The [Node example](../../../docs/biofeedback/TRIGNO.md) supplies the TCP connection for you.',
+  bitalinoDevice:
+    'Use a BITalino 2 with ECG on A1 and EMG on A2 for this mapping. Pass your authorized serial port and source settings at startup.',
+  neuroskyDevice:
+    'Use a ThinkGear serial connection. Configure the raw EEG sample rate for your model. The raw and telemetry routes share the packet reader.',
+  resmedEdfDevice:
+    'Choose a BRP recording and verify the first signal matches Flow.40ms. Set the source and file opener in options.',
+  samsungRunningDevice:
+    'Start the authorized running session, feed cadence and finish the exercise before waiting for the sweat result. See the [running sequence](../../../docs/wearables/SAMSUNG-LIVE.md).',
   lslDevice:
     'Install liblsl on the Node host. Resolve one publisher, then use its UID as the selector. Only label the stream EEG if the publisher sends EEG.',
   brainFlowDevice:
@@ -121,6 +131,8 @@ function instructions(m, h) {
 function example(m, h) {
   assert(h.example, 'Missing setup example for ' + m.id + '/' + h.name);
   const { args = [], start, read } = h.example;
+  const key =
+    read && read[3].toLowerCase() + read.slice(4, read.indexOf('('));
   const register = h.name + '(' + args.join(', ') + ')';
   const open = "health.start('sensor'" + (start ? ', ' + start : '') + ')';
   const declaration = 'const sensor = ' + register + ';';
@@ -146,6 +158,13 @@ function example(m, h) {
           'const client = ' + client.make + '(clientOptions);',
         ]
       : ['']),
+    ...(h.usage.delivery === 'Phone health history'
+      ? [
+          'const toTimeMs = Date.now();',
+          'const request = { fromTimeMs: toTimeMs - 86_400_000, toTimeMs };',
+          '',
+        ]
+      : []),
     declaration.length < 79
       ? declaration
       : 'const sensor = ' + h.name + '(\n  ' + args.join(',\n  ') + ',\n);',
@@ -173,7 +192,9 @@ function example(m, h) {
       ';',
     '',
     "  if (result.status === 'ok') {",
-    '    console.log(result.data);',
+    key
+      ? '    console.log(result.data.' + key + ');'
+      : '    console.log(result.data);',
     '  } else {',
     '    console.error(result.status);',
     '  }',
@@ -182,14 +203,78 @@ function example(m, h) {
     '}',
   );
   return [
+    '### ' + h.usage.delivery + ' · ' + tick(h.name),
+    '#### Setup',
     routeSetup(h),
     instructions(m, h),
     inputs(h),
-    '~~~js\n' + lines.join('\n') + '\n~~~',
+    '~~~js\n' +
+      lines.slice(0, lines.indexOf('try {')).join('\n').trimEnd() +
+      '\n~~~',
+    '#### Connect and read once',
+    '~~~js\n' + lines.slice(lines.indexOf('try {')).join('\n') + '\n~~~',
     operations(h),
+    cleanup(h),
   ]
     .filter(Boolean)
     .join('\n\n');
+}
+
+function cleanup(h) {
+  const { delivery, streams, recording } = h.usage;
+  const steps = [];
+  if (streams) {
+    steps.push(
+      'To end a subscription early, call ' +
+        tick('await live.stop()') +
+        ' outside the callback. Inside the callback, return ' +
+        tick('false') +
+        '.',
+    );
+    if (recording)
+      steps.push(
+        'For a recording, call ' +
+          tick('await recording.stop()') +
+          ' and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.',
+      );
+    steps.push(
+      'For the complete readings example, leave the loop with ' +
+        tick('break') +
+        ' and await the final write.',
+    );
+  }
+  steps.push(
+    'Keep ' +
+      tick('await health.close()') +
+      ' in ' +
+      tick('finally') +
+      ' as shown above. Use ' +
+      tick('await device.disconnect()') +
+      ' instead when other devices must stay connected.',
+  );
+  const extra = {
+    'Cloud request':
+      'Stop any poller you started and close your own store or HTTP client. Closing the handle leaves the account grant in place.',
+    'Phone health history':
+      'Save the cursor only after storing its page. Closing the handle leaves the phone’s permission settings unchanged.',
+    'Synced watch snapshot':
+      'The watch uploader runs independently. Stop any refresh timer your app started.',
+    'BrainFlow board session':
+      'Stop the recorder before closing the board session. A reader finishing can leave acquisition active until disconnect.',
+    'LSL feed':
+      'Closing an inlet leaves an external publisher running. Stop any separate outlet you own.',
+    'Recording or file':
+      'Let the reader reach the end or stop it early. Release any file handles your app kept open.',
+    'Paired watch session':
+      'Disconnect the session to release watch sampling. Finish an active exercise first if you need its result.',
+    'Device status and controls':
+      'Stop active output using the control supported by this device before closing the app.',
+  };
+  if (extra[delivery]) steps.push(extra[delivery]);
+  return (
+    '#### Cleanup\n\n' +
+    steps.map((line, i) => i + 1 + '. ' + line).join('\n')
+  );
 }
 
 export function driverGuide(m) {
@@ -198,7 +283,7 @@ export function driverGuide(m) {
     assert(accessTitles[m.access.kind], m.id);
     return [
       installation(m),
-      '## ' +
+      (m.access.kind === 'access-gated' ? '## ' : '## Setup\n\n### ') +
         accessTitles[m.access.kind] +
         '\n\n' +
         m.access.description +
@@ -206,6 +291,8 @@ export function driverGuide(m) {
         m.guide +
         ')',
       decoderExample(m.id),
+      !['access-gated', 'pipeline', 'protocol'].includes(m.access.kind) &&
+        '## Cleanup\n\nDecoding a frame opens no connection. Stop your input loop and close the port or device you used to supply bytes.',
     ]
       .filter(Boolean)
       .join('\n\n');
@@ -219,10 +306,17 @@ export function driverGuide(m) {
   const [first, ...others] = handles;
   const parts = [
     installation(m),
-    '## Set up and read once',
+    '## Device API',
     'Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check ' +
       tick('device.capabilities()') +
       ' for the metrics and commands registered for your setup. Permissions and firmware can further limit access.',
+    ...(handles.length > 1
+      ? [
+          '**Choose a route** · ' +
+            [...new Set(handles.map((h) => h.usage.delivery))].join(' · ') +
+            '. Expand the other options below for their setup and examples.',
+        ]
+      : []),
     example(m, first),
     'The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use ' +
       tick('result.raw') +
@@ -232,11 +326,13 @@ export function driverGuide(m) {
     'Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)',
   ];
   if (others.length) {
-    parts.push('### Other ways to connect or read');
+    parts.push('## Other ways to connect or read');
     for (const h of others) {
       parts.push(
         '<details>\n<summary>' +
           h.name +
+          ' · ' +
+          h.usage.delivery +
           ' · ' +
           h.import +
           '</summary>\n\n' +

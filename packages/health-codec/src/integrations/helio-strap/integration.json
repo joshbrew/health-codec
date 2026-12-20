@@ -8,7 +8,7 @@
       "source": "device.ts",
       "import": "health-codec/local/helio-strap",
       "example": {"start": "{ targetUserId, connectionId: crypto.randomUUID() }", "read": "getHeartRate()"},
-      "usage": {"streams":["heartRate"],"api":["connection","bufferStats"],"connection":["close"]}
+      "usage": {"streams":["heartRate"],"api":["connection","bufferStats"],"connection":["close"],"payloads":{"heartRate":["hr","rrIntervalsMs","sensorContact","timestamp","energyExpendedKj"]},"recording":"heart-rate","delivery":"Live Bluetooth"}
     }
   ]
 }

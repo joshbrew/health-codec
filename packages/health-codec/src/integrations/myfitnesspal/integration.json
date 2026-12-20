@@ -37,7 +37,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/myfitnesspal",
       "example": {"args": ["client"], "read": "getNutrition(request)"},
-      "usage": {"query":"MyFitnessPalCollectionOptions { date }","reads":["getNutrition(request)","getWeight(request)","getHydration(request)","getProfile()"],"api":["user","measurements","measurement","diary","entry","water","exercise","subscriptions","subscription"],"client":{"from":"health-codec/cloud/myfitnesspal","make":"createMyFitnessPalDataClient","fields":["request","clientId","accessToken","providerUserId","scopes"]}}
+      "usage": {"query":"MyFitnessPalCollectionOptions { date }","reads":["getNutrition(request)","getWeight(request)","getHydration(request)","getProfile()"],"api":["user","measurements","measurement","diary","entry","water","exercise","subscriptions","subscription"],"client":{"from":"health-codec/cloud/myfitnesspal","make":"createMyFitnessPalDataClient","fields":["request","clientId","accessToken","providerUserId","scopes"]},"delivery":"Cloud request","payloads":{"nutrition":["raw","nextPageToken"],"weight":["raw","nextPageToken"],"hydration":["date","cups","milliliters"],"profile":["item"]}}
     }
   ]
 }

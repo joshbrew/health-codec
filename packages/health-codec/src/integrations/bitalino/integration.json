@@ -37,8 +37,8 @@
       "name": "bitalinoDevice",
       "source": "device.ts",
       "import": "health-codec/local/bitalino",
-      "example": {"args": ["model", "mapping", "options"], "start": "setup"},
-      "usage": {"inputs":{"model":"BitalinoModel","options":"{ sampleRateHz }"},"streams":"selected","api":["connection","stats"],"connection":["read","version","setBatteryThreshold","close","setDigitalOutputs"],"reads":"selected"}
+      "example": {"args":["'bitalino-2'","{ ecg: [0], emg: [1] }","{ sampleRateHz: 1000 }"],"start":"setup","read":"getEcg()"},
+      "usage": {"streams":["ecg","emg"],"api":["connection","stats"],"connection":["read","version","setBatteryThreshold","close","setDigitalOutputs"],"reads":["getEcg()","getEmg()"],"delivery":"Serial feed","payloads":{"ecg":["analog","digital","sequences","firstReceivedSampleIndex","sampleRateHz"],"emg":["analog","digital","sequences","firstReceivedSampleIndex","sampleRateHz"]},"recording":"bitalino"}
     }
   ]
 }

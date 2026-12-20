@@ -53,7 +53,7 @@
       "source": "../../api/local-profile-ble.ts",
       "import": "health-codec/api/local/profile-ble",
       "example": {"args":["'ganglion'","{ eeg: ['data'] }","{ startOnSetup: true }"],"start":"{ targetUserId, connectionId: crypto.randomUUID(), streams: ['data'] }","fields":["targetUserId","connectionId","streams"],"inputType":"ProfileBleSetup","read":"getEeg()"},
-      "usage": {"streams":["eeg"],"api":["connection","bufferStats"],"connection":["write","read","start","stop","close"]}
+      "usage": {"streams":["eeg"],"api":["connection","bufferStats"],"connection":["write","read","start","stop","close"],"payloads":{"eeg":["packet","sequence","receivedTimeMs","profileId","stream"]},"delivery":"Live Bluetooth"}
     }
   ]
 }

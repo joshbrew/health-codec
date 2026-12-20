@@ -58,14 +58,14 @@
       "source": "device.ts",
       "import": "health-codec/local/tobii-pro",
       "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
-      "usage": {"inputs":{"options":"{ source, serial, address, streams }"},"reads":["getGaze()","getPupil()","getVideo()","getEvents()","getProfile()"],"streams":["gaze","pupil","video","events","profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
+      "usage": {"inputs":{"options":"{ source, serial, address, streams }"},"reads":["getGaze()","getPupil()","getVideo()","getEvents()","getProfile()"],"streams":["gaze","pupil","video","events","profile"],"api":["connection","stats"],"connection":["metadata","read","close"],"payloads":{"gaze":["records","stream","clock"],"pupil":["unit","records","clock"],"video":["records","stream","clock"],"events":["records","stream","clock"],"profile":["packageVersion","sdkVersion","pythonVersion","streams","queuePolicy"]},"delivery":"App-supplied data"}
     },
     {
       "name": "tobiiProDevice",
       "source": "../../../../health-codec-node/src/integrations/tobii-pro/client.mjs",
       "import": "health-codec-node/tobii-pro",
       "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
-      "usage": {"inputs":{"options":"{ serial, source, pythonExecutable, address }"},"reads":["getGaze()","getPupil()","getVideo()","getEvents()","getProfile()"],"streams":["gaze","pupil","video","events","profile"],"api":["connection","stats"],"connection":["stats","close","metadata","read","getSystemTimeStamp","getAllGazeOutputFrequencies","getGazeOutputFrequency","setGazeOutputFrequency","getAllEyeTrackingModes","getEyeTrackingMode","setEyeTrackingMode","getDisplayArea","setDisplayArea","setDeviceName","retrieveCalibrationData","applyCalibrationData","applyLicenses","clearAppliedLicenses"]}
+      "usage": {"inputs":{"options":"{ serial, source, pythonExecutable, address }"},"reads":["getGaze()","getPupil()","getVideo()","getEvents()","getProfile()"],"streams":["gaze","pupil","video","events","profile"],"api":["connection","stats"],"connection":["stats","close","metadata","read","getSystemTimeStamp","getAllGazeOutputFrequencies","getGazeOutputFrequency","setGazeOutputFrequency","getAllEyeTrackingModes","getEyeTrackingMode","setEyeTrackingMode","getDisplayArea","setDisplayArea","setDeviceName","retrieveCalibrationData","applyCalibrationData","applyLicenses","clearAppliedLicenses"],"payloads":{"gaze":["records","stream","clock"],"pupil":["unit","records","clock"],"video":["records","stream","clock"],"events":["records","stream","clock"],"profile":["packageVersion","sdkVersion","pythonVersion","streams","queuePolicy"]},"delivery":"Host session"}
     }
   ]
 }

@@ -33,7 +33,7 @@
       "source": "device.ts",
       "import": "health-codec/clinical/fhir",
       "example": {"args": ["client", "options"], "start": "setup"},
-      "usage": {"inputs":{"options":"FhirDeviceOptions { patientId, metrics }"},"api":["capabilities","read","vread","search","next","searchPages","history","close"],"reads":"selected"}
+      "usage": {"inputs":{"options":"FhirDeviceOptions { patientId, metrics }"},"api":["capabilities","read","vread","search","next","searchPages","history","close"],"reads":"selected","delivery":"Clinical server query","layout":"Choose a patient and authorized observation codes. Inspect the original resource for coding, value, unit and effective time. Preserve search links for paging."}
     }
   ]
 }

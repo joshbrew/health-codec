@@ -57,7 +57,7 @@
       "source": "device.ts",
       "import": "health-codec/local/windows-input-haptics",
       "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
-      "usage": {"inputs":{"options":"WindowsInputHapticsOptions { bridge }"},"commands":["play(input)","stop","snapshot"],"api":["connection"],"connection":["profile","play","stop","snapshot","close"]}
+      "usage": {"inputs":{"options":"WindowsInputHapticsOptions { bridge }"},"commands":["play(input)","stop","snapshot"],"api":["connection"],"connection":["profile","play","stop","snapshot","close"],"delivery":"Device status and controls","payloads":{"profile":["session","state","nativeTimeMs"]}}
     }
   ]
 }

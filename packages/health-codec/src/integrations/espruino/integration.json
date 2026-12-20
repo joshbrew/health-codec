@@ -48,7 +48,7 @@
       "source": "../../api/local-profile-ble.ts",
       "import": "health-codec/api/local/profile-ble",
       "example": {"args":["'espruino'","{ events: ['data'] }"],"start":"{ targetUserId, connectionId: crypto.randomUUID(), streams: ['data'] }","fields":["targetUserId","connectionId","streams"],"inputType":"ProfileBleSetup","read":"getEvents()"},
-      "usage": {"streams":["events"],"api":["connection","bufferStats"],"connection":["write","read","start","stop","close"]}
+      "usage": {"streams":["events"],"api":["connection","bufferStats"],"connection":["write","read","start","stop","close"],"payloads":{"events":["packet","sequence","receivedTimeMs","profileId","stream"]},"delivery":"Live Bluetooth"}
     }
   ]
 }

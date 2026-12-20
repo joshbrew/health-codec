@@ -21,7 +21,9 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Open the protocol session
+## Setup
+
+### Open the protocol session
 
 Use native messages and explicit ACK/site policies; IHE PCD supplies observation-specific common handles.
 
@@ -226,3 +228,7 @@ The existing16 codec checks and11 new ACK checks cover raw/header preservation, 
 Reviewed 2026-10-23 against [HL7 v2.5.1 chapter2](https://hl7.eu/HL7v2x/v251/std251/ch02.html) sections2.9.2/2.9.3 and tables0008/0155, [Node22.18 TLS](https://nodejs.org/download/release/v22.18.0/docs/api/tls.html) / [net](https://nodejs.org/download/release/v22.18.0/docs/api/net.html), [HAPI's MLLP reference](https://hapifhir.github.io/hapi-hl7v2/xref/ca/uhn/hl7v2/llp/MinLowerLayerProtocol.html), [HL7 over HTTP background](https://hapifhir.github.io/hapi-hl7v2/hapi-hl7overhttp/specification.html), and public HL7 Germany [v2.4 chapter7](https://www.hl7.eu/HL7v2x/v24/std24/ch07.htm) / [v2.5.1 OBX reference](https://www.hl7.eu/HL7v2x/v251/hl7v251segmOBX.htm). These are references, not bundled conformance dictionaries or a claim to implement every v2 edition/profile. No HAPI runtime/source implementation was copied. [Machine evidence](../../../evidence/coverage/hl7-v2-coverage.json), [source manifest](integration.json) and [clinical inventory](../../../docs/clinical/CLINICAL.md) identify current boundaries and subsequent work.
 
 The [IHE PCD/WCM decoder](../../../docs/clinical/IHE-PCD.md) adds explicit device/channel grouping and waveform metadata on this transport. General ACK generation now also accepts literal version2.6,source-audited against DEV TF10 Appendices B.1–B.3/G.1 and synthetically tested;application acceptance/durability and site-specific ERR/choreography remain explicit.
+
+## Cleanup
+
+Finish or cancel pending reads. Release any session, listener or transport your app opened. A standalone message parser has no connection to close.

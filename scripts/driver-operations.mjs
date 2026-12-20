@@ -1,3 +1,4 @@
+import { numericCode, numericExamples } from './driver-recordings.mjs';
 const tick = (text) => '`' + text + '`';
 const names = (list) => list.map(tick).join(', ');
 const block = (lines) => '~~~js\n' + lines.join('\n') + '\n~~~';
@@ -28,65 +29,283 @@ export function inputs(h) {
   return lines.join(' ');
 }
 
-function subscription(key, request) {
-  const callback = ['  console.log(data);', '  return ++count < 10;'];
+function feedKey(h) {
+  const { streams } = h.usage;
+  if (streams === 'selected') return null;
+  return streams.includes(metric(h.example.read))
+    ? metric(h.example.read)
+    : streams[0];
+}
+function subscribeCode(h, key, events = false) {
+  const dynamic = !key;
+  const input = dynamic ? 'metric' : "'" + key + "'";
+  const request = dynamic
+    ? 'request'
+    : h.usage.needsRequest
+      ? 'streamRequest'
+      : null;
+  const fields = (h.usage.payloads?.[key] ?? []).slice(0, 2);
+  const data = fields.length
+    ? fields.map((k) => 'data?.' + k).join(', ')
+    : 'data';
+  const guard = dynamic
+    ? [
+        'if (!device.capabilities().stream.includes(metric)) {',
+        "  throw new Error('Select an enabled stream');",
+        '}',
+        '',
+      ]
+    : [];
+  const output = 'console.log(' + data + ');';
+  const lines = ['let count = 0;'];
+  if (events) {
+    lines.push(
+      'const live = device.subscribe(' + input + ', {',
+      '  onData(data, reading) {',
+      '    console.log(reading.receivedTimeMs, data);',
+      '    return ++count < 10;',
+      '  },',
+      '  onError(error) {',
+      '    console.error(error);',
+      '  },',
+      '  onStop(end) {',
+      '    console.log(end.reason);',
+      '  },',
+      request ? '}, ' + request + ');' : '});',
+    );
+  } else if (request) {
+    lines.push(
+      'const live = device.subscribe(',
+      '  ' + input + ',',
+      '  (data) => {',
+      '    ' + output,
+      '    return ++count < 10;',
+      '  },',
+      '  ' + request + ',',
+      ');',
+    );
+  } else {
+    lines.push(
+      'const live = device.subscribe(' + input + ', (data) => {',
+      '  ' + output,
+      '  return ++count < 10;',
+      '});',
+    );
+  }
   return [
-    'let count = 0;',
-    ...(request
-      ? [
-          'const live = device.subscribe(',
-          "  '" + key + "',",
-          '  (data) => {',
-          ...callback.map((line) => '  ' + line),
-          '  },',
-          '  streamRequest,',
-          ');',
-        ]
-      : [
-          "const live = device.subscribe('" + key + "', (data) => {",
-          ...callback,
-          '});',
-        ]),
+    ...guard,
+    ...lines,
     '',
     'const end = await live.done;',
     "if (end.reason === 'error') throw end.error;",
   ];
 }
-function playback() {
+function batchCode(h, key) {
+  const call = key
+    ? "'" + key + "'" + (h.usage.needsRequest ? ', streamRequest' : '')
+    : 'metric, request';
+  const size = ['imaging', 'video', 'audio'].includes(key) ? 1 : 4;
   return [
-    'if (!device.capabilities().stream.includes(metric)) {',
-    "  throw new Error('Choose a stream enabled in this configuration');",
-    '}',
-    '',
+    ...(!key
+      ? [
+          'if (!device.capabilities().stream.includes(metric)) {',
+          "  throw new Error('Select an enabled stream');",
+          '}',
+          '',
+        ]
+      : []),
+    'const pending = [];',
     'let count = 0;',
-    'for await (const reading of device.stream(metric, request)) {',
-    "  if (reading.status !== 'ok') {",
-    '    console.error(reading.status);',
-    '    break;',
-    '  }',
     '',
-    '  console.log(reading.data);',
-    '  if (++count === 10) break;',
+    'try {',
+    '  for await (const reading of device.stream(' + call + ')) {',
+    "    if (reading.status !== 'ok') throw reading;",
+    '    pending.push(reading);',
+    '',
+    '    if (pending.length === ' + size + ') {',
+    '      await saveBatch(pending.splice(0));',
+    '    }',
+    '    if (++count === 10) break;',
+    '  }',
+    '} finally {',
+    '  if (pending.length) await saveBatch(pending.splice(0));',
     '}',
   ];
 }
-function recording(key) {
+function payloadTable(h) {
+  const rows = new Map();
+  for (const [metric, fields] of Object.entries(h.usage.payloads ?? {})) {
+    const shown = names(fields);
+    if (!rows.has(shown)) rows.set(shown, []);
+    rows.get(shown).push(metric);
+  }
+  if (!rows.size)
+    return [
+      h.usage.layout,
+      h.usage.reads === 'selected'
+        ? 'Inspect ' +
+          tick('device.capabilities()') +
+          ' after startup. On success, ' +
+          tick('result.data[metric]') +
+          ' holds the decoded value and ' +
+          tick('result.raw') +
+          ' keeps the adapter response.'
+        : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
   return [
-    "const recording = device.record('" + key + "', {",
-    '  batchSize: 100,',
-    '  onBatch(batch) {',
-    '    console.log(batch);',
-    '  },',
-    '});',
-    '',
-    'const timer = setTimeout(() => recording.stop(), 10_000);',
-    'try {',
-    '  const end = await recording.done;',
-    "  if (end.reason === 'error') throw end.error;",
-    '} finally {',
-    '  clearTimeout(timer);',
-    '}',
+    '| Metric | ' +
+      (h.usage.streams
+        ? 'Fields on the callback’s first argument'
+        : 'Fields inside ' + tick('result.data[metric]')) +
+      ' |',
+    '| --- | --- |',
+    ...[...rows].map(
+      ([fields, metrics]) => '| ' + names(metrics) + ' | ' + fields + ' |',
+    ),
+  ].join('\n');
+}
+function savePage(h) {
+  const isPhone = h.usage.delivery === 'Phone health history';
+  const cursor = {
+    ouraDevice: 'nextToken',
+    whoopDevice: 'nextToken',
+    googleHealthDevice: 'pageToken',
+  }[h.name];
+  const call = h.example.read;
+  if (isPhone) {
+    return [
+      '#### Save a page of changes',
+      'Use the same time range, metric and source for the next page. Your app supplies ' +
+        tick('saveBatch') +
+        ' to apply upserts and deletions. Only advance the cursor after the write succeeds.',
+      block([
+        'const page = await device.getSleep(request);',
+        "if (page.status !== 'ok') throw page;",
+        '',
+        'const sleep = page.data.sleep;',
+        'await saveBatch(sleep.changes);',
+        'if (sleep.hasMore) {',
+        '  const nextRequest = { ...request, cursor: sleep.nextCursor };',
+        '  console.log(nextRequest);',
+        '}',
+      ]),
+    ];
+  }
+  if (cursor) {
+    const next = cursor === 'pageToken' ? 'nextPageToken' : 'next_token';
+    return [
+      '#### Save up to two sleep pages',
+      'Use your storage function ' +
+        tick('saveBatch') +
+        ' to store each response with its original payload. Follow the returned token only after a successful write. Keep the same filters across pages.',
+      block([
+        'const first = await device.getSleep();',
+        "if (first.status !== 'ok') throw first;",
+        'await saveBatch([first]);',
+        '',
+        'const token = first.data.sleep.' + next + ';',
+        'if (token) {',
+        '  const next = await device.getSleep({ ' + cursor + ': token });',
+        "  if (next.status !== 'ok') throw next;",
+        '  await saveBatch([next]);',
+        '}',
+      ]),
+    ];
+  }
+  if (h.usage.delivery === 'Device status and controls') return [];
+  return [
+    '#### Save a response',
+    'Call this from your sync job or Refresh button. Supply ' +
+      tick('saveBatch') +
+      ' to persist the decoded data, original response and receipt time. Use source record IDs and timestamps to handle repeated or late uploads.',
+    block([
+      'const page = await device.' + (call ?? 'read(metric, request)') + ';',
+      "if (page.status !== 'ok') throw page;",
+      'await saveBatch([page]);',
+    ]),
   ];
+}
+function streamRecipes(h) {
+  const key = feedKey(h);
+  const { streams, needsRequest } = h.usage;
+  const numeric = numericExamples(h, key);
+  const parts = [
+    '#### Subscribe to readings',
+    (key
+      ? ''
+      : 'Choose ' +
+        tick('metric') +
+        ' from the active stream list. Use the driver’s query as ' +
+        tick('request') +
+        ', or ' +
+        tick('undefined') +
+        ' if none is required. ') +
+      'The callback stops after ten readings. Remove the return line for continuous use and call ' +
+      tick('await live.stop()') +
+      ' from the Stop button.' +
+      (needsRequest
+        ? ' Pass the ' +
+          tick(key) +
+          ' stream options as ' +
+          tick('streamRequest') +
+          '.'
+        : ''),
+    block(subscribeCode(h, key)),
+  ];
+  if (Array.isArray(streams) && streams.length > 1)
+    parts.push(
+      'To switch signals, choose another enabled stream name from the table and use its fields. Stop the first reader before switching on a shared connection.',
+    );
+  if (numeric.length) {
+    parts.push(
+      '#### Record numeric samples in batches',
+      'Keep the latest 4,096 samples per channel in memory. Each callback receives up to ' +
+        (numeric[0].size ?? 100) +
+        ' samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.',
+    );
+    for (const example of numeric)
+      parts.push(
+        '**' + example.key + '** · ' + example.note,
+        block(numericCode(example)),
+      );
+  }
+  const large = ['imaging', 'video', 'audio'].includes(key);
+  parts.push(
+    '#### Record complete readings',
+    'Supply an async ' +
+      tick('saveBatch(readings)') +
+      ' function that writes to your app’s storage. Each item keeps ' +
+      tick('data') +
+      ', ' +
+      tick('raw') +
+      ', source and receipt time. ' +
+      (large
+        ? 'Save large frames one at a time to limit memory.'
+        : 'This saves groups of four readings and flushes the last two when ten arrive.') +
+      ' The next read waits for each write.',
+    block(batchCode(h, key)),
+  );
+  const ownEvents = Array.isArray(streams) && streams.includes('events');
+  parts.push(
+    '#### Handle events and stops',
+    (ownEvents
+      ? 'Select ' +
+        tick("'events'") +
+        ' to receive the driver’s event data when enabled. '
+      : streams === 'selected'
+        ? 'Check ' +
+          tick("device.capabilities().stream.includes('events')") +
+          ' before selecting a device event feed. '
+        : '') +
+      tick('onError') +
+      ' reports a failure. ' +
+      tick('onStop') +
+      ' reports completion, a requested stop or an error. These callbacks belong to the reader.',
+    block(subscribeCode(h, ownEvents ? 'events' : key, true)),
+  );
+  return parts;
 }
 export function operations(h) {
   const { reads, streams, commands, api, connection, needsRequest } = h.usage;
@@ -127,50 +346,30 @@ export function operations(h) {
   row(tick('device.api'), api);
   row(tick('device.api.connection()'), connection);
   const parts = [
+    '#### Readings and data fields',
     '| While connected | ' +
       tick(h.name) +
       ' |\n| --- | --- |\n' +
       table.join('\n'),
   ];
+  const payloads = payloadTable(h);
+  if (payloads) parts.push(payloads);
   const choices = [];
-  if (streams) {
-    const selected = streams === 'selected';
-    const key =
-      !selected &&
-      (streams.includes(metric(h.example.read))
-        ? metric(h.example.read)
-        : streams[0]);
-    const note = selected
-      ? 'Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.'
-      : 'The callback stops after ten readings. To stop earlier, have your Stop button call ' +
-        tick('await live.stop()') +
-        '.' +
-        (needsRequest
-          ? ' Pass the options for ' +
-            tick(key) +
-            ' as ' +
-            tick('streamRequest') +
-            '.'
-          : '');
+  if (reads === 'selected')
     choices.push(
-      note,
-      block(selected ? playback() : subscription(key, needsRequest)),
+      '#### Inspect the active mapping',
+      'Use the returned names when choosing a metric. This prints the available operations and the fields in one successful response.',
+      block([
+        'console.log(device.capabilities());',
+        'const item = await device.read(metric, request);',
+        "if (item.status !== 'ok') throw item;",
+        'const value = Object.values(item.data)[0];',
+        "console.log(value && typeof value === 'object' ? Object.keys(value) : value);",
+      ]),
     );
-    if (
-      [
-        'brainFlowDevice',
-        'brainFlowProfileDevice',
-        'lslDevice',
-        'heartRateDevice',
-      ].includes(h.name) &&
-      key &&
-      (!h.name.startsWith('brainFlow') || key === 'eeg')
-    ) {
-      choices.push(
-        'To receive batches of 100 samples for up to ten seconds, use this version with numeric data.',
-        block(recording(key)),
-      );
-    }
+  if (!streams) choices.push(...savePage(h));
+  if (streams) {
+    choices.push(...streamRecipes(h));
   } else if (Array.isArray(reads)) {
     const pair = reads
       .filter((k) => k.endsWith('()'))
@@ -178,6 +377,7 @@ export function operations(h) {
       .map(metric);
     if (pair.length === 2)
       choices.push(
+        '#### Read two metrics together',
         'Read two metrics in sequence. Check the result for each metric separately.',
         block([
           'const batch = await device.getData({',
@@ -193,6 +393,7 @@ export function operations(h) {
   );
   if (command)
     choices.push(
+      '#### Device commands',
       'Request ' + tick(command) + ' through the shared command API.',
       block([
         "const response = await device.command('" + command + "');",

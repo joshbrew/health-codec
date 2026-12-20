@@ -88,7 +88,7 @@
       "import": "health-codec-node/senso/device",
       "source": "../../../../health-codec-node/src/integrations/senso/device.mjs",
       "example": {"args": ["options"], "start": "setup", "read": "getEvents()"},
-      "usage": {"inputs":{"options":"SensoCommonOptions { protocol, remote, selection, source, transport }"},"reads":["getEvents()","getActivity()","getProfile()"],"streams":["events","activity"],"commands":["status"],"api":["connection","currentNative","inspect","stats"],"connection":["read","sendQuery","vibrate","stopVibration","inspect","stats","close"]}
+      "usage": {"inputs":{"options":"SensoCommonOptions { protocol, remote, selection, source, transport }"},"reads":["getEvents()","getActivity()","getProfile()"],"streams":["events","activity"],"commands":["status"],"api":["connection","currentNative","inspect","stats"],"connection":["read","sendQuery","vibrate","stopVibration","inspect","stats","close"],"payloads":{"events":["sequence","receivedTimeMs","decodedMonotonicNs","scope","frame"],"activity":["data","src","type","name","fullname"]},"delivery":"Host session"}
     }
   ]
 }

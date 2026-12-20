@@ -58,21 +58,21 @@
       "source": "device.ts",
       "import": "health-codec/clinical/mrd",
       "example": {"args": ["options"], "start": "setup", "read": "getImaging()"},
-      "usage": {"inputs":{"options":"MrdDeviceOptions"},"streams":["imaging"],"api":["connection"]}
+      "usage": {"inputs":{"options":"MrdDeviceOptions"},"streams":["imaging"],"api":["connection"],"payloads":{"imaging":["kind"]},"delivery":"File or network feed"}
     },
     {
       "name": "mrdFileDevice",
       "source": "../../../../health-codec-node/src/integrations/mrd/device.mjs",
       "import": "health-codec-node/mrd",
       "example": {"start": "setup", "fields": ["path", "format"], "inputType": "MrdFileOptions", "read": "getImaging()"},
-      "usage": {"streams":["imaging"],"api":["connection"]}
+      "usage": {"streams":["imaging"],"api":["connection"],"payloads":{"imaging":["kind"]},"delivery":"Recording or file"}
     },
     {
       "name": "mrdTcpDevice",
       "source": "../../../../health-codec-node/src/integrations/mrd/device.mjs",
       "import": "health-codec-node/mrd",
       "example": {"start": "setup", "fields": ["host", "port", "format"], "inputType": "MrdTcpOptions", "read": "getImaging()"},
-      "usage": {"streams":["imaging"],"api":["connection"]}
+      "usage": {"streams":["imaging"],"api":["connection"],"payloads":{"imaging":["kind"]},"delivery":"Network feed"}
     }
   ]
 }

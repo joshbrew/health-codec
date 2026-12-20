@@ -62,7 +62,7 @@
       "import": "health-codec-zepp/device",
       "source": "../../../../health-codec-zepp/lib/device.mjs",
       "example": {"args": ["client"], "read": "getHeartRate()"},
-      "usage": {"reads":["getHeartRate()","getSteps()","getSleep()","getOxygenSaturation()","getTemperature()","getAccelerometer()","getGyroscope()"],"commands":["snapshot"],"api":["readSnapshot"]}
+      "usage": {"reads":["getHeartRate()","getSteps()","getSleep()","getOxygenSaturation()","getTemperature()","getAccelerometer()","getGyroscope()"],"commands":["snapshot"],"api":["readSnapshot"],"delivery":"Synced watch snapshot","payloads":{"heartRate":["current","last","resting","samples"],"steps":["current","target"],"sleep":["info","stages","stageConstants"],"oxygenSaturation":["value","time","retCode"],"temperature":["current","time"],"accelerometer":["samples"],"gyroscope":["samples"]}}
     }
   ]
 }

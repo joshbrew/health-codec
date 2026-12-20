@@ -48,14 +48,14 @@
       "source": "device.ts",
       "import": "health-codec/local/neurosity",
       "example": {"args": ["options"], "start": "setup", "read": "getEeg()"},
-      "usage": {"reads":["getEeg()","getAccelerometer()","getEvents()"],"streams":["eeg","accelerometer","events"],"api":["connection","bufferStats"],"connection":["start","stop","close","stats"]}
+      "usage": {"reads":["getEeg()","getAccelerometer()","getEvents()"],"streams":["eeg","accelerometer","events"],"api":["connection","bufferStats"],"connection":["start","stop","close","stats"],"payloads":{"eeg":["info"],"accelerometer":["timestamp","acceleration","inclination","orientation","pitch"],"events":["kind","native","receivedTimeMs","transport"]},"delivery":"Live SDK subscription"}
     },
     {
       "name": "brainFlowProfileDevice",
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
       "import": "health-codec-node/profiles",
       "example": {"args": ["'neurosity-crown'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getEeg()"},
-      "usage": {"streams":["eeg"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
+      "usage": {"streams":["eeg"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"],"payloads":{"eeg":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"BrainFlow board session"}
     }
   ]
 }

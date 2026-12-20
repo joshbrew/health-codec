@@ -38,7 +38,7 @@
       "source": "device.ts",
       "import": "health-codec/local/mendi",
       "example": {"args": ["options"], "start": "{}", "read": "getEvents()"},
-      "usage": {"inputs":{"options":"{ device, source, expected }"},"reads":["getPpg()","getNirs()","getAccelerometer()","getGyroscope()","getTemperature()","getPower()","getEvents()"],"streams":["ppg","nirs","accelerometer","gyroscope","temperature","power","events"],"commands":["readMessage(input)","setOpticalEnabled(input)","sensor(input)","imu(input)","calibration(input)"],"api":["connection","bufferStats"],"connection":["start","stop","close","readMessage","sensor","imu","calibration","setOpticalEnabled","stats"]}
+      "usage": {"inputs":{"options":"{ device, source, expected }"},"reads":["getPpg()","getNirs()","getAccelerometer()","getGyroscope()","getTemperature()","getPower()","getEvents()"],"streams":["ppg","nirs","accelerometer","gyroscope","temperature","power","events"],"commands":["readMessage(input)","setOpticalEnabled(input)","sensor(input)","imu(input)","calibration(input)"],"api":["connection","bufferStats"],"connection":["start","stop","close","readMessage","sensor","imu","calibration","setOpticalEnabled","stats"],"payloads":{"ppg":["unit","pulse","clock","encoded"],"nirs":["channels","unit","clock","encoded"],"accelerometer":["unit","x","y","z","clock"],"gyroscope":["unit","x","y","z","clock"],"temperature":["unit","value","clock"],"power":["voltageMv","charging","usb","clock","encoded"],"events":["packet","sequence","receivedTimeMs","clock","retainedBytes"]},"delivery":"App-supplied data"}
     }
   ]
 }

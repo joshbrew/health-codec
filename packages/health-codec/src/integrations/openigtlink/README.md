@@ -21,7 +21,9 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Open the protocol session
+## Setup
+
+### Open the protocol session
 
 Use the native demand-driven message session for image/transform/unknown messages; supply an explicit pullDevice projection when a semantic getter is needed.
 
@@ -149,3 +151,7 @@ node packages/health-codec-node/examples/openigtlink-pyigtl-preflight.mjs .venv-
 On macOS or Linux, use `.venv-igtl/bin/python` for the interpreter. Python is only needed for this opt-in example. The Node receiver uses the public package entry point and has no Python dependency.
 
 The independent sender builds four synthetic packets on a temporary localhost port. The receiver checks exact pixels for a header-v1 2D frame and a header-v2 3D volume, native geometry and fixed-point timestamps, message ID and metadata bytes, a TRANSFORM matrix, an opaque STRING, and orderly EOF. The pyigtl 0.3.4 sender raises an encoding error on non-ASCII metadata values, so this preflight uses ASCII. The codec tests separately verify preservation of UTF-8 metadata bytes. PLUS, 3D Slicer, real scanners, and sustained imaging rates remain separate acceptance checks. [pyigtl 0.3.4](https://pypi.org/project/pyigtl/0.3.4/).
+
+## Cleanup
+
+Finish or cancel pending reads. Release any session, listener or transport your app opened. A standalone message parser has no connection to close.

@@ -41,7 +41,7 @@
       "source": "device.ts",
       "import": "health-codec/files/bids",
       "example": {"start": "files", "read": "getImaging(request)"},
-      "usage": {"query":"BidsImagingRequest { path }","streams":["imaging"],"needsRequest":true,"api":["connection"]}
+      "usage": {"query":"BidsImagingRequest { path }","streams":["imaging"],"needsRequest":true,"api":["connection"],"payloads":{"imaging":["data","dataset","sidecars","origins","path"]},"delivery":"Recording or file"}
     }
   ]
 }

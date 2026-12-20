@@ -25,7 +25,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/oura",
       "example": {"args": ["client"], "read": "getSleep()"},
-      "usage": {"reads":["getSleep()","getHeartRate()","getActivity()","getOxygenSaturation()","getProfile()","getDevices()"],"api":["list","get","latest","personalInfo"],"client":{"from":"health-codec/cloud/oura","make":"createOuraDataClient","fields":["request"]}}
+      "usage": {"reads":["getSleep()","getHeartRate()","getActivity()","getOxygenSaturation()","getProfile()","getDevices()"],"api":["list","get","latest","personalInfo"],"client":{"from":"health-codec/cloud/oura","make":"createOuraDataClient","fields":["request"]},"delivery":"Cloud request","payloads":{"sleep":["data","next_token"],"heartRate":["data","next_token"],"activity":["data","next_token"],"oxygenSaturation":["data","next_token"],"profile":["id","age","weight","height"],"devices":["data","next_token"]}}
     }
   ]
 }

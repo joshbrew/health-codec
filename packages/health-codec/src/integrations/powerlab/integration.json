@@ -11,14 +11,14 @@
       "source": "device.ts",
       "import": "health-codec/local/powerlab",
       "example": {"args": ["mapping", "options"], "start": "setup"},
-      "usage": {"streams":"selected","api":["connection","stats"],"connection":["read","getEvents","inspect","getRecordLength","getRecordSecsPerTick","getChannelData","close"],"reads":"selected"}
+      "usage": {"streams":"selected","api":["connection","stats"],"connection":["read","getEvents","inspect","getRecordLength","getRecordSecsPerTick","getChannelData","close"],"reads":"selected","delivery":"LabChart recording","layout":"Select the document, record, channels and range. Keep the LabChart channel units and sample intervals with each segment."}
     },
     {
       "name": "labChartDevice",
       "source": "../../../../health-codec-node/src/integrations/powerlab/client.mjs",
       "import": "health-codec-node/powerlab",
       "example": {"args": ["mapping", "options"], "start": "{}"},
-      "usage": {"inputs":{"options":"{ source, pythonExecutable, documentFullName, recordNumber }"},"streams":"selected","api":["connection","stats"],"connection":["stats","close","read","getEvents","inspect","getRecordLength","getRecordSecsPerTick","getChannelData"],"reads":"selected"}
+      "usage": {"inputs":{"options":"{ source, pythonExecutable, documentFullName, recordNumber }"},"streams":"selected","api":["connection","stats"],"connection":["stats","close","read","getEvents","inspect","getRecordLength","getRecordSecsPerTick","getChannelData"],"reads":"selected","delivery":"LabChart recording","layout":"Select the document, record, channels and range. Keep the LabChart channel units and sample intervals with each segment."}
     }
   ]
 }

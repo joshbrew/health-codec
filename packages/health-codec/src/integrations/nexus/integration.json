@@ -11,14 +11,14 @@
       "source": "device.ts",
       "import": "health-codec/local/nexus",
       "example": {"args": ["mapping", "options"], "start": "setup"},
-      "usage": {"inputs":{"options":"{ source }"},"streams":"selected","api":["stats","connection"],"connection":["metadata","read","close","container"],"reads":"selected"}
+      "usage": {"inputs":{"options":"{ source }"},"streams":"selected","api":["stats","connection"],"connection":["metadata","read","close","container"],"reads":"selected","delivery":"Recording or file","layout":"Choose the EDF signal index and label from the file header. Each record has channel values, a record onset and the source rate for each channel."}
     },
     {
       "name": "nexusFileDevice",
       "source": "../../../../health-codec-node/src/integrations/nexus/file.mjs",
       "import": "health-codec-node/nexus",
       "example": {"args": ["mapping", "options"], "start": "setup"},
-      "usage": {"inputs":{"options":"NexusFileOptions { path, source }"},"streams":"selected","api":["stats","connection"],"connection":["metadata","read","close","container"],"reads":"selected"}
+      "usage": {"inputs":{"options":"NexusFileOptions { path, source }"},"streams":"selected","api":["stats","connection"],"connection":["metadata","read","close","container"],"reads":"selected","delivery":"Recording or file","layout":"Choose the EDF signal index and label from the file header. Each record has channel values, a record onset and the source rate for each channel."}
     }
   ]
 }

@@ -105,7 +105,7 @@
       "import": "health-codec-node/weart/device",
       "source": "../../../../health-codec-node/src/integrations/weart/device.mjs",
       "example": {"args": ["options"], "read": "getAccelerometer()"},
-      "usage": {"inputs":{"options":"WeartCommonDeviceOptions { endpointRawAccess, source, model, macAddress, handSide }"},"reads":["getAccelerometer()","getGyroscope()","getActivity()","getEvents()","getProfile()","getDevices()"],"streams":["accelerometer","gyroscope","activity","events"],"commands":["output(input)","stop","sendControl(input)"],"api":["connection","bufferStats","sendQuery","sendControl","controlState","currentNative"],"connection":["close","output","stop","snapshot","current","stats"]}
+      "usage": {"inputs":{"options":"WeartCommonDeviceOptions { endpointRawAccess, source, model, macAddress, handSide }"},"reads":["getAccelerometer()","getGyroscope()","getActivity()","getEvents()","getProfile()","getDevices()"],"streams":["accelerometer","gyroscope","activity","events"],"commands":["output(input)","stop","sendControl(input)"],"api":["connection","bufferStats","sendQuery","sendControl","controlState","currentNative"],"connection":["close","output","stop","snapshot","current","stats"],"payloads":{"accelerometer":["points","handSide"],"gyroscope":["points","handSide"],"activity":["thumb","index","middle","palm","thumbAbduction"],"events":["known","format","type"]},"delivery":"Host session"}
     }
   ]
 }

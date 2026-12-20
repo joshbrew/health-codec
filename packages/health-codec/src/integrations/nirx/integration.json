@@ -64,35 +64,35 @@
       "source": "device.ts",
       "import": "health-codec/local/nirx",
       "example": {"args": ["config", "options"], "start": "setup", "read": "getNirs()"},
-      "usage": {"inputs":{"config":"NirxConfig { channels, uid }","options":"NirsDeviceOptions"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"inputs":{"config":"NirxConfig { channels, uid }","options":"NirsDeviceOptions"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"nirs":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"LSL feed"}
     },
     {
       "name": "nirxGatewayDevice",
       "source": "gateway.ts",
       "import": "health-codec/local/nirx",
       "example": {"args": ["config", "input"], "start": "{}", "read": "getNirs()"},
-      "usage": {"inputs":{"config":"NirxConfig { channels, uid }","input":"PinnedNirsGatewayOptions { gateway }"},"streams":["nirs"],"api":["connection","stats"],"connection":["close","read","clockCorrection"]}
+      "usage": {"inputs":{"config":"NirxConfig { channels, uid }","input":"PinnedNirsGatewayOptions { gateway }"},"streams":["nirs"],"api":["connection","stats"],"connection":["close","read","clockCorrection"],"payloads":{"nirs":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"LSL feed"}
     },
     {
       "name": "nirxDevice",
       "source": "../../../../health-codec-node/src/integrations/nirx/device.mjs",
       "import": "health-codec-node/nirx",
       "example": {"args": ["config", "options"], "start": "{}", "read": "getNirs()"},
-      "usage": {"inputs":{"config":"NirxConfig { channels, uid }","options":"PinnedNirsDeviceOptions { native }"},"streams":["nirs"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
+      "usage": {"inputs":{"config":"NirxConfig { channels, uid }","options":"PinnedNirsDeviceOptions { native }"},"streams":["nirs"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"payloads":{"nirs":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"LSL feed"}
     },
     {
       "name": "nirxSnirfDevice",
       "source": "snirf.ts",
       "import": "health-codec/files/nirx",
       "example": {"args": ["options"], "start": "setup", "read": "getNirs()"},
-      "usage": {"inputs":{"options":"NirxSnirfOptions { expected }"},"streams":["nirs"],"api":["connection"]}
+      "usage": {"inputs":{"options":"NirxSnirfOptions { expected }"},"streams":["nirs"],"api":["connection"],"payloads":{"nirs":["time","samples","measurements","format","formatVersion"]},"recording":"snirf","delivery":"Recording or file"}
     },
     {
       "name": "nirxSnirfDevice",
       "source": "../../../../health-codec-node/src/integrations/nirx/snirf.mjs",
       "import": "health-codec-node/nirx/snirf",
       "example": {"args": ["options"], "start": "{}", "read": "getNirs()"},
-      "usage": {"inputs":{"options":"NirxSnirfFileOptions { path, expected }"},"streams":["nirs"],"api":["connection"]}
+      "usage": {"inputs":{"options":"NirxSnirfFileOptions { path, expected }"},"streams":["nirs"],"api":["connection"],"payloads":{"nirs":["time","samples","measurements","format","formatVersion"]},"recording":"snirf","delivery":"Recording or file"}
     }
   ]
 }

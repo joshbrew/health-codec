@@ -61,14 +61,14 @@
       "source": "biograph/device.ts",
       "import": "health-codec/files/biograph",
       "example": {"args": ["options"], "start": "setup"},
-      "usage": {"inputs":{"options":"BioGraphDeviceOptions { source, metric, unit, parser }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","headerBytes","readBytes","read","close"],"reads":"selected"}
+      "usage": {"inputs":{"options":"BioGraphDeviceOptions { source, metric, unit, parser }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","headerBytes","readBytes","read","close"],"reads":"selected","delivery":"Recording or file","layout":"Map each BioGraph column to a metric and unit. Rows carry export-relative times and the rate may be unknown."}
     },
     {
       "name": "bioGraphFileDevice",
       "source": "../../../../health-codec-node/src/integrations/procomp/biograph.mjs",
       "import": "health-codec-node/procomp/biograph",
       "example": {"args": ["options"], "start": "{}"},
-      "usage": {"inputs":{"options":"BioGraphFileOptions { source, parser, unit, metric, path }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","headerBytes","readBytes","read","close"],"reads":"selected"}
+      "usage": {"inputs":{"options":"BioGraphFileOptions { source, parser, unit, metric, path }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","headerBytes","readBytes","read","close"],"reads":"selected","delivery":"Recording or file","layout":"Map each BioGraph column to a metric and unit. Rows carry export-relative times and the rate may be unknown."}
     }
   ]
 }

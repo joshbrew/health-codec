@@ -21,32 +21,38 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
 
-Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/biofeedback/BITALINO.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+### Serial feed · `bitalinoDevice`
 
-`model` uses `BitalinoModel`. `options` uses `{ sampleRateHz }`.
+#### Setup
+
+Use a BITalino 2 with ECG on A1 and EMG on A2 for this mapping. Pass your authorized serial port and source settings at startup. Pass the [connection or input settings](../../../docs/biofeedback/BITALINO.md) as `setup`.
 
 ~~~js
 import { createHealthApi } from 'health-codec/api';
 import { bitalinoDevice } from 'health-codec/local/bitalino';
 
-const sensor = bitalinoDevice(model, mapping, options);
+const sensor = bitalinoDevice(
+  'bitalino-2',
+  { ecg: [0], emg: [1] },
+  { sampleRateHz: 1000 },
+);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
-
-  const result = await device.read(metric, request);
+  const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -55,35 +61,132 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `bitalinoDevice` |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
+| Read once | `getEcg()`, `getEmg()` |
+| Stream names | `ecg`, `emg` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `version`, `setBatteryThreshold`, `close`, `setDigitalOutputs` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg`, `emg` | `analog`, `digital`, `sequences`, `firstReceivedSampleIndex`, `sampleRateHz` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
-if (!device.capabilities().stream.includes(metric)) {
-  throw new Error('Choose a stream enabled in this configuration');
-}
-
 let count = 0;
-for await (const reading of device.stream(metric, request)) {
-  if (reading.status !== 'ok') {
-    console.error(reading.status);
-    break;
-  }
+const live = device.subscribe('ecg', (data) => {
+  console.log(data?.analog, data?.digital);
+  return ++count < 10;
+});
 
-  console.log(reading.data);
-  if (++count === 10) break;
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+To switch signals, choose another enabled stream name from the table and use its fields. Stop the first reader before switching on a shared connection.
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**ecg** · Connect ECG to A1 and EMG to A2 for this example. Keep the ADC counts from channel zero. The received index gives nominal elapsed time. Check sequence counters separately for gaps.
+
+~~~js
+const recording = device.record('ecg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const lead = data.analog.find(a => a.channel === 0);
+    if (!lead?.counts.length) return;
+
+    return {
+      clockId: 'received-samples',
+      startTimeMs: data.firstReceivedSampleIndex * 1000 / data.sampleRateHz,
+      sampleRateHz: data.sampleRateHz,
+      channels: [{ key: 'A1', unit: 'count', values: lead.counts }],
+    };
+  },
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
 }
 ~~~
 
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
 Inspect the reader with `device.api.stats()` before closing the connection.
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 

@@ -42,7 +42,7 @@
       "source": "device.ts",
       "import": "health-codec/local/webxr",
       "example": {"args": ["kind", "input"], "start": "{}", "read": "getProfile()"},
-      "usage": {"inputs":{"kind":"WebXrHapticsKind","input":"WebXrHapticsOptions { session, inputSource, targetUserId, connectionId }"},"commands":["play(input)","stop"],"api":["connection","discover"],"connection":["profile","play","stop","close","stats"]}
+      "usage": {"inputs":{"kind":"WebXrHapticsKind","input":"WebXrHapticsOptions { session, inputSource, targetUserId, connectionId }"},"commands":["play(input)","stop"],"api":["connection","discover"],"connection":["profile","play","stop","close","stats"],"delivery":"Device status and controls","payloads":{"profile":["sessionVisibility","input","gamepad","actuator"]}}
     }
   ]
 }

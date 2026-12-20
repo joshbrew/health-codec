@@ -29,7 +29,7 @@
       "source": "device.ts",
       "import": "health-codec/local/ads1299",
       "example": {"args": ["'eeg'", "options"], "start": "setup", "read": "getEeg()"},
-      "usage": {"inputs":{"options":"Ads1299DeviceOptions { channels }"},"streams":["eeg"],"api":["connection","bufferStats"],"connection":["start","stop","close"]}
+      "usage": {"inputs":{"options":"Ads1299DeviceOptions { channels }"},"streams":["eeg"],"api":["connection","bufferStats"],"connection":["start","stop","close"],"payloads":{"eeg":["channels","sampleCount","capture","layout","counts"]},"delivery":"App-supplied data"}
     }
   ]
 }

@@ -16,9 +16,13 @@ Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+### Phone health history · `circularDevice`
+
+#### Setup
 
 Supply `input` when creating the driver. See the [driver guide](../../../docs/wearables/CIRCULAR.md) for the accepted values. Pass the [connection or input settings](../../../docs/wearables/CIRCULAR.md) as `setup`.
 
@@ -28,16 +32,23 @@ Supply `input` when creating the driver. See the [driver guide](../../../docs/we
 import { createHealthApi } from 'health-codec/api';
 import { circularDevice } from 'health-codec/local/circular';
 
+const toTimeMs = Date.now();
+const request = { fromTimeMs: toTimeMs - 86_400_000, toTimeMs };
+
 const sensor = circularDevice(input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
   const result = await device.getSleep(request);
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.sleep);
   } else {
     console.error(result.status);
   }
@@ -46,11 +57,41 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `circularDevice` |
 | --- | --- |
 | Read once | `getSleep(request)`, `getHeartRate(request)`, `getSteps(request)`, `getOxygenSaturation(request)`, `getRespiration(request)`, `getActivity(request)`, `getHrv(request)`, `getProfile()` |
 | Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `close`, `availability`, `readAccess`, `requestReadAccess`, `historyPage`, `changesPage`, `history`, `changes` |
+
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `sleep`, `heartRate`, `steps`, `oxygenSaturation`, `respiration`, `activity`, `hrv` | `changes`, `hasMore`, `nextCursor` |
+| `profile` | `kind`, `brand`, `provider`, `originAppIds` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Save a page of changes
+
+Use the same time range, metric and source for the next page. Your app supplies `saveBatch` to apply upserts and deletions. Only advance the cursor after the write succeeds.
+
+~~~js
+const page = await device.getSleep(request);
+if (page.status !== 'ok') throw page;
+
+const sleep = page.data.sleep;
+await saveBatch(sleep.changes);
+if (sleep.hasMore) {
+  const nextRequest = { ...request, cursor: sleep.nextCursor };
+  console.log(nextRequest);
+}
+~~~
+
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Save the cursor only after storing its page. Closing the handle leaves the phone’s permission settings unchanged.
 
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 

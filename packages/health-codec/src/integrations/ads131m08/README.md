@@ -16,7 +16,9 @@ Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Supply the bytes to decode
+## Setup
+
+### Supply the bytes to decode
 
 Conversion-frame decoder only; supply the real hardware framing/transport in a callbackDevice or pullDevice.
 
@@ -34,6 +36,10 @@ const packets = decodeAds131m08(frame);
 
 console.log(packets);
 ~~~
+
+## Cleanup
+
+Decoding a frame opens no connection. Stop your input loop and close the port or device you used to supply bytes.
 
 Entry points · `health-codec/local/devices`
 

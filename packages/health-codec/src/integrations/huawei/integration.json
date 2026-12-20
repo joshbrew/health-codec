@@ -32,7 +32,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/huawei",
       "example": {"args": ["client"], "read": "getSleep(request)"},
-      "usage": {"query":"HuaweiTimeRange { fromMs, toMs }","reads":["getSleep(request)","getHeartRate(request)","getHrv(request)","getSteps(request)","getGlucose(request)","getWeight(request)","getBloodPressure(request)","getOxygenSaturation(request)","getTemperature(request)","getEcg(request)","getRespiration(request)","getActivity(request)","getProfile()","getDevices()"],"api":["goals"],"client":{"from":"health-codec/cloud/huawei","make":"createHuaweiClient","fields":["request","accessToken","clientId","appVersion"]}}
+      "usage": {"query":"HuaweiTimeRange { fromMs, toMs }","reads":["getSleep(request)","getHeartRate(request)","getHrv(request)","getSteps(request)","getGlucose(request)","getWeight(request)","getBloodPressure(request)","getOxygenSaturation(request)","getTemperature(request)","getEcg(request)","getRespiration(request)","getActivity(request)","getProfile()","getDevices()"],"api":["goals"],"client":{"from":"health-codec/cloud/huawei","make":"createHuaweiClient","fields":["request","accessToken","clientId","appVersion"]},"delivery":"Cloud request","payloads":{"sleep":["data","headers"],"heartRate":["data","headers"],"hrv":["data","headers"],"steps":["data","headers"],"glucose":["data","headers"],"weight":["data","headers"],"bloodPressure":["data","headers"],"oxygenSaturation":["data","headers"],"temperature":["data","headers"],"ecg":["data","headers"],"respiration":["data","headers"],"activity":["data","headers"],"profile":["data","headers"],"devices":["data","headers"]}}
     }
   ]
 }

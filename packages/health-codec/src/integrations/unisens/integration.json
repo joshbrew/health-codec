@@ -8,14 +8,14 @@
       "source": "device.ts",
       "import": "health-codec/files/unisens",
       "example": {"args": ["mapping", "input"], "start": "{}"},
-      "usage": {"inputs":{"mapping":"UnisensMapping","input":"UnisensDeviceOptions { source }"},"streams":"selected","api":["connection","stats"],"connection":["read","metadata","blocks","readRaw","close"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"UnisensMapping","input":"UnisensDeviceOptions { source }"},"streams":"selected","api":["connection","stats"],"connection":["read","metadata","blocks","readRaw","close"],"reads":"selected","delivery":"Recording or file","layout":"Select an entry and check its channel names, data type and sample rate. Handle indexed events separately from uniform samples."}
     },
     {
       "name": "unisensDirectoryDevice",
       "source": "../../../../health-codec-node/src/integrations/unisens/directory.mjs",
       "import": "health-codec-node/unisens",
       "example": {"args": ["mapping", "options"], "start": "{}"},
-      "usage": {"inputs":{"mapping":"UnisensMapping","options":"UnisensDirectoryDeviceOptions { path, source }"},"streams":"selected","api":["connection","stats"],"connection":["read","metadata","blocks","readRaw","close"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"UnisensMapping","options":"UnisensDirectoryDeviceOptions { path, source }"},"streams":"selected","api":["connection","stats"],"connection":["read","metadata","blocks","readRaw","close"],"reads":"selected","delivery":"Recording or file","layout":"Select an entry and check its channel names, data type and sample rate. Handle indexed events separately from uniform samples."}
     }
   ]
 }

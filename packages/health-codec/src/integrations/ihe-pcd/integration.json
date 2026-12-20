@@ -61,14 +61,14 @@
       "source": "device.ts",
       "import": "health-codec/clinical/ihe-pcd",
       "example": {"args": ["options"], "start": "setup", "read": "getEvents()"},
-      "usage": {"streams":["events"],"api":["connection"]}
+      "usage": {"streams":["events"],"api":["connection"],"payloads":{"events":["waveforms","observations","message","profileIds","profileStatus"]},"delivery":"Network feed"}
     },
     {
       "name": "pcdDevice",
       "source": "../../../../health-codec-node/src/integrations/ihe-pcd/client.mjs",
       "import": "health-codec-node/ihe-pcd",
       "example": {"start": "setup", "fields": ["endpoint"], "inputType": "PcdNodeOptions", "read": "getEvents()"},
-      "usage": {"streams":["events"],"api":["connection"]}
+      "usage": {"streams":["events"],"api":["connection"],"payloads":{"events":["waveforms","observations","message","profileIds","profileStatus"]},"delivery":"Network feed"}
     }
   ]
 }

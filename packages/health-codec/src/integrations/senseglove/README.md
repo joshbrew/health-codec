@@ -18,9 +18,13 @@ npm install ./release/health-codec-0.1.0.tgz
 
 Connect the vendor runtime through your own bridge or health-codec-senseglove.
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+### Host session · `senseGloveDevice`
+
+#### Setup
 
 Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/SENSEGLOVE.md) for the accepted values. Include `deviceId`, `hand` in `setup`.
 
@@ -32,14 +36,18 @@ import { senseGloveDevice } from 'health-codec/local/senseglove';
 
 const sensor = senseGloveDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -47,6 +55,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `senseGloveDevice` |
 | --- | --- |
@@ -56,16 +66,22 @@ try {
 | `device.api` | `connection` |
 | `device.api.connection()` | `close`, `read`, `output`, `stop`, `devices`, `calibration`, `sensorMode` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `activity` | `model`, `connected`, `hostTimeMs`, `packetsReceivedPerSecond`, `packetsSentPerSecond` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`. Pass the options for `activity` as `streamRequest`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button. Pass the `activity` stream options as `streamRequest`.
 
 ~~~js
 let count = 0;
 const live = device.subscribe(
   'activity',
   (data) => {
-    console.log(data);
+    console.log(data?.model, data?.connected);
     return ++count < 10;
   },
   streamRequest,
@@ -74,6 +90,58 @@ const live = device.subscribe(
 const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('activity', streamRequest)) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('activity', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+}, streamRequest);
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 

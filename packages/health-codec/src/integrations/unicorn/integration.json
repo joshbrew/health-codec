@@ -25,7 +25,7 @@
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
       "import": "health-codec-node/profiles",
       "example": {"args": ["'unicorn'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getEeg()"},
-      "usage": {"reads":["getEeg()","getAccelerometer()","getGyroscope()"],"streams":["eeg","accelerometer","gyroscope"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
+      "usage": {"reads":["getEeg()","getAccelerometer()","getGyroscope()"],"streams":["eeg","accelerometer","gyroscope"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"],"payloads":{"eeg":["channels","timestamps","sampleRateHz","native","sequence"],"accelerometer":["channels","timestamps","sampleRateHz","native","sequence"],"gyroscope":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"BrainFlow board session"}
     }
   ]
 }

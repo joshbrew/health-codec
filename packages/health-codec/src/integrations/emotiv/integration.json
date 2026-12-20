@@ -40,7 +40,7 @@
       "source": "device.ts",
       "import": "health-codec/local/emotiv",
       "example": {"args": ["mapping"], "start": "setup"},
-      "usage": {"streams":"selected","api":["connection","bufferStats"],"connection":["stats","call","subscribe","unsubscribe","activate","refreshToken","close"],"reads":"selected"}
+      "usage": {"streams":"selected","api":["connection","bufferStats"],"connection":["stats","call","subscribe","unsubscribe","activate","refreshToken","close"],"reads":"selected","delivery":"Live Cortex subscription","layout":"Map the Cortex subscription type to a metric. Use the descriptor to interpret the sample columns. EEG rows, motion rows and system notices have different shapes."}
     }
   ]
 }

@@ -26,7 +26,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/ridewithgps",
       "example": {"args": ["client"], "read": "getActivity(request)"},
-      "usage": {"reads":["getActivity()","getEvents()","getProfile()"],"api":["read","user","sync","task"],"client":{"from":"health-codec/cloud/ridewithgps","make":"createRideWithGpsDataClient","fields":["request","authentication"]}}
+      "usage": {"reads":["getActivity()","getEvents()","getProfile()"],"api":["read","user","sync","task"],"client":{"from":"health-codec/cloud/ridewithgps","make":"createRideWithGpsDataClient","fields":["request","authentication"]},"delivery":"Cloud request","payloads":{"activity":["trips","meta"],"events":["events","meta"],"profile":[]}}
     }
   ]
 }

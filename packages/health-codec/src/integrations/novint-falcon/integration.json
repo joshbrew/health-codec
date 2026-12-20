@@ -116,7 +116,7 @@
       "source": "../../../../health-codec-node/src/integrations/novint-falcon/device.mjs",
       "import": "health-codec-node/novint-falcon/device",
       "example": {"args": ["options"], "start": "setup", "read": "getActivity()"},
-      "usage": {"inputs":{"options":"NovintFalconDeviceOptions { pythonExecutable, libraryPath, backend, firmware, selection, mode }"},"reads":["getActivity()","getProfile()"],"streams":["activity"],"commands":["status"],"api":["connection","stats"],"connection":["metadata","read","close","stats"]}
+      "usage": {"inputs":{"options":"NovintFalconDeviceOptions { pythonExecutable, libraryPath, backend, firmware, selection, mode }"},"reads":["getActivity()","getProfile()"],"streams":["activity"],"commands":["status"],"api":["connection","stats"],"connection":["metadata","read","close","stats"],"payloads":{"activity":["frames"]},"delivery":"Host session"}
     }
   ]
 }

@@ -65,14 +65,14 @@
       "source": "device.ts",
       "import": "health-codec/clinical/intellivue",
       "example": {"args": ["mapping", "input"], "start": "setup"},
-      "usage": {"inputs":{"mapping":"IntellivueMapping","input":"IntellivueDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"IntellivueMapping","input":"IntellivueDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","stats","close"],"reads":"selected","delivery":"Network feed","layout":"Choose the associated monitor and poll configuration. Retain metric identifiers, scale information and the result clock for each poll."}
     },
     {
       "name": "intellivueUdpDevice",
       "source": "../../../../health-codec-node/src/integrations/philips-intellivue/device.mjs",
       "import": "health-codec-node/intellivue",
       "example": {"args": ["mapping", "options"], "start": "{}"},
-      "usage": {"inputs":{"mapping":"IntellivueMapping","options":"IntellivueUdpOptions { source, mode, association, polls, resultClock, udp }"},"streams":"selected","api":["connection","stats","udp"],"connection":["association","mds","initialCreate","lastControl","lastRemoteError","stats","close","metadata","read"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"IntellivueMapping","options":"IntellivueUdpOptions { source, mode, association, polls, resultClock, udp }"},"streams":"selected","api":["connection","stats","udp"],"connection":["association","mds","initialCreate","lastControl","lastRemoteError","stats","close","metadata","read"],"reads":"selected","delivery":"Network feed","layout":"Choose the associated monitor and poll configuration. Retain metric identifiers, scale information and the result clock for each poll."}
     }
   ]
 }

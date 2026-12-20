@@ -53,14 +53,14 @@
       "source": "device.ts",
       "import": "health-codec/files/amti",
       "example": {"args": ["mapping", "options"], "start": "setup"},
-      "usage": {"inputs":{"mapping":"AmtiBsfMapping","options":"AmtiBsfDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"AmtiBsfMapping","options":"AmtiBsfDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected","delivery":"Recording or file","layout":"Use the BSF header to identify platforms, ranges and units before mapping force and moment channels."}
     },
     {
       "name": "amtiBsfDevice",
       "source": "../../../../health-codec-node/src/integrations/amti/device.mjs",
       "import": "health-codec-node/amti",
       "example": {"args": ["mapping", "options"], "start": "{}"},
-      "usage": {"inputs":{"mapping":"AmtiBsfMapping","options":"{ profile, source, path }"},"streams":"selected","api":["connection","stats"],"connection":["stats","close","metadata","read"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"AmtiBsfMapping","options":"{ profile, source, path }"},"streams":"selected","api":["connection","stats"],"connection":["stats","close","metadata","read"],"reads":"selected","delivery":"Recording or file","layout":"Use the BSF header to identify platforms, ranges and units before mapping force and moment channels."}
     }
   ]
 }

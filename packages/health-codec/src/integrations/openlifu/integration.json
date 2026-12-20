@@ -63,14 +63,14 @@
       "source": "device.ts",
       "import": "health-codec/local/openlifu",
       "example": {"args": ["input", "mapping"], "start": "{}"},
-      "usage": {"inputs":{"input":"{ source, component }","mapping":"OpenLifuMapping"},"streams":"selected","api":["connection","stats"],"connection":["read","query","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"{ source, component }","mapping":"OpenLifuMapping"},"streams":"selected","api":["connection","stats"],"connection":["read","query","stats","close"],"reads":"selected","delivery":"App-supplied data","layout":"Select a supported read-only query or a stored component. A temperature observation and a configuration document have different layouts."}
     },
     {
       "name": "openLifuExportDevice",
       "source": "export-device.ts",
       "import": "health-codec/files/openlifu",
       "example": {"args": ["kind"], "start": "setup", "fields": ["text"], "read": "getProfile()"},
-      "usage": {"streams":["profile"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"streams":["profile"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"profile":["id","roles","name","description","subject_id"]},"delivery":"Recording or file"}
     }
   ]
 }

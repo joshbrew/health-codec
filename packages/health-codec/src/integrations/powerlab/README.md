@@ -21,9 +21,15 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Choose a route** · LabChart recording. Expand the other options below for their setup and examples.
+
+### LabChart recording · `labChartSourceDevice`
+
+#### Setup
 
 Map the channels or records you need to metric names. The mapping determines which readings the handle offers. Pass the [connection or input settings](../../../docs/biofeedback/POWERLAB.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
 
@@ -33,7 +39,11 @@ import { labChartSourceDevice } from 'health-codec/local/powerlab';
 
 const sensor = labChartSourceDevice(mapping, options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
@@ -53,6 +63,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `labChartSourceDevice` |
 | --- | --- |
 | Available readings | Choose from `device.capabilities().read` after setup |
@@ -60,37 +72,119 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `getEvents`, `inspect`, `getRecordLength`, `getRecordSecsPerTick`, `getChannelData`, `close` |
 
+Select the document, record, channels and range. Keep the LabChart channel units and sample intervals with each segment. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+#### Inspect the active mapping
+
+Use the returned names when choosing a metric. This prints the available operations and the fields in one successful response.
+
+~~~js
+console.log(device.capabilities());
+const item = await device.read(metric, request);
+if (item.status !== 'ok') throw item;
+const value = Object.values(item.data)[0];
+console.log(value && typeof value === 'object' ? Object.keys(value) : value);
+~~~
+
+#### Subscribe to readings
+
+Choose `metric` from the active stream list. Use the driver’s query as `request`, or `undefined` if none is required. The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 if (!device.capabilities().stream.includes(metric)) {
-  throw new Error('Choose a stream enabled in this configuration');
+  throw new Error('Select an enabled stream');
 }
 
 let count = 0;
-for await (const reading of device.stream(metric, request)) {
-  if (reading.status !== 'ok') {
-    console.error(reading.status);
-    break;
-  }
+const live = device.subscribe(
+  metric,
+  (data) => {
+    console.log(data);
+    return ++count < 10;
+  },
+  request,
+);
 
-  console.log(reading.data);
-  if (++count === 10) break;
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream(metric, request)) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
 }
 ~~~
 
+#### Handle events and stops
+
+Check `device.capabilities().stream.includes('events')` before selecting a device event feed. `onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+let count = 0;
+const live = device.subscribe(metric, {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+}, request);
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
 Inspect the reader with `device.api.stats()` before closing the connection.
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 
 Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
-### Other ways to connect or read
+## Other ways to connect or read
 
 <details>
-<summary>labChartDevice · health-codec-node/powerlab</summary>
+<summary>labChartDevice · LabChart recording · health-codec-node/powerlab</summary>
+
+### LabChart recording · `labChartDevice`
+
+#### Setup
 
 **Node host** · `health-codec-node` requires Windows Python 3.10–3.15 with pywin32==312 and a running licensed LabChart 8.
 
@@ -104,7 +198,11 @@ import { labChartDevice } from 'health-codec-node/powerlab';
 
 const sensor = labChartDevice(mapping, options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
@@ -124,6 +222,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `labChartDevice` |
 | --- | --- |
 | Available readings | Choose from `device.capabilities().read` after setup |
@@ -131,28 +231,106 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `stats`, `close`, `read`, `getEvents`, `inspect`, `getRecordLength`, `getRecordSecsPerTick`, `getChannelData` |
 
+Select the document, record, channels and range. Keep the LabChart channel units and sample intervals with each segment. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+#### Inspect the active mapping
+
+Use the returned names when choosing a metric. This prints the available operations and the fields in one successful response.
+
+~~~js
+console.log(device.capabilities());
+const item = await device.read(metric, request);
+if (item.status !== 'ok') throw item;
+const value = Object.values(item.data)[0];
+console.log(value && typeof value === 'object' ? Object.keys(value) : value);
+~~~
+
+#### Subscribe to readings
+
+Choose `metric` from the active stream list. Use the driver’s query as `request`, or `undefined` if none is required. The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 if (!device.capabilities().stream.includes(metric)) {
-  throw new Error('Choose a stream enabled in this configuration');
+  throw new Error('Select an enabled stream');
 }
 
 let count = 0;
-for await (const reading of device.stream(metric, request)) {
-  if (reading.status !== 'ok') {
-    console.error(reading.status);
-    break;
-  }
+const live = device.subscribe(
+  metric,
+  (data) => {
+    console.log(data);
+    return ++count < 10;
+  },
+  request,
+);
 
-  console.log(reading.data);
-  if (++count === 10) break;
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream(metric, request)) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
 }
 ~~~
 
+#### Handle events and stops
+
+Check `device.capabilities().stream.includes('events')` before selecting a device event feed. `onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+let count = 0;
+const live = device.subscribe(metric, {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+}, request);
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
 Inspect the reader with `device.api.stats()` before closing the connection.
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
 </details>
 

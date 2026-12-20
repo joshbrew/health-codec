@@ -66,7 +66,7 @@
       "import": "health-codec/local/actronika",
       "source": "device.ts",
       "example": {"args": ["options"], "read": "getEvents()"},
-      "usage": {"inputs":{"options":"ActronikaDeviceOptions { host, sourceId, selection }"},"reads":["getEvents()","getProfile()"],"streams":["events"],"commands":["status"],"api":["connection","stats"],"connection":["close"]}
+      "usage": {"inputs":{"options":"ActronikaDeviceOptions { host, sourceId, selection }"},"reads":["getEvents()","getProfile()"],"streams":["events"],"commands":["status"],"api":["connection","stats"],"connection":["close"],"payloads":{"events":["recordType","scope","record","sequence","receivedMonotonicNs"]},"delivery":"App-supplied data"}
     }
   ]
 }

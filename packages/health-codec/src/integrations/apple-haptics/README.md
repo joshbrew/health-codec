@@ -18,9 +18,15 @@ npm install ./release/health-codec-0.1.0.tgz
 
 Build the selected Apple target with health-codec-apple-haptics or supply a compatible host.
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Choose a route** · Device status and controls. Expand the other options below for their setup and examples.
+
+### Device status and controls · `appleHapticsDevice`
+
+#### Setup
 
 Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
 
@@ -32,14 +38,18 @@ import { appleHapticsDevice } from 'health-codec/local/apple-haptics';
 
 const sensor = appleHapticsDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -47,6 +57,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `appleHapticsDevice` |
 | --- | --- |
@@ -56,7 +68,13 @@ try {
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `prepare`, `command`, `play`, `stop`, `close` |
 
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `profile` | `session`, `generation`, `capabilities` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Device commands
 
 Request `snapshot` through the shared command API.
 
@@ -65,14 +83,23 @@ const response = await device.command('snapshot');
 console.log(response);
 ~~~
 
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop active output using the control supported by this device before closing the app.
+
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 
 Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
-### Other ways to connect or read
+## Other ways to connect or read
 
 <details>
-<summary>uikitFeedbackDevice · health-codec/local/apple-uikit</summary>
+<summary>uikitFeedbackDevice · Device status and controls · health-codec/local/apple-uikit</summary>
+
+### Device status and controls · `uikitFeedbackDevice`
+
+#### Setup
 
 Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
 
@@ -84,14 +111,18 @@ import { uikitFeedbackDevice } from 'health-codec/local/apple-uikit';
 
 const sensor = uikitFeedbackDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -99,6 +130,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `uikitFeedbackDevice` |
 | --- | --- |
@@ -108,7 +141,13 @@ try {
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `prepare`, `play`, `release`, `snapshot`, `close` |
 
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `profile` | `session`, `capabilities` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Device commands
 
 Request `snapshot` through the shared command API.
 
@@ -117,10 +156,19 @@ const response = await device.command('snapshot');
 console.log(response);
 ~~~
 
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop active output using the control supported by this device before closing the app.
+
 </details>
 
 <details>
-<summary>watchKitFeedbackDevice · health-codec/local/apple-watchkit</summary>
+<summary>watchKitFeedbackDevice · Device status and controls · health-codec/local/apple-watchkit</summary>
+
+### Device status and controls · `watchKitFeedbackDevice`
+
+#### Setup
 
 Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
 
@@ -132,14 +180,18 @@ import { watchKitFeedbackDevice } from 'health-codec/local/apple-watchkit';
 
 const sensor = watchKitFeedbackDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -147,6 +199,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `watchKitFeedbackDevice` |
 | --- | --- |
@@ -156,7 +210,13 @@ try {
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `play`, `snapshot`, `close` |
 
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `profile` | `session`, `capabilities`, `state`, `nativeTimeMs` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Device commands
 
 Request `snapshot` through the shared command API.
 
@@ -165,10 +225,19 @@ const response = await device.command('snapshot');
 console.log(response);
 ~~~
 
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop active output using the control supported by this device before closing the app.
+
 </details>
 
 <details>
-<summary>appKitFeedbackDevice · health-codec/local/apple-appkit</summary>
+<summary>appKitFeedbackDevice · Device status and controls · health-codec/local/apple-appkit</summary>
+
+### Device status and controls · `appKitFeedbackDevice`
+
+#### Setup
 
 Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
 
@@ -180,14 +249,18 @@ import { appKitFeedbackDevice } from 'health-codec/local/apple-appkit';
 
 const sensor = appKitFeedbackDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -195,6 +268,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `appKitFeedbackDevice` |
 | --- | --- |
@@ -204,7 +279,13 @@ try {
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `play`, `snapshot`, `close` |
 
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `profile` | `session`, `capabilities`, `state` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Device commands
 
 Request `snapshot` through the shared command API.
 
@@ -213,10 +294,19 @@ const response = await device.command('snapshot');
 console.log(response);
 ~~~
 
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop active output using the control supported by this device before closing the app.
+
 </details>
 
 <details>
-<summary>gameControllerHapticsDevice · health-codec/local/apple-gamecontroller</summary>
+<summary>gameControllerHapticsDevice · Device status and controls · health-codec/local/apple-gamecontroller</summary>
+
+### Device status and controls · `gameControllerHapticsDevice`
+
+#### Setup
 
 Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/APPLE-HAPTICS.md) for the accepted values.
 
@@ -230,14 +320,18 @@ import {
 
 const sensor = gameControllerHapticsDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -245,6 +339,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `gameControllerHapticsDevice` |
 | --- | --- |
@@ -254,7 +350,13 @@ try {
 | `device.api` | `discover`, `connection` |
 | `device.api.connection()` | `profile`, `close`, `play`, `stop`, `prepare`, `command` |
 
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `profile` | `session`, `generation`, `capabilities` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Device commands
 
 Request `snapshot` through the shared command API.
 
@@ -262,6 +364,11 @@ Request `snapshot` through the shared command API.
 const response = await device.command('snapshot');
 console.log(response);
 ~~~
+
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop active output using the control supported by this device before closing the app.
 
 </details>
 

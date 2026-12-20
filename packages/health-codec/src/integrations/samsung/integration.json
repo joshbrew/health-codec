@@ -63,14 +63,14 @@
       "source": "history.ts",
       "import": "health-codec/local/samsung",
       "example": {"args": ["input"], "start": "setup", "read": "getSleep(request)"},
-      "usage": {"inputs":{"input":"SamsungHealthOptions { targetUserId, connectionId, bridge, deviceId, originAppIds }"},"query":"{ fromTimeMs, toTimeMs }","reads":["getSleep(request)","getHeartRate(request)","getSteps(request)","getOxygenSaturation(request)","getBloodPressure(request)","getGlucose(request)","getWeight(request)","getNutrition(request)","getBodyComposition(request)","getPower(request)","getSpeed(request)","getActivity(request)","getProfile()"],"api":["close","availability","readAccess","requestReadAccess","historyPage","changesPage","history","changes","beginChanges"]}
+      "usage": {"inputs":{"input":"SamsungHealthOptions { targetUserId, connectionId, bridge, deviceId, originAppIds }"},"query":"{ fromTimeMs, toTimeMs }","reads":["getSleep(request)","getHeartRate(request)","getSteps(request)","getOxygenSaturation(request)","getBloodPressure(request)","getGlucose(request)","getWeight(request)","getNutrition(request)","getBodyComposition(request)","getPower(request)","getSpeed(request)","getActivity(request)","getProfile()"],"api":["close","availability","readAccess","requestReadAccess","historyPage","changesPage","history","changes","beginChanges"],"delivery":"Phone health history","payloads":{"sleep":["changes","hasMore","nextCursor"],"heartRate":["changes","hasMore","nextCursor"],"steps":["changes","hasMore","nextCursor"],"oxygenSaturation":["changes","hasMore","nextCursor"],"bloodPressure":["changes","hasMore","nextCursor"],"glucose":["changes","hasMore","nextCursor"],"weight":["changes","hasMore","nextCursor"],"nutrition":["changes","hasMore","nextCursor"],"bodyComposition":["changes","hasMore","nextCursor"],"power":["changes","hasMore","nextCursor"],"speed":["changes","hasMore","nextCursor"],"activity":["changes","hasMore","nextCursor"],"profile":["kind","brand","provider","originAppIds"]}}
     },
     {
       "name": "samsungRunningDevice",
       "source": "running.ts",
       "import": "health-codec/local/samsung/running",
       "example": {"args": ["client"], "start": "setup", "fields": ["nodeId", "source", "samsungUserProfile"], "inputType": "SamsungRunningSetup", "read": "getActivity()"},
-      "usage": {"streams":["activity"],"commands":["beginRunning","feedCadence(input)","finishRunning","retryExercise"],"api":["connection","stats"],"connection":["stop","read","close"]}
+      "usage": {"streams":["activity"],"commands":["beginRunning","feedCadence(input)","finishRunning","retryExercise"],"api":["connection","stats"],"connection":["stop","read","close"],"payloads":{"activity":["channels","timestamps","stream","extras","sequence"]},"recording":"samsung","delivery":"Paired watch session"}
     }
   ]
 }

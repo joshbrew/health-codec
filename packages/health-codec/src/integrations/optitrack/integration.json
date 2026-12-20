@@ -50,14 +50,14 @@
       "source": "device.ts",
       "import": "health-codec/local/optitrack",
       "example": {"args": ["input"], "start": "{}"},
-      "usage": {"inputs":{"input":"{ profile, source }"},"streams":"selected","api":["connection","stats"],"connection":["read","write","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"{ profile, source }"},"streams":"selected","api":["connection","stats"],"connection":["read","write","stats","close"],"reads":"selected","delivery":"App-supplied data","layout":"Select devices or plates by ID. A frame carries a frame number, timestamp and per-channel samples. A single frame can include several samples."}
     },
     {
       "name": "natNetUdpDevice",
       "source": "../../../../health-codec-node/src/integrations/optitrack/device.mjs",
       "import": "health-codec-node/optitrack",
       "example": {"args": ["options"], "start": "{}"},
-      "usage": {"inputs":{"options":"{ udp, profile, source }"},"streams":"selected","api":["connection","stats","udp"],"connection":["read","write","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"options":"{ udp, profile, source }"},"streams":"selected","api":["connection","stats","udp"],"connection":["read","write","stats","close"],"reads":"selected","delivery":"Network feed","layout":"Select devices or plates by ID. A frame carries a frame number, timestamp and per-channel samples. A single frame can include several samples."}
     }
   ]
 }

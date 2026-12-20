@@ -48,7 +48,7 @@
       "source": "device.ts",
       "import": "health-codec/files/nifti",
       "example": {"args": ["options"], "start": "setup", "read": "getImaging(request)"},
-      "usage": {"inputs":{"options":"NiftiDeviceOptions"},"query":"NiftiRead { count }","streams":["imaging"],"api":["connection"]}
+      "usage": {"inputs":{"options":"NiftiDeviceOptions"},"query":"NiftiRead { count }","streams":["imaging"],"api":["connection"],"payloads":{"imaging":["count","format","start","datatype","littleEndian"]},"delivery":"Recording or file"}
     }
   ]
 }

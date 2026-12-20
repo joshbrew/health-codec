@@ -123,14 +123,14 @@
       "source": "../../api/local-profile-ble.ts",
       "import": "health-codec/api/local/profile-ble",
       "example": {"args":["'muse'","{ eeg: ['eeg0'] }","{ startOnSetup: true }"],"start":"{ targetUserId, connectionId: crypto.randomUUID(), streams: ['eeg0'] }","fields":["targetUserId","connectionId","streams"],"inputType":"ProfileBleSetup","read":"getEeg()"},
-      "usage": {"streams":["eeg"],"api":["connection","bufferStats"],"connection":["write","read","start","stop","close"]}
+      "usage": {"streams":["eeg"],"api":["connection","bufferStats"],"connection":["write","read","start","stop","close"],"payloads":{"eeg":["packet","sequence","receivedTimeMs","profileId","stream"]},"channel":"TP9","recording":"packet","delivery":"Live Bluetooth"}
     },
     {
       "name": "brainFlowProfileDevice",
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
       "import": "health-codec-node/profiles",
       "example": {"args": ["'muse-s-athena'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getEeg()"},
-      "usage": {"reads":["getEeg()","getNirs()","getAccelerometer()","getGyroscope()"],"streams":["eeg","nirs","accelerometer","gyroscope"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
+      "usage": {"reads":["getEeg()","getNirs()","getAccelerometer()","getGyroscope()"],"streams":["eeg","nirs","accelerometer","gyroscope"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"],"payloads":{"eeg":["channels","timestamps","sampleRateHz","native","sequence"],"nirs":["channels","timestamps","sampleRateHz","native","sequence"],"accelerometer":["channels","timestamps","sampleRateHz","native","sequence"],"gyroscope":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"BrainFlow board session"}
     }
   ]
 }

@@ -64,7 +64,7 @@
       "source": "openxr-device.ts",
       "import": "health-codec/local/openxr-pcm",
       "example": {"args": ["options"], "start": "{}", "read": "getProfile()"},
-      "usage": {"inputs":{"options":"OpenXrPcmOptions { host }"},"commands":["play(input)","getDeviceSampleRate","stop"],"api":["connection"],"connection":["getDeviceSampleRate","submit","stop","close"]}
+      "usage": {"inputs":{"options":"OpenXrPcmOptions { host }"},"commands":["play(input)","getDeviceSampleRate","stop"],"api":["connection"],"connection":["getDeviceSampleRate","submit","stop","close"],"delivery":"Device status and controls","payloads":{"profile":["protocol","binding","state"]}}
     }
   ]
 }

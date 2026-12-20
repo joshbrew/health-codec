@@ -43,7 +43,7 @@
       "source": "device.ts",
       "import": "health-codec/local/pupil-core",
       "example": {"args": ["mapping", "input"], "start": "{}"},
-      "usage": {"inputs":{"input":"PupilCoreDeviceOptions { source }"},"streams":"selected","commands":["sendEvent(input)"],"api":["connection","bufferStats"],"connection":["start","stop","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"PupilCoreDeviceOptions { source }"},"streams":"selected","commands":["sendEvent(input)"],"api":["connection","bufferStats"],"connection":["start","stop","close"],"reads":"selected","delivery":"Live topic subscription","layout":"Select a topic. Gaze and pupil messages contain decoded fields. Image messages can include binary attachments. Keep the topic and clock."}
     }
   ]
 }

@@ -30,7 +30,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/biostrap",
       "example": {"args": ["client"], "read": "getSleep(request)"},
-      "usage": {"query":"{ date }","reads":["getSleep(request)","getHeartRate(request)","getHrv(request)","getActivity(request)","getDevices()"],"api":["read","identity","user","biometrics","activities","steps","devices","scores","insights","monitoring","calories","stepDetails","recovery"],"client":{"from":"health-codec/cloud/biostrap","make":"createBiostrapDataClient","fields":["request","authentication"]}}
+      "usage": {"query":"{ date }","reads":["getSleep(request)","getHeartRate(request)","getHrv(request)","getActivity(request)","getDevices()"],"api":["read","identity","user","biometrics","activities","steps","devices","scores","insights","monitoring","calories","stepDetails","recovery"],"client":{"from":"health-codec/cloud/biostrap","make":"createBiostrapDataClient","fields":["request","authentication"]},"delivery":"Cloud request","payloads":{"sleep":["data"],"heartRate":["data","links"],"hrv":["data","links"],"activity":["data","links"],"devices":["devices"]}}
     }
   ]
 }

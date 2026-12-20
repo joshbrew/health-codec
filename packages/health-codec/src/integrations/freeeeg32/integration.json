@@ -38,7 +38,7 @@
       "source": "../../api/local-profile-serial.ts",
       "import": "health-codec/api/local/profile-serial",
       "example": {"args":["'freeeeg32'","['eeg']"],"start":"{ targetUserId, connectionId: crypto.randomUUID() }","fields":["targetUserId","connectionId"],"inputType":"ProfileSerialSetup","read":"getEeg()"},
-      "usage": {"streams":["eeg"],"api":["connection","bufferStats"],"connection":["write","start","stop","close"]}
+      "usage": {"streams":["eeg"],"api":["connection","bufferStats"],"connection":["write","start","stop","close"],"payloads":{"eeg":["packet","sequence","stream","receivedTimeMs","profileId"]},"channel":"eeg1","recording":"packet","delivery":"Live serial"}
     }
   ]
 }

@@ -43,8 +43,8 @@
       "name": "neuroskyDevice",
       "source": "device.ts",
       "import": "health-codec/local/neurosky",
-      "example": {"args": ["protocol", "mapping"], "start": "setup"},
-      "usage": {"inputs":{"protocol":"NeuroSkyProtocol"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","close"],"reads":"selected"}
+      "example": {"args":["'serial'","{ eeg: 'raw', events: 'telemetry' }"],"start":"setup","read":"getEeg()"},
+      "usage": {"streams":["eeg","events"],"api":["connection","stats"],"connection":["read","stats","close"],"reads":["getEeg()","getEvents()"],"delivery":"Serial feed","payloads":{"eeg":["raw16","raw8","packets","firstReceivedRaw16Index","sampleRateHz"],"events":["raw16","raw8","packets","firstReceivedRaw16Index","sampleRateHz"]},"recording":"thinkgear"}
     }
   ]
 }

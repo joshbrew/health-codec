@@ -54,14 +54,14 @@
       "source": "device.ts",
       "import": "health-codec/local/vicon",
       "example": {"args": ["input"], "start": "{}"},
-      "usage": {"inputs":{"input":"{ profile, source }"},"streams":"selected","api":["connection","stats"],"connection":["read","write","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"{ profile, source }"},"streams":"selected","api":["connection","stats"],"connection":["read","write","stats","close"],"reads":"selected","delivery":"Network feed","layout":"Map OSC addresses to channels. Use the frame identifier and completeness metadata before combining channel values."}
     },
     {
       "name": "viconOscUdpDevice",
       "source": "../../../../health-codec-node/src/integrations/vicon/device.mjs",
       "import": "health-codec-node/vicon",
       "example": {"args": ["options"], "start": "{}"},
-      "usage": {"inputs":{"options":"{ udp, profile, source }"},"streams":"selected","api":["connection","stats","udp"],"connection":["read","write","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"options":"{ udp, profile, source }"},"streams":"selected","api":["connection","stats","udp"],"connection":["read","write","stats","close"],"reads":"selected","delivery":"Network feed","layout":"Map OSC addresses to channels. Use the frame identifier and completeness metadata before combining channel values."}
     }
   ]
 }

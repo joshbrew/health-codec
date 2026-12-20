@@ -54,14 +54,14 @@
       "source": "device.ts",
       "import": "health-codec/local/home-assistant",
       "example": {"args": ["bindings", "input"], "start": "setup", "inputType": "HomeAssistantSetup"},
-      "usage": {"inputs":{"input":"HomeAssistantDeviceOptions { targetUserId, connectionId, url }"},"streams":"selected","api":["connection","bufferStats"],"connection":["snapshot","entity","currentUser","getConfig","getStates","getServices","ping","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"HomeAssistantDeviceOptions { targetUserId, connectionId, url }"},"streams":"selected","api":["connection","bufferStats"],"connection":["snapshot","entity","currentUser","getConfig","getStates","getServices","ping","close"],"reads":"selected","delivery":"Live state feed","layout":"Map entity IDs to metrics. Preserve entityId, state, status and unit. Treat unavailable or unknown states as missing data."}
     },
     {
       "name": "homeAssistantRestDevice",
       "source": "rest-device.ts",
       "import": "health-codec/local/home-assistant/rest",
       "example": {"args": ["bindings", "input"], "start": "setup", "inputType": "HomeAssistantRestSetup"},
-      "usage": {"inputs":{"input":"HomeAssistantRestDeviceOptions { targetUserId, connectionId, url }"},"api":["connection"],"connection":["close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"HomeAssistantRestDeviceOptions { targetUserId, connectionId, url }"},"api":["connection"],"connection":["close"],"reads":"selected","delivery":"Host query","layout":"Map entity IDs to metrics. Preserve entityId, state, status and unit. Treat unavailable or unknown states as missing data."}
     }
   ]
 }

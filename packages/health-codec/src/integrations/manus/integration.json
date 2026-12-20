@@ -81,7 +81,7 @@
       "import": "health-codec/local/manus",
       "source": "device.ts",
       "example": {"args": ["options"], "start": "setup", "fields": ["gloves"], "inputType": "ManusSelection", "read": "getProfile()"},
-      "usage": {"inputs":{"options":"ManusDeviceOptions { host, expectedSdkVersion }"},"reads":["getProfile()","getDevices()","getActivity()"],"streams":["activity"],"commands":["output(input)","stop(input)","outputStatus"],"api":["connection","readNative","stats"]}
+      "usage": {"inputs":{"options":"ManusDeviceOptions { host, expectedSdkVersion }"},"reads":["getProfile()","getDevices()","getActivity()"],"streams":["activity"],"commands":["output(input)","stop(input)","outputStatus"],"api":["connection","readNative","stats"],"payloads":{"activity":["stream","sequence","receivedMonotonicNs","gloves"]},"delivery":"App-supplied data"}
     }
   ]
 }

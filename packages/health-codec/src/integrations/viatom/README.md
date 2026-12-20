@@ -23,9 +23,15 @@ Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those 
 
 For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Choose a route** · Device session · Recording or file · Stored device records. Expand the other options below for their setup and examples.
+
+### Device session · `viatomDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -37,14 +43,18 @@ import { viatomDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomDevice({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -52,6 +62,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomDevice` |
 | --- | --- |
@@ -61,15 +73,106 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleIndices);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 5 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**oxygenSaturation** · Each live packet has a host receipt time. Values from the same packet share it. Keep the invalid flags in the original reading for review.
+
+~~~js
+const recording = device.record('oxygenSaturation', {
+  capacity: 4096,
+  batchSize: 5,
+  maxWaitMs: 1000,
+
+  select(data, reading) {
+    const values = data.values.filter((_, i) => !data.invalid[i]);
+    if (!values.length) return;
+
+    return {
+      clockId: 'host-receipt',
+      timestampsMs: new Float64Array(values.length).fill(reading.receivedTimeMs),
+      channels: [{ key: 'oxygenSaturation', unit: data.unit, values }],
+    };
+  },
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -78,14 +181,25 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 
 Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
-### Other ways to connect or read
+## Other ways to connect or read
 
 <details>
-<summary>viatomRecordingDevice · health-codec/local/viatom</summary>
+<summary>viatomRecordingDevice · Recording or file · health-codec/local/viatom</summary>
+
+### Recording or file · `viatomRecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -97,14 +211,18 @@ import { viatomRecordingDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomRecordingDevice({ heartRate: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -112,6 +230,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomRecordingDevice` |
 | --- | --- |
@@ -121,15 +241,115 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `bytes`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `heartRate` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('heartRate', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleIndices);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 10 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**heartRate** · Use the stored sample indices and nominal interval from the file header. Keep the gaps when excluding invalid samples.
+
+~~~js
+const { timing } = device.api.connection().metadata();
+const step = timing.kind === 'device-wall-word'
+  ? timing.intervalSeconds
+  : timing.nominalInterval
+    ? timing.nominalInterval.numerator / timing.nominalInterval.denominator
+    : null;
+if (!step) throw new Error('Missing sample interval');
+
+const recording = device.record('heartRate', {
+  capacity: 4096,
+  batchSize: 10,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const indices = data.sampleIndices?.filter((_, i) => !data.invalid[i]);
+    if (!indices?.length) return;
+    const values = data.values.filter((_, i) => !data.invalid[i]);
+
+    return {
+      clockId: 'file-elapsed',
+      timestampsMs: Float64Array.from(indices, i => i * step * 1000),
+      channels: [{ key: 'heartRate', unit: data.unit, values }],
+    };
+  },
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('heartRate')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -138,10 +358,22 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomEcgDevice · health-codec/local/viatom</summary>
+<summary>viatomEcgDevice · Device session · health-codec/local/viatom</summary>
+
+### Device session · `viatomEcgDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -153,14 +385,18 @@ import { viatomEcgDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomEcgDevice({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -168,6 +404,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomEcgDevice` |
 | --- | --- |
@@ -177,9 +415,13 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getInfo`, `getConfig`, `readFile`, `stats`, `close` |
 
+The ECG result can carry a monitor wave or an ECG wave. Check the packet variant before choosing samples or applying a scale. Keep the raw bytes.
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
@@ -192,12 +434,68 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
 Inspect the reader with `device.api.stats()` before closing the connection.
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
 </details>
 
 <details>
-<summary>viatomEcgRecordingDevice · health-codec/local/viatom</summary>
+<summary>viatomEcgRecordingDevice · Recording or file · health-codec/local/viatom</summary>
+
+### Recording or file · `viatomEcgRecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -209,14 +507,18 @@ import { viatomEcgRecordingDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomEcgRecordingDevice({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -224,6 +526,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomEcgRecordingDevice` |
 | --- | --- |
@@ -233,15 +537,112 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `metadata`, `bytes`, `readBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `sampleRateHz`, `invalid`, `unit`, `millivolts` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleRateHz);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**ecg** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+
+~~~js
+let elapsedMs = 0;
+
+const recording = device.record('ecg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const { values, unit, sampleRateHz: rate } = data;
+    if (!values?.length || !rate) return;
+
+    const startTimeMs = elapsedMs;
+    elapsedMs += values.length * 1000 / rate;
+
+    return {
+      clockId: 'nominal-elapsed',
+      startTimeMs,
+      sampleRateHz: rate,
+      channels: [{ key: 'ecg', unit, values }],
+    };
+  },
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -250,10 +651,22 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomEcgLogDevice · health-codec/local/viatom</summary>
+<summary>viatomEcgLogDevice · Stored device records · health-codec/local/viatom</summary>
+
+### Stored device records · `viatomEcgLogDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -265,14 +678,18 @@ import { viatomEcgLogDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomEcgLogDevice({ heartRate: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -280,6 +697,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomEcgLogDevice` |
 | --- | --- |
@@ -289,15 +708,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `metadata`, `bytes`, `readBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `heartRate` | `values`, `validity`, `unit`, `clockBasis`, `recordIndices` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('heartRate', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.validity);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('heartRate')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -306,10 +777,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomPc80Device · health-codec/local/viatom</summary>
+<summary>viatomPc80Device · Device session · health-codec/local/viatom</summary>
+
+### Device session · `viatomPc80Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -321,14 +802,18 @@ import { viatomPc80Device } from 'health-codec/local/viatom';
 
 const sensor = viatomPc80Device({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -336,6 +821,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomPc80Device` |
 | --- | --- |
@@ -345,15 +832,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `unit`, `rawWords`, `documentedNominalRateHz`, `calibration` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.unit);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -362,10 +901,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomPc80RecordingDevice · health-codec/local/viatom</summary>
+<summary>viatomPc80RecordingDevice · Recording or file · health-codec/local/viatom</summary>
+
+### Recording or file · `viatomPc80RecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -377,14 +926,18 @@ import { viatomPc80RecordingDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomPc80RecordingDevice({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -392,6 +945,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomPc80RecordingDevice` |
 | --- | --- |
@@ -401,15 +956,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `metadata`, `bytes`, `section`, `readBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `unit`, `clockBasis`, `rawWords`, `millivolts` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.unit);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -418,10 +1025,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomCheckmeLeLogDevice · health-codec/local/viatom</summary>
+<summary>viatomCheckmeLeLogDevice · Stored device records · health-codec/local/viatom</summary>
+
+### Stored device records · `viatomCheckmeLeLogDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -433,14 +1051,18 @@ import { viatomCheckmeLeLogDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomCheckmeLeLogDevice({ events: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEvents();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.events);
   } else {
     console.error(result.status);
   }
@@ -448,6 +1070,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomCheckmeLeLogDevice` |
 | --- | --- |
@@ -457,15 +1081,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `events` | `data`, `done`, `standard` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('events', (data) => {
-  console.log(data);
+  console.log(data?.data, data?.done);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('events')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+Select `'events'` to receive the driver’s event data when enabled. `onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -474,10 +1150,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomCheckmeLeRecordingDevice · health-codec/local/viatom</summary>
+<summary>viatomCheckmeLeRecordingDevice · Recording or file · health-codec/local/viatom</summary>
+
+### Recording or file · `viatomCheckmeLeRecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -489,14 +1175,18 @@ import { viatomCheckmeLeRecordingDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomCheckmeLeRecordingDevice({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -504,6 +1194,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomCheckmeLeRecordingDevice` |
 | --- | --- |
@@ -513,15 +1205,112 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `sampleRateHz`, `unit`, `clockBasis`, `millivolts` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleRateHz);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**ecg** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+
+~~~js
+let elapsedMs = 0;
+
+const recording = device.record('ecg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const { values, unit, sampleRateHz: rate } = data;
+    if (!values?.length || !rate) return;
+
+    const startTimeMs = elapsedMs;
+    elapsedMs += values.length * 1000 / rate;
+
+    return {
+      clockId: 'nominal-elapsed',
+      startTimeMs,
+      sampleRateHz: rate,
+      channels: [{ key: 'ecg', unit, values }],
+    };
+  },
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -530,10 +1319,22 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomCheckmePodDevice · health-codec/local/viatom</summary>
+<summary>viatomCheckmePodDevice · Device session · health-codec/local/viatom</summary>
+
+### Device session · `viatomCheckmePodDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -545,14 +1346,18 @@ import { viatomCheckmePodDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomCheckmePodDevice({ heartRate: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -560,6 +1365,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomCheckmePodDevice` |
 | --- | --- |
@@ -569,15 +1376,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `getInfo`, `metadata`, `read`, `readLog`, `close`, `stats`, `readFile`, `syncTime` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `heartRate` | `values`, `invalid`, `unit`, `clockBasis`, `probeState` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('heartRate', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.invalid);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('heartRate')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -586,10 +1445,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomCheckmePodLogDevice · health-codec/local/viatom</summary>
+<summary>viatomCheckmePodLogDevice · Stored device records · health-codec/local/viatom</summary>
+
+### Stored device records · `viatomCheckmePodLogDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -601,14 +1470,18 @@ import { viatomCheckmePodLogDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomCheckmePodLogDevice({ heartRate: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -616,6 +1489,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomCheckmePodLogDevice` |
 | --- | --- |
@@ -625,15 +1500,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `heartRate` | `values`, `invalid`, `unit`, `clockBasis`, `recordIndices` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('heartRate', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.invalid);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('heartRate')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -642,10 +1569,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomCheckmeMonitorDevice · health-codec/local/viatom</summary>
+<summary>viatomCheckmeMonitorDevice · Device session · health-codec/local/viatom</summary>
+
+### Device session · `viatomCheckmeMonitorDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -657,14 +1594,18 @@ import { viatomCheckmeMonitorDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomCheckmeMonitorDevice({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -672,6 +1613,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomCheckmeMonitorDevice` |
 | --- | --- |
@@ -681,15 +1624,112 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `requestStream`, `metadata`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `sampleRateHz`, `unit`, `clockBasis`, `millivolts` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleRateHz);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**ecg** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+
+~~~js
+let elapsedMs = 0;
+
+const recording = device.record('ecg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const { values, unit, sampleRateHz: rate } = data;
+    if (!values?.length || !rate) return;
+
+    const startTimeMs = elapsedMs;
+    elapsedMs += values.length * 1000 / rate;
+
+    return {
+      clockId: 'nominal-elapsed',
+      startTimeMs,
+      sampleRateHz: rate,
+      channels: [{ key: 'ecg', unit, values }],
+    };
+  },
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -698,10 +1738,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomCheckmeProLogDevice · health-codec/local/viatom</summary>
+<summary>viatomCheckmeProLogDevice · Stored device records · health-codec/local/viatom</summary>
+
+### Stored device records · `viatomCheckmeProLogDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -713,14 +1764,18 @@ import { viatomCheckmeProLogDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomCheckmeProLogDevice({ sleep: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getSleep();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.sleep);
   } else {
     console.error(result.status);
   }
@@ -728,6 +1783,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomCheckmeProLogDevice` |
 | --- | --- |
@@ -737,15 +1794,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `sleep` | `validity`, `clockBasis`, `records`, `metric`, `recordIndices` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('sleep', (data) => {
-  console.log(data);
+  console.log(data?.validity, data?.clockBasis);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('sleep')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('sleep', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -754,10 +1863,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomCheckmeProLiveDevice · health-codec/local/viatom</summary>
+<summary>viatomCheckmeProLiveDevice · Device session · health-codec/local/viatom</summary>
+
+### Device session · `viatomCheckmeProLiveDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -769,14 +1888,18 @@ import { viatomCheckmeProLiveDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomCheckmeProLiveDevice({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -784,6 +1907,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomCheckmeProLiveDevice` |
 | --- | --- |
@@ -793,15 +1918,112 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `metadata`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `sampleRateHz`, `unit`, `clockBasis`, `millivolts` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleRateHz);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**ecg** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+
+~~~js
+let elapsedMs = 0;
+
+const recording = device.record('ecg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const { values, unit, sampleRateHz: rate } = data;
+    if (!values?.length || !rate) return;
+
+    const startTimeMs = elapsedMs;
+    elapsedMs += values.length * 1000 / rate;
+
+    return {
+      clockId: 'nominal-elapsed',
+      startTimeMs,
+      sampleRateHz: rate,
+      channels: [{ key: 'ecg', unit, values }],
+    };
+  },
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -810,10 +2032,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomCheckmeProRecordingDevice · health-codec/local/viatom</summary>
+<summary>viatomCheckmeProRecordingDevice · Recording or file · health-codec/local/viatom</summary>
+
+### Recording or file · `viatomCheckmeProRecordingDevice`
+
+#### Setup
 
 Supply `selected`, `input` when creating the driver. See the [driver guide](../../../docs/home-health/viatom/VIATOM.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
 
@@ -825,7 +2058,11 @@ import { viatomCheckmeProRecordingDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomCheckmeProRecordingDevice(selected, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
@@ -845,6 +2082,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `viatomCheckmeProRecordingDevice` |
 | --- | --- |
 | Available readings | Choose from `device.capabilities().read` after setup |
@@ -852,33 +2091,116 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
 
+Choose the recording type first. Use the file metadata to distinguish measurement samples from summaries and sleep records. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+#### Inspect the active mapping
+
+Use the returned names when choosing a metric. This prints the available operations and the fields in one successful response.
+
+~~~js
+console.log(device.capabilities());
+const item = await device.read(metric, request);
+if (item.status !== 'ok') throw item;
+const value = Object.values(item.data)[0];
+console.log(value && typeof value === 'object' ? Object.keys(value) : value);
+~~~
+
+#### Subscribe to readings
+
+Choose `metric` from the active stream list. Use the driver’s query as `request`, or `undefined` if none is required. The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 if (!device.capabilities().stream.includes(metric)) {
-  throw new Error('Choose a stream enabled in this configuration');
+  throw new Error('Select an enabled stream');
 }
 
 let count = 0;
-for await (const reading of device.stream(metric, request)) {
-  if (reading.status !== 'ok') {
-    console.error(reading.status);
-    break;
-  }
+const live = device.subscribe(
+  metric,
+  (data) => {
+    console.log(data);
+    return ++count < 10;
+  },
+  request,
+);
 
-  console.log(reading.data);
-  if (++count === 10) break;
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
 }
+
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream(metric, request)) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+Check `device.capabilities().stream.includes('events')` before selecting a device event feed. `onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+let count = 0;
+const live = device.subscribe(metric, {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+}, request);
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
 ~~~
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomCheckmeProSleepDevice · health-codec/local/viatom</summary>
+<summary>viatomCheckmeProSleepDevice · Recording or file · health-codec/local/viatom</summary>
+
+### Recording or file · `viatomCheckmeProSleepDevice`
+
+#### Setup
 
 Supply `selected`, `input` when creating the driver. See the [driver guide](../../../docs/home-health/viatom/VIATOM.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
 
@@ -890,7 +2212,11 @@ import { viatomCheckmeProSleepDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomCheckmeProSleepDevice(selected, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
@@ -910,6 +2236,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `viatomCheckmeProSleepDevice` |
 | --- | --- |
 | Available readings | Choose from `device.capabilities().read` after setup |
@@ -917,33 +2245,116 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `close` |
 
+Choose the recording type first. Use the file metadata to distinguish measurement samples from summaries and sleep records. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+#### Inspect the active mapping
+
+Use the returned names when choosing a metric. This prints the available operations and the fields in one successful response.
+
+~~~js
+console.log(device.capabilities());
+const item = await device.read(metric, request);
+if (item.status !== 'ok') throw item;
+const value = Object.values(item.data)[0];
+console.log(value && typeof value === 'object' ? Object.keys(value) : value);
+~~~
+
+#### Subscribe to readings
+
+Choose `metric` from the active stream list. Use the driver’s query as `request`, or `undefined` if none is required. The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 if (!device.capabilities().stream.includes(metric)) {
-  throw new Error('Choose a stream enabled in this configuration');
+  throw new Error('Select an enabled stream');
 }
 
 let count = 0;
-for await (const reading of device.stream(metric, request)) {
-  if (reading.status !== 'ok') {
-    console.error(reading.status);
-    break;
-  }
+const live = device.subscribe(
+  metric,
+  (data) => {
+    console.log(data);
+    return ++count < 10;
+  },
+  request,
+);
 
-  console.log(reading.data);
-  if (++count === 10) break;
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
 }
+
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream(metric, request)) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+Check `device.capabilities().stream.includes('events')` before selecting a device event feed. `onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+let count = 0;
+const live = device.subscribe(metric, {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+}, request);
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
 ~~~
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomBp2Device · health-codec/local/viatom</summary>
+<summary>viatomBp2Device · Device session · health-codec/local/viatom</summary>
+
+### Device session · `viatomBp2Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -955,14 +2366,18 @@ import { viatomBp2Device } from 'health-codec/local/viatom';
 
 const sensor = viatomBp2Device({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -970,6 +2385,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomBp2Device` |
 | --- | --- |
@@ -979,15 +2396,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getStatus`, `getInfo`, `getConfig`, `listFiles`, `readFile`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `unit`, `sampleCount`, `sdkZeroMarker`, `documentedSampleRateHz` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.unit);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -996,10 +2465,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomBp2RecordingDevice · health-codec/local/viatom</summary>
+<summary>viatomBp2RecordingDevice · Recording or file · health-codec/local/viatom</summary>
+
+### Recording or file · `viatomBp2RecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1011,14 +2490,18 @@ import { viatomBp2RecordingDevice } from 'health-codec/local/viatom';
 
 const sensor = viatomBp2RecordingDevice({ heartRate: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -1026,6 +2509,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomBp2RecordingDevice` |
 | --- | --- |
@@ -1035,15 +2520,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `heartRate` | `values`, `sampleRateHz`, `validity`, `unit`, `clockBasis` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('heartRate', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleRateHz);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('heartRate')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1052,10 +2589,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomBp2wDevice · health-codec/local/viatom/bp2w</summary>
+<summary>viatomBp2wDevice · Device session · health-codec/local/viatom/bp2w</summary>
+
+### Device session · `viatomBp2wDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1067,14 +2615,18 @@ import { viatomBp2wDevice } from 'health-codec/local/viatom/bp2w';
 
 const sensor = viatomBp2wDevice({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -1082,6 +2634,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomBp2wDevice` |
 | --- | --- |
@@ -1091,15 +2645,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `read`, `getStatus`, `getConfig`, `readFile`, `close`, `stats`, `listFiles` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `unit`, `sampleCount`, `sdkZeroMarker`, `documentedSampleRateHz` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.unit);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1108,10 +2714,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomBp2wRecordingDevice · health-codec/local/viatom/bp2w</summary>
+<summary>viatomBp2wRecordingDevice · Recording or file · health-codec/local/viatom/bp2w</summary>
+
+### Recording or file · `viatomBp2wRecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1123,14 +2739,18 @@ import { viatomBp2wRecordingDevice } from 'health-codec/local/viatom/bp2w';
 
 const sensor = viatomBp2wRecordingDevice({ heartRate: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -1138,6 +2758,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomBp2wRecordingDevice` |
 | --- | --- |
@@ -1147,15 +2769,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `metadata`, `close`, `bytes`, `readBlock`, `readHeartRateBlock` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `heartRate` | `values`, `sampleRateHz`, `validity`, `unit`, `clockBasis` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('heartRate', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleRateHz);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('heartRate')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1164,10 +2838,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomLpBp2wDevice · health-codec/local/viatom/lpbp2w</summary>
+<summary>viatomLpBp2wDevice · Device session · health-codec/local/viatom/lpbp2w</summary>
+
+### Device session · `viatomLpBp2wDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1179,14 +2864,18 @@ import { viatomLpBp2wDevice } from 'health-codec/local/viatom/lpbp2w';
 
 const sensor = viatomLpBp2wDevice({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -1194,6 +2883,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomLpBp2wDevice` |
 | --- | --- |
@@ -1203,15 +2894,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `read`, `getStatus`, `getConfig`, `readIndex`, `readFile`, `close`, `stats` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `unit`, `sampleCount`, `sdkZeroMarker`, `documentedSampleRateHz` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.unit);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1220,10 +2963,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomLpBp2wIndexDevice · health-codec/local/viatom/lpbp2w</summary>
+<summary>viatomLpBp2wIndexDevice · Stored device records · health-codec/local/viatom/lpbp2w</summary>
+
+### Stored device records · `viatomLpBp2wIndexDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1235,14 +2988,18 @@ import { viatomLpBp2wIndexDevice } from 'health-codec/local/viatom/lpbp2w';
 
 const sensor = viatomLpBp2wIndexDevice({ heartRate: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -1250,6 +3007,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomLpBp2wIndexDevice` |
 | --- | --- |
@@ -1259,15 +3018,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `profile`, `readBlock`, `index`, `acquisition`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `heartRate` | `values`, `validity`, `unit`, `clockBasis`, `origin` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('heartRate', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.validity);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('heartRate')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1276,10 +3087,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomLpBp2wRecordingDevice · health-codec/local/viatom/lpbp2w</summary>
+<summary>viatomLpBp2wRecordingDevice · Recording or file · health-codec/local/viatom/lpbp2w</summary>
+
+### Recording or file · `viatomLpBp2wRecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1293,14 +3114,18 @@ import {
 
 const sensor = viatomLpBp2wRecordingDevice({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -1308,6 +3133,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomLpBp2wRecordingDevice` |
 | --- | --- |
@@ -1317,15 +3144,112 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `sampleRateHz`, `validity`, `unit`, `clockBasis` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleRateHz);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**ecg** · This example uses nominal elapsed time from the first retained sample. It assumes a continuous recording. Keep the full packets to check gaps and validity flags before using the time axis.
+
+~~~js
+let elapsedMs = 0;
+
+const recording = device.record('ecg', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const { values, unit, sampleRateHz: rate } = data;
+    if (!values?.length || !rate) return;
+
+    const startTimeMs = elapsedMs;
+    elapsedMs += values.length * 1000 / rate;
+
+    return {
+      clockId: 'nominal-elapsed',
+      startTimeMs,
+      sampleRateHz: rate,
+      channels: [{ key: 'ecg', unit, values }],
+    };
+  },
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1334,10 +3258,22 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomAirBpDevice · health-codec/local/viatom/airbp</summary>
+<summary>viatomAirBpDevice · Device session · health-codec/local/viatom/airbp</summary>
+
+### Device session · `viatomAirBpDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1349,14 +3285,18 @@ import { viatomAirBpDevice } from 'health-codec/local/viatom/airbp';
 
 const sensor = viatomAirBpDevice({ pressure: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getPressure();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.pressure);
   } else {
     console.error(result.status);
   }
@@ -1364,6 +3304,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomAirBpDevice` |
 | --- | --- |
@@ -1373,15 +3315,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBattery`, `getConfig`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `pressure` | `unit`, `kind`, `pressureRaw`, `valueMmHg`, `sdkPressureMmHg` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('pressure', (data) => {
-  console.log(data);
+  console.log(data?.unit, data?.kind);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('pressure')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('pressure', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1390,10 +3384,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomBp3Device · health-codec/local/viatom/bp3</summary>
+<summary>viatomBp3Device · Device session · health-codec/local/viatom/bp3</summary>
+
+### Device session · `viatomBp3Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1405,14 +3409,18 @@ import { viatomBp3Device } from 'health-codec/local/viatom/bp3';
 
 const sensor = viatomBp3Device({ pressure: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getPressure();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.pressure);
   } else {
     console.error(result.status);
   }
@@ -1420,6 +3428,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomBp3Device` |
 | --- | --- |
@@ -1429,15 +3439,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `read`, `getStatus`, `getConfig`, `getBattery`, `readIndex`, `readFile`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `pressure` | `pressureRaw`, `sdkPressure`, `pressureUnit`, `phase` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('pressure', (data) => {
-  console.log(data);
+  console.log(data?.pressureRaw, data?.sdkPressure);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('pressure')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('pressure', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1446,10 +3508,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomBp3IndexDevice · health-codec/local/viatom/bp3</summary>
+<summary>viatomBp3IndexDevice · Stored device records · health-codec/local/viatom/bp3</summary>
+
+### Stored device records · `viatomBp3IndexDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1461,14 +3533,18 @@ import { viatomBp3IndexDevice } from 'health-codec/local/viatom/bp3';
 
 const sensor = viatomBp3IndexDevice({ heartRate: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -1476,6 +3552,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomBp3IndexDevice` |
 | --- | --- |
@@ -1485,15 +3563,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `profile`, `readBlock`, `index`, `acquisition`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `heartRate` | `values`, `validity`, `unit`, `clockBasis`, `origin` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('heartRate', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.validity);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('heartRate')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1502,10 +3632,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomBp3RecordingDevice · health-codec/local/viatom/bp3</summary>
+<summary>viatomBp3RecordingDevice · Recording or file · health-codec/local/viatom/bp3</summary>
+
+### Recording or file · `viatomBp3RecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1517,14 +3657,18 @@ import { viatomBp3RecordingDevice } from 'health-codec/local/viatom/bp3';
 
 const sensor = viatomBp3RecordingDevice({ profile: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -1532,6 +3676,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomBp3RecordingDevice` |
 | --- | --- |
@@ -1541,15 +3687,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `metadata`, `bytes`, `readBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `profile` | `sampleRateHz`, `clockBasis`, `samples`, `header`, `kind` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('profile', (data) => {
-  console.log(data);
+  console.log(data?.sampleRateHz, data?.clockBasis);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('profile')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1558,10 +3756,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomBpm188Device · health-codec/local/viatom/bpm188</summary>
+<summary>viatomBpm188Device · Device session · health-codec/local/viatom/bpm188</summary>
+
+### Device session · `viatomBpm188Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1573,14 +3782,18 @@ import { viatomBpm188Device } from 'health-codec/local/viatom/bpm188';
 
 const sensor = viatomBpm188Device({ pressure: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getPressure();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.pressure);
   } else {
     console.error(result.status);
   }
@@ -1588,6 +3801,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomBpm188Device` |
 | --- | --- |
@@ -1597,15 +3812,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getState`, `readHistory`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `pressure` | `unit`, `kind`, `pressureRaw` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('pressure', (data) => {
-  console.log(data);
+  console.log(data?.unit, data?.kind);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('pressure')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('pressure', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1614,10 +3881,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomBpm188HistoryDevice · health-codec/local/viatom/bpm188</summary>
+<summary>viatomBpm188HistoryDevice · Recording or file · health-codec/local/viatom/bpm188</summary>
+
+### Recording or file · `viatomBpm188HistoryDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1631,14 +3908,18 @@ import {
 
 const sensor = viatomBpm188HistoryDevice({ bloodPressure: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getBloodPressure();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.bloodPressure);
   } else {
     console.error(result.status);
   }
@@ -1646,6 +3927,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomBpm188HistoryDevice` |
 | --- | --- |
@@ -1655,15 +3938,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `profile`, `readBlock`, `history`, `acquisition`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `bloodPressure` | `records` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('bloodPressure', (data) => {
-  console.log(data);
+  console.log(data?.records);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('bloodPressure')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('bloodPressure', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1672,10 +4007,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomPc60Device · health-codec/local/viatom/pc60</summary>
+<summary>viatomPc60Device · Device session · health-codec/local/viatom/pc60</summary>
+
+### Device session · `viatomPc60Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1687,14 +4033,18 @@ import { viatomPc60Device } from 'health-codec/local/viatom/pc60';
 
 const sensor = viatomPc60Device({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -1702,6 +4052,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomPc60Device` |
 | --- | --- |
@@ -1711,15 +4063,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.invalid);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1728,10 +4132,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomPc66Device · health-codec/local/viatom/pc66</summary>
+<summary>viatomPc66Device · Device session · health-codec/local/viatom/pc66</summary>
+
+### Device session · `viatomPc66Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1743,14 +4157,18 @@ import { viatomPc66Device } from 'health-codec/local/viatom/pc66';
 
 const sensor = viatomPc66Device({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -1758,6 +4176,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomPc66Device` |
 | --- | --- |
@@ -1767,15 +4187,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.invalid);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1784,10 +4256,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomPc68Device · health-codec/local/viatom/pc68</summary>
+<summary>viatomPc68Device · Device session · health-codec/local/viatom/pc68</summary>
+
+### Device session · `viatomPc68Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1799,14 +4281,18 @@ import { viatomPc68Device } from 'health-codec/local/viatom/pc68';
 
 const sensor = viatomPc68Device({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -1814,6 +4300,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomPc68Device` |
 | --- | --- |
@@ -1823,15 +4311,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getSerial`, `getConfig`, `getTime`, `setStreaming`, `heartbeat`, `listFiles`, `readFile`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.invalid);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1840,10 +4380,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomPc68RecordingDevice · health-codec/local/viatom/pc68</summary>
+<summary>viatomPc68RecordingDevice · Recording or file · health-codec/local/viatom/pc68</summary>
+
+### Recording or file · `viatomPc68RecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1855,14 +4405,18 @@ import { viatomPc68RecordingDevice } from 'health-codec/local/viatom/pc68';
 
 const sensor = viatomPc68RecordingDevice({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -1870,6 +4424,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomPc68RecordingDevice` |
 | --- | --- |
@@ -1879,15 +4435,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `profile`, `readBlock`, `bytes`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `startIndex` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.validity);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1896,10 +4504,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomPfPodDevice · health-codec/local/viatom/pf-pod</summary>
+<summary>viatomPfPodDevice · Device session · health-codec/local/viatom/pf-pod</summary>
+
+### Device session · `viatomPfPodDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1911,14 +4530,18 @@ import { viatomPfPodDevice } from 'health-codec/local/viatom/pf-pod';
 
 const sensor = viatomPfPodDevice({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -1926,6 +4549,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomPfPodDevice` |
 | --- | --- |
@@ -1935,15 +4560,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.invalid);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -1952,10 +4629,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomPf10Aw1Device · health-codec/local/viatom/pf10aw1</summary>
+<summary>viatomPf10Aw1Device · Device session · health-codec/local/viatom/pf10aw1</summary>
+
+### Device session · `viatomPf10Aw1Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -1967,14 +4654,18 @@ import { viatomPf10Aw1Device } from 'health-codec/local/viatom/pf10aw1';
 
 const sensor = viatomPf10Aw1Device({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -1982,6 +4673,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomPf10Aw1Device` |
 | --- | --- |
@@ -1991,15 +4684,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBattery`, `getConfig`, `listFiles`, `readFile`, `setStreaming`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `sampleRateHz`, `validity`, `unit`, `clockBasis` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleRateHz);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2008,10 +4753,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomPf10Aw1RecordingDevice · health-codec/local/viatom/pf10aw1</summary>
+<summary>viatomPf10Aw1RecordingDevice · Recording or file · health-codec/local/viatom/pf10aw1</summary>
+
+### Recording or file · `viatomPf10Aw1RecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2028,14 +4783,18 @@ const sensor = viatomPf10Aw1RecordingDevice(
   input,
 );
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2043,6 +4802,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomPf10Aw1RecordingDevice` |
 | --- | --- |
@@ -2052,15 +4813,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `profile`, `readBlock`, `bytes`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `startIndex` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.validity);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2069,10 +4882,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomOxySmartDevice · health-codec/local/viatom/oxysmart</summary>
+<summary>viatomOxySmartDevice · Device session · health-codec/local/viatom/oxysmart</summary>
+
+### Device session · `viatomOxySmartDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2084,14 +4908,18 @@ import { viatomOxySmartDevice } from 'health-codec/local/viatom/oxysmart';
 
 const sensor = viatomOxySmartDevice({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2099,6 +4927,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomOxySmartDevice` |
 | --- | --- |
@@ -2108,15 +4938,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBranch`, `getSerial`, `setStreaming`, `heartbeat`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.invalid);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2125,10 +5007,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomSp20Device · health-codec/local/viatom/sp20</summary>
+<summary>viatomSp20Device · Device session · health-codec/local/viatom/sp20</summary>
+
+### Device session · `viatomSp20Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2140,14 +5032,18 @@ import { viatomSp20Device } from 'health-codec/local/viatom/sp20';
 
 const sensor = viatomSp20Device({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2155,6 +5051,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomSp20Device` |
 | --- | --- |
@@ -2164,15 +5062,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getSerial`, `getBattery`, `getConfig`, `setStreaming`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.invalid);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2181,10 +5131,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomOxyModelDevice · health-codec/local/viatom/oxy-models</summary>
+<summary>viatomOxyModelDevice · Device session · health-codec/local/viatom/oxy-models</summary>
+
+### Device session · `viatomOxyModelDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2196,14 +5156,18 @@ import { viatomOxyModelDevice } from 'health-codec/local/viatom/oxy-models';
 
 const sensor = viatomOxyModelDevice({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2211,6 +5175,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomOxyModelDevice` |
 | --- | --- |
@@ -2220,15 +5186,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleIndices);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2237,10 +5255,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomS3Device · health-codec/local/viatom/oxy-s3</summary>
+<summary>viatomS3Device · Device session · health-codec/local/viatom/oxy-s3</summary>
+
+### Device session · `viatomS3Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2252,14 +5280,18 @@ import { viatomS3Device } from 'health-codec/local/viatom/oxy-s3';
 
 const sensor = viatomS3Device({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2267,6 +5299,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomS3Device` |
 | --- | --- |
@@ -2276,15 +5310,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.validity);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2293,10 +5379,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomS2Device · health-codec/local/viatom/oxy-s2</summary>
+<summary>viatomS2Device · Device session · health-codec/local/viatom/oxy-s2</summary>
+
+### Device session · `viatomS2Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2308,14 +5404,18 @@ import { viatomS2Device } from 'health-codec/local/viatom/oxy-s2';
 
 const sensor = viatomS2Device({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2323,6 +5423,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomS2Device` |
 | --- | --- |
@@ -2332,15 +5434,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.validity);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2349,10 +5503,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomSiDevice · health-codec/local/viatom/oxy-si</summary>
+<summary>viatomSiDevice · Device session · health-codec/local/viatom/oxy-si</summary>
+
+### Device session · `viatomSiDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2364,14 +5528,18 @@ import { viatomSiDevice } from 'health-codec/local/viatom/oxy-si';
 
 const sensor = viatomSiDevice({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2379,6 +5547,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomSiDevice` |
 | --- | --- |
@@ -2388,15 +5558,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.validity);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2405,10 +5627,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomFe60Device · health-codec/local/viatom/oxy-fe60</summary>
+<summary>viatomFe60Device · Device session · health-codec/local/viatom/oxy-fe60</summary>
+
+### Device session · `viatomFe60Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2420,14 +5652,18 @@ import { viatomFe60Device } from 'health-codec/local/viatom/oxy-fe60';
 
 const sensor = viatomFe60Device({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2435,6 +5671,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomFe60Device` |
 | --- | --- |
@@ -2444,15 +5682,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleIndices);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2461,10 +5751,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomOxy2ModelDevice · health-codec/local/viatom/oxy2-models</summary>
+<summary>viatomOxy2ModelDevice · Device session · health-codec/local/viatom/oxy2-models</summary>
+
+### Device session · `viatomOxy2ModelDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2478,14 +5778,18 @@ import {
 
 const sensor = viatomOxy2ModelDevice({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2493,6 +5797,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomOxy2ModelDevice` |
 | --- | --- |
@@ -2502,15 +5808,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getInfo`, `getBattery`, `listFiles`, `readFile`, `stats`, `close`, `getRawPpg`, `getConfig` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleIndices);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2519,10 +5877,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomOxy2AutomaticDevice · health-codec/local/viatom/oxy2-models</summary>
+<summary>viatomOxy2AutomaticDevice · Device session · health-codec/local/viatom/oxy2-models</summary>
+
+### Device session · `viatomOxy2AutomaticDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2536,14 +5904,18 @@ import {
 
 const sensor = viatomOxy2AutomaticDevice({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2551,6 +5923,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomOxy2AutomaticDevice` |
 | --- | --- |
@@ -2560,15 +5934,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `setStreaming`, `read`, `close`, `stats` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.validity);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2577,10 +6003,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomOxy2EncryptedAutomaticDevice · health-codec/local/viatom/oxy2-models</summary>
+<summary>viatomOxy2EncryptedAutomaticDevice · Device session · health-codec/local/viatom/oxy2-models</summary>
+
+### Device session · `viatomOxy2EncryptedAutomaticDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2597,14 +6033,18 @@ const sensor = viatomOxy2EncryptedAutomaticDevice(
   input,
 );
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2612,6 +6052,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomOxy2EncryptedAutomaticDevice` |
 | --- | --- |
@@ -2621,15 +6063,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `stats`, `close`, `read`, `getInfo`, `setStreaming` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `validity`, `unit`, `clockBasis`, `parameters` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.validity);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2638,10 +6132,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomOxy2PpgRecordingDevice · health-codec/local/viatom/oxy2-models</summary>
+<summary>viatomOxy2PpgRecordingDevice · Recording or file · health-codec/local/viatom/oxy2-models</summary>
+
+### Recording or file · `viatomOxy2PpgRecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2655,14 +6159,18 @@ import {
 
 const sensor = viatomOxy2PpgRecordingDevice({ ppg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getPpg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ppg);
   } else {
     console.error(result.status);
   }
@@ -2670,6 +6178,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomOxy2PpgRecordingDevice` |
 | --- | --- |
@@ -2679,15 +6189,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `bytes`, `readBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ppg` | `values`, `validity`, `unit`, `clockBasis`, `sdkSignedValues` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ppg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.validity);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ppg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ppg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2696,10 +6258,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomOxyA5Device · health-codec/local/viatom/oxy-models</summary>
+<summary>viatomOxyA5Device · Device session · health-codec/local/viatom/oxy-models</summary>
+
+### Device session · `viatomOxyA5Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2711,14 +6284,18 @@ import { viatomOxyA5Device } from 'health-codec/local/viatom/oxy-models';
 
 const sensor = viatomOxyA5Device({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2726,6 +6303,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomOxyA5Device` |
 | --- | --- |
@@ -2735,15 +6314,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getConfig`, `getParameters`, `close`, `read`, `stats`, `getBattery`, `listFiles`, `getInfo`, `readFile`, `getRawPpg` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleIndices);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2752,10 +6383,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomS3RecordingDevice · health-codec/local/viatom/oxy-s3</summary>
+<summary>viatomS3RecordingDevice · Recording or file · health-codec/local/viatom/oxy-s3</summary>
+
+### Recording or file · `viatomS3RecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2767,14 +6408,18 @@ import { viatomS3RecordingDevice } from 'health-codec/local/viatom/oxy-s3';
 
 const sensor = viatomS3RecordingDevice({ sleep: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getSleep();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.sleep);
   } else {
     console.error(result.status);
   }
@@ -2782,6 +6427,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomS3RecordingDevice` |
 | --- | --- |
@@ -2791,15 +6438,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `metadata`, `bytes`, `readBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `sleep` | `samples`, `summary`, `interpretation` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('sleep', (data) => {
-  console.log(data);
+  console.log(data?.samples, data?.summary);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('sleep')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('sleep', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2808,10 +6507,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomS2RecordingDevice · health-codec/local/viatom/oxy-s2</summary>
+<summary>viatomS2RecordingDevice · Recording or file · health-codec/local/viatom/oxy-s2</summary>
+
+### Recording or file · `viatomS2RecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2823,14 +6533,18 @@ import { viatomS2RecordingDevice } from 'health-codec/local/viatom/oxy-s2';
 
 const sensor = viatomS2RecordingDevice({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2838,6 +6552,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomS2RecordingDevice` |
 | --- | --- |
@@ -2847,15 +6563,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `bytes`, `readBlock`, `acquisition`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleIndices);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2864,10 +6632,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomS2SleepRecordingDevice · health-codec/local/viatom/oxy-s2</summary>
+<summary>viatomS2SleepRecordingDevice · Recording or file · health-codec/local/viatom/oxy-s2</summary>
+
+### Recording or file · `viatomS2SleepRecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2881,14 +6660,18 @@ import {
 
 const sensor = viatomS2SleepRecordingDevice({ sleep: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getSleep();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.sleep);
   } else {
     console.error(result.status);
   }
@@ -2896,6 +6679,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomS2SleepRecordingDevice` |
 | --- | --- |
@@ -2905,15 +6690,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `metadata`, `bytes`, `readBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `sleep` | `samples`, `summary`, `interpretation` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('sleep', (data) => {
-  console.log(data);
+  console.log(data?.samples, data?.summary);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('sleep')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('sleep', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2922,10 +6759,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomSiRecordingDevice · health-codec/local/viatom/oxy-si</summary>
+<summary>viatomSiRecordingDevice · Recording or file · health-codec/local/viatom/oxy-si</summary>
+
+### Recording or file · `viatomSiRecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2937,14 +6785,18 @@ import { viatomSiRecordingDevice } from 'health-codec/local/viatom/oxy-si';
 
 const sensor = viatomSiRecordingDevice({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -2952,6 +6804,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomSiRecordingDevice` |
 | --- | --- |
@@ -2961,15 +6815,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `bytes`, `readBlock`, `acquisition`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `sampleIndices`, `invalid`, `unit`, `clockBasis` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.sampleIndices);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -2978,10 +6884,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomEcgModelDevice · health-codec/local/viatom/ecg-models</summary>
+<summary>viatomEcgModelDevice · Device session · health-codec/local/viatom/ecg-models</summary>
+
+### Device session · `viatomEcgModelDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -2993,14 +6910,18 @@ import { viatomEcgModelDevice } from 'health-codec/local/viatom/ecg-models';
 
 const sensor = viatomEcgModelDevice({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -3008,6 +6929,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomEcgModelDevice` |
 | --- | --- |
@@ -3017,9 +6940,13 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getInfo`, `getConfig`, `readFile`, `stats`, `close` |
 
+The ECG result can carry a monitor wave or an ECG wave. Check the packet variant before choosing samples or applying a scale. Keep the raw bytes.
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
@@ -3032,12 +6959,68 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
 Inspect the reader with `device.api.stats()` before closing the connection.
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
 </details>
 
 <details>
-<summary>viatomPulsebitRecordingDevice · health-codec/local/viatom/pulsebit</summary>
+<summary>viatomPulsebitRecordingDevice · Recording or file · health-codec/local/viatom/pulsebit</summary>
+
+### Recording or file · `viatomPulsebitRecordingDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3051,14 +7034,18 @@ import {
 
 const sensor = viatomPulsebitRecordingDevice({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -3066,6 +7053,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomPulsebitRecordingDevice` |
 | --- | --- |
@@ -3075,15 +7064,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `acquisition`, `read`, `metadata`, `bytes`, `readBlock`, `readHeartRateBlock`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `validity`, `unit`, `clockBasis`, `millivolts` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.validity);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3092,10 +7133,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>viatomEcnDevice · health-codec/local/viatom/ecn</summary>
+<summary>viatomEcnDevice · Device session · health-codec/local/viatom/ecn</summary>
+
+### Device session · `viatomEcnDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3107,14 +7159,18 @@ import { viatomEcnDevice } from 'health-codec/local/viatom/ecn';
 
 const sensor = viatomEcnDevice({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -3122,6 +7178,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomEcnDevice` |
 | --- | --- |
@@ -3131,15 +7189,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `getCollectData`, `getState`, `getDiagnosisResult`, `listFiles`, `readFile`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `channels`, `sampleRateHz`, `unit`, `pointsPerChannel` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.channels);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3148,10 +7258,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomEcnStreamDevice · health-codec/local/viatom/ecn</summary>
+<summary>viatomEcnStreamDevice · Device session · health-codec/local/viatom/ecn</summary>
+
+### Device session · `viatomEcnStreamDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3163,14 +7283,18 @@ import { viatomEcnStreamDevice } from 'health-codec/local/viatom/ecn';
 
 const sensor = viatomEcnStreamDevice({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -3178,6 +7302,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomEcnStreamDevice` |
 | --- | --- |
@@ -3187,15 +7313,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `startRtData`, `stopRtData`, `startCollect`, `stopCollect`, `stats`, `close`, `listFiles`, `readFile`, `getState`, `getDiagnosisResult` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `channels`, `sampleRateHz`, `unit`, `pointsPerChannel` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.channels);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3204,10 +7382,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomAoj20aDevice · health-codec/local/viatom/aoj20a</summary>
+<summary>viatomAoj20aDevice · Device session · health-codec/local/viatom/aoj20a</summary>
+
+### Device session · `viatomAoj20aDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3219,14 +7407,18 @@ import { viatomAoj20aDevice } from 'health-codec/local/viatom/aoj20a';
 
 const sensor = viatomAoj20aDevice({ temperature: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getTemperature();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.temperature);
   } else {
     console.error(result.status);
   }
@@ -3234,6 +7426,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomAoj20aDevice` |
 | --- | --- |
@@ -3243,15 +7437,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `read`, `requestTemperature`, `readHistory`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `temperature` | `kind` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('temperature', (data) => {
-  console.log(data);
+  console.log(data?.kind);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('temperature')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('temperature', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3260,10 +7506,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomAp20Device · health-codec/local/viatom/ap20</summary>
+<summary>viatomAp20Device · Device session · health-codec/local/viatom/ap20</summary>
+
+### Device session · `viatomAp20Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3275,14 +7531,18 @@ import { viatomAp20Device } from 'health-codec/local/viatom/ap20';
 
 const sensor = viatomAp20Device({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -3290,6 +7550,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomAp20Device` |
 | --- | --- |
@@ -3299,15 +7561,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getSerial`, `getBattery`, `getConfig`, `setStreaming`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.invalid);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3316,10 +7630,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomBiolandDevice · health-codec/local/viatom/bioland</summary>
+<summary>viatomBiolandDevice · Device session · health-codec/local/viatom/bioland</summary>
+
+### Device session · `viatomBiolandDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3331,14 +7655,18 @@ import { viatomBiolandDevice } from 'health-codec/local/viatom/bioland';
 
 const sensor = viatomBiolandDevice({ glucose: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getGlucose();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.glucose);
   } else {
     console.error(result.status);
   }
@@ -3346,6 +7674,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomBiolandDevice` |
 | --- | --- |
@@ -3355,15 +7685,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getGlucose`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `glucose` | `kind` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('glucose', (data) => {
-  console.log(data);
+  console.log(data?.kind);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('glucose')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('glucose', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3372,10 +7754,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomPc100Device · health-codec/local/viatom/pc100</summary>
+<summary>viatomPc100Device · Device session · health-codec/local/viatom/pc100</summary>
+
+### Device session · `viatomPc100Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3387,14 +7779,18 @@ import { viatomPc100Device } from 'health-codec/local/viatom/pc100';
 
 const sensor = viatomPc100Device({ bloodPressure: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getBloodPressure();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.bloodPressure);
   } else {
     console.error(result.status);
   }
@@ -3402,6 +7798,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomPc100Device` |
 | --- | --- |
@@ -3411,15 +7809,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBpUnit`, `startBloodPressure`, `stopBloodPressure`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `bloodPressure` | `kind`, `flagsRaw`, `extensions` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('bloodPressure', (data) => {
-  console.log(data);
+  console.log(data?.kind, data?.flagsRaw);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('bloodPressure')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('bloodPressure', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3428,10 +7878,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomPc300Device · health-codec/local/viatom/pc300</summary>
+<summary>viatomPc300Device · Device session · health-codec/local/viatom/pc300</summary>
+
+### Device session · `viatomPc300Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3443,14 +7903,18 @@ import { viatomPc300Device } from 'health-codec/local/viatom/pc300';
 
 const sensor = viatomPc300Device({ ecg: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEcg();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.ecg);
   } else {
     console.error(result.status);
   }
@@ -3458,6 +7922,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomPc300Device` |
 | --- | --- |
@@ -3467,15 +7933,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `getInfo`, `getBpMode`, `setBpMode`, `getTempMode`, `setTempMode`, `getGlucometerType`, `getEcgStatus`, `startEcg`, `stopEcg`, `startBloodPressure`, `stopBloodPressure`, `setEcgDigit`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `ecg` | `values`, `unit`, `clockBasis`, `kind`, `startIndex` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('ecg', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.unit);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('ecg')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('ecg', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3484,10 +8002,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomPoctorDevice · health-codec/local/viatom/poctor</summary>
+<summary>viatomPoctorDevice · Device session · health-codec/local/viatom/poctor</summary>
+
+### Device session · `viatomPoctorDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3499,14 +8027,18 @@ import { viatomPoctorDevice } from 'health-codec/local/viatom/poctor';
 
 const sensor = viatomPoctorDevice({ glucose: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getGlucose();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.glucose);
   } else {
     console.error(result.status);
   }
@@ -3514,6 +8046,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomPoctorDevice` |
 | --- | --- |
@@ -3523,15 +8057,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `glucose` | `unit`, `kind`, `text`, `fields`, `layout` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('glucose', (data) => {
-  console.log(data);
+  console.log(data?.unit, data?.kind);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('glucose')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('glucose', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3540,10 +8126,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomAd5Device · health-codec/local/viatom/ad5</summary>
+<summary>viatomAd5Device · Device session · health-codec/local/viatom/ad5</summary>
+
+### Device session · `viatomAd5Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3555,14 +8151,18 @@ import { viatomAd5Device } from 'health-codec/local/viatom/ad5';
 
 const sensor = viatomAd5Device({ heartRate: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -3570,6 +8170,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomAd5Device` |
 | --- | --- |
@@ -3579,15 +8181,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `startRealtime`, `stopRealtime`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `heartRate` | `values`, `channels`, `unit`, `clockBasis`, `parameters` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('heartRate', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.channels);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('heartRate')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3596,10 +8250,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomMd1000Device · health-codec/local/viatom/md1000</summary>
+<summary>viatomMd1000Device · Device session · health-codec/local/viatom/md1000</summary>
+
+### Device session · `viatomMd1000Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3611,14 +8275,18 @@ import { viatomMd1000Device } from 'health-codec/local/viatom/md1000';
 
 const sensor = viatomMd1000Device({ heartRate: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -3626,6 +8294,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomMd1000Device` |
 | --- | --- |
@@ -3635,15 +8305,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `startRealtime`, `stopRealtime`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `heartRate` | `values`, `channels`, `unit`, `clockBasis`, `parameters` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('heartRate', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.channels);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('heartRate')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3652,10 +8374,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomFhr666Device · health-codec/local/viatom/fhr666</summary>
+<summary>viatomFhr666Device · Device session · health-codec/local/viatom/fhr666</summary>
+
+### Device session · `viatomFhr666Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3667,14 +8399,18 @@ import { viatomFhr666Device } from 'health-codec/local/viatom/fhr666';
 
 const sensor = viatomFhr666Device({ heartRate: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -3682,6 +8418,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomFhr666Device` |
 | --- | --- |
@@ -3691,15 +8429,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `heartRate` | `values`, `unit`, `clockBasis`, `parameters`, `documentedNominalRateHz` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('heartRate', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.unit);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('heartRate')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3708,10 +8498,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomVcominDevice · health-codec/local/viatom/vcomin</summary>
+<summary>viatomVcominDevice · Device session · health-codec/local/viatom/vcomin</summary>
+
+### Device session · `viatomVcominDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3723,14 +8523,18 @@ import { viatomVcominDevice } from 'health-codec/local/viatom/vcomin';
 
 const sensor = viatomVcominDevice({ heartRate: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -3738,6 +8542,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomVcominDevice` |
 | --- | --- |
@@ -3747,15 +8553,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `heartRate` | `values`, `unit`, `clockBasis`, `sourceField`, `parameters` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('heartRate', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.unit);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('heartRate')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3764,10 +8622,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomVtm20fDevice · health-codec/local/viatom/vtm20f</summary>
+<summary>viatomVtm20fDevice · Device session · health-codec/local/viatom/vtm20f</summary>
+
+### Device session · `viatomVtm20fDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3779,14 +8647,18 @@ import { viatomVtm20fDevice } from 'health-codec/local/viatom/vtm20f';
 
 const sensor = viatomVtm20fDevice({ oxygenSaturation: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getOxygenSaturation();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.oxygenSaturation);
   } else {
     console.error(result.status);
   }
@@ -3794,6 +8666,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomVtm20fDevice` |
 | --- | --- |
@@ -3803,15 +8677,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `read`, `readBatch`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `oxygenSaturation` | `values`, `invalid`, `unit`, `clockBasis`, `outsideDocumentedRange` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('oxygenSaturation', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.invalid);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('oxygenSaturation')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('oxygenSaturation', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3820,10 +8746,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomLemDevice · health-codec/local/viatom/lem</summary>
+<summary>viatomLemDevice · Device session · health-codec/local/viatom/lem</summary>
+
+### Device session · `viatomLemDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3835,14 +8771,18 @@ import { viatomLemDevice } from 'health-codec/local/viatom/lem';
 
 const sensor = viatomLemDevice({ events: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEvents();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.events);
   } else {
     console.error(result.status);
   }
@@ -3850,6 +8790,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomLemDevice` |
 | --- | --- |
@@ -3859,15 +8801,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `getInfo`, `getBattery`, `read`, `readBatch`, `metadata`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `events` | `data`, `done`, `standard` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('events', (data) => {
-  console.log(data);
+  console.log(data?.data, data?.done);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('events')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+Select `'events'` to receive the driver’s event data when enabled. `onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3876,10 +8870,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomLpm311Device · health-codec/local/viatom/lpm311</summary>
+<summary>viatomLpm311Device · Device session · health-codec/local/viatom/lpm311</summary>
+
+### Device session · `viatomLpm311Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3891,14 +8895,18 @@ import { viatomLpm311Device } from 'health-codec/local/viatom/lpm311';
 
 const sensor = viatomLpm311Device({ lipids: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getLipids();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.lipids);
   } else {
     console.error(result.status);
   }
@@ -3906,6 +8914,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomLpm311Device` |
 | --- | --- |
@@ -3915,15 +8925,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `requestData`, `read`, `readBatch`, `metadata`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `lipids` | `unit`, `kind`, `dateText`, `calendar`, `reservedRaw` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('lipids', (data) => {
-  console.log(data);
+  console.log(data?.unit, data?.kind);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('lipids')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('lipids', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3932,10 +8994,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomVentilatorDevice · health-codec/local/viatom/ventilator</summary>
+<summary>viatomVentilatorDevice · Device session · health-codec/local/viatom/ventilator</summary>
+
+### Device session · `viatomVentilatorDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -3949,14 +9021,18 @@ import {
 
 const sensor = viatomVentilatorDevice({ respiration: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getRespiration();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.respiration);
   } else {
     console.error(result.status);
   }
@@ -3964,6 +9040,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomVentilatorDevice` |
 | --- | --- |
@@ -3973,15 +9051,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `getFileList`, `readFile`, `readStatisticsFile`, `getInfo`, `getVersionInfo`, `getSystemSetting`, `getMeasureSetting`, `getVentilationSetting`, `getWarningSetting`, `getRtParam`, `getRtState`, `read`, `readBatch`, `metadata`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `respiration` | `values`, `kind`, `words`, `sdkValues`, `pressureUnit` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('respiration', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.kind);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('respiration')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('respiration', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -3990,10 +9120,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomVentilatorStatisticsDevice · health-codec/local/viatom/ventilator</summary>
+<summary>viatomVentilatorStatisticsDevice · Device session · health-codec/local/viatom/ventilator</summary>
+
+### Device session · `viatomVentilatorStatisticsDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -4007,14 +9147,18 @@ import {
 
 const sensor = viatomVentilatorStatisticsDevice({ respiration: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getRespiration();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.respiration);
   } else {
     console.error(result.status);
   }
@@ -4022,6 +9166,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomVentilatorStatisticsDevice` |
 | --- | --- |
@@ -4031,15 +9177,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `respiration` | `kind`, `layout`, `fileVersionRaw`, `fileTypeRaw`, `summary` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('respiration', (data) => {
-  console.log(data);
+  console.log(data?.kind, data?.layout);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('respiration')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('respiration', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -4048,10 +9246,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomBs1Device · health-codec/local/viatom/bbsm-bs1</summary>
+<summary>viatomBs1Device · Device session · health-codec/local/viatom/bbsm-bs1</summary>
+
+### Device session · `viatomBs1Device`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -4063,14 +9271,18 @@ import { viatomBs1Device } from 'health-codec/local/viatom/bbsm-bs1';
 
 const sensor = viatomBs1Device({ respiration: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getRespiration();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.respiration);
   } else {
     console.error(result.status);
   }
@@ -4078,6 +9290,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomBs1Device` |
 | --- | --- |
@@ -4087,15 +9301,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `getFileList`, `readFile`, `readFileContent`, `getInfo`, `getBattery`, `getConfig`, `getRtData`, `read`, `readBatch`, `metadata`, `stats`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `respiration` | `validity`, `kind`, `durationSecondsRaw`, `sdkDuration`, `deviceStatusRaw` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('respiration', (data) => {
-  console.log(data);
+  console.log(data?.validity, data?.kind);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('respiration')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('respiration', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -4104,10 +9370,20 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>viatomBs1FileDevice · health-codec/local/viatom/bbsm-bs1</summary>
+<summary>viatomBs1FileDevice · Recording or file · health-codec/local/viatom/bbsm-bs1</summary>
+
+### Recording or file · `viatomBs1FileDevice`
+
+#### Setup
 
 This example selects one metric. Add other supported keys to the first argument for your model. Use the [connection guide](../../../docs/home-health/viatom/VIATOM.md) to choose the transport and fill in the options.
 
@@ -4119,14 +9395,18 @@ import { viatomBs1FileDevice } from 'health-codec/local/viatom/bbsm-bs1';
 
 const sensor = viatomBs1FileDevice({ events: true }, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getEvents();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.events);
   } else {
     console.error(result.status);
   }
@@ -4134,6 +9414,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `viatomBs1FileDevice` |
 | --- | --- |
@@ -4143,14 +9425,20 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `events` | `data`, `done`, `standard` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('events', (data) => {
-  console.log(data);
+  console.log(data?.data, data?.done);
   return ++count < 10;
 });
 
@@ -4158,7 +9446,60 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('events')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+Select `'events'` to receive the driver’s event data when enabled. `onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
 Inspect the reader with `device.api.stats()` before closing the connection.
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
 </details>
 

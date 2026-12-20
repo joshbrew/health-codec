@@ -50,7 +50,7 @@
       "source": "device.ts",
       "import": "health-codec/local/sensel",
       "example": {"args": ["mapping", "input"], "start": "{}"},
-      "usage": {"inputs":{"mapping":"SenselMapping","input":"{ profile, source, detail, contentMask, contactMask }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","readRegister","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"SenselMapping","input":"{ profile, source, detail, contentMask, contactMask }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","readRegister","stats","close"],"reads":"selected","delivery":"Serial feed","layout":"Choose the enabled scan content. Contact records and force grids have different sizes. Preserve the frame header and grid dimensions."}
     }
   ]
 }

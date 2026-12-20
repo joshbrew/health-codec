@@ -18,9 +18,13 @@ npm install ./release/health-codec-0.1.0.tgz
 
 For HealthKit, build the iOS app with HealthKit access and a usage description. Supply your bridge or install health-codec-native. Ask the wearer for read access to the requested data.
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+### Phone health history · `nativeHealthDevice`
+
+#### Setup
 
 Configure the phone bridge for the correct platform. Ask for sleep access on the phone before reading a date range.
 
@@ -30,16 +34,23 @@ Use `{ fromTimeMs, toTimeMs }` for `request`.
 import { createHealthApi } from 'health-codec/api';
 import { nativeHealthDevice } from 'health-codec/api/sources/native-health';
 
+const toTimeMs = Date.now();
+const request = { fromTimeMs: toTimeMs - 86_400_000, toTimeMs };
+
 const sensor = nativeHealthDevice(client);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', { metrics: ['sleep'] });
 
   const result = await device.getSleep(request);
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.sleep);
   } else {
     console.error(result.status);
   }
@@ -48,11 +59,40 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `nativeHealthDevice` |
 | --- | --- |
 | Read once | `getSleep(request)`, `getHeartRate(request)`, `getHrv(request)`, `getSteps(request)`, `getWeight(request)`, `getOxygenSaturation(request)`, `getRespiration(request)`, `getGlucose(request)`, `getHydration(request)`, `getNutrition(request)`, `getBloodPressure(request)`, `getTemperature(request)`, `getBodyComposition(request)`, `getActivity(request)`, `getPower(request)`, `getSpeed(request)`, `getCadence(request)` |
 | Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `close`, `availability`, `readAccess`, `requestReadAccess`, `historyPage`, `changesPage`, `history`, `changes` |
+
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `sleep`, `heartRate`, `hrv`, `steps`, `weight`, `oxygenSaturation`, `respiration`, `glucose`, `hydration`, `nutrition`, `bloodPressure`, `temperature`, `bodyComposition`, `activity`, `power`, `speed`, `cadence` | `changes`, `hasMore`, `nextCursor` |
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Save a page of changes
+
+Use the same time range, metric and source for the next page. Your app supplies `saveBatch` to apply upserts and deletions. Only advance the cursor after the write succeeds.
+
+~~~js
+const page = await device.getSleep(request);
+if (page.status !== 'ok') throw page;
+
+const sleep = page.data.sleep;
+await saveBatch(sleep.changes);
+if (sleep.hasMore) {
+  const nextRequest = { ...request, cursor: sleep.nextCursor };
+  console.log(nextRequest);
+}
+~~~
+
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Save the cursor only after storing its page. Closing the handle leaves the phone’s permission settings unchanged.
 
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 

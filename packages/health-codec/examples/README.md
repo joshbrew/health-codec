@@ -12,13 +12,29 @@ Run these from `packages/health-codec` with Node.js 22.18 or newer. The examples
 | [`node examples/apps/compare-signals.mjs`](apps/compare-signals.mjs) | Three optical readings and two motion readings fall in the same 30 ms window. |
 | [`node examples/apps/sleep-report.mjs`](apps/sleep-report.mjs) | A simulated Oura response reports 7.5 hours. The request stays local. |
 
+## Choose a reading or recording example
+
+Start with **Setup** on the driver page. Use the next block to connect and read once. To try a subscription or recording, replace the read inside `try` with that example. Keep the cleanup in `finally`.
+
+| Goal | Example | What to check |
+| --- | --- | --- |
+| Show live heart rate | [Bluetooth strap](../src/integrations/bluetooth-standard/README.md#subscribe-to-readings) | One notification may include multiple RR intervals. |
+| Collect 100 samples per channel | [LSL](../src/integrations/lsl/README.md#record-numeric-samples-in-batches) | The source uses seconds. Recorded batches use milliseconds. |
+| Select one electrode from a packet | [Muse](../src/integrations/muse/README.md#record-numeric-samples-in-batches) | Check the preset, electrode name and packet sequence. |
+| Use the watch clock | [Wear OS](../src/integrations/wear-os/README.md#record-numeric-samples-in-batches) | Preserve integer timestamps until you subtract the clock origin. |
+| Replay motion, pulse and beat intervals | [Empatica E4](../src/integrations/empatica/README.md#record-numeric-samples-in-batches) | Separate XYZ triplets and keep each beat’s own time. |
+| Save complete messages | [MetaWear](../src/integrations/metawear/README.md#record-complete-readings) | One message can carry many samples. Supply your own storage function. |
+| Listen for device events | [NeuroSky](../src/integrations/neurosky/README.md#handle-events-and-stops) | The telemetry feed is separate from reader errors and stops. |
+| Save cloud history | [Oura](../src/integrations/oura/README.md#save-up-to-two-sleep-pages) | Write the first page before following its token. |
+| Track changes from the phone | [HealthKit](../src/integrations/apple-health/README.md#save-a-page-of-changes) | Apply updates and deletions before advancing the cursor. |
+
 ## What changes when you switch devices?
 
 | Step | Shared code | Driver or app choice |
 | --- | --- | --- |
 | Register | `createHealthApi({ sensor })` | Import a factory and choose channels, transport or client. The name `sensor` is yours. |
 | Connect | `await health.start('sensor', setup)` | A browser asks for a device, a file reader opens input, or a server supplies an authorized client. |
-| Check available readings | `await device.capabilities()` | Check `read`, `stream` and `commands`. Mappings and model support vary. |
+| Check available readings | `device.capabilities()` | Check `read`, `stream` and `commands`. Mappings and model support vary. |
 | Read once | `await device.getSleep(query)` | The query, units, stages and pagination depend on the provider. Check `result.status` first. |
 | Listen | `device.subscribe('eeg', onData)` | Your callback receives the decoded packet. Its second argument includes `raw`. |
 | Collect samples | `device.record('eeg', { batchSize: 100, onBatch })` | Supply [a selector](../docs/api/RECORDING.md#choose-what-to-record) for custom packet layouts. |

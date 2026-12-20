@@ -27,7 +27,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/dexcom",
       "example": {"args": ["client"], "read": "getGlucose(request)"},
-      "usage": {"query":"DexcomWindow { startDate, endDate }","reads":["getGlucose(request)","getEvents(request)","getDevices()"],"api":["egvs","events","calibrations","alerts","devices","dataRange"],"client":{"from":"health-codec/cloud/dexcom","make":"createDexcomDataClient","fields":["request","accessToken"]}}
+      "usage": {"query":"DexcomWindow { startDate, endDate }","reads":["getGlucose(request)","getEvents(request)","getDevices()"],"api":["egvs","events","calibrations","alerts","devices","dataRange"],"client":{"from":"health-codec/cloud/dexcom","make":"createDexcomDataClient","fields":["request","accessToken"]},"delivery":"Cloud request","payloads":{"glucose":["recordType","recordVersion","records"],"events":["recordType","recordVersion","records"],"devices":["recordType","recordVersion","records"]}}
     }
   ]
 }

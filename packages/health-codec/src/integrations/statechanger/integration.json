@@ -61,14 +61,14 @@
       "source": "../../api/local-profile-ble.ts",
       "import": "health-codec/api/local/profile-ble",
       "example": {"args":["'statechanger'","{ ppg: ['data'] }","{ startOnSetup: true }"],"start":"{ targetUserId, connectionId: crypto.randomUUID(), streams: ['data'] }","fields":["targetUserId","connectionId","streams"],"inputType":"ProfileBleSetup","read":"getPpg()"},
-      "usage": {"streams":["ppg"],"api":["connection","bufferStats"],"connection":["write","read","start","stop","close"]}
+      "usage": {"streams":["ppg"],"api":["connection","bufferStats"],"connection":["write","read","start","stop","close"],"payloads":{"ppg":["packet","sequence","receivedTimeMs","profileId","stream"]},"delivery":"Live Bluetooth"}
     },
     {
       "name": "profileSerialDevice",
       "source": "../../api/local-profile-serial.ts",
       "import": "health-codec/api/local/profile-serial",
       "example": {"args":["'statechanger'","['ppg']"],"start":"{ targetUserId, connectionId: crypto.randomUUID() }","fields":["targetUserId","connectionId"],"inputType":"ProfileSerialSetup","read":"getPpg()"},
-      "usage": {"streams":["ppg"],"api":["connection","bufferStats"],"connection":["write","start","stop","close"]}
+      "usage": {"streams":["ppg"],"api":["connection","bufferStats"],"connection":["write","start","stop","close"],"payloads":{"ppg":["packet","sequence","stream","receivedTimeMs","profileId"]},"delivery":"Live serial"}
     }
   ]
 }

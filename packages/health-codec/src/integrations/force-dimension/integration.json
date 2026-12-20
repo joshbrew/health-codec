@@ -88,7 +88,7 @@
       "source": "../../../../health-codec-node/src/integrations/force-dimension/device.mjs",
       "import": "health-codec-node/force-dimension/device",
       "example": {"args": ["options"], "start": "setup", "read": "getActivity()"},
-      "usage": {"inputs":{"options":"ForceDimensionDeviceOptions { pythonExecutable, libraryPath, selection, mode }"},"reads":["getForce()","getTorque()","getActivity()","getProfile()"],"streams":["activity","force","torque"],"commands":["status"],"api":["connection","stats"],"connection":["metadata","read","readBatch","close","stats"]}
+      "usage": {"inputs":{"options":"ForceDimensionDeviceOptions { pythonExecutable, libraryPath, selection, mode }"},"reads":["getForce()","getTorque()","getActivity()","getProfile()"],"streams":["activity","force","torque"],"commands":["status"],"api":["connection","stats"],"connection":["metadata","read","readBatch","close","stats"],"payloads":{"activity":["dhdGetPosition","dhdGetForce","dhdGetForceAndTorque","dhdGetForceAndTorqueAndGripperForce","dhdGetOrientationRad"],"force":["dhdGetForce","dhdGetForceAndTorque","dhdGetForceAndTorqueAndGripperForce"],"torque":["dhdGetForceAndTorque","dhdGetForceAndTorqueAndGripperForce"]},"delivery":"Host session"}
     }
   ]
 }

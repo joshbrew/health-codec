@@ -16,7 +16,9 @@ Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Run the import or sync job
+## Setup
+
+### Run the import or sync job
 
 Register createWithingsProvider in CloudEngine with host authorization, credentials/store and scheduling; consume typed provider records. No configured-client common factory exists for this ingestion-only route.
 
@@ -498,3 +500,7 @@ Primary references, reviewed 2026-10-21:
 [raw sensor format](https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/data-api/raw-data/),
 [notification security](https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/data-api/notifications/notification-overview/),
 [notification categories](https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/data-api/notifications/notification-content/).
+
+## Cleanup
+
+Finish pending writes before saving the sync position. Stop any scheduled jobs you started and close the store or file reader you opened.

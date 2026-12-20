@@ -16,13 +16,19 @@ Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
 
+**Choose a route** · Recording or file. Expand the other options below for their setup and examples.
+
+### Recording or file · `resmedEdfDevice`
+
+#### Setup
+
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
-Supply `kind`, `channels`, `options` when creating the driver. See the [driver guide](../../../docs/home-health/RESMED.md) for the accepted values. Pass the [connection or input settings](../../../docs/home-health/RESMED.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
+Choose a BRP recording and verify the first signal matches Flow.40ms. Set the source and file opener in options. Pass the [connection or input settings](../../../docs/home-health/RESMED.md) as `setup`.
 
 `options` uses `ResmedEdfOptions { source }`.
 
@@ -30,20 +36,24 @@ Supply `kind`, `channels`, `options` when creating the driver. See the [driver g
 import { createHealthApi } from 'health-codec/api';
 import { resmedEdfDevice } from 'health-codec/files/resmed';
 
-const sensor = resmedEdfDevice(kind, channels, options);
+const sensor = resmedEdfDevice(
+  'BRP',
+  [{ role: 'flow', signalIndex: 0, label: 'Flow.40ms' }],
+  options,
+);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
-  if (!device.capabilities().read.includes(metric)) {
-    throw new Error('Choose a metric registered for this device');
-  }
-
-  const result = await device.read(metric, request);
+  const result = await device.getRespiration();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.respiration);
   } else {
     console.error(result.status);
   }
@@ -52,44 +62,132 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `resmedEdfDevice` |
 | --- | --- |
-| Available readings | Choose from `device.capabilities().read` after setup |
-| Stream names | Choose from `device.capabilities().stream` after setup |
+| Read once | `getRespiration()` |
+| Stream names | `respiration` |
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `container`, `read`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `respiration` | `channels`, `recordIndex`, `onsetSeconds`, `clockId`, `done` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
-if (!device.capabilities().stream.includes(metric)) {
-  throw new Error('Choose a stream enabled in this configuration');
-}
-
 let count = 0;
-for await (const reading of device.stream(metric, request)) {
-  if (reading.status !== 'ok') {
-    console.error(reading.status);
-    break;
-  }
+const live = device.subscribe('respiration', (data) => {
+  console.log(data?.channels, data?.recordIndex);
+  return ++count < 10;
+});
 
-  console.log(reading.data);
-  if (++count === 10) break;
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**respiration** · The recorder uses EDF onset times and the rate in the signal header. Choose channels with one rate and a known onset. Keep the full record for other channels.
+
+~~~js
+const recording = device.record('respiration', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
 }
 ~~~
 
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('respiration')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('respiration', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
 Inspect the reader with `device.api.stats()` before closing the connection.
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 
 Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
-### Other ways to connect or read
+## Other ways to connect or read
 
 <details>
-<summary>resmedIdentificationDevice · health-codec/files/resmed</summary>
+<summary>resmedIdentificationDevice · Recording or file · health-codec/files/resmed</summary>
+
+### Recording or file · `resmedIdentificationDevice`
+
+#### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
@@ -103,14 +201,18 @@ import { resmedIdentificationDevice } from 'health-codec/files/resmed';
 
 const sensor = resmedIdentificationDevice(kind, inputOptions);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -119,6 +221,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `resmedIdentificationDevice` |
 | --- | --- |
 | Read once | `getProfile()` |
@@ -126,15 +230,67 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `profile` | `kind`, `format`, `sourceText`, `recognized`, `reported` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('profile', (data) => {
-  console.log(data);
+  console.log(data?.kind, data?.format);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('profile')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -143,10 +299,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>resmedStrDevice · health-codec/files/resmed</summary>
+<summary>resmedStrDevice · Recording or file · health-codec/files/resmed</summary>
+
+### Recording or file · `resmedStrDevice`
+
+#### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
@@ -160,14 +327,18 @@ import { resmedStrDevice } from 'health-codec/files/resmed';
 
 const sensor = resmedStrDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -176,6 +347,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `resmedStrDevice` |
 | --- | --- |
 | Read once | `getProfile()`, `getRespiration()`, `getPressure()` |
@@ -183,15 +356,70 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `container`, `schema`, `read`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `profile` | `representation`, `recordIndex`, `clock`, `mask`, `summary` |
+| `respiration`, `pressure` | `representation`, `recordIndex`, `clock`, `fields`, `done` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('profile', (data) => {
-  console.log(data);
+  console.log(data?.representation, data?.recordIndex);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+To switch signals, choose another enabled stream name from the table and use its fields. Stop the first reader before switching on a shared connection.
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('profile')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -200,10 +428,21 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>resmedSessionsDevice · health-codec/files/resmed</summary>
+<summary>resmedSessionsDevice · Recording or file · health-codec/files/resmed</summary>
+
+### Recording or file · `resmedSessionsDevice`
+
+#### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
@@ -217,14 +456,18 @@ import { resmedSessionsDevice } from 'health-codec/files/resmed';
 
 const sensor = resmedSessionsDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor');
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -233,6 +476,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `resmedSessionsDevice` |
 | --- | --- |
 | Read once | `getProfile()` |
@@ -240,14 +485,20 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `metadata`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `profile` | `kind`, `clock`, `str`, `identification`, `unresolvedStrRecords` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('profile', (data) => {
-  console.log(data);
+  console.log(data?.kind, data?.clock);
   return ++count < 10;
 });
 
@@ -255,7 +506,60 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('profile')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('profile', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
 Inspect the reader with `device.api.stats()` before closing the connection.
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
 </details>
 

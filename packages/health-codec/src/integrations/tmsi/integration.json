@@ -146,49 +146,49 @@
       "source": "device.ts",
       "import": "health-codec/local/tmsi",
       "example": {"args": ["input", "options"], "start": "setup"},
-      "usage": {"inputs":{"input":"TmsiConfig { uid, sourceId }","options":"TmsiDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["read","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"TmsiConfig { uid, sourceId }","options":"TmsiDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["read","close"],"reads":"selected","delivery":"LSL feed","layout":"Match the outlet descriptor to the selected SAGA or APEX channels. Preserve trigger and counter fields alongside the signal."}
     },
     {
       "name": "tmsiDevice",
       "source": "../../../../health-codec-node/src/integrations/tmsi/device.mjs",
       "import": "health-codec-node/tmsi",
       "example": {"args": ["config", "options"], "start": "{}"},
-      "usage": {"inputs":{"config":"TmsiConfig { uid, sourceId }","options":"TmsiNativeOptions { source, libraryPath }"},"streams":"selected","api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"reads":"selected"}
+      "usage": {"inputs":{"config":"TmsiConfig { uid, sourceId }","options":"TmsiNativeOptions { source, libraryPath }"},"streams":"selected","api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"reads":"selected","delivery":"LSL feed","layout":"Match the outlet descriptor to the selected SAGA or APEX channels. Preserve trigger and counter fields alongside the signal."}
     },
     {
       "name": "tmsiSdkSourceDevice",
       "source": "sdk/device.ts",
       "import": "health-codec/local/tmsi/sdk",
       "example": {"args": ["selection", "input"], "start": "{}", "read": "getEcg()"},
-      "usage": {"inputs":{"selection":"TmsiSdkSelection","input":"TmsiSdkSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"inputs":{"selection":"TmsiSdkSelection","input":"TmsiSdkSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"eeg":["channels","sampleCount","metric","sequence","sampleSetRateHz"],"emg":["channels","sampleCount","metric","sequence","sampleSetRateHz"],"ecg":["channels","sampleCount","metric","sequence","sampleSetRateHz"],"eog":["channels","sampleCount","metric","sequence","sampleSetRateHz"],"profile":["channels","profile","serialNumber","acquisition","sampleSetRateHz"]},"delivery":"App-supplied data"}
     },
     {
       "name": "tmsiSagaSourceDevice",
       "source": "saga/device.ts",
       "import": "health-codec/local/tmsi/saga",
       "example": {"args": ["selection", "input"], "start": "{}", "read": "getEcg()"},
-      "usage": {"inputs":{"selection":"TmsiSdkSelection","input":"TmsiSagaSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"inputs":{"selection":"TmsiSdkSelection","input":"TmsiSagaSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"eeg":["channels","unit","sampleCount","metric","sequence"],"emg":["channels","unit","sampleCount","metric","sequence"],"ecg":["channels","unit","sampleCount","metric","sequence"],"eog":["channels","unit","sampleCount","metric","sequence"],"profile":["profile","mode","descriptor","activeChannelIndices"]},"delivery":"App-supplied data"}
     },
     {
       "name": "tmsiSagaDevice",
       "source": "../../../../health-codec-node/src/integrations/tmsi/saga/client.mjs",
       "import": "health-codec-node/tmsi/saga",
       "example": {"args": ["selection", "options"], "start": "{}", "read": "getEcg()"},
-      "usage": {"inputs":{"selection":"TmsiSdkSelection","options":"{ source, expectedSerial, libraryPath, deviceId, pythonExecutable, librarySha256, expectedDockSerial }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","metadata","runtime","getConfiguration","getStatus","getFullStatus","getSensors","stats","close"]}
+      "usage": {"inputs":{"selection":"TmsiSdkSelection","options":"{ source, expectedSerial, libraryPath, deviceId, pythonExecutable, librarySha256, expectedDockSerial }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","metadata","runtime","getConfiguration","getStatus","getFullStatus","getSensors","stats","close"],"payloads":{"eeg":["channels","unit","sampleCount","metric","sequence"],"emg":["channels","unit","sampleCount","metric","sequence"],"ecg":["channels","unit","sampleCount","metric","sequence"],"eog":["channels","unit","sampleCount","metric","sequence"],"profile":["profile","mode","descriptor","activeChannelIndices"]},"delivery":"Host session"}
     },
     {
       "name": "tmsiApexSourceDevice",
       "source": "apex/device.ts",
       "import": "health-codec/local/tmsi/apex",
       "example": {"args": ["selection", "input"], "start": "{}", "read": "getEcg()"},
-      "usage": {"inputs":{"selection":"TmsiSdkSelection","input":"TmsiApexSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"inputs":{"selection":"TmsiSdkSelection","input":"TmsiApexSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"eeg":["channels","unit","sampleCount","metric","sequence"],"emg":["channels","unit","sampleCount","metric","sequence"],"ecg":["channels","unit","sampleCount","metric","sequence"],"eog":["channels","unit","sampleCount","metric","sequence"],"profile":["profile","mode","descriptor"]},"delivery":"App-supplied data"}
     },
     {
       "name": "tmsiApexDevice",
       "source": "../../../../health-codec-node/src/integrations/tmsi/apex/client.mjs",
       "import": "health-codec-node/tmsi/apex",
       "example": {"args": ["selection", "options"], "start": "{}", "read": "getEcg()"},
-      "usage": {"inputs":{"selection":"TmsiSdkSelection","options":"{ source, expectedSerial, libraryPath, deviceId, pythonExecutable, librarySha256 }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","getImpedance","metadata","runtime","getConfiguration","getStatus","getPowerStatus","getInterfaceStatus","getClock","getCardStatus","stats","close"]}
+      "usage": {"inputs":{"selection":"TmsiSdkSelection","options":"{ source, expectedSerial, libraryPath, deviceId, pythonExecutable, librarySha256 }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","getImpedance","metadata","runtime","getConfiguration","getStatus","getPowerStatus","getInterfaceStatus","getClock","getCardStatus","stats","close"],"payloads":{"eeg":["channels","unit","sampleCount","metric","sequence"],"emg":["channels","unit","sampleCount","metric","sequence"],"ecg":["channels","unit","sampleCount","metric","sequence"],"eog":["channels","unit","sampleCount","metric","sequence"],"profile":["profile","mode","descriptor"]},"delivery":"Host session"}
     }
   ]
 }

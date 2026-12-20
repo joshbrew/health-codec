@@ -77,14 +77,14 @@
       "source": "device.ts",
       "import": "health-codec/local/interson",
       "example": {"args": ["input"], "start": "setup", "read": "getImaging()"},
-      "usage": {"inputs":{"input":"IntersonRfDeviceOptions { format }"},"reads":["getImaging()","getEvents()","getProfile()"],"streams":["imaging","events","profile"],"api":["connection","stats"],"connection":["read","stats","close"]}
+      "usage": {"inputs":{"input":"IntersonRfDeviceOptions { format }"},"reads":["getImaging()","getEvents()","getProfile()"],"streams":["imaging","events","profile"],"api":["connection","stats"],"connection":["read","stats","close"],"payloads":{"imaging":["unit","samples","kind","order","samplesPerLine"],"events":["kind","profile","frame","native","nativeRetainedBytes"],"profile":["unit","kind","format","lines","samplesPerLine"]},"delivery":"App-supplied data"}
     },
     {
       "name": "intersonOpenIgtLinkDevice",
       "source": "../../../../health-codec-node/src/integrations/interson/client.mjs",
       "import": "health-codec-node/interson",
       "example": {"args": ["options"], "start": "{}", "read": "getImaging()"},
-      "usage": {"inputs":{"options":"IntersonOpenIgtLinkDeviceOptions { format, port, deviceName, host }"},"reads":["getImaging()","getEvents()","getProfile()"],"streams":["imaging","events","profile"],"api":["connection","stats"],"connection":["read","stats","close"]}
+      "usage": {"inputs":{"options":"IntersonOpenIgtLinkDeviceOptions { format, port, deviceName, host }"},"reads":["getImaging()","getEvents()","getProfile()"],"streams":["imaging","events","profile"],"api":["connection","stats"],"connection":["read","stats","close"],"payloads":{"imaging":["unit","samples","kind","order","samplesPerLine"],"events":["kind","profile","frame","native","nativeRetainedBytes"],"profile":["unit","kind","format","lines","samplesPerLine"]},"delivery":"Network feed"}
     }
   ]
 }

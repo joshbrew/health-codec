@@ -67,14 +67,14 @@
       "source": "emdb/device.ts",
       "import": "health-codec/files/heartmath-emdb",
       "example": {"args": ["options"], "start": "setup", "read": "getHrv()"},
-      "usage": {"inputs":{"options":"EmWaveDeviceOptions { source, parser, ibiUnit, sampledIbiRateHz }"},"streams":["hrv"],"api":["connection","stats"],"connection":["metadata","read","readBytes","close"]}
+      "usage": {"inputs":{"options":"EmWaveDeviceOptions { source, parser, ibiUnit, sampledIbiRateHz }"},"streams":["hrv"],"api":["connection","stats"],"connection":["metadata","read","readBytes","close"],"payloads":{"hrv":["liveIbi","sampledIbi","done"]},"delivery":"Recording or file"}
     },
     {
       "name": "emWaveDatabaseDevice",
       "source": "../../../../health-codec-node/src/integrations/heartmath/emdb.mjs",
       "import": "health-codec-node/heartmath/emdb",
       "example": {"args": ["options"], "start": "{}"},
-      "usage": {"inputs":{"options":"EmWaveDatabaseOptions { source, parser, ibiUnit, sampledIbiRateHz, path, pythonExecutable }"},"streams":"selected","api":["connection","stats","database"],"connection":["metadata","read","readBytes","close"],"reads":"selected"}
+      "usage": {"inputs":{"options":"EmWaveDatabaseOptions { source, parser, ibiUnit, sampledIbiRateHz, path, pythonExecutable }"},"streams":"selected","api":["connection","stats","database"],"connection":["metadata","read","readBytes","close"],"reads":"selected","delivery":"Recording or file","layout":"Read the selected session’s liveIbi and sampledIbi series separately. The former follows individual beats and the latter has a sampling rate."}
     }
   ]
 }

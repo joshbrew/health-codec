@@ -26,14 +26,14 @@
       "source": "../../api/local-standard-ble.ts",
       "import": "health-codec/api/local/standard-ble",
       "example": {"args": ["mapping"], "start": "setup", "fields": ["targetUserId", "connectionId"], "inputType": "StandardBleSetup"},
-      "usage": {"streams":"selected","api":["connection","bufferStats"],"connection":["readAttribute","requestRecords","close"],"reads":"selected"}
+      "usage": {"streams":"selected","api":["connection","bufferStats"],"connection":["readAttribute","requestRecords","close"],"reads":"selected","delivery":"Bluetooth session","layout":"Choose the GATT characteristic first. The decoded measurement, characteristic and sequence travel together. Use the heart-rate route above for BPM and RR intervals."}
     },
     {
       "name": "heartRateDevice",
       "source": "../../api/local-heart-rate.ts",
       "import": "health-codec/api/local/heart-rate",
       "example": {"start": "{ targetUserId, connectionId: crypto.randomUUID() }", "read": "getHeartRate()"},
-      "usage": {"streams":["heartRate"],"api":["connection","bufferStats"],"connection":["close"]}
+      "usage": {"streams":["heartRate"],"api":["connection","bufferStats"],"connection":["close"],"payloads":{"heartRate":["hr","rrIntervalsMs","sensorContact","timestamp","energyExpendedKj"]},"recording":"heart-rate","delivery":"Live Bluetooth"}
     }
   ]
 }

@@ -18,9 +18,15 @@ npm install ./release/health-codec-0.1.0.tgz
 
 For browser Bluetooth, use HTTPS or localhost and start pairing from a user action. For a Capacitor app, follow the [Bluetooth plugin and permission setup](../../../docs/sensors/CAPACITOR-BLE.md).
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Choose a route** · Bluetooth session · Cloud request · Cloud push. Expand the other options below for their setup and examples.
+
+### Bluetooth session · `airthingsDevice`
+
+#### Setup
 
 Supply `model`, `input` when creating the driver. See the [driver guide](../../../docs/environment/AIRTHINGS.md) for the accepted values. Pass the [connection or input settings](../../../docs/environment/AIRTHINGS.md) as `setup` (`AirthingsSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
 
@@ -32,7 +38,11 @@ import { airthingsDevice } from 'health-codec/local/airthings';
 
 const sensor = airthingsDevice(model, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
@@ -52,6 +62,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `airthingsDevice` |
 | --- | --- |
 | Available readings | Choose from `device.capabilities().read` after setup |
@@ -59,37 +71,119 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `current`, `information`, `close` |
 
+Choose the model and transport. A profile describes the device. Sensor values depend on that model. Publisher messages may contain metadata instead of a measurement. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+#### Inspect the active mapping
+
+Use the returned names when choosing a metric. This prints the available operations and the fields in one successful response.
+
+~~~js
+console.log(device.capabilities());
+const item = await device.read(metric, request);
+if (item.status !== 'ok') throw item;
+const value = Object.values(item.data)[0];
+console.log(value && typeof value === 'object' ? Object.keys(value) : value);
+~~~
+
+#### Subscribe to readings
+
+Choose `metric` from the active stream list. Use the driver’s query as `request`, or `undefined` if none is required. The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 if (!device.capabilities().stream.includes(metric)) {
-  throw new Error('Choose a stream enabled in this configuration');
+  throw new Error('Select an enabled stream');
 }
 
 let count = 0;
-for await (const reading of device.stream(metric, request)) {
-  if (reading.status !== 'ok') {
-    console.error(reading.status);
-    break;
-  }
+const live = device.subscribe(
+  metric,
+  (data) => {
+    console.log(data);
+    return ++count < 10;
+  },
+  request,
+);
 
-  console.log(reading.data);
-  if (++count === 10) break;
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream(metric, request)) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
 }
 ~~~
 
+#### Handle events and stops
+
+Check `device.capabilities().stream.includes('events')` before selecting a device event feed. `onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+let count = 0;
+const live = device.subscribe(metric, {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+}, request);
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
 Inspect the reader with `device.api.stats()` before closing the connection.
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 
 Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
-### Other ways to connect or read
+## Other ways to connect or read
 
 <details>
-<summary>airthingsAtomDevice · health-codec/local/airthings/atom</summary>
+<summary>airthingsAtomDevice · Bluetooth session · health-codec/local/airthings/atom</summary>
+
+### Bluetooth session · `airthingsAtomDevice`
+
+#### Setup
 
 Supply `model`, `input` when creating the driver. See the [driver guide](../../../docs/environment/AIRTHINGS.md) for the accepted values. Pass the [connection or input settings](../../../docs/environment/AIRTHINGS.md) as `setup` (`AirthingsSetup`). Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
 
@@ -101,7 +195,11 @@ import { airthingsAtomDevice } from 'health-codec/local/airthings/atom';
 
 const sensor = airthingsAtomDevice(model, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
@@ -121,6 +219,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `airthingsAtomDevice` |
 | --- | --- |
 | Available readings | Choose from `device.capabilities().read` after setup |
@@ -128,33 +228,115 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `current`, `connectivity`, `information`, `close` |
 
+Choose the model and transport. A profile describes the device. Sensor values depend on that model. Publisher messages may contain metadata instead of a measurement. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+#### Inspect the active mapping
+
+Use the returned names when choosing a metric. This prints the available operations and the fields in one successful response.
+
+~~~js
+console.log(device.capabilities());
+const item = await device.read(metric, request);
+if (item.status !== 'ok') throw item;
+const value = Object.values(item.data)[0];
+console.log(value && typeof value === 'object' ? Object.keys(value) : value);
+~~~
+
+#### Subscribe to readings
+
+Choose `metric` from the active stream list. Use the driver’s query as `request`, or `undefined` if none is required. The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 if (!device.capabilities().stream.includes(metric)) {
-  throw new Error('Choose a stream enabled in this configuration');
+  throw new Error('Select an enabled stream');
 }
 
 let count = 0;
-for await (const reading of device.stream(metric, request)) {
-  if (reading.status !== 'ok') {
-    console.error(reading.status);
-    break;
-  }
+const live = device.subscribe(
+  metric,
+  (data) => {
+    console.log(data);
+    return ++count < 10;
+  },
+  request,
+);
 
-  console.log(reading.data);
-  if (++count === 10) break;
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
 }
+
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream(metric, request)) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+Check `device.capabilities().stream.includes('events')` before selecting a device event feed. `onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+let count = 0;
+const live = device.subscribe(metric, {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+}, request);
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
 ~~~
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+
 </details>
 
 <details>
-<summary>airthingsConsumerDevice · health-codec/cloud/airthings-consumer</summary>
+<summary>airthingsConsumerDevice · Cloud request · health-codec/cloud/airthings-consumer</summary>
+
+### Cloud request · `airthingsConsumerDevice`
+
+#### Setup
 
 Map the channels or records you need to metric names. The mapping determines which readings the handle offers.
 
@@ -168,14 +350,18 @@ import {
 
 const sensor = airthingsConsumerDevice(client, serialNumber, bindings);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor');
 
   const result = await device.getDevices();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.devices);
   } else {
     console.error(result.status);
   }
@@ -184,13 +370,32 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `airthingsConsumerDevice` |
 | --- | --- |
 | Read once | `getDevices()`, `getProfile()`, `getTemperature()`, `getPressure()` |
 | Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `accounts`, `devices`, `sensors`, `remoteControlState` |
 
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `devices`, `profile` | `devices` |
+| `temperature`, `pressure` | `serialNumber`, `sensorType`, `present`, `sensors` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Save a response
+
+Call this from your sync job or Refresh button. Supply `saveBatch` to persist the decoded data, original response and receipt time. Use source record IDs and timestamps to handle repeated or late uploads.
+
+~~~js
+const page = await device.getDevices();
+if (page.status !== 'ok') throw page;
+await saveBatch([page]);
+~~~
+
+#### Read two metrics together
 
 Read two metrics in sequence. Check the result for each metric separately.
 
@@ -204,10 +409,19 @@ console.log(batch.results.devices);
 console.log(batch.results.profile);
 ~~~
 
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop any poller you started and close your own store or HTTP client. Closing the handle leaves the account grant in place.
+
 </details>
 
 <details>
-<summary>airthingsBusinessDevice · health-codec/cloud/airthings-business</summary>
+<summary>airthingsBusinessDevice · Cloud request · health-codec/cloud/airthings-business</summary>
+
+### Cloud request · `airthingsBusinessDevice`
+
+#### Setup
 
 Supply `client`, `serialNumber` when creating the driver. See the [driver guide](../../../docs/environment/AIRTHINGS.md) for the accepted values.
 
@@ -219,14 +433,18 @@ import {
 
 const sensor = airthingsBusinessDevice(client, serialNumber);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor');
 
   const result = await device.getDevices();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.devices);
   } else {
     console.error(result.status);
   }
@@ -235,13 +453,33 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `airthingsBusinessDevice` |
 | --- | --- |
 | Read once | `getDevices()`, `getProfile()`, `getTemperature()`, `getPressure()` |
 | Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `accounts`, `devices`, `device`, `battery`, `latestBattery`, `latestSamples`, `samples`, `hourlyRadon`, `mold`, `virusRisk`, `occupancy`, `ventilation`, `thresholdBreaches`, `segments`, `segment`, `segmentSamples`, `segmentMold`, `segmentVirusRisk`, `segmentOccupancy`, `segmentVentilation`, `segmentHourlyRadon`, `locations`, `location`, `locationLatestSamples`, `webhooks`, `organizations` |
 
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `devices` | `devices`, `limit`, `offset`, `total` |
+| `profile` | `deviceType`, `id`, `location`, `productName` |
+| `temperature`, `pressure` | `present`, `value`, `unit` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Save a response
+
+Call this from your sync job or Refresh button. Supply `saveBatch` to persist the decoded data, original response and receipt time. Use source record IDs and timestamps to handle repeated or late uploads.
+
+~~~js
+const page = await device.getDevices();
+if (page.status !== 'ok') throw page;
+await saveBatch([page]);
+~~~
+
+#### Read two metrics together
 
 Read two metrics in sequence. Check the result for each metric separately.
 
@@ -255,10 +493,19 @@ console.log(batch.results.devices);
 console.log(batch.results.profile);
 ~~~
 
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop any poller you started and close your own store or HTTP client. Closing the handle leaves the account grant in place.
+
 </details>
 
 <details>
-<summary>airthingsPublisherDevice · health-codec/cloud/airthings-push</summary>
+<summary>airthingsPublisherDevice · Cloud push · health-codec/cloud/airthings-push</summary>
+
+### Cloud push · `airthingsPublisherDevice`
+
+#### Setup
 
 Supply `input` when creating the driver. See the [driver guide](../../../docs/environment/AIRTHINGS.md) for the accepted values. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
 
@@ -272,7 +519,11 @@ import {
 
 const sensor = airthingsPublisherDevice(input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
@@ -292,6 +543,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `airthingsPublisherDevice` |
 | --- | --- |
 | Available readings | Choose from `device.capabilities().read` after setup |
@@ -299,28 +552,106 @@ try {
 | `device.api` | `connection`, `bufferStats` |
 | `device.api.connection()` | `stats`, `close` |
 
+Choose the model and transport. A profile describes the device. Sensor values depend on that model. Publisher messages may contain metadata instead of a measurement. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+#### Inspect the active mapping
+
+Use the returned names when choosing a metric. This prints the available operations and the fields in one successful response.
+
+~~~js
+console.log(device.capabilities());
+const item = await device.read(metric, request);
+if (item.status !== 'ok') throw item;
+const value = Object.values(item.data)[0];
+console.log(value && typeof value === 'object' ? Object.keys(value) : value);
+~~~
+
+#### Subscribe to readings
+
+Choose `metric` from the active stream list. Use the driver’s query as `request`, or `undefined` if none is required. The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 if (!device.capabilities().stream.includes(metric)) {
-  throw new Error('Choose a stream enabled in this configuration');
+  throw new Error('Select an enabled stream');
 }
 
 let count = 0;
-for await (const reading of device.stream(metric, request)) {
-  if (reading.status !== 'ok') {
-    console.error(reading.status);
-    break;
-  }
+const live = device.subscribe(
+  metric,
+  (data) => {
+    console.log(data);
+    return ++count < 10;
+  },
+  request,
+);
 
-  console.log(reading.data);
-  if (++count === 10) break;
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream(metric, request)) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
 }
 ~~~
 
+#### Handle events and stops
+
+Check `device.capabilities().stream.includes('events')` before selecting a device event feed. `onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+let count = 0;
+const live = device.subscribe(metric, {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+}, request);
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
 Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
 </details>
 

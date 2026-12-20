@@ -50,21 +50,21 @@
       "source": "device.ts",
       "import": "health-codec/local/biopac",
       "example": {"args": ["mapping", "options"], "start": "setup"},
-      "usage": {"streams":"selected","api":["connection","stats"],"connection":["close","stats","getMPUnitType","getEnabledChannels","getChannelScaling","getSamplingRate","getDownsamplingDivider","getDataConnectionMethod","getDataConnectionHostname","getTransportType","getUDPPacketSize","getUDPBroadcastEnabled","getSingleConnectionModePort","getDataDeliveryEnabled","getMostRecentSampleValueDeliveryEnabled","getDataConnectionPort","getDataType","getMostRecentSampleValue","getMostRecentSampleValueArray","getAcquisitionInProgress"],"reads":"selected"}
+      "usage": {"streams":"selected","api":["connection","stats"],"connection":["close","stats","getMPUnitType","getEnabledChannels","getChannelScaling","getSamplingRate","getDownsamplingDivider","getDataConnectionMethod","getDataConnectionHostname","getTransportType","getUDPPacketSize","getUDPBroadcastEnabled","getSingleConnectionModePort","getDataDeliveryEnabled","getMostRecentSampleValueDeliveryEnabled","getDataConnectionPort","getDataType","getMostRecentSampleValue","getMostRecentSampleValueArray","getAcquisitionInProgress"],"reads":"selected","delivery":"AcqKnowledge snapshot","layout":"Match the AcqKnowledge channel list to the selected snapshot or binary feed. Use the channel’s declared units and rate when interpreting each block."}
     },
     {
       "name": "biopacStreamDevice",
       "source": "stream-device.ts",
       "import": "health-codec/local/biopac",
       "example": {"args": ["mapping", "options"], "start": "setup"},
-      "usage": {"streams":"selected","api":["connection","stats"],"connection":["read","close"],"reads":"selected"}
+      "usage": {"streams":"selected","api":["connection","stats"],"connection":["read","close"],"reads":"selected","delivery":"Network feed","layout":"Match the AcqKnowledge channel list to the selected snapshot or binary feed. Use the channel’s declared units and rate when interpreting each block."}
     },
     {
       "name": "biopacDevice",
       "source": "../../../../health-codec-node/src/integrations/biopac/receiver.mjs",
       "import": "health-codec-node/biopac",
       "example": {"args": ["mapping", "options"], "start": "{}"},
-      "usage": {"inputs":{"options":"{ transport, streams, source, localAddress, remoteAddress }"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","inspect","close"],"reads":"selected"}
+      "usage": {"inputs":{"options":"{ transport, streams, source, localAddress, remoteAddress }"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","inspect","close"],"reads":"selected","delivery":"Network feed","layout":"Match the AcqKnowledge channel list to the selected snapshot or binary feed. Use the channel’s declared units and rate when interpreting each block."}
     }
   ]
 }

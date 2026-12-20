@@ -27,7 +27,7 @@
       "source": "../../../../health-codec-node/src/integrations/brainflow/device.mjs",
       "import": "health-codec-node/brainflow",
       "example": {"args": ["{ eeg: { preset: 0, channels } }"], "start": "setup", "fields": ["boardId", "libraryPath", "source"], "inputType": "BrainFlowOptions", "read": "getEeg()"},
-      "usage": {"streams":["eeg"],"commands":["describe","insertMarker(input)"],"api":["connection","stats"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
+      "usage": {"streams":["eeg"],"commands":["describe","insertMarker(input)"],"api":["connection","stats"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"],"payloads":{"eeg":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"BrainFlow board session"}
     }
   ]
 }

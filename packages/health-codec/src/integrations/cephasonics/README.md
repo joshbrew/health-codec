@@ -16,11 +16,17 @@ Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Supply the bytes to decode
+## Setup
+
+### Supply the bytes to decode
 
 Pure pinned SUPRA-observed64-channel CHCAP12 payload decode only. Direct CuSDK/US-Server connection requires exact approved SDK headers/server schema;no device lifecycle or network ABI is guessed.
 
 [Requirements and supported operations](../../../docs/imaging/CEPHASONICS.md)
+
+## Cleanup
+
+Decoding a frame opens no connection. Stop your input loop and close the port or device you used to supply bytes.
 
 Entry points · `health-codec/local/cephasonics`
 

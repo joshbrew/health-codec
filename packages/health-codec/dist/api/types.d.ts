@@ -197,6 +197,13 @@ type DataFor<T, M extends HealthMetric> = StreamPayload<StreamOf<T, M>>['data'];
 type StreamKey<T> = T extends {
     readonly streams: infer S;
 } ? keyof S & HealthMetric : never;
+type SelectedStream<T, M extends HealthMetric> = M & (HealthMetric extends M ? T extends {
+    readonly streams: unknown;
+} ? unknown : never : StreamKey<T>);
+type SelectedData<T, M extends HealthMetric> = HealthMetric extends M ? unknown : DataFor<T, M>;
+type SelectedReading<T, M extends HealthMetric> = HealthMetric extends M ? Extract<RuntimeReading<HealthMetric>, {
+    status: 'ok';
+}> : Success<T, M>;
 type SetupOf<T> = T extends {
     readonly setup: infer F;
 } ? F : never;
@@ -299,12 +306,13 @@ export interface HealthDeviceHandle<T extends HealthDeviceDefinition> {
     stream<M extends HealthMetric>(metric: M, ...args: HealthMetric extends M ? [request?: unknown] : Args<StreamOf<T, M>>): HealthMetric extends M ? AsyncGenerator<RuntimeReading<M>> : ReturnType<HealthStreamMethod<T, M>>;
     /** Start receiving decoded data. Pass a function or {onData, onError, onStop}.
      * The optional last argument is the same request you would pass to stream().
+     * For a stream chosen at runtime, check the active mapping before using the decoded data.
      * Call subscription.stop() to finish or return false from onData. */
-    subscribe<M extends StreamKey<T>>(metric: M, callbacks: OnData<DataFor<T, M>, Success<T, M>> | SubscribeOptions<DataFor<T, M>, Success<T, M>>, ...args: Args<StreamOf<T, M>>): Subscription;
+    subscribe<M extends HealthMetric>(metric: SelectedStream<T, M>, callbacks: OnData<SelectedData<T, M>, SelectedReading<T, M>> | SubscribeOptions<SelectedData<T, M>, SelectedReading<T, M>>, ...args: HealthMetric extends M ? [request?: unknown] : Args<StreamOf<T, M>>): Subscription;
     /** Keep recent samples in memory. Read latest(n), iterate batches(n) or set onBatch.
      * Numeric LSL, BrainFlow, SignalBlock, same-rate EDF/BDF and Bluetooth heart rate work directly.
-     * For other formats use select(data, reading) to supply values and timestamps. */
-    record<M extends StreamKey<T>>(metric: M, ...args: [] extends Args<StreamOf<T, M>> ? [options?: RecordOptions<DataFor<T, M>, Success<T, M>>, ...Args<StreamOf<T, M>>] : [options: RecordOptions<DataFor<T, M>, Success<T, M>>, ...Args<StreamOf<T, M>>]): Recording;
+     * For other formats use select(data, reading) to check the layout and supply values and timestamps. */
+    record<M extends HealthMetric>(metric: SelectedStream<T, M>, ...args: HealthMetric extends M ? [options?: RecordOptions<unknown, SelectedReading<T, M>>, request?: unknown] : [] extends Args<StreamOf<T, M>> ? [options?: RecordOptions<DataFor<T, M>, Success<T, M>>, ...Args<StreamOf<T, M>>] : [options: RecordOptions<DataFor<T, M>, Success<T, M>>, ...Args<StreamOf<T, M>>]): Recording;
     /** Expected registered operations; connection/firmware-specific availability remains the adapter's responsibility. */
     capabilities(): Readonly<{
         read: readonly HealthMetric[];

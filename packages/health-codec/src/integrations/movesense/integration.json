@@ -39,7 +39,7 @@
       "source": "device.ts",
       "import": "health-codec/local/movesense",
       "example": {"args": ["mapping"], "start": "setup"},
-      "usage": {"streams":"selected","api":["connection","bufferStats"],"connection":["stats","subscribe","get","getRaw","fetchLog","clearLogbook","setLoggerConfig","setLoggerState","setUtcTime","setSystemMode","close"],"reads":"selected"}
+      "usage": {"streams":"selected","api":["connection","bufferStats"],"connection":["stats","subscribe","get","getRaw","fetchLog","clearLogbook","setLoggerConfig","setLoggerState","setUtcTime","setSystemMode","close"],"reads":"selected","delivery":"Bluetooth session","layout":"Select a GSP resource or SBEM recording and use its descriptor to interpret ECG or motion samples. Live notifications and stored records can use different framing."}
     }
   ]
 }

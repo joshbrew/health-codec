@@ -61,14 +61,14 @@
       "source": "../../api/local-profile-ble.ts",
       "import": "health-codec/api/local/profile-ble",
       "example": {"args":["'freeeeg16'","{ eeg: ['data'] }"],"start":"{ targetUserId, connectionId: crypto.randomUUID(), streams: ['data'] }","fields":["targetUserId","connectionId","streams"],"inputType":"ProfileBleSetup","read":"getEeg()"},
-      "usage": {"streams":["eeg"],"api":["connection","bufferStats"],"connection":["write","read","start","stop","close"]}
+      "usage": {"streams":["eeg"],"api":["connection","bufferStats"],"connection":["write","read","start","stop","close"],"payloads":{"eeg":["packet","sequence","receivedTimeMs","profileId","stream"]},"channel":"eeg1","recording":"packet","delivery":"Live Bluetooth"}
     },
     {
       "name": "profileSerialDevice",
       "source": "../../api/local-profile-serial.ts",
       "import": "health-codec/api/local/profile-serial",
       "example": {"args":["'freeeeg16'","['eeg']"],"start":"{ targetUserId, connectionId: crypto.randomUUID() }","fields":["targetUserId","connectionId"],"inputType":"ProfileSerialSetup","read":"getEeg()"},
-      "usage": {"streams":["eeg"],"api":["connection","bufferStats"],"connection":["write","start","stop","close"]}
+      "usage": {"streams":["eeg"],"api":["connection","bufferStats"],"connection":["write","start","stop","close"],"payloads":{"eeg":["packet","sequence","stream","receivedTimeMs","profileId"]},"channel":"eeg1","recording":"packet","delivery":"Live serial"}
     }
   ]
 }

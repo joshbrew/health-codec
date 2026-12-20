@@ -27,7 +27,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/garmin",
       "example": {"args": ["client"], "read": "getSleep(request)"},
-      "usage": {"query":"{ date }","reads":["getSleep(request)","getHeartRate(request)","getHrv(request)","getActivity()","getProfile()","getNutrition(request)"],"api":["read","downloadActivity"],"client":{"from":"health-codec/cloud/garmin/personal","make":"createGarminPersonalClient","fields":["request","accessToken"]}}
+      "usage": {"query":"{ date }","reads":["getSleep(request)","getHeartRate(request)","getHrv(request)","getActivity()","getProfile()","getNutrition(request)"],"api":["read","downloadActivity"],"client":{"from":"health-codec/cloud/garmin/personal","make":"createGarminPersonalClient","fields":["request","accessToken"]},"delivery":"Cloud request","payloads":{"sleep":["id","calendarDate","sleepTimeSeconds","napTimeSeconds"],"heartRate":["calendarDate","startTimestampGMT","endTimestampGMT","startTimestampLocal"],"hrv":["hrvSummary","hrvReadings","startTimestampGMT","endTimestampGMT"],"activity":["length"],"profile":["displayName","preferredLocale","measurementSystem","firstDayOfWeek"],"nutrition":["dailyNutritionContent","dailyNutritionGoals","dayEndTime","dayStartTime"]}}
     }
   ]
 }

@@ -89,7 +89,7 @@
       "source": "../../../../health-codec-node/src/integrations/ultraleap-haptics/device.mjs",
       "import": "health-codec-node/ultraleap-haptics/device",
       "example": {"args": ["options"], "start": "setup", "read": "getActivity()"},
-      "usage": {"inputs":{"options":"UltraleapHapticsDeviceOptions { pythonExecutable, libraryPath, profile, selection, mode, historyMode }"},"reads":["getActivity()","getProfile()"],"streams":["activity"],"commands":["status"],"api":["connection","stats"],"connection":["metadata","read","close","stats"]}
+      "usage": {"inputs":{"options":"UltraleapHapticsDeviceOptions { pythonExecutable, libraryPath, profile, selection, mode, historyMode }"},"reads":["getActivity()","getProfile()"],"streams":["activity"],"commands":["status"],"api":["connection","stats"],"connection":["metadata","read","close","stats"],"payloads":{"activity":["points"]},"delivery":"Host session"}
     }
   ]
 }

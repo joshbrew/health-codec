@@ -93,35 +93,35 @@
       "source": "device.ts",
       "import": "health-codec/local/airthings",
       "example": {"args": ["model", "input"], "start": "setup", "inputType": "AirthingsSetup"},
-      "usage": {"inputs":{"model":"AirthingsWaveModel","input":"{ targetUserId, connectionId }"},"streams":"selected","api":["connection","stats"],"connection":["current","information","close"],"reads":"selected"}
+      "usage": {"inputs":{"model":"AirthingsWaveModel","input":"{ targetUserId, connectionId }"},"streams":"selected","api":["connection","stats"],"connection":["current","information","close"],"reads":"selected","delivery":"Bluetooth session","layout":"Choose the model and transport. A profile describes the device. Sensor values depend on that model. Publisher messages may contain metadata instead of a measurement."}
     },
     {
       "name": "airthingsAtomDevice",
       "source": "atom-device.ts",
       "import": "health-codec/local/airthings/atom",
       "example": {"args": ["model", "input"], "start": "setup", "inputType": "AirthingsSetup"},
-      "usage": {"inputs":{"model":"AirthingsAtomModel","input":"{ targetUserId, connectionId, service }"},"streams":"selected","api":["connection","stats"],"connection":["current","connectivity","information","close"],"reads":"selected"}
+      "usage": {"inputs":{"model":"AirthingsAtomModel","input":"{ targetUserId, connectionId, service }"},"streams":"selected","api":["connection","stats"],"connection":["current","connectivity","information","close"],"reads":"selected","delivery":"Bluetooth session","layout":"Choose the model and transport. A profile describes the device. Sensor values depend on that model. Publisher messages may contain metadata instead of a measurement."}
     },
     {
       "name": "airthingsConsumerDevice",
       "source": "cloud/devices.ts",
       "import": "health-codec/cloud/airthings-consumer",
       "example": {"args": ["client", "serialNumber", "bindings"], "read": "getDevices()"},
-      "usage": {"inputs":{"bindings":"AirthingsConsumerSensorBindings { temperature, pressure }"},"reads":["getDevices()","getProfile()","getTemperature()","getPressure()"],"api":["accounts","devices","sensors","remoteControlState"]}
+      "usage": {"inputs":{"bindings":"AirthingsConsumerSensorBindings { temperature, pressure }"},"reads":["getDevices()","getProfile()","getTemperature()","getPressure()"],"api":["accounts","devices","sensors","remoteControlState"],"delivery":"Cloud request","payloads":{"devices":["devices"],"profile":["devices"],"temperature":["serialNumber","sensorType","present","sensors"],"pressure":["serialNumber","sensorType","present","sensors"]}}
     },
     {
       "name": "airthingsBusinessDevice",
       "source": "cloud/devices.ts",
       "import": "health-codec/cloud/airthings-business",
       "example": {"args": ["client", "serialNumber"], "read": "getDevices()"},
-      "usage": {"reads":["getDevices()","getProfile()","getTemperature()","getPressure()"],"api":["accounts","devices","device","battery","latestBattery","latestSamples","samples","hourlyRadon","mold","virusRisk","occupancy","ventilation","thresholdBreaches","segments","segment","segmentSamples","segmentMold","segmentVirusRisk","segmentOccupancy","segmentVentilation","segmentHourlyRadon","locations","location","locationLatestSamples","webhooks","organizations"]}
+      "usage": {"reads":["getDevices()","getProfile()","getTemperature()","getPressure()"],"api":["accounts","devices","device","battery","latestBattery","latestSamples","samples","hourlyRadon","mold","virusRisk","occupancy","ventilation","thresholdBreaches","segments","segment","segmentSamples","segmentMold","segmentVirusRisk","segmentOccupancy","segmentVentilation","segmentHourlyRadon","locations","location","locationLatestSamples","webhooks","organizations"],"delivery":"Cloud request","payloads":{"devices":["devices","limit","offset","total"],"profile":["deviceType","id","location","productName"],"temperature":["present","value","unit"],"pressure":["present","value","unit"]}}
     },
     {
       "name": "airthingsPublisherDevice",
       "source": "cloud/publisher.ts",
       "import": "health-codec/cloud/airthings-push",
       "example": {"args": ["input"], "start": "{}"},
-      "usage": {"inputs":{"input":"AirthingsPublisherOptions { kind, client, accountId, locationId, serialNumber, targetUserId, connectionId }"},"streams":"selected","api":["connection","bufferStats"],"connection":["stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"AirthingsPublisherOptions { kind, client, accountId, locationId, serialNumber, targetUserId, connectionId }"},"streams":"selected","api":["connection","bufferStats"],"connection":["stats","close"],"reads":"selected","delivery":"Cloud push","layout":"Choose the model and transport. A profile describes the device. Sensor values depend on that model. Publisher messages may contain metadata instead of a measurement."}
     }
   ]
 }

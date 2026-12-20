@@ -79,7 +79,7 @@
       "source": "device.ts",
       "import": "health-codec/clinical/sysmex-cn",
       "example": {"args": ["input"], "start": "setup", "inputType": "SysmexCnSetup", "read": "getEvents()"},
-      "usage": {"inputs":{"input":"SysmexCnOptions { source, mode, model }"},"streams":["events"],"api":["connection","stats"],"connection":["read","close","stats"]}
+      "usage": {"inputs":{"input":"SysmexCnOptions { source, mode, model }"},"streams":["events"],"api":["connection","stats"],"connection":["read","close","stats"],"payloads":{"events":["records","profile","model","original"]},"delivery":"App-supplied data"}
     }
   ]
 }

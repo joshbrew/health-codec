@@ -53,7 +53,7 @@
       "source": "../../api/local-profile-ble.ts",
       "import": "health-codec/api/local/profile-ble",
       "example": {"args":["'blueberry2'","{ ppg: ['long'] }"],"start":"{ targetUserId, connectionId: crypto.randomUUID(), streams: ['long'] }","fields":["targetUserId","connectionId","streams"],"inputType":"ProfileBleSetup","read":"getPpg()"},
-      "usage": {"streams":["ppg"],"api":["connection","bufferStats"],"connection":["write","read","start","stop","close"]}
+      "usage": {"streams":["ppg"],"api":["connection","bufferStats"],"connection":["write","read","start","stop","close"],"payloads":{"ppg":["packet","sequence","receivedTimeMs","profileId","stream"]},"delivery":"Live Bluetooth"}
     }
   ]
 }

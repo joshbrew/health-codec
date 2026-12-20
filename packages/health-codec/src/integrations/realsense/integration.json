@@ -61,14 +61,14 @@
       "source": "device.ts",
       "import": "health-codec/local/realsense",
       "example": {"args": ["options"], "start": "{}", "read": "getEvents()"},
-      "usage": {"inputs":{"options":"{ source, serial, streams }"},"reads":["getImaging()","getVideo()","getAccelerometer()","getGyroscope()","getEvents()","getProfile()"],"streams":["imaging","video","accelerometer","gyroscope","events","profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
+      "usage": {"inputs":{"options":"{ source, serial, streams }"},"reads":["getImaging()","getVideo()","getAccelerometer()","getGyroscope()","getEvents()","getProfile()"],"streams":["imaging","video","accelerometer","gyroscope","events","profile"],"api":["connection","stats"],"connection":["metadata","read","close"],"payloads":{"imaging":["records"],"video":["records"],"accelerometer":["records"],"gyroscope":["records"],"events":["records"],"profile":["acquisition","serial","sdkVersion","hostByteOrder","deviceInfo"]},"delivery":"App-supplied data"}
     },
     {
       "name": "realSenseDevice",
       "source": "../../../../health-codec-node/src/integrations/realsense/client.mjs",
       "import": "health-codec-node/realsense",
       "example": {"args": ["options"], "start": "{}", "read": "getEvents()"},
-      "usage": {"inputs":{"options":"{ serial, streams, source, pythonExecutable }"},"reads":["getImaging()","getVideo()","getAccelerometer()","getGyroscope()","getEvents()","getProfile()"],"streams":["imaging","video","accelerometer","gyroscope","events","profile"],"api":["connection","stats"],"connection":["listOptions","getOption","setOption","playbackStatus","playbackPause","playbackResume","recordingPause","recordingResume","stats","close","metadata","read"]}
+      "usage": {"inputs":{"options":"{ serial, streams, source, pythonExecutable }"},"reads":["getImaging()","getVideo()","getAccelerometer()","getGyroscope()","getEvents()","getProfile()"],"streams":["imaging","video","accelerometer","gyroscope","events","profile"],"api":["connection","stats"],"connection":["listOptions","getOption","setOption","playbackStatus","playbackPause","playbackResume","recordingPause","recordingResume","stats","close","metadata","read"],"payloads":{"imaging":["records"],"video":["records"],"accelerometer":["records"],"gyroscope":["records"],"events":["records"],"profile":["acquisition","serial","sdkVersion","hostByteOrder","deviceInfo"]},"delivery":"Host session"}
     }
   ]
 }

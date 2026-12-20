@@ -38,7 +38,7 @@
       "source": "device.ts",
       "import": "health-codec/local/moxy",
       "example": {"args": ["channel", "input"], "start": "{}", "read": "getNirs()"},
-      "usage": {"inputs":{"channel":"number","input":"MoxyDeviceOptions { source }"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","stats","close"]}
+      "usage": {"inputs":{"channel":"number","input":"MoxyDeviceOptions { source }"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","stats","close"],"payloads":{"nirs":["validity","channel","clock","thb","smo2"]},"recording":"smo2","delivery":"Live serial"}
     }
   ]
 }

@@ -18,9 +18,13 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-zepp-0.1.0.t
 
 Install the watch app and pair the companion first for live uploads. For stored snapshots, connect the authorized account or archive reader. The optional Google OAuth host uses google-auth-library@11.3.1.
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+### Synced watch snapshot · `zeppSnapshotDevice`
+
+#### Setup
 
 **Watch data** · Use `health-codec-zepp` with the core package.
 
@@ -32,14 +36,18 @@ import { zeppSnapshotDevice } from 'health-codec-zepp/device';
 
 const sensor = zeppSnapshotDevice(client);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor');
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -48,6 +56,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `zeppSnapshotDevice` |
 | --- | --- |
 | Read once | `getHeartRate()`, `getSteps()`, `getSleep()`, `getOxygenSaturation()`, `getTemperature()`, `getAccelerometer()`, `getGyroscope()` |
@@ -55,7 +65,28 @@ try {
 | Commands | `device.command('snapshot')` |
 | `device.api` | `readSnapshot` |
 
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `heartRate` | `current`, `last`, `resting`, `samples` |
+| `steps` | `current`, `target` |
+| `sleep` | `info`, `stages`, `stageConstants` |
+| `oxygenSaturation` | `value`, `time`, `retCode` |
+| `temperature` | `current`, `time` |
+| `accelerometer`, `gyroscope` | `samples` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Save a response
+
+Call this from your sync job or Refresh button. Supply `saveBatch` to persist the decoded data, original response and receipt time. Use source record IDs and timestamps to handle repeated or late uploads.
+
+~~~js
+const page = await device.getHeartRate();
+if (page.status !== 'ok') throw page;
+await saveBatch([page]);
+~~~
+
+#### Read two metrics together
 
 Read two metrics in sequence. Check the result for each metric separately.
 
@@ -69,12 +100,19 @@ console.log(batch.results.heartRate);
 console.log(batch.results.steps);
 ~~~
 
+#### Device commands
+
 Request `snapshot` through the shared command API.
 
 ~~~js
 const response = await device.command('snapshot');
 console.log(response);
 ~~~
+
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. The watch uploader runs independently. Stop any refresh timer your app started.
 
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 

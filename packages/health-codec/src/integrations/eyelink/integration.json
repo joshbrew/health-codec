@@ -57,14 +57,14 @@
       "source": "device.ts",
       "import": "health-codec/local/eyelink",
       "example": {"args": ["options"], "start": "{}", "read": "getGaze()"},
-      "usage": {"inputs":{"options":"EyeLinkSourceOptions { source, address }"},"reads":["getGaze()","getPupil()","getEvents()","getProfile()"],"streams":["gaze","pupil","events","profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
+      "usage": {"inputs":{"options":"EyeLinkSourceOptions { source, address }"},"reads":["getGaze()","getPupil()","getEvents()","getProfile()"],"streams":["gaze","pupil","events","profile"],"api":["connection","stats"],"connection":["metadata","read","close"],"payloads":{"gaze":["records","clock"],"pupil":["unit","records","clock"],"events":["records","clock"],"profile":["address","sdkVersion","trackerVersion","pupilUnit"]},"delivery":"App-supplied data"}
     },
     {
       "name": "eyeLinkDevice",
       "source": "../../../../health-codec-node/src/integrations/eyelink/client.mjs",
       "import": "health-codec-node/eyelink",
       "example": {"args": ["options"], "start": "{}", "read": "getGaze()"},
-      "usage": {"inputs":{"options":"{ source, pythonExecutable, address, recording }"},"reads":["getGaze()","getPupil()","getEvents()","getProfile()"],"streams":["gaze","pupil","events","profile"],"api":["connection","stats"],"connection":["status","configure","message","startRecording","stopRecording","calibrate","driftCorrect","openDataFile","closeDataFile","transferDataFile","read","stats","close","metadata"]}
+      "usage": {"inputs":{"options":"{ source, pythonExecutable, address, recording }"},"reads":["getGaze()","getPupil()","getEvents()","getProfile()"],"streams":["gaze","pupil","events","profile"],"api":["connection","stats"],"connection":["status","configure","message","startRecording","stopRecording","calibrate","driftCorrect","openDataFile","closeDataFile","transferDataFile","read","stats","close","metadata"],"payloads":{"gaze":["records","clock"],"pupil":["unit","records","clock"],"events":["records","clock"],"profile":["address","sdkVersion","trackerVersion","pupilUnit"]},"delivery":"Host session"}
     }
   ]
 }

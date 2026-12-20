@@ -50,14 +50,14 @@
       "source": "device.ts",
       "import": "health-codec/local/xsens",
       "example": {"args": ["input"], "start": "{}"},
-      "usage": {"inputs":{"input":"{ profile, source, characterId }"},"streams":"selected","api":["connection","stats"],"connection":["read","write","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"{ profile, source, characterId }"},"streams":"selected","api":["connection","stats"],"connection":["read","write","stats","close"],"reads":"selected","delivery":"App-supplied data","layout":"Select the character and motion fields. Use the sample counter and time code to associate readings with one frame."}
     },
     {
       "name": "mvnUdpDevice",
       "source": "../../../../health-codec-node/src/integrations/xsens/device.mjs",
       "import": "health-codec-node/xsens",
       "example": {"args": ["options"], "start": "{}"},
-      "usage": {"inputs":{"options":"{ udp, profile, source, characterId }"},"streams":"selected","api":["connection","stats","udp"],"connection":["read","write","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"options":"{ udp, profile, source, characterId }"},"streams":"selected","api":["connection","stats","udp"],"connection":["read","write","stats","close"],"reads":"selected","delivery":"Network feed","layout":"Select the character and motion fields. Use the sample counter and time code to associate readings with one frame."}
     }
   ]
 }

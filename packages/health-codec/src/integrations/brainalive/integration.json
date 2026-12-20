@@ -33,7 +33,7 @@
       "source": "device.ts",
       "import": "health-codec/local/brainalive",
       "example": {"args": ["options"], "start": "setup", "read": "getEeg()"},
-      "usage": {"reads":["getEeg()","getAccelerometer()","getGyroscope()","getEvents()"],"streams":["eeg","accelerometer","gyroscope","events"],"api":["connection","bufferStats"],"connection":["start","stop","close"]}
+      "usage": {"reads":["getEeg()","getAccelerometer()","getGyroscope()","getEvents()"],"streams":["eeg","accelerometer","gyroscope","events"],"api":["connection","bufferStats"],"connection":["start","stop","close"],"payloads":{"eeg":["channels","sampleCount","layout","counts","nominalMicrovolts"],"accelerometer":["channels","unit","sampleCount","layout","counts"],"gyroscope":["channels","unit","sampleCount","layout","counts"],"events":["kind"]},"delivery":"App-supplied data"}
     }
   ]
 }

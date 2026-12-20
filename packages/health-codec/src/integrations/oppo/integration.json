@@ -17,8 +17,8 @@
       "name": "oppoHealthDevice",
       "source": "device.ts",
       "import": "health-codec/local/oppo",
-      "example": {"args": ["input"], "start": "setup", "read": "getSleep()"},
-      "usage": {"inputs":{"input":"OppoHealthOptions { targetUserId, connectionId, bridge, deviceId, provider, originAppIds, records }"},"reads":["getSleep(request)","getHeartRate(request)","getSteps(request)","getOxygenSaturation(request)","getActivity(request)","getWeight(request)","getBodyComposition(request)","getRespiration(request)","getHrv(request)","getTemperature(request)","getProfile()"],"api":["close","availability","readAccess","requestReadAccess","historyPage","changesPage","history","changes"]}
+      "example": {"args": ["input"], "start": "setup", "read": "getSleep(request)"},
+      "usage": {"inputs":{"input":"OppoHealthOptions { targetUserId, connectionId, bridge, deviceId, provider, originAppIds, records }"},"reads":["getSleep(request)","getHeartRate(request)","getSteps(request)","getOxygenSaturation(request)","getActivity(request)","getWeight(request)","getBodyComposition(request)","getRespiration(request)","getHrv(request)","getTemperature(request)","getProfile()"],"api":["close","availability","readAccess","requestReadAccess","historyPage","changesPage","history","changes"],"delivery":"Phone health history","payloads":{"sleep":["changes","hasMore","nextCursor"],"heartRate":["changes","hasMore","nextCursor"],"steps":["changes","hasMore","nextCursor"],"oxygenSaturation":["changes","hasMore","nextCursor"],"activity":["changes","hasMore","nextCursor"],"weight":["changes","hasMore","nextCursor"],"bodyComposition":["changes","hasMore","nextCursor"],"respiration":["changes","hasMore","nextCursor"],"hrv":["changes","hasMore","nextCursor"],"temperature":["changes","hasMore","nextCursor"],"profile":["kind","brand","provider","originAppIds"]},"query":"{ fromTimeMs, toTimeMs }"}
     }
   ]
 }

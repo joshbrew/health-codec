@@ -68,35 +68,35 @@
       "source": "device.ts",
       "import": "health-codec/files/clarius",
       "example": {"args": ["input"], "start": "setup", "read": "getImaging()"},
-      "usage": {"inputs":{"input":"ClariusRawDeviceOptions"},"reads":["getImaging()","getProfile()"],"streams":["imaging","profile"],"api":["connection","stats"],"connection":["read","readFrame","seek","stats","close"]}
+      "usage": {"inputs":{"input":"ClariusRawDeviceOptions"},"reads":["getImaging()","getProfile()"],"streams":["imaging","profile"],"api":["connection","stats"],"connection":["read","readFrame","seek","stats","close"],"payloads":{"imaging":["samples","header","kind","index","fileOffset"],"profile":["id","numFrames","numScanLines","numSamplesPerLine","sampleSizeInBytes"]},"delivery":"Recording or file"}
     },
     {
       "name": "clariusSidecarDevice",
       "source": "sidecar-device.ts",
       "import": "health-codec/files/clarius",
       "example": {"args": ["kind", "input"], "start": "setup"},
-      "usage": {"inputs":{"input":"ClariusSidecarDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"ClariusSidecarDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","close"],"reads":"selected","delivery":"Recording or file","layout":"Choose a sidecar type. Inertial vectors and metadata records have different fields. Match the recording clock before aligning them with images."}
     },
     {
       "name": "clariusCastDevice",
       "source": "cast-device.ts",
       "import": "health-codec/local/clarius",
       "example": {"args": ["options"], "start": "setup", "read": "getEvents()"},
-      "usage": {"inputs":{"options":"ClariusCastDeviceOptions"},"reads":["getEvents()","getImaging()","getAccelerometer()","getGyroscope()","getMagnetometer()"],"streams":["events","imaging","accelerometer","gyroscope","magnetometer"],"api":["connection","bufferStats"],"connection":["close"]}
+      "usage": {"inputs":{"options":"ClariusCastDeviceOptions"},"reads":["getEvents()","getImaging()","getAccelerometer()","getGyroscope()","getMagnetometer()"],"streams":["events","imaging","accelerometer","gyroscope","magnetometer"],"api":["connection","bufferStats"],"connection":["close"],"payloads":{"events":["kind"],"imaging":["kind","data","info"],"accelerometer":["unit","x","y","z","timestampNs"],"gyroscope":["unit","x","y","z","timestampNs"],"magnetometer":["unit","x","y","z","timestampNs"]},"delivery":"App-supplied data"}
     },
     {
       "name": "clariusCastSourceDevice",
       "source": "cast-source.ts",
       "import": "health-codec/local/clarius",
       "example": {"args": ["options"], "start": "setup", "read": "getEvents()"},
-      "usage": {"reads":["getEvents()","getImaging()","getAccelerometer()","getGyroscope()","getMagnetometer()"],"streams":["events","imaging","accelerometer","gyroscope","magnetometer"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"reads":["getEvents()","getImaging()","getAccelerometer()","getGyroscope()","getMagnetometer()"],"streams":["events","imaging","accelerometer","gyroscope","magnetometer"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"events":["kind"],"imaging":["kind","data","info"],"accelerometer":["unit","x","y","z","timestampNs"],"gyroscope":["unit","x","y","z","timestampNs"],"magnetometer":["unit","x","y","z","timestampNs"]},"delivery":"App-supplied data"}
     },
     {
       "name": "clariusCastNativeDevice",
       "source": "../../../../health-codec-node/src/integrations/clarius/client.mjs",
       "import": "health-codec-node/clarius",
       "example": {"args": ["input"], "start": "{}", "read": "getEvents()"},
-      "usage": {"inputs":{"input":"{ source, libraryPath, port, pythonExecutable, librarySha256, address, certificate, storeDir }"},"reads":["getEvents()","getImaging()","getAccelerometer()","getGyroscope()","getMagnetometer()"],"streams":["events","imaging","accelerometer","gyroscope","magnetometer"],"api":["connection","stats"],"connection":["read","probeInfo","status","stats","close"]}
+      "usage": {"inputs":{"input":"{ source, libraryPath, port, pythonExecutable, librarySha256, address, certificate, storeDir }"},"reads":["getEvents()","getImaging()","getAccelerometer()","getGyroscope()","getMagnetometer()"],"streams":["events","imaging","accelerometer","gyroscope","magnetometer"],"api":["connection","stats"],"connection":["read","probeInfo","status","stats","close"],"payloads":{"events":["kind"],"imaging":["kind","data","info"],"accelerometer":["unit","x","y","z","timestampNs"],"gyroscope":["unit","x","y","z","timestampNs"],"magnetometer":["unit","x","y","z","timestampNs"]},"delivery":"Host session"}
     }
   ]
 }

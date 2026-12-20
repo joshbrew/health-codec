@@ -78,28 +78,28 @@
       "source": "device.ts",
       "import": "health-codec/local/brainaccess",
       "example": {"args": ["input", "options"], "start": "setup", "read": "getEeg()"},
-      "usage": {"inputs":{"input":"BrainAccessConfig { uid, sourceId, eeg }","options":"BrainAccessDeviceOptions"},"streams":["eeg"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"inputs":{"input":"BrainAccessConfig { uid, sourceId, eeg }","options":"BrainAccessDeviceOptions"},"streams":["eeg"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"eeg":["channels","timestamps","sampleRateHz","outputMode","streamId"]},"recording":"bridge","delivery":"LSL feed"}
     },
     {
       "name": "brainAccessDevice",
       "source": "../../../../health-codec-node/src/integrations/brainaccess/device.mjs",
       "import": "health-codec-node/brainaccess",
       "example": {"args": ["config", "options"], "start": "{}", "read": "getEeg()"},
-      "usage": {"inputs":{"config":"BrainAccessConfig { uid, sourceId, eeg }","options":"BrainAccessNativeOptions { source, libraryPath }"},"streams":["eeg"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
+      "usage": {"inputs":{"config":"BrainAccessConfig { uid, sourceId, eeg }","options":"BrainAccessNativeOptions { source, libraryPath }"},"streams":["eeg"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"payloads":{"eeg":["channels","timestamps","sampleRateHz","outputMode","streamId"]},"recording":"bridge","delivery":"LSL feed"}
     },
     {
       "name": "brainAccessSdkSourceDevice",
       "source": "sdk/device.ts",
       "import": "health-codec/local/brainaccess/sdk",
       "example": {"args": ["selection", "input"], "start": "{}", "read": "getEcg()"},
-      "usage": {"inputs":{"selection":"BrainAccessSdkSelection","input":"BrainAccessSdkSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"inputs":{"selection":"BrainAccessSdkSelection","input":"BrainAccessSdkSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"eeg":["channels","sampleRateHz","unit","sampleCount","sequence"],"emg":["channels","sampleRateHz","unit","sampleCount","sequence"],"ecg":["channels","sampleRateHz","unit","sampleCount","sequence"],"eog":["channels","sampleRateHz","unit","sampleCount","sequence"],"profile":["channels","sampleRateHz","profile","deviceName","sdkVersion"]},"delivery":"App-supplied data"}
     },
     {
       "name": "brainAccessSdkDevice",
       "source": "../../../../health-codec-node/src/integrations/brainaccess/sdk-client.mjs",
       "import": "health-codec-node/brainaccess/sdk",
       "example": {"args": ["selection", "options"], "start": "{}", "read": "getEcg()"},
-      "usage": {"inputs":{"selection":"BrainAccessSdkSelection","options":"{ source, expectedSerial, channels, libraryPath, pythonExecutable, deviceName }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","metadata","runtime","getCapturePlan","getChargingSettings","getStatus","getBattery","getCoreConfig","getAnnotations","readLog","stats","close","annotate","clearAnnotations","setChargingSettings","pause","resume"]}
+      "usage": {"inputs":{"selection":"BrainAccessSdkSelection","options":"{ source, expectedSerial, channels, libraryPath, pythonExecutable, deviceName }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","metadata","runtime","getCapturePlan","getChargingSettings","getStatus","getBattery","getCoreConfig","getAnnotations","readLog","stats","close","annotate","clearAnnotations","setChargingSettings","pause","resume"],"payloads":{"eeg":["channels","sampleRateHz","unit","sampleCount","sequence"],"emg":["channels","sampleRateHz","unit","sampleCount","sequence"],"ecg":["channels","sampleRateHz","unit","sampleCount","sequence"],"eog":["channels","sampleRateHz","unit","sampleCount","sequence"],"profile":["channels","sampleRateHz","profile","deviceName","sdkVersion"]},"delivery":"Host session"}
     }
   ]
 }

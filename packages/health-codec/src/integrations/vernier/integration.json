@@ -12,7 +12,7 @@
       "source": "device.ts",
       "import": "health-codec/local/vernier",
       "example": {"args": ["mapping", "input"], "start": "{}"},
-      "usage": {"inputs":{"mapping":"GoDirectMapping","input":"{ source, expectedDeviceId, periodUs }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","command","start","next","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"GoDirectMapping","input":"{ source, expectedDeviceId, periodUs }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","command","start","next","stats","close"],"reads":"selected","delivery":"App-supplied data","layout":"Select active sensor channels on the probe. Channels can have different units and rates. Keep the sensor identity with each value."}
     }
   ]
 }

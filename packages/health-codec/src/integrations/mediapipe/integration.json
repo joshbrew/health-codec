@@ -42,7 +42,7 @@
       "source": "device.ts",
       "import": "health-codec/local/mediapipe",
       "example": {"args": ["input"], "start": "{}", "read": "getActivity()"},
-      "usage": {"inputs":{"input":"{ source, runtime, task }"},"reads":["getActivity()","getProfile()"],"streams":["activity","profile"],"api":["connection","stats"],"connection":["infer","read","metadata","stats","close"]}
+      "usage": {"inputs":{"input":"{ source, runtime, task }"},"reads":["getActivity()","getProfile()"],"streams":["activity","profile"],"api":["connection","stats"],"connection":["infer","read","metadata","stats","close"],"payloads":{"activity":["kind","result","sequence","input","task"],"profile":["kind","task","sdkContract","observedSdkVersion","runtime"]},"delivery":"App-supplied frames"}
     }
   ]
 }

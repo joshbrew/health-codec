@@ -25,8 +25,8 @@
       "name": "wearDevice",
       "source": "device.ts",
       "import": "health-codec/local/wear/device",
-      "example": {"args": ["client", "mapping"], "start": "setup", "fields": ["nodeId", "source", "streams"], "inputType": "WearStartOptions"},
-      "usage": {"streams":"selected","api":["connection","stats"],"connection":["stop","read","close"],"reads":"selected"}
+      "example": {"args":["client","{ accelerometer: ['android.accelerometer'] }"],"start":"{ ...setup, streams: ['android.accelerometer'] }","fields":["nodeId","source","streams"],"inputType":"WearStartOptions","read":"getAccelerometer()"},
+      "usage": {"streams":["accelerometer"],"api":["connection","stats"],"connection":["stop","read","close"],"reads":["getAccelerometer()"],"delivery":"Paired watch session","payloads":{"accelerometer":["channels","timestamps","valid","droppedSamples","clock"]},"recording":"wear"}
     }
   ]
 }

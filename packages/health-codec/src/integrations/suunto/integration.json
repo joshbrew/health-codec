@@ -27,7 +27,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/suunto",
       "example": {"args": ["client"], "read": "getSleep(request)"},
-      "usage": {"query":"{ fromMs, toMs }","reads":["getSleep(request)","getHeartRate(request)","getActivity()"],"api":["uploadStatus"],"client":{"from":"health-codec/cloud/suunto","make":"createSuuntoDataClient","fields":["request","accessToken","subscriptionKey"]}}
+      "usage": {"query":"{ fromMs, toMs }","reads":["getSleep(request)","getHeartRate(request)","getActivity()"],"api":["uploadStatus"],"client":{"from":"health-codec/cloud/suunto","make":"createSuuntoDataClient","fields":["request","accessToken","subscriptionKey"]},"delivery":"Cloud request","payloads":{"sleep":["length"],"heartRate":["length"],"activity":["error","metadata","payload"]}}
     }
   ]
 }

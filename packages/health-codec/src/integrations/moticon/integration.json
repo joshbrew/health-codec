@@ -95,35 +95,35 @@
       "source": "device.ts",
       "import": "health-codec/local/moticon",
       "example": {"args": ["mapping", "input"], "start": "{}"},
-      "usage": {"inputs":{"input":"MoticonTextDeviceOptions { source }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"MoticonTextDeviceOptions { source }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected","delivery":"Recording or file","layout":"Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged."}
     },
     {
       "name": "moticonUdpDevice",
       "source": "device.ts",
       "import": "health-codec/local/moticon",
       "example": {"args": ["mapping", "input"], "start": "{}"},
-      "usage": {"inputs":{"input":"{ source, layout }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","write","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"{ source, layout }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","write","stats","close"],"reads":"selected","delivery":"Network feed","layout":"Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged."}
     },
     {
       "name": "moticonUdpDeviceNode",
       "source": "../../../../health-codec-node/src/integrations/moticon/device.mjs",
       "import": "health-codec-node/moticon",
       "example": {"args": ["mapping", "options"], "start": "{}"},
-      "usage": {"inputs":{"options":"MoticonNodeOptions { udp, source, layout }"},"streams":"selected","api":["connection","stats","udp"],"connection":["metadata","read","write","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"options":"MoticonNodeOptions { udp, source, layout }"},"streams":"selected","api":["connection","stats","udp"],"connection":["metadata","read","write","stats","close"],"reads":"selected","delivery":"Network feed","layout":"Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged."}
     },
     {
       "name": "moticonEndpointDevice",
       "source": "endpoint/device.ts",
       "import": "health-codec/local/moticon-endpoint",
       "example": {"args": ["mapping", "options"], "start": "setup"},
-      "usage": {"inputs":{"mapping":"MoticonEndpointMapping","options":"MoticonEndpointDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"MoticonEndpointMapping","options":"MoticonEndpointDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","stats","close"],"reads":"selected","delivery":"App-supplied data","layout":"Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged."}
     },
     {
       "name": "moticonEndpointDeviceNode",
       "source": "../../../../health-codec-node/src/integrations/moticon/endpoint.mjs",
       "import": "health-codec-node/moticon/endpoint",
       "example": {"args": ["mapping", "options"], "start": "{}"},
-      "usage": {"inputs":{"mapping":"MoticonEndpointMapping","options":"MoticonEndpointNodeOptions { profile, source, tcp }"},"streams":"selected","api":["connection","stats"],"connection":["tcp","metadata","read","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"MoticonEndpointMapping","options":"MoticonEndpointNodeOptions { profile, source, tcp }"},"streams":"selected","api":["connection","stats"],"connection":["tcp","metadata","read","stats","close"],"reads":"selected","delivery":"Host session","layout":"Select left and right insoles and match the export or network layout. Keep pressure cells, acceleration and force separate. Preserve opaque Endpoint payloads unchanged."}
     }
   ]
 }

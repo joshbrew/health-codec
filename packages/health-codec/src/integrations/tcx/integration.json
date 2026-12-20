@@ -8,7 +8,7 @@
       "source": "device.ts",
       "import": "health-codec/files/tcx",
       "example": {"start": "xml", "read": "getActivity()"},
-      "usage": {"reads":["getActivity()","getHeartRate()","getCadence()","getSpeed()","getPower()"],"streams":["activity","heartRate","cadence","speed","power"],"api":["readTcx","readXml"]}
+      "usage": {"reads":["getActivity()","getHeartRate()","getCadence()","getSpeed()","getPower()"],"streams":["activity","heartRate","cadence","speed","power"],"api":["readTcx","readXml"],"payloads":{"activity":["kind","node","offset"],"heartRate":["time","heartRateBpm","latitude","longitude","altitudeMeters"],"cadence":["time","heartRateBpm","latitude","longitude","altitudeMeters"],"speed":["time","heartRateBpm","latitude","longitude","altitudeMeters"],"power":["time","heartRateBpm","latitude","longitude","altitudeMeters"]},"delivery":"Recording or file"}
     }
   ]
 }

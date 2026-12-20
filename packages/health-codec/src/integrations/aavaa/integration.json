@@ -33,7 +33,7 @@
       "source": "device.ts",
       "import": "health-codec/local/aavaa",
       "example": {"args": ["metric", "options"], "start": "setup", "read": "getEvents()"},
-      "usage": {"inputs":{"metric":"AavaaV3Metric","options":"{ floatByteOrder, tickByteOrder }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getEvents()"],"streams":["eeg","emg","ecg","eog","events"],"api":["connection","bufferStats"],"connection":["start","stop","close"]}
+      "usage": {"inputs":{"metric":"AavaaV3Metric","options":"{ floatByteOrder, tickByteOrder }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getEvents()"],"streams":["eeg","emg","ecg","eog","events"],"api":["connection","bufferStats"],"connection":["start","stop","close"],"payloads":{"eeg":["values","channels","unit","sampleCount","layout"],"emg":["values","channels","unit","sampleCount","layout"],"ecg":["values","channels","unit","sampleCount","layout"],"eog":["values","channels","unit","sampleCount","layout"],"events":["kind","prefixBytes","batch","pendingBytes"]},"delivery":"App-supplied data"}
     }
   ]
 }

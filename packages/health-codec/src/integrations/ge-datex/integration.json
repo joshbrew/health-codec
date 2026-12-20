@@ -59,7 +59,7 @@
       "source": "device.ts",
       "import": "health-codec/clinical/datex",
       "example": {"args": ["mapping", "input"], "start": "setup"},
-      "usage": {"inputs":{"mapping":"DatexMapping","input":"DatexDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"DatexMapping","input":"DatexDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","stats","close"],"reads":"selected","delivery":"App-supplied data","layout":"Select the DRI observation or waveform channel. Interpret numeric fields with their validity codes and retain waveform timing."}
     }
   ]
 }

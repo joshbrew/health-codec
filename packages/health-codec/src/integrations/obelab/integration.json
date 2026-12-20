@@ -81,35 +81,35 @@
       "source": "lsl.ts",
       "import": "health-codec/local/obelab",
       "example": {"args": ["config", "options"], "start": "setup", "read": "getNirs()"},
-      "usage": {"inputs":{"config":"NirsitConfig { model, channels, uid }","options":"NirsDeviceOptions"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"inputs":{"config":"NirsitConfig { model, channels, uid }","options":"NirsDeviceOptions"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"nirs":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"LSL feed"}
     },
     {
       "name": "nirsitGatewayDevice",
       "source": "gateway.ts",
       "import": "health-codec/local/obelab",
       "example": {"args": ["config"], "start": "setup", "fields": ["url", "token", "streamId"], "inputType": "BrowserGatewaySetup", "read": "getNirs()"},
-      "usage": {"inputs":{"config":"NirsitConfig { model, channels, uid }"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","readWithRaw","clockCorrection","clock","hasConsumers","push","insertMarker","close"]}
+      "usage": {"inputs":{"config":"NirsitConfig { model, channels, uid }"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","readWithRaw","clockCorrection","clock","hasConsumers","push","insertMarker","close"],"payloads":{"nirs":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"LSL feed"}
     },
     {
       "name": "nirsitDevice",
       "source": "../../../../health-codec-node/src/integrations/obelab/device.mjs",
       "import": "health-codec-node/obelab",
       "example": {"args": ["config"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "NirsSetup", "read": "getNirs()"},
-      "usage": {"inputs":{"config":"NirsitConfig { model, channels, uid }"},"streams":["nirs"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
+      "usage": {"inputs":{"config":"NirsitConfig { model, channels, uid }"},"streams":["nirs"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"payloads":{"nirs":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"LSL feed"}
     },
     {
       "name": "nirsitSnirfDevice",
       "source": "snirf.ts",
       "import": "health-codec/files/obelab",
       "example": {"args": ["options"], "start": "setup", "read": "getNirs()"},
-      "usage": {"inputs":{"options":"NirsitSnirfOptions { expected }"},"streams":["nirs"],"api":["connection"]}
+      "usage": {"inputs":{"options":"NirsitSnirfOptions { expected }"},"streams":["nirs"],"api":["connection"],"payloads":{"nirs":["time","samples","measurements","format","formatVersion"]},"recording":"snirf","delivery":"Recording or file"}
     },
     {
       "name": "nirsitSnirfDevice",
       "source": "../../../../health-codec-node/src/integrations/obelab/snirf.mjs",
       "import": "health-codec-node/obelab/snirf",
       "example": {"args": ["options"], "start": "{}", "read": "getNirs()"},
-      "usage": {"inputs":{"options":"NirsitSnirfFileOptions { path, expected }"},"streams":["nirs"],"api":["connection"]}
+      "usage": {"inputs":{"options":"NirsitSnirfFileOptions { path, expected }"},"streams":["nirs"],"api":["connection"],"payloads":{"nirs":["time","samples","measurements","format","formatVersion"]},"recording":"snirf","delivery":"Recording or file"}
     }
   ]
 }

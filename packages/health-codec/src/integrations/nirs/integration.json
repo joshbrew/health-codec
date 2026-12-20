@@ -24,7 +24,7 @@
       "source": "lsl.ts",
       "import": "health-codec/local/nirs",
       "example": {"args": ["input", "options"], "start": "setup", "read": "getNirs()"},
-      "usage": {"inputs":{"input":"NirsConfig { uid, channels }","options":"NirsDeviceOptions"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"inputs":{"input":"NirsConfig { uid, channels }","options":"NirsDeviceOptions"},"streams":["nirs"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"nirs":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"LSL feed"}
     }
   ]
 }

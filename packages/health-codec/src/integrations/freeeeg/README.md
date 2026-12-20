@@ -16,7 +16,9 @@ Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Choose a hardware profile
+## Setup
+
+### Choose a hardware profile
 
 Shared family codec; choose the concrete FreeEEG16/32/128 profile and its serial/BLE common factory.
 
@@ -34,6 +36,10 @@ const packets = decodeFreeEeg(frame, 32);
 
 console.log(packets);
 ~~~
+
+## Cleanup
+
+Decoding a frame opens no connection. Stop your input loop and close the port or device you used to supply bytes.
 
 Entry points · `health-codec/local/devices`
 

@@ -44,8 +44,8 @@
       "name": "trignoDevice",
       "source": "device.ts",
       "import": "health-codec/local/trigno",
-      "example": {"args": ["mapping", "connect"], "start": "setup"},
-      "usage": {"inputs":{"connect":"callback"},"streams":"selected","api":["connection","stats"],"connection":["start","stop","read","query","querySensor","queryChannel","close"],"reads":"selected"}
+      "example": {"args":["{ emg: 'primary', accelerometer: 'aux' }","connect"],"start":"setup","read":"getEmg()"},
+      "usage": {"streams":["emg","accelerometer"],"api":["connection","stats"],"connection":["start","stop","read","query","querySensor","queryChannel","close"],"reads":["getEmg()","getAccelerometer()"],"delivery":"Network feed","payloads":{"emg":["samples","sampleRateHz","firstSampleIndex","port","clockId"],"accelerometer":["samples","sampleRateHz","firstSampleIndex","port","clockId"]},"recording":"trigno"}
     }
   ]
 }

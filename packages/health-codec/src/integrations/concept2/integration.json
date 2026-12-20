@@ -25,7 +25,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/concept2",
       "example": {"args": ["client"], "read": "getActivity()"},
-      "usage": {"reads":["getActivity()","getProfile()"],"api":["user","results","result","strokes"],"client":{"from":"health-codec/cloud/concept2","make":"createConcept2DataClient","fields":["environment","request","accessToken"]}}
+      "usage": {"reads":["getActivity()","getProfile()"],"api":["user","results","result","strokes"],"client":{"from":"health-codec/cloud/concept2","make":"createConcept2DataClient","fields":["environment","request","accessToken"]},"delivery":"Cloud request","payloads":{"activity":["data","meta"],"profile":["data"]}}
     }
   ]
 }

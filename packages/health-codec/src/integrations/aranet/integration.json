@@ -43,7 +43,7 @@
       "source": "device.ts",
       "import": "health-codec/local/aranet",
       "example": {"args": ["model", "input"], "start": "setup", "inputType": "AranetSetup"},
-      "usage": {"inputs":{"model":"AranetModel","input":"{ targetUserId, connectionId }"},"streams":"selected","api":["connection","stats"],"connection":["current","information","history","logMetadata","settings","setBluetoothRange","setSmartHomeIntegration","close"],"reads":"selected"}
+      "usage": {"inputs":{"model":"AranetModel","input":"{ targetUserId, connectionId }"},"streams":"selected","api":["connection","stats"],"connection":["current","information","history","logMetadata","settings","setBluetoothRange","setSmartHomeIntegration","close"],"reads":"selected","delivery":"Bluetooth session","layout":"Use the model profile to choose supported observations. Distinguish a current measurement from an indexed history entry and preserve its unit."}
     }
   ]
 }

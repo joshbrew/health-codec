@@ -18,9 +18,15 @@ npm install ./release/health-codec-0.1.0.tgz
 
 Build the Android host with health-codec-android-haptics or provide its bridge contract.
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Choose a route** · Device status and controls. Expand the other options below for their setup and examples.
+
+### Device status and controls · `androidViewFeedbackDevice`
+
+#### Setup
 
 Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/ANDROID-HAPTICS.md) for the accepted values.
 
@@ -34,14 +40,18 @@ import {
 
 const sensor = androidViewFeedbackDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -49,6 +59,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `androidViewFeedbackDevice` |
 | --- | --- |
@@ -58,7 +70,13 @@ try {
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `play`, `snapshot`, `close` |
 
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `profile` | `session`, `capabilities`, `state`, `nativeTimeMs` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Device commands
 
 Request `snapshot` through the shared command API.
 
@@ -67,14 +85,23 @@ const response = await device.command('snapshot');
 console.log(response);
 ~~~
 
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop active output using the control supported by this device before closing the app.
+
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 
 Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
-### Other ways to connect or read
+## Other ways to connect or read
 
 <details>
-<summary>androidVibratorDevice · health-codec/local/android-vibrator</summary>
+<summary>androidVibratorDevice · Device status and controls · health-codec/local/android-vibrator</summary>
+
+### Device status and controls · `androidVibratorDevice`
+
+#### Setup
 
 Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/ANDROID-HAPTICS.md) for the accepted values.
 
@@ -86,14 +113,18 @@ import { androidVibratorDevice } from 'health-codec/local/android-vibrator';
 
 const sensor = androidVibratorDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -101,6 +132,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `androidVibratorDevice` |
 | --- | --- |
@@ -110,7 +143,13 @@ try {
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `play`, `stop`, `snapshot`, `getEffectSupport`, `getPrimitiveSupport`, `getPrimitiveDurations`, `close`, `getFrequencyProfile`, `getPresetSupport` |
 
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `profile` | `session`, `capabilities`, `hostActive`, `nativeTimeMs` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Device commands
 
 Request `snapshot` through the shared command API.
 
@@ -119,10 +158,19 @@ const response = await device.command('snapshot');
 console.log(response);
 ~~~
 
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop active output using the control supported by this device before closing the app.
+
 </details>
 
 <details>
-<summary>androidVibratorManagerDevice · health-codec/local/android-vibrator-manager</summary>
+<summary>androidVibratorManagerDevice · Device status and controls · health-codec/local/android-vibrator-manager</summary>
+
+### Device status and controls · `androidVibratorManagerDevice`
+
+#### Setup
 
 Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/ANDROID-HAPTICS.md) for the accepted values.
 
@@ -136,14 +184,18 @@ import {
 
 const sensor = androidVibratorManagerDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -151,6 +203,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `androidVibratorManagerDevice` |
 | --- | --- |
@@ -160,7 +214,13 @@ try {
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `play`, `stop`, `snapshot`, `getVibratorProfile`, `getEffectSupport`, `getPrimitiveSupport`, `getPrimitiveDurations`, `close`, `getFrequencyProfile`, `getPresetSupport` |
 
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `profile` | `session`, `capabilities`, `hostActive`, `nativeTimeMs` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Device commands
 
 Request `snapshot` through the shared command API.
 
@@ -168,6 +228,11 @@ Request `snapshot` through the shared command API.
 const response = await device.command('snapshot');
 console.log(response);
 ~~~
+
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop active output using the control supported by this device before closing the app.
 
 </details>
 

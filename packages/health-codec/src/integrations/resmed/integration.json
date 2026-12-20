@@ -60,29 +60,29 @@
       "name": "resmedEdfDevice",
       "source": "device.ts",
       "import": "health-codec/files/resmed",
-      "example": {"args": ["kind", "channels", "options"], "start": "setup"},
-      "usage": {"inputs":{"options":"ResmedEdfOptions { source }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","container","read","close"],"reads":"selected"}
+      "example": {"args":["'BRP'","[{ role: 'flow', signalIndex: 0, label: 'Flow.40ms' }]","options"],"start":"setup","read":"getRespiration()"},
+      "usage": {"inputs":{"options":"ResmedEdfOptions { source }"},"streams":["respiration"],"api":["connection","stats"],"connection":["metadata","container","read","close"],"reads":["getRespiration()"],"delivery":"Recording or file","payloads":{"respiration":["channels","recordIndex","onsetSeconds","clockId","done"]},"recording":"edf"}
     },
     {
       "name": "resmedIdentificationDevice",
       "source": "identification.ts",
       "import": "health-codec/files/resmed",
       "example": {"args": ["kind", "inputOptions"], "start": "setup", "read": "getProfile()"},
-      "usage": {"inputs":{"kind":"ResmedIdentificationKind","inputOptions":"ResmedIdentificationDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","close"]}
+      "usage": {"inputs":{"kind":"ResmedIdentificationKind","inputOptions":"ResmedIdentificationDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","close"],"payloads":{"profile":["kind","format","sourceText","recognized","reported"]},"delivery":"Recording or file"}
     },
     {
       "name": "resmedStrDevice",
       "source": "str.ts",
       "import": "health-codec/files/resmed",
       "example": {"args": ["options"], "start": "setup", "read": "getProfile()"},
-      "usage": {"inputs":{"options":"ResmedStrOptions { source }"},"reads":["getProfile()","getRespiration()","getPressure()"],"streams":["profile","respiration","pressure"],"api":["connection","stats"],"connection":["metadata","container","schema","read","close"]}
+      "usage": {"inputs":{"options":"ResmedStrOptions { source }"},"reads":["getProfile()","getRespiration()","getPressure()"],"streams":["profile","respiration","pressure"],"api":["connection","stats"],"connection":["metadata","container","schema","read","close"],"payloads":{"profile":["representation","recordIndex","clock","mask","summary"],"respiration":["representation","recordIndex","clock","fields","done"],"pressure":["representation","recordIndex","clock","fields","done"]},"delivery":"Recording or file"}
     },
     {
       "name": "resmedSessionsDevice",
       "source": "sessions.ts",
       "import": "health-codec/files/resmed",
       "example": {"args": ["options"], "read": "getProfile()"},
-      "usage": {"inputs":{"options":"ResmedSessionsDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","close"]}
+      "usage": {"inputs":{"options":"ResmedSessionsDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","close"],"payloads":{"profile":["kind","clock","str","identification","unresolvedStrRecords"]},"delivery":"Recording or file"}
     }
   ]
 }

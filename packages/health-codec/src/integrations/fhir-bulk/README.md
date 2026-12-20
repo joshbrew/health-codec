@@ -16,7 +16,9 @@ Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Open the protocol session
+## Setup
+
+### Open the protocol session
 
 A bulk export is an asynchronous job and typed NDJSON stream; preserve job/cancellation/paging APIs instead of pretending it is a live sensor.
 
@@ -168,3 +170,7 @@ Rows contain `data`, `raw` (same unedited parsed object), exact `rawText`, owned
 Focused synthetic checks exercise the real local HTTP sequence, authenticated/signed/external downloads, native outcomes and partial success, all UTF-8/CRLF split positions, limits, cancellation/deadlines, polling ownership/backoff, paused readers, exact byte ownership and an actual Node worker. Strict public consumers verify concrete Epic kickoff hints and Observation/Bundle/OperationOutcome outputs with `skipLibCheck:false`. No real patient, Epic tenant, clinical device, cloud key or live hospital feed was used. [Machine evidence](../../../evidence/coverage/fhir-bulk-coverage.json) records exact checks and source digests.
 
 Reviewed 2026-10-23: [HL7 Bulk Data STU2 export](https://hl7.org/fhir/uv/bulkdata/STU2/export.html), [FHIR R4 asynchronous pattern](https://hl7.org/fhir/R4/async.html), [NDJSON specification](https://github.com/ndjson/ndjson-spec), and [Epic's Bulk Data tutorial](https://fhir.epic.com/Documentation?docId=fhir_bulk_data&section=Using_the_Bulk_Data_APIs). The STU2 publication is explicitly version-pinned; newer IG behavior requires its own audit. No vendor runtime or implementation source was copied. [Clinical inventory](../../../docs/clinical/CLINICAL.md) distinguishes protocol code from organization/model acceptance.
+
+## Cleanup
+
+Finish or cancel pending reads. Release any session, listener or transport your app opened. A standalone message parser has no connection to close.

@@ -40,7 +40,7 @@
       "source": "device.ts",
       "import": "health-codec/local/gamepad",
       "example": {"args": ["input"], "start": "{}", "read": "getProfile()"},
-      "usage": {"inputs":{"input":"GamepadHapticsOptions { index, targetUserId, connectionId }"},"commands":["play(input)","stop"],"api":["connection","discover"],"connection":["profile","play","stop","close","stats"]}
+      "usage": {"inputs":{"input":"GamepadHapticsOptions { index, targetUserId, connectionId }"},"commands":["play(input)","stop"],"api":["connection","discover"],"connection":["profile","play","stop","close","stats"],"delivery":"Device status and controls","payloads":{"profile":["device","actuator","limits"]}}
     }
   ]
 }

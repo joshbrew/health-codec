@@ -27,7 +27,7 @@
       "source": "device.ts",
       "import": "health-codec/api/local/banglejs",
       "example": {"start": "{ targetUserId, connectionId: crypto.randomUUID() }", "read": "getPpg()"},
-      "usage": {"reads":["getPpg()","getHeartRate()","getAccelerometer()","getMagnetometer()","getPressure()"],"streams":["ppg","heartRate","accelerometer","magnetometer","pressure"],"api":["connection","bufferStats"],"connection":["start","stop","ping","close"]}
+      "usage": {"reads":["getPpg()","getHeartRate()","getAccelerometer()","getMagnetometer()","getPressure()"],"streams":["ppg","heartRate","accelerometer","magnetometer","pressure"],"api":["connection","bufferStats"],"connection":["start","stop","ping","close"],"payloads":{"ppg":["channels","timestampsMs","sequence","clockId","receivedTimeMs"],"heartRate":["channels","timestampsMs","sequence","clockId","receivedTimeMs"],"accelerometer":["channels","timestampsMs","sequence","clockId","receivedTimeMs"],"magnetometer":["channels","timestampsMs","sequence","clockId","receivedTimeMs"],"pressure":["channels","timestampsMs","sequence","clockId","receivedTimeMs"]},"recording":"milliseconds","delivery":"Live Bluetooth"}
     }
   ]
 }

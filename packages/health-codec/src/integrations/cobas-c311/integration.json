@@ -51,7 +51,7 @@
       "source": "device.ts",
       "import": "health-codec/clinical/cobas-c311",
       "example": {"args": ["input"], "start": "{}", "read": "getEvents()"},
-      "usage": {"inputs":{"input":"CobasC311DeviceOptions { source, mode }"},"streams":["events"],"api":["connection","stats"],"connection":["read","close","stats"]}
+      "usage": {"inputs":{"input":"CobasC311DeviceOptions { source, mode }"},"streams":["events"],"api":["connection","stats"],"connection":["read","close","stats"],"payloads":{"events":["records","profile","original"]},"delivery":"App-supplied data"}
     }
   ]
 }

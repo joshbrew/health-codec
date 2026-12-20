@@ -70,42 +70,42 @@
       "source": "device.ts",
       "import": "health-codec/files/philips-pap",
       "example": {"args": ["inputOptions"], "start": "setup", "read": "getProfile()"},
-      "usage": {"inputs":{"inputOptions":"PhilipsPrs1DeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
+      "usage": {"inputs":{"inputOptions":"PhilipsPrs1DeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","read","close"],"payloads":{"profile":["header","kind","index","offset","endOffset"]},"delivery":"Recording or file"}
     },
     {
       "name": "philipsPropertiesDevice",
       "source": "properties.ts",
       "import": "health-codec/files/philips-pap",
       "example": {"args": ["inputOptions"], "start": "setup", "read": "getProfile()"},
-      "usage": {"inputs":{"inputOptions":"PhilipsPropertiesDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","close"]}
+      "usage": {"inputs":{"inputOptions":"PhilipsPropertiesDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","close"],"payloads":{"profile":["kind","format","identity","sourceText","lines"]},"delivery":"Recording or file"}
     },
     {
       "name": "philipsSignalsDevice",
       "source": "signals.ts",
       "import": "health-codec/files/philips-pap",
       "example": {"args": ["kind", "profile", "inputOptions"], "start": "setup", "read": "getProfile()"},
-      "usage": {"inputs":{"kind":"PhilipsSignalKind","inputOptions":"PhilipsSignalDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
+      "usage": {"inputs":{"kind":"PhilipsSignalKind","inputOptions":"PhilipsSignalDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","read","close"],"payloads":{"profile":["channels","kind","profile","coverage","format"]},"delivery":"Recording or file"}
     },
     {
       "name": "philipsReportsDevice",
       "source": "reports.ts",
       "import": "health-codec/files/philips-pap",
       "example": {"args": ["kind", "profile", "inputOptions"], "start": "setup", "read": "getProfile()"},
-      "usage": {"inputs":{"kind":"PhilipsReportKind","inputOptions":"PhilipsReportDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
+      "usage": {"inputs":{"kind":"PhilipsReportKind","inputOptions":"PhilipsReportDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","read","close"],"payloads":{"profile":["records","kind","format","profile","settingsEntries"]},"delivery":"Recording or file"}
     },
     {
       "name": "philipsEventsDevice",
       "source": "events.ts",
       "import": "health-codec/files/philips-pap",
       "example": {"args": ["profile", "inputOptions"], "start": "setup", "read": "getProfile()"},
-      "usage": {"inputs":{"inputOptions":"PhilipsEventDeviceOptions { source }"},"reads":["getProfile()","getEvents()"],"streams":["profile","events"],"api":["connection","stats"],"connection":["metadata","read","close"]}
+      "usage": {"inputs":{"inputOptions":"PhilipsEventDeviceOptions { source }"},"reads":["getProfile()","getEvents()"],"streams":["profile","events"],"api":["connection","stats"],"connection":["metadata","read","close"],"payloads":{"profile":["records","events","kind","profile","unprojectedRecordIndices"],"events":["data","done","standard"]},"delivery":"Recording or file"}
     },
     {
       "name": "philipsSessionsDevice",
       "source": "sessions.ts",
       "import": "health-codec/files/philips-pap",
       "example": {"args": ["options"], "read": "getProfile()"},
-      "usage": {"inputs":{"options":"PhilipsSessionsDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","read","close"]}
+      "usage": {"inputs":{"options":"PhilipsSessionsDeviceOptions { source }"},"streams":["profile"],"api":["connection","stats"],"connection":["metadata","read","close"],"payloads":{"profile":["kind","clock","scope","files","anchors"]},"delivery":"Recording or file"}
     }
   ]
 }

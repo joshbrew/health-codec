@@ -66,14 +66,14 @@
       "source": "device.ts",
       "import": "health-codec/files/wfdb",
       "example": {"args": ["options"], "start": "setup", "read": "getEvents(request)"},
-      "usage": {"query":"WfdbRead { frameCount }","streams":["events"],"api":["connection"]}
+      "usage": {"query":"WfdbRead { frameCount }","streams":["events"],"api":["connection"],"payloads":{"events":["startFrame","frameCount","parts"]},"delivery":"Recording or file"}
     },
     {
       "name": "wfdbDevice",
       "source": "../../../../health-codec-node/src/integrations/wfdb/client.mjs",
       "import": "health-codec-node/wfdb",
       "example": {"start": "setup", "fields": ["headerPath"], "inputType": "WfdbFilesOptions", "read": "getEvents(request)"},
-      "usage": {"query":"WfdbRead { frameCount }","streams":["events"],"api":["connection"]}
+      "usage": {"query":"WfdbRead { frameCount }","streams":["events"],"api":["connection"],"payloads":{"events":["startFrame","frameCount","parts"]},"delivery":"Recording or file"}
     }
   ]
 }

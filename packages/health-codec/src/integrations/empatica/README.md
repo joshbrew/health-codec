@@ -16,9 +16,15 @@ Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Choose a route** · Recording or file. Expand the other options below for their setup and examples.
+
+### Recording or file · `empaticaE4Device`
+
+#### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
@@ -30,14 +36,18 @@ import { empaticaE4Device } from 'health-codec/files/empatica';
 
 const sensor = empaticaE4Device(files);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getHeartRate();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.heartRate);
   } else {
     console.error(result.status);
   }
@@ -46,19 +56,28 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `empaticaE4Device` |
 | --- | --- |
 | Read once | `getHeartRate()`, `getAccelerometer()`, `getPpg()`, `getEda()`, `getTemperature()`, `getHrv()` |
 | Stream names | `heartRate`, `accelerometer`, `ppg`, `eda`, `temperature`, `hrv` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `heartRate`, `accelerometer`, `ppg`, `eda`, `temperature` | `values`, `channels`, `unit`, `header`, `kind` |
+| `hrv` | `header`, `detections`, `kind`, `type`, `firstDetectionIndex` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('heartRate', (data) => {
-  console.log(data);
+  console.log(data?.values, data?.channels);
   return ++count < 10;
 });
 
@@ -66,14 +85,197 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+To switch signals, choose another enabled stream name from the table and use its fields. Stop the first reader before switching on a shared connection.
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**heartRate** · Use the file start and first sample index. Keep the signal’s original unit.
+
+~~~js
+const recording = device.record('heartRate', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    if (!data.values.length) return;
+    const rate = data.header.sampleRateHz;
+    const start = data.header.timestampStartSeconds;
+
+    return {
+      clockId: 'unix',
+      startTimeMs: (start + data.firstSampleIndex / rate) * 1000,
+      sampleRateHz: rate,
+      channels: [{ key: 'heartRate', unit: data.unit, values: data.values }],
+    };
+  },
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+**accelerometer** · Use the file start and first sample index. Separate each XYZ triplet into three arrays.
+
+~~~js
+const recording = device.record('accelerometer', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    if (!data.values.length) return;
+    const rate = data.header.sampleRateHz;
+    const start = data.header.timestampStartSeconds;
+
+    return {
+      clockId: 'unix',
+      startTimeMs: (start + data.firstSampleIndex / rate) * 1000,
+      sampleRateHz: rate,
+      channels: data.channels.map((key, axis) => ({
+        key,
+        unit: data.unit,
+        values: data.values.filter((_, i) => i % 3 === axis),
+      })),
+    };
+  },
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+**hrv** · Each beat has its own offset from the file start. Keep the interval values in seconds.
+
+~~~js
+const recording = device.record('hrv', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    if (!data.detections.length) return;
+    const start = data.header.timestampStartSeconds;
+
+    return {
+      clockId: 'unix',
+      timestampsMs: data.detections.map(
+        beat => (start + beat.offsetSeconds) * 1000,
+      ),
+      channels: [{
+        key: 'ibi',
+        unit: 's',
+        values: data.detections.map(beat => beat.intervalSeconds),
+      }],
+    };
+  },
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('heartRate')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('heartRate', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 
 Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
-### Other ways to connect or read
+## Other ways to connect or read
 
 <details>
-<summary>empaticaBiomarkerDevice · health-codec/files/empatica</summary>
+<summary>empaticaBiomarkerDevice · Recording or file · health-codec/files/empatica</summary>
+
+### Recording or file · `empaticaBiomarkerDevice`
+
+#### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
@@ -85,7 +287,11 @@ import { empaticaBiomarkerDevice } from 'health-codec/files/empatica';
 
 const sensor = empaticaBiomarkerDevice(mapping);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
@@ -105,36 +311,121 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `empaticaBiomarkerDevice` |
 | --- | --- |
 | Available readings | Choose from `device.capabilities().read` after setup |
 | Stream names | Choose from `device.capabilities().stream` after setup |
 
+Use the study’s enabled measurements. Biomarker rows carry a timestamp and missing-value reason. Raw EmbracePlus blocks keep their header and records. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+#### Inspect the active mapping
+
+Use the returned names when choosing a metric. This prints the available operations and the fields in one successful response.
+
+~~~js
+console.log(device.capabilities());
+const item = await device.read(metric, request);
+if (item.status !== 'ok') throw item;
+const value = Object.values(item.data)[0];
+console.log(value && typeof value === 'object' ? Object.keys(value) : value);
+~~~
+
+#### Subscribe to readings
+
+Choose `metric` from the active stream list. Use the driver’s query as `request`, or `undefined` if none is required. The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 if (!device.capabilities().stream.includes(metric)) {
-  throw new Error('Choose a stream enabled in this configuration');
+  throw new Error('Select an enabled stream');
 }
 
 let count = 0;
-for await (const reading of device.stream(metric, request)) {
-  if (reading.status !== 'ok') {
-    console.error(reading.status);
-    break;
-  }
+const live = device.subscribe(
+  metric,
+  (data) => {
+    console.log(data);
+    return ++count < 10;
+  },
+  request,
+);
 
-  console.log(reading.data);
-  if (++count === 10) break;
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream(metric, request)) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
 }
 ~~~
+
+#### Handle events and stops
+
+Check `device.capabilities().stream.includes('events')` before selecting a device event feed. `onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+let count = 0;
+const live = device.subscribe(metric, {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+}, request);
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
 </details>
 
 <details>
-<summary>empaticaRawDevice · health-codec/files/empatica</summary>
+<summary>empaticaRawDevice · Recording or file · health-codec/files/empatica</summary>
+
+### Recording or file · `empaticaRawDevice`
+
+#### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
@@ -148,7 +439,11 @@ import { empaticaRawDevice } from 'health-codec/files/empatica';
 
 const sensor = empaticaRawDevice(metrics, open);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
@@ -168,31 +463,112 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `empaticaRawDevice` |
 | --- | --- |
 | Available readings | Choose from `device.capabilities().read` after setup |
 | Stream names | Choose from `device.capabilities().stream` after setup |
 
+Use the study’s enabled measurements. Biomarker rows carry a timestamp and missing-value reason. Raw EmbracePlus blocks keep their header and records. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-Choose a metric and its request from the active configuration. This loop stops after ten readings or at the end of the stream.
+#### Inspect the active mapping
+
+Use the returned names when choosing a metric. This prints the available operations and the fields in one successful response.
+
+~~~js
+console.log(device.capabilities());
+const item = await device.read(metric, request);
+if (item.status !== 'ok') throw item;
+const value = Object.values(item.data)[0];
+console.log(value && typeof value === 'object' ? Object.keys(value) : value);
+~~~
+
+#### Subscribe to readings
+
+Choose `metric` from the active stream list. Use the driver’s query as `request`, or `undefined` if none is required. The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 if (!device.capabilities().stream.includes(metric)) {
-  throw new Error('Choose a stream enabled in this configuration');
+  throw new Error('Select an enabled stream');
 }
 
 let count = 0;
-for await (const reading of device.stream(metric, request)) {
-  if (reading.status !== 'ok') {
-    console.error(reading.status);
-    break;
-  }
+const live = device.subscribe(
+  metric,
+  (data) => {
+    console.log(data);
+    return ++count < 10;
+  },
+  request,
+);
 
-  console.log(reading.data);
-  if (++count === 10) break;
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream(metric, request)) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
 }
 ~~~
+
+#### Handle events and stops
+
+Check `device.capabilities().stream.includes('events')` before selecting a device event feed. `onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+if (!device.capabilities().stream.includes(metric)) {
+  throw new Error('Select an enabled stream');
+}
+
+let count = 0;
+const live = device.subscribe(metric, {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+}, request);
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+4. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
 </details>
 

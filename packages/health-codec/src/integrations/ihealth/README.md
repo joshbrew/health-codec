@@ -16,9 +16,15 @@ Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Choose a route** · Cloud request · Host session. Expand the other options below for their setup and examples.
+
+### Cloud request · `iHealthDevice`
+
+#### Setup
 
 **Account data** · Run the client on a trusted host. Keep credentials there and handle renewals in the app.
 
@@ -34,14 +40,18 @@ import { createIHealthDataClient } from 'health-codec/cloud/ihealth';
 const client = createIHealthDataClient(clientOptions);
 const sensor = iHealthDevice(client);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor');
 
   const result = await device.getBloodPressure();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.bloodPressure);
   } else {
     console.error(result.status);
   }
@@ -50,13 +60,32 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `iHealthDevice` |
 | --- | --- |
 | Read once | `getBloodPressure()`, `getWeight()`, `getGlucose()`, `getOxygenSaturation()`, `getActivity()`, `getSleep()`, `getNutrition()`, `getTemperature()`, `getHeartRate()`, `getProfile()` |
 | Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `measurements`, `pages`, `profile` |
 
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `bloodPressure`, `weight`, `glucose`, `oxygenSaturation`, `activity`, `sleep`, `nutrition`, `temperature`, `heartRate` | `length` |
+| `profile` | `HeightUnit`, `WeightUnit`, `dateofbirth`, `gender` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Save a response
+
+Call this from your sync job or Refresh button. Supply `saveBatch` to persist the decoded data, original response and receipt time. Use source record IDs and timestamps to handle repeated or late uploads.
+
+~~~js
+const page = await device.getBloodPressure();
+if (page.status !== 'ok') throw page;
+await saveBatch([page]);
+~~~
+
+#### Read two metrics together
 
 Read two metrics in sequence. Check the result for each metric separately.
 
@@ -70,14 +99,23 @@ console.log(batch.results.bloodPressure);
 console.log(batch.results.weight);
 ~~~
 
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop any poller you started and close your own store or HTTP client. Closing the handle leaves the account grant in place.
+
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 
 Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
-### Other ways to connect or read
+## Other ways to connect or read
 
 <details>
-<summary>iHealthSdkDevice · health-codec/local/ihealth</summary>
+<summary>iHealthSdkDevice · Host session · health-codec/local/ihealth</summary>
+
+### Host session · `iHealthSdkDevice`
+
+#### Setup
 
 Supply `model`, `input` when creating the driver. See the [driver guide](../../../docs/home-health/IHEALTH.md) for the accepted values. Include `targetUserId`, `connectionId` in `setup` (`IHealthSdkSetup`).
 
@@ -89,14 +127,18 @@ import { iHealthSdkDevice } from 'health-codec/local/ihealth';
 
 const sensor = iHealthSdkDevice(model, input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
   const result = await device.getEvents();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.events);
   } else {
     console.error(result.status);
   }
@@ -105,6 +147,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `iHealthSdkDevice` |
 | --- | --- |
 | Read once | `getEvents()` |
@@ -112,9 +156,13 @@ try {
 | `device.api` | `connection`, `bufferStats` |
 | `device.api.connection()` | `getDeviceInfo`, `startMeasurement`, `getBattery`, `begin`, `close` |
 
+Choose one SDK model. Its model-specific events and measurements share the same adapter. Keep the event type and original native payload.
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
@@ -127,7 +175,59 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('events')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+Select `'events'` to receive the driver’s event data when enabled. `onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('events', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
 Inspect the reader with `device.api.bufferStats()` before closing the connection.
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For the complete readings example, leave the loop with `break` and await the final write.
+3. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
 </details>
 

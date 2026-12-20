@@ -97,21 +97,21 @@
       "source": "web-device.ts",
       "import": "health-codec/local/esphome/web",
       "example": {"args": ["bindings", "input"], "start": "setup", "inputType": "EsphomeWebSetup"},
-      "usage": {"inputs":{"input":"{ targetUserId, connectionId, url }"},"api":["connection"],"connection":["close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"{ targetUserId, connectionId, url }"},"api":["connection"],"connection":["close"],"reads":"selected","delivery":"Host query","layout":"Bind the entity ID or native key to your metric. Separate discovery metadata from state updates and check availability before using a value."}
     },
     {
       "name": "esphomeEventDevice",
       "source": "event-device.ts",
       "import": "health-codec/local/esphome/events",
       "example": {"args": ["bindings", "input"], "start": "setup", "inputType": "EsphomeWebSetup"},
-      "usage": {"inputs":{"input":"EsphomeEventDeviceOptions { targetUserId, connectionId, url }"},"streams":"selected","api":["connection","bufferStats"],"connection":["fetch","entity","current","configuration","snapshot","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"EsphomeEventDeviceOptions { targetUserId, connectionId, url }"},"streams":"selected","api":["connection","bufferStats"],"connection":["fetch","entity","current","configuration","snapshot","stats","close"],"reads":"selected","delivery":"Live state feed","layout":"Bind the entity ID or native key to your metric. Separate discovery metadata from state updates and check availability before using a value."}
     },
     {
       "name": "esphomeNativeDevice",
       "source": "../../../../health-codec-node/src/integrations/esphome/device.mjs",
       "import": "health-codec-node/esphome/device",
       "example": {"args": ["bindings", "options"], "start": "setup", "inputType": "EsphomeNativeSetup"},
-      "usage": {"inputs":{"options":"EsphomeNativeDeviceOptions { targetUserId, connectionId, host }"},"streams":"selected","api":["connection","bufferStats"],"connection":["snapshot","entity","current","subscribe","close","stats"],"reads":"selected"}
+      "usage": {"inputs":{"options":"EsphomeNativeDeviceOptions { targetUserId, connectionId, host }"},"streams":"selected","api":["connection","bufferStats"],"connection":["snapshot","entity","current","subscribe","close","stats"],"reads":"selected","delivery":"Live state feed","layout":"Bind the entity ID or native key to your metric. Separate discovery metadata from state updates and check availability before using a value."}
     }
   ]
 }

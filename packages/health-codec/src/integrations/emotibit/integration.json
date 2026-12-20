@@ -116,35 +116,35 @@
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
       "import": "health-codec-node/profiles",
       "example": {"args": ["'emotibit'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getPpg()"},
-      "usage": {"reads":["getPpg()","getAccelerometer()","getGyroscope()","getMagnetometer()","getEda()","getTemperature()"],"streams":["ppg","accelerometer","gyroscope","magnetometer","eda","temperature"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
+      "usage": {"reads":["getPpg()","getAccelerometer()","getGyroscope()","getMagnetometer()","getEda()","getTemperature()"],"streams":["ppg","accelerometer","gyroscope","magnetometer","eda","temperature"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"],"payloads":{"ppg":["channels","timestamps","sampleRateHz","native","sequence"],"accelerometer":["channels","timestamps","sampleRateHz","native","sequence"],"gyroscope":["channels","timestamps","sampleRateHz","native","sequence"],"magnetometer":["channels","timestamps","sampleRateHz","native","sequence"],"eda":["channels","timestamps","sampleRateHz","native","sequence"],"temperature":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"BrainFlow board session"}
     },
     {
       "name": "emotiBitDevice",
       "source": "device.ts",
       "import": "health-codec/local/emotibit",
       "example": {"args": ["metrics", "input"], "start": "{}"},
-      "usage": {"inputs":{"metrics":"readonly EmotiBitMetric[]","input":"{ source }"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"metrics":"readonly EmotiBitMetric[]","input":"{ source }"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","close"],"reads":"selected","delivery":"Host session","layout":"Choose optical, heart rate, motion, EDA or temperature signals available on this transport. A packet can contain several values for one metric. Preserve the packet timing."}
     },
     {
       "name": "emotiBitWifiDevice",
       "source": "../../../../health-codec-node/src/integrations/emotibit/wifi.mjs",
       "import": "health-codec-node/emotibit",
       "example": {"args": ["metrics", "options"], "start": "{}"},
-      "usage": {"inputs":{"metrics":"readonly EmotiBitMetric[]","options":"EmotiBitWifiDeviceOptions { source, wifi }"},"streams":"selected","commands":["setPower(input)","startRecording(input)","stopRecording"],"api":["connection","stats","wifi"],"connection":["read","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"metrics":"readonly EmotiBitMetric[]","options":"EmotiBitWifiDeviceOptions { source, wifi }"},"streams":"selected","commands":["setPower(input)","startRecording(input)","stopRecording"],"api":["connection","stats","wifi"],"connection":["read","stats","close"],"reads":"selected","delivery":"Network feed","layout":"Choose optical, heart rate, motion, EDA or temperature signals available on this transport. A packet can contain several values for one metric. Preserve the packet timing."}
     },
     {
       "name": "emotiBitOscDevice",
       "source": "osc.ts",
       "import": "health-codec/local/emotibit",
       "example": {"args": ["metrics", "input"], "start": "{}"},
-      "usage": {"inputs":{"input":"{ source }"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"{ source }"},"streams":"selected","api":["connection","stats"],"connection":["read","stats","close"],"reads":"selected","delivery":"Network feed","layout":"Choose optical, heart rate, motion, EDA or temperature signals available on this transport. A packet can contain several values for one metric. Preserve the packet timing."}
     },
     {
       "name": "emotiBitOscUdpDevice",
       "source": "../../../../health-codec-node/src/integrations/emotibit/osc.mjs",
       "import": "health-codec-node/emotibit",
       "example": {"args": ["metrics", "input"], "start": "{}"},
-      "usage": {"inputs":{"input":"EmotiBitOscUdpOptions { source, udp }"},"streams":"selected","api":["connection","stats","udp"],"connection":["read","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"EmotiBitOscUdpOptions { source, udp }"},"streams":"selected","api":["connection","stats","udp"],"connection":["read","stats","close"],"reads":"selected","delivery":"Network feed","layout":"Choose optical, heart rate, motion, EDA or temperature signals available on this transport. A packet can contain several values for one metric. Preserve the packet timing."}
     }
   ]
 }

@@ -97,28 +97,28 @@
       "source": "device.ts",
       "import": "health-codec/local/dsi",
       "example": {"args": ["input", "options"], "start": "setup", "read": "getEeg()"},
-      "usage": {"inputs":{"input":"DsiConfig { uid, eeg }","options":"DsiDeviceOptions"},"streams":["eeg"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"inputs":{"input":"DsiConfig { uid, eeg }","options":"DsiDeviceOptions"},"streams":["eeg"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"eeg":["channels","timestamps","sampleRateHz","streamId","sequence"]},"recording":"bridge","delivery":"LSL feed"}
     },
     {
       "name": "dsiDevice",
       "source": "../../../../health-codec-node/src/integrations/dsi/device.mjs",
       "import": "health-codec-node/dsi",
       "example": {"args": ["config", "options"], "start": "{}", "read": "getEeg()"},
-      "usage": {"inputs":{"config":"DsiConfig { uid, eeg }","options":"DsiNativeOptions { source, libraryPath }"},"streams":["eeg"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
+      "usage": {"inputs":{"config":"DsiConfig { uid, eeg }","options":"DsiNativeOptions { source, libraryPath }"},"streams":["eeg"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"payloads":{"eeg":["channels","timestamps","sampleRateHz","streamId","sequence"]},"recording":"bridge","delivery":"LSL feed"}
     },
     {
       "name": "dsiSdkSourceDevice",
       "source": "sdk/device.ts",
       "import": "health-codec/local/dsi/sdk",
       "example": {"args": ["selection", "input"], "start": "{}", "read": "getEcg()"},
-      "usage": {"inputs":{"selection":"DsiSdkSelection","input":"DsiSdkSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"inputs":{"selection":"DsiSdkSelection","input":"DsiSdkSourceOptions { source }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"eeg":["channels","sampleRateHz","unit","sampleCount","metric"],"emg":["channels","sampleRateHz","unit","sampleCount","metric"],"ecg":["channels","sampleRateHz","unit","sampleCount","metric"],"eog":["channels","sampleRateHz","unit","sampleCount","metric"],"profile":["channels","sampleRateHz","profile","serialNumber","apiVersion"]},"delivery":"App-supplied data"}
     },
     {
       "name": "dsiSdkDevice",
       "source": "../../../../health-codec-node/src/integrations/dsi/sdk/client.mjs",
       "import": "health-codec-node/dsi/sdk",
       "example": {"args": ["selection", "options"], "start": "{}", "read": "getEcg()"},
-      "usage": {"inputs":{"selection":"DsiSdkSelection"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","metadata","runtime","getStatus","stats","close"]}
+      "usage": {"inputs":{"selection":"DsiSdkSelection"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","metadata","runtime","getStatus","stats","close"],"payloads":{"eeg":["channels","sampleRateHz","unit","sampleCount","metric"],"emg":["channels","sampleRateHz","unit","sampleCount","metric"],"ecg":["channels","sampleRateHz","unit","sampleCount","metric"],"eog":["channels","sampleRateHz","unit","sampleCount","metric"],"profile":["channels","sampleRateHz","profile","serialNumber","apiVersion"]},"delivery":"Host session"}
     }
   ]
 }

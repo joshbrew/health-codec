@@ -93,7 +93,7 @@
       "source": "../../../../health-codec-node/src/integrations/openhaptics/device.mjs",
       "import": "health-codec-node/openhaptics/device",
       "example": {"args": ["options"], "start": "setup", "read": "getActivity()"},
-      "usage": {"inputs":{"options":"OpenHapticsDeviceOptions { pythonExecutable, bridgeLibraryPath, libraryPath, profile, selection, mode }"},"reads":["getForce()","getTorque()","getActivity()","getProfile()"],"streams":["activity","force","torque"],"commands":["status"],"api":["connection","stats"],"connection":["metadata","read","readBatch","close","stats"]}
+      "usage": {"inputs":{"options":"OpenHapticsDeviceOptions { pythonExecutable, bridgeLibraryPath, libraryPath, profile, selection, mode }"},"reads":["getForce()","getTorque()","getActivity()","getProfile()"],"streams":["activity","force","torque"],"commands":["status"],"api":["connection","stats"],"connection":["metadata","read","readBatch","close","stats"],"payloads":{"activity":["HD_CURRENT_BUTTONS","HD_CURRENT_SAFETY_SWITCH","HD_CURRENT_INKWELL_SWITCH","HD_CURRENT_ENCODER_VALUES","HD_CURRENT_POSITION"],"force":["HD_CURRENT_FORCE"],"torque":["HD_CURRENT_TORQUE","HD_CURRENT_JOINT_TORQUE","HD_CURRENT_GIMBAL_TORQUE"]},"delivery":"Host session"}
     }
   ]
 }

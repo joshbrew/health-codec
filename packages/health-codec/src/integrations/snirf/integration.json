@@ -33,7 +33,7 @@
       "source": "device.ts",
       "import": "health-codec/files/snirf",
       "example": {"args": ["options"], "start": "setup", "read": "getNirs()"},
-      "usage": {"inputs":{"options":"SnirfDeviceOptions"},"streams":["nirs"],"api":["connection"]}
+      "usage": {"inputs":{"options":"SnirfDeviceOptions"},"streams":["nirs"],"api":["connection"],"payloads":{"nirs":["time","samples","measurements","format","formatVersion"]},"recording":"snirf","delivery":"Recording or file"}
     }
   ]
 }

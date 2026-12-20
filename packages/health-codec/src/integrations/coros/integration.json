@@ -26,7 +26,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/coros",
       "example": {"args": ["client"], "read": "getSleep(request)"},
-      "usage": {"reads":["getSleep()","getHrv()","getHeartRate()","getActivity()","getProfile()","getDevices()"],"api":["call","listTools","close"],"client":{"from":"health-codec/cloud/coros","make":"createCorosClient","fields":["rpc"]}}
+      "usage": {"reads":["getSleep()","getHrv()","getHeartRate()","getActivity()","getProfile()","getDevices()"],"api":["call","listTools","close"],"client":{"from":"health-codec/cloud/coros","make":"createCorosClient","fields":["rpc"]},"delivery":"Cloud request","payloads":{"sleep":["content","structuredContent","isError"],"hrv":["content","structuredContent","isError"],"heartRate":["content","structuredContent","isError"],"activity":["content","structuredContent","isError"],"profile":["content","structuredContent","isError"],"devices":["content","structuredContent","isError"]}}
     }
   ]
 }

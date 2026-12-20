@@ -41,7 +41,7 @@ const guideMarker = '<!-- generated driver guide -->';
 const labels = {bluetooth:'Bluetooth',serial:'Serial',native:'Native',cloud:'Cloud',file:'Files',codec:'Codec','native-history':'Health store'};
 const recipes = {brainflow:'native-brainflow-board',lsl:'native-lsl-inlet',zepp:'zepp-watch-to-google-drive-and-sheets','apple-health':'healthkit-or-health-connect-history','health-connect':'healthkit-or-health-connect-history','wear-os':'wear-os-and-optional-samsung-sensors',fhir:'clinic-or-hospital-fhir-records','bluetooth-standard':'browser-bluetooth-heart-rate-strap'};
 for (const [section,ids] of Object.entries(sections)) {
-  const rows = ['| Driver | Pathways | Packages |','| --- | --- | --- |'];
+  const rows = ['| Driver | Data source | Pathways | Packages |','| --- | --- | --- | --- |'];
   for(const id of [...ids].sort()) {
     const m=byId.get(id), facts=summary.get(id);
     assert(facts,'Missing docs/reference/SUPPORT.md entry for '+id);
@@ -53,7 +53,8 @@ for (const [section,ids] of Object.entries(sections)) {
       assert(packages.get(pkg)?.exports[path.length?'./'+path.join('/'):'.'],id+' unknown import '+entry);
     }
     const kinds=unique(m.routes.filter(r=>r.entrypoints.length).map(r=>labels[r.kind]));
-    rows.push('| ['+name+']('+id+'/README.md) | '+(kinds.join(', ')||'Access notes only')+' | '+(owners.map(n=>n.replace('health-codec-node','Node').replace('health-codec-zepp','Zepp').replace('health-codec','Core')).join(', ')||'—')+' |');
+    const delivery=unique((m.commonHandles??[]).map(h=>h.usage.delivery)).join(', ')||facts.path;
+    rows.push('| ['+name+']('+id+'/README.md) | '+delivery+' | '+(kinds.join(', ')||'Access notes only')+' | '+(owners.map(n=>n.replace('health-codec-node','Node').replace('health-codec-zepp','Zepp').replace('health-codec','Core')).join(', ')||'—')+' |');
     const file=resolve(drivers,id,'README.md');
     const current=read(file).split(guideMarker)[0];
     const notes=(current.includes(end)?current.split(end)[1]:current.slice(current.indexOf('\n')+1)).trim();
@@ -77,6 +78,12 @@ for (const [section,ids] of Object.entries(sections)) {
       const guide=resolve(dirname(file),m.guide);
       const body=rebase(read(guide).trim().replace(/^# /,'## '), guide);
       info.push(guideMarker,body);
+    }
+    if(!m.commonHandles?.length&&['pipeline','protocol'].includes(m.access.kind)){
+      assert(info.includes(guideMarker),id);
+      info.push('## Cleanup',m.access.kind==='pipeline'
+        ? 'Finish pending writes before saving the sync position. Stop any scheduled jobs you started and close the store or file reader you opened.'
+        : 'Finish or cancel pending reads. Release any session, listener or transport your app opened. A standalone message parser has no connection to close.');
     }
     render(file,info.join('\n\n'));
   }

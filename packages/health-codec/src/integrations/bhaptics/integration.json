@@ -45,7 +45,7 @@
       "source": "device.ts",
       "import": "health-codec/local/bhaptics",
       "example": {"args": ["options"], "start": "setup", "fields": ["appId", "apiKey"], "inputType": "BhapticsLogin", "read": "getProfile()"},
-      "usage": {"inputs":{"options":"BhapticsOptions { sdk, targets }"},"reads":["getProfile()","getDevices()"],"commands":["play(input)","stop","status","mappings"],"api":["connection"],"connection":["close","play","stop","devices","mappings","status"]}
+      "usage": {"inputs":{"options":"BhapticsOptions { sdk, targets }"},"reads":["getProfile()","getDevices()"],"commands":["play(input)","stop","status","mappings"],"api":["connection"],"connection":["close","play","stop","devices","mappings","status"],"delivery":"Device status and controls","payloads":{"profile":["protocol","initialized","targets","eventKeys"],"devices":["length"]}}
     }
   ]
 }

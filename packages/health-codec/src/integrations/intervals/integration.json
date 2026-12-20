@@ -26,7 +26,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/intervals",
       "example": {"args": ["client"], "read": "getSleep(request)"},
-      "usage": {"reads":["getSleep()","getHeartRate()","getHrv()","getActivity(request)","getProfile()"],"api":["read"],"client":{"from":"health-codec/cloud/intervals","make":"createIntervalsDataClient","fields":["request","authentication"]}}
+      "usage": {"reads":["getSleep()","getHeartRate()","getHrv()","getActivity(request)","getProfile()"],"api":["read"],"client":{"from":"health-codec/cloud/intervals","make":"createIntervalsDataClient","fields":["request","authentication"]},"delivery":"Cloud request","payloads":{"sleep":["length"],"heartRate":["length"],"hrv":["length"],"activity":["length"],"profile":["id","name","firstname","lastname"]}}
     }
   ]
 }

@@ -70,7 +70,7 @@
       "source": "device.ts",
       "import": "health-codec/cloud/honor",
       "example": {"args": ["client"], "read": "getHeartRate(request)"},
-      "usage": {"query":"HonorTimeRange { fromMs, toMs }","reads":["getHeartRate(request)","getSleep(request)","getSteps(request)","getGlucose(request)","getBloodPressure(request)","getOxygenSaturation(request)","getWeight(request)","getBodyComposition(request)","getTemperature(request)","getActivity(request)"],"api":["sampleSets","statistics","sampleRecords","statisticRecords","healthRecords","sportRecords"]}
+      "usage": {"query":"HonorTimeRange { fromMs, toMs }","reads":["getHeartRate(request)","getSleep(request)","getSteps(request)","getGlucose(request)","getBloodPressure(request)","getOxygenSaturation(request)","getWeight(request)","getBodyComposition(request)","getTemperature(request)","getActivity(request)"],"api":["sampleSets","statistics","sampleRecords","statisticRecords","healthRecords","sportRecords"],"delivery":"Cloud request","payloads":{"heartRate":["data","headers"],"sleep":["data","headers"],"steps":["data","headers"],"glucose":["length"],"bloodPressure":["length"],"oxygenSaturation":["length"],"weight":["length"],"bodyComposition":["length"],"temperature":["length"],"activity":["data","headers"]}}
     }
   ]
 }

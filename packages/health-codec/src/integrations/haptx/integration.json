@@ -82,7 +82,7 @@
       "import": "health-codec/local/haptx",
       "source": "ros/device.ts",
       "example": {"args": ["options"], "read": "getEvents()"},
-      "usage": {"inputs":{"options":"HaptxRosDeviceOptions { host, sourceId, bindings }"},"reads":["getEvents()","getActivity()","getProfile()"],"streams":["events","activity"],"api":["connection","stats"],"connection":["close"]}
+      "usage": {"inputs":{"options":"HaptxRosDeviceOptions { host, sourceId, bindings }"},"reads":["getEvents()","getActivity()","getProfile()"],"streams":["events","activity"],"api":["connection","stats"],"connection":["close"],"payloads":{"events":["subscriptionId","bindingId","topic","publisherId","messageType"],"activity":["subscriptionId","bindingId","topic","publisherId","messageType"]},"delivery":"App-supplied data"}
     }
   ]
 }

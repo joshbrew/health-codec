@@ -38,21 +38,21 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/polar",
       "example": {"args": ["client"], "read": "getSleep()"},
-      "usage": {"reads":["getSleep()","getHeartRate(request)","getActivity()","getSteps()","getEcg()","getTemperature()","getOxygenSaturation()","getProfile()"],"api":["user","register","unregister","physicalInfo","exercises","exercise","exportExercise","activities","activity","activitySamples","activitySamplesForDate","sleep","sleepForDate","availableSleep","nightlyRecharge","nightlyRechargeForDate","continuousHeartRate","continuousHeartRateForDate","cardioLoad","cardioLoadForDate","cardioLoadRange","cardioLoadDays","cardioLoadMonths","alertness","circadianBedtime","bodyTemperature","skinTemperature","skinContacts","ecg","spo2"],"client":{"from":"health-codec/cloud/polar","make":"createPolarAccessLinkClient","fields":["request","accessToken","userId"]}}
+      "usage": {"reads":["getSleep()","getHeartRate(request)","getActivity()","getSteps()","getEcg()","getTemperature()","getOxygenSaturation()","getProfile()"],"api":["user","register","unregister","physicalInfo","exercises","exercise","exportExercise","activities","activity","activitySamples","activitySamplesForDate","sleep","sleepForDate","availableSleep","nightlyRecharge","nightlyRechargeForDate","continuousHeartRate","continuousHeartRateForDate","cardioLoad","cardioLoadForDate","cardioLoadRange","cardioLoadDays","cardioLoadMonths","alertness","circadianBedtime","bodyTemperature","skinTemperature","skinContacts","ecg","spo2"],"client":{"from":"health-codec/cloud/polar","make":"createPolarAccessLinkClient","fields":["request","accessToken","userId"]},"delivery":"Cloud request","payloads":{"sleep":["nights"],"heartRate":["polar_user","date","heart_rate_samples"],"activity":["length"],"steps":["length"],"ecg":["length"],"temperature":["length"],"oxygenSaturation":["length"],"profile":["birthdate","gender","weight","height"]}}
     },
     {
       "name": "polarDevice",
       "source": "bluetooth-device.ts",
       "import": "health-codec/api/local/polar",
       "example": {"args": ["config"], "start": "setup", "fields": ["targetUserId", "connectionId"], "inputType": "PolarSetup", "read": "getPpg()"},
-      "usage": {"reads":["getEcg()","getPpg()","getAccelerometer()","getGyroscope()","getMagnetometer()","getPressure()","getTemperature()"],"streams":["ecg","ppg","accelerometer","gyroscope","magnetometer","pressure","temperature"],"api":["connection","bufferStats"],"connection":["setSdkMode","settings","start","stop","startPpi","stopPpi","close"]}
+      "usage": {"reads":["getEcg()","getPpg()","getAccelerometer()","getGyroscope()","getMagnetometer()","getPressure()","getTemperature()"],"streams":["ecg","ppg","accelerometer","gyroscope","magnetometer","pressure","temperature"],"api":["connection","bufferStats"],"connection":["setSdkMode","settings","start","stop","startPpi","stopPpi","close"],"payloads":{"ecg":["channels","startTimeMs","sampleRateHz","polar","streamId"],"ppg":["channels","startTimeMs","sampleRateHz","polar","streamId"],"accelerometer":["channels","startTimeMs","sampleRateHz","polar","streamId"],"gyroscope":["channels","startTimeMs","sampleRateHz","polar","streamId"],"magnetometer":["channels","startTimeMs","sampleRateHz","polar","streamId"],"pressure":["channels","startTimeMs","sampleRateHz","polar","streamId"],"temperature":["channels","startTimeMs","sampleRateHz","polar","streamId"]},"recording":"uniform","delivery":"Live Bluetooth"}
     },
     {
       "name": "polarPpiDevice",
       "source": "bluetooth-device.ts",
       "import": "health-codec/api/local/polar",
       "example": {"start": "{ targetUserId, connectionId: crypto.randomUUID() }", "read": "getHeartRate()"},
-      "usage": {"streams":["heartRate"],"api":["connection","bufferStats"],"connection":["setSdkMode","settings","start","stop","startPpi","stopPpi","close"]}
+      "usage": {"streams":["heartRate"],"api":["connection","bufferStats"],"connection":["setSdkMode","settings","start","stop","startPpi","stopPpi","close"],"payloads":{"heartRate":["intervalMs","heartRateBpm","sampleCount","streamId","sequence"]},"delivery":"Live Bluetooth"}
     }
   ]
 }

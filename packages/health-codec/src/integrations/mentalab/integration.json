@@ -121,42 +121,42 @@
       "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
       "import": "health-codec-node/profiles",
       "example": {"args": ["'mentalab-explore-4'"], "start": "setup", "fields": ["source", "libraryPath"], "inputType": "BrainFlowProfileSetup", "read": "getEeg()"},
-      "usage": {"reads":["getEeg()","getAccelerometer()","getGyroscope()","getTemperature()"],"streams":["eeg","accelerometer","gyroscope","temperature"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
+      "usage": {"reads":["getEeg()","getAccelerometer()","getGyroscope()","getTemperature()"],"streams":["eeg","accelerometer","gyroscope","temperature"],"commands":["describe","insertMarker(input)"],"api":["connection","stats","profile"],"connection":["insertMarker","read","readWithRaw","readFramesWithRaw","readFrame","close"],"payloads":{"eeg":["channels","timestamps","sampleRateHz","native","sequence"],"accelerometer":["channels","timestamps","sampleRateHz","native","sequence"],"gyroscope":["channels","timestamps","sampleRateHz","native","sequence"],"temperature":["channels","timestamps","sampleRateHz","native","sequence"]},"recording":"bridge","delivery":"BrainFlow board session"}
     },
     {
       "name": "mentalabLslDevice",
       "source": "device.ts",
       "import": "health-codec/local/mentalab",
       "example": {"args": ["input", "options"], "start": "setup"},
-      "usage": {"inputs":{"input":"MentalabConfig { kind, uid, deviceName }","options":"MentalabDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["read","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"MentalabConfig { kind, uid, deviceName }","options":"MentalabDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["read","close"],"reads":"selected","delivery":"LSL feed","layout":"Match the Explore outlet type and UID. EEG, motion and marker outlets carry different channels and clocks. Use a separate inlet for each."}
     },
     {
       "name": "mentalabDevice",
       "source": "../../../../health-codec-node/src/integrations/mentalab/device.mjs",
       "import": "health-codec-node/mentalab",
       "example": {"args": ["config", "options"], "start": "{}"},
-      "usage": {"inputs":{"config":"MentalabConfig { kind, uid, deviceName }","options":"MentalabNativeOptions { source, libraryPath }"},"streams":"selected","api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"reads":"selected"}
+      "usage": {"inputs":{"config":"MentalabConfig { kind, uid, deviceName }","options":"MentalabNativeOptions { source, libraryPath }"},"streams":"selected","api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"reads":"selected","delivery":"LSL feed","layout":"Match the Explore outlet type and UID. EEG, motion and marker outlets carry different channels and clocks. Use a separate inlet for each."}
     },
     {
       "name": "mentalabWireDevice",
       "source": "wire/device.ts",
       "import": "health-codec/local/mentalab/wire",
       "example": {"args": ["selection", "options"], "start": "{}", "read": "getEcg()"},
-      "usage": {"inputs":{"selection":"MentalabWireSelection","options":"{ profile, source, timestampBytes }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","stats","metadata","close"]}
+      "usage": {"inputs":{"selection":"MentalabWireSelection","options":"{ profile, source, timestampBytes }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","stats","metadata","close"],"payloads":{"eeg":["channels","unit","sampleCount","counts","channelIndices"],"emg":["channels","unit","sampleCount","counts","channelIndices"],"ecg":["channels","unit","sampleCount","counts","channelIndices"],"eog":["channels","unit","sampleCount","counts","channelIndices"],"profile":["profile","timestampBytes","acquisition","latestInfo"]},"delivery":"Live or replayed packets"}
     },
     {
       "name": "mentalabRecordingDevice",
       "source": "wire/device.ts",
       "import": "health-codec/local/mentalab/wire",
       "example": {"args": ["selection", "options"], "start": "{}", "read": "getEcg()"},
-      "usage": {"inputs":{"selection":"MentalabWireSelection","options":"{ profile, source, timestampBytes, bytes }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","stats","metadata","close"]}
+      "usage": {"inputs":{"selection":"MentalabWireSelection","options":"{ profile, source, timestampBytes, bytes }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","stats","metadata","close"],"payloads":{"eeg":["channels","unit","sampleCount","counts","channelIndices"],"emg":["channels","unit","sampleCount","counts","channelIndices"],"ecg":["channels","unit","sampleCount","counts","channelIndices"],"eog":["channels","unit","sampleCount","counts","channelIndices"],"profile":["profile","timestampBytes","acquisition","latestInfo"]},"delivery":"Recording or file"}
     },
     {
       "name": "mentalabNativeDevice",
       "source": "wire/native-device.ts",
       "import": "health-codec/local/mentalab/wire",
       "example": {"args": ["selection", "input"], "start": "{}", "read": "getEcg()"},
-      "usage": {"inputs":{"selection":"MentalabWireSelection","input":"{ profile, transport, source, timestampBytes }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","stats","metadata","close","setSamplingRate","setImpedanceMode","setTestSignal","formatMemory","resetSettings"]}
+      "usage": {"inputs":{"selection":"MentalabWireSelection","input":"{ profile, transport, source, timestampBytes }"},"reads":["getEeg()","getEmg()","getEcg()","getEog()","getProfile()"],"streams":["eeg","emg","ecg","eog","profile"],"api":["connection","stats"],"connection":["read","stats","metadata","close","setSamplingRate","setImpedanceMode","setTestSignal","formatMemory","resetSettings"],"payloads":{"eeg":["channels","unit","sampleCount","counts","channelIndices"],"emg":["channels","unit","sampleCount","counts","channelIndices"],"ecg":["channels","unit","sampleCount","counts","channelIndices"],"eog":["channels","unit","sampleCount","counts","channelIndices"],"profile":["profile","timestampBytes","acquisition","latestInfo","native"]},"delivery":"Live Bluetooth or serial"}
     }
   ]
 }

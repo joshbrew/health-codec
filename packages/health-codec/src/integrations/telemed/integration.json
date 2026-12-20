@@ -62,14 +62,14 @@
       "source": "channel-device.ts",
       "import": "health-codec/files/telemed",
       "example": {"args": ["input"], "start": "setup", "read": "getImaging()"},
-      "usage": {"inputs":{"input":"TelemedChannelDeviceOptions"},"reads":["getImaging()","getProfile()"],"streams":["imaging","profile"],"api":["connection","stats"],"connection":["read","readFrame","seek","stats","close"]}
+      "usage": {"inputs":{"input":"TelemedChannelDeviceOptions"},"reads":["getImaging()","getProfile()"],"streams":["imaging","profile"],"api":["connection","stats"],"connection":["read","readFrame","seek","stats","close"],"payloads":{"imaging":["unit","samples","header","kind","index"],"profile":["format","native","frames","headerBytes","frameBytes"]},"delivery":"Recording or file"}
     },
     {
       "name": "telemedRfDevice",
       "source": "rf-device.ts",
       "import": "health-codec/files/telemed",
       "example": {"args": ["input"], "start": "setup", "read": "getImaging()"},
-      "usage": {"inputs":{"input":"TelemedRfDeviceOptions"},"reads":["getImaging()","getProfile()"],"streams":["imaging","profile"],"api":["connection","stats"],"connection":["read","readFrame","seek","stats","close"]}
+      "usage": {"inputs":{"input":"TelemedRfDeviceOptions"},"reads":["getImaging()","getProfile()"],"streams":["imaging","profile"],"api":["connection","stats"],"connection":["read","readFrame","seek","stats","close"],"payloads":{"imaging":["unit","samples","header","kind","index"],"profile":["format","fileBytes","prefixBytes","rawPrefix","firstFrame"]},"delivery":"Recording or file"}
     }
   ]
 }

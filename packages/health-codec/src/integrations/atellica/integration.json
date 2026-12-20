@@ -57,7 +57,7 @@
       "source": "device.ts",
       "import": "health-codec/clinical/atellica",
       "example": {"args": ["input"], "start": "{}", "read": "getEvents()"},
-      "usage": {"inputs":{"input":"AtellicaDeviceOptions { source, mode }"},"streams":["events"],"api":["connection","stats"],"connection":["read","close","stats"]}
+      "usage": {"inputs":{"input":"AtellicaDeviceOptions { source, mode }"},"streams":["events"],"api":["connection","stats"],"connection":["read","close","stats"],"payloads":{"events":["records","profile","original"]},"delivery":"App-supplied data"}
     }
   ]
 }

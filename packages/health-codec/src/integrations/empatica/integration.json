@@ -50,21 +50,21 @@
       "source": "device.ts",
       "import": "health-codec/files/empatica",
       "example": {"args": ["files"], "start": "{}", "read": "getHeartRate()"},
-      "usage": {"reads":["getHeartRate()","getAccelerometer()","getPpg()","getEda()","getTemperature()","getHrv()"],"streams":["heartRate","accelerometer","ppg","eda","temperature","hrv"]}
+      "usage": {"reads":["getHeartRate()","getAccelerometer()","getPpg()","getEda()","getTemperature()","getHrv()"],"streams":["heartRate","accelerometer","ppg","eda","temperature","hrv"],"payloads":{"heartRate":["values","channels","unit","header","kind"],"accelerometer":["values","channels","unit","header","kind"],"ppg":["values","channels","unit","header","kind"],"eda":["values","channels","unit","header","kind"],"temperature":["values","channels","unit","header","kind"],"hrv":["header","detections","kind","type","firstDetectionIndex"]},"recording":"empatica","delivery":"Recording or file"}
     },
     {
       "name": "empaticaBiomarkerDevice",
       "source": "device.ts",
       "import": "health-codec/files/empatica",
       "example": {"args": ["mapping"], "start": "{}"},
-      "usage": {"streams":"selected","reads":"selected"}
+      "usage": {"streams":"selected","reads":"selected","delivery":"Recording or file","layout":"Use the study’s enabled measurements. Biomarker rows carry a timestamp and missing-value reason. Raw EmbracePlus blocks keep their header and records."}
     },
     {
       "name": "empaticaRawDevice",
       "source": "device.ts",
       "import": "health-codec/files/empatica",
       "example": {"args": ["metrics", "open"], "start": "{}"},
-      "usage": {"inputs":{"metrics":"readonly EmbracePlusMetric[]","open":"callback"},"streams":"selected","reads":"selected"}
+      "usage": {"inputs":{"metrics":"readonly EmbracePlusMetric[]","open":"callback"},"streams":"selected","reads":"selected","delivery":"Recording or file","layout":"Use the study’s enabled measurements. Biomarker rows carry a timestamp and missing-value reason. Raw EmbracePlus blocks keep their header and records."}
     }
   ]
 }

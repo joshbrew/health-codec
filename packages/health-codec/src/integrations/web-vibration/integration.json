@@ -38,7 +38,7 @@
       "source": "device.ts",
       "import": "health-codec/local/web-vibration",
       "example": {"args": ["input"], "start": "{}", "read": "getProfile()"},
-      "usage": {"inputs":{"input":"WebVibrationOptions { targetUserId, connectionId }"},"commands":["play(input)","stop"],"api":["connection"],"connection":["profile","play","stop","close","stats"]}
+      "usage": {"inputs":{"input":"WebVibrationOptions { targetUserId, connectionId }"},"commands":["play(input)","stop"],"api":["connection"],"connection":["profile","play","stop","close","stats"],"delivery":"Device status and controls","payloads":{"profile":["documentVisibility","capabilities","limits","referenceLimits"]}}
     }
   ]
 }

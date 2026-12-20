@@ -16,7 +16,9 @@ Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Supply the bytes to decode
+## Setup
+
+### Supply the bytes to decode
 
 Sample decoder only; host firmware must supply actual register setup and transport.
 
@@ -34,6 +36,10 @@ const packets = decodeMpu6050(frame);
 
 console.log(packets);
 ~~~
+
+## Cleanup
+
+Decoding a frame opens no connection. Stop your input loop and close the port or device you used to supply bytes.
 
 Entry points · `health-codec/local/devices`
 

@@ -53,7 +53,7 @@
       "source": "device.ts",
       "import": "health-codec/local/neon",
       "example": {"args": ["mapping", "options"], "start": "setup"},
-      "usage": {"inputs":{"options":"{ expectedDeviceId, origin }"},"streams":"selected","commands":["sendEvent(input)"],"api":["connection","bufferStats"],"connection":["start","stop","close"],"reads":"selected"}
+      "usage": {"inputs":{"options":"{ expectedDeviceId, origin }"},"streams":"selected","commands":["sendEvent(input)"],"api":["connection","bufferStats"],"connection":["start","stop","close"],"reads":"selected","delivery":"Network feed","layout":"Select a sensor feed. Each batch identifies the sensor and contains readings. Use different handlers for gaze, IMU and encoded media."}
     }
   ]
 }

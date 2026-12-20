@@ -51,7 +51,7 @@
       "source": "device.ts",
       "import": "health-codec/local/metawear",
       "example": {"args": ["mapping", "input"], "start": "{}"},
-      "usage": {"inputs":{"mapping":"MetaWearMapping","input":"{ profile, source, expectedDeviceId }"},"streams":"selected","api":["connection","stats"],"connection":["next","metadata","readRegister","readTemperature","readBattery","writeRegister","readIdentity","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"MetaWearMapping","input":"{ profile, source, expectedDeviceId }"},"streams":"selected","api":["connection","stats"],"connection":["next","metadata","readRegister","readTemperature","readBattery","writeRegister","readIdentity","stats","close"],"reads":"selected","delivery":"Bluetooth session","layout":"Select enabled board modules and rates before mapping notifications. Keep the channel identity with motion or fusion samples. Read logger output separately."}
     }
   ]
 }

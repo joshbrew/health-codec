@@ -21,7 +21,9 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Open the protocol session
+## Setup
+
+### Open the protocol session
 
 Use the typed link/application session for reports and ACK/NAK; bind a selected analyzer profile such as Atellica/cobas for common getters.
 
@@ -166,3 +168,7 @@ Focused tests cover full split boundaries, corruption, case-equivalent hex check
 ## Shared complete-message acquisition
 
 `connectAstmMessages(options)` reads one bounded H-through-L application report and retains exact native frames,source and receipt diagnostics. It owns the same port lease and acceptance policy as `connectAstmStream`,with a whole-message deadline that intermediate frames cannot reset,explicit retained-frame/byte budgets and no background reads. Returned full frames have independent byte copies so consumers cannot alter an unread suffix. [Atellica](../../../docs/clinical/ATELLICA.md) and [cobas c311](../../../docs/clinical/COBAS-C311.md) use this single lifecycle and keep their vendor field projections in their own folders.
+
+## Cleanup
+
+Finish or cancel pending reads. Release any session, listener or transport your app opened. A standalone message parser has no connection to close.

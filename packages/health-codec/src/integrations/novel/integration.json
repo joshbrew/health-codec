@@ -68,7 +68,7 @@
       "source": "device.ts",
       "import": "health-codec/local/novel",
       "example": {"args": ["profile", "mapping", "input"], "start": "{}"},
-      "usage": {"inputs":{"profile":"NovelProfile","input":"NovelDeviceOptions { source }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected"}
+      "usage": {"inputs":{"profile":"NovelProfile","input":"NovelDeviceOptions { source }"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected","delivery":"App-supplied data","layout":"Use the export’s insole layout. Keep pressure and force channels distinct and retain sample timing and sensor positions."}
     }
   ]
 }

@@ -81,7 +81,7 @@
       "source": "device.ts",
       "import": "health-codec/clinical/sysmex-cs2500",
       "example": {"args": ["input"], "start": "setup", "inputType": "SysmexCs2500Setup", "read": "getEvents()"},
-      "usage": {"inputs":{"input":"SysmexCs2500Options { source, mode }"},"streams":["events"],"api":["connection","stats"],"connection":["read","close","stats"]}
+      "usage": {"inputs":{"input":"SysmexCs2500Options { source, mode }"},"streams":["events"],"api":["connection","stats"],"connection":["read","close","stats"],"payloads":{"events":["records","profile","original"]},"delivery":"App-supplied data"}
     }
   ]
 }

@@ -86,28 +86,28 @@
       "source": "device.ts",
       "import": "health-codec/clinical/ismrmrd",
       "example": {"args": ["options"], "start": "setup", "read": "getImaging()"},
-      "usage": {"inputs":{"options":"IsmrmrdDeviceOptions"},"streams":["imaging"],"api":["connection"]}
+      "usage": {"inputs":{"options":"IsmrmrdDeviceOptions"},"streams":["imaging"],"api":["connection"],"payloads":{"imaging":["kind","id","format","littleEndian"]},"delivery":"File or network feed"}
     },
     {
       "name": "ismrmrdFileDevice",
       "source": "../../../../health-codec-node/src/integrations/ismrmrd/device.mjs",
       "import": "health-codec-node/ismrmrd",
       "example": {"start": "setup", "fields": ["path"], "inputType": "IsmrmrdFileOptions", "read": "getImaging()"},
-      "usage": {"streams":["imaging"],"api":["connection"]}
+      "usage": {"streams":["imaging"],"api":["connection"],"payloads":{"imaging":["kind","id","format","littleEndian"]},"delivery":"Recording or file"}
     },
     {
       "name": "ismrmrdTcpDevice",
       "source": "../../../../health-codec-node/src/integrations/ismrmrd/device.mjs",
       "import": "health-codec-node/ismrmrd",
       "example": {"start": "setup", "fields": ["host", "port"], "inputType": "IsmrmrdTcpOptions", "read": "getImaging()"},
-      "usage": {"streams":["imaging"],"api":["connection"]}
+      "usage": {"streams":["imaging"],"api":["connection"],"payloads":{"imaging":["kind","id","format","littleEndian"]},"delivery":"Network feed"}
     },
     {
       "name": "ismrmrdHdf5Device",
       "source": "hdf5-device.ts",
       "import": "health-codec/files/ismrmrd-hdf5",
       "example": {"args": ["options"], "start": "setup", "read": "getImaging(request)"},
-      "usage": {"inputs":{"options":"IsmrmrdHdf5DeviceOptions"},"query":"IsmrmrdHdf5Read { kind }","streams":["imaging"],"needsRequest":true,"api":["connection"]}
+      "usage": {"inputs":{"options":"IsmrmrdHdf5DeviceOptions"},"query":"IsmrmrdHdf5Read { kind }","streams":["imaging"],"needsRequest":true,"api":["connection"],"payloads":{"imaging":["kind","data","format","path","index"]},"delivery":"Recording or file"}
     }
   ]
 }

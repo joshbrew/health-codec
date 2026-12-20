@@ -138,49 +138,49 @@
       "source": "device.ts",
       "import": "health-codec/local/neuroelectrics",
       "example": {"args": ["layout", "options"], "start": "setup", "read": "getEeg()"},
-      "usage": {"inputs":{"layout":"NeuroelectricsLayout { eeg }"},"reads":["getEeg()","getEvents()"],"streams":["eeg","events"],"api":["readEasy","readInfo","eeg","motion","events"]}
+      "usage": {"inputs":{"layout":"NeuroelectricsLayout { eeg }"},"reads":["getEeg()","getEvents()"],"streams":["eeg","events"],"api":["readEasy","readInfo","eeg","motion","events"],"payloads":{"eeg":["channels","timestampsMs","sampleRateHz","unit"],"events":["length"]},"recording":"easy","delivery":"Recording or file"}
     },
     {
       "name": "neuroelectricsTcpSourceDevice",
       "source": "tcp/device.ts",
       "import": "health-codec/local/neuroelectrics/tcp",
       "example": {"args": ["input", "options"], "start": "setup", "read": "getEeg()"},
-      "usage": {"inputs":{"input":"NeuroelectricsTcpLayout { eeg, markers, sampleRateHz }"},"streams":["eeg"],"api":["connection","stats"],"connection":["read","stats","close"]}
+      "usage": {"inputs":{"input":"NeuroelectricsTcpLayout { eeg, markers, sampleRateHz }"},"streams":["eeg"],"api":["connection","stats"],"connection":["read","stats","close"],"payloads":{"eeg":["channels","sampleRateHz","unit","sampleCount","firstSample"]},"recording":"indexed","delivery":"Network feed"}
     },
     {
       "name": "neuroelectricsTcpDevice",
       "source": "../../../../health-codec-node/src/integrations/neuroelectrics/tcp.mjs",
       "import": "health-codec-node/neuroelectrics/tcp",
       "example": {"args": ["layout", "options"], "start": "{}", "read": "getEeg()"},
-      "usage": {"inputs":{"layout":"NeuroelectricsTcpLayout { eeg, markers, sampleRateHz }","options":"NeuroelectricsTcpNativeOptions { host, port, source }"},"streams":["eeg"],"api":["connection","stats"],"connection":["read","stats","close"]}
+      "usage": {"inputs":{"layout":"NeuroelectricsTcpLayout { eeg, markers, sampleRateHz }","options":"NeuroelectricsTcpNativeOptions { host, port, source }"},"streams":["eeg"],"api":["connection","stats"],"connection":["read","stats","close"],"payloads":{"eeg":["channels","sampleRateHz","unit","sampleCount","firstSample"]},"recording":"indexed","delivery":"Network feed"}
     },
     {
       "name": "neuroelectricsLslSourceDevice",
       "source": "lsl/device.ts",
       "import": "health-codec/local/neuroelectrics/lsl",
       "example": {"args": ["input", "options"], "start": "setup"},
-      "usage": {"inputs":{"input":"NeuroelectricsLslConfig { uid, sourceId, channels, kind, unit }","options":"NeuroelectricsLslOptions"},"streams":"selected","api":["connection","stats"],"connection":["read","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"NeuroelectricsLslConfig { uid, sourceId, channels, kind, unit }","options":"NeuroelectricsLslOptions"},"streams":"selected","api":["connection","stats"],"connection":["read","close"],"reads":"selected","delivery":"LSL feed","layout":"Choose one NIC outlet by UID and declare its channel order and units. Keep the LSL timestamps with the samples."}
     },
     {
       "name": "neuroelectricsLslDevice",
       "source": "../../../../health-codec-node/src/integrations/neuroelectrics/lsl.mjs",
       "import": "health-codec-node/neuroelectrics/lsl",
       "example": {"args": ["config", "options"], "start": "{}"},
-      "usage": {"inputs":{"config":"NeuroelectricsLslConfig { uid, sourceId, channels, kind, unit }","options":"NeuroelectricsLslNativeOptions { source, libraryPath }"},"streams":"selected","api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"reads":"selected"}
+      "usage": {"inputs":{"config":"NeuroelectricsLslConfig { uid, sourceId, channels, kind, unit }","options":"NeuroelectricsLslNativeOptions { source, libraryPath }"},"streams":"selected","api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"reads":"selected","delivery":"LSL feed","layout":"Choose one NIC outlet by UID and declare its channel order and units. Keep the LSL timestamps with the samples."}
     },
     {
       "name": "neuroelectricsNedfDevice",
       "source": "nedf/device.ts",
       "import": "health-codec/files/neuroelectrics-nedf",
       "example": {"args": ["settings"], "start": "setup", "read": "getEeg()"},
-      "usage": {"inputs":{"settings":"{ source }"},"reads":["getEeg()","getEvents()"],"streams":["eeg","events"],"api":["connection","stats"],"connection":["metadata","headerBytes","read","close"]}
+      "usage": {"inputs":{"settings":"{ source }"},"reads":["getEeg()","getEvents()"],"streams":["eeg","events"],"api":["connection","stats"],"connection":["metadata","headerBytes","read","close"],"payloads":{"eeg":["channels","sampleRateHz","unit","sampleCount","firstSample"],"events":["length"]},"recording":"indexed","delivery":"Recording or file"}
     },
     {
       "name": "neuroelectricsNedfFileDevice",
       "source": "../../../../health-codec-node/src/integrations/neuroelectrics/nedf.mjs",
       "import": "health-codec-node/neuroelectrics/nedf",
       "example": {"args": ["options"], "start": "{}", "read": "getEeg()"},
-      "usage": {"inputs":{"options":"NeuroelectricsNedfFileOptions { source, path }"},"reads":["getEeg()","getEvents()"],"streams":["eeg","events"],"api":["connection","stats"],"connection":["metadata","headerBytes","read","close"]}
+      "usage": {"inputs":{"options":"NeuroelectricsNedfFileOptions { source, path }"},"reads":["getEeg()","getEvents()"],"streams":["eeg","events"],"api":["connection","stats"],"connection":["metadata","headerBytes","read","close"],"payloads":{"eeg":["channels","sampleRateHz","unit","sampleCount","firstSample"],"events":["length"]},"recording":"indexed","delivery":"Recording or file"}
     }
   ]
 }

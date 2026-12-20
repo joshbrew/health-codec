@@ -62,14 +62,14 @@
       "source": "device.ts",
       "import": "health-codec/local/bertec",
       "example": {"args": ["mapping", "input"], "start": "{}"},
-      "usage": {"inputs":{"mapping":"BertecMapping","input":"BertecSourceOptions { source, serialNumbers }"},"streams":"selected","api":["connection","stats"],"connection":["read","metadata","command","close"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"BertecMapping","input":"BertecSourceOptions { source, serialNumbers }"},"streams":"selected","api":["connection","stats"],"connection":["read","metadata","command","close"],"reads":"selected","delivery":"App-supplied data","layout":"Select plates by serial number. Keep each plate’s force and torque axes together with its sample rate and unit."}
     },
     {
       "name": "bertecDevice",
       "source": "../../../../health-codec-node/src/integrations/bertec/client.mjs",
       "import": "health-codec-node/bertec",
       "example": {"args": ["mapping", "input"], "start": "{}"},
-      "usage": {"inputs":{"mapping":"BertecMapping","input":"{ profile, source, libraryPath, serialNumbers, pythonExecutable }"},"streams":"selected","api":["connection","stats"],"connection":["close","stats","read","metadata","command"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"BertecMapping","input":"{ profile, source, libraryPath, serialNumbers, pythonExecutable }"},"streams":"selected","api":["connection","stats"],"connection":["close","stats","read","metadata","command"],"reads":"selected","delivery":"Host session","layout":"Select plates by serial number. Keep each plate’s force and torque axes together with its sample rate and unit."}
     }
   ]
 }

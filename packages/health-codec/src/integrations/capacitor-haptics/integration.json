@@ -38,7 +38,7 @@
       "source": "device.ts",
       "import": "health-codec/local/capacitor-haptics",
       "example": {"args": ["input"], "start": "setup", "inputType": "CapacitorHapticsSetup", "read": "getProfile()"},
-      "usage": {"inputs":{"input":"CapacitorHapticsOptions { targetUserId, connectionId }"},"commands":["play(input)","selectionStart","selectionChanged","selectionEnd"],"api":["connection"],"connection":["profile","play","selectionStart","selectionChanged","selectionEnd","close","stats"]}
+      "usage": {"inputs":{"input":"CapacitorHapticsOptions { targetUserId, connectionId }"},"commands":["play(input)","selectionStart","selectionChanged","selectionEnd"],"api":["connection"],"connection":["profile","play","selectionStart","selectionChanged","selectionEnd","close","stats"],"delivery":"Device status and controls","payloads":{"profile":["auditedPluginVersion","methods","capabilities","selection"]}}
     }
   ]
 }

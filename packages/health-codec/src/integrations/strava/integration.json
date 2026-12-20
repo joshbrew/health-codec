@@ -25,7 +25,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/strava",
       "example": {"args": ["client"], "read": "getActivity()"},
-      "usage": {"reads":["getActivity()","getProfile()"],"api":["athlete","stats","zones","activities","activity","laps","activityZones","activityStreams","starredSegments","segment","segmentStreams","segmentEfforts","segmentEffort","segmentEffortStreams","gear","routes","route","routeStreams","routeGPX","routeTCX","close"],"client":{"from":"health-codec/cloud/strava","make":"createStravaClient","fields":["request","credential"]}}
+      "usage": {"reads":["getActivity()","getProfile()"],"api":["athlete","stats","zones","activities","activity","laps","activityZones","activityStreams","starredSegments","segment","segmentStreams","segmentEfforts","segmentEffort","segmentEffortStreams","gear","routes","route","routeStreams","routeGPX","routeTCX","close"],"client":{"from":"health-codec/cloud/strava","make":"createStravaClient","fields":["request","credential"]},"delivery":"Cloud request","payloads":{"activity":["length"],"profile":["id","resource_state","firstname","lastname"]}}
     }
   ]
 }

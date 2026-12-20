@@ -25,7 +25,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/wahoo",
       "example": {"args": ["client"], "read": "getActivity(request)"},
-      "usage": {"reads":["getActivity()","getProfile()"],"api":["user","workouts","workout","workoutSummary","plans","plan","plansForWorkout","routes","route","powerZones","powerZone"],"client":{"from":"health-codec/cloud/wahoo","make":"createWahooDataClient","fields":["request","accessToken"]}}
+      "usage": {"reads":["getActivity()","getProfile()"],"api":["user","workouts","workout","workoutSummary","plans","plan","plansForWorkout","routes","route","powerZones","powerZone"],"client":{"from":"health-codec/cloud/wahoo","make":"createWahooDataClient","fields":["request","accessToken"]},"delivery":"Cloud request","payloads":{"activity":["workouts","total","page","per_page"],"profile":["id","height","weight","first"]}}
     }
   ]
 }

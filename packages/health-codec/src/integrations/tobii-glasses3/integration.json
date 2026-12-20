@@ -37,7 +37,7 @@
       "source": "device.ts",
       "import": "health-codec/local/tobii-glasses3",
       "example": {"args": ["input"], "start": "{}"},
-      "usage": {"inputs":{"input":"{ source, serial, url }"},"streams":"selected","api":["connection","bufferStats"],"connection":["start","stop","close"],"reads":"selected"}
+      "usage": {"inputs":{"input":"{ source, serial, url }"},"streams":"selected","api":["connection","bufferStats"],"connection":["start","stop","close"],"reads":"selected","delivery":"Network feed","layout":"Select the required gaze, pupil or IMU stream. Preserve timestamps and validity metadata alongside each measurement."}
     }
   ]
 }

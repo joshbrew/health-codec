@@ -18,9 +18,13 @@ npm install ./release/health-codec-0.1.0.tgz
 
 Build the Windows host with health-codec-windows-haptics or supply a compatible host.
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+### Device status and controls · `windowsInputHapticsDevice`
+
+#### Setup
 
 Supply `options` when creating the driver. See the [driver guide](../../../docs/haptics/WINDOWS-HAPTICS.md) for the accepted values.
 
@@ -34,14 +38,18 @@ import {
 
 const sensor = windowsInputHapticsDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -49,6 +57,8 @@ try {
   await health.close();
 }
 ~~~
+
+#### Readings and data fields
 
 | While connected | `windowsInputHapticsDevice` |
 | --- | --- |
@@ -58,7 +68,13 @@ try {
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `play`, `stop`, `snapshot`, `close` |
 
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `profile` | `session`, `state`, `nativeTimeMs` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Device commands
 
 Request `snapshot` through the shared command API.
 
@@ -66,6 +82,11 @@ Request `snapshot` through the shared command API.
 const response = await device.command('snapshot');
 console.log(response);
 ~~~
+
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop active output using the control supported by this device before closing the app.
 
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 

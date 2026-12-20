@@ -50,14 +50,14 @@
       "source": "device.ts",
       "import": "health-codec/clinical/arrus",
       "example": {"args": ["options"], "start": "setup", "read": "getImaging()"},
-      "usage": {"streams":["imaging"],"api":["connection"]}
+      "usage": {"streams":["imaging"],"api":["connection"],"payloads":{"imaging":["header","strides"]},"delivery":"App-supplied data"}
     },
     {
       "name": "arrusDevice",
       "source": "../../../../health-codec-node/src/integrations/arrus/client.mjs",
       "import": "health-codec-node/arrus",
       "example": {"start": "setup", "fields": ["endpoint"], "inputType": "ArrusConnectOptions", "read": "getImaging()"},
-      "usage": {"streams":["imaging"],"api":["connection"]}
+      "usage": {"streams":["imaging"],"api":["connection"],"payloads":{"imaging":["header","strides"]},"delivery":"Host session"}
     }
   ]
 }

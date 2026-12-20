@@ -29,6 +29,7 @@ switch (process.argv[2]) {
     execFileSync(process.execPath, ['scripts/update-device-access.mjs','--check'], {cwd:dir(core), stdio:'inherit'});
     execFileSync(process.execPath, ['scripts/navigation.mjs','--check'], {cwd:root, stdio:'inherit'});
     execFileSync(process.execPath, ['scripts/check-driver-examples.mjs'], {cwd:root, stdio:'inherit'});
+    execFileSync(process.execPath, ['scripts/check-driver-streams.mjs'], {cwd:root, stdio:'inherit'});
     execFileSync(process.execPath, ['scripts/check-isolation.mjs'], {cwd:dir(core), stdio:'inherit'});
     break;
   case 'pack': {

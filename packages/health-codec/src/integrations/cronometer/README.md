@@ -16,7 +16,9 @@ Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Run the import or sync job
+## Setup
+
+### Run the import or sync job
 
 Use createCronometerImportClient with awaited onBatch/authorization and publish only after complete; cloud access is approval-gated.
 
@@ -123,3 +125,7 @@ The client checks `authorize` before parsing, before every batch and before retu
 To implement partner polling next, we need the approved provider contract: official origins/routes, auth/consent/revocation/rotation, verified account/client targeting, complete food/diary/nutrient/biometric/exercise/log schemas and units, clocks, retention/backfill, changes/deletions, pagination, quotas, permitted polling/webhooks and sandbox fixtures. API keys alone do not establish those details. No external partnership enquiry was sent.
 
 Cronometer also documents an [Apple Health connection](https://cronometer.com/blog/apple-health/) with selected exports. That is a local native-store route with separate user permissions and a subset of data, not evidence of remote Cronometer API access. The existing health-codec native bridge does not yet implement nutrition-record reads, so full Cronometer nutrition via HealthKit/Health Connect is explicitly pending. Screenshots/PDFs, private professional notes, attachments, raw sensor waveforms, account deletion and unapproved automatic scraping remain outside this increment.
+
+## Cleanup
+
+Finish pending writes before saving the sync position. Stop any scheduled jobs you started and close the store or file reader you opened.

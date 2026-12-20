@@ -101,21 +101,21 @@
       "source": "device.ts",
       "import": "health-codec/clinical/mindray-a-series",
       "example": {"args": ["options"], "start": "setup", "read": "getEvents()"},
-      "usage": {"reads":["getEvents()","getRespiration()","getPressure()","getWeight()"],"streams":["events","respiration","pressure","weight"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"reads":["getEvents()","getRespiration()","getPressure()","getWeight()"],"streams":["events","respiration","pressure","weight"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"events":["done","report","native"],"respiration":["waveforms","observations","done"],"pressure":["waveforms","observations","done"],"weight":["waveforms","observations","done"]},"delivery":"App-supplied data"}
     },
     {
       "name": "mindrayAseriesDevice",
       "source": "../../../../health-codec-node/src/integrations/mindray-a-series/client.mjs",
       "import": "health-codec-node/mindray-a-series",
       "example": {"start": "setup", "fields": ["codec", "endpoint"], "inputType": "MindrayAseriesNodeOptions", "read": "getEvents()"},
-      "usage": {"reads":["getEvents()","getRespiration()","getPressure()","getWeight()"],"streams":["events","respiration","pressure","weight"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"reads":["getEvents()","getRespiration()","getPressure()","getWeight()"],"streams":["events","respiration","pressure","weight"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"events":["done","report","native"],"respiration":["waveforms","observations","done"],"pressure":["waveforms","observations","done"],"weight":["waveforms","observations","done"]},"delivery":"Host session"}
     },
     {
       "name": "mindrayAseriesSerialDevice",
       "source": "serial-feed.ts",
       "import": "health-codec/clinical/mindray-a-series",
       "example": {"start": "setup", "fields": ["profile", "mode", "source", "openPort"], "inputType": "MindrayAseriesSerialFeedOptions", "read": "getEvents()"},
-      "usage": {"streams":["events"],"api":["connection","stats"],"connection":["read","stats","close"]}
+      "usage": {"streams":["events"],"api":["connection","stats"],"connection":["read","stats","close"],"payloads":{"events":["done","report","native"]},"delivery":"App-supplied data"}
     }
   ]
 }

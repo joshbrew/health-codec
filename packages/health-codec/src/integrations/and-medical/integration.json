@@ -16,7 +16,7 @@
       "source": "device.ts",
       "import": "health-codec/local/and-medical",
       "example": {"args":["'ua-651ble'"],"start":"{ targetUserId, connectionId: crypto.randomUUID() }","fields":["targetUserId","connectionId"],"inputType":"AndMedicalSetup","read":"getBloodPressure()"},
-      "usage": {"streams":["bloodPressure"],"api":["connection","bufferStats"],"connection":["readAttribute","close"]}
+      "usage": {"streams":["bloodPressure"],"api":["connection","bufferStats"],"connection":["readAttribute","close"],"payloads":{"bloodPressure":["systolic","diastolic","meanArterial","unit","kind"]},"recording":"pressure","delivery":"Live Bluetooth"}
     }
   ]
 }

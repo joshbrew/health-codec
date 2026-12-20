@@ -28,7 +28,7 @@
       "source": "../google-health/device.ts",
       "import": "health-codec/api/sources/google-health",
       "example": {"args": ["client"], "read": "getSleep()"},
-      "usage": {"reads":["getSleep()","getHeartRate()","getHrv()","getSteps()","getActivity()","getGlucose()","getWeight()","getNutrition()","getHydration()","getProfile()","getDevices()"],"api":["identity","profile","settings","irnProfile","list","reconcile","get","rollUp","dailyRollUp"],"client":{"from":"health-codec/cloud/google-health","make":"createGoogleHealthDataClient","fields":["request","accessToken","scopes"]}}
+      "usage": {"reads":["getSleep()","getHeartRate()","getHrv()","getSteps()","getActivity()","getGlucose()","getWeight()","getNutrition()","getHydration()","getProfile()","getDevices()"],"api":["identity","profile","settings","irnProfile","list","reconcile","get","rollUp","dailyRollUp"],"client":{"from":"health-codec/cloud/google-health","make":"createGoogleHealthDataClient","fields":["request","accessToken","scopes"]},"delivery":"Cloud request","payloads":{"sleep":["dataPoints","nextPageToken"],"heartRate":["dataPoints","nextPageToken"],"hrv":["dataPoints","nextPageToken"],"steps":["dataPoints","nextPageToken"],"activity":["dataPoints","nextPageToken"],"glucose":["dataPoints","nextPageToken"],"weight":["dataPoints","nextPageToken"],"nutrition":["dataPoints","nextPageToken"],"hydration":["dataPoints","nextPageToken"],"profile":["autoRunningStrideLengthMm","name","autoWalkingStrideLengthMm","membershipStartDate"],"devices":["pairedDevices","nextPageToken"]}}
     }
   ]
 }

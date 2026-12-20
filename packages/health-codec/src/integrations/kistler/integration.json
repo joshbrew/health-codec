@@ -53,14 +53,14 @@
       "source": "device.ts",
       "import": "health-codec/files/kistler",
       "example": {"args": ["mapping", "options"], "start": "setup"},
-      "usage": {"inputs":{"mapping":"KistlerDatMapping","options":"KistlerDatDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"KistlerDatMapping","options":"KistlerDatDeviceOptions"},"streams":"selected","api":["connection","stats"],"connection":["metadata","read","close"],"reads":"selected","delivery":"Recording or file","layout":"Match the BioWare DAT channels and units before assigning force or torque. Retain the header for calibration context."}
     },
     {
       "name": "kistlerDatDevice",
       "source": "../../../../health-codec-node/src/integrations/kistler/device.mjs",
       "import": "health-codec-node/kistler",
       "example": {"args": ["mapping", "options"], "start": "{}"},
-      "usage": {"inputs":{"mapping":"KistlerDatMapping","options":"{ profile, source, path }"},"streams":"selected","api":["connection","stats"],"connection":["stats","close","metadata","read"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"KistlerDatMapping","options":"{ profile, source, path }"},"streams":"selected","api":["connection","stats"],"connection":["stats","close","metadata","read"],"reads":"selected","delivery":"Recording or file","layout":"Match the BioWare DAT channels and units before assigning force or torque. Retain the header for calibration context."}
     }
   ]
 }

@@ -61,14 +61,14 @@
       "source": "device.ts",
       "import": "health-codec/clinical/sdc",
       "example": {"args": ["options"], "start": "setup"},
-      "usage": {"streams":"selected","api":["connection"],"reads":"selected"}
+      "usage": {"streams":"selected","api":["connection"],"reads":"selected","delivery":"Network feed","layout":"Listen for the selected reports. Each event batch can contain multiple reports. Retain the device identity and sequence when applying updates."}
     },
     {
       "name": "sdcDevice",
       "source": "../../../../health-codec-node/src/integrations/sdc/device.mjs",
       "import": "health-codec-node/sdc",
       "example": {"start": "setup", "fields": ["pythonPath", "providerUrl"], "inputType": "SdcNodeOptions"},
-      "usage": {"streams":"selected","api":["connection"],"reads":"selected"}
+      "usage": {"streams":"selected","api":["connection"],"reads":"selected","delivery":"Network feed","layout":"Listen for the selected reports. Each event batch can contain multiple reports. Retain the device identity and sequence when applying updates."}
     }
   ]
 }

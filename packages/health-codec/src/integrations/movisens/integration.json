@@ -63,7 +63,7 @@
       "source": "device.ts",
       "import": "health-codec/local/movisens",
       "example": {"args": ["mapping", "options"], "start": "{}"},
-      "usage": {"inputs":{"mapping":"MovisensMapping","options":"{ source, expectedDeviceId, protocol }"},"streams":"selected","api":["connection","stats"],"connection":["read","pull","next","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"mapping":"MovisensMapping","options":"{ source, expectedDeviceId, protocol }"},"streams":"selected","api":["connection","stats"],"connection":["read","pull","next","stats","close"],"reads":"selected","delivery":"App-supplied data","layout":"Map the chosen BLE attributes or file channels to metrics. Keep signal samples separate from discrete events."}
     }
   ]
 }

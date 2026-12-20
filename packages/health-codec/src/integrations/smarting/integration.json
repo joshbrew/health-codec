@@ -76,28 +76,28 @@
       "source": "lsl/device.ts",
       "import": "health-codec/local/smarting",
       "example": {"args": ["input", "options"], "start": "setup", "read": "getProfile()"},
-      "usage": {"inputs":{"input":"SmartingLslConfig { uid, sourceId, name, type, sampleRateHz, format, channels }","options":"SmartingLslOptions"},"streams":["profile"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"inputs":{"input":"SmartingLslConfig { uid, sourceId, name, type, sampleRateHz, format, channels }","options":"SmartingLslOptions"},"streams":["profile"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"profile":["channels","timestamps","sampleRateHz","streamId","sequence"]},"recording":"bridge","delivery":"LSL feed"}
     },
     {
       "name": "smartingLslDevice",
       "source": "../../../../health-codec-node/src/integrations/smarting/lsl.mjs",
       "import": "health-codec-node/smarting",
       "example": {"args": ["config", "options"], "start": "{}", "read": "getProfile()"},
-      "usage": {"inputs":{"config":"SmartingLslConfig { uid, sourceId, name, type, sampleRateHz, format, channels }","options":"SmartingLslNativeOptions { source, libraryPath }"},"streams":["profile"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
+      "usage": {"inputs":{"config":"SmartingLslConfig { uid, sourceId, name, type, sampleRateHz, format, channels }","options":"SmartingLslNativeOptions { source, libraryPath }"},"streams":["profile"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"payloads":{"profile":["channels","timestamps","sampleRateHz","streamId","sequence"]},"recording":"bridge","delivery":"LSL feed"}
     },
     {
       "name": "smartingLslMarkerSourceDevice",
       "source": "lsl/markers.ts",
       "import": "health-codec/local/smarting",
       "example": {"args": ["input", "options"], "start": "setup", "read": "getEvents()"},
-      "usage": {"inputs":{"input":"SmartingLslMarkerConfig { uid, sourceId, name, type, sampleRateHz, format, channels }","options":"SmartingLslMarkerOptions"},"streams":["events"],"api":["connection","stats"],"connection":["read","close"]}
+      "usage": {"inputs":{"input":"SmartingLslMarkerConfig { uid, sourceId, name, type, sampleRateHz, format, channels }","options":"SmartingLslMarkerOptions"},"streams":["events"],"api":["connection","stats"],"connection":["read","close"],"payloads":{"events":["length"]},"delivery":"LSL feed"}
     },
     {
       "name": "smartingLslMarkerDevice",
       "source": "../../../../health-codec-node/src/integrations/smarting/lsl.mjs",
       "import": "health-codec-node/smarting",
       "example": {"args": ["config", "options"], "start": "{}", "read": "getEvents()"},
-      "usage": {"inputs":{"config":"SmartingLslMarkerConfig { uid, sourceId, name, type, sampleRateHz, format, channels }","options":"SmartingLslMarkerNativeOptions { source, libraryPath }"},"streams":["events"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"]}
+      "usage": {"inputs":{"config":"SmartingLslMarkerConfig { uid, sourceId, name, type, sampleRateHz, format, channels }","options":"SmartingLslMarkerNativeOptions { source, libraryPath }"},"streams":["events"],"api":["connection","stats"],"connection":["clockCorrection","read","readWithRaw","readFramesWithRaw","readFrame","close"],"payloads":{"events":["length"]},"delivery":"LSL feed"}
     }
   ]
 }

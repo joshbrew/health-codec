@@ -26,7 +26,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/whoop",
       "example": {"args": ["client"], "read": "getSleep()"},
-      "usage": {"reads":["getSleep()","getActivity()","getHeartRate()","getHrv()","getProfile()","getWeight()"],"api":["list","cycle","sleep","workout","sleepForCycle","recoveryForCycle","profile","bodyMeasurements","mapActivity"],"client":{"from":"health-codec/cloud/whoop","make":"createWhoopDataClient","fields":["request","accessToken"]}}
+      "usage": {"reads":["getSleep()","getActivity()","getHeartRate()","getHrv()","getProfile()","getWeight()"],"api":["list","cycle","sleep","workout","sleepForCycle","recoveryForCycle","profile","bodyMeasurements","mapActivity"],"client":{"from":"health-codec/cloud/whoop","make":"createWhoopDataClient","fields":["request","accessToken"]},"delivery":"Cloud request","payloads":{"sleep":["records","next_token"],"activity":["records","next_token"],"heartRate":["records","next_token"],"hrv":["records","next_token"],"profile":["email","first_name","last_name"],"weight":["height_meter","weight_kilogram","max_heart_rate"]}}
     }
   ]
 }

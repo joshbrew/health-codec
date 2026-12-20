@@ -21,9 +21,15 @@ npm install ./release/health-codec-0.1.0.tgz ./release/health-codec-node-0.1.0.t
 
 Run `health-codec-node` imports in Node.js 22.18+. For a browser UI, keep those imports on the [host](../../../docs/api/DEVICE-ACCESS.md#bootstrap-only-the-selected-backend).
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+**Choose a route** · LSL feed · Recording or file. Expand the other options below for their setup and examples.
+
+### LSL feed · `nirsitDevice`
+
+#### Setup
 
 Supply `config`, `options` when creating the driver. See the [driver guide](../../../docs/optical/OBELAB.md) for the accepted values. Pass the [connection or input settings](../../../docs/optical/OBELAB.md) as `setup`.
 
@@ -35,14 +41,18 @@ import { nirsitDevice } from 'health-codec/local/obelab';
 
 const sensor = nirsitDevice(config, options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
   const result = await device.getNirs();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.nirs);
   } else {
     console.error(result.status);
   }
@@ -51,6 +61,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `nirsitDevice` |
 | --- | --- |
 | Read once | `getNirs()` |
@@ -58,15 +70,95 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `nirs` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('nirs', (data) => {
-  console.log(data);
+  console.log(data?.channels, data?.timestamps);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**nirs** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+
+~~~js
+const recording = device.record('nirs', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('nirs')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -75,14 +167,26 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+5. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
+
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 
 Use one reader at a time on a shared stream. [Callbacks and recording](../../../docs/api/RECORDING.md) · [Application examples](../../../examples/README.md)
 
-### Other ways to connect or read
+## Other ways to connect or read
 
 <details>
-<summary>nirsitGatewayDevice · health-codec/local/obelab</summary>
+<summary>nirsitGatewayDevice · LSL feed · health-codec/local/obelab</summary>
+
+### LSL feed · `nirsitGatewayDevice`
+
+#### Setup
 
 Supply `config` when creating the driver. See the [driver guide](../../../docs/optical/OBELAB.md) for the accepted values. Include `url`, `token`, `streamId` in `setup` (`BrowserGatewaySetup`).
 
@@ -94,14 +198,18 @@ import { nirsitGatewayDevice } from 'health-codec/local/obelab';
 
 const sensor = nirsitGatewayDevice(config);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
   const result = await device.getNirs();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.nirs);
   } else {
     console.error(result.status);
   }
@@ -110,6 +218,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `nirsitGatewayDevice` |
 | --- | --- |
 | Read once | `getNirs()` |
@@ -117,15 +227,95 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `read`, `readWithRaw`, `clockCorrection`, `clock`, `hasConsumers`, `push`, `insertMarker`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `nirs` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('nirs', (data) => {
-  console.log(data);
+  console.log(data?.channels, data?.timestamps);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**nirs** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+
+~~~js
+const recording = device.record('nirs', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('nirs')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -134,10 +324,22 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+5. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
+
 </details>
 
 <details>
-<summary>nirsitDevice · health-codec-node/obelab</summary>
+<summary>nirsitDevice · LSL feed · health-codec-node/obelab</summary>
+
+### LSL feed · `nirsitDevice`
+
+#### Setup
 
 **Node host** · `health-codec-node` requires koffi@3.3.3, liblsl and a running publisher.
 
@@ -151,14 +353,18 @@ import { nirsitDevice } from 'health-codec-node/obelab';
 
 const sensor = nirsitDevice(config);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
   const result = await device.getNirs();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.nirs);
   } else {
     console.error(result.status);
   }
@@ -167,6 +373,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `nirsitDevice` |
 | --- | --- |
 | Read once | `getNirs()` |
@@ -174,15 +382,95 @@ try {
 | `device.api` | `connection`, `stats` |
 | `device.api.connection()` | `clockCorrection`, `read`, `readWithRaw`, `readFramesWithRaw`, `readFrame`, `close` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `nirs` | `channels`, `timestamps`, `sampleRateHz`, `native`, `sequence` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('nirs', (data) => {
-  console.log(data);
+  console.log(data?.channels, data?.timestamps);
   return ++count < 10;
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**nirs** · Use this for numeric channels on one clock. The recorder converts the source timestamps from seconds to milliseconds. Keep text markers, 64-bit integers and mixed layouts as complete readings.
+
+~~~js
+const recording = device.record('nirs', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('nirs')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
 });
 
 const end = await live.done;
@@ -191,10 +479,22 @@ if (end.reason === 'error') throw end.error;
 
 Inspect the reader with `device.api.stats()` before closing the connection.
 
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+5. Closing an inlet leaves an external publisher running. Stop any separate outlet you own.
+
 </details>
 
 <details>
-<summary>nirsitSnirfDevice · health-codec/files/obelab</summary>
+<summary>nirsitSnirfDevice · Recording or file · health-codec/files/obelab</summary>
+
+### Recording or file · `nirsitSnirfDevice`
+
+#### Setup
 
 **File input** · Supply the recording or a reader for the selected format. A file stream ends at the end of the recording.
 
@@ -208,14 +508,18 @@ import { nirsitSnirfDevice } from 'health-codec/files/obelab';
 
 const sensor = nirsitSnirfDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
   const result = await device.getNirs();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.nirs);
   } else {
     console.error(result.status);
   }
@@ -224,20 +528,28 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `nirsitSnirfDevice` |
 | --- | --- |
 | Read once | `getNirs()` |
 | Stream names | `nirs` |
 | `device.api` | `connection` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `nirs` | `time`, `samples`, `measurements`, `format`, `formatVersion` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('nirs', (data) => {
-  console.log(data);
+  console.log(data?.time, data?.samples);
   return ++count < 10;
 });
 
@@ -245,10 +557,116 @@ const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
 
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**nirs** · Choose one file and data block. Check the first measurement’s source, detector and wavelength. Extract column zero from each row and keep its file-relative times. This example accepts seconds or milliseconds.
+
+~~~js
+const recording = device.record('nirs', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const [rows, columns] = data.samples.shape;
+    if (!rows || !columns) return;
+    const scale = data.time.unit === 's' ? 1000 : 1;
+    if (!['s', 'ms'].includes(data.time.unit)) {
+      throw new Error('Check the SNIRF time unit');
+    }
+
+    const values = new Float64Array(rows);
+    for (let i = 0; i < rows; i++) {
+      values[i] = data.samples.values[i * columns];
+    }
+
+    return {
+      clockId: 'snirf-file',
+      timestampsMs: Float64Array.from(data.time.values, t => t * scale),
+      channels: [{ key: 'measurement-1', values }],
+    };
+  },
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('nirs')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
+
 </details>
 
 <details>
-<summary>nirsitSnirfDevice · health-codec-node/obelab/snirf</summary>
+<summary>nirsitSnirfDevice · Recording or file · health-codec-node/obelab/snirf</summary>
+
+### Recording or file · `nirsitSnirfDevice`
+
+#### Setup
 
 **Node host** · `health-codec-node` requires h5wasm@0.10.3 and the selected SNIRF file.
 
@@ -262,14 +680,18 @@ import { nirsitSnirfDevice } from 'health-codec-node/obelab/snirf';
 
 const sensor = nirsitSnirfDevice(options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', {});
 
   const result = await device.getNirs();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.nirs);
   } else {
     console.error(result.status);
   }
@@ -278,26 +700,136 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `nirsitSnirfDevice` |
 | --- | --- |
 | Read once | `getNirs()` |
 | Stream names | `nirs` |
 | `device.api` | `connection` |
 
+| Metric | Fields on the callback’s first argument |
+| --- | --- |
+| `nirs` | `time`, `samples`, `measurements`, `format`, `formatVersion` |
+
 Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
 
-The callback stops after ten readings. To stop earlier, have your Stop button call `await live.stop()`.
+#### Subscribe to readings
+
+The callback stops after ten readings. Remove the return line for continuous use and call `await live.stop()` from the Stop button.
 
 ~~~js
 let count = 0;
 const live = device.subscribe('nirs', (data) => {
-  console.log(data);
+  console.log(data?.time, data?.samples);
   return ++count < 10;
 });
 
 const end = await live.done;
 if (end.reason === 'error') throw end.error;
 ~~~
+
+#### Record numeric samples in batches
+
+Keep the latest 4,096 samples per channel in memory. Each callback receives up to 100 samples per channel. A one-second wait or the end of the recording flushes a shorter batch. Replace the log with your storage call to keep the data.
+
+**nirs** · Choose one file and data block. Check the first measurement’s source, detector and wavelength. Extract column zero from each row and keep its file-relative times. This example accepts seconds or milliseconds.
+
+~~~js
+const recording = device.record('nirs', {
+  capacity: 4096,
+  batchSize: 100,
+  maxWaitMs: 1000,
+
+  select(data) {
+    const [rows, columns] = data.samples.shape;
+    if (!rows || !columns) return;
+    const scale = data.time.unit === 's' ? 1000 : 1;
+    if (!['s', 'ms'].includes(data.time.unit)) {
+      throw new Error('Check the SNIRF time unit');
+    }
+
+    const values = new Float64Array(rows);
+    for (let i = 0; i < rows; i++) {
+      values[i] = data.samples.values[i * columns];
+    }
+
+    return {
+      clockId: 'snirf-file',
+      timestampsMs: Float64Array.from(data.time.values, t => t * scale),
+      channels: [{ key: 'measurement-1', values }],
+    };
+  },
+
+  onBatch(batch) {
+    if (batch.missed) console.warn('Overwritten samples', batch.missed);
+    console.log(batch.timestampsMs, batch.channels);
+  },
+});
+
+const timer = setTimeout(() => recording.stop(), 10_000);
+try {
+  const end = await recording.done;
+  if (end.reason === 'error') throw end.error;
+  console.log(recording.latest(10));
+} finally {
+  clearTimeout(timer);
+}
+~~~
+
+#### Record complete readings
+
+Supply an async `saveBatch(readings)` function that writes to your app’s storage. Each item keeps `data`, `raw`, source and receipt time. This saves groups of four readings and flushes the last two when ten arrive. The next read waits for each write.
+
+~~~js
+const pending = [];
+let count = 0;
+
+try {
+  for await (const reading of device.stream('nirs')) {
+    if (reading.status !== 'ok') throw reading;
+    pending.push(reading);
+
+    if (pending.length === 4) {
+      await saveBatch(pending.splice(0));
+    }
+    if (++count === 10) break;
+  }
+} finally {
+  if (pending.length) await saveBatch(pending.splice(0));
+}
+~~~
+
+#### Handle events and stops
+
+`onError` reports a failure. `onStop` reports completion, a requested stop or an error. These callbacks belong to the reader.
+
+~~~js
+let count = 0;
+const live = device.subscribe('nirs', {
+  onData(data, reading) {
+    console.log(reading.receivedTimeMs, data);
+    return ++count < 10;
+  },
+  onError(error) {
+    console.error(error);
+  },
+  onStop(end) {
+    console.log(end.reason);
+  },
+});
+
+const end = await live.done;
+if (end.reason === 'error') throw end.error;
+~~~
+
+#### Cleanup
+
+1. To end a subscription early, call `await live.stop()` outside the callback. Inside the callback, return `false`.
+2. For a recording, call `await recording.stop()` and check the returned reason. This waits for the last partial batch. Save any remaining history before dropping the recorder.
+3. For the complete readings example, leave the loop with `break` and await the final write.
+4. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+5. Let the reader reach the end or stop it early. Release any file handles your app kept open.
 
 </details>
 

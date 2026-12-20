@@ -19,6 +19,22 @@ const available = opticalHandle.capabilities();
 declare const selectedOptions: unknown;
 void opticalHandle.read(available.read[0], selectedOptions);
 void opticalHandle.stream(available.stream[0], selectedOptions);
+void opticalHandle.subscribe(available.stream[0], (data, reading) => {
+  void reading.raw;
+  // @ts-expect-error A runtime-selected packet needs narrowing.
+  void data.red;
+}, selectedOptions);
+void opticalHandle.record(available.stream[0], { batchSize: 3 }, selectedOptions);
+// @ts-expect-error This driver only streams PPG.
+void opticalHandle.subscribe('eeg', () => {});
+// @ts-expect-error This driver only records PPG.
+void opticalHandle.record('eeg');
+// @ts-expect-error Named PPG streams need a sample count.
+void opticalHandle.record('ppg', { batchSize: 10 });
+void opticalHandle.subscribe('ppg', (data) => {
+  const red: Int32Array = data.red;
+  void red;
+}, { samples: 32 });
 // @ts-expect-error A known metric keeps its request type.
 void opticalHandle.read('ppg', { samples: '32' });
 // @ts-expect-error A named stream requires the driver's actual request.

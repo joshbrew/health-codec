@@ -29,7 +29,7 @@
       "source": "device.ts",
       "import": "health-codec/local/masimo",
       "example": {"args": ["input"], "start": "setup", "read": "getHeartRate()"},
-      "usage": {"inputs":{"input":"{ profile, lineEnding }"},"reads":["getHeartRate()","getOxygenSaturation()"],"streams":["heartRate","oxygenSaturation"],"api":["connection","stats"],"connection":["read","stats","close"]}
+      "usage": {"inputs":{"input":"{ profile, lineEnding }"},"reads":["getHeartRate()","getOxygenSaturation()"],"streams":["heartRate","oxygenSaturation"],"api":["connection","stats"],"connection":["read","stats","close"],"payloads":{"heartRate":["validity","unit","value"],"oxygenSaturation":["validity","unit","value"]},"delivery":"Serial feed"}
     }
   ]
 }

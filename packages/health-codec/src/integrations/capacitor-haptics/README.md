@@ -18,9 +18,13 @@ npm install ./release/health-codec-0.1.0.tgz
 
 Connect the Capacitor Haptics plugin in the native app and supply the plugin instance.
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+### Device status and controls · `capacitorHapticsDevice`
+
+#### Setup
 
 Supply `input` when creating the driver. See the [driver guide](../../../docs/haptics/CAPACITOR-HAPTICS.md) for the accepted values. Pass the [connection or input settings](../../../docs/haptics/CAPACITOR-HAPTICS.md) as `setup` (`CapacitorHapticsSetup`).
 
@@ -34,14 +38,18 @@ import {
 
 const sensor = capacitorHapticsDevice(input);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
   const result = await device.getProfile();
 
   if (result.status === 'ok') {
-    console.log(result.data);
+    console.log(result.data.profile);
   } else {
     console.error(result.status);
   }
@@ -50,6 +58,8 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `capacitorHapticsDevice` |
 | --- | --- |
 | Read once | `getProfile()` |
@@ -57,6 +67,15 @@ try {
 | Commands | `device.command('play', input)`, `device.command('selectionStart')`, `device.command('selectionChanged')`, `device.command('selectionEnd')` |
 | `device.api` | `connection` |
 | `device.api.connection()` | `profile`, `play`, `selectionStart`, `selectionChanged`, `selectionEnd`, `close`, `stats` |
+
+| Metric | Fields inside `result.data[metric]` |
+| --- | --- |
+| `profile` | `auditedPluginVersion`, `methods`, `capabilities`, `selection` |
+
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
+2. Stop active output using the control supported by this device before closing the app.
 
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 

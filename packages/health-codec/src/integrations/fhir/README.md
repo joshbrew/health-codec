@@ -16,9 +16,13 @@ Use Node.js 22.18+ to [build the local packages](../../../docs/start/QUICKSTART.
 npm install ./release/health-codec-0.1.0.tgz
 ~~~
 
-## Set up and read once
+## Device API
 
 Supply the inputs shown for your device. The table lists methods the driver supports across configurations. Check `device.capabilities()` for the metrics and commands registered for your setup. Permissions and firmware can further limit access.
+
+### Clinical server query · `fhirDevice`
+
+#### Setup
 
 Supply `client`, `options` when creating the driver. See the [driver guide](../../../docs/clinical/FHIR.md) for the accepted values. Pass the [connection or input settings](../../../docs/clinical/FHIR.md) as `setup`. Choose `metric` from `device.capabilities().read` and pass its query as `request`. Use `undefined` for a read with no options.
 
@@ -30,7 +34,11 @@ import { fhirDevice } from 'health-codec/clinical/fhir';
 
 const sensor = fhirDevice(client, options);
 const health = createHealthApi({ sensor });
+~~~
 
+#### Connect and read once
+
+~~~js
 try {
   const device = await health.start('sensor', setup);
 
@@ -50,11 +58,43 @@ try {
 }
 ~~~
 
+#### Readings and data fields
+
 | While connected | `fhirDevice` |
 | --- | --- |
 | Available readings | Choose from `device.capabilities().read` after setup |
 | Streaming | No stream on this handle. Request each update explicitly. |
 | `device.api` | `capabilities`, `read`, `vread`, `search`, `next`, `searchPages`, `history`, `close` |
+
+Choose a patient and authorized observation codes. Inspect the original resource for coding, value, unit and effective time. Preserve search links for paging. Inspect `device.capabilities()` after startup. On success, `result.data[metric]` holds the decoded value and `result.raw` keeps the adapter response.
+
+Keep the imports and setup above. Inside `try`, replace the read and its result check with one example below.
+
+#### Inspect the active mapping
+
+Use the returned names when choosing a metric. This prints the available operations and the fields in one successful response.
+
+~~~js
+console.log(device.capabilities());
+const item = await device.read(metric, request);
+if (item.status !== 'ok') throw item;
+const value = Object.values(item.data)[0];
+console.log(value && typeof value === 'object' ? Object.keys(value) : value);
+~~~
+
+#### Save a response
+
+Call this from your sync job or Refresh button. Supply `saveBatch` to persist the decoded data, original response and receipt time. Use source record IDs and timestamps to handle repeated or late uploads.
+
+~~~js
+const page = await device.read(metric, request);
+if (page.status !== 'ok') throw page;
+await saveBatch([page]);
+~~~
+
+#### Cleanup
+
+1. Keep `await health.close()` in `finally` as shown above. Use `await device.disconnect()` instead when other devices must stay connected.
 
 The driver defines the inputs and available metrics. The [shared API](../../../docs/api/DEVICE-ACCESS.md) manages startup, read status and cleanup. Use `result.raw` for the original payload and `device.api` for driver methods while connected.
 

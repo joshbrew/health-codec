@@ -46,7 +46,7 @@
       "source": "device.ts",
       "import": "health-codec/local/senseglove",
       "example": {"args": ["options"], "start": "setup", "fields": ["deviceId", "hand"], "read": "getProfile()"},
-      "usage": {"inputs":{"options":"SenseGloveOptions { host, model }"},"reads":["getProfile()","getDevices()","getActivity()"],"streams":["activity"],"needsRequest":true,"commands":["output(input)","stop","calibration(input)","sensorMode(input)"],"api":["connection"],"connection":["close","read","output","stop","devices","calibration","sensorMode"]}
+      "usage": {"inputs":{"options":"SenseGloveOptions { host, model }"},"reads":["getProfile()","getDevices()","getActivity()"],"streams":["activity"],"needsRequest":true,"commands":["output(input)","stop","calibration(input)","sensorMode(input)"],"api":["connection"],"connection":["close","read","output","stop","devices","calibration","sensorMode"],"payloads":{"activity":["model","connected","hostTimeMs","packetsReceivedPerSecond","packetsSentPerSecond"]},"delivery":"Host session"}
     }
   ]
 }

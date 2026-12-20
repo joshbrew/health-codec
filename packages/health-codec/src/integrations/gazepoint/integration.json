@@ -53,7 +53,7 @@
       "source": "device.ts",
       "import": "health-codec/local/gazepoint",
       "example": {"args": ["metrics", "input"], "start": "{}"},
-      "usage": {"inputs":{"metrics":"readonly GazepointMetric[]","input":"GazepointDeviceOptions { source }"},"streams":"selected","api":["connection","stats"],"connection":["read","get","set","stats","close"],"reads":"selected"}
+      "usage": {"inputs":{"metrics":"readonly GazepointMetric[]","input":"GazepointDeviceOptions { source }"},"streams":"selected","api":["connection","stats"],"connection":["read","get","set","stats","close"],"reads":"selected","delivery":"Network feed","layout":"Select the enabled Open Gaze record fields. Keep gaze validity and pupil values separate from heart rate, EDA and events."}
     }
   ]
 }

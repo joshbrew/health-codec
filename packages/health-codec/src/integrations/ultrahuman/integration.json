@@ -27,7 +27,7 @@
       "source": "device.ts",
       "import": "health-codec/api/sources/ultrahuman",
       "example": {"args": ["client"], "read": "getSleep(request)"},
-      "usage": {"query":"UltrahumanDayQuery","reads":["getSleep(request)","getHeartRate(request)","getHrv(request)","getSteps(request)","getActivity(request)","getTemperature(request)","getGlucose(request)","getOxygenSaturation(request)","getPpg()"],"api":["daily","home","ppgRecordings","bloodReports","bloodReport"],"client":{"from":"health-codec/cloud/ultrahuman","make":"createUltrahumanPersonalClient","fields":["request","token"]}}
+      "usage": {"query":"UltrahumanDayQuery","reads":["getSleep(request)","getHeartRate(request)","getHrv(request)","getSteps(request)","getActivity(request)","getTemperature(request)","getGlucose(request)","getOxygenSaturation(request)","getPpg()"],"api":["daily","home","ppgRecordings","bloodReports","bloodReport"],"client":{"from":"health-codec/cloud/ultrahuman","make":"createUltrahumanPersonalClient","fields":["request","token"]},"delivery":"Cloud request","payloads":{"sleep":["types","days"],"heartRate":["types","days"],"hrv":["types","days"],"steps":["types","days"],"activity":["types","days"],"temperature":["types","days"],"glucose":["types","days"],"oxygenSaturation":["types","days"],"ppg":["data","error","status"]}}
     }
   ]
 }

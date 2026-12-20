@@ -65,14 +65,14 @@
       "source": "device.ts",
       "import": "health-codec/local/haply/device",
       "example": {"args": ["options"], "read": "getProfile()"},
-      "usage": {"inputs":{"options":"HaplyMonitoringOptions { selection, endpointAccess, expectedServiceVersion, url }"},"reads":["getProfile()","getDevices()","getActivity()"],"streams":["activity"],"commands":["status"],"api":["connection","stats"],"connection":["read","close","status","profile"]}
+      "usage": {"inputs":{"options":"HaplyMonitoringOptions { selection, endpointAccess, expectedServiceVersion, url }"},"reads":["getProfile()","getDevices()","getActivity()"],"streams":["activity"],"commands":["status"],"api":["connection","stats"],"connection":["read","close","status","profile"],"payloads":{"activity":["device_id","state","status"]},"delivery":"App-supplied data"}
     },
     {
       "name": "haplyEventsDevice",
       "source": "device.ts",
       "import": "health-codec/local/haply/device",
       "example": {"args": ["options"], "read": "getProfile()"},
-      "usage": {"inputs":{"options":"HaplyEventsOptions { serviceUrl, serviceWideAccess, expectedServiceVersion, url }"},"reads":["getProfile()","getEvents()"],"streams":["events"],"commands":["status"],"api":["connection","stats"],"connection":["read","close","status","profile"]}
+      "usage": {"inputs":{"options":"HaplyEventsOptions { serviceUrl, serviceWideAccess, expectedServiceVersion, url }"},"reads":["getProfile()","getEvents()"],"streams":["events"],"commands":["status"],"api":["connection","stats"],"connection":["read","close","status","profile"],"payloads":{"events":["data","name","category","level","message"]},"delivery":"App-supplied data"}
     }
   ]
 }
